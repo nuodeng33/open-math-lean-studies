@@ -1,0 +1,35 @@
+import LineEnd
+
+#print axioms LineCost.dropFirst
+#print axioms LineCost.transport
+#print axioms LineCost.oneMore
+#print axioms LineCost.allSizes
+#print axioms LineCost.bound
+#print axioms LineCost.ratio
+#print axioms LineCost.ratioReal
+#print axioms LineCost.rowBound
+#print axioms LineCost.signSquared
+#print axioms LineCost.corrected
+#print axioms LineCost.pairDet
+#print axioms LineCost.unfoldFree
+#print axioms LineCost.pairFree
+#print axioms LineCost.pairFull
+#print axioms LineCost.freeLift
+#print axioms LineCost.occupied
+#print axioms LineCost.estimate
+#print axioms LineCost.together
+#print axioms LineCost.single
+#print axioms LineCost.double
+#print axioms LineCost.triple
+#print axioms LineCost.four
+#print axioms LineCost.polDet
+#print axioms LineCost.eighteen
+#print axioms LineCost.disc
+#print axioms LineCost.lengthThree
+#print axioms LineCost.gramDet
+#print axioms LineCost.gram18
+#print axioms LineCost.totalDet
+#print axioms LineCost.realVolume
+#print axioms LineCost.quadratic
+#print axioms LineCost.round
+#print axioms LineCost.integralBound

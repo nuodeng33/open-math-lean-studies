@@ -1,0 +1,96 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+LinePivot e0dcfde2edca18e3de1bac471d841c7ff3d63b8e1898040cf11a44f55fd88aa0
+LineDet 375ea435ca6bc3ae3d134eeeca1aa1c6d8f894b117934845413c548704e33d80
+LineLast 245f9a1205358a9bab822b33a562ad5af1875202e8deb181704935064249d6e8
+LineFree 09a987709b1c4288e4fb841430a57d75b9e18f7cc50e17ea08be4df3eab31898
+LineRecord 4e51a28384361828927dc00cd909a51a180e829d40873f1deaa7109d4842397a
+LineChains 7d0e1ba400f5224da6d073876c337ab964afb9db07c6bf65c85ebf5d8b50acbc
+LineMatrix 2b2aaace6fd005527defba84ba211947c7610f9a6359f5b85a1c950d0b2275a1
+LineVolume f51dc6abd1b5fbd71892283cb6d58fc2b42489c6321556231516d8b4946c9b79
+LineEnd a2fcdec7ef3a2719a549630936e3874d94a6154123ce8bf1cca318745a4a0476
+LineAudit e56cd987206a28f8653713d66cfe169b6271d9a3a6a5f4d12e0d83c1a2b42575
+'LineCost.dropFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.oneMore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.allSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.ratioReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.rowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.signSquared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.pairDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.unfoldFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.pairFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.pairFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.freeLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.polDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.lengthThree' does not depend on any axioms
+'LineCost.gramDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.gram18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.totalDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.realVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCost.integralBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 33 declarations
+Clean build PASS (local files)
+Inspector f60a89acdabf2c5ad975a0efd1b20e0203cfa854ad261e94db8720ddd7acdfe9
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate -> LineCost.occupied -> LineCost.bound -> LineCost.allSizes -> LineCost.oneMore -> LineCost.dropFirst
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate -> LineCost.occupied -> LineCost.bound -> LineCost.allSizes -> LineCost.transport
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate -> LineCost.occupied -> LineCost.bound -> LineCost.allSizes -> LineCost.oneMore
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate -> LineCost.occupied -> LineCost.bound -> LineCost.allSizes
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate -> LineCost.occupied -> LineCost.bound
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate -> LineCost.occupied -> LineCost.ratioReal -> LineCost.ratio
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate -> LineCost.occupied -> LineCost.ratioReal
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate -> LineCost.pairFree -> LineCost.corrected -> LineCost.rowBound
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate -> LineCost.pairFull -> LineCost.pairDet -> LineCost.signSquared
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate -> LineCost.pairFree -> LineCost.corrected
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate -> LineCost.pairFull -> LineCost.pairDet
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate -> LineCost.pairFree -> LineCost.unfoldFree
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate -> LineCost.pairFree
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate -> LineCost.pairFull
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate -> LineCost.freeLift
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate -> LineCost.occupied
+LineCost.integralBound -> LineCost.quadratic -> LineCost.estimate
+LineCost.integralBound -> LineCost.quadratic -> LineCost.realVolume -> LineCost.totalDet -> LineCost.gram18 -> LineCost.disc -> LineCost.eighteen -> LineCost.together
+LineCost.integralBound -> LineCost.quadratic -> LineCost.realVolume -> LineCost.totalDet -> LineCost.gram18 -> LineCost.disc -> LineCost.eighteen -> LineCost.single
+LineCost.integralBound -> LineCost.quadratic -> LineCost.realVolume -> LineCost.totalDet -> LineCost.gram18 -> LineCost.disc -> LineCost.eighteen -> LineCost.double
+LineCost.integralBound -> LineCost.quadratic -> LineCost.realVolume -> LineCost.totalDet -> LineCost.gram18 -> LineCost.disc -> LineCost.eighteen -> LineCost.triple
+LineCost.integralBound -> LineCost.quadratic -> LineCost.realVolume -> LineCost.totalDet -> LineCost.gram18 -> LineCost.disc -> LineCost.eighteen -> LineCost.four
+LineCost.integralBound -> LineCost.quadratic -> LineCost.realVolume -> LineCost.totalDet -> LineCost.gram18 -> LineCost.disc -> LineCost.polDet
+LineCost.integralBound -> LineCost.quadratic -> LineCost.realVolume -> LineCost.totalDet -> LineCost.gram18 -> LineCost.disc -> LineCost.eighteen
+LineCost.integralBound -> LineCost.quadratic -> LineCost.realVolume -> LineCost.totalDet -> LineCost.gram18 -> LineCost.disc
+LineCost.integralBound -> LineCost.quadratic -> LineCost.realVolume -> LineCost.totalDet -> LineCost.gram18 -> LineCost.gramDet
+LineCost.integralBound -> LineCost.quadratic -> LineCost.realVolume -> LineCost.totalDet -> LineCost.gram18
+LineCost.integralBound -> LineCost.quadratic -> LineCost.realVolume -> LineCost.totalDet
+LineCost.integralBound -> LineCost.quadratic -> LineCost.realVolume
+LineCost.integralBound -> LineCost.quadratic
+LineCost.integralBound -> LineCost.round
+LineCost.pairFree -> LineCost.corrected -> LineCost.rowBound
+LineCost.pairFree -> LineCost.corrected
+LineCost.pairFree -> LineCost.corrected -> LineCost.signSquared
+LineCost.gram18 -> LineCost.disc -> LineCost.polDet
+LineCost.gram18 -> LineCost.disc -> LineCost.eighteen -> LineCost.double
+LineCost.gram18 -> LineCost.disc -> LineCost.eighteen -> LineCost.four
+LineCost.occupied -> LineCost.ratioReal -> LineCost.ratio
+LineCost.occupied -> LineCost.bound -> LineCost.allSizes -> LineCost.oneMore -> LineCost.dropFirst
+LineCost.estimate -> LineCost.freeLift
+LineCost.estimate -> LineCost.pairFull
+LineCost.estimate -> LineCost.pairFree
+Proof term paths PASS: 42
+Local module replay PASS 10
+leanchecker --fresh LineAudit
+replaying LineAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,71 @@
+import LineEnd
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["LineCost."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``LineCost.integralBound ``LineCost.dropFirst
+  proofChain env ``LineCost.integralBound ``LineCost.transport
+  proofChain env ``LineCost.integralBound ``LineCost.oneMore
+  proofChain env ``LineCost.integralBound ``LineCost.allSizes
+  proofChain env ``LineCost.integralBound ``LineCost.bound
+  proofChain env ``LineCost.integralBound ``LineCost.ratio
+  proofChain env ``LineCost.integralBound ``LineCost.ratioReal
+  proofChain env ``LineCost.integralBound ``LineCost.rowBound
+  proofChain env ``LineCost.integralBound ``LineCost.signSquared
+  proofChain env ``LineCost.integralBound ``LineCost.corrected
+  proofChain env ``LineCost.integralBound ``LineCost.pairDet
+  proofChain env ``LineCost.integralBound ``LineCost.unfoldFree
+  proofChain env ``LineCost.integralBound ``LineCost.pairFree
+  proofChain env ``LineCost.integralBound ``LineCost.pairFull
+  proofChain env ``LineCost.integralBound ``LineCost.freeLift
+  proofChain env ``LineCost.integralBound ``LineCost.occupied
+  proofChain env ``LineCost.integralBound ``LineCost.estimate
+  proofChain env ``LineCost.integralBound ``LineCost.together
+  proofChain env ``LineCost.integralBound ``LineCost.single
+  proofChain env ``LineCost.integralBound ``LineCost.double
+  proofChain env ``LineCost.integralBound ``LineCost.triple
+  proofChain env ``LineCost.integralBound ``LineCost.four
+  proofChain env ``LineCost.integralBound ``LineCost.polDet
+  proofChain env ``LineCost.integralBound ``LineCost.eighteen
+  proofChain env ``LineCost.integralBound ``LineCost.disc
+  proofChain env ``LineCost.integralBound ``LineCost.gramDet
+  proofChain env ``LineCost.integralBound ``LineCost.gram18
+  proofChain env ``LineCost.integralBound ``LineCost.totalDet
+  proofChain env ``LineCost.integralBound ``LineCost.realVolume
+  proofChain env ``LineCost.integralBound ``LineCost.quadratic
+  proofChain env ``LineCost.integralBound ``LineCost.round
+  proofChain env ``LineCost.pairFree ``LineCost.rowBound
+  proofChain env ``LineCost.pairFree ``LineCost.corrected
+  proofChain env ``LineCost.pairFree ``LineCost.signSquared
+  proofChain env ``LineCost.gram18 ``LineCost.polDet
+  proofChain env ``LineCost.gram18 ``LineCost.double
+  proofChain env ``LineCost.gram18 ``LineCost.four
+  proofChain env ``LineCost.occupied ``LineCost.ratio
+  proofChain env ``LineCost.occupied ``LineCost.dropFirst
+  proofChain env ``LineCost.estimate ``LineCost.freeLift
+  proofChain env ``LineCost.estimate ``LineCost.pairFull
+  proofChain env ``LineCost.estimate ``LineCost.pairFree
