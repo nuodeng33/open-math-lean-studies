@@ -1,0 +1,77 @@
+import SlotForty
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SlotCharge."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.signSquare
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.chSquare
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.shift
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.gone
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.mean
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.orth
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.outside
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.weightedZero
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.weightedOrth
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.firstMoment
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.secondMoment
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.pointBound
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.momentBound
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.menu
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.fourSigns
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.fourTotal
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.prodBound
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.batchBound
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.combine
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.pairPay
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.smallBound
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.smallTransfer
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.incidence
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.gcdPay
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.edges
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.largeBound
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.largeTransfer
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.budget
+  proofChain env ``SlotCharge.unbalanced22 ``SlotCharge.threshold
+  proofChain env ``SlotCharge.rankForty ``SlotCharge.star
+  proofChain env ``SlotCharge.rankForty ``SlotCharge.sumFour
+  proofChain env ``SlotCharge.rankForty ``SlotCharge.gramFour
+  proofChain env ``SlotCharge.rankForty ``SlotCharge.walsh
+  proofChain env ``SlotCharge.rankForty ``SlotCharge.joint
+  proofChain env ``SlotCharge.rankForty ``SlotCharge.QSquare
+  proofChain env ``SlotCharge.rankForty ``SlotCharge.simpler
+  proofChain env ``SlotCharge.rankForty ``SlotCharge.sumLeaves
+  proofChain env ``SlotCharge.rankForty ``SlotCharge.starStrict
+  proofChain env ``SlotCharge.budget ``SlotCharge.edges
+  proofChain env ``SlotCharge.budget ``SlotCharge.gcdPay
+  proofChain env ``SlotCharge.budget ``SlotCharge.fourTotal
+  proofChain env ``SlotCharge.budget ``SlotCharge.weightedOrth
+  proofChain env ``SlotCharge.budget ``SlotCharge.shift
+  proofChain env ``SlotCharge.batchBound ``SlotCharge.fourSigns
+  proofChain env ``SlotCharge.batchBound ``SlotCharge.pointBound
+  proofChain env ``SlotCharge.batchBound ``SlotCharge.orth
+  proofChain env ``SlotCharge.starStrict ``SlotCharge.star
+  proofChain env ``SlotCharge.starStrict ``SlotCharge.QSquare
