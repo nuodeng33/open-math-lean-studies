@@ -568,6 +568,17 @@ open Lean
 #print axioms RankCompetition.NR01.Public.from_thirty_nine
 #print axioms RankCompetition.NR01.Public.rank_thirty_nine_to_forty_eight
 #print axioms RankCompetition.NR01.Public.competition_thirty_nine
+#print axioms RankCompetition.NR01.Skew.System.involutive
+#print axioms RankCompetition.NR01.Skew.System.pole
+#print axioms RankCompetition.NR01.Skew.resolve
+#print axioms RankCompetition.NR01.Skew.of_factors
+#print axioms RankCompetition.NR01.Skew.packing
+#print axioms RankCompetition.NR01.Skew.recover
+#print axioms RankCompetition.NR01.Skew.factors_iff
+#print axioms RankCompetition.NR01.Skew.exact_iff
+#print axioms RankCompetition.NR01.Skew.original_iff
+#print axioms RankCompetition.NR01.Skew.separation
+#print axioms RankCompetition.NR01.Skew.stable
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -3546,6 +3557,47 @@ private def expected : List (Name × List Name) := [
   (``RankCompetition.NR01.Public.competition_thirty_nine, [
     ``RankCompetition.NR01.Public.from_thirty_nine,
     ``RankCompetition.NR01.Shared.connected_iff,
+    ``RankCompetition.NR01.Shared.uniform_of_separated,
+    ``StructureCompetition.theorem1_simultaneous_minimum,
+    ``StructureCompetition.W_perturbation_bound]),
+  (``RankCompetition.NR01.Skew.System.involutive, [
+    ``RankCompetition.NR01.Skew.System.exact_norm,
+    ``RankCompetition.NR01.Skew.System.skew,
+    ``RankCompetition.NR01.Skew.System.contraction]),
+  (``RankCompetition.NR01.Skew.System.pole, [
+    ``RankCompetition.NR01.Skew.System.exact_norm,
+    ``RankCompetition.NR01.Skew.System.contraction]),
+  (``RankCompetition.NR01.Skew.resolve, [
+    ``RankCompetition.NR01.Skew.pencil_inj]),
+  (``RankCompetition.NR01.Skew.of_factors, [
+    ``RankCompetition.NR01.Skew.balanced,
+    ``RankCompetition.NR01.Skew.resolve,
+    ``RankCompetition.NR01.Skew.Balanced.transfer,
+    ``RankCompetition.NR01.Skew.Balanced.orth,
+    ``RankCompetition.NR01.Skew.Balanced.separate]),
+  (``RankCompetition.NR01.Skew.packing, [
+    ``RankCompetition.NR01.Skew.interval,
+    ``RankCompetition.NR01.Skew.arrange,
+    ``RankCompetition.NR01.Skew.gap,
+    ``RankCompetition.NR01.Skew.System.bound]),
+  (``RankCompetition.NR01.Skew.recover, [
+    ``RankCompetition.NR01.Skew.regular,
+    ``RankCompetition.NR01.Skew.interval,
+    ``RankCompetition.NR01.Skew.System.of_outputs,
+    ``RankCompetition.NR01.Skew.form_phase]),
+  (``RankCompetition.NR01.Skew.factors_iff, [
+    ``RankCompetition.NR01.Skew.recover,
+    ``RankCompetition.NR01.Skew.of_factors]),
+  (``RankCompetition.NR01.Skew.exact_iff, [
+    ``RankCompetition.NR01.Skew.factors_iff,
+    ``RankCompetition.NR01.upper]),
+  (``RankCompetition.NR01.Skew.original_iff, [
+    ``RankCompetition.NR01.Skew.exact_iff]),
+  (``RankCompetition.NR01.Skew.separation, [
+    ``RankCompetition.NR01.Skew.exact_iff,
+    ``RankCompetition.NR01.Shared.connected_iff]),
+  (``RankCompetition.NR01.Skew.stable, [
+    ``RankCompetition.NR01.Skew.separation,
     ``RankCompetition.NR01.Shared.uniform_of_separated,
     ``StructureCompetition.theorem1_simultaneous_minimum,
     ``StructureCompetition.W_perturbation_bound])]

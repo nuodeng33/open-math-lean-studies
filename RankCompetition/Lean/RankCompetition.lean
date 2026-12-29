@@ -326,6 +326,8 @@ import RankCompetition.NR01.GaleTenFinish0
 import RankCompetition.NR01.GaleTenLPAll
 import RankCompetition.NR01.GaleTenFull39
 import RankCompetition.NR01.RegularThirtyNine
+import RankCompetition.NR01.SkewEquivalence
+import RankCompetition.NR01.SkewInvolution
 
 /-!
 Research results for the two problem statements. The exact target
