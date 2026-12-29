@@ -214,6 +214,7 @@ import RankCompetition.NR01.GaleTenFinish38
 import RankCompetition.NR01.GaleTenFinish39
 import RankCompetition.NR01.GaleTenFinish40
 import RankCompetition.NR01.CapWideAll
+import RankCompetition.TR05.JetSegre
 
 /-!
 Research results for the two problem statements. The exact target

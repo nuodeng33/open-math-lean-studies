@@ -437,6 +437,10 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan39.complete
 #print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan40.complete
 #print axioms RankCompetition.NR01.Odd.Ten.Verify.covered42
+#print axioms RankCompetition.TR05.Jet.recover_limit
+#print axioms RankCompetition.TR05.Jet.clustered
+#print axioms RankCompetition.TR05.Jet.contact_dimension
+#print axioms RankCompetition.TR05.Jet.segre_contact
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -2900,7 +2904,26 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Ten.Verify.band100,
     ``RankCompetition.NR01.Odd.Ten.Verify.band110,
     ``RankCompetition.NR01.Odd.Ten.Verify.band120,
-    ``RankCompetition.NR01.Odd.Ten.Verify.band130])]
+    ``RankCompetition.NR01.Odd.Ten.Verify.band130]),
+  (``RankCompetition.TR05.Jet.recover_limit, [
+    ``RankCompetition.TR05.Jet.stable,
+    ``RankCompetition.TR05.Jet.recover_sample,
+    ``RankCompetition.TR05.Jet.cancel,
+    ``RankCompetition.TR05.Jet.along,
+    ``RankCompetition.TR05.Jet.weight_power]),
+  (``RankCompetition.TR05.Jet.clustered, [
+    ``RankCompetition.TR05.Jet.recover_limit,
+    ``RankCompetition.TR05.Jet.robust_minor,
+    ``RankCompetition.TR05.Confluence.persistent,
+    ``RankCompetition.TR05.Group.general_injective]),
+  (``RankCompetition.TR05.Jet.contact_dimension, [
+    ``RankCompetition.TR05.Jet.clustered,
+    ``RankCompetition.TR05.Jet.contact_bound]),
+  (``RankCompetition.TR05.Jet.segre_contact, [
+    ``RankCompetition.TR05.Jet.contact_dimension,
+    ``RankCompetition.TR05.Jet.reindex,
+    ``RankCompetition.TR05.Pair.Block.unrestricted_tangents,
+    ``RankCompetition.TR05.Confluence.tangent_poly])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
