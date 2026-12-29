@@ -517,6 +517,40 @@ open Lean
 #print axioms LogRank.Relay.stable
 #print axioms LogRank.Relay.examples
 
+#print axioms LogRank.Polar.fifteen
+#print axioms LogRank.Polar.adaptive
+#print axioms LogRank.Polar.local_bound
+#print axioms LogRank.Subtable.full
+#print axioms LogRank.Subtable.few_fails
+#print axioms LogRank.Subtable.hard
+#print axioms LogRank.Subtable.compact
+#print axioms LogRank.Subtable.claim_iff_one_length
+#print axioms LogRank.Polar.shifts
+
+#print axioms LogRank.Evasive.total
+#print axioms LogRank.Evasive.maximal
+#print axioms LogRank.Evasive.list_of_failure
+#print axioms LogRank.Evasive.claim_iff_one_bit
+#print axioms LogRank.Evasive.witness
+#print axioms LogRank.Evasive.restriction
+#print axioms LogRank.Evasive.claim_iff_crowded
+#print axioms LogRank.Evasive.claim_iff_observed
+#print axioms LogRank.Evasive.claim_iff_either
+
+#print axioms LogRank.Resilient.rate
+#print axioms LogRank.Resilient.maximum
+#print axioms LogRank.Resilient.general
+#print axioms LogRank.Resilient.robust_witness
+#print axioms LogRank.Resilient.fractional
+#print axioms LogRank.Resilient.persistent
+#print axioms LogRank.Resilient.claim_iff_saving
+
+#print axioms LogRank.Condense.trim
+#print axioms LogRank.Condense.extend
+#print axioms LogRank.Condense.rare
+#print axioms LogRank.Condense.robust
+#print axioms LogRank.Condense.third
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -4699,10 +4733,311 @@ private def checkList20 : List (Name × List Name) := [
     ``LogRank.BlockLift.expensive_intact,
     ``LogRank.BlockLift.twist_independent,
     ``LogRank.BlockLift.independent_card,
-    ``LogRank.BlockLift.twist_on_diag])]
+    ``LogRank.BlockLift.twist_on_diag]),
+  (``LogRank.Polar.fifteen, [
+    ``LogRank.Polar.fifteen_aux,
+    ``LogRank.Polar.Frequent.rank,
+    ``LogRank.Polar.corner,
+    ``LogRank.Polar.basis,
+    ``LogRank.code_columns,
+    ``LogRank.rank_cross,
+    ``LogRank.Polar.Frequent.protocol,
+    ``LogRank.Polar.Frequent.amplify,
+    ``LogRank.Polar.Frequent.double,
+    ``LogRank.Polar.Frequent.square,
+    ``LogRank.Polar.glue,
+    ``LogRank.row_card,
+    ``LogRank.column_card]),
+  (``LogRank.Polar.adaptive, [
+    ``LogRank.Polar.log_bound,
+    ``LogRank.Polar.Adaptive.rank,
+    ``LogRank.Polar.fifteen,
+    ``LogRank.Polar.balance,
+    ``LogRank.Polar.level,
+    ``LogRank.Polar.Adaptive.rise,
+    ``LogRank.Polar.Adaptive.step,
+    ``LogRank.Polar.lead,
+    ``LogRank.Polar.extra,
+    ``LogRank.Polar.chain,
+    ``LogRank.Polar.first,
+    ``LogRank.Polar.second,
+    ``LogRank.Polar.third,
+    ``LogRank.Polar.branch,
+    ``LogRank.Polar.odds]),
+  (``LogRank.Polar.local_bound, [
+    ``LogRank.Polar.Local.adapt,
+    ``LogRank.Relay.on_image,
+    ``LogRank.Polar.adaptive]),
+  (``LogRank.Subtable.full, [
+    ``LogRank.Subtable.extend,
+    ``LogRank.Subtable.constant,
+    ``LogRank.Subtable.combine,
+    ``LogRank.Subtable.Extends.swap,
+    ``LogRank.Subtable.determined,
+    ``LogRank.Subtable.mask_rank,
+    ``LogRank.Subtable.applied,
+    ``LogRank.Subtable.encode,
+    ``LogRank.Scores.column_read,
+    ``LogRank.Polar.glue]),
+  (``LogRank.Subtable.few_fails, [
+    ``LogRank.Subtable.rare,
+    ``LogRank.Subtable.needed,
+    ``LogRank.Subtable.fixed,
+    ``LogRank.Subtable.restrict_pos,
+    ``LogRank.Subtable.count_pool,
+    ``LogRank.Subtable.depends,
+    ``LogRank.Subtable.room,
+    ``LogRank.Subtable.width_log,
+    ``LogRank.Subtable.at_most]),
+  (``LogRank.Subtable.hard, [
+    ``LogRank.Subtable.missing,
+    ``LogRank.Subtable.Major.frequent,
+    ``LogRank.Subtable.sampled,
+    ``LogRank.Subtable.full,
+    ``LogRank.Subtable.few_fails,
+    ``LogRank.Subtable.safe,
+    ``LogRank.Polar.fifteen]),
+  (``LogRank.Subtable.compact, [
+    ``LogRank.Subtable.hard,
+    ``LogRank.Subtable.Hard.witness,
+    ``LogRank.Subtable.Hard.small,
+    ``LogRank.Subtable.Hard.one,
+    ``LogRank.Subtable.outside,
+    ``LogRank.Subtable.keep,
+    ``LogRank.Subtable.monotone,
+    ``LogRank.Polar.corner,
+    ``LogRank.Subtable.width_exp,
+    ``LogRank.computes_rank_succ]),
+  (``LogRank.Subtable.claim_iff_one_length, [
+    ``LogRank.claim_iff_polyCost,
+    ``LogRank.Subtable.transfer,
+    ``LogRank.Subtable.fits,
+    ``LogRank.Subtable.Witness.square,
+    ``LogRank.Subtable.replicate,
+    ``LogRank.Subtable.keep,
+    ``LogRank.Subtable.hard,
+    ``LogRank.Polar.fifteen]),
+  (``LogRank.Polar.shifts, [
+    ``LogRank.Polar.sparse_price,
+    ``LogRank.Polar.of_typical,
+    ``LogRank.Polar.fifteen,
+    ``LogRank.Relay.sparse_typical,
+    ``LogRank.Relay.copies,
+    ``LogRank.Relay.endpoint,
+    ``LogRank.Relay.cost_visible,
+    ``LogRank.Periods.visible_protocol,
+    ``LogRank.Periods.seen_iff,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Evasive.total, [
+    ``LogRank.Evasive.leaves,
+    ``LogRank.Evasive.constant,
+    ``LogRank.Evasive.join,
+    ``LogRank.Evasive.rows,
+    ``LogRank.Contexts.add_rank]),
+  (``LogRank.Evasive.maximal, [
+    ``LogRank.Evasive.full_rank,
+    ``LogRank.Evasive.high,
+    ``LogRank.Evasive.prefix_area,
+    ``LogRank.Evasive.total,
+    ``LogRank.Evasive.rank_twice,
+    ``LogRank.Evasive.rectangle,
+    ``LogRank.Evasive.dimensions,
+    ``LogRank.Evasive.cross,
+    ``LogRank.Evasive.Spread.large,
+    ``LogRank.rank_cross]),
+  (``LogRank.Evasive.list_of_failure, [
+    ``LogRank.Evasive.Spread.fill,
+    ``LogRank.Evasive.Spread.gain,
+    ``LogRank.Evasive.map_list,
+    ``LogRank.Evasive.dense_strip,
+    ``LogRank.Evasive.sample_price,
+    ``LogRank.Evasive.failure,
+    ``LogRank.Sample.fix_code,
+    ``LogRank.Sample.leave,
+    ``LogRank.Sample.frequent_drop,
+    ``LogRank.Sample.learned_drop,
+    ``LogRank.code_columns]),
+  (``LogRank.Evasive.claim_iff_one_bit, [
+    ``LogRank.claim_iff_polyCost,
+    ``LogRank.Evasive.one_of_claim,
+    ``LogRank.Evasive.claim_of_one,
+    ``LogRank.Evasive.scale,
+    ``LogRank.Sparse.fractional_protocol,
+    ``LogRank.Evasive.below,
+    ``LogRank.Evasive.extract,
+    ``LogRank.Evasive.force,
+    ``LogRank.Evasive.maximal,
+    ``LogRank.Evasive.Spread.injective,
+    ``LogRank.Evasive.list_of_failure]),
+  (``LogRank.Evasive.witness, [
+    ``LogRank.Evasive.Avoid.bound,
+    ``LogRank.Evasive.big,
+    ``LogRank.Evasive.minor,
+    ``LogRank.Evasive.columns,
+    ``LogRank.Evasive.bounded,
+    ``LogRank.Evasive.recurse,
+    ``LogRank.Evasive.descend,
+    ``LogRank.Evasive.Avoid.strips,
+    ``LogRank.Evasive.Avoid.reduce,
+    ``LogRank.Evasive.force,
+    ``LogRank.Evasive.Spread.injective,
+    ``LogRank.Evasive.upper,
+    ``LogRank.Evasive.maximal,
+    ``LogRank.reduced_computes,
+    ``LogRank.Extracts.compute]),
+  (``LogRank.Evasive.restriction, [
+    ``LogRank.Evasive.packed,
+    ``LogRank.Evasive.joint,
+    ``LogRank.Evasive.both,
+    ``LogRank.Evasive.inherit_rows,
+    ``LogRank.Evasive.maximal,
+    ``LogRank.Evasive.panels,
+    ``LogRank.Evasive.too_short,
+    ``LogRank.Evasive.unused,
+    ``LogRank.Panels.Family.split,
+    ``LogRank.Evasive.gap,
+    ``LogRank.MenuObservation.gap,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``StructureCompetition.exists_max_infDist_globalClosure]),
+  (``LogRank.Evasive.claim_iff_crowded, [
+    ``LogRank.Evasive.observed,
+    ``LogRank.Evasive.claim_of_crowded,
+    ``LogRank.Evasive.restricted_step,
+    ``LogRank.Evasive.packed,
+    ``LogRank.Evasive.SmallGap.excludes,
+    ``LogRank.Sparse.fractional_protocol]),
+  (``LogRank.Evasive.claim_iff_observed, [
+    ``LogRank.Evasive.observed,
+    ``LogRank.Evasive.smallGap_of_cover,
+    ``LogRank.Periods.faithful_menu,
+    ``LogRank.Evasive.SmallGap.excludes,
+    ``LogRank.Evasive.claim_of_crowded,
+    ``LogRank.MenuObservation.encode,
+    ``LogRank.MenuObservation.gap,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``StructureCompetition.exists_max_infDist_globalClosure]),
+  (``LogRank.Evasive.claim_iff_either, [
+    ``LogRank.Evasive.maximal,
+    ``LogRank.Evasive.SmallGap.excludes,
+    ``LogRank.Evasive.claim_of_crowded,
+    ``LogRank.Evasive.gap,
+    ``LogRank.Evasive.panels,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``StructureCompetition.exists_max_infDist_globalClosure]),
+  (``LogRank.Resilient.rate, [
+    ``LogRank.Resilient.pivot,
+    ``LogRank.Resilient.lower,
+    ``LogRank.Resilient.surviving,
+    ``LogRank.Resilient.shape,
+    ``LogRank.Resilient.remains,
+    ``LogRank.Resilient.test,
+    ``LogRank.Resilient.charge,
+    ``LogRank.Resilient.Error.cuts,
+    ``LogRank.Evasive.rank_twice,
+    ``LogRank.Evasive.total,
+    ``LogRank.rank_cross])]
+
+private def checkList21 : List (Name × List Name) := [
+  (``LogRank.Resilient.maximum, [
+    ``LogRank.Resilient.full,
+    ``LogRank.Resilient.rate,
+    ``LogRank.computes_column_count,
+    ``LogRank.computes_row_count]),
+  (``LogRank.Resilient.general, [
+    ``LogRank.Resilient.ample,
+    ``LogRank.Resilient.independent,
+    ``LogRank.Evasive.minor,
+    ``LogRank.Resilient.hit,
+    ``LogRank.Resilient.levels,
+    ``LogRank.Resilient.walk,
+    ``LogRank.Resilient.turn,
+    ``LogRank.Resilient.missing_direction,
+    ``LogRank.Evasive.packed,
+    ``LogRank.Resilient.Present.lift,
+    ``LogRank.Resilient.Present.swap]),
+  (``LogRank.Resilient.robust_witness, [
+    ``LogRank.Resilient.general,
+    ``LogRank.Resilient.heavy,
+    ``LogRank.Resilient.rate,
+    ``LogRank.Evasive.joint,
+    ``LogRank.Evasive.panels,
+    ``LogRank.Evasive.maximal,
+    ``LogRank.Evasive.gap,
+    ``LogRank.MenuObservation.gap,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``StructureCompetition.exists_max_infDist_globalClosure]),
+  (``LogRank.Resilient.fractional, [
+    ``LogRank.Resilient.weighted,
+    ``LogRank.Resilient.touches,
+    ``LogRank.Resilient.narrow,
+    ``LogRank.Resilient.matching,
+    ``LogRank.Resilient.more,
+    ``LogRank.Resilient.Narrow.both_colors,
+    ``LogRank.Resilient.test]),
+  (``LogRank.Resilient.persistent, [
+    ``LogRank.Resilient.expensive,
+    ``LogRank.Resilient.fractional,
+    ``LogRank.Panels.of_cover,
+    ``LogRank.MenuObservation.gap,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``StructureCompetition.exists_max_infDist_globalClosure]),
+  (``LogRank.Resilient.claim_iff_saving, [
+    ``LogRank.Evasive.one_of_claim,
+    ``LogRank.Evasive.claim_of_crowded,
+    ``LogRank.Resilient.heavy,
+    ``LogRank.Resilient.rate]),
+  (``LogRank.Condense.trim, [
+    ``LogRank.Condense.record,
+    ``LogRank.Condense.meet,
+    ``LogRank.Condense.bound,
+    ``LogRank.Subtable.encode,
+    ``LogRank.code_columns,
+    ``LogRank.color_rank_le]),
+  (``LogRank.Condense.extend, [
+    ``LogRank.Condense.constant,
+    ``LogRank.Condense.refine_box,
+    ``LogRank.Condense.trim,
+    ``LogRank.Condense.row_split,
+    ``LogRank.Condense.column_split,
+    ``LogRank.Polar.glue,
+    ``LogRank.Polar.transpose,
+    ``LogRank.Computes.rank_le]),
+  (``LogRank.Condense.rare, [
+    ``LogRank.Condense.count,
+    ``LogRank.Condense.choices_le,
+    ``LogRank.Condense.inspect,
+    ``LogRank.Condense.supports,
+    ``LogRank.Condense.own,
+    ``LogRank.Condense.congr_window,
+    ``LogRank.Subtable.rare,
+    ``LogRank.Subtable.needed]),
+  (``LogRank.Condense.robust, [
+    ``LogRank.Condense.resist,
+    ``LogRank.Condense.refuses,
+    ``LogRank.Evasive.minor,
+    ``LogRank.Subtable.missing,
+    ``LogRank.Polar.fifteen,
+    ``LogRank.Condense.budget,
+    ``LogRank.Condense.price,
+    ``LogRank.Condense.cost_le,
+    ``LogRank.Condense.typical,
+    ``LogRank.Condense.root,
+    ``LogRank.Condense.extend,
+    ``LogRank.Condense.rare]),
+  (``LogRank.Condense.third, [
+    ``LogRank.Condense.linear,
+    ``LogRank.Condense.dimensions,
+    ``LogRank.Condense.fixed_size,
+    ``LogRank.Condense.Robust.square,
+    ``LogRank.Condense.pad,
+    ``LogRank.Condense.Robust.choose,
+    ``LogRank.Condense.robust,
+    ``LogRank.Computes.pullInputs,
+    ``LogRank.Subtable.outside,
+    ``LogRank.Polar.glue])]
 
 private def expected : List (Name × List Name) :=
-  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20].flatten
+  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21].flatten
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

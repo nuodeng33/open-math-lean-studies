@@ -83,3 +83,7 @@ public import LogRank.PeriodCriterion
 public import LogRank.BoardFamily
 public import LogRank.SliceFamily
 public import LogRank.RelayExamples
+public import LogRank.PolarShifts
+public import LogRank.EvasiveJoint
+public import LogRank.ResilientSaving
+public import LogRank.CondenseLinear

@@ -34,6 +34,93 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Logarithmic additive loss at a linear input length
+
+For the same deterministic model, write $D=D(f)$ and $H(n)=1+\lfloor\log_2 n\rfloor$ for $n\ge1$. [Condense.linear](Lean/LogRank/CondenseLinear.lean) proves that for **every** positive $n$ with $3n<D$ there is a submatrix $G$ on $2^n$ distinct original row indices and $2^n$ distinct original column indices such that
+$$
+   n+1-D(G) \le 2H(n)+10 .
+$$
+For $D\ge4$, [Condense.third](Lean/LogRank/CondenseLinear.lean) takes $n=\lfloor(D-1)/3\rfloor$. Thus the additive loss from the **maximum on the selected square** is logarithmic at a fixed linear scale. The guarantee may be vacuous for small $n$. The separate square-root result below has zero loss.
+
+[Hrubeš](https://doi.org/10.4230/LIPIcs.CCC.2024.13) and [Mackenzie](https://arxiv.org/abs/2609.28691) study hardness under restriction. Mackenzie's Theorem 1.1 gives a fixed relative error at a linear input length depending on that error. The bound here makes the relative error tend to zero while keeping the input length at a third of the cost up to rounding. The question in §7 about **exact** maximum depth at a linear scale remains open in this project. No priority claim is made.
+
+**Sampling version.** Put $m=2^n$. If $c+2H(n)+10\le n$ and $D>c+2\min(c,L(r))$, [Condense.robust](Lean/LogRank/CondenseTypical.lean) finds a nonempty restriction of rank at most $2^{c+1}$. Under independent uniform sampling of $m$ rows and $m$ columns there with replacement, the fraction of list pairs with cost at most $c$ is strictly below $2^{-\lfloor m/32\rfloor}$. The exception is joint here. [Condense.pad](Lean/LogRank/CondenseOriginal.lean) enlarges the sampled images to distinct original positions when both original alphabets contain at least $m$ labels.
+
+**Why the count is smaller.** At a vertex with parent rectangle $R\times C$ and sample $S\times T$, select bases of the sampled rows against **all of $C$** and of the sampled columns against **all of $R$**. [Condense.meet](Lean/LogRank/CondenseBasis.lean) shows that after retaining all labels represented by these spans, the rank at their intersection is at most the sampled rank. For internal vertices it is bounded by two to the remaining depth. For leaves apply the same operation to the opposite-color indicator, whose sampled rank is zero. [Condense.extend](Lean/LogRank/CondenseTree.lean) recombines the two child rectangles using one bit from the corresponding speaker.
+
+Consequently a tree of depth $c$ starting at rank $d$ needs at most $B=2(d+1)+6c\,2^c$ recorded positions, with $d$ charged only at the root. [Counting](Lean/LogRank/CondenseCount.lean) gives at most $2^{(H(m)+2)B}$ possible rules. A rule reads a [fixed set of positions](Lean/LogRank/CondenseSupport.lean) in the paired word and applies to any values of those letters. [A volume bound](Lean/LogRank/CondenseRoot.lean) makes every successful rule retain at least fifteen sixteenths on both sides outside the exceptional set. The [resistant restriction](Lean/LogRank/CondenseRefuse.lean) excludes this outcome by the protocol estimate below, or by taking a full minor if the original rank is large.
+
+### Stability under restrictions and changes of the table
+
+[Resilient.robust_witness](Lean/LogRank/ResilientHeavy.lean) strengthens the extraction below. Given $2\le q\le2^n$ and
+$$
+     D(f)>88n(n+1)+q,
+$$
+one can select a single original square $F$ of side $2^n$. Its rank $s$ is at least $q$. It satisfies all the simultaneous conclusions of [Evasive.Joint](Lean/LogRank/EvasiveJoint.lean) with rank parameter $s$. The use of $s$ here matters since $s$ may be smaller than the original rank.
+
+Take **any** rectangle in $F$ with both side lengths at least $s$ and shorter length $N$. Replace its entries by an arbitrary Boolean table $G$ such that the real rank of the difference is at most $\lfloor s/16\rfloor$. Then $2^{D(G)}>N$. If $N=2^j$, [the cost is exactly $j+1$](Lean/LogRank/ResilientExact.lean), even if the longer side is larger. The change is allowed to be dense.
+
+This gives [another equivalent statement](Lean/LogRank/ResilientSaving.lean) of log-rank. With the same length and exact host rank quantifiers as the one-bit test below, one may choose **one** rectangle of side lengths at least the host rank $r$, choose **one** Boolean replacement within difference rank $\lfloor r/16\rfloor$, and achieve $2^{D(G)}\le N$. None of these choices has to be uniform across hosts. The universal existence assertion is still missing.
+
+The [general extraction](Lean/LogRank/ResilientGeneral.lean) uses any integer $g\ge2$ in place of 8. The sufficient threshold is $gn(n+1)(g+3)+q$. In both orientations every list of $t$ distinct positions, $1\le t\le s$, has rank greater than $(1-1/g)t$. For $g\ge8$ and changes of rank $d$ with $2gd\le s$, [Resilient.rate](Lean/LogRank/ResilientRate.lean) gives $g\,2^{D(G)}>2(g-4)N$ for $N\ge s$. The proof counts the two speakers separately on [one path](Lean/LogRank/ResilientPath.lean). The estimate concerns depth, without a claim about the actual number of leaves.
+
+**Fractional covers and observed menus.** For $g=8$, fix any color in such a Boolean replacement. Give nonnegative real weights, summing to $W_0$, to finitely many rectangles so that the weight covering each cell of that color is at least one. The rectangles can contain both colors. If their local ranks are at most $k\ge1$ and $4(d+k)\le3s$, [Resilient.fractional](Lean/LogRank/ResilientFraction.lean) gives
+$$
+ N \le (W_0+1)B,\qquad B=\left\lfloor\frac{4(s+d+k)-1}{7}\right\rfloor .
+$$
+Each rectangle has a side of size at most $B$. A [matching of the specified color](Lean/LogRank/ResilientMatching.lean) has at least $N-B$ edges, and [each rectangle meets at most $B$ of them](Lean/LogRank/ResilientWeight.lean). With $k=1$, $16d\le s$ and $(t+1)B<N$, [Resilient.persistent](Lean/LogRank/ResilientFraction.lean) gives the exact and observed competition gaps below at every such positive menu budget $t$. The observation error is independent of the rank of the change.
+
+### Maximum communication on an actual square
+
+Let $D$ be deterministic cost with both parties learning the answer, $r$ the real zero-one rank, and $H(r)=1+L(r)$. The following statements use the protocol in [Protocol.lean](Lean/LogRank/Protocol.lean).
+
+**Unconditional extraction.** [Evasive.witness](Lean/LogRank/EvasiveWitness.lean) proves that for **each** integer $n\ge1$ satisfying
+$$
+  88n(n+1)+2 < D(f),
+$$
+there are $2^n$ distinct original row indices and $2^n$ distinct original column indices on which the restricted table has cost **exactly $n+1$**. This is the maximum allowed by sending an input and the answer. This statement does not guarantee that the square preserves the original rank. If the rank is at least $2^n$, [a nonsingular minor](Lean/LogRank/EvasiveMinor.lean) already suffices.
+
+**Comparison with prior work.** [Hrubeš, CCC 2024, Propositions 10–11 and Remark 12](https://doi.org/10.4230/LIPIcs.CCC.2024.13) discusses the distinction between high and maximal cost on a smaller square. [Mackenzie, Theorem 1.1 and §7](https://arxiv.org/abs/2609.28691) gives a linear input-length scale for fixed relative error and asks about exact maximal cost at a linear scale. The result here gives exact maximal cost at a square-root scale. It leaves the linear-scale question open and does not assert maximum one-partition number.
+
+**One-bit criterion.** [Evasive.claim_iff_one_bit](Lean/LogRank/EvasiveOne.lean) proves that the original real-exponent conjecture is equivalent to this statement.
+
+> There are uniform natural constants $A,p$ such that for each $r\ge2$ one can choose a single integer $n\le A H(r)^p$, with $2^n\ge r$, for which **every** $2^n$ by $2^n$ Boolean matrix of rank **exactly** $r$ has cost at most $n$.
+
+The length is chosen before the table. Saving the one bit for every table at that length remains unproved. If such lengths through rank $R$ are bounded by $b$, [Evasive.scale](Lean/LogRank/EvasiveStep.lean) bounds every table of rank at most $R$ by $8H(R)(10(b+1)+H(R))+2$ bits.
+
+**Two other equivalent tests** use the same quantifiers on $A,p,r,n$ and the square. Each replacement below suffices by itself.
+
+* [Evasive.claim_iff_crowded](Lean/LogRank/EvasiveBook.lean). In every such square some $1\le t\le r$ distinct positions on one side span dimension at most $7t/8$, tested against the entire opposite side.
+* [Evasive.claim_iff_observed](Lean/LogRank/EvasiveBook.lean). In every such square there is a color, a positive menu budget $k$ with $(k+1)r\le 2^n$, and a [valid observation](Lean/LogRank/MenuStable.lean) with $W(k)-W_\infty<1-4\delta$. The observation includes a nonempty finite collection of strategies and allows errors on both the target and strategy sides. [Evasive.claim_iff_either](Lean/LogRank/EvasiveBook.lean) allows the choice between this test and saving one bit to depend on the individual matrix.
+
+**Proof and common witness.** Failure of hereditary strip extraction on both sides at rank threshold $\lfloor7r/8\rfloor$ and retained fraction $2^{-10(n+1)}$ gives [one square](Lean/LogRank/EvasiveJoint.lean) with the same rank $r$ as the current table, maximum depth, and all the following properties at once.
+
+1. Each choice of $t\le r$ distinct positions on either side retains rank greater than $7t/8$ for $t>0$. The [sampling argument](Lean/LogRank/EvasiveSample.lean) counts deficient lists, fixes their positions and invokes [sample rank recovery](Lean/LogRank/SampleRank.lean). A [single linear map](Lean/LogRank/EvasiveExtend.lean) recovers every old sublist after replacing a redundant label by an independent one. Repeating this step yields full rank. The case $t=2$ guarantees distinct labels.
+2. For either color, a cover of its cells by $k$ rectangles, each of rank at most $r/2$ on its **entire** rectangle, requires $(k+1)r>2^n$. Rectangles may overlap and contain both colors. [Evasive.panels](Lean/LogRank/EvasivePanels.lean) uses the one-sided dimension bounds to remove small projections.
+3. For either color and every positive $k$ with $(k+1)r\le2^n$, exact rectangle menus have error at least one and adaptive error zero. Under every valid observation the errors obey $W(k)\ge1-2\delta$ and $W(k)-W_\infty\ge1-4\delta$. The [proof](Lean/LogRank/EvasiveCompetition.lean) uses the closed-neighborhood criterion and the global-closure maximum of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through [MenuObservation.gap](Lean/LogRank/MenuStable.lean).
+
+To see maximal depth, put $s=2^{L(r)}$. A depth-$n$ protocol would give [a rectangle of area at least $2^ns$](Lean/LogRank/EvasivePath.lean) at which the remaining budget is $L(r)$ bits. The two color ranks together cost at most $s$ leaves. Yet [the rank on this rectangle](Lean/LogRank/EvasiveArea.lean) exceeds $s/2$. Its complementary color rank is at most one lower, which forces more than $s$ leaves since $s$ is even. [Internal descent](Lean/LogRank/EvasiveDescent.lean) uses only restrictions of the original table and converts absence of such a maximum-depth square into the unconditional cost bound above.
+
+### Hard restrictions and a saving at a single input length
+
+Write $H(t)=1+L(t)$, with $L(0)=0$. All costs use binary trees with a bit at each leaf as the output. No distribution or prior restriction on the number of input labels is assumed.
+
+* [Subtable.compact](Lean/LogRank/SubtableWidth.lean) gives an **actual submatrix** of every table $f$ of real bit rank $r$ and cost $D$. It has the **same rank**, at most $2^{D+11}$ rows and at most $2^{D+11}$ columns. Its cost is at least $D-2L(r)$. The proof [adjoins a full-rank minor](Lean/LogRank/SubtableKeep.lean) to two sampled images.
+* [Subtable.hard](Lean/LogRank/SubtableHard.lean) gives a stronger sampling statement with a different rank guarantee. Put $m=256(r+1)(c+H(r)+1)2^c$. If $D>c+2\min(c,L(r))$, some nonempty restriction $U\times V$ has a set of exceptional words in $U^m$ and a separate set in $V^m$, each of fraction strictly less than $2^{-\lfloor m/32\rfloor}$. **Every** pair of nonexceptional words gives a table of depth greater than $c$. Sampling uses positions with replacement. This table has rank at most $r$. A rank cap can be used in place of $r$ in the sample size.
+* [Subtable.claim_iff_one_length](Lean/LogRank/SubtableCriterion.lean) proves an equivalence. For each rank $r$ it suffices to find **one** nonnegative $c\le A H(r)^p$, for uniform $A,p$, with the following property. Put $h=H(r)+H(c+H(r)+1)+9$ and $n=c+h$. On the single square of side $2^n$, every Boolean table of rank **exactly** $r$ admits a saving of $h$ bits over the length $n$ of one input. In symbols $D+h\le n$. The missing uniform saving is an open step. [Subtable.transfer](Lean/LogRank/SubtableSquare.lean) then bounds cost by $c+2\min(c,L(r))$ for all input sizes at that rank.
+
+Here is the local protocol estimate behind the sampling result. On each nonempty restriction, one can choose a further nonempty rectangle and a depth-$c$ protocol for it. Both the protocol and the two retained fractions may change with the restriction. If the fractions sum to at least $1+u$, where $2^{-n}\le u\le1$, [Polar.local_bound](Lean/LogRank/PolarRestriction.lean) proves
+$$
+ D\le \min\{c+2L(r)+18n+22,\quad 3c+20n+22\}.
+$$
+The [rank estimate](Lean/LogRank/PolarAdaptive.lean) $ur\le 2^c$ uses two bases on the **same** minor. If both fractions are at least $15/16$, [Polar.fifteen](Lean/LogRank/PolarFull.lean) gives $D\le c+2\min(c,L(r))$ directly.
+
+[One message](Lean/LogRank/PolarCore.lean) joins the column sets of two protocols while intersecting their row sets, or conversely. [A chain of at most three additional rectangles](Lean/LogRank/PolarChain.lean) on changing restrictions increases the surplus to at least $u+u(1-u)/8$ at three extra bits. [Iteration](Lean/LogRank/PolarRepeat.lean) and [balancing](Lean/LogRank/PolarBalance.lean) give the two large fractions. [Two more bits](Lean/LogRank/PolarDouble.lean) square each common deficit up to a factor four. Eventually all [distinct profiles](Lean/LogRank/PolarComplete.lean) are present. Only one local protocol runs along a path.
+
+For sampling, [each leaf](Lean/LogRank/SubtableIndex.lean) needs at most $r+1$ sample positions per side to determine its two monochromatic closures. [Recursion](Lean/LogRank/SubtableTree.lean) extends both sides of the sampled protocol simultaneously. Per side, the possible rules inspect at most $(r+1)2^c$ letters each and their count is bounded by $2^{(2+(r+1)H(m))2^c}$. [Freezing those positions](Lean/LogRank/SubtableRisk.lean) bounds the fraction of words that a rule can cover with a small output set. The [exceptional sets](Lean/LogRank/SubtableRare.lean) account for every rule before the protocol is chosen.
+
+For the binary extensions in the next section [Polar.shifts](Lean/LogRank/PolarShifts.lean) sharpens the exceptional bound. If $r\le n$ and the extension has rank at most $2^n$, a fraction strictly below $2^{-n}$ of shifts can satisfy $D(f)>c_i+2\min(c_i,L(r))$, where $c_i$ is the deterministic price of the change. The endpoint protocol uses the one-color observation theorem and the closed-neighborhood cover from [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336).
+
 ### Public changes on polynomial and exponential enlargements
 
 For a Boolean table $f:X\times Y\to\{0,1\}$, let $r$ be its ordinary real 0/1 rank, $H(r)$ its binary length with $H(0)=1$, and $D(f)$ its deterministic cost. An extension of a test $F$ means any Boolean table $M$ with $M(l(x),e(y))=F(x,y)$ for some input maps. No linearity or injectivity is required. For a public column map $T_i$ write $N_i(a,z)=M(a,z)\oplus M(a,T_i z)$.
