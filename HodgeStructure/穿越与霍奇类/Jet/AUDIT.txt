@@ -1,0 +1,78 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+JetRows 25370c7781004c86efd0ad6f52dcaf40342842c64c3e38b4bab771e19861ff3e
+JetOrbit e740eaedf67803e0adb781173ad8a73da40344cbb1b787e0f2aa30c026fb883a
+JetUniform 6afa5ae87baed4876351ba99970363c5602044bd86957c7a98b5019d3fe82bc5
+JetSigns c09980a7aaea4ae23bd35331987459c33bc584dfdc06f0009342276fa72f67a6
+JetPolar c415d7d475c47f0416620c57dc5be40d4cce166fdb66cd5869c4533438cb1181
+JetResidue e3e2b03af3eb7b934fb84b53c1ed42d790c65a7dae4732a8f7d1e19e7012ba86
+JetAngle 959c00ac0b5d2247434c827f225f9c2ea28ba99d26fdf3861dc95ac0c01b6388
+JetPush 228a100c4e1b0dca5c92cea99c754fa23bb83fd0467a4c9027419a112581652e
+JetAudit 7020dcd1ac9d98ae7f5a0150a1b1032eaa066298fcbedc5b3c6798d7eec53619
+'JetChoices.rowSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.binaryStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.genuine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.oneTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.fullOnce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.central21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.onePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.pairExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.cannot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.slackSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.skipFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetChoices.oddTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 25 declarations
+Clean build PASS (local files)
+Inspector af693e99ab489c9a06bc54b0e7b3bdcc7dba6f40e2f701975b3413595fa47d7f
+JetChoices.central21 -> JetChoices.total
+JetChoices.central21 -> JetChoices.total -> JetChoices.telescope
+JetChoices.central21 -> JetChoices.full
+JetChoices.central21 -> JetChoices.full -> JetChoices.transfer
+JetChoices.central21 -> JetChoices.full -> JetChoices.transfer -> JetChoices.actual
+JetChoices.central21 -> JetChoices.full -> JetChoices.transfer -> JetChoices.actual -> JetChoices.binaryStep
+JetChoices.central21 -> JetChoices.full -> JetChoices.transfer -> JetChoices.actual -> JetChoices.binaryStep -> JetChoices.rowSum
+JetChoices.fullOnce -> JetChoices.oneTime
+JetChoices.fullOnce -> JetChoices.oneTime -> JetChoices.common
+JetChoices.fullOnce -> JetChoices.oneTime -> JetChoices.misses
+JetChoices.fullOnce -> JetChoices.oneTime -> JetChoices.misses -> JetChoices.genuine
+JetChoices.fullOnce -> JetChoices.oneTime -> JetChoices.misses -> JetChoices.genuine -> JetChoices.actual
+JetChoices.fullOnce -> JetChoices.oneTime -> JetChoices.misses -> JetChoices.genuine -> JetChoices.actual -> JetChoices.binaryStep
+JetChoices.polar -> JetChoices.onePower
+JetChoices.polar -> JetChoices.onePower -> JetChoices.rescale
+JetChoices.polar -> JetChoices.telescope
+JetChoices.polar -> JetChoices.onePower -> JetChoices.full -> JetChoices.transfer -> JetChoices.actual
+JetChoices.polar -> JetChoices.onePower -> JetChoices.full -> JetChoices.transfer -> JetChoices.actual -> JetChoices.binaryStep
+JetChoices.oddTable -> JetChoices.skipFirst
+JetChoices.oddTable -> JetChoices.skipFirst -> JetChoices.slackSum
+JetChoices.oddTable -> JetChoices.skipFirst -> JetChoices.cannot
+JetChoices.oddTable -> JetChoices.skipFirst -> JetChoices.cannot -> JetChoices.corners
+JetChoices.oddTable -> JetChoices.skipFirst -> JetChoices.cannot -> JetChoices.large
+JetChoices.oddTable -> JetChoices.skipFirst -> JetChoices.cannot -> JetChoices.large -> JetChoices.concentrated
+JetChoices.oddTable -> JetChoices.skipFirst -> JetChoices.cannot -> JetChoices.large -> JetChoices.concentrated -> JetChoices.pairExt
+JetChoices.oddTable -> JetChoices.total
+JetChoices.oddTable -> JetChoices.total -> JetChoices.telescope
+JetChoices.oddTable -> JetChoices.total -> JetChoices.full -> JetChoices.transfer
+JetChoices.oddTable -> JetChoices.total -> JetChoices.full -> JetChoices.transfer -> JetChoices.actual
+JetChoices.oddTable -> JetChoices.total -> JetChoices.full -> JetChoices.transfer -> JetChoices.actual -> JetChoices.binaryStep
+JetChoices.tight -> JetChoices.full
+JetChoices.tight -> JetChoices.full -> JetChoices.transfer -> JetChoices.actual
+JetChoices.tight -> JetChoices.telescope
+Proof term paths PASS: 33
+Local module replay PASS 9
+leanchecker --fresh JetAudit
+replaying JetAudit with --fresh
+Kernel replay PASS
