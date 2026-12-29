@@ -1,0 +1,97 @@
+import HalfBridge
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["HalfTest.", "LogRank.", "SupportChoice.", "StructureCompetition."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``HalfTest.bridge ``HalfTest.table
+  proofChain env ``HalfTest.bridge ``HalfTest.singleLower
+  proofChain env ``HalfTest.bridge ``HalfTest.twoExact
+  proofChain env ``HalfTest.bridge ``HalfTest.threeUpper
+  proofChain env ``HalfTest.bridge ``HalfTest.realCover
+  proofChain env ``HalfTest.bridge ``HalfTest.intact
+  proofChain env ``HalfTest.bridge ``HalfTest.readBound
+  proofChain env ``HalfTest.bridge ``HalfTest.shared
+  proofChain env ``HalfTest.bridge ``HalfTest.cells
+  proofChain env ``HalfTest.bridge ``HalfTest.projected
+  proofChain env ``HalfTest.bridge ``HalfTest.splitSix
+  proofChain env ``HalfTest.bridge ``HalfTest.functional
+  proofChain env ``HalfTest.bridge ``HalfTest.intrinsic
+  proofChain env ``HalfTest.bridge ``HalfTest.profile_eq
+  proofChain env ``HalfTest.bridge ``HalfTest.curve
+  proofChain env ``HalfTest.bridge ``HalfTest.getNormal
+  proofChain env ``HalfTest.bridge ``HalfTest.one
+  proofChain env ``HalfTest.bridge ``HalfTest.two
+  proofChain env ``HalfTest.bridge ``HalfTest.sixth
+  proofChain env ``HalfTest.bridge ``HalfTest.three
+  proofChain env ``HalfTest.bridge ``HalfTest.correctionA
+  proofChain env ``HalfTest.bridge ``HalfTest.correctionB
+  proofChain env ``HalfTest.bridge ``HalfTest.four
+  proofChain env ``HalfTest.bridge ``HalfTest.shift
+  proofChain env ``HalfTest.bridge ``HalfTest.sum_of_diff
+  proofChain env ``HalfTest.bridge ``HalfTest.midpoint
+  proofChain env ``HalfTest.bridge ``HalfTest.dot
+  proofChain env ``HalfTest.bridge ``HalfTest.point
+  proofChain env ``HalfTest.bridge ``HalfTest.distance
+  proofChain env ``HalfTest.sharp ``HalfTest.changed
+  proofChain env ``HalfTest.sharp ``HalfTest.projected
+  proofChain env ``HalfTest.sharp ``HalfTest.shared
+  proofChain env ``HalfTest.sharp ``HalfTest.cells
+  proofChain env ``HalfTest.sharp ``HalfTest.asStrategy
+  proofChain env ``HalfTest.sharp ``HalfTest.bitword
+  proofChain env ``HalfTest.sharp ``HalfTest.contraction
+  proofChain env ``HalfTest.sharp ``HalfTest.convertA
+  proofChain env ``HalfTest.sharp ``HalfTest.convertB
+  proofChain env ``HalfTest.decision ``HalfTest.adapt
+  proofChain env ``HalfTest.decision ``HalfTest.necessary
+  proofChain env ``HalfTest.decision ``HalfTest.recover
+  proofChain env ``HalfTest.decision ``HalfTest.blocker
+  proofChain env ``HalfTest.decision ``HalfTest.functional
+  proofChain env ``HalfTest.decision ``HalfTest.fusion
+  proofChain env ``HalfTest.decision ``HalfTest.splitSix
+  proofChain env ``HalfTest.decision ``HalfTest.distance
+  proofChain env ``HalfTest.atLevel ``HalfTest.profile_eq
+  proofChain env ``HalfTest.atLevel ``HalfTest.transfer
+  proofChain env ``HalfTest.atLevel ``HalfTest.bound
+  proofChain env ``HalfTest.atLevel ``HalfTest.approximation
+  proofChain env ``HalfTest.atLevel ``HalfTest.shared
+  proofChain env ``HalfTest.atLevel ``HalfTest.cells
+  proofChain env ``HalfTest.fullNineteen ``HalfTest.table
+  proofChain env ``HalfTest.fullNineteen ``HalfTest.changed
+  proofChain env ``HalfTest.fullNineteen ``HalfTest.shared
+  proofChain env ``HalfTest.fullNineteen ``HalfTest.singleLower
+  proofChain env ``HalfTest.fullNineteen ``HalfTest.threeUpper
+  proofChain env ``HalfTest.bridge ``SupportChoice.minimum
+  proofChain env ``HalfTest.bridge ``SupportChoice.robust_score
+  proofChain env ``HalfTest.bridge ``SupportChoice.stable_score
+  proofChain env ``HalfTest.bridge ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``HalfTest.bridge ``LogRank.RealMenu.targets_compact
+  proofChain env ``HalfTest.bridge ``LogRank.RealMenu.targets_nonempty
+  proofChain env ``HalfTest.bridge ``LogRank.RealMenu.row_target
+  proofChain env ``HalfTest.bridge ``LogRank.RealMenu.targets_cases
+  proofChain env ``HalfTest.bridge ``LogRank.freeMenu_nonneg
+  proofChain env ``HalfTest.bridge ``StructureCompetition.menuErr_le_iff
+  proofChain env ``HalfTest.bridge ``StructureCompetition.W_antitone
