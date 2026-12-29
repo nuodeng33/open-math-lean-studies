@@ -814,6 +814,22 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.split_rows
 #print axioms RankCompetition.TR05.Jet.split_quadratic
 #print axioms RankCompetition.TR05.Jet.first_layer
+#print axioms RankCompetition.TR05.Jet.Cluster.Packed.amount
+#print axioms RankCompetition.TR05.Jet.Cluster.Packed.Sheet.sound
+#print axioms RankCompetition.TR05.Jet.Cluster.Packed.edge_table
+#print axioms RankCompetition.TR05.Jet.Cluster.edge_mid_even
+#print axioms RankCompetition.TR05.Jet.Cluster.edge_mid_odd_rank
+#print axioms RankCompetition.TR05.Jet.Cluster.edge_all
+#print axioms RankCompetition.TR05.Jet.projective_frontier
+#print axioms RankCompetition.TR05.Jet.triangle_projective_three
+#print axioms RankCompetition.TR05.Jet.binary_edge
+#print axioms RankCompetition.TR05.Jet.Edge.options
+#print axioms RankCompetition.TR05.Jet.Edge.half_frame
+#print axioms RankCompetition.TR05.Jet.Edge.drop_fit
+#print axioms RankCompetition.TR05.Jet.Edge.paired_single
+#print axioms RankCompetition.TR05.Jet.Edge.strict_long
+#print axioms RankCompetition.TR05.Jet.strict_balance
+#print axioms RankCompetition.TR05.Jet.projective_axes
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -5011,7 +5027,103 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.Cluster.Split.cyclic,
     ``RankCompetition.TR05.Jet.Cluster.witness,
     ``RankCompetition.TR05.Pair.angular,
-    ``RankCompetition.TR05.Pair.infinite_of_test])]
+    ``RankCompetition.TR05.Pair.infinite_of_test]),
+  (``RankCompetition.TR05.Jet.Cluster.Packed.amount, [
+    ``RankCompetition.TR05.Jet.Cluster.Packed.shift,
+    ``RankCompetition.TR05.Jet.Cluster.Packed.get_succ,
+    ``RankCompetition.TR05.Jet.Cluster.Packed.split]),
+  (``RankCompetition.TR05.Jet.Cluster.Packed.Sheet.sound, [
+    ``RankCompetition.TR05.Jet.Cluster.Packed.amount,
+    ``RankCompetition.TR05.Jet.Cluster.Packed.Sheet.outgoing,
+    ``RankCompetition.TR05.Jet.Cluster.Packed.Sheet.incoming,
+    ``RankCompetition.TR05.Jet.Cluster.Batches.build]),
+  (``RankCompetition.TR05.Jet.Cluster.Packed.edge_table, [
+    ``RankCompetition.TR05.Jet.Cluster.Packed.check,
+    ``RankCompetition.TR05.Jet.Cluster.Packed.Sheet.sound,
+    ``RankCompetition.TR05.Jet.Cluster.Packed.segment6,
+    ``RankCompetition.TR05.Jet.Cluster.Packed.segment77]),
+  (``RankCompetition.TR05.Jet.Cluster.edge_mid_even, [
+    ``RankCompetition.TR05.Jet.Cluster.MidEven.digits,
+    ``RankCompetition.TR05.Jet.Cluster.MidEven.Range.pack2,
+    ``RankCompetition.TR05.Jet.Cluster.MidEven.Range.pack3,
+    ``RankCompetition.TR05.Jet.Cluster.MidEven.Range.pack4,
+    ``RankCompetition.TR05.Jet.Cluster.MidEven.Model.ready,
+    ``RankCompetition.TR05.Jet.Cluster.Batches.build]),
+  (``RankCompetition.TR05.Jet.Cluster.edge_mid_odd_rank, [
+    ``RankCompetition.TR05.Jet.Cluster.edge_mid_odd,
+    ``RankCompetition.TR05.Jet.Cluster.MidOdd.dense_ready,
+    ``RankCompetition.TR05.Jet.Cluster.MidOdd.Bounds.sparse_ready,
+    ``RankCompetition.TR05.Jet.Cluster.MidOdd.Fits.build,
+    ``RankCompetition.TR05.Jet.Cluster.Batches.build]),
+  (``RankCompetition.TR05.Jet.Cluster.edge_all, [
+    ``RankCompetition.TR05.Jet.Cluster.edge_mid_even,
+    ``RankCompetition.TR05.Jet.Cluster.edge_mid_odd_rank,
+    ``RankCompetition.TR05.Jet.Cluster.edge_wide,
+    ``RankCompetition.TR05.Jet.Cluster.Packed.edge_table]),
+  (``RankCompetition.TR05.Jet.projective_frontier, [
+    ``RankCompetition.TR05.Jet.Cluster.edge_all,
+    ``RankCompetition.TR05.Jet.of_clusters,
+    ``RankCompetition.TR05.Jet.short_five,
+    ``RankCompetition.TR05.Jet.Cluster.witness]),
+  (``RankCompetition.TR05.Jet.triangle_projective_three, [
+    ``RankCompetition.TR05.Jet.projective_frontier,
+    ``RankCompetition.TR05.Jet.triangle_three,
+    ``RankCompetition.TR05.Jet.Cluster.Packed.Sheet.sound,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.binary_edge, [
+    ``RankCompetition.TR05.Jet.BinaryEdge.ordinary,
+    ``RankCompetition.TR05.Jet.BinaryEdge.room,
+    ``RankCompetition.TR05.Jet.transpose_axis]),
+  (``RankCompetition.TR05.Jet.Edge.options, [
+    ``RankCompetition.TR05.Jet.Edge.spread,
+    ``RankCompetition.TR05.Jet.Edge.select,
+    ``RankCompetition.TR05.Jet.Edge.large,
+    ``RankCompetition.TR05.Jet.Edge.table,
+    ``RankCompetition.TR05.Jet.Edge.walk,
+    ``RankCompetition.TR05.Jet.Edge.grow_tall,
+    ``RankCompetition.TR05.Jet.Edge.regular,
+    ``RankCompetition.TR05.Jet.Edge.choose_range,
+    ``RankCompetition.TR05.Jet.Edge.small_lift,
+    ``RankCompetition.TR05.Jet.Edge.climb_from]),
+  (``RankCompetition.TR05.Jet.Edge.half_frame, [
+    ``RankCompetition.TR05.Jet.Edge.half,
+    ``RankCompetition.TR05.Jet.Edge.lane_half,
+    ``RankCompetition.TR05.Jet.Triangle.straight]),
+  (``RankCompetition.TR05.Jet.Edge.drop_fit, [
+    ``RankCompetition.TR05.Jet.Edge.half_frame,
+    ``RankCompetition.TR05.Jet.Edge.exception,
+    ``RankCompetition.TR05.Jet.Binomial.Mark3_6_8_9.result,
+    ``RankCompetition.TR05.Jet.Binomial.Mark3_8_10_12.result,
+    ``RankCompetition.TR05.Jet.Binomial.Mark3_10_12_15.result,
+    ``RankCompetition.TR05.Jet.Binomial.triple,
+    ``RankCompetition.TR05.Jet.Twin.grow]),
+  (``RankCompetition.TR05.Jet.Edge.paired_single, [
+    ``RankCompetition.TR05.Jet.MaxAxis.three_ordinary,
+    ``RankCompetition.TR05.Jet.transpose_axis]),
+  (``RankCompetition.TR05.Jet.Edge.strict_long, [
+    ``RankCompetition.TR05.Jet.Edge.options,
+    ``RankCompetition.TR05.Jet.Edge.drop_fit,
+    ``RankCompetition.TR05.Jet.Edge.paired_single,
+    ``RankCompetition.TR05.Jet.Twin.use_reach,
+    ``RankCompetition.TR05.Jet.of_square_bound,
+    ``RankCompetition.TR05.Jet.Twin.transpose_cost]),
+  (``RankCompetition.TR05.Jet.strict_balance, [
+    ``RankCompetition.TR05.Jet.below_half,
+    ``RankCompetition.TR05.Jet.Edge.ordered,
+    ``RankCompetition.TR05.Jet.Edge.strict_long,
+    ``RankCompetition.TR05.Jet.triangle_axes,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.projective_axes, [
+    ``RankCompetition.TR05.Jet.Edge.triangle,
+    ``RankCompetition.TR05.Jet.Edge.single_binary,
+    ``RankCompetition.TR05.Jet.binary_edge,
+    ``RankCompetition.TR05.Jet.projective_frontier,
+    ``RankCompetition.TR05.Jet.below_half,
+    ``RankCompetition.TR05.Jet.Cluster.Packed.edge_table,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

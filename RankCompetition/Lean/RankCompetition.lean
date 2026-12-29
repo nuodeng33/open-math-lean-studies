@@ -350,6 +350,7 @@ import RankCompetition.TR05.JetTerminalNetIntervals
 import RankCompetition.TR05.JetTerminalFlexAll
 import RankCompetition.TR05.JetClusterAll
 import RankCompetition.TR05.JetClusterSplitResult
+import RankCompetition.TR05.JetEdgeAxes
 
 /-!
 Research results for the two problem statements. The exact target
