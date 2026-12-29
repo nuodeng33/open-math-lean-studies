@@ -1,0 +1,117 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+LadderScalars 043983559f5b3ede214c95e88f105744fe264a91dd2052412fd2f2df88072305
+LadderForce 6317f3b1c443a52918dd9a29c4f4c0adb2ba0347fb866fbc6c1e48e65de8584a
+LadderTrace 94d87f0c6efe04343238cb8fea7750c5830ea7bbb9a1d81f993c37000516b8c7
+LadderOrders b0a68c7804e40224a1484aa6a5f4f99eb15473866a6f12d4e02f591d7b0d8039
+LadderData 20a5b458b2df475272e221e7da4eda163bc6be6f1d9b6cb6b11cec7c5a4467be
+LadderStep 1d7c07175fd20ce383707e0accf2593050b5c70cd245f391ca44228fbb8d4d08
+LadderFold d7f7ca8f7d1d056e8ccc8c89877c689a605b297b6893964cd0a9f28c1b1329c7
+LadderTable c89c941972b2bafbc2f7899c22ffe2edd6ac55096064c136ac21bb5ffa81beea
+LadderExample dd3bdf76633a468c18edaf58e5bfc7e55e28be144daf28d4d59ae8b50db2bd10
+LadderMoments b7e519666848906d88a212fedff529ce3e13f5bce99fd160f4edbe9a4af3fdc6
+LadderBoth c325aabe39acf7bf0a1562dfbb121af5ffbcdf2d2044e7f30038b4b2f0a98747
+LadderAudit a4ae9b273f7843cc30ce2fe42862aa100d41efb1af1d0895431df12576571f3f
+'SlopeOrders.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.nonzeroEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.twoSides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.allEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.positiveScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.powRight' does not depend on any axioms
+'SlopeOrders.squareShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.traceStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.traceNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.neqD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.noDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.stepBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.baseNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.gradientY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.gradientA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.gradientB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.gradientU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.foldRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.aStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.uStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.yStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.allSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.sampleNever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.exactSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.leftId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.rightId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.leftInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.rightInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.bothEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.strictGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeOrders.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 41 declarations
+Clean build PASS (local files)
+Inspector a2af3af6724321380de9fb60a9ca3758d538a45b8228954dc44be3b130a19480
+SlopeOrders.allEven -> SlopeOrders.balance
+SlopeOrders.allEven -> SlopeOrders.eliminate
+SlopeOrders.allEven -> SlopeOrders.cost
+SlopeOrders.allEven -> SlopeOrders.nonzeroEntry
+SlopeOrders.allEven -> SlopeOrders.twoSides
+SlopeOrders.allEven -> SlopeOrders.span
+SlopeOrders.squareShift -> SlopeOrders.powRight
+SlopeOrders.traceStep -> SlopeOrders.squareShift
+SlopeOrders.traceNonzero -> SlopeOrders.traceStep
+SlopeOrders.traceNonzero -> SlopeOrders.allEven
+SlopeOrders.traceNonzero -> SlopeOrders.traceStep -> SlopeOrders.squareShift -> SlopeOrders.powRight
+SlopeOrders.traceNonzero -> SlopeOrders.allEven -> SlopeOrders.cost
+SlopeOrders.traceNonzero -> SlopeOrders.allEven -> SlopeOrders.twoSides
+SlopeOrders.traceNonzero -> SlopeOrders.allEven -> SlopeOrders.span
+SlopeOrders.noDrop -> SlopeOrders.down
+SlopeOrders.stepBase -> SlopeOrders.neqD
+SlopeOrders.baseNonzero -> SlopeOrders.neqD
+SlopeOrders.gradientY -> SlopeOrders.stepBase
+SlopeOrders.gradientA -> SlopeOrders.stepBase
+SlopeOrders.gradientB -> SlopeOrders.gradientY
+SlopeOrders.gradientU -> SlopeOrders.gradientA
+SlopeOrders.gradientU -> SlopeOrders.gradientB
+SlopeOrders.combine -> SlopeOrders.next
+SlopeOrders.foldRows -> SlopeOrders.combine
+SlopeOrders.aStep -> SlopeOrders.gradientA
+SlopeOrders.aStep -> SlopeOrders.foldRows
+SlopeOrders.uStep -> SlopeOrders.gradientU
+SlopeOrders.uStep -> SlopeOrders.foldRows
+SlopeOrders.yStep -> SlopeOrders.gradientY
+SlopeOrders.yStep -> SlopeOrders.foldRows
+SlopeOrders.allSlots -> SlopeOrders.aStep
+SlopeOrders.allSlots -> SlopeOrders.uStep
+SlopeOrders.allSlots -> SlopeOrders.yStep
+SlopeOrders.sampleNever -> SlopeOrders.baseNonzero
+SlopeOrders.exactSample -> SlopeOrders.sample
+SlopeOrders.exactSample -> SlopeOrders.allSlots
+SlopeOrders.exactSample -> SlopeOrders.allSlots -> SlopeOrders.yStep -> SlopeOrders.gradientY
+SlopeOrders.exactSample -> SlopeOrders.allSlots -> SlopeOrders.aStep -> SlopeOrders.gradientA
+SlopeOrders.exactSample -> SlopeOrders.allSlots -> SlopeOrders.uStep -> SlopeOrders.gradientU -> SlopeOrders.gradientB
+SlopeOrders.exactSample -> SlopeOrders.allSlots -> SlopeOrders.uStep -> SlopeOrders.gradientU
+SlopeOrders.exactSample -> SlopeOrders.allSlots -> SlopeOrders.aStep -> SlopeOrders.foldRows
+SlopeOrders.exactSample -> SlopeOrders.allSlots -> SlopeOrders.aStep -> SlopeOrders.foldRows -> SlopeOrders.next
+SlopeOrders.leftInt -> SlopeOrders.leftId
+SlopeOrders.rightInt -> SlopeOrders.rightId
+SlopeOrders.bothEnds -> SlopeOrders.leftInt
+SlopeOrders.bothEnds -> SlopeOrders.rightInt
+SlopeOrders.strictGap -> SlopeOrders.minor
+SlopeOrders.strictGap -> SlopeOrders.positiveScale
+SlopeOrders.strictGap -> SlopeOrders.span
+SlopeOrders.observed -> SlopeOrders.bothEnds
+SlopeOrders.observed -> SlopeOrders.read
+SlopeOrders.observed -> SlopeOrders.bothEnds -> SlopeOrders.leftInt -> SlopeOrders.leftId
+SlopeOrders.observed -> SlopeOrders.bothEnds -> SlopeOrders.rightInt -> SlopeOrders.rightId
+Proof term paths PASS: 53
+Local module replay PASS 12
+leanchecker --fresh LadderAudit
+replaying LadderAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,82 @@
+import LadderBoth
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SlopeOrders."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SlopeOrders.allEven ``SlopeOrders.balance
+  proofChain env ``SlopeOrders.allEven ``SlopeOrders.eliminate
+  proofChain env ``SlopeOrders.allEven ``SlopeOrders.cost
+  proofChain env ``SlopeOrders.allEven ``SlopeOrders.nonzeroEntry
+  proofChain env ``SlopeOrders.allEven ``SlopeOrders.twoSides
+  proofChain env ``SlopeOrders.allEven ``SlopeOrders.span
+  proofChain env ``SlopeOrders.squareShift ``SlopeOrders.powRight
+  proofChain env ``SlopeOrders.traceStep ``SlopeOrders.squareShift
+  proofChain env ``SlopeOrders.traceNonzero ``SlopeOrders.traceStep
+  proofChain env ``SlopeOrders.traceNonzero ``SlopeOrders.allEven
+  proofChain env ``SlopeOrders.traceNonzero ``SlopeOrders.powRight
+  proofChain env ``SlopeOrders.traceNonzero ``SlopeOrders.cost
+  proofChain env ``SlopeOrders.traceNonzero ``SlopeOrders.twoSides
+  proofChain env ``SlopeOrders.traceNonzero ``SlopeOrders.span
+  proofChain env ``SlopeOrders.noDrop ``SlopeOrders.down
+  proofChain env ``SlopeOrders.stepBase ``SlopeOrders.neqD
+  proofChain env ``SlopeOrders.baseNonzero ``SlopeOrders.neqD
+  proofChain env ``SlopeOrders.gradientY ``SlopeOrders.stepBase
+  proofChain env ``SlopeOrders.gradientA ``SlopeOrders.stepBase
+  proofChain env ``SlopeOrders.gradientB ``SlopeOrders.gradientY
+  proofChain env ``SlopeOrders.gradientU ``SlopeOrders.gradientA
+  proofChain env ``SlopeOrders.gradientU ``SlopeOrders.gradientB
+  proofChain env ``SlopeOrders.combine ``SlopeOrders.next
+  proofChain env ``SlopeOrders.foldRows ``SlopeOrders.combine
+  proofChain env ``SlopeOrders.aStep ``SlopeOrders.gradientA
+  proofChain env ``SlopeOrders.aStep ``SlopeOrders.foldRows
+  proofChain env ``SlopeOrders.uStep ``SlopeOrders.gradientU
+  proofChain env ``SlopeOrders.uStep ``SlopeOrders.foldRows
+  proofChain env ``SlopeOrders.yStep ``SlopeOrders.gradientY
+  proofChain env ``SlopeOrders.yStep ``SlopeOrders.foldRows
+  proofChain env ``SlopeOrders.allSlots ``SlopeOrders.aStep
+  proofChain env ``SlopeOrders.allSlots ``SlopeOrders.uStep
+  proofChain env ``SlopeOrders.allSlots ``SlopeOrders.yStep
+  proofChain env ``SlopeOrders.sampleNever ``SlopeOrders.baseNonzero
+  proofChain env ``SlopeOrders.exactSample ``SlopeOrders.sample
+  proofChain env ``SlopeOrders.exactSample ``SlopeOrders.allSlots
+  proofChain env ``SlopeOrders.exactSample ``SlopeOrders.gradientY
+  proofChain env ``SlopeOrders.exactSample ``SlopeOrders.gradientA
+  proofChain env ``SlopeOrders.exactSample ``SlopeOrders.gradientB
+  proofChain env ``SlopeOrders.exactSample ``SlopeOrders.gradientU
+  proofChain env ``SlopeOrders.exactSample ``SlopeOrders.foldRows
+  proofChain env ``SlopeOrders.exactSample ``SlopeOrders.next
+  proofChain env ``SlopeOrders.leftInt ``SlopeOrders.leftId
+  proofChain env ``SlopeOrders.rightInt ``SlopeOrders.rightId
+  proofChain env ``SlopeOrders.bothEnds ``SlopeOrders.leftInt
+  proofChain env ``SlopeOrders.bothEnds ``SlopeOrders.rightInt
+  proofChain env ``SlopeOrders.strictGap ``SlopeOrders.minor
+  proofChain env ``SlopeOrders.strictGap ``SlopeOrders.positiveScale
+  proofChain env ``SlopeOrders.strictGap ``SlopeOrders.span
+  proofChain env ``SlopeOrders.observed ``SlopeOrders.bothEnds
+  proofChain env ``SlopeOrders.observed ``SlopeOrders.read
+  proofChain env ``SlopeOrders.observed ``SlopeOrders.leftId
+  proofChain env ``SlopeOrders.observed ``SlopeOrders.rightId
