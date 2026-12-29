@@ -357,6 +357,16 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.Ten.Verify.gone090
 #print axioms RankCompetition.NR01.Odd.Ten.Verify.band010
 #print axioms RankCompetition.NR01.Gale.Sweep.interval048
+#print axioms RankCompetition.NR01.Gale.Sweep.all_rosters
+#print axioms RankCompetition.NR01.Gale.Sweep.at_least_ten
+#print axioms RankCompetition.NR01.Gale.Sweep.ten
+#print axioms RankCompetition.NR01.Gale.Sweep.predicted
+#print axioms RankCompetition.NR01.Gale.Sweep.minimum_width_nine
+#print axioms RankCompetition.NR01.Gale.Sweep.stable_eight_vs_nine
+#print axioms RankCompetition.NR01.Gale.Sweep.ten_gap
+#print axioms RankCompetition.NR01.Gale.Sweep.interval036
+#print axioms RankCompetition.NR01.Public.rank_at_least_ten
+#print axioms RankCompetition.NR01.Public.rank_twenty_five_to_thirty_two
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -2277,7 +2287,85 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Gale.Sweep.Raw.Case056.closed,
     ``RankCompetition.NR01.Gale.Sweep.Raw.Case057.closed,
     ``RankCompetition.NR01.Gale.Sweep.Raw.Case058.closed,
-    ``RankCompetition.NR01.Gale.Sweep.Raw.Case059.closed])]
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case059.closed]),
+  (``RankCompetition.NR01.Gale.Sweep.all_rosters, [
+    ``RankCompetition.NR01.Gale.Sweep.Excluded.join,
+    ``RankCompetition.NR01.Gale.Sweep.interval000,
+    ``RankCompetition.NR01.Gale.Sweep.interval012,
+    ``RankCompetition.NR01.Gale.Sweep.interval024,
+    ``RankCompetition.NR01.Gale.Sweep.interval036,
+    ``RankCompetition.NR01.Gale.Sweep.interval048,
+    ``RankCompetition.NR01.Gale.Sweep.interval060,
+    ``RankCompetition.NR01.Gale.Sweep.interval072,
+    ``RankCompetition.NR01.Gale.Sweep.interval084,
+    ``RankCompetition.NR01.Gale.Sweep.interval096,
+    ``RankCompetition.NR01.Gale.Sweep.interval108,
+    ``RankCompetition.NR01.Gale.Sweep.interval120,
+    ``RankCompetition.NR01.Gale.Sweep.interval132,
+    ``RankCompetition.NR01.Gale.Sweep.interval144,
+    ``RankCompetition.NR01.Gale.Sweep.interval156,
+    ``RankCompetition.NR01.Gale.Sweep.interval168,
+    ``RankCompetition.NR01.Gale.Sweep.interval180,
+    ``RankCompetition.NR01.Gale.Sweep.interval192,
+    ``RankCompetition.NR01.Gale.Sweep.interval204,
+    ``RankCompetition.NR01.Gale.Sweep.interval216,
+    ``RankCompetition.NR01.Gale.Sweep.interval228,
+    ``RankCompetition.NR01.Gale.Sweep.interval240,
+    ``RankCompetition.NR01.Gale.Sweep.interval252,
+    ``RankCompetition.NR01.Gale.Sweep.interval264]),
+  (``RankCompetition.NR01.Gale.Sweep.at_least_ten, [
+    ``RankCompetition.NR01.Gale.Sweep.all_rosters,
+    ``RankCompetition.NR01.Gale.Sweep.no_nine,
+    ``RankCompetition.NR01.Gale.Sweep.ten_lower,
+    ``RankCompetition.NR01.Gale.Sweep.routes,
+    ``RankCompetition.NR01.Factors.pad]),
+  (``RankCompetition.NR01.Gale.Sweep.ten, [
+    ``RankCompetition.NR01.Gale.Sweep.all_rosters,
+    ``RankCompetition.NR01.Gale.Sweep.ten_exact,
+    ``RankCompetition.NR01.Gale.Sweep.no_nine,
+    ``RankCompetition.NR01.Gale.Sweep.routes,
+    ``RankCompetition.NR01.upper]),
+  (``RankCompetition.NR01.Gale.Sweep.predicted, [
+    ``RankCompetition.NR01.Gale.Sweep.ten,
+    ``RankCompetition.NR01.Gale.Sweep.ten_prediction]),
+  (``RankCompetition.NR01.Gale.Sweep.minimum_width_nine, [
+    ``RankCompetition.NR01.Gale.Sweep.predicted,
+    ``RankCompetition.NR01.two_iff_exact]),
+  (``RankCompetition.NR01.Gale.Sweep.stable_eight_vs_nine, [
+    ``RankCompetition.NR01.Gale.Sweep.predicted,
+    ``RankCompetition.NR01.robust_switch]),
+  (``RankCompetition.NR01.Gale.Sweep.ten_gap, [
+    ``RankCompetition.NR01.Gale.Sweep.predicted,
+    ``RankCompetition.NR01.Shared.uniform_two_less,
+    ``RankCompetition.NR01.Shared.uniform_of_separated,
+    ``RankCompetition.NR01.Shared.connected_iff,
+    ``RankCompetition.NR01.Shared.all_models,
+    ``StructureCompetition.theorem1_simultaneous_minimum,
+    ``StructureCompetition.W_perturbation_bound]),
+  (``RankCompetition.NR01.Gale.Sweep.interval036, [
+    ``RankCompetition.NR01.Gale.Sweep.single,
+    ``RankCompetition.NR01.Gale.Sweep.certified,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case036.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case037.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case038.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case039.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case040.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case041.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case042.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case043.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case044.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case045.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case046.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case047.closed]),
+  (``RankCompetition.NR01.Public.rank_at_least_ten, [
+    ``RankCompetition.NR01.Gale.Sweep.at_least_ten,
+    ``RankCompetition.NR01.slack_eq]),
+  (``RankCompetition.NR01.Public.rank_twenty_five_to_thirty_two, [
+    ``RankCompetition.NR01.Public.rank_at_least_ten,
+    ``RankCompetition.NR01.Gale.Sweep.ten,
+    ``RankCompetition.NR01.Gale.Sweep.routes,
+    ``RankCompetition.NR01.upper,
+    ``RankCompetition.NR01.slack_eq])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

@@ -147,6 +147,9 @@ import RankCompetition.NR01.TransferTenSpan050
 import RankCompetition.NR01.CapSmallGroup090
 import RankCompetition.NR01.CapWideGroup010
 import RankCompetition.NR01.GaleSweepBlock048
+import RankCompetition.NR01.GaleSweepBook
+import RankCompetition.NR01.GaleSweepBlock036
+import RankCompetition.NR01.RegularTwentyFive
 
 /-!
 Research results for the two problem statements. The exact target
