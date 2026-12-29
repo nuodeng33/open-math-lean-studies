@@ -1,0 +1,60 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+RhoRows 938ec0b4906dffd0cc83bcec645485d147636d7ef9af259ba45f2102cfc3681d
+RhoZero 2ed3955a2f1beb961fb368e4e8f9c2928cf73f4c2e6bac2a6813e8cd8a1b1062
+RhoPoly 49e9e2ca9b4d4ebca6b2de60acea279f2890064052706503f8df04cdfcd000f9
+RhoSpan 51380db45ecb962bb7be8e9fb362fe3f251ceae6aa8315ebf162c3c76ffa728a
+RhoJet 89739ba2d77c1739a89c5cc8a07f333783231ca2cb13a9b29f94c95858dc10f7
+RhoCommon b47e263f217666d5e5b74e90b0e6dc6fba8c650c8a31e0b67be8855458abd8e8
+RhoEigen 99ca1ff28a9567a30cb61e4a3c1b6091433e566ace3c06f06d09daacf0d67d64
+RhoAudit ba512bb99619bec316c0fca194386b70c5127bc439adf46fc2ed5c8dc4ccfd07
+'DoublePlane.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.axis_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.exhausted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.quotient_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.swap_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.degree_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.product_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.mixed_degree_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.jet_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvolutionCheck.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvolutionCheck.cannot_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvolutionCheck.three_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvolutionCheck.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvolutionCheck.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 27 declarations
+Clean build PASS (local files)
+Inspector b7a8080bee063a7117ff27cc50f1f518716e451a4a382d49515d3d4e04e01377
+DoublePlane.jet_kernel -> DoublePlane.mixed_degree_twelve -> DoublePlane.degree_twelve
+DoublePlane.jet_kernel -> DoublePlane.mixed_degree_twelve -> DoublePlane.contains -> DoublePlane.product_form
+DoublePlane.jet_kernel -> DoublePlane.mixed_degree_twelve -> DoublePlane.degree_twelve -> DoublePlane.vanish -> DoublePlane.interior
+DoublePlane.jet_kernel -> DoublePlane.mixed_degree_twelve -> DoublePlane.degree_twelve -> DoublePlane.vanish -> DoublePlane.quotient_rows
+DoublePlane.jet_kernel -> DoublePlane.mixed_degree_twelve -> DoublePlane.degree_twelve -> DoublePlane.vanish -> DoublePlane.quotient_rows -> DoublePlane.formula
+DoublePlane.jet_kernel -> DoublePlane.mixed_degree_twelve -> DoublePlane.degree_twelve -> DoublePlane.exhausted
+DoublePlane.jet_kernel -> DoublePlane.mixed_degree_twelve -> DoublePlane.degree_twelve -> DoublePlane.exhausted -> DoublePlane.axis
+DoublePlane.jet_kernel -> DoublePlane.mixed_degree_twelve -> DoublePlane.degree_twelve -> DoublePlane.exhausted -> DoublePlane.strip
+DoublePlane.jet_kernel -> DoublePlane.mixed_degree_twelve -> DoublePlane.degree_twelve -> DoublePlane.exhausted -> DoublePlane.strip -> DoublePlane.mid -> DoublePlane.low
+DoublePlane.jet_kernel -> DoublePlane.mixed_degree_twelve -> DoublePlane.degree_twelve -> DoublePlane.exhausted -> DoublePlane.strip -> DoublePlane.two
+DoublePlane.jet_kernel -> DoublePlane.mixed_degree_twelve -> DoublePlane.degree_twelve -> DoublePlane.exhausted -> DoublePlane.strip -> DoublePlane.edge
+ConvolutionCheck.common -> ConvolutionCheck.three_points -> ConvolutionCheck.shared
+ConvolutionCheck.common -> ConvolutionCheck.three_points
+ConvolutionCheck.common -> ConvolutionCheck.orbit
+Proof term paths PASS: 14
+Local module replay PASS 8
+leanchecker --fresh RhoAudit
+replaying RhoAudit with --fresh
+Kernel replay PASS

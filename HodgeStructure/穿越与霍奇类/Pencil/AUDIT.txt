@@ -1,0 +1,92 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PencilOrbit 7be53a3aebd9b1b44543aa0ec631ff0ee80b6b900c15dbf0c3043a5d21d9cb58
+PencilFinite ef554dcf6690d09bc2c4a7ceb59f05d6e9488e6f1558c1d13fc813e73421459c
+PencilTaylor 5666f69c1787da483066778d8d919c864968816b647e480f60cc3ea6088ec17d
+PencilBase 8cd916c7453c736365c2b7f235c2f7f0e7d0d5a83da7fc62fa77b19c2f8b186e
+PencilFlow 1f2ab0303b896d64191729fa61b95b4513043f7ae4e14971dffcd5ff82f2f960
+PencilSolution cd7da0136e322e4f8c1dd583907754b4788aad752acb7212fbc5c19ba004d9b0
+PencilRank fda8a10fef1f7cbfb54a0575cd6bf5a5ae4be24119cb6bb42ee49187b03375d1
+PencilRational 1e534f8e8e89457ccaef4a5e35797c29f29fb96d01caf25aec26fdf32435e04d
+PencilGeneric f41a0a6fe9f2f40c1d79dc50f13442b061195e9cb2e8f12e1a4e5f5e11360de7
+PencilFixed 24fe510bad17a18fc15cffe25a75aa84f7b2f79203acc7ed9780afcac7ccbe9e
+PencilAudit a0d8a45260080c10065968212500e9c342fe61f7fcae9f7ea9c79a887d35535d
+'PencilRows.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.test_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.walk_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.from_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.length_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.add_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.expAdd_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.expAdd_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.shift_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.shift_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.semilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.jet_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.determinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.observe_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.finite_solution_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.augment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.existence_iff_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.RationalJet.poly_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.RationalJet.poly_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.RationalJet.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.RationalJet.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.RationalJet.subst_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.RationalJet.subst_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.RationalJet.subst_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.RationalJet.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.RationalJet.diff_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.RationalJet.diff_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.RationalJet.series_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.RationalJet.varTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.RationalJet.constTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.RationalJet.taylor_subst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.RationalJet.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilRows.RationalJet.rational_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilFixed.one_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilFixed.all_loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 51 declarations
+Clean build PASS (local files)
+Inspector 3de1ec101fb5644a4604cb85e331f25ec5123a1f9d3afba122c1267a47a646d9
+PencilRows.RationalJet.rational_criterion -> PencilRows.RationalJet.taylor_subst
+PencilRows.RationalJet.rational_criterion -> PencilRows.RationalJet.taylor_subst -> PencilRows.RationalJet.varTransport
+PencilRows.RationalJet.rational_criterion -> PencilRows.RationalJet.taylor_subst -> PencilRows.RationalJet.varTransport -> PencilRows.RationalJet.diff_var
+PencilRows.RationalJet.rational_criterion -> PencilRows.RationalJet.taylor_subst -> PencilRows.RationalJet.constTransport
+PencilRows.RationalJet.rational_criterion -> PencilRows.RationalJet.taylor_subst -> PencilRows.RationalJet.constTransport -> PencilRows.RationalJet.diff_const
+PencilRows.RationalJet.rational_criterion -> PencilRows.existence_iff_rank
+PencilRows.RationalJet.rational_criterion -> PencilRows.existence_iff_rank -> PencilRows.augment
+PencilRows.RationalJet.rational_criterion -> PencilRows.existence_iff_rank -> PencilRows.existence
+PencilRows.RationalJet.rational_criterion -> PencilRows.existence_iff_rank -> PencilRows.existence -> PencilRows.determinate
+PencilRows.RationalJet.rational_criterion -> PencilRows.existence_iff_rank -> PencilRows.existence -> PencilRows.equation
+PencilRows.RationalJet.rational_criterion -> PencilRows.existence_iff_rank -> PencilRows.rows_iff -> PencilRows.observe_eq -> PencilRows.combine
+PencilRows.RationalJet.rational_criterion -> PencilRows.existence_iff_rank -> PencilRows.rows_iff -> PencilRows.observe_eq -> PencilRows.combine -> PencilRows.semilinear
+PencilRows.RationalJet.rational_criterion -> PencilRows.existence_iff_rank -> PencilRows.rows_iff -> PencilRows.finite_solution_check
+PencilRows.RationalJet.rational_criterion -> PencilRows.existence_iff_rank -> PencilRows.rows_iff -> PencilRows.finite_solution_check -> PencilRows.finite_iff
+PencilRows.RationalJet.rational_criterion -> PencilRows.existence_iff_rank -> PencilRows.rows_iff -> PencilRows.finite_solution_check -> PencilRows.finite_iff -> PencilRows.walks
+PencilRows.RationalJet.rational_criterion -> PencilRows.existence_iff_rank -> PencilRows.rows_iff -> PencilRows.finite_solution_check -> PencilRows.finite_iff -> PencilRows.walks -> PencilRows.test_all -> PencilRows.saturation -> PencilRows.bounded
+PencilRows.RationalJet.rational_criterion -> PencilRows.existence_iff_rank -> PencilRows.rows_iff -> PencilRows.finite_solution_check -> PencilRows.finite_iff -> PencilRows.walks -> PencilRows.test_all -> PencilRows.saturation
+PencilRows.RationalJet.rational_criterion -> PencilRows.existence_iff_rank -> PencilRows.rows_iff -> PencilRows.finite_solution_check -> PencilRows.finite_iff -> PencilRows.walks -> PencilRows.test_all -> PencilRows.saturation -> PencilRows.stable -> PencilRows.next
+PencilFixed.all_loops -> PencilFixed.one_loop
+Proof term paths PASS: 19
+Local module replay PASS 11
+leanchecker --fresh PencilAudit
+replaying PencilAudit with --fresh
+Kernel replay PASS
