@@ -1,0 +1,97 @@
+import OddMany
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["OddCube."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``OddCube.borsukUlam ``OddCube.oddZero
+  proofChain env ``OddCube.borsukUlam ``OddCube.forbidden
+  proofChain env ``OddCube.borsukUlam ``OddCube.noMarks
+  proofChain env ``OddCube.borsukUlam ``OddCube.obstruct
+  proofChain env ``OddCube.borsukUlam ``OddCube.adjust
+  proofChain env ``OddCube.borsukUlam ``OddCube.slideKill
+  proofChain env ``OddCube.borsukUlam ``OddCube.slideSeq
+  proofChain env ``OddCube.borsukUlam ``OddCube.slideStep
+  proofChain env ``OddCube.borsukUlam ``OddCube.prism_identity
+  proofChain env ``OddCube.borsukUlam ``OddCube.prism_zero
+  proofChain env ``OddCube.borsukUlam ``OddCube.prism_mix
+  proofChain env ``OddCube.borsukUlam ``OddCube.contracts
+  proofChain env ``OddCube.borsukUlam ``OddCube.pathTwo
+  proofChain env ``OddCube.borsukUlam ``OddCube.sample
+  proofChain env ``OddCube.borsukUlam ``OddCube.tiltNear
+  proofChain env ``OddCube.borsukUlam ``OddCube.tiltBound
+  proofChain env ``OddCube.borsukUlam ``OddCube.clipped
+  proofChain env ``OddCube.borsukUlam ``OddCube.cap_mono
+  proofChain env ``OddCube.borsukUlam ``OddCube.reflect
+  proofChain env ``OddCube.borsukUlam ``OddCube.firstPole
+  proofChain env ``OddCube.oddZero ``OddCube.surface_ne
+  proofChain env ``OddCube.oddZero ``OddCube.surface_iff
+  proofChain env ``OddCube.oddZero ``OddCube.marksCorrect
+  proofChain env ``OddCube.oddZero ``OddCube.closeSign
+  proofChain env ``OddCube.oddZero ``OddCube.large
+  proofChain env ``OddCube.oddZero ``OddCube.rev
+  proofChain env ``OddCube.oddZero ``OddCube.uniformGap
+  proofChain env ``OddCube.oddZero ``OddCube.makeRoof
+  proofChain env ``OddCube.oddZero ``OddCube.pairStep
+  proofChain env ``OddCube.oddZero ``OddCube.step
+  proofChain env ``OddCube.oddZero ``OddCube.sumOpposite
+  proofChain env ``OddCube.oddZero ``OddCube.opposite_pick
+  proofChain env ``OddCube.oddZero ``OddCube.pick_first
+  proofChain env ``OddCube.oddZero ``OddCube.dLocal
+  proofChain env ``OddCube.oddZero ``OddCube.twice
+  proofChain env ``OddCube.oddZero ``OddCube.ceiling
+  proofChain env ``OddCube.oddZero ``OddCube.fit_length
+  proofChain env ``OddCube.oddZero ``OddCube.symLayer
+  proofChain env ``OddCube.oddZero ``OddCube.degLayer
+  proofChain env ``OddCube.oddZero ``OddCube.redLayer
+  proofChain env ``OddCube.oddZero ``OddCube.redDelta
+  proofChain env ``OddCube.oddZero ``OddCube.symDelta
+  proofChain env ``OddCube.oddZero ``OddCube.degreeNext
+  proofChain env ``OddCube.sevenTies ``OddCube.manyTies
+  proofChain env ``OddCube.sevenTies ``OddCube.codeNumber
+  proofChain env ``OddCube.sevenTies ``OddCube.allCodes
+  proofChain env ``OddCube.sevenTies ``OddCube.noOpposite
+  proofChain env ``OddCube.sevenTies ``OddCube.sameRequest
+  proofChain env ``OddCube.sevenTies ``OddCube.sameBit
+  proofChain env ``OddCube.sevenTies ``OddCube.realize
+  proofChain env ``OddCube.sevenTies ``OddCube.oriented
+  proofChain env ``OddCube.sevenTies ``OddCube.simultaneous
+  proofChain env ``OddCube.sevenTies ``OddCube.allWinners
+  proofChain env ``OddCube.sevenTies ``OddCube.scoreRecover
+  proofChain env ``OddCube.sevenTies ``OddCube.scoreVanish
+  proofChain env ``OddCube.sevenTies ``OddCube.highest_has
+  proofChain env ``OddCube.sevenTies ``OddCube.highest_ge
+  proofChain env ``OddCube.sevenTies ``OddCube.oddAdjusted
+  proofChain env ``OddCube.sevenTies ``OddCube.intersect
+  proofChain env ``OddCube.sevenTies ``OddCube.oddZero
+  proofChain env ``OddCube.sevenTies ``OddCube.forbidden
+  proofChain env ``OddCube.sevenTies ``OddCube.noMarks
+  proofChain env ``OddCube.sevenTies ``OddCube.obstruct
+  proofChain env ``OddCube.sevenTies ``OddCube.slideKill
+  proofChain env ``OddCube.sevenTies ``OddCube.prism_identity
+  proofChain env ``OddCube.sevenTies ``OddCube.step
+  proofChain env ``OddCube.sevenTies ``OddCube.twice
+  proofChain env ``OddCube.sevenTies ``OddCube.redDelta

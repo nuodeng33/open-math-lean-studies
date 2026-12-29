@@ -1,0 +1,184 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+OddDelta 053edbfba9fdb330fe04695ef6a6f07d6dfb3cb7d4c0bd6d748f83a44e302141
+OddPrism 471b9fb3a6061996cb138669a675ac99c5f192ed23a16ad3cc9a8fb976c98142
+OddSlide 9ef9580f4ed9d7367d8d92630ac7613395fb331d21b612653db880d8929d2dff
+OddDescent baace6aef1d87cdfe4690ef6c8f1d6665fc0d4db7116abc80ba53d1f2e0ac6e7
+OddLists a82c56e398b602b9295c95d8931a13ee8d380cc351720e0825e302bcedebc061
+OddLabels 2d4c14a3dd20f0387270cfb8823c15b888e6812840ed38d14f956e57d395eee6
+OddLayer bef98f9a081fd3052b6ac25c1a9431fb1ed709165d0de530bb7284aeedfa0ddf
+OddTower 3dd1c62d41244a743fbd7b2a7c04bdb56fcef03c368903d171d75457f774d291
+OddShell a0e942ccb888ae7a12b54a2d4d133a8b1dc845eb0c1bd544fdf290ca577a0f68
+OddTilt 576f959249c9727b1a4798082f8d8c76c7fba5d96fe2e47a87d94b496c644559
+OddCone 160b8bc19a57d0cc2d6ffa72c43adf1b32e89c1e57e73625b9ce99992d3d663d
+OddNoLabel b54f8f1433f3aeb5bfefc8fc67057d314fae68dd86562dfcafe869d613446105
+OddMetric ad9748b4a94443b388ddcc4d586a7b54ae8cbe8752064afb922148df3fb32abc
+OddZero d15221c3e4c3a3b5539554e5f4108bf7f00a1c7cefb7f5bf21d3e4a4ef5f8373
+OddCommon ef2c26d3136fff6459a9eca02b84ad743fe8c4bfbe91f37a8a8baa65785ad8b3
+OddScore 4ce22ad0326c05034bdb29ae11f5c3d0e824064f1346041b7f4ce46a28cf1d88
+OddWin e8c9597432742f83e583169740e774b606315d933a2940582b999a4ab162a6e1
+OddMeet 95080926e2bdb6fe8fd1648c0874fa80bab69dfac0ec134a5a71590f1b3fe36c
+OddRules e0ad5711dd1022c7398206206ea05d75817af1ea6ab1bdb0228d790814584193
+OddMany c5173479597d864c3020228d76bc26fb0a27332faa73d595e63e9311faa8c586
+OddAudit e3fb38ebaafb2a36f1659b73263d9c444368468fc6238590e6c953119eb2f680
+'OddCube.cancellation' does not depend on any axioms
+'OddCube.delta_mix' does not depend on any axioms
+'OddCube.delta_pull' does not depend on any axioms
+'OddCube.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.commute' does not depend on any axioms
+'OddCube.turn_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.dLocal' depends on axioms: [propext, Quot.sound]
+'OddCube.prism_mix' does not depend on any axioms
+'OddCube.prism_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.prism_zero' depends on axioms: [propext, Quot.sound]
+'OddCube.slideStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.slideTrans' does not depend on any axioms
+'OddCube.slideSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.slideKill' depends on axioms: [propext, Quot.sound]
+'OddCube.turn_mix' does not depend on any axioms
+'OddCube.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.obstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.symFront' does not depend on any axioms
+'OddCube.symDelta' depends on axioms: [Quot.sound]
+'OddCube.delta_zero' does not depend on any axioms
+'OddCube.redFront' depends on axioms: [propext]
+'OddCube.redDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.degreeNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.first_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.pick_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.swap_fit' depends on axioms: [propext, Quot.sound]
+'OddCube.opposite_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.pick_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.fit_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.fit_mono' does not depend on any axioms
+'OddCube.symLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.redLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.degLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.sumOpposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.pairStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.makeRoof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.noMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.cap_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.clipBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.clipFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.clipZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.tiltBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.tiltNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.cornerUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.cornerDn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.pathTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.tiltStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.tiltEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.marksCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.firstPole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.surface_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.surface_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.closeSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.uniformGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.oddZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.antipode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.borsukUlam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.intersect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.highest_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.highest_has' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.highest_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.oddAdjusted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.scoreVanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.scoreRecover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.allWinners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.sameBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.sameRequest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.noOpposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.allCodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.codeNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.manyTies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCube.sevenTies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 84 declarations
+Clean build PASS (local files)
+Inspector fd6d32ff8dabb8e2b669663e86275cad61be1b01691e0d5526edbbb244a6a8a7
+OddCube.borsukUlam -> OddCube.oddZero
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.obstruct
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.obstruct -> OddCube.adjust
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.obstruct -> OddCube.slideKill
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.contracts -> OddCube.pathTwo -> OddCube.slideSeq
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.contracts -> OddCube.pathTwo -> OddCube.slideSeq -> OddCube.slideStep
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.contracts -> OddCube.pathTwo -> OddCube.slideSeq -> OddCube.slideStep -> OddCube.prism_identity
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.contracts -> OddCube.pathTwo -> OddCube.slideSeq -> OddCube.slideStep -> OddCube.prism_zero
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.contracts -> OddCube.pathTwo -> OddCube.slideSeq -> OddCube.slideStep -> OddCube.prism_identity -> OddCube.prism_mix
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.contracts
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.contracts -> OddCube.pathTwo
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.contracts -> OddCube.pathTwo -> OddCube.sample
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.contracts -> OddCube.pathTwo -> OddCube.tiltNear
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.contracts -> OddCube.pathTwo -> OddCube.tiltNear -> OddCube.tiltBound
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.contracts -> OddCube.pathTwo -> OddCube.tiltNear -> OddCube.clipped
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.cap_mono
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.forbidden -> OddCube.reflect
+OddCube.borsukUlam -> OddCube.oddZero -> OddCube.surface_ne -> OddCube.firstPole
+OddCube.oddZero -> OddCube.surface_ne
+OddCube.oddZero -> OddCube.surface_iff
+OddCube.oddZero -> OddCube.forbidden -> OddCube.marksCorrect
+OddCube.oddZero -> OddCube.closeSign
+OddCube.oddZero -> OddCube.rev -> OddCube.large
+OddCube.oddZero -> OddCube.rev
+OddCube.oddZero -> OddCube.uniformGap
+OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.makeRoof
+OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.makeRoof -> OddCube.pairStep
+OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.makeRoof -> OddCube.pairStep -> OddCube.step
+OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.makeRoof -> OddCube.pairStep -> OddCube.step -> OddCube.sumOpposite
+OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.makeRoof -> OddCube.pairStep -> OddCube.step -> OddCube.sumOpposite -> OddCube.opposite_pick
+OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.makeRoof -> OddCube.pairStep -> OddCube.step -> OddCube.sumOpposite -> OddCube.opposite_pick -> OddCube.pick_first
+OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.makeRoof -> OddCube.pairStep -> OddCube.step -> OddCube.dLocal
+OddCube.oddZero -> OddCube.forbidden -> OddCube.contracts -> OddCube.pathTwo -> OddCube.slideSeq -> OddCube.twice
+OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.ceiling
+OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.ceiling -> OddCube.fit_length
+OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.ceiling -> OddCube.symLayer
+OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.ceiling -> OddCube.degLayer
+OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.ceiling -> OddCube.redLayer
+OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.ceiling -> OddCube.redDelta
+OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.ceiling -> OddCube.redDelta -> OddCube.symDelta
+OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.ceiling -> OddCube.degreeNext
+OddCube.sevenTies -> OddCube.manyTies
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.codeNumber
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.noOpposite
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.sameRequest
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.sameRequest -> OddCube.sameBit
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous -> OddCube.allWinners
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous -> OddCube.allWinners -> OddCube.scoreRecover
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous -> OddCube.allWinners -> OddCube.scoreVanish
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous -> OddCube.allWinners -> OddCube.highest_has
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous -> OddCube.allWinners -> OddCube.highest_ge
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous -> OddCube.oddAdjusted
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous -> OddCube.intersect
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous -> OddCube.intersect -> OddCube.oddZero
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous -> OddCube.intersect -> OddCube.oddZero -> OddCube.forbidden
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous -> OddCube.intersect -> OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous -> OddCube.intersect -> OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.obstruct
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous -> OddCube.intersect -> OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.obstruct -> OddCube.slideKill
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous -> OddCube.intersect -> OddCube.oddZero -> OddCube.forbidden -> OddCube.contracts -> OddCube.pathTwo -> OddCube.slideSeq -> OddCube.slideStep -> OddCube.prism_identity
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous -> OddCube.intersect -> OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.makeRoof -> OddCube.pairStep -> OddCube.step
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous -> OddCube.intersect -> OddCube.oddZero -> OddCube.forbidden -> OddCube.contracts -> OddCube.pathTwo -> OddCube.slideSeq -> OddCube.twice
+OddCube.sevenTies -> OddCube.manyTies -> OddCube.allCodes -> OddCube.realize -> OddCube.oriented -> OddCube.simultaneous -> OddCube.intersect -> OddCube.oddZero -> OddCube.forbidden -> OddCube.noMarks -> OddCube.ceiling -> OddCube.redDelta
+Proof term paths PASS: 68
+Local module replay PASS 21
+leanchecker --fresh OddAudit
+replaying OddAudit with --fresh
+Kernel replay PASS
