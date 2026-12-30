@@ -1,0 +1,59 @@
+import BoundedAlignment.Separation
+import BoundedAlignment.Degrees
+import BoundedAlignment.Quartic
+import BoundedAlignment.Schwarz
+import BoundedAlignment.Weight
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["BoundedAlignment."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``BoundedAlignment.uniform ``BoundedAlignment.four_bits
+  proofChain env ``BoundedAlignment.uniform ``BoundedAlignment.active_target
+  proofChain env ``BoundedAlignment.uniform ``BoundedAlignment.inspected
+  proofChain env ``BoundedAlignment.uniform ``BoundedAlignment.joint_tag
+  proofChain env ``BoundedAlignment.uniform ``BoundedAlignment.pointwise
+  proofChain env ``BoundedAlignment.uniform ``BoundedAlignment.certified
+  proofChain env ``BoundedAlignment.uniform ``BoundedAlignment.row_sound
+  proofChain env ``BoundedAlignment.uniform ``BoundedAlignment.path_sound
+  proofChain env ``BoundedAlignment.uniform ``BoundedAlignment.line_all
+  proofChain env ``BoundedAlignment.uniform ``BoundedAlignment.reading_mod
+  proofChain env ``BoundedAlignment.uniform ``BoundedAlignment.factor_mod
+  proofChain env ``BoundedAlignment.three_impossible ``BoundedAlignment.minimum_size
+  proofChain env ``BoundedAlignment.three_impossible ``BoundedAlignment.joint_tag
+  proofChain env ``BoundedAlignment.three_impossible ``BoundedAlignment.witnesses
+  proofChain env ``BoundedAlignment.simultaneous ``BoundedAlignment.same_tag
+  proofChain env ``BoundedAlignment.repr_perm ``BoundedAlignment.insert_perm
+  proofChain env ``BoundedAlignment.repr_perm ``BoundedAlignment.reorder
+  proofChain env ``BoundedAlignment.no_twist ``BoundedAlignment.line_all
+  proofChain env ``BoundedAlignment.degree_list ``BoundedAlignment.two_fibers
+  proofChain env ``BoundedAlignment.regular ``BoundedAlignment.collision
+  proofChain env ``BoundedAlignment.abelian_surface ``BoundedAlignment.dickson
+  proofChain env ``BoundedAlignment.descend ``BoundedAlignment.recover
+  proofChain env ``BoundedAlignment.descend ``BoundedAlignment.base_change
+  proofChain env ``BoundedAlignment.descend ``BoundedAlignment.scalar_change
+  proofChain env ``BoundedAlignment.inactive ``BoundedAlignment.factor_excess
+  proofChain env ``BoundedAlignment.active_two ``BoundedAlignment.factor_excess

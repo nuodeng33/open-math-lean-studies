@@ -1,0 +1,72 @@
+import KSFinalPoleGrowthCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.reselect
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.growth
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.first_fail
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.attain
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.price_iff
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.first_interval
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.unit_increment
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.step_law
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.automatic
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.start_cost
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.before
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.monotone
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.beyond
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.gap_length
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.hidden_value
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.count_value
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.PoleGrowth.active_value
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.OneDet.series_minor
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.OneDet.vertical_preserves
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.OneDet.recurrence_budget
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.OneDet.principal
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.OneDet.fit_test
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.OneDet.propagate
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.OneDet.exchange
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.OneDet.monic_test
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.OneDet.unit_step
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.OneDet.next_control
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.OneDet.divided_all
+  proofChain env ``KSFinal.PoleGrowth.long_minimum ``KSFinal.OneDet.lower_step
+  proofChain env ``KSFinal.PoleGrowth.long_range ``KSFinal.PoleGrowth.gap_length
+  proofChain env ``KSFinal.PoleGrowth.long_range ``KSFinal.PoleGrowth.active_value
+  proofChain env ``KSFinal.PoleGrowth.long_range ``KSFinal.PoleGrowth.growth
+  proofChain env ``KSFinal.PoleGrowth.long_range ``KSFinal.PoleGrowth.first_interval
+  proofChain env ``KSFinal.PoleGrowth.long_range ``KSFinal.PoleGrowth.first_fail
+  proofChain env ``KSFinal.PoleGrowth.long_range ``KSFinal.PoleGrowth.attain
+  proofChain env ``KSFinal.PoleGrowth.long_range ``KSFinal.OneDet.series_minor
+  proofChain env ``KSFinal.PoleGrowth.long_range ``KSFinal.OneDet.exact_order_step
+  proofChain env ``KSFinal.PoleGrowth.determinant_growth ``KSFinal.PoleGrowth.growth
+  proofChain env ``KSFinal.PoleGrowth.determinant_growth ``KSFinal.PoleGrowth.first_fail
+  proofChain env ``KSFinal.PoleGrowth.determinant_growth ``KSFinal.OneDet.jet_equivalence
+  proofChain env ``KSFinal.PoleGrowth.determinant_growth ``KSFinal.OneDet.principal
+  proofChain env ``KSFinal.PoleGrowth.determinant_growth ``KSFinal.OneDet.series_minor
+  proofChain env ``KSFinal.PoleGrowth.determinant_growth ``KSFinal.OneDet.recurrence_budget

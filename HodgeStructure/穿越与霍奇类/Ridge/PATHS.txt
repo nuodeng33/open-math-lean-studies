@@ -1,0 +1,91 @@
+import RidgeCore
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Ridge."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Ridge.one_test ``Ridge.combine
+  proofChain env ``Ridge.one_test ``Ridge.row_unit
+  proofChain env ``Ridge.one_test ``Ridge.avoid_prod
+  proofChain env ``Ridge.one_test ``Ridge.single
+  proofChain env ``Ridge.one_test ``Ridge.basis_pay
+  proofChain env ``Ridge.one_test ``Ridge.span
+  proofChain env ``Ridge.one_test ``Ridge.test_inj
+  proofChain env ``Ridge.one_test ``Ridge.distinct
+  proofChain env ``Ridge.one_test ``Ridge.visible
+  proofChain env ``Ridge.one_test ``Ridge.transfer_unit
+  proofChain env ``Ridge.one_test ``Ridge.sieve
+  proofChain env ``Ridge.one_test ``Ridge.remove
+  proofChain env ``Ridge.one_test ``Ridge.all_values
+  proofChain env ``Ridge.one_test ``Ridge.attain
+  proofChain env ``Ridge.one_test ``Ridge.choose_top
+  proofChain env ``Ridge.one_test ``Ridge.choose_degree
+  proofChain env ``Ridge.one_test ``Ridge.choose_value
+  proofChain env ``Ridge.fewer_fail ``Ridge.conceal
+  proofChain env ``Ridge.fewer_fail ``Ridge.all_values
+  proofChain env ``Ridge.fewer_fail ``Ridge.attain
+  proofChain env ``Ridge.fewer_fail ``Ridge.samples
+  proofChain env ``Ridge.fewer_fail ``Ridge.extract
+  proofChain env ``Ridge.optimal ``Ridge.samples
+  proofChain env ``Ridge.optimal ``Ridge.extract
+  proofChain env ``Ridge.optimal ``Ridge.contribution
+  proofChain env ``Ridge.optimal ``Ridge.denominator_factor
+  proofChain env ``Ridge.optimal ``Ridge.basis_pay
+  proofChain env ``Ridge.optimal ``Ridge.span
+  proofChain env ``Ridge.optimal ``Ridge.distinct
+  proofChain env ``Ridge.optimal ``Ridge.valid_sum
+  proofChain env ``Ridge.optimal ``Ridge.valid_plus
+  proofChain env ``Ridge.optimal ``Ridge.valid_zero
+  proofChain env ``Ridge.optimal ``Ridge.remove
+  proofChain env ``Ridge.optimal ``Ridge.visible
+  proofChain env ``Ridge.optimal ``Ridge.choose_top
+  proofChain env ``Ridge.optimal ``Ridge.choose_value
+  proofChain env ``Ridge.optimal ``Ridge.choose_degree
+  proofChain env ``Ridge.cost ``Ridge.smooth_lower
+  proofChain env ``Ridge.cost ``Ridge.choose_zero
+  proofChain env ``Ridge.cost ``Ridge.swap_zero
+  proofChain env ``Ridge.cost ``Ridge.denominator
+  proofChain env ``Ridge.cost ``Ridge.at_prime
+  proofChain env ``Ridge.cost ``Ridge.develop
+  proofChain env ``Ridge.cost ``Ridge.doubled
+  proofChain env ``Ridge.cost ``Ridge.keep_unit
+  proofChain env ``Ridge.cost ``Ridge.relation
+  proofChain env ``Ridge.cost ``Ridge.span
+  proofChain env ``Ridge.cost ``Ridge.project
+  proofChain env ``Ridge.cost ``Ridge.diff_add
+  proofChain env ``Ridge.cost ``Ridge.diff_scale
+  proofChain env ``Ridge.cost ``Ridge.recover
+  proofChain env ``Ridge.cost ``Ridge.silent
+  proofChain env ``Ridge.cost ``Ridge.strip
+  proofChain env ``Ridge.cost ``Ridge.separate
+  proofChain env ``Ridge.cost ``Ridge.expand
+  proofChain env ``Ridge.cost ``Ridge.noise_int
+  proofChain env ``Ridge.cost ``Ridge.int_gap
+  proofChain env ``Ridge.cost ``Ridge.int_residual
+  proofChain env ``Ridge.cost ``Ridge.read_top
+  proofChain env ``Ridge.cost ``Ridge.finite_data
+  proofChain env ``Ridge.surjective_mod ``Ridge.injective_mod
+  proofChain env ``Ridge.surjective_mod ``Ridge.transfer_unit

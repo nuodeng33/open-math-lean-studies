@@ -1,0 +1,147 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+KSFinalHdTable 6740d421c61f6ac980f35318c719b2d60306ba2808b054b8e4ae81a7dfe8af9b
+KSFinalHdShift f3e9baf9db3046cc869f8aa9fd7a1ab519c9287e4ee1241cf3631e383699ba91
+KSFinalHdRemainder cf1e8a743e6dc62a8130aa8bd7a055ceefd500ab0adc6f921fedc25b384d16af
+KSFinalHdCompression 301d8253d9944f84fb3dc36c0970cf4840319710af2e7f53344b2fc6105d9f45
+KSFinalHdPrecision caaa7d8df4bf3da6db390448bf030e3ef1be796f615ca900fc7691e7cc66fbdb
+KSFinalHdPivot 148005e7db7f12f87cf17631cfc29a9b14afd686adb9e70a8b9b690488042492
+KSFinalHdColumns d7a1032c647973744b792bc6b1957da82b31f3534f989ad0a640b1ea0f2106d9
+KSFinalHdLower a9131fba1a2e543898724e97678988857a555671468f8ef0f8c8e05f7ccffcd6
+KSFinalHdPrincipal 6f9249ab0b7a1a6508c117d569a1d21c40187241d67d766bdeea64f60666f9e8
+KSFinalRjBasic 40f1220ae4d7ea1d9432d8f9dcb8189ecc968b45bdaa2ee70480773a6d8d564b
+KSFinalHdSeries 97e09fe19df800dd3f5182ac4bc6f1ab3caf82a21b7a386c84731ca11a2b9822
+KSFinalHdTower 8cd20205d046bd241cafd626361e4ff40d4c09ba9d429fa0efe05a90b3c87574
+KSFinalHdRecursion 0c5ba2237e5cbb566a2c89ecb272b8c0edce74b30e88eb1584a698a46c2ef269
+KSFinalHdGrowth 010ad433daecc070e5e5c190f688c25c9bf359506ebc75ed93b50e70fe75d47d
+KSFinalHdShape 352766c0234d21713b04b4fc8a86c99c9cb046f76560f5d5b6bb281d138501d1
+KSFinalOneDetCheck e24a3a07ae835022ef90bdcd1267d89c051fdc1bbfa57a6b7fa3f12a395ad673
+'KSFinal.OneDet.table' depends on axioms: [Quot.sound]
+'KSFinal.OneDet.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.last_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.next_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.flex_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.earlier_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.raise_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.linearShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.TaylorRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.differentiated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.residual_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.residual_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.residual_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.lower_from_previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.Preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.deriv_prec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.unit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.minor' depends on axioms: [Quot.sound]
+'KSFinal.OneDet.Controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.cofactor_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.read_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.normalise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.inserted_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.minor_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.all_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.column' does not depend on any axioms
+'KSFinal.OneDet.replace_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.shift_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.lower_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.sum_update_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.divided_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.next_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.coeffMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.read_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.vertical_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.series_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.tower_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.map_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.jet_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.Fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.monic_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.at_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.next_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.fit_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.exact_order_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.map_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.monic_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.fits_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.jet_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.recurrence_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.OneDet.valuation_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 65 declarations
+Clean build PASS (local files)
+Inspector 5b7239eec6604afdf08a4ab453c99ee449201de156a9736d071db1a78be5217b
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.divided_all
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.divided_all -> KSFinal.OneDet.lower_step
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.divided_all -> KSFinal.OneDet.sum_update_lt
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.minor_dvd -> KSFinal.OneDet.inserted_dvd
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.divided_all -> KSFinal.OneDet.lower_step -> KSFinal.OneDet.replace_col
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.divided_all -> KSFinal.OneDet.lower_step -> KSFinal.OneDet.shift_column
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.minor_dvd
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.divided_all -> KSFinal.OneDet.all_short
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.normalise
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.normalise -> KSFinal.OneDet.cofactor_dvd
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.normalise -> KSFinal.OneDet.read_scaled
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.normalise -> KSFinal.OneDet.earlier_zero
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.normalise -> KSFinal.OneDet.last_test
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.normalise -> KSFinal.OneDet.earlier_zero -> KSFinal.OneDet.flex_det
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.normalise -> KSFinal.OneDet.next_leading
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.propagate
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.propagate -> KSFinal.OneDet.deriv_prec
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.propagate -> KSFinal.OneDet.unit_step
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.propagate -> KSFinal.OneDet.lower_from_previous
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.propagate -> KSFinal.OneDet.lower_from_previous -> KSFinal.OneDet.exchange
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.propagate -> KSFinal.OneDet.residual_last
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.propagate -> KSFinal.OneDet.residual_initial
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.propagate -> KSFinal.OneDet.equation
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.propagate -> KSFinal.OneDet.equation -> KSFinal.OneDet.residual_pair
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.propagate -> KSFinal.OneDet.equation -> KSFinal.OneDet.differentiated
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.simultaneous -> KSFinal.OneDet.principal -> KSFinal.OneDet.next_control -> KSFinal.OneDet.propagate -> KSFinal.OneDet.equation -> KSFinal.OneDet.differentiated -> KSFinal.OneDet.raise_pair
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.vertical_preserves
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.series_minor -> KSFinal.OneDet.vertical_preserves -> KSFinal.OneDet.read_coeff
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.tower_rule
+KSFinal.OneDet.jet_equivalence -> KSFinal.OneDet.map_minor
+KSFinal.OneDet.jet_recurrence -> KSFinal.OneDet.fits_jet
+KSFinal.OneDet.jet_recurrence -> KSFinal.OneDet.fits_jet -> KSFinal.OneDet.monic_rep
+KSFinal.OneDet.jet_recurrence -> KSFinal.OneDet.fits_jet -> KSFinal.OneDet.map_read
+KSFinal.OneDet.jet_recurrence -> KSFinal.OneDet.fit_test
+KSFinal.OneDet.jet_recurrence -> KSFinal.OneDet.fit_test -> KSFinal.OneDet.at_live
+KSFinal.OneDet.jet_recurrence -> KSFinal.OneDet.fit_test -> KSFinal.OneDet.at_live -> KSFinal.OneDet.monic_test
+KSFinal.OneDet.jet_recurrence -> KSFinal.OneDet.fit_test -> KSFinal.OneDet.at_live -> KSFinal.OneDet.monic_test -> KSFinal.OneDet.exchange
+KSFinal.OneDet.jet_recurrence -> KSFinal.OneDet.fit_test -> KSFinal.OneDet.enlarge
+KSFinal.OneDet.jet_recurrence -> KSFinal.OneDet.fit_test -> KSFinal.OneDet.next_multiple
+KSFinal.OneDet.jet_recurrence -> KSFinal.OneDet.fit_test -> KSFinal.OneDet.at_live -> KSFinal.OneDet.principal
+KSFinal.OneDet.valuation_convex -> KSFinal.OneDet.convex
+KSFinal.OneDet.valuation_convex -> KSFinal.OneDet.convex -> KSFinal.OneDet.fit_test
+KSFinal.OneDet.valuation_convex -> KSFinal.OneDet.convex -> KSFinal.OneDet.fit_test -> KSFinal.OneDet.at_live
+KSFinal.OneDet.valuation_convex -> KSFinal.OneDet.convex -> KSFinal.OneDet.fit_test -> KSFinal.OneDet.at_live -> KSFinal.OneDet.monic_test
+KSFinal.OneDet.valuation_convex -> KSFinal.OneDet.convex -> KSFinal.OneDet.enlarge
+KSFinal.OneDet.valuation_convex -> KSFinal.OneDet.convex -> KSFinal.OneDet.next_multiple
+KSFinal.OneDet.valuation_convex -> KSFinal.OneDet.convex -> KSFinal.OneDet.next_multiple -> KSFinal.OneDet.principal
+KSFinal.OneDet.recurrence_budget -> KSFinal.OneDet.fits_jet
+KSFinal.OneDet.recurrence_budget -> KSFinal.OneDet.exact_order_step
+KSFinal.OneDet.recurrence_budget -> KSFinal.OneDet.exact_order_step -> KSFinal.OneDet.fit_test
+KSFinal.OneDet.recurrence_budget -> KSFinal.OneDet.exact_order_step -> KSFinal.OneDet.next_multiple
+KSFinal.OneDet.recurrence_budget -> KSFinal.OneDet.exact_order_step -> KSFinal.OneDet.next_multiple -> KSFinal.OneDet.principal
+Proof term paths PASS: 56
+leanchecker --fresh KSFinalOneDetCheck
+replaying KSFinalOneDetCheck with --fresh
+Kernel replay PASS

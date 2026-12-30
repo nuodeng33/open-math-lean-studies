@@ -1,0 +1,85 @@
+import KSFinalOneDetCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.series_minor
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.simultaneous
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.principal
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.next_control
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.divided_all
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.lower_step
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.sum_update_lt
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.inserted_dvd
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.replace_col
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.shift_column
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.minor_dvd
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.all_short
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.normalise
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.cofactor_dvd
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.read_scaled
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.earlier_zero
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.last_test
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.flex_det
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.next_leading
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.propagate
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.deriv_prec
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.unit_step
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.lower_from_previous
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.exchange
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.residual_last
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.residual_initial
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.equation
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.residual_pair
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.differentiated
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.raise_pair
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.vertical_preserves
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.read_coeff
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.tower_rule
+  proofChain env ``KSFinal.OneDet.jet_equivalence ``KSFinal.OneDet.map_minor
+  proofChain env ``KSFinal.OneDet.jet_recurrence ``KSFinal.OneDet.fits_jet
+  proofChain env ``KSFinal.OneDet.jet_recurrence ``KSFinal.OneDet.monic_rep
+  proofChain env ``KSFinal.OneDet.jet_recurrence ``KSFinal.OneDet.map_read
+  proofChain env ``KSFinal.OneDet.jet_recurrence ``KSFinal.OneDet.fit_test
+  proofChain env ``KSFinal.OneDet.jet_recurrence ``KSFinal.OneDet.at_live
+  proofChain env ``KSFinal.OneDet.jet_recurrence ``KSFinal.OneDet.monic_test
+  proofChain env ``KSFinal.OneDet.jet_recurrence ``KSFinal.OneDet.exchange
+  proofChain env ``KSFinal.OneDet.jet_recurrence ``KSFinal.OneDet.enlarge
+  proofChain env ``KSFinal.OneDet.jet_recurrence ``KSFinal.OneDet.next_multiple
+  proofChain env ``KSFinal.OneDet.jet_recurrence ``KSFinal.OneDet.principal
+  proofChain env ``KSFinal.OneDet.valuation_convex ``KSFinal.OneDet.convex
+  proofChain env ``KSFinal.OneDet.valuation_convex ``KSFinal.OneDet.fit_test
+  proofChain env ``KSFinal.OneDet.valuation_convex ``KSFinal.OneDet.at_live
+  proofChain env ``KSFinal.OneDet.valuation_convex ``KSFinal.OneDet.monic_test
+  proofChain env ``KSFinal.OneDet.valuation_convex ``KSFinal.OneDet.enlarge
+  proofChain env ``KSFinal.OneDet.valuation_convex ``KSFinal.OneDet.next_multiple
+  proofChain env ``KSFinal.OneDet.valuation_convex ``KSFinal.OneDet.principal
+  proofChain env ``KSFinal.OneDet.recurrence_budget ``KSFinal.OneDet.fits_jet
+  proofChain env ``KSFinal.OneDet.recurrence_budget ``KSFinal.OneDet.exact_order_step
+  proofChain env ``KSFinal.OneDet.recurrence_budget ``KSFinal.OneDet.fit_test
+  proofChain env ``KSFinal.OneDet.recurrence_budget ``KSFinal.OneDet.next_multiple
+  proofChain env ``KSFinal.OneDet.recurrence_budget ``KSFinal.OneDet.principal

@@ -1,0 +1,87 @@
+import KSFullCapDifferential
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(["KSKoszul.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => name.toString.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSCap.addition ``KSDg.sum
+  proofChain env ``KSCap.addition ``KSCap.coefficient
+  proofChain env ``KSCap.productSign ``KSCap.addition
+  proofChain env ``KSCap.productSign ``KSDg.square
+  proofChain env ``KSCap.gradeNext ``KSCap.gradeSum
+  proofChain env ``KSCap.gradeD ``KSDg.next
+  proofChain env ``KSCap.during ``KSBar.respects
+  proofChain env ``KSCap.evaluate ``KSBar.applied
+  proofChain env ``KSCap.evaluate ``KSCap.during
+  proofChain env ``KSCap.zero ``KSCap.evaluate
+  proofChain env ``KSCap.effect ``KSCap.evaluate
+  proofChain env ``KSCap.commute ``KSDg.sum
+  proofChain env ``KSCap.composed ``KSCap.depends
+  proofChain env ``KSCap.composed ``KSCap.evaluate
+  proofChain env ``KSCap.composed ``KSCap.commute
+  proofChain env ``KSCap.composed ``KSCap.advanceAdvance
+  proofChain env ``KSCap.composed ``KSCap.gradeSum
+  proofChain env ``KSCap.composed ``KSCap.productSign
+  proofChain env ``KSCap.top ``KSBar.augment
+  proofChain env ``KSCap.top ``KSCap.effect
+  proofChain env ``KSCap.invisible ``KSCap.zero
+  proofChain env ``KSCap.firstSum ``KSUnary.reach
+  proofChain env ``KSCap.firstSum ``KSUnary.skip
+  proofChain env ``KSCap.lastSum ``KSUnary.past
+  proofChain env ``KSCap.lastSum ``KSUnary.head
+  proofChain env ``KSCap.lastSum ``KSUnary.skip
+  proofChain env ``KSCap.lastSum ``KSBar.boundarySucc
+  proofChain env ``KSCap.allFaces ``KSCap.firstSum
+  proofChain env ``KSCap.allFaces ``KSCap.lastSum
+  proofChain env ``KSCap.horizontalAt ``KSBar.overAt
+  proofChain env ``KSCap.afterRight ``KSCap.effect
+  proofChain env ``KSCap.afterRight ``KSCap.horizontalAt
+  proofChain env ``KSCap.beforeRight ``KSCap.allFaces
+  proofChain env ``KSCap.beforeRight ``KSCap.effect
+  proofChain env ``KSCap.beforeRight ``KSCap.gradeNext
+  proofChain env ``KSCap.signed ``KSDg.next
+  proofChain env ``KSCap.signed ``KSDg.sum
+  proofChain env ``KSCap.signed ``KSDg.square
+  proofChain env ``KSCap.shorter ``KSBar.boundaryZero
+  proofChain env ``KSCap.shorter ``KSBar.boundarySucc
+  proofChain env ``KSCap.shorter ``KSCap.zero
+  proofChain env ``KSCap.small ``KSBar.boundaryZero
+  proofChain env ``KSCap.small ``KSCap.zero
+  proofChain env ``KSCap.facesAt ``KSCap.deltaFocus
+  proofChain env ``KSCap.facesAt ``KSCap.shorter
+  proofChain env ``KSCap.facesAt ``KSCap.small
+  proofChain env ``KSCap.facesAt ``KSCap.afterRight
+  proofChain env ``KSCap.facesAt ``KSCap.beforeRight
+  proofChain env ``KSCap.facesAt ``KSCap.signed
+  proofChain env ``KSCap.faces ``KSCap.facesAt
+  proofChain env ``KSCap.verticalAt ``KSCap.gradeD
+  proofChain env ``KSCap.verticalAt ``KSCap.signTwice
+  proofChain env ``KSCap.verticalAt ``KSCap.focus
+  proofChain env ``KSCap.verticalAt ``KSCap.evaluate
+  proofChain env ``KSCap.vertical ``KSCap.verticalAt
+  proofChain env ``KSCap.chain ``KSCap.faces
+  proofChain env ``KSCap.chain ``KSCap.vertical
+  proofChain env ``KSCap.chain ``KSCap.allFaces

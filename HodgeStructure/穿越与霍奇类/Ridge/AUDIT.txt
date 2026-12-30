@@ -1,0 +1,148 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+RidgeDiff 9da42757cea58bb1c0f0074c2d7d1d57e6e9a6a5525b84e5159636f681886e1d
+RidgeQuad 1b35ebed8da73a1c5cb69a4db52750c7babd248e77d2c55074044c9f503281c4
+RidgeRead 192addfeb1e6255fc0b48b7be7cfa9f43c972638d2721e05d3ad5e0838c48c95
+RidgeOrder 93b9752228945bdae7542c1aafac1721445237717e48a0d28b88b345df695a30
+RidgeSmooth a7cd84ffe8f5712e9f10735adaa14cd4b6a41648dd0c6307c42ae7585ede68cd
+RidgeGap 7dd71a1484ece2a365590cc6dc6a3440995c4059f41518418511ad8422cda854
+RidgePolynomial 081579041ccb21020d2383ca25a3587129841beb6f17012ab0cc03af6b5a4d31
+RidgeCost b695758b64f186b801bc1cf924b48b673fc6d05c7ac31ae9e8bf91e03ba46726
+RidgeResidue 484b0fe65f76e1b4d76f5b74e7c95238c669124f7bfa66b406f2e926510a63c3
+RidgeBasis 848904161528ff90796b6cb53d11fffb3d4b2999145444f6601687c744bd0621
+RidgeLocal 1f9e94d380eaff54498f14e67335b5076ce5c3064b2cbac2feaec1340000944b
+RidgeGrid 0ab7972d9f2088b044e03b64037941a52790a2e61fbab091c42dc9c64571df46
+RidgeSample bfbf20cc1ef994df7c1cb3ba6d8d47b8edf8a75d8582e318527ba4e465a6d19f
+RidgeChoose 9c66dad38d8c0c6331f85724dbc0b817c203b3510f3b9fd9f4b21a3f0ad2d67f
+RidgeMeasure bcac564ded891b17e1518146a35672a4d2a7ff12fd6f86c9328baad85fa1ff35
+RidgeFewer 9987f8423a8ca975a383f3806af636f7a9dd6749514b42e0aeaf37513e33432e
+RidgeWeights 7fa7816ed4ca713981b993976660bf8e4b44d7c29675d65d82f5dd3516ecf3bc
+RidgeTogether cfc0c62a3a4b197caeb2fb4987fdd7dc46e6b651857accbb0ed728a26ba6787e
+RidgeCore e851f535e721e09f05e4cae9e0157fa2652c8a2e966babc1ca36e99bb9c81fc6
+RidgeAudit ace52707ff56a8d2526b26a069797701c5d3a42835b3e2bfc0e6dbc62a79a037
+'Ridge.diff_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.diff_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.doubled' depends on axioms: [propext, Quot.sound]
+'Ridge.keep_unit' depends on axioms: [propext, Quot.sound]
+'Ridge.develop' depends on axioms: [propext, Quot.sound]
+'Ridge.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.transfer_unit' depends on axioms: [propext, Quot.sound]
+'Ridge.swap_zero' depends on axioms: [propext, Quot.sound]
+'Ridge.choose_zero' depends on axioms: [propext, Quot.sound]
+'Ridge.smooth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.expand' depends on axioms: [propext]
+'Ridge.int_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.int_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.read_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.noise_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.finite_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.injective_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.surjective_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.basis_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.valid_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.valid_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.valid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.avoid_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.denominator_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.choose_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.choose_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.choose_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.all_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.conceal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.row_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.scaler_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.test_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.one_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.fewer_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 55 declarations
+Clean build PASS (local files)
+Inspector cb031e99e381a5ffc133f49a6d590d972a871d65d05ed7e3817a8cf4eb802349
+Ridge.one_test -> Ridge.combine
+Ridge.one_test -> Ridge.combine -> Ridge.row_unit
+Ridge.one_test -> Ridge.combine -> Ridge.avoid_prod
+Ridge.one_test -> Ridge.combine -> Ridge.single
+Ridge.one_test -> Ridge.combine -> Ridge.basis_pay
+Ridge.one_test -> Ridge.combine -> Ridge.basis_pay -> Ridge.span
+Ridge.one_test -> Ridge.combine -> Ridge.test_inj
+Ridge.one_test -> Ridge.combine -> Ridge.test_inj -> Ridge.distinct
+Ridge.one_test -> Ridge.combine -> Ridge.test_inj -> Ridge.visible
+Ridge.one_test -> Ridge.combine -> Ridge.row_unit -> Ridge.transfer_unit
+Ridge.one_test -> Ridge.sieve
+Ridge.one_test -> Ridge.sieve -> Ridge.remove
+Ridge.one_test -> Ridge.all_values
+Ridge.one_test -> Ridge.all_values -> Ridge.attain
+Ridge.one_test -> Ridge.all_values -> Ridge.attain -> Ridge.choose_top
+Ridge.one_test -> Ridge.all_values -> Ridge.attain -> Ridge.choose_degree
+Ridge.one_test -> Ridge.all_values -> Ridge.attain -> Ridge.choose_value
+Ridge.fewer_fail -> Ridge.conceal
+Ridge.fewer_fail -> Ridge.all_values
+Ridge.fewer_fail -> Ridge.all_values -> Ridge.attain
+Ridge.fewer_fail -> Ridge.all_values -> Ridge.samples
+Ridge.fewer_fail -> Ridge.all_values -> Ridge.samples -> Ridge.extract
+Ridge.optimal -> Ridge.samples
+Ridge.optimal -> Ridge.samples -> Ridge.extract
+Ridge.optimal -> Ridge.samples -> Ridge.extract -> Ridge.contribution
+Ridge.optimal -> Ridge.samples -> Ridge.extract -> Ridge.contribution -> Ridge.denominator_factor
+Ridge.optimal -> Ridge.samples -> Ridge.extract -> Ridge.contribution -> Ridge.basis_pay
+Ridge.optimal -> Ridge.samples -> Ridge.extract -> Ridge.contribution -> Ridge.basis_pay -> Ridge.span
+Ridge.optimal -> Ridge.samples -> Ridge.extract -> Ridge.distinct
+Ridge.optimal -> Ridge.samples -> Ridge.extract -> Ridge.valid_sum
+Ridge.optimal -> Ridge.samples -> Ridge.extract -> Ridge.valid_sum -> Ridge.valid_plus
+Ridge.optimal -> Ridge.samples -> Ridge.extract -> Ridge.valid_sum -> Ridge.valid_zero
+Ridge.optimal -> Ridge.samples -> Ridge.remove
+Ridge.optimal -> Ridge.samples -> Ridge.visible
+Ridge.optimal -> Ridge.attain -> Ridge.choose_top
+Ridge.optimal -> Ridge.attain -> Ridge.choose_value
+Ridge.optimal -> Ridge.attain -> Ridge.choose_degree
+Ridge.cost -> Ridge.smooth_lower
+Ridge.cost -> Ridge.smooth_lower -> Ridge.choose_zero
+Ridge.cost -> Ridge.smooth_lower -> Ridge.choose_zero -> Ridge.swap_zero
+Ridge.cost -> Ridge.smooth_lower -> Ridge.denominator
+Ridge.cost -> Ridge.smooth_lower -> Ridge.denominator -> Ridge.at_prime
+Ridge.cost -> Ridge.smooth_lower -> Ridge.denominator -> Ridge.at_prime -> Ridge.develop
+Ridge.cost -> Ridge.smooth_lower -> Ridge.choose_zero -> Ridge.swap_zero -> Ridge.doubled
+Ridge.cost -> Ridge.smooth_lower -> Ridge.denominator -> Ridge.at_prime -> Ridge.develop -> Ridge.keep_unit
+Ridge.cost -> Ridge.smooth_lower -> Ridge.denominator -> Ridge.at_prime -> Ridge.relation
+Ridge.cost -> Ridge.smooth_lower -> Ridge.denominator -> Ridge.at_prime -> Ridge.relation -> Ridge.span
+Ridge.cost -> Ridge.smooth_lower -> Ridge.denominator -> Ridge.at_prime -> Ridge.relation -> Ridge.project
+Ridge.cost -> Ridge.smooth_lower -> Ridge.denominator -> Ridge.at_prime -> Ridge.relation -> Ridge.project -> Ridge.diff_add
+Ridge.cost -> Ridge.smooth_lower -> Ridge.denominator -> Ridge.at_prime -> Ridge.relation -> Ridge.project -> Ridge.diff_scale
+Ridge.cost -> Ridge.smooth_lower -> Ridge.denominator -> Ridge.at_prime -> Ridge.relation -> Ridge.project -> Ridge.recover
+Ridge.cost -> Ridge.smooth_lower -> Ridge.denominator -> Ridge.at_prime -> Ridge.relation -> Ridge.project -> Ridge.silent
+Ridge.cost -> Ridge.smooth_lower -> Ridge.denominator -> Ridge.at_prime -> Ridge.strip
+Ridge.cost -> Ridge.finite_data -> Ridge.separate
+Ridge.cost -> Ridge.finite_data -> Ridge.separate -> Ridge.expand
+Ridge.cost -> Ridge.finite_data -> Ridge.noise_int
+Ridge.cost -> Ridge.finite_data -> Ridge.noise_int -> Ridge.int_residual -> Ridge.int_gap
+Ridge.cost -> Ridge.finite_data -> Ridge.noise_int -> Ridge.int_residual
+Ridge.cost -> Ridge.finite_data -> Ridge.read_top
+Ridge.cost -> Ridge.finite_data
+Ridge.surjective_mod -> Ridge.injective_mod
+Ridge.surjective_mod -> Ridge.injective_mod -> Ridge.transfer_unit
+Proof term paths PASS: 62
+Local module replay PASS 20
+leanchecker --fresh RidgeAudit
+replaying RidgeAudit with --fresh
+Kernel replay PASS
