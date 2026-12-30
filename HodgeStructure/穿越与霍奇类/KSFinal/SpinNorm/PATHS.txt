@@ -1,0 +1,89 @@
+import KSFinalSpinNormCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.SpinNorm.carrier_iso ``KSFinal.SpinNorm.carrier
+  proofChain env ``KSFinal.SpinNorm.carrier_iso ``KSFinal.SpinNorm.left_right
+  proofChain env ``KSFinal.SpinNorm.carrier_iso ``KSFinal.SpinNorm.trace_diagonal
+  proofChain env ``KSFinal.SpinNorm.carrier_iso ``KSFinal.SpinNorm.target_diagonal
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.observed_iff
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.minimum_and_degree
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.balance_recipe
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.total_four
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.Paid.lower
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.mass_add_le
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.nonneg
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.positive
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.Tight.times
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.peak
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.tower
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.tight_six
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.fit_diff
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.fit_duo
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.Tight.extend
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.Tied.dual
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.Tied.neg
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.Tied.sub
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.Tight.dual
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.Tight.neg
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.Tile
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.Cup
+  proofChain env ``KSFinal.SpinNorm.observed_recipe ``KSFinal.SpinNorm.Paid
+  proofChain env ``KSFinal.SpinNorm.minimum_and_degree ``KSFinal.SpinNorm.tile_diff
+  proofChain env ``KSFinal.SpinNorm.minimum_and_degree ``KSFinal.SpinNorm.tile_duo
+  proofChain env ``KSFinal.SpinNorm.minimum_and_degree ``KSFinal.SpinNorm.comp_mass
+  proofChain env ``KSFinal.SpinNorm.minimum_and_degree ``KSFinal.SpinNorm.diff_mass
+  proofChain env ``KSFinal.SpinNorm.minimum_and_degree ``KSFinal.SpinNorm.duo_mass
+  proofChain env ``KSFinal.SpinNorm.minimum_and_degree ``KSFinal.SpinNorm.mass_times
+  proofChain env ``KSFinal.SpinNorm.minimum_and_degree ``KSFinal.SpinNorm.tight_zero
+  proofChain env ``KSFinal.SpinNorm.minimum_and_degree ``KSFinal.SpinNorm.supported_neg
+  proofChain env ``KSFinal.SpinNorm.minimum_and_degree ``KSFinal.SpinNorm.Fits.support
+  proofChain env ``KSFinal.SpinNorm.minimum_and_degree ``KSFinal.SpinNorm.Fits.mass_eq
+  proofChain env ``KSFinal.SpinNorm.sharp_on_three ``KSFinal.SpinNorm.comp_self
+  proofChain env ``KSFinal.SpinNorm.sharp_on_three ``KSFinal.SpinNorm.tight_six
+  proofChain env ``KSFinal.SpinNorm.sharp_on_three ``KSFinal.SpinNorm.Cup.four
+  proofChain env ``KSFinal.SpinNorm.sharp_on_three ``KSFinal.SpinNorm.Paid.lower
+  proofChain env ``KSFinal.SpinNorm.sharp_on_three ``KSFinal.SpinNorm.total_le_mass
+  proofChain env ``KSFinal.SpinNorm.sharp_on_three ``KSFinal.SpinNorm.mass_le_total_neg
+  proofChain env ``KSFinal.SpinNorm.sparse_witness ``KSFinal.SpinNorm.span_detects
+  proofChain env ``KSFinal.SpinNorm.sparse_witness ``KSFinal.SpinNorm.probe_two
+  proofChain env ``KSFinal.SpinNorm.sparse_witness ``KSFinal.SpinNorm.mixed_scale
+  proofChain env ``KSFinal.SpinNorm.sparse_witness ``KSFinal.SpinNorm.mixed_symm
+  proofChain env ``KSFinal.SpinNorm.sparse_witness ``KSFinal.SpinNorm.mixed_self
+  proofChain env ``KSFinal.SpinNorm.sparse_witness ``KSFinal.SpinNorm.mixed_add
+  proofChain env ``KSFinal.SpinNorm.two_probes ``KSFinal.SpinNorm.read_value
+  proofChain env ``KSFinal.SpinNorm.two_probes ``KSFinal.SpinNorm.read_nonzero
+  proofChain env ``KSFinal.SpinNorm.two_probes ``KSFinal.SpinNorm.orbit_separates
+  proofChain env ``KSFinal.SpinNorm.two_probes ``KSFinal.SpinNorm.pair_injective
+  proofChain env ``KSFinal.SpinNorm.two_probes ``KSFinal.SpinNorm.wedge_reverse
+  proofChain env ``KSFinal.SpinNorm.joint_outputs ``KSFinal.SpinNorm.read_value
+  proofChain env ``KSFinal.SpinNorm.joint_outputs ``KSFinal.SpinNorm.read_nonzero
+  proofChain env ``KSFinal.SpinNorm.joint_outputs ``KSFinal.SpinNorm.orbit_separates
+  proofChain env ``KSFinal.SpinNorm.joint_outputs ``KSFinal.SpinNorm.pair_injective
+  proofChain env ``KSFinal.SpinNorm.joint_outputs ``KSFinal.SpinNorm.dot_kernel
+  proofChain env ``KSFinal.SpinNorm.joint_outputs ``KSFinal.SpinNorm.dot_range

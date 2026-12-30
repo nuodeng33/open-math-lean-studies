@@ -1,0 +1,34 @@
+import KfourReal
+
+#print axioms Kfour.low_even
+#print axioms Kfour.residue
+#print axioms Kfour.price_suffices
+#print axioms Kfour.plus
+#print axioms Kfour.times
+#print axioms Kfour.change
+#print axioms Kfour.shift
+#print axioms Kfour.even
+#print axioms Kfour.h2
+#print axioms Kfour.double_pair
+#print axioms Kfour.h1
+#print axioms Kfour.triple
+#print axioms Kfour.realise_pair
+#print axioms Kfour.realise_triple
+#print axioms Kfour.begin_rank
+#print axioms Kfour.coordinate
+#print axioms Kfour.build
+#print axioms Kfour.top_eq
+#print axioms Kfour.make
+#print axioms Kfour.uniform
+#print axioms Kfour.attainable
+#print axioms Kfour.consecutive
+#print axioms Kfour.square_parity
+#print axioms Kfour.read_ten
+#print axioms Kfour.cancel_half
+#print axioms Kfour.recover
+#print axioms Kfour.inverse
+#print axioms Kfour.exact_profile
+#print axioms Kfour.complete_lift
+#print axioms Kfour.rank_list
+#print axioms Kfour.common
+#print axioms Kfour.square_ten

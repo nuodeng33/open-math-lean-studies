@@ -1,0 +1,98 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+KfourFirst cc5e8d094a39459dd9fe2b63ca489a3c3be94b8f67fb80545b3cabc30b61c8b9
+KfourModel c1785607934705894cfe8753564576a1511fcac68e3806a04a0c2446c44447ac
+KfourLines 7bea172ec7982c5d190747cd5a900916093341ce24d84812e08adae3591278fc
+KfourSpan 734b66f3e0fc707b3e690ca335a39bd7a242fb56ba0b36afa3181f08d09ac9ac
+KfourBuild 28a04f34200dde34436ab7868ce3263807a91a239d9986e17d37e49db0f779ab
+KfourUntwist 2b6ea7a358ddefd35510a845884c8863526fc4c3925b20a4a5faae8fbf9b3cf4
+KfourUpper fc46d777b16f6682876a2b05f08534ece0d5c2900aab35136c5525c3c446ed01
+KfourInteger d1313a2dbd925efc8ae3300e84805ec2842324a1982cbdb2218f0003e24514c4
+KfourProfile 1370c4ac085afd89e715896fd777f5a7a6a157037a938fdad55e5cfb891a63f4
+KfourReal 4e29a961a8905c35d0f084d8fcf81f49fd3c1bdff0006b923250c3961e2aa4c4
+KfourAudit 1da17837ebfea7d307dad70fabc8db5ba093f4df31a12f202a8bcfe17fba49da
+'Kfour.low_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kfour.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kfour.price_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kfour.plus' depends on axioms: [propext]
+'Kfour.times' depends on axioms: [propext]
+'Kfour.change' depends on axioms: [propext]
+'Kfour.shift' depends on axioms: [propext]
+'Kfour.even' depends on axioms: [propext, Quot.sound]
+'Kfour.h2' depends on axioms: [propext, Quot.sound]
+'Kfour.double_pair' depends on axioms: [propext, Quot.sound]
+'Kfour.h1' depends on axioms: [propext]
+'Kfour.triple' depends on axioms: [propext, Quot.sound]
+'Kfour.realise_pair' depends on axioms: [propext, Quot.sound]
+'Kfour.realise_triple' depends on axioms: [propext, Quot.sound]
+'Kfour.begin_rank' depends on axioms: [propext, Quot.sound]
+'Kfour.coordinate' depends on axioms: [propext, Quot.sound]
+'Kfour.build' depends on axioms: [propext, Quot.sound]
+'Kfour.top_eq' depends on axioms: [propext, Quot.sound]
+'Kfour.make' depends on axioms: [propext, Quot.sound]
+'Kfour.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kfour.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kfour.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kfour.square_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kfour.read_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kfour.cancel_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kfour.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kfour.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kfour.exact_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kfour.complete_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kfour.rank_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kfour.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kfour.square_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 32 declarations
+Clean build PASS (local files)
+Inspector d0c846f29a397bc3c76042fee6993039efd90047a4b613063aaaac49be25c5bd
+Kfour.square_ten -> Kfour.common
+Kfour.square_ten -> Kfour.common -> Kfour.exact_profile
+Kfour.square_ten -> Kfour.common -> Kfour.exact_profile -> Kfour.recover
+Kfour.square_ten -> Kfour.common -> Kfour.exact_profile -> Kfour.recover -> Kfour.read_ten
+Kfour.square_ten -> Kfour.common -> Kfour.exact_profile -> Kfour.recover -> Kfour.cancel_half
+Kfour.square_ten -> Kfour.common -> Kfour.exact_profile -> Kfour.recover -> Kfour.square_parity
+Kfour.square_ten -> Kfour.common -> Kfour.exact_profile -> Kfour.recover -> Kfour.square_parity -> Kfour.consecutive
+Kfour.square_ten -> Kfour.common -> Kfour.exact_profile -> Kfour.inverse
+Kfour.square_ten -> Kfour.common -> Kfour.uniform
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.price_suffices
+Kfour.square_ten -> Kfour.common -> Kfour.exact_profile -> Kfour.inverse -> Kfour.residue
+Kfour.square_ten -> Kfour.common -> Kfour.exact_profile -> Kfour.low_even
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.make
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.make -> Kfour.top_eq
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.make -> Kfour.build
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.make -> Kfour.build -> Kfour.begin_rank
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.make -> Kfour.build -> Kfour.begin_rank -> Kfour.h2 -> Kfour.even
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.make -> Kfour.build -> Kfour.begin_rank -> Kfour.h2
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.make -> Kfour.build -> Kfour.coordinate
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.make -> Kfour.build -> Kfour.coordinate -> Kfour.realise_pair
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.make -> Kfour.build -> Kfour.coordinate -> Kfour.realise_pair -> Kfour.double_pair
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.make -> Kfour.build -> Kfour.coordinate -> Kfour.realise_triple
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.make -> Kfour.build -> Kfour.coordinate -> Kfour.realise_triple -> Kfour.triple
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.make -> Kfour.build -> Kfour.begin_rank -> Kfour.h1
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.make -> Kfour.build -> Kfour.begin_rank -> Kfour.h1 -> Kfour.shift
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.make -> Kfour.build -> Kfour.change
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.make -> Kfour.build -> Kfour.begin_rank -> Kfour.times
+Kfour.square_ten -> Kfour.common -> Kfour.uniform -> Kfour.make -> Kfour.build -> Kfour.plus
+Kfour.rank_list -> Kfour.exact_profile
+Kfour.rank_list -> Kfour.complete_lift
+Kfour.rank_list -> Kfour.complete_lift -> Kfour.attainable
+Kfour.rank_list -> Kfour.exact_profile -> Kfour.inverse -> Kfour.residue
+Kfour.rank_list -> Kfour.complete_lift -> Kfour.attainable -> Kfour.make
+Kfour.rank_list -> Kfour.complete_lift -> Kfour.attainable -> Kfour.make -> Kfour.top_eq
+Kfour.rank_list -> Kfour.complete_lift -> Kfour.attainable -> Kfour.make -> Kfour.build
+Kfour.rank_list -> Kfour.complete_lift -> Kfour.attainable -> Kfour.make -> Kfour.build -> Kfour.coordinate
+Kfour.rank_list -> Kfour.complete_lift -> Kfour.attainable -> Kfour.make -> Kfour.build -> Kfour.begin_rank
+Kfour.rank_list -> Kfour.complete_lift -> Kfour.attainable -> Kfour.make -> Kfour.build -> Kfour.coordinate -> Kfour.realise_pair
+Kfour.rank_list -> Kfour.complete_lift -> Kfour.attainable -> Kfour.make -> Kfour.build -> Kfour.coordinate -> Kfour.realise_triple
+Kfour.common -> Kfour.uniform
+Kfour.common -> Kfour.exact_profile
+Kfour.common -> Kfour.exact_profile -> Kfour.recover
+Kfour.common -> Kfour.uniform -> Kfour.price_suffices
+Kfour.common -> Kfour.exact_profile -> Kfour.recover -> Kfour.read_ten
+Proof term paths PASS: 44
+Local module replay PASS 11
+leanchecker --fresh KfourAudit
+replaying KfourAudit with --fresh
+Kernel replay PASS

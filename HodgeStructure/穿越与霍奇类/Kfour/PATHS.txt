@@ -1,0 +1,73 @@
+import KfourReal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Kfour."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Kfour.square_ten ``Kfour.common
+  proofChain env ``Kfour.square_ten ``Kfour.exact_profile
+  proofChain env ``Kfour.square_ten ``Kfour.recover
+  proofChain env ``Kfour.square_ten ``Kfour.read_ten
+  proofChain env ``Kfour.square_ten ``Kfour.cancel_half
+  proofChain env ``Kfour.square_ten ``Kfour.square_parity
+  proofChain env ``Kfour.square_ten ``Kfour.consecutive
+  proofChain env ``Kfour.square_ten ``Kfour.inverse
+  proofChain env ``Kfour.square_ten ``Kfour.uniform
+  proofChain env ``Kfour.square_ten ``Kfour.price_suffices
+  proofChain env ``Kfour.square_ten ``Kfour.residue
+  proofChain env ``Kfour.square_ten ``Kfour.low_even
+  proofChain env ``Kfour.square_ten ``Kfour.make
+  proofChain env ``Kfour.square_ten ``Kfour.top_eq
+  proofChain env ``Kfour.square_ten ``Kfour.build
+  proofChain env ``Kfour.square_ten ``Kfour.begin_rank
+  proofChain env ``Kfour.square_ten ``Kfour.even
+  proofChain env ``Kfour.square_ten ``Kfour.h2
+  proofChain env ``Kfour.square_ten ``Kfour.coordinate
+  proofChain env ``Kfour.square_ten ``Kfour.realise_pair
+  proofChain env ``Kfour.square_ten ``Kfour.double_pair
+  proofChain env ``Kfour.square_ten ``Kfour.realise_triple
+  proofChain env ``Kfour.square_ten ``Kfour.triple
+  proofChain env ``Kfour.square_ten ``Kfour.h1
+  proofChain env ``Kfour.square_ten ``Kfour.shift
+  proofChain env ``Kfour.square_ten ``Kfour.change
+  proofChain env ``Kfour.square_ten ``Kfour.times
+  proofChain env ``Kfour.square_ten ``Kfour.plus
+  proofChain env ``Kfour.rank_list ``Kfour.exact_profile
+  proofChain env ``Kfour.rank_list ``Kfour.complete_lift
+  proofChain env ``Kfour.rank_list ``Kfour.attainable
+  proofChain env ``Kfour.rank_list ``Kfour.residue
+  proofChain env ``Kfour.rank_list ``Kfour.make
+  proofChain env ``Kfour.rank_list ``Kfour.top_eq
+  proofChain env ``Kfour.rank_list ``Kfour.build
+  proofChain env ``Kfour.rank_list ``Kfour.coordinate
+  proofChain env ``Kfour.rank_list ``Kfour.begin_rank
+  proofChain env ``Kfour.rank_list ``Kfour.realise_pair
+  proofChain env ``Kfour.rank_list ``Kfour.realise_triple
+  proofChain env ``Kfour.common ``Kfour.uniform
+  proofChain env ``Kfour.common ``Kfour.exact_profile
+  proofChain env ``Kfour.common ``Kfour.recover
+  proofChain env ``Kfour.common ``Kfour.price_suffices
+  proofChain env ``Kfour.common ``Kfour.read_ten
