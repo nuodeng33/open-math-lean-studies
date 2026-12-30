@@ -1,0 +1,53 @@
+import TwinOrderCost
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["TwinOrder."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``TwinOrder.left_over ``TwinOrder.dichotomy
+  proofChain env ``TwinOrder.left_over ``TwinOrder.small
+  proofChain env ``TwinOrder.left_over ``TwinOrder.forced
+  proofChain env ``TwinOrder.left_over ``TwinOrder.count
+  proofChain env ``TwinOrder.left_over ``TwinOrder.hit
+  proofChain env ``TwinOrder.left_over ``TwinOrder.grid
+  proofChain env ``TwinOrder.left_over ``TwinOrder.second_forbidden
+  proofChain env ``TwinOrder.left_over ``TwinOrder.lifted
+  proofChain env ``TwinOrder.contrast ``TwinOrder.small
+  proofChain env ``TwinOrder.contrast ``TwinOrder.forced
+  proofChain env ``TwinOrder.contrast ``TwinOrder.count
+  proofChain env ``TwinOrder.contrast ``TwinOrder.hit
+  proofChain env ``TwinOrder.contrast ``TwinOrder.grid
+  proofChain env ``TwinOrder.contrast ``TwinOrder.even_cost
+  proofChain env ``TwinOrder.contrast ``TwinOrder.first
+  proofChain env ``TwinOrder.contrast ``TwinOrder.last
+  proofChain env ``TwinOrder.contrast ``TwinOrder.lifted
+  proofChain env ``TwinOrder.contrast ``TwinOrder.second_forbidden
+  proofChain env ``TwinOrder.lone ``TwinOrder.first
+  proofChain env ``TwinOrder.lone ``TwinOrder.last
+  proofChain env ``TwinOrder.second_forbidden ``TwinOrder.lifted
+  proofChain env ``TwinOrder.dichotomy ``TwinOrder.small
+  proofChain env ``TwinOrder.dichotomy ``TwinOrder.hit
+  proofChain env ``TwinOrder.dichotomy ``TwinOrder.forced

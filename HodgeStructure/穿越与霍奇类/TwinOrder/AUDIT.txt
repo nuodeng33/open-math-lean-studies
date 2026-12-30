@@ -1,0 +1,54 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TwinOrderWitness 1008036e686f1dc8999c170b6a04492410d88965b525bbe8fc083aafc45682f0
+TwinOrderTri 69c932f85c2a767fd50699a54b46eb32a8153b73c79546eb1e5afe0276bf1d2d
+TwinOrderLift a885f199238efd4bbb91ee4c97e3939228800647806803bd6c6331c32c60b5a6
+TwinOrderCost 5b86a2391385a49573cc6b73ad6c03e172e8010fb96476ce750776d8cfa1f41f
+TwinOrderAudit 57c2940c0f6d1728b9caa5eea334c55a65ae7a6e582f8a4aafaa576638e39790
+'TwinOrder.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinOrder.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinOrder.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinOrder.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinOrder.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinOrder.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinOrder.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinOrder.second_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinOrder.left_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinOrder.first' does not depend on any axioms
+'TwinOrder.last' does not depend on any axioms
+'TwinOrder.even_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinOrder.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinOrder.lone' does not depend on any axioms
+Axiom audit PASS: 14 declarations
+Clean build PASS (local files)
+Inspector a1c6ee83147ca807e9c15b345237f66dddb3fcfd5bebab6f743e3237acfeb838
+TwinOrder.left_over -> TwinOrder.dichotomy
+TwinOrder.left_over -> TwinOrder.dichotomy -> TwinOrder.small
+TwinOrder.left_over -> TwinOrder.dichotomy -> TwinOrder.small -> TwinOrder.forced
+TwinOrder.left_over -> TwinOrder.dichotomy -> TwinOrder.small -> TwinOrder.count
+TwinOrder.left_over -> TwinOrder.dichotomy -> TwinOrder.small -> TwinOrder.count -> TwinOrder.hit
+TwinOrder.left_over -> TwinOrder.dichotomy -> TwinOrder.small -> TwinOrder.count -> TwinOrder.hit -> TwinOrder.grid
+TwinOrder.left_over -> TwinOrder.second_forbidden
+TwinOrder.left_over -> TwinOrder.second_forbidden -> TwinOrder.lifted
+TwinOrder.contrast -> TwinOrder.small
+TwinOrder.contrast -> TwinOrder.small -> TwinOrder.forced
+TwinOrder.contrast -> TwinOrder.small -> TwinOrder.count
+TwinOrder.contrast -> TwinOrder.small -> TwinOrder.count -> TwinOrder.hit
+TwinOrder.contrast -> TwinOrder.small -> TwinOrder.count -> TwinOrder.hit -> TwinOrder.grid
+TwinOrder.contrast -> TwinOrder.even_cost
+TwinOrder.contrast -> TwinOrder.even_cost -> TwinOrder.first
+TwinOrder.contrast -> TwinOrder.even_cost -> TwinOrder.last
+TwinOrder.contrast -> TwinOrder.lifted
+TwinOrder.contrast -> TwinOrder.second_forbidden
+TwinOrder.lone -> TwinOrder.first
+TwinOrder.lone -> TwinOrder.last
+TwinOrder.second_forbidden -> TwinOrder.lifted
+TwinOrder.dichotomy -> TwinOrder.small
+TwinOrder.dichotomy -> TwinOrder.small -> TwinOrder.count -> TwinOrder.hit
+TwinOrder.dichotomy -> TwinOrder.small -> TwinOrder.forced
+Proof term paths PASS: 24
+Local module replay PASS 5
+leanchecker --fresh TwinOrderAudit
+replaying TwinOrderAudit with --fresh
+Kernel replay PASS
