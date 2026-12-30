@@ -1,0 +1,68 @@
+import OutletCycle
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["RulingTrace."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``RulingTrace.sextic ``RulingTrace.cycle_to_layer
+  proofChain env ``RulingTrace.sextic ``RulingTrace.remaining_volume
+  proofChain env ``RulingTrace.sextic ``RulingTrace.peak
+  proofChain env ``RulingTrace.sextic ``RulingTrace.square_sum
+  proofChain env ``RulingTrace.sextic ``RulingTrace.witness
+  proofChain env ``RulingTrace.sextic ``RulingTrace.turn_label
+  proofChain env ``RulingTrace.sextic ``RulingTrace.injective_word
+  proofChain env ``RulingTrace.sextic ``RulingTrace.survives
+  proofChain env ``RulingTrace.sextic ``RulingTrace.nonzero_self
+  proofChain env ``RulingTrace.sextic ``RulingTrace.one_link
+  proofChain env ``RulingTrace.bidegree ``RulingTrace.cycle_to_layer
+  proofChain env ``RulingTrace.bidegree ``RulingTrace.peak
+  proofChain env ``RulingTrace.bidegree ``RulingTrace.survives
+  proofChain env ``RulingTrace.cycle_to_layer ``RulingTrace.alternate_dot
+  proofChain env ``RulingTrace.cycle_to_layer ``RulingTrace.peak
+  proofChain env ``RulingTrace.cycle_to_layer ``RulingTrace.retrieve
+  proofChain env ``RulingTrace.strip ``RulingTrace.retrieve
+  proofChain env ``RulingTrace.strip ``RulingTrace.remaining_volume
+  proofChain env ``RulingTrace.retrieve ``RulingTrace.survives
+  proofChain env ``RulingTrace.retrieve ``RulingTrace.nonzero_self
+  proofChain env ``RulingTrace.nonzero_self ``RulingTrace.support_form
+  proofChain env ``RulingTrace.support_form ``RulingTrace.one_link
+  proofChain env ``RulingTrace.survives ``RulingTrace.top_nonzero
+  proofChain env ``RulingTrace.survives ``RulingTrace.full_sizes
+  proofChain env ``RulingTrace.survives ``RulingTrace.sector_zero
+  proofChain env ``RulingTrace.top_nonzero ``RulingTrace.top_sector
+  proofChain env ``RulingTrace.full_sizes ``RulingTrace.fit
+  proofChain env ``RulingTrace.fit ``RulingTrace.injective_word
+  proofChain env ``RulingTrace.sector_zero ``RulingTrace.full_sizes
+  proofChain env ``RulingTrace.top_sector ``RulingTrace.top_word
+  proofChain env ``RulingTrace.remaining_volume ``RulingTrace.top_word
+  proofChain env ``RulingTrace.remaining_volume ``RulingTrace.reduced_sign
+  proofChain env ``RulingTrace.remaining_volume ``RulingTrace.insert_id
+  proofChain env ``RulingTrace.reduced_sign ``RulingTrace.insert_swap
+  proofChain env ``RulingTrace.top_word ``RulingTrace.injective_word
+  proofChain env ``RulingTrace.top_word ``RulingTrace.delta_basis
+  proofChain env ``RulingTrace.top_word ``RulingTrace.delta_perm
+  proofChain env ``RulingTrace.top_word ``RulingTrace.changes_perm
+  proofChain env ``RulingTrace.canonical_value ``RulingTrace.delta_basis

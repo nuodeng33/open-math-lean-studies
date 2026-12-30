@@ -1,0 +1,86 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+RulingKernel 1e424848742d02f6358597a8ef527e384ccf007530bdc5dcb497420899694fd5
+RulingSigns b63757e65a9b0b72d7c781b859f60445dfb1c9078f42bf88b35145039a706826
+RulingTable 15a89a957cd193097eb4acfa9bfd10405a0c382985b3d7ec47563d25abf94688
+RulingPair 04a6bf2ed486d86bf09c839b543bf2c25af983e2548b0a7aa75d468791e6930d
+RulingShift 978320a28957c2a7c7fb6717803da7d5a89d12bc8fdf33d2a7917cec46babfd0
+RulingWitness 0933869e56d981e06454d9f7e5608c01a13752cec3db54510586920c7197e46c
+RulingCount fb82aca672dc85254c95da677399b79a43feabcfcb8ce4d602763093aac80186
+RulingEven 0ca7422a014d80c27e0e263ddcd3e11b9d67e7000e3110f75a82c27ed9dc12b6
+RulingBranches b9e1bb0a1ebc18be98173efd62717a18533c8346fe5112fef50b04af95d73949
+OutletSwap 1985b99bdaf10c6b862f043be61841632902f50da0c2474f29ba63b7251fd733
+OutletThree c106e74bd15956e12ff31ef1d275593b547dce4c9a2fbf5ca90e06a01e669b78
+OutletClip f78de775138f10af312cb46b77d76de5d4210ee9b3c05f7179098def19d63e75
+OutletPairing b0e5c39f03779dc1aa2229def302d5ea838d69509357a8e325b1d1658617f960
+OutletCycle 3bf576d0852bb10662a3cd80e9df12108438dbbb1b7ec92cfe384a81ac19f343
+OutletAudit 613d27ebe95ee16eb43fadebe8948e9f0127ad3b12dd99796e07ba35f7487bbb
+'RulingTrace.changes_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.injective_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.top_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.full_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.sector_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.top_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.top_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.insert_id' depends on axioms: [propext, Quot.sound]
+'RulingTrace.insert_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.reduced_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.remaining_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.one_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.support_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.nonzero_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.retrieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.canonical_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.cycle_to_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.sextic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.bidegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 22 declarations
+Clean build PASS (local files)
+Inspector 9633773f70d8886c495937592646e412e59acbad40a325c9e4fd5ca8bee8401d
+RulingTrace.sextic -> RulingTrace.cycle_to_layer
+RulingTrace.sextic -> RulingTrace.remaining_volume
+RulingTrace.sextic -> RulingTrace.cycle_to_layer -> RulingTrace.peak
+RulingTrace.sextic -> RulingTrace.cycle_to_layer -> RulingTrace.peak -> RulingTrace.positive -> RulingTrace.square_sum
+RulingTrace.sextic -> RulingTrace.cycle_to_layer -> RulingTrace.peak -> RulingTrace.witness
+RulingTrace.sextic -> RulingTrace.cycle_to_layer -> RulingTrace.peak -> RulingTrace.witness -> RulingTrace.term -> RulingTrace.marker_image -> RulingTrace.turn_label
+RulingTrace.sextic -> RulingTrace.remaining_volume -> RulingTrace.top_word -> RulingTrace.injective_word
+RulingTrace.sextic -> RulingTrace.cycle_to_layer -> RulingTrace.retrieve -> RulingTrace.survives
+RulingTrace.sextic -> RulingTrace.cycle_to_layer -> RulingTrace.retrieve -> RulingTrace.nonzero_self
+RulingTrace.sextic -> RulingTrace.cycle_to_layer -> RulingTrace.retrieve -> RulingTrace.nonzero_self -> RulingTrace.support_form -> RulingTrace.one_link
+RulingTrace.bidegree -> RulingTrace.cycle_to_layer
+RulingTrace.bidegree -> RulingTrace.cycle_to_layer -> RulingTrace.peak
+RulingTrace.bidegree -> RulingTrace.cycle_to_layer -> RulingTrace.retrieve -> RulingTrace.survives
+RulingTrace.cycle_to_layer -> RulingTrace.alternate_dot
+RulingTrace.cycle_to_layer -> RulingTrace.peak
+RulingTrace.cycle_to_layer -> RulingTrace.retrieve
+RulingTrace.strip -> RulingTrace.retrieve
+RulingTrace.strip -> RulingTrace.remaining_volume
+RulingTrace.retrieve -> RulingTrace.survives
+RulingTrace.retrieve -> RulingTrace.nonzero_self
+RulingTrace.nonzero_self -> RulingTrace.support_form
+RulingTrace.support_form -> RulingTrace.one_link
+RulingTrace.survives -> RulingTrace.top_nonzero
+RulingTrace.survives -> RulingTrace.full_sizes
+RulingTrace.survives -> RulingTrace.sector_zero
+RulingTrace.top_nonzero -> RulingTrace.top_sector
+RulingTrace.full_sizes -> RulingTrace.fit
+RulingTrace.fit -> RulingTrace.injective_word
+RulingTrace.sector_zero -> RulingTrace.full_sizes
+RulingTrace.top_sector -> RulingTrace.top_word
+RulingTrace.remaining_volume -> RulingTrace.top_word
+RulingTrace.remaining_volume -> RulingTrace.reduced_sign
+RulingTrace.remaining_volume -> RulingTrace.insert_id
+RulingTrace.reduced_sign -> RulingTrace.insert_swap
+RulingTrace.top_word -> RulingTrace.injective_word
+RulingTrace.top_word -> RulingTrace.delta_basis
+RulingTrace.top_word -> RulingTrace.delta_perm
+RulingTrace.top_word -> RulingTrace.changes_perm
+RulingTrace.canonical_value -> RulingTrace.delta_basis
+Proof term paths PASS: 39
+leanchecker --fresh OutletAudit
+replaying OutletAudit with --fresh
+Kernel replay PASS

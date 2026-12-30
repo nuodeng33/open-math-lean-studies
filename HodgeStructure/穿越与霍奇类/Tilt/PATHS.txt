@@ -1,0 +1,122 @@
+import TiltMarked
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["TiltChoice.", "PeriodMotion."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``TiltChoice.marked ``TiltChoice.from_null
+  proofChain env ``TiltChoice.marked ``TiltChoice.balanced
+  proofChain env ``TiltChoice.marked ``TiltChoice.near
+  proofChain env ``TiltChoice.marked ``TiltChoice.hol_nonzero
+  proofChain env ``TiltChoice.marked ``TiltChoice.common_scalar
+  proofChain env ``TiltChoice.marked ``TiltChoice.centralizer
+  proofChain env ``TiltChoice.marked ``TiltChoice.full_bits
+  proofChain env ``TiltChoice.marked ``PeriodMotion.tableOff
+  proofChain env ``TiltChoice.marked ``PeriodMotion.tableSquare
+  proofChain env ``TiltChoice.marked ``TiltChoice.local_coeff
+  proofChain env ``TiltChoice.from_null ``TiltChoice.one_per_axis
+  proofChain env ``TiltChoice.from_null ``TiltChoice.hol_nonzero
+  proofChain env ``TiltChoice.one_per_axis ``TiltChoice.common_scalar
+  proofChain env ``TiltChoice.one_per_axis ``TiltChoice.agree
+  proofChain env ``TiltChoice.one_per_axis ``PeriodMotion.rightZero
+  proofChain env ``TiltChoice.one_per_axis ``PeriodMotion.rightOne
+  proofChain env ``TiltChoice.agree ``TiltChoice.unique_ratio
+  proofChain env ``TiltChoice.agree ``TiltChoice.from_tilt
+  proofChain env ``TiltChoice.common_scalar ``TiltChoice.commute_word
+  proofChain env ``TiltChoice.common_scalar ``TiltChoice.centralizer
+  proofChain env ``TiltChoice.commute_word ``TiltChoice.commute_form
+  proofChain env ``TiltChoice.commute_word ``PeriodMotion.alternating
+  proofChain env ``TiltChoice.commute_word ``PeriodMotion.rotateTwice
+  proofChain env ``TiltChoice.centralizer ``TiltChoice.diagonal
+  proofChain env ``TiltChoice.centralizer ``TiltChoice.vanishes
+  proofChain env ``TiltChoice.diagonal ``TiltChoice.every
+  proofChain env ``TiltChoice.vanishes ``TiltChoice.every
+  proofChain env ``TiltChoice.every ``TiltChoice.full_bits
+  proofChain env ``TiltChoice.every ``TiltChoice.generator
+  proofChain env ``TiltChoice.every ``TiltChoice.compose
+  proofChain env ``TiltChoice.every ``TiltChoice.zero_response
+  proofChain env ``TiltChoice.full_bits ``TiltChoice.bit_kronecker
+  proofChain env ``TiltChoice.bit_kronecker ``TiltChoice.last_all
+  proofChain env ``TiltChoice.bit_kronecker ``TiltChoice.axis_ask
+  proofChain env ``TiltChoice.axis_ask ``PeriodMotion.tableOff
+  proofChain env ``TiltChoice.last_all ``PeriodMotion.tableOff
+  proofChain env ``TiltChoice.generator ``PeriodMotion.shadeSquare
+  proofChain env ``TiltChoice.generator ``PeriodMotion.shadeAdd
+  proofChain env ``TiltChoice.compose ``PeriodMotion.doublePoint
+  proofChain env ``TiltChoice.two_traces ``TiltChoice.cost_trace
+  proofChain env ``TiltChoice.two_traces ``TiltChoice.balanced
+  proofChain env ``TiltChoice.balanced ``TiltChoice.by_trace
+  proofChain env ``TiltChoice.balanced ``TiltChoice.at_axis
+  proofChain env ``TiltChoice.balanced ``TiltChoice.at_mark
+  proofChain env ``TiltChoice.balanced ``TiltChoice.near
+  proofChain env ``TiltChoice.balanced ``TiltChoice.symmetric
+  proofChain env ``TiltChoice.near ``TiltChoice.cost_trace
+  proofChain env ``TiltChoice.at_most ``TiltChoice.at_mark
+  proofChain env ``TiltChoice.at_most ``TiltChoice.at_axis
+  proofChain env ``TiltChoice.at_most ``TiltChoice.full_nonneg
+  proofChain env ``TiltChoice.by_trace ``TiltChoice.diagonal_nonneg
+  proofChain env ``TiltChoice.by_trace ``TiltChoice.cross_zero
+  proofChain env ``TiltChoice.by_trace ``TiltChoice.full_nonneg
+  proofChain env ``TiltChoice.cross_zero ``TiltChoice.radical
+  proofChain env ``TiltChoice.by_one ``TiltChoice.radical
+  proofChain env ``TiltChoice.radical ``TiltChoice.all_lines
+  proofChain env ``TiltChoice.full_nonneg ``TiltChoice.all_lines
+  proofChain env ``TiltChoice.all_lines ``TiltChoice.polarize
+  proofChain env ``TiltChoice.all_lines ``TiltChoice.local_coeff
+  proofChain env ``TiltChoice.physical ``TiltChoice.cost_trace
+  proofChain env ``TiltChoice.physical ``TiltChoice.one_value
+  proofChain env ``TiltChoice.physical ``TiltChoice.symmetric
+  proofChain env ``TiltChoice.physical ``TiltChoice.near
+  proofChain env ``TiltChoice.one_value ``TiltChoice.at_base
+  proofChain env ``TiltChoice.one_value ``TiltChoice.discrete_value
+  proofChain env ``TiltChoice.one_value ``TiltChoice.rigidity
+  proofChain env ``TiltChoice.rigidity ``TiltChoice.trace_floor
+  proofChain env ``TiltChoice.trace_floor ``TiltChoice.another
+  proofChain env ``TiltChoice.trace_floor ``TiltChoice.leading_square
+  proofChain env ``TiltChoice.trace_floor ``TiltChoice.first_nonzero
+  proofChain env ``TiltChoice.trace_floor ``TiltChoice.full_nonneg
+  proofChain env ``TiltChoice.trace_floor ``TiltChoice.to_integer
+  proofChain env ``TiltChoice.another ``TiltChoice.int_row
+  proofChain env ``TiltChoice.another ``TiltChoice.symmetry
+  proofChain env ``TiltChoice.another ``TiltChoice.tail_zero
+  proofChain env ``TiltChoice.leading_square ``TiltChoice.leading
+  proofChain env ``TiltChoice.leading_square ``TiltChoice.cancel_power
+  proofChain env ``TiltChoice.leading_square ``TiltChoice.symmetry
+  proofChain env ``TiltChoice.leading ``TiltChoice.tail_zero
+  proofChain env ``TiltChoice.leading ``TiltChoice.cancel_power
+  proofChain env ``TiltChoice.to_integer ``TiltChoice.radical
+  proofChain env ``TiltChoice.first_nonzero ``TiltChoice.int_nonneg
+  proofChain env ``TiltChoice.first_nonzero ``TiltChoice.int_row
+  proofChain env ``TiltChoice.sharp_threshold ``TiltChoice.sharp
+  proofChain env ``TiltChoice.sharp_threshold ``TiltChoice.rigidity
+  proofChain env ``TiltChoice.sharp ``TiltChoice.cost_screen
+  proofChain env ``TiltChoice.sharp ``TiltChoice.trace_screen
+  proofChain env ``TiltChoice.sharp ``TiltChoice.symmetric_screen
+  proofChain env ``TiltChoice.cost_screen ``TiltChoice.real_screen
+  proofChain env ``TiltChoice.cost_trace ``TiltChoice.shaped
+  proofChain env ``TiltChoice.shaped ``TiltChoice.transposed
+  proofChain env ``TiltChoice.at_mark ``TiltChoice.diag_entry
+  proofChain env ``TiltChoice.at_axis ``TiltChoice.diag_entry
