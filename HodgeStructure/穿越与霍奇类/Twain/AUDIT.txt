@@ -1,0 +1,35 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TwainCharts 64b6b64c1d1d5768eb78e8914292018c32a7ffd28ebcc4dc82713cf78869a16b
+TwainPowers 9b95f3da88eef52510a91b5cc922463b9ecb99bf8499eb3c6a9937526192d987
+TwainAudit b9353ef44a9043d8fd51e69bd9b3a2409508abfbccadb9674b1edf84a3192159
+'Twain.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twain.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twain.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twain.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twain.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twain.chart_data' does not depend on any axioms
+'Twain.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twain.chooseTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twain.allLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twain.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twain.synthesize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twain.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twain.onlyMiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twain.fifth' depends on axioms: [propext]
+Axiom audit PASS: 14 declarations
+Clean build PASS (local files)
+Inspector 94dea1e21a5d95af85ad5673e793cb9438e2b39ffe1ffc2af8a699389e36fb30
+Twain.both -> Twain.six
+Twain.pair -> Twain.four
+Twain.covered -> Twain.chart_data
+Twain.supply -> Twain.chooseTwo
+Twain.synthesize -> Twain.supply
+Twain.synthesize -> Twain.supply -> Twain.chooseTwo
+Twain.synthesize -> Twain.allLow
+Proof term paths PASS: 7
+Local module replay PASS 3
+leanchecker --fresh TwainAudit
+replaying TwainAudit with --fresh
+Kernel replay PASS
