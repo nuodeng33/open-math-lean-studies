@@ -714,6 +714,13 @@ open Lean
 #print axioms LogRank.Asym.uniform
 #print axioms LogRank.Asym.uniform_lower
 
+#print axioms LogRank.Refine.leading
+#print axioms LogRank.Refine.compare
+#print axioms LogRank.Refine.uniform
+#print axioms LogRank.Refine.eventual
+#print axioms LogRank.Refine.discrete
+#print axioms LogRank.Refine.corrected
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -7288,7 +7295,116 @@ private def checkList25 : List (Name × List Name) := [
     ``LogRank.Asym.uniform,
     ``LogRank.Turns.tree_hard,
     ``LogRank.Turns.of_switches,
-    ``LogRank.Turns.eliminate])]
+    ``LogRank.Turns.eliminate]),
+  (``LogRank.Refine.leading, [
+    ``LogRank.Refine.corrected,
+    ``LogRank.Refine.parameters_sharp,
+    ``LogRank.Refine.All.direct,
+    ``LogRank.Refine.All.bound_sharp,
+    ``LogRank.Refine.All.log_limit,
+    ``LogRank.Refine.outcome,
+    ``LogRank.Refine.discrete,
+    ``LogRank.Refine.blocks,
+    ``LogRank.Refine.after_clip,
+    ``LogRank.Refine.iterate,
+    ``LogRank.Refine.step,
+    ``LogRank.Refine.refit,
+    ``LogRank.Refine.lift_bound,
+    ``LogRank.Refine.start,
+    ``LogRank.Refine.passes_ready,
+    ``LogRank.Refine.select_ready,
+    ``LogRank.Refine.terminal,
+    ``LogRank.Refine.alphabet,
+    ``LogRank.Asym.clean,
+    ``LogRank.Asym.Blocks.protocol,
+    ``LogRank.Asym.Blocks.bits,
+    ``LogRank.Turns.blocks,
+    ``LogRank.Tuned.trace,
+    ``LogRank.Volume.clip,
+    ``LogRank.Grade.recover,
+    ``LogRank.Jet.crossed_contraction_rank,
+    ``LogRank.StatePick.conflict,
+    ``LogRank.StatePick.choose_set,
+    ``LogRank.StatePick.every_row]),
+  (``LogRank.Refine.compare, [
+    ``LogRank.Refine.common_scale,
+    ``LogRank.Refine.uniform,
+    ``LogRank.Refine.all_parameters,
+    ``LogRank.Refine.outcome,
+    ``LogRank.Refine.discrete,
+    ``LogRank.Refine.blocks,
+    ``LogRank.Refine.after_clip,
+    ``LogRank.Refine.iterate,
+    ``LogRank.Refine.step,
+    ``LogRank.Refine.refit,
+    ``LogRank.Refine.lift_bound,
+    ``LogRank.Refine.start,
+    ``LogRank.Refine.passes_ready,
+    ``LogRank.Refine.select_ready,
+    ``LogRank.Refine.terminal,
+    ``LogRank.Refine.alphabet,
+    ``LogRank.Asym.clean,
+    ``LogRank.Asym.Blocks.protocol,
+    ``LogRank.Asym.Blocks.bits,
+    ``LogRank.Turns.blocks,
+    ``LogRank.Tuned.trace,
+    ``LogRank.Volume.clip,
+    ``LogRank.Grade.recover,
+    ``LogRank.Jet.crossed_contraction_rank,
+    ``LogRank.StatePick.conflict,
+    ``LogRank.StatePick.choose_set,
+    ``LogRank.StatePick.every_row]),
+  (``LogRank.Refine.uniform, [
+    ``LogRank.Refine.all_parameters,
+    ``LogRank.Refine.All.small,
+    ``LogRank.Refine.All.bound,
+    ``LogRank.Refine.outcome,
+    ``LogRank.Refine.discrete,
+    ``LogRank.Refine.blocks,
+    ``LogRank.Asym.direct]),
+  (``LogRank.Refine.eventual, [
+    ``LogRank.Refine.eventually_parameters_of_lt,
+    ``LogRank.Refine.Rate.bracket,
+    ``LogRank.Refine.discrete,
+    ``LogRank.Refine.blocks]),
+  (``LogRank.Refine.discrete, [
+    ``LogRank.Refine.blocks,
+    ``LogRank.Refine.after_clip,
+    ``LogRank.Refine.iterate,
+    ``LogRank.Refine.step,
+    ``LogRank.Refine.refit,
+    ``LogRank.Refine.lift_bound,
+    ``LogRank.Refine.start,
+    ``LogRank.Refine.passes_ready,
+    ``LogRank.Refine.select_ready,
+    ``LogRank.Refine.terminal,
+    ``LogRank.Refine.alphabet,
+    ``LogRank.Asym.clean,
+    ``LogRank.Asym.Blocks.protocol,
+    ``LogRank.Asym.Blocks.bits,
+    ``LogRank.Turns.blocks,
+    ``LogRank.Tuned.trace,
+    ``LogRank.Volume.clip,
+    ``LogRank.Grade.recover,
+    ``LogRank.Jet.crossed_contraction_rank,
+    ``LogRank.StatePick.conflict,
+    ``LogRank.StatePick.choose_set,
+    ``LogRank.StatePick.every_row,
+    ``LogRank.Refine.Parameters.length,
+    ``LogRank.Refine.Parameters.count,
+    ``LogRank.Refine.Parameters.letters,
+    ``LogRank.Refine.Parameters.last,
+    ``LogRank.Refine.Parameters.power_bound,
+    ``LogRank.Refine.Reserve.rank,
+    ``LogRank.Refine.Fit.price,
+    ``LogRank.Refine.Fit.short,
+    ``LogRank.Refine.Fit.scale,
+    ``LogRank.Refine.Fit.tail]),
+  (``LogRank.Refine.corrected, [
+    ``LogRank.Refine.All.ratio,
+    ``LogRank.Refine.All.drift,
+    ``LogRank.Refine.parameters_sharp,
+    ``LogRank.Refine.discrete])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25].flatten
@@ -7312,7 +7428,13 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
       for d in e.getUsedConstants do
         if !seen.contains d then work := d :: work
   if [``LogRank.Asym.directional, ``LogRank.Asym.window, ``LogRank.Asym.uniform,
-      ``LogRank.Asym.uniform_lower, ``LogRank.Asym.sizes, ``LogRank.Asym.rank_only].contains root then
+      ``LogRank.Asym.uniform_lower, ``LogRank.Asym.sizes, ``LogRank.Asym.rank_only,
+      ``LogRank.Refine.leading,
+      ``LogRank.Refine.compare,
+      ``LogRank.Refine.uniform,
+      ``LogRank.Refine.eventual,
+      ``LogRank.Refine.discrete,
+      ``LogRank.Refine.corrected].contains root then
     for prior in [``LogRank.Rounds.subpolynomial, ``LogRank.Grade.uniform, ``LogRank.Tuned.uniform,
         ``LogRank.StatePick.uniform, ``LogRank.Turns.general, ``LogRank.Turns.slice,
         ``StructureCompetition.W_le_iff_closed_nbhd_cover] do

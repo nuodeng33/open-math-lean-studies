@@ -36,6 +36,31 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Smaller constants for unrestricted deterministic communication
+
+Let $J=2+\ln(r+1)$ and $U=1+\ln(J/(1+\ln J))$. All logarithms in this paragraph are natural. Each bound below holds on **every** finite Boolean table of ordinary real 0/1 rank at most $r$, including zero rank and empty input types. $D$ counts the total depth of a correct binary protocol, with the [original minimum](Lean/LogRank/Protocol.lean) taken over both choices of sender at every step.
+
+| Result | Upper bound on $\ln(D+1)$ |
+| --- | --- |
+| [Refine.compare](Lean/LogRank/RefineCompare.lean) | $2885\sqrt{JU}$ |
+| [Refine.uniform](Lean/LogRank/RefineResult.lean) | $2633\sqrt{J\ln J}$ |
+| [Refine.corrected](Lean/LogRank/RefineLeading.lean) | $(72000/\sqrt{5756})\sqrt{J(U+128)}$ |
+| [Refine.leading](Lean/LogRank/RefineLeading.lean), for all sufficiently large $r$ | $(72000/\sqrt{5756})\sqrt{J\ln J}$ |
+
+The first row uses the same scale as the previous coefficient 8922. The final row has coefficient about 949.013. Its threshold is extremely large. Neither row changes the asymptotic order $\exp(O(\sqrt{J\ln J}))$ of the upper bound on $D$.
+
+**Integer calculation.** For $k\ge1$, $s\ge\max(2^{96},5000k)$ and $B=s^k$, [Refine.discrete](Lean/LogRank/RefineDiscrete.lean) gives
+$$
+         r+1\le B^{2878k}\quad\Longrightarrow\quad D\le B^{72000}.
+$$
+* [Clipping](Lean/LogRank/RefineBlocks.lean) pays one bit on each side and provides a factorization with price at most $2\sqrt{r+1}$. The initial allowance $(B^{32})^{45k}$ covers it.
+* [Iterate](Lean/LogRank/RefineIterate.lean) $45k$ times. A step uses $2k$ residual tests, [sampling](Lean/LogRank/RefinePass.lean) with base $B^{17}$ and [recovery](Lean/LogRank/RefineFit.lean) with tolerance $B^{-260}$ and dilations $s^{262},s^{132}$. Each step saves a factor $B^{32}$ in the norm allowance on the surviving entries, with exact sign differences on every row. The [row energy](Lean/LogRank/RefineEnergy.lean) is at most $B^{53000}$ at the end.
+* The [spectral test](Lean/LogRank/RefineEnd.lean) and [removal of the exceptional entries](Lean/LogRank/RefineClip.lean) give one monochromatic rectangle on the original table with losses at most $B^{71800}+2$ and $B^{17493}+4$. This holds on every restriction. Summing the two [sender budgets](Lean/LogRank/AsymBits.lean) of one tree yields the displayed bound.
+* [Neighboring rank caps](Lean/LogRank/RefineAllSharp.lean) with $s=\max(2^{96},5000k)$ give the uniform logarithmic correction. A [separate argument](Lean/LogRank/RefineRate.lean) verifies each coefficient strictly greater than $72000/\sqrt{5756}$ in the eventual estimate.
+
+The dependency checks for these results include graded recovery, the crossed contraction estimate, the spectral test and the actual binary protocol. They also check that the listed earlier communication bounds and the monograph's closed-neighborhood cover theorem do not enter these proof terms. The direct monograph applications are identified separately below.
+
+
 ### Separate costs for the two parties
 
 Use the original binary protocol tree on a finite 0/1 matrix of real rank at most $r$. Let $H=H(r)$ be its rank cap's bit length, with $H(0)=1$, and $N=1+\lfloor\sqrt H\rfloor$. Count the bits [sent](Lean/LogRank/AsymBitsBase.lean) by a party along a path and take the maximum over all paths, separately for each party.

@@ -118,3 +118,4 @@ public import LogRank.MailBook
 public import LogRank.TurnsLimit
 public import LogRank.AsymFree
 public import LogRank.AsymUniform
+public import LogRank.RefineLeading
