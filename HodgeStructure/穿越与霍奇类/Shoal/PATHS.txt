@@ -1,0 +1,96 @@
+import ShoalLine
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["LocalArity."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``LocalArity.exact_width ``LocalArity.excess
+  proofChain env ``LocalArity.exact_width ``LocalArity.localized
+  proofChain env ``LocalArity.exact_width ``LocalArity.short_rows
+  proofChain env ``LocalArity.exact_width ``LocalArity.witness
+  proofChain env ``LocalArity.exact_width ``LocalArity.short_test
+  proofChain env ``LocalArity.exact_width ``LocalArity.glue
+  proofChain env ``LocalArity.defect ``LocalArity.digit_onto
+  proofChain env ``LocalArity.defect ``LocalArity.spent_ker
+  proofChain env ``LocalArity.defect ``LocalArity.all_values
+  proofChain env ``LocalArity.defect ``LocalArity.exact_test
+  proofChain env ``LocalArity.defect ``LocalArity.free_row
+  proofChain env ``LocalArity.defect ``LocalArity.generator
+  proofChain env ``LocalArity.defect ``LocalArity.constant_row
+  proofChain env ``LocalArity.defect ``LocalArity.extra_row
+  proofChain env ``LocalArity.defect ``LocalArity.omit_row
+  proofChain env ``LocalArity.same_coset ``LocalArity.short_test
+  proofChain env ``LocalArity.same_coset ``LocalArity.free_row
+  proofChain env ``LocalArity.exact_budget ``LocalArity.short_test
+  proofChain env ``LocalArity.exact_budget ``LocalArity.free_row
+  proofChain env ``LocalArity.local_line ``LocalArity.detect
+  proofChain env ``LocalArity.local_line ``LocalArity.collinear
+  proofChain env ``LocalArity.local_line ``LocalArity.entry
+  proofChain env ``LocalArity.local_line ``LocalArity.min_ideal
+  proofChain env ``LocalArity.local_line ``LocalArity.drop_kills
+  proofChain env ``LocalArity.chart ``LocalArity.drop_kills
+  proofChain env ``LocalArity.chart ``LocalArity.collinear
+  proofChain env ``LocalArity.enforced ``LocalArity.local_relation
+  proofChain env ``LocalArity.enforced ``LocalArity.full
+  proofChain env ``LocalArity.enforced ``LocalArity.many
+  proofChain env ``LocalArity.last_layer ``LocalArity.full
+  proofChain env ``LocalArity.last_layer ``LocalArity.kill_iff
+  proofChain env ``LocalArity.last_layer ``LocalArity.drop_kills
+  proofChain env ``LocalArity.combination ``LocalArity.transfer
+  proofChain env ``LocalArity.combination ``LocalArity.arity
+  proofChain env ``LocalArity.combination ``LocalArity.local_relation
+  proofChain env ``LocalArity.combination ``LocalArity.many
+  proofChain env ``LocalArity.universal ``LocalArity.best
+  proofChain env ``LocalArity.universal ``LocalArity.all_kill
+  proofChain env ``LocalArity.universal ``LocalArity.common
+  proofChain env ``LocalArity.sharp ``LocalArity.all_arity
+  proofChain env ``LocalArity.sharp ``LocalArity.compulsory
+  proofChain env ``LocalArity.sharp ``LocalArity.universal
+  proofChain env ``LocalArity.sharp ``LocalArity.last_coset
+  proofChain env ``LocalArity.sharp ``LocalArity.best
+  proofChain env ``LocalArity.sharp ``LocalArity.opposite_space
+  proofChain env ``LocalArity.sharp ``LocalArity.opposite_test
+  proofChain env ``LocalArity.sharp ``LocalArity.coordinate
+  proofChain env ``LocalArity.sharp ``LocalArity.common
+  proofChain env ``LocalArity.sharp ``LocalArity.all_kill
+  proofChain env ``LocalArity.sharp ``LocalArity.mask
+  proofChain env ``LocalArity.sharp ``LocalArity.transfer
+  proofChain env ``LocalArity.sharp ``LocalArity.arity
+  proofChain env ``LocalArity.sharp ``LocalArity.local_relation
+  proofChain env ``LocalArity.sharp ``LocalArity.flat_bound
+  proofChain env ``LocalArity.sharp ``LocalArity.many
+  proofChain env ``LocalArity.sharp ``LocalArity.one_more
+  proofChain env ``LocalArity.sharp ``LocalArity.read_lifted
+  proofChain env ``LocalArity.sharp ``LocalArity.read_single
+  proofChain env ``LocalArity.sharp ``LocalArity.read_sub
+  proofChain env ``LocalArity.sharp ``LocalArity.read_mul
+  proofChain env ``LocalArity.sharp ``LocalArity.eliminate
+  proofChain env ``LocalArity.sharp ``LocalArity.pivot
+  proofChain env ``LocalArity.sharp ``LocalArity.leads_trans
+  proofChain env ``LocalArity.sharp ``LocalArity.leads_self
+  proofChain env ``LocalArity.sharp ``LocalArity.row_reduce
+  proofChain env ``LocalArity.sharp ``LocalArity.short_rows
+  proofChain env ``LocalArity.sharp ``LocalArity.glue

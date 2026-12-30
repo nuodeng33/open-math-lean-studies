@@ -1,0 +1,199 @@
+import KSFullOuterFinal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(info.isTheorem || name == ``KSOuter.Atlas.bundle || name == ``KSOuter.Atlas.smooth || name == ``KSOuter.Atlas.manifold || name == ``KSOuter.transformed || name == ``KSOuter.joint || name == ``KSOuter.rowSplit || name == ``KSOuter.Shape.reduceDual) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSOuter.isDual ``KSSeed.LatticeMap.detOne
+  proofChain env ``KSOuter.finiteSimple ``KSOuter.dressProd
+  proofChain env ``KSOuter.finiteSimple ``KSOuter.dressScalar
+  proofChain env ``KSOuter.finiteSimple ``KSOuter.dressTwice
+  proofChain env ``KSOuter.finiteSimple ``KSSeed.LatticeMap.simple
+  proofChain env ``KSOuter.finiteSimple ``KSSeed.LatticeMap.diagUnit
+  proofChain env ``KSOuter.finiteSimple ``KSSeed.Hom.scalar
+  proofChain env ``KSOuter.finiteSimple ``KSSeed.negativeKills
+  proofChain env ``KSOuter.finiteSimple ``KSSeed.noLarge
+  proofChain env ``KSOuter.rightPart ``KSOuter.uniqueAt
+  proofChain env ``KSOuter.leftPart ``KSOuter.rightPart
+  proofChain env ``KSOuter.leftPart ``KSOuter.transTensor
+  proofChain env ``KSOuter.law ``KSOuter.tensorProd
+  proofChain env ``KSOuter.law ``KSOuter.Slot.law
+  proofChain env ``KSOuter.law ``KSOuter.blockLaw
+  proofChain env ``KSOuter.law ``KSSeed.LatticeMap.twistLaw
+  proofChain env ``KSOuter.identity ``KSOuter.Slot.idle
+  proofChain env ``KSOuter.identity ``KSOuter.blockZero
+  proofChain env ``KSOuter.identity ``KSOuter.tensorOne
+  proofChain env ``KSOuter.inverse ``KSOuter.law
+  proofChain env ``KSOuter.inverse ``KSOuter.identity
+  proofChain env ``KSOuter.slice ``KSOuter.finiteSimple
+  proofChain env ``KSOuter.slice ``KSOuter.leftPart
+  proofChain env ``KSOuter.slice ``KSOuter.rightPart
+  proofChain env ``KSOuter.slice ``KSOuter.Splits.atTranslated
+  proofChain env ``KSOuter.slice ``KSOuter.Splits.atBase
+  proofChain env ``KSOuter.slice ``KSOuter.Splits.atSelected
+  proofChain env ``KSOuter.slice ``KSOuter.Splits.selectedLattice
+  proofChain env ``KSOuter.slice ``KSOuter.Splits.still
+  proofChain env ``KSOuter.partScalar ``KSOuter.allChanges
+  proofChain env ``KSOuter.partScalar ``KSOuter.partValue
+  proofChain env ``KSOuter.Commutes.periodic ``KSOuter.Commutes.scalarPoint
+  proofChain env ``KSOuter.Commutes.periodic ``KSOuter.slice
+  proofChain env ``KSOuter.Commutes.periodic ``KSOuter.partScalar
+  proofChain env ``KSOuter.Commutes.oneScalar ``KSOuter.Commutes.periodic
+  proofChain env ``KSOuter.Commutes.oneScalar ``KSOuter.constantEnd
+  proofChain env ``KSOuter.Commutes.oneScalar ``KSOuter.inBox
+  proofChain env ``KSOuter.Commutes.oneScalar ``KSSeed.Hom.scalar
+  proofChain env ``KSOuter.simpleOn ``KSOuter.Commutes.oneScalar
+  proofChain env ``KSOuter.simpleOn ``KSOuter.repeated
+  proofChain env ``KSOuter.rowSplit ``KSOuter.columnMap
+  proofChain env ``KSOuter.rowSplit ``KSOuter.lineColumn
+  proofChain env ``KSOuter.separateRows ``KSOuter.rowSplit
+  proofChain env ``KSOuter.separateRows ``KSOuter.simpleOn
+  proofChain env ``KSOuter.fromSurjective ``KSOuter.clearVector
+  proofChain env ``KSOuter.fromSurjective ``KSOuter.cleared
+  proofChain env ``KSOuter.independentSimple ``KSOuter.fromSurjective
+  proofChain env ``KSOuter.independentSimple ``KSOuter.fromIndependent
+  proofChain env ``KSOuter.independentSimple ``KSOuter.separateRows
+  proofChain env ``KSOuter.independentSimple ``KSOuter.simpleOn
+  proofChain env ``KSOuter.fullRankSimple ``KSOuter.fromSurjective
+  proofChain env ``KSOuter.fullRankSimple ``KSOuter.simpleOn
+  proofChain env ``KSOuter.Frame.right ``KSOuter.rowsMultiply
+  proofChain env ``KSOuter.Frame.right ``KSOuter.timesRows
+  proofChain env ``KSOuter.Frame.left ``KSOuter.rowsMultiply
+  proofChain env ``KSOuter.Frame.left ``KSOuter.timesRows
+  proofChain env ``KSOuter.Frame.rightZ ``KSOuter.Frame.right
+  proofChain env ``KSOuter.Frame.rightZ ``KSOuter.onLattice
+  proofChain env ``KSOuter.Frame.rightZ ``KSOuter.embedInjective
+  proofChain env ``KSOuter.Shape.allSupport ``KSOuter.Frame.left
+  proofChain env ``KSOuter.Shape.labelShift ``KSOuter.Frame.rightZ
+  proofChain env ``KSOuter.Shape.labelValue ``KSOuter.Frame.right
+  proofChain env ``KSOuter.Shape.matchesAt ``KSOuter.Shape.atParameter
+  proofChain env ``KSOuter.Shape.matchesAt ``KSOuter.Shape.atPeriod
+  proofChain env ``KSOuter.Shape.matchesAt ``KSOuter.Shape.labelValue
+  proofChain env ``KSOuter.Shape.matchesAt ``KSOuter.Shape.labelShift
+  proofChain env ``KSOuter.Shape.affineSimple ``KSOuter.Shape.allSupport
+  proofChain env ``KSOuter.Shape.affineSimple ``KSOuter.Shape.inSupport
+  proofChain env ``KSOuter.Shape.affineSimple ``KSOuter.Shape.inLattice
+  proofChain env ``KSOuter.Shape.affineSimple ``KSOuter.Shape.atShift
+  proofChain env ``KSOuter.Shape.affineSimple ``KSOuter.Shape.multiplyShift
+  proofChain env ``KSOuter.Shape.affineSimple ``KSOuter.Shape.matchesAt
+  proofChain env ``KSOuter.Shape.affineSimple ``KSOuter.Commutes.oneScalar
+  proofChain env ``KSOuter.transformed ``KSOuter.squareBasis
+  proofChain env ``KSOuter.transformed ``KSOuter.squareForward
+  proofChain env ``KSOuter.joint ``KSOuter.plusMul
+  proofChain env ``KSOuter.joint ``KSOuter.plusOne
+  proofChain env ``KSOuter.allPairs ``KSOuter.Shape.affineSimple
+  proofChain env ``KSOuter.Atlas.manifold ``KSOuter.Atlas.affine
+  proofChain env ``KSOuter.Atlas.manifold ``KSOuter.Atlas.single
+  proofChain env ``KSOuter.Atlas.projectAnalytic ``KSOuter.Atlas.affine
+  proofChain env ``KSOuter.Atlas.projectAnalytic ``KSOuter.Atlas.projContinuous
+  proofChain env ``KSOuter.Atlas.bundle ``KSOuter.Atlas.compareAnalytic
+  proofChain env ``KSOuter.Atlas.bundle ``KSOuter.Atlas.centralChange
+  proofChain env ``KSOuter.Atlas.bundle ``KSOuter.Atlas.composed
+  proofChain env ``KSOuter.Atlas.bundle ``KSOuter.Atlas.zero
+  proofChain env ``KSOuter.Atlas.bundle ``KSOuter.Atlas.plus
+  proofChain env ``KSOuter.Atlas.bundle ``KSOuter.Atlas.moving
+  proofChain env ``KSOuter.Atlas.compareAnalytic ``KSOuter.Atlas.chartAnalytic
+  proofChain env ``KSOuter.Atlas.compareAnalytic ``KSOuter.Atlas.constant
+  proofChain env ``KSOuter.Atlas.compareAnalytic ``KSOuter.Atlas.analyticProduct
+  proofChain env ``KSOuter.Atlas.compareAnalytic ``KSOuter.Atlas.analyticFactor
+  proofChain env ``KSOuter.Atlas.compareAnalytic ``KSOuter.Atlas.analyticBlock
+  proofChain env ``KSOuter.Atlas.smooth ``KSOuter.Atlas.compareAnalytic
+  proofChain env ``KSOuter.Atlas.natural ``KSOuter.Atlas.plus
+  proofChain env ``KSOuter.Atlas.natural ``KSOuter.Atlas.first
+  proofChain env ``KSOuter.Atlas.natural ``KSOuter.Atlas.projectLattice
+  proofChain env ``KSOuter.Atlas.natural ``KSOuter.Atlas.startAdd
+  proofChain env ``KSOuter.Atlas.formula ``KSOuter.Atlas.first
+  proofChain env ``KSOuter.Atlas.formula ``KSOuter.Atlas.negative
+  proofChain env ``KSOuter.Atlas.formula ``KSOuter.Atlas.near
+  proofChain env ``KSOuter.Atlas.formula ``KSOuter.Atlas.startsNear
+  proofChain env ``KSOuter.Atlas.formula ``KSOuter.Atlas.moving
+  proofChain env ``KSOuter.Atlas.entire ``KSOuter.Atlas.formula
+  proofChain env ``KSOuter.Atlas.entire ``KSOuter.Atlas.localAnalytic
+  proofChain env ``KSOuter.Atlas.entire ``KSOuter.Atlas.inCoordinates
+  proofChain env ``KSOuter.Atlas.entire ``KSOuter.Atlas.projectAnalytic
+  proofChain env ``KSOuter.Atlas.onSections ``KSOuter.Atlas.onMatrices
+  proofChain env ``KSOuter.Atlas.onSections ``KSOuter.Atlas.operatorOnto
+  proofChain env ``KSOuter.Atlas.onSections ``KSOuter.Atlas.natural
+  proofChain env ``KSOuter.Atlas.onSections ``KSOuter.Commutes.oneScalar
+  proofChain env ``KSOuter.Atlas.fullRows ``KSOuter.Atlas.onSections
+  proofChain env ``KSOuter.Atlas.fullRows ``KSOuter.fromIndependent
+  proofChain env ``KSOuter.Atlas.pairChart ``KSOuter.Atlas.onProduct
+  proofChain env ``KSOuter.Atlas.pairChart ``KSOuter.Atlas.onSections
+  proofChain env ``KSOuter.Atlas.pairChart ``KSOuter.allPairs
+  proofChain env ``KSOuter.Atlas.pairChart ``KSOuter.Atlas.vector
+  proofChain env ``KSOuter.Atlas.pairChart ``KSOuter.Atlas.dimension
+  proofChain env ``KSOuter.Atlas.sectionsEntire ``KSOuter.Atlas.sectionsOn
+  proofChain env ``KSOuter.Atlas.sectionsEntire ``KSOuter.Atlas.formula
+  proofChain env ``KSOuter.Atlas.sectionsEntire ``KSOuter.Atlas.inCoordinates
+  proofChain env ``KSOuter.Atlas.sectionsEntire ``KSOuter.Atlas.parameterAnalytic
+  proofChain env ``KSOuter.Atlas.sectionsEntire ``KSOuter.Atlas.projectAnalytic
+  proofChain env ``KSOuter.Atlas.simpleMatrix ``KSOuter.Atlas.sectionsEntire
+  proofChain env ``KSOuter.Atlas.simpleMatrix ``KSOuter.Atlas.natural
+  proofChain env ``KSOuter.Atlas.simpleMatrix ``KSOuter.Shape.matchesAt
+  proofChain env ``KSOuter.Atlas.simpleMatrix ``KSOuter.Atlas.constantOnImage
+  proofChain env ``KSOuter.Atlas.trueLeaf ``KSOuter.Atlas.simpleMatrix
+  proofChain env ``KSOuter.Atlas.trueLeaf ``KSOuter.Atlas.operatorOnto
+  proofChain env ``KSOuter.Atlas.transferLeaf ``KSOuter.Atlas.onLeaf
+  proofChain env ``KSOuter.Atlas.transferLeaf ``KSOuter.Atlas.equivalent
+  proofChain env ``KSOuter.Atlas.nearby ``KSOuter.Atlas.fixedNearby
+  proofChain env ``KSOuter.Atlas.nearby ``KSOuter.Atlas.onLevel
+  proofChain env ``KSOuter.Atlas.criterion ``KSOuter.Atlas.nearby
+  proofChain env ``KSOuter.Atlas.criterion ``KSOuter.Atlas.transferLeaf
+  proofChain env ``KSOuter.Atlas.component ``KSOuter.Atlas.observedAnalytic
+  proofChain env ``KSOuter.Atlas.component ``KSOuter.Atlas.contained
+  proofChain env ``KSOuter.Atlas.component ``KSOuter.Atlas.clopen
+  proofChain env ``KSOuter.Atlas.component ``KSOuter.Atlas.criterion
+  proofChain env ``KSOuter.Atlas.onEachComponent ``KSOuter.Atlas.component
+  proofChain env ``KSOuter.Atlas.onEachComponent ``KSOuter.Atlas.trueLeaf
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Atlas.vector
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Atlas.dimension
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Atlas.pairChart
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Atlas.component
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Atlas.onEachComponent
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Atlas.trueLeaf
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Atlas.sectionsEntire
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Atlas.natural
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Atlas.formula
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Atlas.constantOnImage
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Atlas.criterion
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Atlas.clopen
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Atlas.nearby
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Atlas.fixedNearby
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Atlas.equivalent
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Atlas.analyticProduct
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Shape.matchesAt
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Frame.right
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Frame.rightZ
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Shape.affineSimple
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Commutes.oneScalar
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.Commutes.periodic
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.partScalar
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.finiteSimple
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.slice
+  proofChain env ``KSOuter.Atlas.allComponents ``KSOuter.constantEnd
+  proofChain env ``KSOuter.Atlas.allComponents ``KSSeed.forbidden
+  proofChain env ``KSOuter.Atlas.allComponents ``KSSeed.Hom.scalar
+  proofChain env ``KSOuter.Atlas.allComponents ``KSSeed.thetaMean

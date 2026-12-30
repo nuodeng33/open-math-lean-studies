@@ -1,0 +1,192 @@
+import KSFullHeightWitness
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(info.isTheorem || name == ``KSHeight.direction || name == ``KSOuter.Atlas.bundle || name == ``KSOuter.Atlas.smooth || name == ``KSOuter.Atlas.manifold || name == ``KSOuter.transformed || name == ``KSOuter.joint || name == ``KSOuter.rowSplit || name == ``KSOuter.Shape.reduceDual) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSHeight."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSHeight.positive ``KSHeight.direction
+  proofChain env ``KSHeight.positive ``KSDegree.nonnegative
+  proofChain env ``KSHeight.positive ``KSDegree.coverZeros
+  proofChain env ``KSHeight.positive ``KSDegree.lesser
+  proofChain env ``KSHeight.positive ``KSHeight.realRay
+  proofChain env ``KSHeight.positive ``KSHeight.imagRay
+  proofChain env ``KSHeight.positive ``KSDegree.Line.crossD
+  proofChain env ``KSHeight.delta ``KSDegree.normIndex
+  proofChain env ``KSHeight.stripeTest ``KSDegree.Line.ratioD
+  proofChain env ``KSHeight.stripeTest ``KSDegree.Line.productD
+  proofChain env ``KSHeight.stripeTest ``KSHeight.paramIndex
+  proofChain env ``KSHeight.stripeTest ``KSHeight.delta
+  proofChain env ``KSHeight.testPack ``KSDegree.Line.expLog
+  proofChain env ``KSHeight.testPack ``KSDegree.Line.direction
+  proofChain env ``KSHeight.testPack ``KSDegree.Line.crossD
+  proofChain env ``KSHeight.diagonal ``KSHeight.firstEntry
+  proofChain env ``KSHeight.diagonal ``KSSeed.LatticeMap.firstLine
+  proofChain env ``KSHeight.diagonal ``KSSeed.LatticeMap.lastLine
+  proofChain env ``KSHeight.triangular ``KSHeight.narrower
+  proofChain env ``KSHeight.triangular ``KSHeight.collapse
+  proofChain env ``KSHeight.triangular ``KSHeight.opposite
+  proofChain env ``KSHeight.triangular ``KSHeight.firstEntry
+  proofChain env ``KSHeight.Data.diagonalEntry ``KSHeight.Data.atLabel
+  proofChain env ``KSHeight.Data.diagonalEntry ``KSHeight.Data.atEntry
+  proofChain env ``KSHeight.Data.diagonalEntry ``KSHeight.diagonal
+  proofChain env ``KSHeight.Data.diagonalEntry ``KSOuter.lineColumn
+  proofChain env ``KSHeight.Data.diagonalEntry ``KSOuter.columnMap
+  proofChain env ``KSHeight.Data.maximal ``KSHeight.testPack
+  proofChain env ``KSHeight.Data.maximal ``KSHeight.stripeTest
+  proofChain env ``KSHeight.Data.upper ``KSHeight.stripeUpper
+  proofChain env ``KSHeight.Data.upper ``KSHeight.paramIndex
+  proofChain env ``KSHeight.Data.band ``KSHeight.triangular
+  proofChain env ``KSHeight.Data.cap ``KSHeight.Data.levelUpper
+  proofChain env ``KSHeight.Data.cap ``KSHeight.Data.value
+  proofChain env ``KSHeight.Data.cap ``KSHeight.pick
+  proofChain env ``KSHeight.Data.cap ``KSHeight.positive
+  proofChain env ``KSHeight.Data.cap ``KSHeight.Data.band
+  proofChain env ``KSHeight.Data.cap ``KSHeight.diagonal
+  proofChain env ``KSHeight.Data.topColumn ``KSHeight.Data.value
+  proofChain env ``KSHeight.Data.topColumn ``KSHeight.Data.band
+  proofChain env ``KSHeight.Data.topColumn ``KSHeight.Data.rootLe
+  proofChain env ``KSHeight.Data.injectiveScore ``KSHeight.Data.cap
+  proofChain env ``KSHeight.Data.injectiveScore ``KSHeight.Data.topColumn
+  proofChain env ``KSHeight.Data.injectiveScore ``KSHeight.Data.levelRoot
+  proofChain env ``KSHeight.writes ``KSOuter.Frame.left
+  proofChain env ``KSHeight.writes ``KSOuter.lineColumn
+  proofChain env ``KSHeight.nextTo ``KSOuter.Atlas.onLevel
+  proofChain env ``KSHeight.nextTo ``KSOuter.Atlas.fixedNearby
+  proofChain env ``KSHeight.nextTo ``KSOuter.lineColumn
+  proofChain env ``KSHeight.nextTo ``KSSeed.lambdaLeft
+  proofChain env ``KSHeight.directionIn ``KSHeight.nextTo
+  proofChain env ``KSHeight.directionIn ``KSHeight.inCarrier
+  proofChain env ``KSHeight.directionIn ``KSHeight.linesIn
+  proofChain env ``KSHeight.directionIn ``KSHeight.lineIn
+  proofChain env ``KSHeight.directionIn ``KSHeight.along
+  proofChain env ``KSHeight.sameDirections ``KSHeight.directionIn
+  proofChain env ``KSHeight.pullSquare ``KSOuter.Atlas.first
+  proofChain env ``KSHeight.pullSquare ``KSOuter.Atlas.startAdd
+  proofChain env ``KSHeight.pullSquare ``KSOuter.Atlas.projectLattice
+  proofChain env ``KSHeight.pullSquare ``KSOuter.Atlas.plus
+  proofChain env ``KSHeight.identityChart ``KSOuter.Atlas.moving
+  proofChain env ``KSHeight.identityChart ``KSOuter.Atlas.negative
+  proofChain env ``KSHeight.identityChart ``KSOuter.Atlas.startsNear
+  proofChain env ``KSHeight.identityChart ``KSOuter.Atlas.near
+  proofChain env ``KSHeight.identityChart ``KSOuter.Atlas.plus
+  proofChain env ``KSHeight.arrowCoordinates ``KSHeight.before
+  proofChain env ``KSHeight.arrowCoordinates ``KSHeight.after
+  proofChain env ``KSHeight.invertible ``KSOuter.Atlas.zero
+  proofChain env ``KSHeight.invertible ``KSOuter.Atlas.plus
+  proofChain env ``KSHeight.liftInjective ``KSHeight.invertible
+  proofChain env ``KSHeight.coverEntire ``KSHeight.identityChart
+  proofChain env ``KSHeight.coverEntire ``KSHeight.chartEntire
+  proofChain env ``KSHeight.coverEntire ``KSHeight.arrowCoordinates
+  proofChain env ``KSHeight.coverEntire ``KSHeight.entries
+  proofChain env ``KSHeight.coverEntire ``KSOuter.Atlas.analyticTotal
+  proofChain env ``KSHeight.coverEntire ``KSHeight.contRay
+  proofChain env ``KSHeight.rayRegular ``KSHeight.writes
+  proofChain env ``KSHeight.Data.rayTest ``KSHeight.Data.injectiveScore
+  proofChain env ``KSHeight.Data.rayTest ``KSHeight.represent
+  proofChain env ``KSHeight.Data.rayTest ``KSHeight.pullSquare
+  proofChain env ``KSHeight.Data.rayTest ``KSHeight.liftInjective
+  proofChain env ``KSHeight.Data.rayTest ``KSHeight.coverEntire
+  proofChain env ``KSHeight.Data.rayTest ``KSHeight.rayRegular
+  proofChain env ``KSHeight.Data.profile ``KSHeight.sameDirections
+  proofChain env ``KSHeight.Data.profile ``KSHeight.Data.boundOnCarrier
+  proofChain env ``KSHeight.Data.profile ``KSHeight.Data.rayTest
+  proofChain env ``KSHeight.possible ``KSHeight.tabulated
+  proofChain env ``KSHeight.possible ``KSHeight.component
+  proofChain env ``KSHeight.possible ``KSOuter.squareForward
+  proofChain env ``KSHeight.separates ``KSHeight.choice
+  proofChain env ``KSHeight.separates ``KSHeight.costs
+  proofChain env ``KSHeight.separates ``KSHeight.measured
+  proofChain env ``KSHeight.separates ``KSHeight.possible
+  proofChain env ``KSHeight.fixedBoth ``KSHeight.leftValue
+  proofChain env ``KSHeight.fixedBoth ``KSHeight.rightValue
+  proofChain env ``KSHeight.fixedBoth ``KSHeight.leftRow
+  proofChain env ``KSHeight.fixedBoth ``KSHeight.rightRow
+  proofChain env ``KSHeight.identify ``KSHeight.separates
+  proofChain env ``KSHeight.identify ``KSHeight.leftFixed
+  proofChain env ``KSHeight.identify ``KSHeight.rightFixed
+  proofChain env ``KSHeight.identify ``KSHeight.leftMass
+  proofChain env ``KSHeight.identify ``KSHeight.rightMass
+  proofChain env ``KSHeight.identify ``KSHeight.evaluate
+  proofChain env ``KSHeight.recognizes ``KSHeight.matching
+  proofChain env ``KSHeight.separate ``KSHeight.identify
+  proofChain env ``KSHeight.separate ``KSHeight.Data.profile
+  proofChain env ``KSHeight.separate ``KSHeight.recognizes
+  proofChain env ``KSHeight.disjoint ``KSHeight.separate
+  proofChain env ``KSHeight.concrete ``KSHeight.disjoint
+  proofChain env ``KSHeight.concrete ``KSHeight.character
+  proofChain env ``KSHeight.concrete ``KSOuter.Atlas.nonempty
+  proofChain env ``KSHeight.allSources ``KSOuter.Atlas.allComponents
+  proofChain env ``KSHeight.allSources ``KSOuter.Atlas.onEachComponent
+  proofChain env ``KSHeight.allSources ``KSOuter.Atlas.trueLeaf
+  proofChain env ``KSHeight.allSources ``KSOuter.Atlas.component
+  proofChain env ``KSHeight.allSources ``KSHeight.separate
+  proofChain env ``KSHeight.allSources ``KSHeight.separates
+  proofChain env ``KSHeight.allSources ``KSHeight.costs
+  proofChain env ``KSHeight.allSources ``KSHeight.possible
+  proofChain env ``KSHeight.allSources ``KSHeight.choice
+  proofChain env ``KSHeight.allSources ``KSHeight.tabulated
+  proofChain env ``KSHeight.allSources ``KSHeight.recognizes
+  proofChain env ``KSHeight.allSources ``KSHeight.Data.profile
+  proofChain env ``KSHeight.allSources ``KSHeight.sameDirections
+  proofChain env ``KSHeight.allSources ``KSHeight.nextTo
+  proofChain env ``KSHeight.allSources ``KSHeight.along
+  proofChain env ``KSHeight.allSources ``KSHeight.Data.rayTest
+  proofChain env ``KSHeight.allSources ``KSHeight.pullSquare
+  proofChain env ``KSHeight.allSources ``KSHeight.coverEntire
+  proofChain env ``KSHeight.allSources ``KSHeight.liftInjective
+  proofChain env ``KSHeight.allSources ``KSHeight.identityChart
+  proofChain env ``KSHeight.allSources ``KSHeight.Data.injectiveScore
+  proofChain env ``KSHeight.allSources ``KSHeight.Data.cap
+  proofChain env ``KSHeight.allSources ``KSHeight.Data.topColumn
+  proofChain env ``KSHeight.allSources ``KSHeight.pick
+  proofChain env ``KSHeight.allSources ``KSHeight.Data.maximal
+  proofChain env ``KSHeight.allSources ``KSHeight.Data.upper
+  proofChain env ``KSHeight.allSources ``KSHeight.testPack
+  proofChain env ``KSHeight.allSources ``KSHeight.stripeTest
+  proofChain env ``KSHeight.allSources ``KSHeight.delta
+  proofChain env ``KSHeight.allSources ``KSHeight.positive
+  proofChain env ``KSHeight.allSources ``KSHeight.diagonal
+  proofChain env ``KSHeight.allSources ``KSHeight.triangular
+  proofChain env ``KSHeight.allSources ``KSHeight.narrower
+  proofChain env ``KSHeight.allSources ``KSDegree.normIndex
+  proofChain env ``KSHeight.allSources ``KSDegree.nonnegative
+  proofChain env ``KSHeight.allSources ``KSDegree.lesser
+  proofChain env ``KSHeight.allSources ``KSDegree.Line.crossD
+  proofChain env ``KSHeight.allSources ``KSSeed.LatticeMap.firstLine
+  proofChain env ``KSHeight.allSources ``KSSeed.LatticeMap.lastLine
+  proofChain env ``KSHeight.allSources ``KSSeed.LatticeMap.simple
+  proofChain env ``KSHeight.allSources ``KSSeed.Hom.scalar
+  proofChain env ``KSHeight.allSources ``KSSeed.thetaMean
+  proofChain env ``KSHeight.noLeft ``KSHeight.leftFixed
+  proofChain env ``KSHeight.noLeft ``KSHeight.recognizes
+  proofChain env ``KSHeight.noLeft ``KSHeight.Data.boundOnCarrier
+  proofChain env ``KSHeight.noLeft ``KSHeight.leftMass
+  proofChain env ``KSHeight.noLeft ``KSHeight.initialCosts
+  proofChain env ``KSHeight.noRight ``KSHeight.rightFixed
+  proofChain env ``KSHeight.noRight ``KSHeight.recognizes
+  proofChain env ``KSHeight.noRight ``KSHeight.Data.boundOnCarrier
+  proofChain env ``KSHeight.noRight ``KSHeight.rightMass
+  proofChain env ``KSHeight.noRight ``KSHeight.initialCosts

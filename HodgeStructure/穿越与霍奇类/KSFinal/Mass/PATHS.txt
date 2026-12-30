@@ -1,0 +1,180 @@
+import KSFinalMassCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.all_lengths
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.descend
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.point
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.rational_step
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.vanishing
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.tail_positive
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.relabel_first
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.reset_relabel
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.reset_suffix
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.send_two
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.first_fixed
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.first_move
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.head_move
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.relabel_fixed
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.relabel_move
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.top_alt
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.alt_entry
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.reset_swap
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.top_injective
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.used_axes
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.one_line
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.line_closed
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.alternate_inj
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.propagate_value
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.lower_moves
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.total_tangent
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.touch
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.row_bound
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.aggregate
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.pair_bound
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.excess
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.move_split
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.move_mask
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.occ_update
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.imbalance
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.difference
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.bracket
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.move_adj
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.put_adj
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.support
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.vanish_pair
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.slot_fixed
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.rotation_fixed
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.exchange_rule
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.same_slot
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.other_slot
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.move_sum'
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.single_slot
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Mass.exchange_size
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Standard.action_commutator
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Standard.twice_action
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.Standard.slot_other
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.OddLie.zero_entry
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.OddLie.no_odd
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.OddLie.cancel
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.OddLie.certificate
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.OddLie.reindex
+  proofChain env ``KSFinal.Mass.recover_line ``KSFinal.OddLie.slot_turn
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.first_strict
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.concrete_witness
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.inversePair_fixed
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.inversePair_move
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.inversePair_balanced
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.attach_constant
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.attach_fixed
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.attach_nonzero
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.top_fixed
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.top_off
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.volume_alt
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.volume_nonzero
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.attach_move
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.head_update
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.tail_update
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.twenty_one
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.equal_cost
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.aggregate_exact
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.row_exact
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.pair_sharp
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.mask_vanish
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.opposing
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.forced
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.lower_moves
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.total_tangent
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.touch
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.row_bound
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.aggregate
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.pair_bound
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.excess
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.move_split
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.move_mask
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.occ_update
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.imbalance
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.difference
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.bracket
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.move_adj
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.put_adj
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.support
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.vanish_pair
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.slot_fixed
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.rotation_fixed
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.exchange_rule
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.same_slot
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.other_slot
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.move_sum'
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.single_slot
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.exchange_size
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.leakage_exact
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.leak_reduce
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.leak_row
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.only_low
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.low_deficient
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.reset_count
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.count_low
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.pair_count_if
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.pair_count
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.law
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.strict_iff
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.optimal_iff
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.strict_row
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.strict_touch
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.balanced_law
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.branch_exists
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.next_parameters
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.early
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.wrap
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.complete_block
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.relabel_balanced
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.deficient_after
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.occ_prep
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.occ_relabel
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.forced_output
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.tensor_cost
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.cost_identity
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.contribution
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.sum_reset
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Mass.contract_reset
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Standard.action_commutator
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Standard.twice_action
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.Standard.slot_other
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.OddLie.zero_entry
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.OddLie.no_odd
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.OddLie.cancel
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.OddLie.certificate
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.OddLie.reindex
+  proofChain env ``KSFinal.Mass.rank21 ``KSFinal.OddLie.slot_turn
+  proofChain env ``KSFinal.Mass.odd_cost ``KSFinal.Mass.tensor_cost
+  proofChain env ``KSFinal.Mass.odd_cost ``KSFinal.Mass.support
+  proofChain env ``KSFinal.Mass.some_pair ``KSFinal.Mass.tensor_cost
+  proofChain env ``KSFinal.Mass.some_pair ``KSFinal.Mass.tail_positive
+  proofChain env ``KSFinal.Mass.rank21_both ``KSFinal.Mass.volume_power
+  proofChain env ``KSFinal.Mass.rank21_both ``KSFinal.Mass.rank21

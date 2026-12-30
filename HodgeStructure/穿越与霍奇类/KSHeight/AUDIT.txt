@@ -1,0 +1,472 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+NineEdges d34393a9edf00b7b0441aabb6ed469252abf9e8fc8640b92635ec0acd2f04423
+NineCuts a8e14364185815314ba89f0879fa162c182e4811358b0fc73ddb2170fbf87566
+NineData 95904f93c5c9cb7be42b006ecd7a2e8c87e1bb0f654e0b2eb3841d3b880a38e3
+NineMinor 63f7a0b57eb752cbb886ee38d2300e44d8ecdbf379d89d0f4607b18ae0cfb100
+NineCompute 667f89cd9cbacae975d683bb80ae03ddad5a9833e5a223ddf45bfdf56838b90e
+NineLift 36bda102c3db47e333f015f506cd32a781838164692c6b5ba0231838ebab295c
+NineProbe 6a4c2ae0f72582ae6d6e6202fe13451570aba217fbac1ab2663c356761369c7a
+NineSpin 82cfda8e47bcaafeac7b3532aaecec3330930fe76f60f55ba2bcd5aaf823b773
+NineMark 580bbd49ed471b047f18a2e4e1680704f2864d15c459c4621fc07a71dc6dfaf2
+KSFullRows e58b4d004ebda185ffb5e9afc68a6679ff3c663e99ce483a285b1b4528f67a13
+KSFullGauss d7ab54d4616084b5f44ca6edb6432d78a42a6233c3c6f5bbc7c9889765e68aee
+KSFullM0 7594bfe00e7f6c9d785ce075eac961a362eb839be095458dc4ef8be95cba325d
+KSFullM1 bc8279d1c66037f546f5426c560f60f16596a33dd2a74b96dc7160e3474bc853
+KSFullM2 dd37a985d866d3211f1a94e2279ed08c03f5f269d91adbf673b6edb2526172e4
+KSFullM3 1d73465c68a108ca1e75269933fb3e943a54b839865b6f231f87f8d5bf0599f9
+KSFullY0 77a5058d4ce0516e994285df5fd478e0f718916c7e4f792eccb15d5882a4f332
+KSFullY1 46458f9c4e431f9c2a62ad83d2c27a6bc7135d7ca242dd2f0d111030f03c0b64
+KSFullY2 16cd206812fc1ddc4f624f3feece06d880a2fc7ea1409c461f326f8093bda79c
+KSFullY3 48df9e387a437743e5bfcbb66da91d84a06c6b6f2cebb5355a17b1c32304c132
+KSFullX0 68a3a1bcfd3d8f39a7ba02e7e52331aa80abbb37ed683cb77f5b1526673170a4
+KSFullX1 95c3ae314cbedae52e96a70d23d8afe5032868fb427ab37f773997b88788f0c8
+KSFullX2 78b1a93e4064a54a16ba1a3de0564f3b35b6a15c28e77058ffa76647bc3a3a6b
+KSFullX3 a0af24050b7a9e82d8c639966c798815699e84d48c66da1ff9bc8b75bbce8a56
+KSFullMoment 29531472e65a5d0bb6e977ff62d110226730576626b62eaed5dc37cfd669583c
+KSFullPolar bfd4c10793b1601573114ed0669e7973a18a8887ff414c846ff9894aec7f6d28
+KSFullSix 6de6bb3f30c95ca81dea87f35e3160580c4b6c8425a957193ca4a4c93ba416c9
+KSFullCross 2d9f20a5d2f975e009fc838b2cec004c2309215b6438cecf6c7c4853ed6b006d
+KSFullInf a56bad744713ac3cf58e88af30cb617d0b5a7a82b8bf7a04e97fe9a50b9f1d76
+KSFullSigned ed314466c3fd6f1721a94db1a08c3446a5adfabbdb8fc3408da0f898b58ba8d2
+KSFullColumns fc54484c0ae82b27c13776671ee3732aaf2fb57194b24507d84d1e9d3100006b
+KSFullClosure 7de0efc9738db82b30bc0ca5713a90f99db12b7dd938ad800d7d8ae27c48cca2
+KSFullSpin 62201b9b17983a8639699698e3f7d5ed9a839b55f6d429c3fedfb368093b87a1
+KSFullBorder 10c37f49d1dbe1d7aa4217354874e22449fd26fdf1dc5caa73fa7222f362389f
+KSFullMinor 12dbe6fef15af867f8756222d18bfbacbdf218a6178ae712d83f086119b87c36
+KSFullSlot 5f525924aa7d6078597623c3c46829d44d4a0c2db8b6e013466fc88995633287
+KSFullSlots 0312cfe22a2e95ae4abf03092a5db99270ef2eed94cb5e73f88fe9ea68d89e0a
+KSFullOdd 23332221cbbfa94ac2885ee2517c104bf728a2c8fa4315ea3106c72be86ea889
+KSFullRead 11c07588faeb8414c78a6081b7173abfd76e271cb2e61596cf816303c3f1ac04
+KSFullTransform 57e7c118688446a3dd05778f7a7a27a24968c3e9ed468cce4b04eab3170ff1e2
+KSFullFilter ea38474466cf68c381a71daa503109544c8d2425c98af8c99cfcdab7af3ea0b4
+KSFullSeparation 503444a549cffa868527aea39e00ab6bbbe5085e2d5cf74dee00a9a33685ac50
+KSFullSystems 7a382ad8b9d87a1421ffe289a12ec7cba5d32f87024bbab7c9d0ffe5c2305ecb
+KSFullBand 89f9c6fbe159269277359b30212114b9d3d73e763f3d3e1bc40b04564320a7be
+KSFullObservable d5ad3910bf7cc7b9c6b9c5533810f1959308900eb207aece09e9201c987fc41f
+KSFullAxes 2e604e56199adeb09b0cd101afc756f334e4ab6c7429cf9bedbff95358ccfa42
+KSFullRational 4f262884997e89c181dc37068224ffde431286d28b0737b4c21559fb58918e9e
+KSFullDecode 507f631aa5dd3e28ee83780ae0cf6524a024b4e1e1e7c94795a12022f643c4b0
+KSFullFrame 1ce6fc678768d113379867ef7be6e8c406eac65342128577c65d650766284f7e
+KSFullSplit 7bf07d913375298b1910cf22bc9515a78eb640e4426bc57d63d3c1e6b49a737f
+KSFullAxisSpin aecbadbb62cf75a6485cfeb13f7fcad5f54ffb856ec97aab09e3a31fc32159c8
+KSFullCoreSpin 431d56e7932945d599d1e0466669b206f67b49cdf028a0ac5c498c17622cba89
+KSFullTyped 4705cddd289224220a629e35f986efcefa736e5358ed5d6ec2a79ab04fc95fe2
+KSFullHodge b06a339d3fe47ec1ac533f413a1e104462ced51c3e578bf033e8fca80e3a0126
+KSFullExtension 23863cc8b6c1616977114128c0dbd4774f6ffa4cb92cc1fa2b97e36ee8c7cfcc
+KSFullPeriodV 9cfd6789e0ed060c455c7a774a7969cc202647c2326cab5941154469b3f45b31
+KSFullReflection dc3e4af04fe3e0de6a492af6e8d32bf240acc0fd74a45226d5ad586c02ae73c7
+KSFullOrbit f638e03e107d778a2002cc1d2555eabea1687d122d06b9bad0999999ad6a5cbd
+KSFullDense 937909b35dffdc1e0f5ba9c43349a0a02223be7a67329c51e1fba44d2282291e
+KSFullCovariant a6b8d8be5a2568161d93ba69468789864233a9ba4e2b824cf7ec5a663055d20c
+KSFullConformal 64f1f9910a5e548d6cc3f70c02b570f1dc91abd3817ce20f8c7c8d56d727d418
+KSFullRationalMove b7098937eb175393b4d89ff13e404e8756e9f6f5f8596311e8529beaa3f07f2e
+KSFullReach e92d9fc9d354a44ee2ea6b5fd02af5ecca6294d9570f5ebc9c0b8cc049b35b00
+KSFullThreePlane f5e69a9f5c120f00f731638134512564393f065717b54c62722c6b03c26cbbf8
+KSFullNormals 743361149e2a7c95019767866ff04660657780989162b90fee9f6f735ffe71ca
+KSFullOriented 162b09d1301a190425e8d09e8e27f346e04b2011e10b78d232cfb2d752e4be87
+KSFullTurns 3a1699ffdd9d580949ce6f1c1bcc27eee486de67096615928adb3c77876e14e0
+KSFullAnchor 8b861b3ffeb0367732a7ed12ae79563b6363ec4106d51a0701c29be2468311a8
+KSFullEnergy 2589d6223dad0068ed27e77ad5a6885c5bb7e8c7889805dc8e6a5af9e0851de7
+KSFullDefect 451b7ecf58bc9739c7e9ca2ba9689da21eba6183bd47eb2521831b358c078284
+KSFullCharge 395867c0600552f3e086147f1146b98fac22e1c2c17a777911f598f5aeb910b8
+KSFullMetric 7be2b03a433f3218d03aa9123a07849d255e8013294813d66cb615c08ca93835
+KSFullIntegral 68f5deb144a458f0585c833355dfa4132c4661c1ea87d6d919da62a49a8eb339
+KSFullTransport 445d603812137ede5ca436f14fba4588c697a52927b369c2b3081a8078abff0b
+KSFullCalibrate 98b19fd001d15a79ad45662ee86e8964211f8b3e48f8ab62cf899aaa26bf9294
+KSFullVolume 1e365ae91907643ae65df35f3d08a2413a7658ae9934bbf54a459c8a53504711
+KSFullOrientMetric c36013cc2d926807078da616a246a29641d1b839f767bb78781e678bdb06a120
+KSFullUnit cfb9d93591257a73765681ec5fc6c798fe577e06e823a4392064e6219eb8a7a2
+KSFullPositive 577065776dcd4edc600b710d8beea8bb4c66d22cac8b068b278089502e5d459a
+KSFullMetricOpen bcce6dc221b7dd6341af5f3346177ddf2c3f9fb8ec7ab3144bc4b1827eef181a
+KSFullFredholm a6d65c4777a5bec0662a855dcbdcebc9a4fad69a67898b82532c4f5c19e94955
+KSFullTriangular 8b70c6f23ccd55a75b570f42dec75ff2a29ca662719c7c780973d0aa81232a3b
+KSFullGauge 7fa1dca4e2694557c2c0a915852ede71aaf5ecd5e06f8503d2cbab9fcbd63971
+KSFullStages a4a932240eee3136a4b41abfee6a98dd12e73b4507d830ffacdb7ea0230dce0b
+KSFullTravel ba3abcf1747bf2d37fba4c0b3404c8e39159e3868f23a80f633d7a52508c24b3
+KSFullOpen f083858c787c84dda357759b1ef5f29e6b4979cbf3dd605b1b932e505b3f82d9
+KSFullSandwich e1604d2c12833835161d51dee5e9bd96612e31ccbf061d614d92290ef08a733e
+KSFullPolarized c1834fbea34f0d8ae1d103cca3d46ca53199a958ed0a1120279f4e05a15fd006
+KSFullPullPolar 3b041ea333556d2249a1d05fa9f9a43cf727afed9343bbeac565a1f2041e7dbe
+KSFullMarked c1411464d4d2fbaf46b95c8d58c5b05264b1d2c5c527fce256e94cdeced51e7c
+KSFullPower 85b99899946d211fddcdf66aafb2ea562ad56c56fb2273ce73bc9b8102823328
+KSFullDenom 733567668170c4622e6dfedc49afd90f775f402f994e7e821e0aceaaafd397d0
+KSFullAdditive e65935ada8384be0b25f729cb3b7b39deaf62e7c1978a83699100383f0488299
+KSFullComplex 34b99250dc401ec8049313fa30ceef6d79449c609df7dfd70db2a52bc52c90cd
+KSFullLattice a5861b3c7e4d0a3037ddb79b235a73ca641f3e1ea09cd4cf5ea5a71673740fc5
+KSFullCharts b6d23022ccdf24b30552511283918a0bc4bf73690bf57821664decb9a0162174
+KSFullLie 7dc2c9554a71a19641ee3ccf835b2d391d75ca9fcd218232cc77167ffff63bb1
+KSFullMorph 14bcf49897655e08f2f67fd18706f96c57f725f4b5a4e41378d71d47804a219b
+KSFullIsogeny 404719f86b8cc3ccbce554eae1691eac8f224d04167fb137a5933eda45cdce0a
+KSFullRiemann 74a494dd535a25f9fe2ce653c8b7ce15d5e5b6657bd3e9103cfde13ccff61629
+KSFullThetaSquare d041451febb9004fb4245fee7df77164a9f6f539c9271f5278af9dec0d68b84f
+KSFullThetaObstruction 7fce60546bef88c1f346d77b649566f80a009c16e70f2fe00df462a806602770
+KSFullThetaSeed 698508492ab9ab8bd2c2dc81507bba723c83b36feeb90cd13daf1e44ef1f369e
+KSFullThetaPeriod be239e59dcc3bb056e44542407b43eba23e448b68b1492cb732056464f6f47ec
+KSFullThetaDeck eca8125a9a6cddc1ab21c960bf6b6b90b5d76152ccd3f13f88c4469b3fb4d006
+KSFullThetaTrace 83c1a7b3151bad23fdb09562fd12c71f92e9a3cf9f80875c63e6eefc427843e0
+KSFullThetaSimple 484095631f3091bd7a6e0a73ad3c52359ebe41842e9aaf4aec3a74797a3a3638
+KSFullThetaHom e423dd3a0afe6044ef6523c9f711e58190cc95259aa73b105011e0bb4703b0c9
+KSFullThetaIndex 1be1342c4d7ad6e875668afe72f9c0d42f80dfe727b69aec0b3c1e3baaceee12
+KSFullThetaCoordinates a6e8ea89b3aead765170543911cb0444d374c763419856093f493c7539c0ecb1
+KSFullThetaLink 6b95aaf662890009cbad3d3c681e7cb284d8962688165ec65a2dfd0f9aa92f63
+KSFullThetaAtlas ff75a2c6a0a88dad9fa4012db471a7e66ea54d48b2f79d189e31d37e03d7363c
+KSFullThetaBundle eb0a87f04bc5eee2dd4a5c5761ac50170f41f5c64a2a8a59fbdb961099f1620a
+KSFullThetaLift 7e8e35e12bcf20cc350da370ea37d55c46acf0a1b503c0836b90fcbf037c2c1b
+KSFullThetaGaussian 9fab2ba4cb878856b4f9a1e7884597dced582c8211057a1750bc0a155b90a91c
+KSFullThetaDouble 7e379c40efb7ffdf72f8454600e8cfdcddf6b4e0f722ece5c3de0bc864037769
+KSFullThetaTwist 13e86997640e31570ab85bb564229a76ca752dc0856b6346d50956f31cb5ca5a
+KSFullThetaTwistedBundle 8922e82e57a884fc265b7c3d6306781b7c9aec28bc23bc6f47d2535695a7ad62
+KSFullThetaDivisor eddfc59b2c27b083477fb3c63fb40bb13d572fe6287741a49eda51ba69328e08
+KSFullThetaIsogeny 020ce06627eb28867d35bacf10a32df5876c6d9a18c58fe50d5d99a6639bbcb0
+KSFullThetaDegree 4572ae24668abe8fbfc6b69c09fbc311cec464801c23a0633f7ffda5b71c9b33
+KSFullThetaMirror a94ace96bbb130d91730fe781b7c28f8719fe240f6cf2a98e45283cd469beb03
+KSFullThetaReverse b4abdcb48395b709bd7bff5487a43b642b7cbdbcfdd58f44cb8fd9de7bbcd9bf
+KSFullThetaOffset 9dd0e5defd15dc26ed575fe69d1c9cbf503c1787793a9ccb6351bf25df36f127
+KSFullThetaAction 92afe731febf0b726f975a4e691193f7cd491e2539e3b648d08f618c4795977f
+KSFullThetaChartHom e801e35e0010e2a18c92c78392f2899bfbb8e5e47d2478e0ea64c52734721832
+KSFullThetaSection 85cc94b6b6b69ba84e744898836efa8373e9d5642914f4021289550003a85133
+KSFullThetaEnd 19bfd1618963a0c90fbdf7deda4e30a91cb4c9d10dcd13562ca8a8b1a76953f1
+KSFullThetaAll 31f98d55e76a93aef5fd744680aee97c221ec81cf70cc60516bd1dec23af7347
+KSFullSigmaProduct 9580f09cdcc2f46b7b622dadf46b314ddaae903d6fa85eb9bee8a9c9c5753e95
+KSFullSigmaZeros 7a7fa76fd9d95b9b5b74db735eb383c1a340f45c5554704e85cdae8101a45032
+KSFullSigmaLift cc644d9bec987653248f8f047f1fb803984ece5949ef51e9e8855be15dc2d972
+KSFullSigmaRemove e4478bd0fe0d75ca88a4085bdc30104a892e14df717a83d613a69c27f6351ff2
+KSFullSigmaDegree fb0f489e6fb7c8f6eaf937b37f7e26596b67fa9a47c8b1b628b76bc38549c746
+KSFullSigmaPositive 03b919d1a139ab0792885c981de274eeb449e92108fe65f3176a1e3c68c782a5
+KSFullSigmaLine ae3eadb246b7765765bca8982c5eebe4c52de39e35ec29faa27af9fd152ded83
+KSFullSigmaBiadd 61a7f3047d13a6f272f81a7134f4503d0f53bad42755858d2cfdbefa23952645
+KSFullSigmaPair 64137818c7b29f83926fefa708a02b6c3c4c29fe8ea9a6827a899c260c027883
+KSFullSigmaScale ad2f6cd9dfb8650446c7297afa5846047e968ce9c841c8658a446aedcbdb7fee
+KSFullSigmaVector 8dc1001e56240b31ee934cd26b7f8d2a58deb57572aa9eda9ee216c435248e17
+KSFullSigmaReject 8eb0fb787c777cfb64024a5d27aa5180c75a908a2298518c6ff2621490759818
+KSFullSigmaTranslate be83fa6b19f013a7d86023b0242eba382a7df87488e9d7bcb82ee741bc7acca4
+KSFullSigmaOrbit d91da3d34e6e4cba6f498e809e64fc0c9a09aa70f21737b83812c73169bb1fef
+KSFullSigmaSlope e3ebcef91b31b6d190a99cab3865458e835073a59290c5dcefe43b51bda4f1be
+KSFullSigmaAdjoint d46ef25facd48132dcec0db1e0a96b6cb476c6f2622bf09ad8039e79362952b7
+KSFullSigmaTwist 4b9193a05b7ddf10afdc7dde27f13ed63e2841c5777aa2c788813e2ec8bda3ac
+KSFullSigmaSubgroup 93c691e8a497cc55303436a6a41eb04072601f477713998972755737a47f642b
+KSFullSigmaInvariant bc2f58e6b6509a6114b9497b2a9679c92d7cc04d290860e3115db20583259dba
+KSFullSigmaIntersection 6b834def0a3c28974d7d594a508a3235feb5993486fc7a12552a1af17525228a
+KSFullSigmaFull be9bb7259f26e9a00da816b36d97c328bafff4f059838a2df39181be7179c01f
+KSFullOuterDual 26b75322248e9db2fac695ec154c631ac03a735de5329d4773c541188b205959
+KSFullOuterTensor 060def2ed81bf3f38c2a052aa76f1373e1136febd01cff1dedd59c1ce4541f60
+KSFullOuterSlots 2f1698f2071b878621bac89fd911951dcd81e4138316d555a672184565c847f4
+KSFullOuterSlice 8c8c210542964cac176388c2998d30fc6aa96cbb3363c15365cf1102358a07a4
+KSFullOuterScalar 3dc58ff50ff023630dc84377427db0229fba1bfb95c07bd8e6757948271961ec
+KSFullOuterEnd 0c9158f617dcd2dec9aec9311a42eb0ae5c25001dd4d031fc4036ceaf5d7b64f
+KSFullOuterRows 5f9d8eccca859ad7e35a7a59a5f33e67eca04f4d2b8c8e9d390295ff50ad0a33
+KSFullOuterIndependent a6864d0affa0cda249f020247b4e82daa4d5b540ee8d73ed248561dfca52398c
+KSFullOuterAmbient 1635236d8c1fa660a23a98be47921560a89971f72fca43c7f698d408065168e6
+KSFullOuterSupport 6dbccdf339dce4c7044b580a09de08a468f1aef7dff842b3f0b7731d891c7869
+KSFullOuterAffine 0ff1722c95e9565ebdd2831cec9a7542850c8dd2c02db1b9eabe8cfedd1fa766
+KSFullOuterTable 50475c456bdcdafbafd921f3b1b52f29f4ae06b0902c1026b34116cf45b9284c
+KSFullOuterPairs 052c4a46ab71d5c1dd41594e77d6bdce4ad42564c6eb0c067291a215a8002d5e
+KSFullOuterChart 5abecb146fe06c342d737b0ce45dcde050e372324bc25e83be3b35f49eb2613e
+KSFullOuterPeriodic 030f038c0ac01a02a081459db339899d4d65e7135869321b22293273ea425878
+KSFullOuterBundle 1525b87c23caa672d3cca2e89af62806b1393e212075f2edcffc4f3ae644e0f2
+KSFullOuterLift 7c2f56f3e2bc261c47b18a9a49c328c591df3c57ed7e4a470abe9d3d862e5579
+KSFullOuterTrue 07ad037491c5ef9cccf580fee436def3cfb7f59298f0eb9658c069ce2d2991b0
+KSFullOuterLive 4ebcbc450e3a9727f9e1cb4eac6f913b98c3a3102036c2f9375c81954c1134ab
+KSFullOuterLeaf be790690ed1fbe0e9a6152a48942c9f6ee1078c35ca56769fc11f4a230c9f390
+KSFullOuterLevel b5507ea76453140aad7dc45d4e9adf46828050a5f1116ccdbc1c8bb7c6696221
+KSFullOuterConnected 7535fe14e006c21f73e4b689fb7d5a0ebc58b5075c3af58be47ec64ba81590bb
+KSFullOuterFinal 02943580dde08e8732f52bdc34cdc8556129d98b9d2fb2288dda87dda941ab31
+KSFullHeightLine b7345e703be64adb661b8d94d14363e6b4e5e4f294ea7f0f75e8ed6ce6b01e21
+KSFullHeightProduct 0194feb0bcc837b563ea114444aca559e7aeddb3f3569b5dd845d768de233748
+KSFullHeightTriangular 6aaabb9135922a7e677d02d333f5beeab6ea94d62a3f3781ce1f94cda18d5974
+KSFullHeightRows 8c74691d21c328273b8688bcd67754df7ced762d5fbb32de1e0fc1d7d284ed68
+KSFullHeightWeights d954f575fb2a43d978e1d73978d18056654d1c96b1bef254c36978c5df83a50d
+KSFullHeightColumn 8ba31142685e11a38e590b21c2d7a4d6a643394516e974d790f8d9e99eea6856
+KSFullHeightFilter 0484957996213edc1b9f47778d5b6afb89bfc9dbd39183cdcd36ea86e6deb57d
+KSFullHeightMarks cc233650dbf47650b092cc0b5f2e5b7ecf912161213bd9289ca195aa90b4f487
+KSFullHeightCarrier 5015d1c518e42db3fb39e465bc4f76e882560b6caf26048e366c345776693bd8
+KSFullHeightLinear e6a6000f3cb63bcea00cfe107326a4c1681491d205a159f55ac716f0ac287e66
+KSFullHeightMaps e0f6385a0a64212059c8a8888c17b54395e2bb26bffbb2daf09f1008b7bd5beb
+KSFullHeightHolomorphic 5d37f39846019d5f2888cbe416218025de8e2cd886a6d72aa6dedb4885f018d9
+KSFullHeightGeo 9303291bb90494d276e449edb798f901ea9a3f9778f174bb28631e0a63902650
+KSFullHeightAxis 2a29d4f3d90b805e2888e777cc611a719b482ff46e78b0a8f7d4362fe1e070db
+KSFullHeightIdentify a6b9812e62afd6099c1524f097092fe57efcc69b9333915a2d2aeee7936129ec
+KSFullHeightActual 103d4787d93a5f5a252cf72b0ae9b7fbf000bbf4f35689c7efadaff87fe0e157
+KSFullHeightCompare 54e22043fc4f9158a757de6018fdcef376488308943394fc5be5d7edc31f2c69
+KSFullHeightWitness fc5ff67aa890d8001a6fbe8a475ba9a6ee8b5e0b10adeb0205871660d071ce1b
+KSFullHeightAudit 66c78fb4a1c5609acf4a3f9ed9cac216ac4d506f666151891a62e85621f72e8d
+'KSHeight.realRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.imagRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.paramIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.testPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.stripeTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.stripeUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.firstEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.narrower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.tracePeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.atEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.atLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.diagonalEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.diagonalTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.flatTrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.levelUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.levelRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.rootLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.topColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.injectiveScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.writes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.lineIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.originIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.nextTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.inCarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.linesIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.directionIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.sameDirections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.sameComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.invertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.pullSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.identityChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.liftInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.arrowCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.contRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.chartEntire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.coverEntire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.rayRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.rayTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.boundOnCarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.tabulated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.choice' depends on axioms: [propext]
+'KSHeight.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.leftRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.rightRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.leftValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.rightValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.fixedBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.fixedZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.leftFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.rightFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.zeroMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.leftMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.rightMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.recognizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.allSources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.initialCosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.noLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.noRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.reparam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.stripe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.origin' depends on axioms: [propext]
+'KSHeight.Data.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.Data.accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHeight.into' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 106 declarations
+Clean build PASS (local files)
+Inspector 2288bfdfc934a28d7540ea85008035726d1e6f8ed9ff1759312990d10e100a96
+KSHeight.positive -> KSHeight.direction
+KSHeight.positive -> KSDegree.nonnegative
+KSHeight.positive -> KSDegree.nonnegative -> KSDegree.coverZeros
+KSHeight.positive -> KSDegree.nonnegative -> KSDegree.lesser
+KSHeight.positive -> KSHeight.direction -> KSHeight.direction._proof_4 -> KSHeight.realRay
+KSHeight.positive -> KSHeight.direction -> KSHeight.direction._proof_5 -> KSHeight.imagRay
+KSHeight.positive -> KSHeight.direction -> KSHeight.direction._proof_6 -> KSDegree.Line.crossD
+KSHeight.delta -> KSDegree.normIndex
+KSHeight.stripeTest -> KSDegree.Line.ratioD
+KSHeight.stripeTest -> KSDegree.Line.productD
+KSHeight.stripeTest -> KSHeight.paramIndex
+KSHeight.stripeTest -> KSHeight.delta
+KSHeight.testPack -> KSDegree.Line.expLog
+KSHeight.testPack -> KSDegree.Line.direction
+KSHeight.testPack -> KSDegree.Line.crossD
+KSHeight.diagonal -> KSHeight.firstEntry
+KSHeight.diagonal -> KSHeight.firstEntry -> KSSeed.LatticeMap.firstLine
+KSHeight.diagonal -> KSHeight.firstEntry -> KSSeed.LatticeMap.lastLine
+KSHeight.triangular -> KSHeight.narrower
+KSHeight.triangular -> KSHeight.collapse
+KSHeight.triangular -> KSHeight.narrower -> KSHeight.opposite
+KSHeight.triangular -> KSHeight.narrower -> KSHeight.opposite -> KSHeight.firstEntry
+KSHeight.Data.diagonalEntry -> KSHeight.Data.atLabel
+KSHeight.Data.diagonalEntry -> KSHeight.Data.atEntry
+KSHeight.Data.diagonalEntry -> KSHeight.diagonal
+KSHeight.Data.diagonalEntry -> KSHeight.Data.atLabel -> KSOuter.lineColumn
+KSHeight.Data.diagonalEntry -> KSHeight.Data.atEntry -> KSOuter.columnMap
+KSHeight.Data.maximal -> KSHeight.testPack
+KSHeight.Data.maximal -> KSHeight.stripeTest
+KSHeight.Data.upper -> KSHeight.stripeUpper
+KSHeight.Data.upper -> KSHeight.stripeUpper -> KSHeight.stripeTest -> KSHeight.paramIndex
+KSHeight.Data.band -> KSHeight.triangular
+KSHeight.Data.cap -> KSHeight.Data.levelUpper
+KSHeight.Data.cap -> KSHeight.Data.value
+KSHeight.Data.cap -> KSHeight.pick
+KSHeight.Data.cap -> KSHeight.positive
+KSHeight.Data.cap -> KSHeight.Data.band
+KSHeight.Data.cap -> KSHeight.Data.value -> KSHeight.Data.diagonalTensor -> KSHeight.Data.diagonalEntry -> KSHeight.diagonal
+KSHeight.Data.topColumn -> KSHeight.Data.value
+KSHeight.Data.topColumn -> KSHeight.Data.band
+KSHeight.Data.topColumn -> KSHeight.Data.rootLe
+KSHeight.Data.injectiveScore -> KSHeight.Data.cap
+KSHeight.Data.injectiveScore -> KSHeight.Data.topColumn
+KSHeight.Data.injectiveScore -> KSHeight.Data.levelRoot
+KSHeight.writes -> KSOuter.Frame.left
+KSHeight.writes -> KSOuter.lineColumn
+KSHeight.nextTo -> KSOuter.Atlas.onLevel
+KSHeight.nextTo -> KSOuter.Atlas.fixedNearby
+KSHeight.nextTo -> KSOuter.lineColumn
+KSHeight.nextTo -> KSSeed.lambdaLeft
+KSHeight.directionIn -> KSHeight.nextTo
+KSHeight.directionIn -> KSHeight.inCarrier
+KSHeight.directionIn -> KSHeight.linesIn
+KSHeight.directionIn -> KSHeight.linesIn -> KSHeight.lineIn
+KSHeight.directionIn -> KSHeight.linesIn -> KSHeight.lineIn -> KSHeight.along
+KSHeight.sameDirections -> KSHeight.directionIn
+KSHeight.pullSquare -> KSOuter.Atlas.first
+KSHeight.pullSquare -> KSOuter.Atlas.startAdd
+KSHeight.pullSquare -> KSOuter.Atlas.projectLattice
+KSHeight.pullSquare -> KSOuter.Atlas.plus
+KSHeight.identityChart -> KSOuter.Atlas.moving
+KSHeight.identityChart -> KSOuter.Atlas.negative
+KSHeight.identityChart -> KSOuter.Atlas.startsNear
+KSHeight.identityChart -> KSOuter.Atlas.near
+KSHeight.identityChart -> KSOuter.Atlas.plus
+KSHeight.arrowCoordinates -> KSHeight.before
+KSHeight.arrowCoordinates -> KSHeight.after
+KSHeight.invertible -> KSOuter.Atlas.zero
+KSHeight.invertible -> KSOuter.Atlas.plus
+KSHeight.liftInjective -> KSHeight.invertible
+KSHeight.coverEntire -> KSHeight.identityChart
+KSHeight.coverEntire -> KSHeight.chartEntire
+KSHeight.coverEntire -> KSHeight.chartEntire -> KSHeight.arrowCoordinates
+KSHeight.coverEntire -> KSHeight.entries
+KSHeight.coverEntire -> KSOuter.Atlas.analyticTotal
+KSHeight.coverEntire -> KSHeight.contRay
+KSHeight.rayRegular -> KSHeight.writes
+KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore
+KSHeight.Data.rayTest -> KSHeight.represent
+KSHeight.Data.rayTest -> KSHeight.pullSquare
+KSHeight.Data.rayTest -> KSHeight.liftInjective
+KSHeight.Data.rayTest -> KSHeight.coverEntire
+KSHeight.Data.rayTest -> KSHeight.rayRegular
+KSHeight.Data.profile -> KSHeight.sameDirections
+KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier
+KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest
+KSHeight.possible -> KSHeight.tabulated
+KSHeight.possible -> KSHeight.component
+KSHeight.possible -> KSHeight.component -> KSOuter.squareForward
+KSHeight.separates -> KSHeight.choice
+KSHeight.separates -> KSHeight.costs
+KSHeight.separates -> KSHeight.measured
+KSHeight.separates -> KSHeight.possible
+KSHeight.fixedBoth -> KSHeight.leftValue
+KSHeight.fixedBoth -> KSHeight.rightValue
+KSHeight.fixedBoth -> KSHeight.leftValue -> KSHeight.leftRow
+KSHeight.fixedBoth -> KSHeight.rightValue -> KSHeight.rightRow
+KSHeight.identify -> KSHeight.separates
+KSHeight.identify -> KSHeight.leftFixed
+KSHeight.identify -> KSHeight.rightFixed
+KSHeight.identify -> KSHeight.leftMass
+KSHeight.identify -> KSHeight.rightMass
+KSHeight.identify -> KSHeight.leftMass -> KSHeight.evaluate
+KSHeight.recognizes -> KSHeight.matching
+KSHeight.separate -> KSHeight.identify
+KSHeight.separate -> KSHeight.Data.profile
+KSHeight.separate -> KSHeight.recognizes
+KSHeight.disjoint -> KSHeight.separate
+KSHeight.concrete -> KSHeight.disjoint
+KSHeight.concrete -> KSHeight.flatTrivial -> KSHeight.character
+KSHeight.concrete -> KSOuter.Atlas.nonempty
+KSHeight.allSources -> KSOuter.Atlas.allComponents
+KSHeight.allSources -> KSOuter.Atlas.allComponents -> KSOuter.Atlas.onEachComponent
+KSHeight.allSources -> KSOuter.Atlas.allComponents -> KSOuter.Atlas.onEachComponent -> KSOuter.Atlas.trueLeaf
+KSHeight.allSources -> KSOuter.Atlas.allComponents -> KSOuter.Atlas.component
+KSHeight.allSources -> KSHeight.separate
+KSHeight.allSources -> KSHeight.separate -> KSHeight.identify -> KSHeight.separates
+KSHeight.allSources -> KSHeight.separate -> KSHeight.identify -> KSHeight.separates -> KSHeight.costs
+KSHeight.allSources -> KSHeight.separate -> KSHeight.identify -> KSHeight.separates -> KSHeight.possible
+KSHeight.allSources -> KSHeight.separate -> KSHeight.identify -> KSHeight.separates -> KSHeight.choice
+KSHeight.allSources -> KSHeight.separate -> KSHeight.identify -> KSHeight.separates -> KSHeight.possible -> KSHeight.tabulated
+KSHeight.allSources -> KSHeight.separate -> KSHeight.recognizes
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.sameDirections
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.sameDirections -> KSHeight.directionIn -> KSHeight.nextTo
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.sameDirections -> KSHeight.directionIn -> KSHeight.linesIn -> KSHeight.lineIn -> KSHeight.along
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.pullSquare
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.coverEntire
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.liftInjective
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.coverEntire -> KSHeight.identityChart
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.cap
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.topColumn
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.cap -> KSHeight.pick
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.levelRoot -> KSHeight.Data.maximal
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.cap -> KSHeight.Data.levelUpper -> KSHeight.Data.upper
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.levelRoot -> KSHeight.Data.maximal -> KSHeight.testPack
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.levelRoot -> KSHeight.Data.maximal -> KSHeight.stripeTest
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.levelRoot -> KSHeight.Data.maximal -> KSHeight.stripeTest -> KSHeight.delta
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.cap -> KSHeight.positive
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.cap -> KSHeight.Data.value -> KSHeight.Data.diagonalTensor -> KSHeight.Data.diagonalEntry -> KSHeight.diagonal
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.cap -> KSHeight.Data.band -> KSHeight.triangular
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.cap -> KSHeight.Data.band -> KSHeight.triangular -> KSHeight.narrower
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.levelRoot -> KSHeight.Data.maximal -> KSHeight.stripeTest -> KSHeight.delta -> KSDegree.normIndex
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.cap -> KSHeight.positive -> KSDegree.nonnegative
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.cap -> KSHeight.positive -> KSDegree.nonnegative -> KSDegree.lesser
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.levelRoot -> KSDegree.Line.productD -> KSDegree.Line.crossD
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.cap -> KSHeight.Data.value -> KSHeight.Data.diagonalTensor -> KSHeight.Data.diagonalEntry -> KSHeight.diagonal -> KSHeight.firstEntry -> KSSeed.LatticeMap.firstLine
+KSHeight.allSources -> KSHeight.separate -> KSHeight.Data.profile -> KSHeight.Data.boundOnCarrier -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.cap -> KSHeight.Data.value -> KSHeight.Data.diagonalTensor -> KSHeight.Data.diagonalEntry -> KSHeight.diagonal -> KSHeight.firstEntry -> KSSeed.LatticeMap.lastLine
+KSHeight.allSources -> KSOuter.Atlas.allComponents -> KSOuter.Atlas.pairChart -> KSOuter.allPairs -> KSOuter.Shape.affineSimple -> KSOuter.Commutes.oneScalar -> KSOuter.Commutes.scalarPoint -> KSOuter.slice -> KSOuter.finiteSimple -> KSSeed.LatticeMap.simple
+KSHeight.allSources -> KSOuter.Atlas.allComponents -> KSOuter.Atlas.pairChart -> KSOuter.allPairs -> KSOuter.Shape.affineSimple -> KSOuter.Commutes.oneScalar -> KSOuter.Commutes.scalarPoint -> KSOuter.slice -> KSOuter.finiteSimple -> KSSeed.LatticeMap.simple -> KSSeed.Hom.scalar
+KSHeight.allSources -> KSOuter.Atlas.allComponents -> KSOuter.Atlas.pairChart -> KSOuter.allPairs -> KSOuter.Shape.affineSimple -> KSOuter.Commutes.oneScalar -> KSOuter.Commutes.scalarPoint -> KSOuter.slice -> KSOuter.finiteSimple -> KSSeed.LatticeMap.simple -> KSSeed.Hom.scalar -> KSSeed.Hom.equalDiagonals -> KSSeed.nonzero -> KSSeed.thetaMean
+KSHeight.noLeft -> KSHeight.leftFixed
+KSHeight.noLeft -> KSHeight.recognizes
+KSHeight.noLeft -> KSHeight.Data.boundOnCarrier
+KSHeight.noLeft -> KSHeight.leftMass
+KSHeight.noLeft -> KSHeight.initialCosts
+KSHeight.noRight -> KSHeight.rightFixed
+KSHeight.noRight -> KSHeight.recognizes
+KSHeight.noRight -> KSHeight.Data.boundOnCarrier
+KSHeight.noRight -> KSHeight.rightMass
+KSHeight.noRight -> KSHeight.initialCosts
+Proof term paths PASS: 163
+Local import closure PASS: 191 modules
+leanchecker --fresh KSFullHeightAudit
+replaying KSFullHeightAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 5883

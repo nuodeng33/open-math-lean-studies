@@ -1,0 +1,155 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ShoalGlue 76fe5991ba359a55fa63950661e27b975d6ece95141de9b396bfc016a4b2cc2f
+ShoalPivot d9e51503aaa40de745a8d4cccc257e7f236e51a42306e5f427b2bab075266abc
+ShoalRow dc18a35df06a9bc44211b38d5c900b4f5df9e4cb39d42c26c593e40b1e298846
+ShoalCover 1ca80386c45123d747b732db4ac5e35111bda274ef3cd55fd4ba2ae980f3082b
+ShoalPoint b7254afb71d107175e3b45048f3a7307a69436389dee68ae097822807fb53927
+ShoalLocal a413f9d3f2e790243b16a25474e93c068a9a4e02f71ae4ea4ee204f9bdb461db
+ShoalResidue e2dbfe4751e02d58d091bd8d49f922a0fbb4452c1dbcc740b2a1412e0d3fd488
+ShoalTrace 75606fde46da85c817075c19e100b264453fe7bc204d3bcc340a6961a237a8d2
+ShoalDefect fe5e6f20b3692c8d274bd314441a63aa4e2abd61da1f94114fa6d88a64380600
+ShoalDrop 5fa81de6bc46422b2bcc187fa315eb0e2b0716ffe0d9bcb643a7bbbcb16ad5cc
+ShoalMult 13ce32df4a1502b17758d11c18b4d57ba2645ba326b59cff3c866aa43dd69540
+ShoalLayer c2f05685329de6c40313f28e85254cec3cd072fdcc3dbb362a0d23794e68f173
+ShoalSplit d13e390de5eccfc96f1bd7bb289c138f64a6fccd833812688a2233ebb0e9a1ca
+ShoalExact 2f238b5d72b59b8b0c9d0f47f159d136468febc29a555a399d825dafe0d5f4c6
+ShoalLine a7c2661c2a5785163071ac1cb4694391f2b2064d043544813c9349cc6bfe5bec
+ShoalAudit 13e9c8ba7392491d22aaf0c8d2268eb6a5a40e74ccd00bed6244532d28e20fbc
+'LocalArity.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.row_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.short_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.leads_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.leads_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.read_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.read_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.read_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.read_lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.one_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.local_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.arity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.short_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.exact_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.min_ideal' depends on axioms: [propext, Quot.sound]
+'LocalArity.constant_row' depends on axioms: [propext, Quot.sound]
+'LocalArity.extra_row' depends on axioms: [propext, Quot.sound]
+'LocalArity.omit_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.free_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.same_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.all_values' depends on axioms: [propext, Quot.sound]
+'LocalArity.digit_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.spent_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.move_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.collinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.entry' depends on axioms: [propext, Quot.sound]
+'LocalArity.drop_kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.kill_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.enforced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.last_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.in_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.flat_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.all_arity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.all_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.opposite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.opposite_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.last_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.compulsory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalArity.local_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 61 declarations
+Clean build PASS (local files)
+Inspector 2d9b48ac7fa34eeeb1a4cc186950f26aa8dc8285650559829ff7b4fe9943c6b0
+LocalArity.exact_width -> LocalArity.excess
+LocalArity.exact_width -> LocalArity.localized
+LocalArity.exact_width -> LocalArity.short_rows
+LocalArity.exact_width -> LocalArity.excess -> LocalArity.witness
+LocalArity.exact_width -> LocalArity.excess -> LocalArity.witness -> LocalArity.short_test
+LocalArity.exact_width -> LocalArity.short_rows -> LocalArity.row_reduce -> LocalArity.glue
+LocalArity.defect -> LocalArity.digit_onto
+LocalArity.defect -> LocalArity.spent_ker
+LocalArity.defect -> LocalArity.digit_onto -> LocalArity.all_values
+LocalArity.defect -> LocalArity.spent_ker -> LocalArity.exact_test
+LocalArity.defect -> LocalArity.spent_ker -> LocalArity.exact_test -> LocalArity.free_row
+LocalArity.defect -> LocalArity.spent_ker -> LocalArity.exact_test -> LocalArity.free_row -> LocalArity.generator
+LocalArity.defect -> LocalArity.spent_ker -> LocalArity.exact_test -> LocalArity.constant_row
+LocalArity.defect -> LocalArity.spent_ker -> LocalArity.exact_test -> LocalArity.free_row -> LocalArity.generator -> LocalArity.extra_row
+LocalArity.defect -> LocalArity.spent_ker -> LocalArity.exact_test -> LocalArity.omit_row
+LocalArity.same_coset -> LocalArity.exact_test -> LocalArity.short_test
+LocalArity.same_coset -> LocalArity.exact_test -> LocalArity.free_row
+LocalArity.exact_budget -> LocalArity.exact_test -> LocalArity.short_test
+LocalArity.exact_budget -> LocalArity.exact_test -> LocalArity.free_row
+LocalArity.local_line -> LocalArity.detect
+LocalArity.local_line -> LocalArity.detect -> LocalArity.collinear
+LocalArity.local_line -> LocalArity.detect -> LocalArity.entry
+LocalArity.local_line -> LocalArity.min_ideal
+LocalArity.local_line -> LocalArity.detect -> LocalArity.drop_kills
+LocalArity.chart -> LocalArity.drop_kills
+LocalArity.chart -> LocalArity.collinear
+LocalArity.enforced -> LocalArity.local_relation
+LocalArity.enforced -> LocalArity.full
+LocalArity.enforced -> LocalArity.local_relation -> LocalArity.many
+LocalArity.last_layer -> LocalArity.full
+LocalArity.last_layer -> LocalArity.kill_iff
+LocalArity.last_layer -> LocalArity.kill_iff -> LocalArity.drop_kills
+LocalArity.combination -> LocalArity.transfer
+LocalArity.combination -> LocalArity.transfer -> LocalArity.arity
+LocalArity.combination -> LocalArity.transfer -> LocalArity.arity -> LocalArity.local_relation
+LocalArity.combination -> LocalArity.transfer -> LocalArity.arity -> LocalArity.local_relation -> LocalArity.many
+LocalArity.universal -> LocalArity.best
+LocalArity.universal -> LocalArity.all_kill
+LocalArity.universal -> LocalArity.best -> LocalArity.common
+LocalArity.sharp -> LocalArity.all_arity
+LocalArity.sharp -> LocalArity.compulsory
+LocalArity.sharp -> LocalArity.universal
+LocalArity.sharp -> LocalArity.compulsory -> LocalArity.last_coset
+LocalArity.sharp -> LocalArity.universal -> LocalArity.best
+LocalArity.sharp -> LocalArity.compulsory -> LocalArity.opposite_space
+LocalArity.sharp -> LocalArity.compulsory -> LocalArity.opposite_space -> LocalArity.opposite_test
+LocalArity.sharp -> LocalArity.compulsory -> LocalArity.last_coset -> LocalArity.common -> LocalArity.coordinate
+LocalArity.sharp -> LocalArity.compulsory -> LocalArity.last_coset -> LocalArity.common
+LocalArity.sharp -> LocalArity.universal -> LocalArity.all_kill
+LocalArity.sharp -> LocalArity.universal -> LocalArity.all_kill -> LocalArity.mask
+LocalArity.sharp -> LocalArity.universal -> LocalArity.all_kill -> LocalArity.mask -> LocalArity.transfer
+LocalArity.sharp -> LocalArity.all_arity -> LocalArity.arity
+LocalArity.sharp -> LocalArity.all_arity -> LocalArity.arity -> LocalArity.local_relation
+LocalArity.sharp -> LocalArity.all_arity -> LocalArity.flat_bound
+LocalArity.sharp -> LocalArity.all_arity -> LocalArity.arity -> LocalArity.local_relation -> LocalArity.many
+LocalArity.sharp -> LocalArity.all_arity -> LocalArity.arity -> LocalArity.local_relation -> LocalArity.many -> LocalArity.one_more
+LocalArity.sharp -> LocalArity.all_arity -> LocalArity.arity -> LocalArity.local_relation -> LocalArity.many -> LocalArity.one_more -> LocalArity.read_lifted
+LocalArity.sharp -> LocalArity.all_arity -> LocalArity.arity -> LocalArity.local_relation -> LocalArity.many -> LocalArity.one_more -> LocalArity.read_lifted -> LocalArity.read_single
+LocalArity.sharp -> LocalArity.all_arity -> LocalArity.arity -> LocalArity.local_relation -> LocalArity.many -> LocalArity.one_more -> LocalArity.read_lifted -> LocalArity.read_sub
+LocalArity.sharp -> LocalArity.all_arity -> LocalArity.arity -> LocalArity.local_relation -> LocalArity.read_mul
+LocalArity.sharp -> LocalArity.all_arity -> LocalArity.arity -> LocalArity.local_relation -> LocalArity.many -> LocalArity.one_more -> LocalArity.eliminate
+LocalArity.sharp -> LocalArity.all_arity -> LocalArity.arity -> LocalArity.local_relation -> LocalArity.many -> LocalArity.one_more -> LocalArity.eliminate -> LocalArity.pivot
+LocalArity.sharp -> LocalArity.all_arity -> LocalArity.arity -> LocalArity.local_relation -> LocalArity.many -> LocalArity.one_more -> LocalArity.eliminate -> LocalArity.pivot -> LocalArity.leads_trans
+LocalArity.sharp -> LocalArity.all_arity -> LocalArity.arity -> LocalArity.local_relation -> LocalArity.many -> LocalArity.one_more -> LocalArity.eliminate -> LocalArity.pivot -> LocalArity.leads_self
+LocalArity.sharp -> LocalArity.all_arity -> LocalArity.arity -> LocalArity.short_rows -> LocalArity.row_reduce
+LocalArity.sharp -> LocalArity.all_arity -> LocalArity.arity -> LocalArity.short_rows
+LocalArity.sharp -> LocalArity.all_arity -> LocalArity.arity -> LocalArity.short_rows -> LocalArity.row_reduce -> LocalArity.glue
+Proof term paths PASS: 67
+Local module replay PASS 16
+leanchecker --fresh ShoalAudit
+replaying ShoalAudit with --fresh
+Kernel replay PASS

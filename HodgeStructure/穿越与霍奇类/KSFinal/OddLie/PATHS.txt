@@ -1,0 +1,179 @@
+import KSFinalOddLieCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.pure_trace
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.pure_casimir
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.traceProj_unique
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.traceProj_zero
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.traceProj_fix
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.traceProj_two
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.traceProj_range
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.traceProj_solves
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.traceProj_dual
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.component_trace
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.component_pair
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.offdiag
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.two_sign
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.component_self
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.component_shuffle
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.conjugate_double
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.recover_casimir
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.shuffle_rankOne
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.pure
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.maximal
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.induct_six
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.length_six
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.new_level
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.overlap
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.toggle_count
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.cut_grade
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.cut_fixes
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.cut_word
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.target_ne
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.separate
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.cast_pair
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.rest_mem
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.casimir_word
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.volume_grade
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.Standard.action_commutator
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.Standard.stabilizer_closed
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.Family.letters_sign
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.Family.τ_letter
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.Family.move_letters
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.Family.letters_swap
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.filter_eigen
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.filter_ne
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.filter_zero
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.sum_signs
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.Family.trace_odd
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.mixed
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.odd_detect
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.zero_entry
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.sites_odd
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.missing
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.slot_turn
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.clear_shift
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.set_shift
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.no_odd
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.certificate
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.count_two
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.reindex
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.jump_jump
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.jump_mem
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.cancel
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.wt_even
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.rotation_val
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.readBack_eval
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.stableD
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.closedD
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.Dcomm
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.independent
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.swap_blocks
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.rigidity
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.length_two
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.injective_on_skew
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.Standard.action_commutator
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.Standard.stabilizer_closed
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.Family.letters_sign
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.Family.τ_letter
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.Family.move_letters
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.Family.letters_swap
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.from_adjoint
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.even_reverse
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.signed_reverse
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.even_sign
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.fill
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.swap_word
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.propagate
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.exchange_card
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.extract
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.expand
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.isolate_word
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.isolate_mem
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.pairLabels_injective
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.pairLabels_eq
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.part_mem
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.along_mem
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.part_eigen
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.along_val
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.choose_val
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.conjugate_mem
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.double_ad
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.generator_square
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.bracket_word
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.commute_word
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.toggle_word
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.toggle_letters
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.toggle_cons
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.insert_letter
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.erase_letter
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.pair_word
+  proofChain env ``KSFinal.OddLie.inside ``KSFinal.OddLie.shuffled
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.from_adjoint
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.even_reverse
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.signed_reverse
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.even_sign
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.fill
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.swap_word
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.propagate
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.exchange_card
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.extract
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.expand
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.isolate_word
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.isolate_mem
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.pairLabels_injective
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.pairLabels_eq
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.part_mem
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.along_mem
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.part_eigen
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.along_val
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.choose_val
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.conjugate_mem
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.double_ad
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.generator_square
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.bracket_word
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.commute_word
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.toggle_word
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.toggle_letters
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.toggle_cons
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.insert_letter
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.erase_letter
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.pair_word
+  proofChain env ``KSFinal.OddLie.outside ``KSFinal.OddLie.shuffled
+  proofChain env ``KSFinal.OddLie.pure_grades ``KSFinal.OddLie.pure_casimir
+  proofChain env ``KSFinal.OddLie.pure_grades ``KSFinal.OddLie.cut_mem
+  proofChain env ``KSFinal.OddLie.pure_grades ``KSFinal.OddLie.cut_grade
+  proofChain env ``KSFinal.OddLie.odd_recover ``KSFinal.OddLie.odd_detect
+  proofChain env ``KSFinal.OddLie.odd_recover ``KSFinal.OddLie.recover
+  proofChain env ``KSFinal.OddLie.odd_recover ``KSFinal.OddLie.mixed
+  proofChain env ``KSFinal.OddLie.unrestricted_odd ``KSFinal.OddLie.mixed
+  proofChain env ``KSFinal.OddLie.unrestricted_odd ``KSFinal.OddLie.odd_detect
+  proofChain env ``KSFinal.OddLie.unrestricted_odd ``KSFinal.OddLie.recoverMap_eval
+  proofChain env ``KSFinal.OddLie.unrestricted_odd ``KSFinal.OddLie.dot_nondeg
+  proofChain env ``KSFinal.OddLie.readBack_natural ``KSFinal.OddLie.readBack_eval

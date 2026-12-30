@@ -1,0 +1,85 @@
+import CrestCost
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["LocalArity."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``LocalArity.signed_cost ``LocalArity.signed_lower
+  proofChain env ``LocalArity.signed_cost ``LocalArity.signed_upper
+  proofChain env ``LocalArity.signed_cost ``LocalArity.benchmark_read
+  proofChain env ``LocalArity.signed_cost ``LocalArity.benchmark
+  proofChain env ``LocalArity.signed_cost ``LocalArity.proper_stair
+  proofChain env ``LocalArity.signed_cost ``LocalArity.two_generated
+  proofChain env ``LocalArity.signed_cost ``LocalArity.powers_test
+  proofChain env ``LocalArity.signed_cost ``LocalArity.digits
+  proofChain env ``LocalArity.signed_cost ``LocalArity.peel
+  proofChain env ``LocalArity.signed_cost ``LocalArity.step
+  proofChain env ``LocalArity.signed_cost ``LocalArity.staircase
+  proofChain env ``LocalArity.signed_cost ``LocalArity.index_read
+  proofChain env ``LocalArity.signed_cost ``LocalArity.adjacent
+  proofChain env ``LocalArity.signed_cost ``LocalArity.prime_int
+  proofChain env ``LocalArity.signed_cost ``LocalArity.does_not_divide
+  proofChain env ``LocalArity.signed_cost ``LocalArity.rotate
+  proofChain env ``LocalArity.signed_cost ``LocalArity.sign_depth
+  proofChain env ``LocalArity.signed_cost ``LocalArity.geometric
+  proofChain env ``LocalArity.signed_cost ``LocalArity.deepen
+  proofChain env ``LocalArity.signed_cost ``LocalArity.split_law
+  proofChain env ``LocalArity.signed_cost ``LocalArity.factor
+  proofChain env ``LocalArity.signed_cost ``LocalArity.cycl_product
+  proofChain env ``LocalArity.signed_cost ``LocalArity.at_point
+  proofChain env ``LocalArity.signed_cost ``LocalArity.meets_iff
+  proofChain env ``LocalArity.signed_cost ``LocalArity.collide_max
+  proofChain env ``LocalArity.signed_cost ``LocalArity.root_int
+  proofChain env ``LocalArity.signed_cost ``LocalArity.collision
+  proofChain env ``LocalArity.signed_cost ``LocalArity.collision_positive
+  proofChain env ``LocalArity.signed_cost ``LocalArity.order_positive
+  proofChain env ``LocalArity.signed_cost ``LocalArity.order_zero
+  proofChain env ``LocalArity.signed_cost ``LocalArity.two_exact
+  proofChain env ``LocalArity.signed_cost ``LocalArity.odd_index
+  proofChain env ``LocalArity.signed_cost ``LocalArity.positive_order
+  proofChain env ``LocalArity.signed_cost ``LocalArity.signs_iff
+  proofChain env ``LocalArity.signed_cost ``LocalArity.integer_branch
+  proofChain env ``LocalArity.signed_cost ``LocalArity.through
+  proofChain env ``LocalArity.signed_cost ``LocalArity.compare
+  proofChain env ``LocalArity.signed_cost ``LocalArity.local_dvd
+  proofChain env ``LocalArity.signed_cost ``LocalArity.pull_leads
+  proofChain env ``LocalArity.signed_cost ``LocalArity.arity
+  proofChain env ``LocalArity.signed_cost ``LocalArity.short_rows
+  proofChain env ``LocalArity.signed_cost ``LocalArity.row_reduce
+  proofChain env ``LocalArity.signed_cost ``LocalArity.glue
+  proofChain env ``LocalArity.signed_cost ``LocalArity.many
+  proofChain env ``LocalArity.signed_cost ``LocalArity.pivot
+  proofChain env ``LocalArity.signed_cost ``LocalArity.one_more
+  proofChain env ``LocalArity.signed_cost ``LocalArity.exact_test
+  proofChain env ``LocalArity.signed_cost ``LocalArity.free_row
+  proofChain env ``LocalArity.signed_cost ``LocalArity.generator
+  proofChain env ``LocalArity.no_single ``LocalArity.small_lower
+  proofChain env ``LocalArity.no_single ``LocalArity.exact_test
+  proofChain env ``LocalArity.unavoidable ``LocalArity.signed_lower
+  proofChain env ``LocalArity.unavoidable ``LocalArity.benchmark_read
+  proofChain env ``LocalArity.unavoidable ``LocalArity.powers_test
+  proofChain env ``LocalArity.relation_read ``LocalArity.two_generated
+  proofChain env ``LocalArity.relation_read ``LocalArity.exact_test
