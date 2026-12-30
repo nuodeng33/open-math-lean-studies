@@ -1,0 +1,86 @@
+import GraftFinal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["EdgeAssembly.", "SharedLift.", "JointSlope.", "StructureCompetition."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``EdgeAssembly.largerBall ``EdgeAssembly.ordinary
+  proofChain env ``EdgeAssembly.stronger ``EdgeAssembly.largerBall
+  proofChain env ``EdgeAssembly.room ``EdgeAssembly.strictDirection
+  proofChain env ``EdgeAssembly.room ``EdgeAssembly.uniform
+  proofChain env ``EdgeAssembly.room ``EdgeAssembly.displaced
+  proofChain env ``EdgeAssembly.room ``SharedLift.hullFromTests
+  proofChain env ``EdgeAssembly.choosePanel ``EdgeAssembly.stronger
+  proofChain env ``EdgeAssembly.choosePanel ``SharedLift.intrinsicLower
+  proofChain env ``EdgeAssembly.choosePanel ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``EdgeAssembly.strictLimit ``EdgeAssembly.room
+  proofChain env ``EdgeAssembly.strictLimit ``SharedLift.intrinsicUpper
+  proofChain env ``EdgeAssembly.strictLimit ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``EdgeAssembly.exact ``EdgeAssembly.strictLimit
+  proofChain env ``EdgeAssembly.exact ``EdgeAssembly.choosePanel
+  proofChain env ``EdgeAssembly.exact ``EdgeAssembly.room
+  proofChain env ``EdgeAssembly.exact ``EdgeAssembly.displaced
+  proofChain env ``EdgeAssembly.exact ``EdgeAssembly.uniform
+  proofChain env ``EdgeAssembly.exact ``EdgeAssembly.strictDirection
+  proofChain env ``EdgeAssembly.exact ``EdgeAssembly.largerBall
+  proofChain env ``EdgeAssembly.exact ``SharedLift.obstructAll
+  proofChain env ``EdgeAssembly.exact ``SharedLift.freeCopies
+  proofChain env ``EdgeAssembly.exact ``SharedLift.batchOfFresh
+  proofChain env ``EdgeAssembly.exact ``SharedLift.realize
+  proofChain env ``EdgeAssembly.exact ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``EdgeAssembly.edgeCriterion ``EdgeAssembly.check
+  proofChain env ``EdgeAssembly.edgeCriterion ``JointSlope.joint
+  proofChain env ``EdgeAssembly.edgeCriterion ``JointSlope.allEdges
+  proofChain env ``EdgeAssembly.edgeCriterion ``JointSlope.positive
+  proofChain env ``EdgeAssembly.edgeCriterion ``JointSlope.rigid
+  proofChain env ``EdgeAssembly.rationalize ``EdgeAssembly.check
+  proofChain env ``EdgeAssembly.rationalize ``SharedLift.descendWeights
+  proofChain env ``EdgeAssembly.rationalize ``SharedLift.finiteRetraction
+  proofChain env ``EdgeAssembly.implement ``EdgeAssembly.rationalize
+  proofChain env ``EdgeAssembly.implement ``EdgeAssembly.rationalWeights
+  proofChain env ``EdgeAssembly.implement ``JointSlope.positive
+  proofChain env ``EdgeAssembly.implement ``JointSlope.forceMass
+  proofChain env ``EdgeAssembly.implement ``JointSlope.mass
+  proofChain env ``EdgeAssembly.implement ``JointSlope.average
+  proofChain env ``EdgeAssembly.implement ``JointSlope.strictDual
+  proofChain env ``EdgeAssembly.certify ``EdgeAssembly.implement
+  proofChain env ``EdgeAssembly.compile ``EdgeAssembly.choosePanel
+  proofChain env ``EdgeAssembly.compile ``EdgeAssembly.certify
+  proofChain env ``EdgeAssembly.compile ``EdgeAssembly.implement
+  proofChain env ``EdgeAssembly.compile ``EdgeAssembly.stronger
+  proofChain env ``EdgeAssembly.compile ``EdgeAssembly.ordinary
+  proofChain env ``EdgeAssembly.compile ``EdgeAssembly.largerBall
+  proofChain env ``EdgeAssembly.compile ``EdgeAssembly.rationalWeights
+  proofChain env ``EdgeAssembly.compile ``EdgeAssembly.check
+  proofChain env ``EdgeAssembly.compile ``SharedLift.descendWeights
+  proofChain env ``EdgeAssembly.compile ``SharedLift.finiteRetraction
+  proofChain env ``EdgeAssembly.compile ``SharedLift.intrinsicLower
+  proofChain env ``EdgeAssembly.compile ``SharedLift.optimize
+  proofChain env ``EdgeAssembly.compile ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``EdgeAssembly.compile ``JointSlope.positive
+  proofChain env ``EdgeAssembly.compile ``JointSlope.forceMass
+  proofChain env ``EdgeAssembly.compile ``JointSlope.levels
+  proofChain env ``EdgeAssembly.compile ``JointSlope.average

@@ -1,0 +1,125 @@
+monograph fe18309ba63388af480aa1ebd3190139ce9bdd05
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
+StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
+StructureCompetition.FiniteCover 4a3578ec3eef06393d98019de752792ad0c710966ad0f30ef9d6270972a10960
+StructureCompetition.OpenLocus 7609f8592badef30cae2996fd39af9324e20502356bdfb4821caf40fbe28ac7d
+StructureCompetition.Components c303585c15dbb53a002849f7ccb8975d955dfcbded5c27df7cb6316bf7a1075f
+StructureCompetition.Presentation 69d1c3bedb2beda034d02c8e643580bc55837ad5825f0c4dec20a591278d829e
+StructureCompetition.StableCore.Glaeser 332cd6ecb1bc2f7206b6133653e0939457dcaac3bed1f4bc522d2895ed33291e
+StructureCompetition.NormRobustness 7a412188d455f707e298666fcacd7af01a76c99be9a0b9c2900b8f2df9a3b431
+StructureCompetition.StableCore.CoreEquivalence f42252be05b3429e119769e7d6b70456bd76908261a5e2c1cbf033ac013e8adf
+BalanceCut 7804d53b4c7cbb1084b871b7665f2323f6f9e08175d53462504eb9b49381c5ae
+BalancePotential f6294c93904c51dcc5ab755b47df21923130a4edd0ff4da37ae231716d6c8d04
+BalanceDual 9b317e9877dd0c9bf13161d9482e9d33121408a867f68f192be16033980b2fce
+BalanceEdge 645674acc265aecd0c986413f6a4df877d09b1a334874edc174dbec01996b891
+BalancePositive e60e7978773ba12b2731c00dff089b735130c0c9e8328f0479c8e7b516b2e229
+BalanceJoin 7b045075256128937ee9fa1ba792c11b37c422e84a411a05f8fbc83f277d3a11
+BalanceHull a6ee2138e757b1d799fa3556c523f07fee369035c8d70838afc69146f0b8d318
+BalanceStretch 617a60bd220b782aeabfc804b5356e2e0dcaf03954395d1daf53293cf426737f
+BalanceSigns c2b81efeb5bf1b8c5a827a9f255597f47f60db2105e9c15442637e9e6592130c
+BalanceJoint b540ec7a8ec0416f6d04d2121a84db2af6bed2a5e4f93b6164ead01415253914
+BalanceMatch 6f859e9717abc78c3b6022600b4e221e2fcd7571093b7e5b441d04f8596c8d42
+BalanceLimit 03bb732cab7428cf7f96fcf18d542f26816bbd0492c8d9247433c487bf2700d7
+LiftHull 345cadc216dd2003e8b81897f61bf0caebc4b0d375cbe423b0a47d11751c4923
+LiftPrefix 10d20996b42040ad7e35ce1985c489f78384a5bb5ae8be31271440494d78f7b2
+LiftPanel 458996638b660c12da002058a38d251cfc106f6f2b101d1888d0b6d5084cd23e
+LiftBook 9e4864f6d15fdd6832cb6b00387d400f1e4de66d434dfbe5463c62387cc8a8a1
+LiftSharp c858146347bd5ed8ded0e6d132a6ac52f98f579f3845dd5b56b434c37019bddb
+LiftArbitrary 7a14503bd197b67a5326a9b3015aca5d16aa72ff8d29b52fe3fe5064bae30ed5
+LiftComponents db18b3f1f03da5feb858c7b506208be0261f4d14ff4f52ff092ad2458645cd72
+LiftIntrinsic aae2c2987639c2e95b308dcfdeff7036b465e85891ea9ad40f5329a39a9ed436
+LiftRational 119d32a11af699f6c6dd7234f3b6f482be1665ecad879c391051358b52836bab
+LiftWeights 635e28669b3052b834ada2af504e567eff5615853425188e36fa8bf727c3d946
+GraftOpen 2de08d7ba7e32a2c4414bb7cb3337935f798f1aca34a5584441f7bf22e442c78
+GraftMargin 5e5ef9d75ea91c749dc560b8e8e95a4976327e22e4e8a535992176c85a80f407
+GraftAll 3d2608ba77a52ecad3dbd9eb27c9baa7c98a331f383bec697cd1e693ef587ba8
+GraftBook bf8ec91199fb3e8c13330baef2a82fc440e2d7e553de4b0fad5f63dedaab8b5e
+GraftEdge 3d0f732b39b46cbfb4423edc249a81f4eee190eb2c850f5198ce59f2dc172a7d
+GraftRational 5c42383bc9f5cb6f1bef1043d79ce4c69ffdbf615d9e03388b9fd5e97c7085ff
+GraftFinal 42c7c50380c5de35ccf2939495ead951704c8bae8264a58f8af795a3ee398941
+GraftAudit 6a2ed99a76a7836a146667113b9567cb8aa544f24a826f7e82830067f621d18b
+'EdgeAssembly.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeAssembly.largerBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeAssembly.strictDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeAssembly.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeAssembly.stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeAssembly.displaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeAssembly.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeAssembly.choosePanel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeAssembly.strictLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeAssembly.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeAssembly.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeAssembly.edgeCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeAssembly.rationalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeAssembly.rationalWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeAssembly.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeAssembly.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeAssembly.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 17 declarations
+Clean build PASS (local files)
+Inspector d6f5547169a1a6ff09aa14386d4cd285db73f57a50c10578dac07c5965b7d5b2
+EdgeAssembly.largerBall -> EdgeAssembly.ordinary
+EdgeAssembly.stronger -> EdgeAssembly.largerBall
+EdgeAssembly.room -> EdgeAssembly.strictDirection
+EdgeAssembly.room -> EdgeAssembly.uniform
+EdgeAssembly.room -> EdgeAssembly.displaced
+EdgeAssembly.room -> SharedLift.hullFromTests
+EdgeAssembly.choosePanel -> EdgeAssembly.stronger
+EdgeAssembly.choosePanel -> SharedLift.intrinsicLower
+EdgeAssembly.choosePanel -> SharedLift.intrinsicLower -> StructureCompetition.theorem1_simultaneous_minimum
+EdgeAssembly.strictLimit -> EdgeAssembly.room
+EdgeAssembly.strictLimit -> SharedLift.intrinsicUpper
+EdgeAssembly.strictLimit -> SharedLift.intrinsicUpper -> StructureCompetition.theorem1_simultaneous_minimum
+EdgeAssembly.exact -> EdgeAssembly.strictLimit
+EdgeAssembly.exact -> EdgeAssembly.choosePanel
+EdgeAssembly.exact -> EdgeAssembly.strictLimit -> EdgeAssembly.room
+EdgeAssembly.exact -> EdgeAssembly.strictLimit -> EdgeAssembly.room -> EdgeAssembly.displaced
+EdgeAssembly.exact -> EdgeAssembly.strictLimit -> EdgeAssembly.room -> EdgeAssembly.uniform
+EdgeAssembly.exact -> EdgeAssembly.strictLimit -> EdgeAssembly.room -> EdgeAssembly.strictDirection
+EdgeAssembly.exact -> EdgeAssembly.choosePanel -> EdgeAssembly.stronger -> EdgeAssembly.largerBall
+EdgeAssembly.exact -> EdgeAssembly.strictLimit -> SharedLift.intrinsicUpper -> SharedLift.obstructAll
+EdgeAssembly.exact -> SharedLift.freeCopies
+EdgeAssembly.exact -> SharedLift.batchOfFresh
+EdgeAssembly.exact -> EdgeAssembly.choosePanel -> SharedLift.intrinsicLower -> SharedLift.optimize -> SharedLift.realize
+EdgeAssembly.exact -> EdgeAssembly.strictLimit -> SharedLift.intrinsicUpper -> StructureCompetition.theorem1_simultaneous_minimum
+EdgeAssembly.edgeCriterion -> EdgeAssembly.check
+EdgeAssembly.edgeCriterion -> JointSlope.joint
+EdgeAssembly.edgeCriterion -> JointSlope.joint -> JointSlope.represent -> JointSlope.allEdges
+EdgeAssembly.edgeCriterion -> JointSlope.joint -> JointSlope.positive
+EdgeAssembly.edgeCriterion -> JointSlope.joint -> JointSlope.represent -> JointSlope.allEdges -> JointSlope.mixture -> JointSlope.attainable -> JointSlope.below -> JointSlope.nonpos -> JointSlope.rigid
+EdgeAssembly.rationalize -> EdgeAssembly.check
+EdgeAssembly.rationalize -> SharedLift.descendWeights
+EdgeAssembly.rationalize -> SharedLift.descendWeights -> SharedLift.finiteRetraction
+EdgeAssembly.implement -> EdgeAssembly.rationalize
+EdgeAssembly.implement -> EdgeAssembly.rationalWeights
+EdgeAssembly.implement -> JointSlope.positive
+EdgeAssembly.implement -> JointSlope.forceMass
+EdgeAssembly.implement -> JointSlope.mass
+EdgeAssembly.implement -> JointSlope.average
+EdgeAssembly.implement -> JointSlope.positive -> JointSlope.strictDual
+EdgeAssembly.certify -> EdgeAssembly.implement
+EdgeAssembly.compile -> EdgeAssembly.choosePanel
+EdgeAssembly.compile -> EdgeAssembly.certify
+EdgeAssembly.compile -> EdgeAssembly.certify -> EdgeAssembly.implement
+EdgeAssembly.compile -> EdgeAssembly.choosePanel -> EdgeAssembly.stronger
+EdgeAssembly.compile -> EdgeAssembly.choosePanel -> EdgeAssembly.stronger -> EdgeAssembly.largerBall -> EdgeAssembly.ordinary
+EdgeAssembly.compile -> EdgeAssembly.choosePanel -> EdgeAssembly.stronger -> EdgeAssembly.largerBall
+EdgeAssembly.compile -> EdgeAssembly.certify -> EdgeAssembly.implement -> EdgeAssembly.rationalWeights
+EdgeAssembly.compile -> EdgeAssembly.certify -> EdgeAssembly.implement -> EdgeAssembly.check
+EdgeAssembly.compile -> EdgeAssembly.certify -> EdgeAssembly.implement -> EdgeAssembly.rationalize -> SharedLift.descendWeights
+EdgeAssembly.compile -> EdgeAssembly.certify -> EdgeAssembly.implement -> EdgeAssembly.rationalize -> SharedLift.descendWeights -> SharedLift.finiteRetraction
+EdgeAssembly.compile -> EdgeAssembly.choosePanel -> SharedLift.intrinsicLower
+EdgeAssembly.compile -> EdgeAssembly.choosePanel -> SharedLift.intrinsicLower -> SharedLift.optimize
+EdgeAssembly.compile -> EdgeAssembly.choosePanel -> SharedLift.intrinsicLower -> StructureCompetition.theorem1_simultaneous_minimum
+EdgeAssembly.compile -> EdgeAssembly.certify -> EdgeAssembly.implement -> JointSlope.positive
+EdgeAssembly.compile -> EdgeAssembly.certify -> EdgeAssembly.implement -> JointSlope.forceMass
+EdgeAssembly.compile -> EdgeAssembly.certify -> EdgeAssembly.implement -> JointSlope.positive -> JointSlope.strictDual -> JointSlope.lower -> JointSlope.levels
+EdgeAssembly.compile -> EdgeAssembly.certify -> EdgeAssembly.implement -> JointSlope.average
+Proof term paths PASS: 57
+Local module replay PASS 39
+leanchecker --fresh GraftAudit
+replaying GraftAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,139 @@
+import KSFinalAmbientCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","KSFull.","KSClifford.","NineTable.","KSSpectrum."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Actual.rational_switch
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Actual.agrees
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Actual.target
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Actual.plane_val
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Actual.line_val
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Actual.source_eq
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Actual.packet_measured
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Actual.axis_sum
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Actual.marked_eq
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Actual.rotation
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Actual.mix
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Actual.compatible
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Actual.good_of_projected
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Actual.axis_fixed
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFull.eightSplit
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFull.qprojPos
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFull.qprojV
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFull.actualOmega
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFull.measuredOmega
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFull.rawPacket
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFull.axesOmega
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFull.assemble4
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFull.momentY
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFull.momentX
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFull.packet
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFull.decode
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFull.decodePlane
+  proofChain env ``KSFinal.Actual.recover_omit ``KSClifford.System.projection
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.signed_formula
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.unique_switch
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.degree_four_iff
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.few_roots
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.roots_at_negative
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.weight_law
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.interpolation
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.interpolation_upper
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.interpolation_lower
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.even_card
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.shifted
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.collisions
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.mode_criterion
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.choose_mode
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.response_value
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.full_signal
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.projection_value
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.target_value
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.line_value
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.marked_val
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.contracted_axis
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.halfWedge_contract
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.by_trace
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.weighted_formula
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.observe_packet
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.full_value
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.marked_contract
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.measure_linear
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.ambient_gain
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.cost_eight
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.cost_nine
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.nine_odd
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.scalar_fixed
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.center_fixed_rank
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.center_trace
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.full_trace
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.adj_word_retract
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.center_adj_word
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.center_rank
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.skew_trace
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Forms.matrix_trace
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.common_skew
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.signed_word
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.selfadjoint_signs
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.reverse_word
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.signs_mask
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.missing_one
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.proj_residual
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.axis_scalar
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.move_full
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.Family.move_letters
+  proofChain env ``KSFinal.Actual.recover_omit ``KSFinal.signs_span
+  proofChain env ``KSFinal.Forms.ambient_gain ``KSFinal.Forms.packet_restore
+  proofChain env ``KSFinal.Forms.ambient_gain ``KSFinal.Forms.line_restore
+  proofChain env ``KSFinal.Forms.ambient_gain ``KSFinal.Forms.cost_thirty_two
+  proofChain env ``KSFinal.Forms.ambient_gain ``KSFinal.Family.degree_thirty_two
+  proofChain env ``KSFinal.Forms.ambient_gain ``KSFinal.Family.all_allowed
+  proofChain env ``KSFinal.Forms.ambient_gain ``KSFinal.Family.residual_eigen
+  proofChain env ``KSFinal.Forms.ambient_gain ``KSFinal.Family.filter_thirty_two
+  proofChain env ``KSFinal.Forms.ambient_gain ``KSFinal.Family.filter_sign_fixed
+  proofChain env ``KSFinal.Forms.ambient_gain ``KSFinal.degree_lower
+  proofChain env ``KSFinal.Forms.ambient_gain ``KSFinal.run_as_polynomial
+  proofChain env ``KSFinal.Forms.ambient_gain ``KSFinal.filter_degree
+  proofChain env ``KSFinal.Forms.ambient_gain ``KSFinal.allowed_injective
+  proofChain env ``KSFinal.Forms.ambient_gain ``KSFinal.separates_residuals
+  proofChain env ``KSFinal.Forms.ambient_gain ``KSFinal.signal_separated
+  proofChain env ``KSFinal.Forms.ambient_gain ``KSFinal.filter_ne
+  proofChain env ``KSFinal.Forms.ambient_gain ``KSFinal.filter_eigen
+  proofChain env ``KSFinal.Forms.phase_diagram ``KSFinal.Forms.weight_law
+  proofChain env ``KSFinal.Forms.phase_diagram ``KSFinal.Forms.generic_count
+  proofChain env ``KSFinal.Forms.phase_diagram ``KSFinal.Forms.special_count
+  proofChain env ``KSFinal.Forms.phase_diagram ``KSFinal.Forms.all_intersections
+  proofChain env ``KSFinal.Forms.phase_diagram ``KSFinal.Forms.exceptional_count
+  proofChain env ``KSFinal.Forms.phase_diagram ``KSFinal.Forms.row_list
+  proofChain env ``KSFinal.Forms.phase_diagram ``KSFinal.Forms.generic_injective
+  proofChain env ``KSFinal.Actual.actual_law ``KSFinal.Forms.weight_law
+  proofChain env ``KSFinal.Actual.actual_law ``KSFull.rawPacket
+  proofChain env ``KSFinal.Actual.anti ``KSFinal.Actual.orthogonal
+  proofChain env ``KSFinal.Actual.anti ``KSFull.antiFull
+  proofChain env ``KSFinal.Actual.axis_square ``KSFinal.Actual.orthogonal
+  proofChain env ``KSFinal.Actual.axis_square ``KSFull.antiFull
+  proofChain env ``KSFinal.Family.synthesize_injective ``KSFinal.signs_independent

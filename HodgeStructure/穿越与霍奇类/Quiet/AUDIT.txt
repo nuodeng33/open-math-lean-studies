@@ -1,0 +1,96 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+BalanceCut 7804d53b4c7cbb1084b871b7665f2323f6f9e08175d53462504eb9b49381c5ae
+BalancePotential f6294c93904c51dcc5ab755b47df21923130a4edd0ff4da37ae231716d6c8d04
+BalanceDual 9b317e9877dd0c9bf13161d9482e9d33121408a867f68f192be16033980b2fce
+BalanceEdge 645674acc265aecd0c986413f6a4df877d09b1a334874edc174dbec01996b891
+BalancePositive e60e7978773ba12b2731c00dff089b735130c0c9e8328f0479c8e7b516b2e229
+BalanceJoin 7b045075256128937ee9fa1ba792c11b37c422e84a411a05f8fbc83f277d3a11
+BalanceHull a6ee2138e757b1d799fa3556c523f07fee369035c8d70838afc69146f0b8d318
+BalanceStretch 617a60bd220b782aeabfc804b5356e2e0dcaf03954395d1daf53293cf426737f
+BalanceSigns c2b81efeb5bf1b8c5a827a9f255597f47f60db2105e9c15442637e9e6592130c
+BalanceJoint b540ec7a8ec0416f6d04d2121a84db2af6bed2a5e4f93b6164ead01415253914
+BalanceMatch 6f859e9717abc78c3b6022600b4e221e2fcd7571093b7e5b441d04f8596c8d42
+BalanceLimit 03bb732cab7428cf7f96fcf18d542f26816bbd0492c8d9247433c487bf2700d7
+QuietCut de03fb83fc6afb5a069d68840f892e6f4bcedc13eaac34b013860e5d6d17c594
+QuietFiber 76d6233496d348923fb2fd17745c35a8194adc320777da023cb4f01b77fe90e3
+QuietMixed 4e0d46723403b639d20a5936d065b71b7338b102c4b4c7914eac9ea9103e2320
+QuietDigits a49ef7fcc3129de03122f1b29206a6b951b0f3a91e643c0360db51e348184cdc
+QuietWall dd305149db8831fbbb24ce3771e60273843a06120009327e534d0fc5a50a75a9
+QuietOpens 520f85b571910a5b91a7d085b545aa84189acb20267d725953a4a46475531175
+QuietRead c38d94e754d65a6c7ef20055236436c8735d5e676c604a1bd3311d8a11d183ef
+QuietOne 35214779e428d5a18acc8460c50b7f42683b9d23efa440d095309496b7d2288e
+QuietAudit 5978165aa9ee847148d268c6d79ab1a88f9179c8a760b6c2a42d99a7edc96662
+'QuietSlope.sink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.sourceLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.weakLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.weakOrthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.allRatios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.highOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.safeCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.expensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.wallBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.rankBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.singleSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.finiteNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.openSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.centerSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.sampleLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.identically' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.chamber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuietSlope.onePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 27 declarations
+Clean build PASS (local files)
+Inspector 65455e6482ca48efd8b3528cc94250592afc5a8cc3f57927d4eda3f9fed35165
+QuietSlope.weakLimit -> JointSlope.limitBound
+QuietSlope.slices -> QuietSlope.sourceLe
+QuietSlope.slices -> QuietSlope.sink
+QuietSlope.slices -> QuietSlope.restricted
+QuietSlope.weakOrthogonal -> QuietSlope.slices
+QuietSlope.allRatios -> QuietSlope.weakLimit
+QuietSlope.allRatios -> QuietSlope.weakOrthogonal
+QuietSlope.excluded -> QuietSlope.allRatios
+QuietSlope.highOrder -> QuietSlope.shifted
+QuietSlope.highOrder -> QuietSlope.excluded
+QuietSlope.highOrder -> QuietSlope.excluded -> QuietSlope.allRatios -> QuietSlope.weakLimit
+QuietSlope.highOrder -> QuietSlope.excluded -> QuietSlope.allRatios -> QuietSlope.weakOrthogonal -> QuietSlope.slices
+QuietSlope.highOrder -> QuietSlope.excluded -> QuietSlope.allRatios -> QuietSlope.weakLimit -> JointSlope.limitBound
+QuietSlope.safeCode -> QuietSlope.peel
+QuietSlope.expensive -> QuietSlope.safeCode
+QuietSlope.wallBound -> QuietSlope.decomposition
+QuietSlope.rankBound -> QuietSlope.wallBound
+QuietSlope.singleSample -> QuietSlope.safeCode
+QuietSlope.singleSample -> QuietSlope.rankBound
+QuietSlope.normalized -> QuietSlope.singleSample
+QuietSlope.clears -> QuietSlope.singleSample
+QuietSlope.openSample -> QuietSlope.clears
+QuietSlope.openSample -> QuietSlope.finiteNear
+QuietSlope.sampleLinear -> QuietSlope.centerSample
+QuietSlope.chamber -> QuietSlope.sampleLinear
+QuietSlope.chamber -> QuietSlope.finiteNear
+QuietSlope.chamber -> QuietSlope.identically
+QuietSlope.chamber -> QuietSlope.safeCode
+QuietSlope.onePoint -> QuietSlope.chamber
+QuietSlope.onePoint -> QuietSlope.normalized
+QuietSlope.onePoint -> QuietSlope.normalized -> QuietSlope.singleSample -> QuietSlope.rankBound -> QuietSlope.wallBound -> QuietSlope.decomposition
+QuietSlope.onePoint -> QuietSlope.sampleLinear
+QuietSlope.onePoint -> QuietSlope.sampleLinear -> QuietSlope.centerSample
+QuietSlope.onePoint -> QuietSlope.chamber -> QuietSlope.identically
+QuietSlope.onePoint -> QuietSlope.chamber -> QuietSlope.safeCode
+QuietSlope.onePoint -> QuietSlope.normalized -> QuietSlope.singleSample -> QuietSlope.rankBound
+QuietSlope.onePoint -> QuietSlope.normalized -> QuietSlope.singleSample -> QuietSlope.rankBound -> QuietSlope.wallBound
+QuietSlope.onePoint -> QuietSlope.chamber -> QuietSlope.finiteNear
+Proof term paths PASS: 38
+leanchecker --fresh QuietAudit
+replaying QuietAudit with --fresh
+Kernel replay PASS

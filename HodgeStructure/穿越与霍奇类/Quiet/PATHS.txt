@@ -1,0 +1,67 @@
+import QuietOne
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["QuietSlope.", "JointSlope."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``QuietSlope.weakLimit ``JointSlope.limitBound
+  proofChain env ``QuietSlope.slices ``QuietSlope.sourceLe
+  proofChain env ``QuietSlope.slices ``QuietSlope.sink
+  proofChain env ``QuietSlope.slices ``QuietSlope.restricted
+  proofChain env ``QuietSlope.weakOrthogonal ``QuietSlope.slices
+  proofChain env ``QuietSlope.allRatios ``QuietSlope.weakLimit
+  proofChain env ``QuietSlope.allRatios ``QuietSlope.weakOrthogonal
+  proofChain env ``QuietSlope.excluded ``QuietSlope.allRatios
+  proofChain env ``QuietSlope.highOrder ``QuietSlope.shifted
+  proofChain env ``QuietSlope.highOrder ``QuietSlope.excluded
+  proofChain env ``QuietSlope.highOrder ``QuietSlope.weakLimit
+  proofChain env ``QuietSlope.highOrder ``QuietSlope.slices
+  proofChain env ``QuietSlope.highOrder ``JointSlope.limitBound
+  proofChain env ``QuietSlope.safeCode ``QuietSlope.peel
+  proofChain env ``QuietSlope.expensive ``QuietSlope.safeCode
+  proofChain env ``QuietSlope.wallBound ``QuietSlope.decomposition
+  proofChain env ``QuietSlope.rankBound ``QuietSlope.wallBound
+  proofChain env ``QuietSlope.singleSample ``QuietSlope.safeCode
+  proofChain env ``QuietSlope.singleSample ``QuietSlope.rankBound
+  proofChain env ``QuietSlope.normalized ``QuietSlope.singleSample
+  proofChain env ``QuietSlope.clears ``QuietSlope.singleSample
+  proofChain env ``QuietSlope.openSample ``QuietSlope.clears
+  proofChain env ``QuietSlope.openSample ``QuietSlope.finiteNear
+  proofChain env ``QuietSlope.sampleLinear ``QuietSlope.centerSample
+  proofChain env ``QuietSlope.chamber ``QuietSlope.sampleLinear
+  proofChain env ``QuietSlope.chamber ``QuietSlope.finiteNear
+  proofChain env ``QuietSlope.chamber ``QuietSlope.identically
+  proofChain env ``QuietSlope.chamber ``QuietSlope.safeCode
+  proofChain env ``QuietSlope.onePoint ``QuietSlope.chamber
+  proofChain env ``QuietSlope.onePoint ``QuietSlope.normalized
+  proofChain env ``QuietSlope.onePoint ``QuietSlope.decomposition
+  proofChain env ``QuietSlope.onePoint ``QuietSlope.sampleLinear
+  proofChain env ``QuietSlope.onePoint ``QuietSlope.centerSample
+  proofChain env ``QuietSlope.onePoint ``QuietSlope.identically
+  proofChain env ``QuietSlope.onePoint ``QuietSlope.safeCode
+  proofChain env ``QuietSlope.onePoint ``QuietSlope.rankBound
+  proofChain env ``QuietSlope.onePoint ``QuietSlope.wallBound
+  proofChain env ``QuietSlope.onePoint ``QuietSlope.finiteNear

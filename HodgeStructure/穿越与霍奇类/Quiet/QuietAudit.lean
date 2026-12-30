@@ -1,0 +1,29 @@
+import QuietOne
+
+#print axioms QuietSlope.sink
+#print axioms QuietSlope.sourceLe
+#print axioms QuietSlope.weakLimit
+#print axioms QuietSlope.restricted
+#print axioms QuietSlope.slices
+#print axioms QuietSlope.weakOrthogonal
+#print axioms QuietSlope.allRatios
+#print axioms QuietSlope.shifted
+#print axioms QuietSlope.excluded
+#print axioms QuietSlope.highOrder
+#print axioms QuietSlope.simultaneous
+#print axioms QuietSlope.peel
+#print axioms QuietSlope.safeCode
+#print axioms QuietSlope.expensive
+#print axioms QuietSlope.decomposition
+#print axioms QuietSlope.wallBound
+#print axioms QuietSlope.rankBound
+#print axioms QuietSlope.singleSample
+#print axioms QuietSlope.normalized
+#print axioms QuietSlope.clears
+#print axioms QuietSlope.finiteNear
+#print axioms QuietSlope.openSample
+#print axioms QuietSlope.centerSample
+#print axioms QuietSlope.sampleLinear
+#print axioms QuietSlope.identically
+#print axioms QuietSlope.chamber
+#print axioms QuietSlope.onePoint

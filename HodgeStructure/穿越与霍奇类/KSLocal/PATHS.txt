@@ -1,0 +1,150 @@
+import KSFullLegs
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSLocal.","KSKoszul."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSLocal.Chart.transverseCoordinates ``KSLocal.Chart.atZero
+  proofChain env ``KSLocal.Chart.transverseCoordinates ``KSLocal.Chart.parameterizes
+  proofChain env ``KSLocal.Chart.transverseCoordinates ``KSLocal.Chart.bothTables
+  proofChain env ``KSLocal.localSquare ``KSLocal.mixed
+  proofChain env ``KSLocal.localSquare ``KSLocal.initial
+  proofChain env ``KSLocal.localSquare ``KSLocal.finalPair
+  proofChain env ``KSKoszul.actualResolution ``KSKoszul.fromCycle
+  proofChain env ``KSKoszul.actualResolution ``KSKoszul.clearTop
+  proofChain env ``KSKoszul.actualResolution ``KSKoszul.clearMid
+  proofChain env ``KSKoszul.actualResolution ``KSKoszul.lastLayer
+  proofChain env ``KSKoszul.actualResolution ``KSKoszul.linearReg
+  proofChain env ``KSKoszul.actualResolution ``KSKoszul.retract
+  proofChain env ``KSKoszul.localCrossing ``KSKoszul.polynomialSequence
+  proofChain env ``KSKoszul.localCrossing ``KSKoszul.sequenceFree
+  proofChain env ``KSKoszul.localCrossing ``KSKoszul.homNormal
+  proofChain env ``KSKoszul.localCrossing ``KSKoszul.matching
+  proofChain env ``KSKoszul.localCrossing ``KSKoszul.relative
+  proofChain env ``KSKoszul.localCrossing ``KSKoszul.middleQuotient
+  proofChain env ``KSKoszul.localCrossing ``KSLocal.path_unit
+  proofChain env ``KSKoszul.exactBySupport ``KSKoszul.measured
+  proofChain env ``KSKoszul.exactBySupport ``KSKoszul.residue
+  proofChain env ``KSKoszul.exactBySupport ``KSKoszul.fromCycle
+  proofChain env ``KSKoszul.exactBySupport ``KSKoszul.actionsDifferential
+  proofChain env ``KSKoszul.exactBySupport ``KSKoszul.matching
+  proofChain env ``KSKoszul.lowerExact ``KSKoszul.exactBySupport
+  proofChain env ``KSKoszul.Descent.detect ``KSKoszul.Descent.correct
+  proofChain env ``KSKoszul.Descent.detect ``KSKoszul.Descent.slice
+  proofChain env ``KSKoszul.Descent.detect ``KSKoszul.Descent.last
+  proofChain env ``KSKoszul.Descent.detect ``KSKoszul.firstInjective
+  proofChain env ``KSKoszul.Descent.detect ``KSKoszul.liftDegree
+  proofChain env ``KSKoszul.Descent.detect ``KSKoszul.upOne
+  proofChain env ``KSKoszul.Descent.detect ``KSKoszul.measured
+  proofChain env ``KSKoszul.Descent.detect ``KSKoszul.productImage
+  proofChain env ``KSKoszul.Descent.detect ``KSKoszul.fromCycle
+  proofChain env ``KSKoszul.Descent.extend ``KSKoszul.Descent.necessary
+  proofChain env ``KSKoszul.Descent.extend ``KSKoszul.Descent.fillTo
+  proofChain env ``KSKoszul.Descent.extend ``KSKoszul.Descent.fill
+  proofChain env ``KSKoszul.Descent.extend ``KSKoszul.productImage
+  proofChain env ``KSKoszul.Descent.extend ``KSKoszul.liftDegree
+  proofChain env ``KSKoszul.Descent.extend ``KSKoszul.firstInjective
+  proofChain env ``KSKoszul.Descent.extend ``KSKoszul.upOne
+  proofChain env ``KSKoszul.Descent.extend ``KSKoszul.relative
+  proofChain env ``KSKoszul.Descent.initialPair ``KSKoszul.Descent.changeLift
+  proofChain env ``KSKoszul.Descent.initialPair ``KSKoszul.Descent.extend
+  proofChain env ``KSKoszul.Descent.initialPair ``KSKoszul.Descent.detect
+  proofChain env ``KSKoszul.Descent.initialPair ``KSKoszul.closedLast
+  proofChain env ``KSLocal.Cover.mixedWitnesses ``KSKoszul.Descent.initialPair
+  proofChain env ``KSLocal.Cover.mixedWitnesses ``KSKoszul.Descent.fill
+  proofChain env ``KSLocal.Cover.mixedWitnesses ``KSKoszul.Descent.slice
+  proofChain env ``KSLocal.Cover.mixedWitnesses ``KSLocal.Reflection.mixedEqual
+  proofChain env ``KSLocal.Cover.mixedWitnesses ``KSLocal.Reflection.mixedNonzero
+  proofChain env ``KSLocal.Cover.mixedWitnesses ``KSKoszul.combinedFree
+  proofChain env ``KSLocal.Cover.mixedWitnesses ``KSKoszul.Support.maps
+  proofChain env ``KSLocal.Cover.mixedWitnesses ``KSLocal.Reflection.unitVia
+  proofChain env ``KSLocal.Cover.mixedWitnesses ``KSLocal.Reflection.agree
+  proofChain env ``KSLocal.Cover.mixedWitnesses ``KSLocal.Reflection.cross₁₂
+  proofChain env ``KSLocal.Cover.mixedWitnesses ``KSLocal.Reflection.cross₁₃
+  proofChain env ``KSLocal.Cover.mixedWitnesses ``KSLocal.Reflection.cross₄₂
+  proofChain env ``KSLocal.Cover.mixedWitnesses ``KSLocal.Reflection.cross₄₃
+  proofChain env ``KSLocal.Cover.sourceWitnesses ``KSKoszul.Descent.initialPair
+  proofChain env ``KSLocal.Cover.sourceWitnesses ``KSLocal.Reflection.atSource
+  proofChain env ``KSLocal.Cover.sourceWitnesses ``KSKoszul.Support.tensors
+  proofChain env ``KSLocal.Cover.sourceWitnesses ``KSLocal.Reflection.unitSource
+  proofChain env ``KSLocal.Cover.targetWitnesses ``KSKoszul.Descent.initialPair
+  proofChain env ``KSLocal.Cover.targetWitnesses ``KSLocal.Reflection.atTarget
+  proofChain env ``KSLocal.Cover.targetWitnesses ``KSKoszul.Support.values
+  proofChain env ``KSLocal.Cover.targetWitnesses ``KSLocal.Reflection.targetNonzero
+  proofChain env ``KSKoszul.Nerve.totalSq ``KSKoszul.Nerve.pairCancel
+  proofChain env ``KSKoszul.Nerve.totalSq ``KSKoszul.Nerve.opposite
+  proofChain env ``KSKoszul.Nerve.totalSq ``KSKoszul.Nerve.deltaAnti
+  proofChain env ``KSKoszul.Nerve.totalSq ``KSKoszul.Nerve.sliceChain
+  proofChain env ``KSKoszul.Nerve.totalSq ``KSKoszul.Nerve.deltaSq
+  proofChain env ``KSKoszul.Nerve.totalSq ``KSKoszul.Nerve.withSign
+  proofChain env ``KSKoszul.Nerve.totalSq ``KSKoszul.Atlas.verticalSign
+  proofChain env ``KSKoszul.Nerve.localToCech ``KSKoszul.Nerve.firstOverlap
+  proofChain env ``KSKoszul.Nerve.localToCech ``KSKoszul.Descent.fill
+  proofChain env ``KSKoszul.Nerve.localToCech ``KSKoszul.Descent.necessary
+  proofChain env ``KSLocal.Reflection.allEight ``KSKoszul.repeatedPair
+  proofChain env ``KSLocal.Reflection.allEight ``KSKoszul.variedDifference
+  proofChain env ``KSLocal.Reflection.allEight ``KSKoszul.Descent.sameClassExists
+  proofChain env ``KSLocal.Reflection.allEight ``KSKoszul.Descent.fill
+  proofChain env ``KSLocal.Reflection.allEight ``KSKoszul.Descent.slice
+  proofChain env ``KSLocal.Reflection.allEight ``KSKoszul.Nerve.firstOverlap
+  proofChain env ``KSLocal.Reflection.allEight ``KSLocal.Chart.transverseCoordinates
+  proofChain env ``KSLocal.Reflection.allEight ``KSLocal.Reflection.agree
+  proofChain env ``KSLocal.Reflection.allEight ``KSLocal.Reflection.atSource
+  proofChain env ``KSLocal.Reflection.allEight ``KSLocal.Reflection.atTarget
+  proofChain env ``KSLocal.Reflection.allEight ``KSLocal.Reflection.viaOutside
+  proofChain env ``KSLocal.Reflection.allEight ``KSLocal.Reflection.startOutside
+  proofChain env ``KSLocal.Reflection.allEight ``KSLocal.Reflection.endOutside
+  proofChain env ``KSKoszul.compositionD ``KSKoszul.testDualD
+  proofChain env ``KSKoszul.compositionD ``KSKoszul.testParity
+  proofChain env ``KSKoszul.compositionD ``KSKoszul.testScale
+  proofChain env ``KSKoszul.sourceD ``KSKoszul.compositionD
+  proofChain env ``KSKoszul.sourceD ``KSKoszul.wholeD
+  proofChain env ``KSKoszul.sourceD ``KSKoszul.reversedD
+  proofChain env ``KSKoszul.sourceD ``KSKoszul.matching
+  proofChain env ``KSKoszul.middleD ``KSKoszul.restoreChain
+  proofChain env ``KSKoszul.middleD ``KSKoszul.actionsDifferential
+  proofChain env ``KSLocal.Reflection.identities ``KSKoszul.sourceLast
+  proofChain env ``KSLocal.Reflection.identities ``KSKoszul.pureOutLast
+  proofChain env ``KSLocal.Reflection.identities ``KSKoszul.middleLast
+  proofChain env ``KSLocal.Reflection.identities ``KSKoszul.targetLast
+  proofChain env ``KSLocal.Reflection.identities ``KSKoszul.composition
+  proofChain env ``KSLocal.Reflection.identities ``KSKoszul.unitArrow
+  proofChain env ``KSLocal.Reflection.identities ``KSKoszul.upperArrow
+  proofChain env ``KSLocal.Reflection.identities ``KSKoszul.forgetGChain
+  proofChain env ``KSLocal.Reflection.identities ``KSKoszul.forgetFChain
+  proofChain env ``KSLocal.Reflection.identities ``KSKoszul.addGChain
+  proofChain env ``KSLocal.Reflection.identities ``KSKoszul.addFChain
+  proofChain env ``KSLocal.Reflection.affineLegs ``KSLocal.Reflection.legsBefore
+  proofChain env ``KSLocal.Reflection.affineLegs ``KSLocal.Reflection.legsAfter
+  proofChain env ``KSLocal.Reflection.affineLegs ``KSKoszul.nullCombined
+  proofChain env ``KSLocal.Reflection.affineLegs ``KSKoszul.complexFlat
+  proofChain env ``KSLocal.Reflection.affineLegs ``KSKoszul.combinedFree
+  proofChain env ``KSLocal.Reflection.affineLegs ``KSLocal.Reflection.startOutside
+  proofChain env ``KSLocal.Reflection.affineLegs ``KSLocal.Reflection.endOutside
+  proofChain env ``KSLocal.Reflection.affineLegs ``KSLocal.Reflection.startComposition
+  proofChain env ``KSLocal.Reflection.affineLegs ``KSLocal.Reflection.endComposition
+  proofChain env ``KSLocal.Reflection.affineLegs ``KSLocal.Reflection.atSource
+  proofChain env ``KSLocal.Reflection.affineLegs ``KSLocal.Reflection.atTarget

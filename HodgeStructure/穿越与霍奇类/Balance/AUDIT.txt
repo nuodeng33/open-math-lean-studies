@@ -1,0 +1,134 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+BalanceCut 7804d53b4c7cbb1084b871b7665f2323f6f9e08175d53462504eb9b49381c5ae
+BalancePotential f6294c93904c51dcc5ab755b47df21923130a4edd0ff4da37ae231716d6c8d04
+BalanceDual 9b317e9877dd0c9bf13161d9482e9d33121408a867f68f192be16033980b2fce
+BalanceEdge 645674acc265aecd0c986413f6a4df877d09b1a334874edc174dbec01996b891
+BalancePositive e60e7978773ba12b2731c00dff089b735130c0c9e8328f0479c8e7b516b2e229
+BalanceJoin 7b045075256128937ee9fa1ba792c11b37c422e84a411a05f8fbc83f277d3a11
+BalanceHull a6ee2138e757b1d799fa3556c523f07fee369035c8d70838afc69146f0b8d318
+BalanceStretch 617a60bd220b782aeabfc804b5356e2e0dcaf03954395d1daf53293cf426737f
+BalanceSigns c2b81efeb5bf1b8c5a827a9f255597f47f60db2105e9c15442637e9e6592130c
+BalanceJoint b540ec7a8ec0416f6d04d2121a84db2af6bed2a5e4f93b6164ead01415253914
+BalanceMatch 6f859e9717abc78c3b6022600b4e221e2fcd7571093b7e5b441d04f8596c8d42
+BalanceLimit 03bb732cab7428cf7f96fcf18d542f26816bbd0492c8d9247433c487bf2700d7
+BalanceAudit 01c5aa62847f4e9cc297ef1f4f30f9a442939b9a9df9fbbad8b711fa7806a868
+'JointSlope.onPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.strictDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.polarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.productBond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.edgeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.edgeExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.saturate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.readBond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.stretchMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.stretchScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.canStretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.allEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.forceMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.strictMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.limitBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSlope.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 42 declarations
+Clean build PASS (local files)
+Inspector 82870bdee6b9b31bf535344242dd8b3107335d1cb3ef7cda5ac5f34fe76394e0
+JointSlope.levels -> JointSlope.onPos
+JointSlope.lower -> JointSlope.levels
+JointSlope.strictDual -> JointSlope.lower
+JointSlope.nonpos -> JointSlope.rigid
+JointSlope.rigid -> JointSlope.lower
+JointSlope.exposed -> JointSlope.polarity
+JointSlope.exposed -> JointSlope.equality
+JointSlope.exposed -> JointSlope.score
+JointSlope.exposed -> JointSlope.rigid
+JointSlope.below -> JointSlope.polarity
+JointSlope.below -> JointSlope.score
+JointSlope.below -> JointSlope.nonpos
+JointSlope.edgeExact -> JointSlope.edgeBound
+JointSlope.saturate -> JointSlope.edgeBound
+JointSlope.saturate -> JointSlope.edgeExact
+JointSlope.saturate -> JointSlope.exposed
+JointSlope.saturate -> JointSlope.productBond
+JointSlope.readBond -> JointSlope.read
+JointSlope.average -> JointSlope.readBond
+JointSlope.mass -> JointSlope.average
+JointSlope.zero -> JointSlope.average
+JointSlope.positive -> JointSlope.strictDual
+JointSlope.positive -> JointSlope.zero
+JointSlope.positive -> JointSlope.average
+JointSlope.positive -> JointSlope.productBond
+JointSlope.attainable -> JointSlope.below
+JointSlope.attainable -> JointSlope.readBond
+JointSlope.mixture -> JointSlope.attainable
+JointSlope.canStretch -> JointSlope.stretchScore
+JointSlope.allEdges -> JointSlope.canStretch
+JointSlope.allEdges -> JointSlope.blend
+JointSlope.allEdges -> JointSlope.mixture
+JointSlope.allEdges -> JointSlope.stretchMass
+JointSlope.allEdges -> JointSlope.mass
+JointSlope.allEdges -> JointSlope.zero
+JointSlope.signs -> JointSlope.source
+JointSlope.signs -> JointSlope.negative
+JointSlope.forceMass -> JointSlope.source
+JointSlope.forceMass -> JointSlope.negative
+JointSlope.represent -> JointSlope.join
+JointSlope.represent -> JointSlope.allEdges
+JointSlope.represent -> JointSlope.positive
+JointSlope.represent -> JointSlope.mass
+JointSlope.joint -> JointSlope.represent
+JointSlope.joint -> JointSlope.positive
+JointSlope.joint -> JointSlope.signs
+JointSlope.joint -> JointSlope.forceMass
+JointSlope.joint -> JointSlope.mass
+JointSlope.joint -> JointSlope.average
+JointSlope.joint -> JointSlope.represent -> JointSlope.allEdges -> JointSlope.mixture -> JointSlope.attainable -> JointSlope.below
+JointSlope.joint -> JointSlope.positive -> JointSlope.strictDual -> JointSlope.lower -> JointSlope.levels
+JointSlope.joint -> JointSlope.represent -> JointSlope.allEdges -> JointSlope.mixture -> JointSlope.attainable -> JointSlope.below -> JointSlope.polarity
+JointSlope.joint -> JointSlope.represent -> JointSlope.allEdges -> JointSlope.mixture
+JointSlope.joint -> JointSlope.represent -> JointSlope.allEdges
+JointSlope.joint -> JointSlope.positive -> JointSlope.strictDual
+JointSlope.exclude -> JointSlope.saturate
+JointSlope.exclude -> JointSlope.signs
+JointSlope.strictMix -> JointSlope.exclude
+JointSlope.strictMix -> JointSlope.moment
+JointSlope.strictMix -> JointSlope.exclude -> JointSlope.saturate -> JointSlope.exposed -> JointSlope.equality
+JointSlope.strictMix -> JointSlope.exclude -> JointSlope.saturate -> JointSlope.exposed -> JointSlope.polarity
+JointSlope.strictMix -> JointSlope.exclude -> JointSlope.saturate -> JointSlope.edgeBound
+JointSlope.near -> JointSlope.limitBound
+JointSlope.near -> JointSlope.signs
+JointSlope.near -> JointSlope.below
+JointSlope.near -> JointSlope.productBond
+JointSlope.orthogonal -> JointSlope.near
+JointSlope.orthogonal -> JointSlope.near -> JointSlope.below -> JointSlope.nonpos -> JointSlope.rigid -> JointSlope.lower
+Proof term paths PASS: 68
+Local module replay PASS 13
+leanchecker --fresh BalanceAudit
+replaying BalanceAudit with --fresh
+Kernel replay PASS

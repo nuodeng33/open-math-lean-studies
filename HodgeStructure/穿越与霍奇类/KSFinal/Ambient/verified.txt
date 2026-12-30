@@ -1,0 +1,924 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+KSFinalExterior 6199c14c7cedf387ed6e9ebd8e701b4896d36f94243c67480186b5630fb293d0
+KSFinalScale e7607ca244f303736c845c776587b70208f3a2ecb0670f3a86b043a906366481
+KSFinalPeriod 7794746c9c0abe9f0dabc43cf6739c43e349475d58f99cc53e36d0ddc6f5156d
+KSFinalParity d97cb0157434a7e81970ca1d0e7442a7f8e09ede8cf8477976854567c5af68da
+KSFinalSpin 7395e3212a1289b41ea65e85a9cb58b885df3e4d282dc324a240b4ca31e8fec5
+KSFinalObserve f8cd8d1809e64bd175bc9d563ce8a60ac058abcc941238e01b8a2c3cbe9b3819
+KSFinalWords 4d7672282eea27e1c5bd5b1b6777e15390a78aa0024ada7128d3fbc9bfe1946f
+KSFinalFormula e0a5dcc19b02448d14cb788c666210a84baeb4bb3002144b643ca03b47f46eaa
+KSFinalDimension ff92485a3cd5e57e3dbcddc04cb908b9c7e4579caabd67d994f9768208b874a1
+KSFinalSeparation 5773faf2b42cc2961a8f002c58230ea4510a6942d1bc27ba8ad8681d93bad44f
+KSFinalFrame 5edeee9cca543fcdf5553ebf15d438f886ee546643ee3803b5a895107b64cc52
+KSFinalAssemble 1f5afd923247393fb40e225c30bdd703f4acd82e5eb87f21da5eff320d479dc2
+KSFinalDecode 723ad438e0aaddf49b21fdacdcab8ad5599bfa9f7bfbda6444b9ac3df007b537
+KSFinalEncode 2141332e4b47f3bcc22871b9aa43b7475e9cc32ad5cabc19c9d7f72c3efe3a54
+KSFinalProjection af6ba70feed073e1903e872fc90e5a9c8994d5ea8eac4721261c2afe6fd00c5f
+KSFinalRetraction 2d789f048a4268ed626dd439716e7e44a520c06fe3bd8c6e4de4a535ad0f1e5f
+KSFinalTensor 2f6fc4ef4e366f087b3d2a9df27456e370be1c62c6e326887417695a2b74a0eb
+KSFinalComponents 391172fd33d3df8053f653659cc2be3a5a3d54d493252146081135406502b80a
+KSFinalPowers 96ad414d0dc5c5cc56e8e298a6e2b0d83db424863ead4799cd67ba684087b824
+KSFinalTransfer 937c3f74a3412eda08701b039ccd29571b4689619c736c313966c599ac5bd28e
+KSFinalBands a6aeb2f9cda5e0d035e37f10198522249bb3b6f30ed5b932681a7d089c42f97f
+KSFinalFamily 17d7db59f5ceb4cf0bd89dcefff7733282b8d932fbc469f30932fdcd447d7414
+KSFinalSigns d27b0ffd800ecb209aeb5277f5053767c80440153395d9e806360e5ebdefe11b
+KSFinalCentralizer d3cc594fdd7d68a5aaf9a65f0d4f1e25560d1f224f5264acd1da6d0d05ec89c0
+KSFinalTrace a1b855513d02ba71b270bbac6411d448fbdab04367b2dbfac938f4eb0ec24e73
+KSFinalExtract 6b4d381512ce3f1ce913849c0df5e44ed98fedae8058902d2e06886835e6eb39
+KSFinalNorm 0bea276c62f2a19b3275c084e6d2de07fb1a64fb46fedd7023278552675ada46
+KSFinalThirtyTwo c4a201904f5218c4fcefd3f0f70cbc6121fef73931d5c5503f393daa6fbc5e88
+KSFinalCheck 2b008c326159acaaf97bd567bee6b50dcfd3b4369f9558548200ddee38146f62
+'KSFinal.contract_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.pullAssociated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.change_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.exterior_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.injective_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.injective_ι' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.scaleEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.scaleEven_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.scaleEven_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.scaleEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.subEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.subEven_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.subEven_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.subEven_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.similarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.similarity_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.similarity_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.period_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.period_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.intertwine_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.antipodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.map_antipodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.exterior_antipodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.involute_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.exterior_inv_involute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.involute_fixed_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.wedge_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.rightLetter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.rightLetter_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.embedAlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.even_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.conjugate_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.rho_ι' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.reduce_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.rho_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.spinAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.map_spinAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.alt_spinAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.leftAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.leftAction_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.observe_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.observe_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.observe_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.observe_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.leftAction_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.fixed_iff_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.all_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.contract_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.word_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.altWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.word_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.word_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.alternate_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.embed_ιMulti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.alternating_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.normalized_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.observe_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.degree_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.letter_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.swapParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.swapParity_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.finite_clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.finite_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.rank_clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.rank_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.rank_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.separate_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.separate_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.exists_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.tailWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.frontWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.test_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.front_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.letters_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.letters_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.letters_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.tail_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.test_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.test_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.tail_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.wrap_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.letters_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.single_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.assemble_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.assemble_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.assemble_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.coeff_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.spinConj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.spinConj_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.spinAlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.spinAlt_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.coeff_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.coeff_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.decode_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.decode_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.decode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.evenPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.evenPart_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.evenPart_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.evenPart_mul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.spinAlt_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.encode_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.encode_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.encode_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.split_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.project_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.observe_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.piece_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.piece_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.parityIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.tail_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.coeff_observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.piece_observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.switchFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.switch_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.switchRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.switchRight_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.switchRight_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.switchRight_observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.retract_observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.retract_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.split_observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.onPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.onPower_tprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.wedgeQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.wedge_tprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.wedge_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.toTensor_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.wedge_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.altSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.wedge_altSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.altSection_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.exterior_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.Index' depends on axioms: [propext, Quot.sound]
+'KSFinal.Frame.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.down_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.up_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.up_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.sum_up_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.all_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.resolve_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.tensor_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.tensor_intertwine_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.Tensors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.takeBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.joinBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.actBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.take_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.join_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.fixed_tensor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.signs_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.signs_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.τ_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.τ_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.τ_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.τ_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.τ_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.τ_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.label_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.labelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.letters_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.letters_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.letters_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.word_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.mem_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.translate_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.synthesize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.synthesize_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.synthesize_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.synthesize_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.synthesize_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.centralExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.resolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.rank_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.rank_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.trace_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.trace_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.trace_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.trace_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.trace_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.central_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.centralTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.centralTrace_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.dual_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.trace_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.matrix_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.factor_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.letters_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.letters_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.factor_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.inverse_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.factor_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.Mat32' does not depend on any axioms
+'KSFinal.Family.thirty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 226 declarations
+KSFinalRigidity b52def0b401189b8a894fc025734dd54c114ea46ca26fea413bf78e6810bd92c
+KSFinalOdd 6bf3bcc0adb194389c849137eae60d50f1ba93b739d963e47a1d3a46a086b006
+KSFinalGram 99a8ae796004eaba97ed5271c2833daaf119afc79cdc7a612cf2edaa7834de1c
+KSFinalFour 8034be9feee509ff96ab0af8f3424dcf0357beb593e0cb11c95d8d7e54ef1eb1
+KSFinalAction 030692d0cedd64050308ea5bce5e60f9db74f4e0f30ad3d282d31e994eaa27c1
+KSFinalActAlt 6771d67ebbecb046fc692897c66c6862975fcd9bfa141843889826a08d996fee
+KSFinalEvenBasis 10cec7130fa7bcafe780e891dd45633384cbc9ccdb06cd2b85fbe05e936f246a
+KSFinalEvenTrace 0a52d203fb7c836f3a8e3ce7c054ae6e94f4758f6f3ebe7c7b61664b37e11ec9
+KSFinalNondeg e262164db2ab8a3b29f5f28b64d91fb270ccdf59077c118e90c48e96997a56a2
+KSFinalFilter 06441ddc97fb1f0d26af8f453ab5ae6d5626c5da1a30e245acdf720d4bcf0d23
+KSFinalSpectrum 42e36fcd07ef63151d765bb3f24d10bed1c552f4073a4f568c53e29e6c4e46e2
+KSFinalProjector ac9efc84413d1b0f357922a459ef3e010f75bb02027b207db666a39403713ad1
+KSFinalMask 998317b76e8a25383efaffa733d3dda2032730a18c3ae494ff32e19eda1fa441
+KSFinalAdjoint 39b326845177dabcdf4ef35a2918896e35a633fb57651dfb0947090c3dd175c6
+KSFinalResponse 517312b242f472cf4c33c7a36a6d1ee0a46b2c234ffae8fd8c5b0bb813e1006e
+KSFinalCup 95987ea82e01d400d14e22333a754f21db8db445485d6719c7dbeb4390bca0dd
+KSFinalForm 1cbd8a2b82247c234dbd0c87251494b5b966503f3c1b2e510b4206d47afafa68
+KSFinalOmega 5d08e635bcc21268c762c92f59adc99ef142cf3ce4aedb4d10e3e7f18c1b2f51
+KSFinalDetect 38d282c10a051a624f47d31797b5748307518cdd2317ebe234829f4eb0e22a9b
+KSFinalRead 529f817e93ac81bfe3cbcef2dd1aef13f9984ab80ac526fa53f7e6a9019100c1
+KSFinalIdentify ab5397519e6b79966fa7b0bfea301c72025652bbda6b8d0d0dca605416f16a85
+KSFinalSkew 47ca6bf6fa98314083ba283f42f49f65536c7a26466222c3329b20b03995cd42
+KSFinalModel 1bfb5a281aa8c8e54f1328a13e477e2f3bd49b1f7ccf790b8cc89e39d750d853
+KSFinalRegular 8a006fdc106f347d5cf56993adc0aebf4dfe1d1825b632788d5d57f3c463928a
+KSFinalInverse 758f1f9b8fa45ca97c6208b32e2c0140b598927caff06e51d0524d0f8369018a
+KSFinalInvariant 9f2b6cb17e571d8fa5a8c3276ab44d8ca756c447f8de86673b595f6244dfbac5
+KSFinalCoordinates 40676a88a2ad67d752c3a1b6a3c9d8a86cf70625e55d999daf52f2503a17b956
+KSFinalAlternating e9fa99a264eddb3c4932c3bc5583adca5a63828de8847d2a78b4edf6c97335c5
+KSFinalFourForm 5f2702b7289c95738795fe8894914a4d97549eb5ab4a797ae5922f6171777126
+KSFinalCircle 9389db6eb2ecb37b9ccbf6dfaebd6709ea49af4612dea3d77bd1f9a022a915a8
+KSFinalVisible 10acbd48d30428c0396a85d8dd302ef27d3112955bfe4aa83abcc5ce22e77428
+KSFinalInternal 59b6c08b8be805d742030f3ca2ae1c3c4af312e1329bee5f7aa5ff2452af3bba
+KSFinalPowerCheck b9519c8200f8bcd645cb7a1930b24aa021baa89b56cb5f9feb9ede4c9e83df9a
+'KSFinal.no_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.generator_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.pair_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.Z_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.pairs_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.resolve_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.trace_same_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.trace_extract_same_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.grade_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Four.M' does not depend on any axioms
+'KSFinal.Four.C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Four.X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Four.Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Four.Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Four.H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Four.A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Four.B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Four.D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Four.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Four.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Four.cup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Four.omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Four.same_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Four.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Four.no_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.act_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.act_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.act_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.act_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.act_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.right_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.actProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.actProduct_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.actProduct_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.evaluate_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.actProduct_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.basisList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.list_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.basic_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.tests_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.tests_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.tests_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.tests_basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.combine_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.combine_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.regularTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.regularTrace_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.regularTrace_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.trace_nonempty_basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.trace_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.dual_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.trace_pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.trace_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.filterRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.filterValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.filter_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.filter_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.filter_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.filter_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.recover_by_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.signLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.signSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.signal_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.sum_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.signal_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.trace_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.trace_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.proj_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.proj_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.proj_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.proj_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.sum_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.sum_on_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.recover_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.filter_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.recover_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Adjoint.mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Adjoint.mask_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Adjoint.mask_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Adjoint.mask_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Adjoint.mask_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.τ_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.proj_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.proj_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.response_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.response_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.response_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.single_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.Square' does not depend on any axioms
+'KSFinal.Forms.Fourth' does not depend on any axioms
+'KSFinal.Forms.halfWedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.by_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.side'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.halfWedge_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.inv_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.adjoint_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.adjoint_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.adjoint_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.skew_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.skew_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.contracted_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.packet_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.measure_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.observe_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.filter_on_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.signal_separated_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.signal_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.detect_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.proj_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.response_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.response_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.isolate_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.no_larger_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.read_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.identifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.pairing_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.pairing_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.rev_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.pairing_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.pairing_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.pairing_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.pairing_selfadjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.vector_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.pairing_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.pairing_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.matrix_selfadjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.pair_spin_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.twist_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.matrix_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.regular_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.sharp_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.sharp_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.sharp_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.sharp_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.sharp_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.inverse_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.inverse_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.spin_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.spin_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.act_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.coefficient_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.coefficient_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.contracted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.fourForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.contracted_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.four_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.four_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.four_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.common_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.halfCup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.halfCup_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.vanishing_cup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.squareAlternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.form_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.alternating_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.alternating_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.alternating_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.pin_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.pencil_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.spin_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.measure_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.packet_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.regular_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 194 declarations
+KSFinalTriple 3ae90cf99c024bb25da66178a271a25adaf476605b87789b8d780dab6048326e
+KSFinalDegree 3e30a6b2d26ea269a9b3b0a34183c23d7ffbffd8c3520a449641eca98f26d317
+KSFinalWitness d915fb0c0d0b845203f58b8c391d4d1b529a12dda7ffa0d047319a557e10358b
+KSFinalAmplified a0f11c46d07d6d5bbe1f00d96ae7ce6cfc09810b66864fdb0085f630ce2a56c6
+KSFinalCost c3e133e5b2d4ac1a7817d7fc5fdd1f1adf04d5b18b912e83cb7ddec6fd95decb
+KSFinalMeasured af89c022d6c5a6a7834aac9202a03937e0ea27af72a00ee815c5f1cb9bd71e9b
+KSFinalTransport a03b02c88ae1357fa554ec281078daabacda2e010cce24bf593fdb2e01837606
+KSFinalFlatten 30077d67d22f496dc793996cb3e34e2605fc7a3773bdbec3ffd99f3551293aa6
+KSFinalSharp 5f3c87f020399774086df59b4d4a7345c2e8b83789c0483af829b65a2228ee0b
+KSFinalCompanion a048ed46c8828901367e9c3f71fd0eb1f13bf1b2ded45bdebb719d7599a73ff3
+KSFinalResidual 5f494df42c359f9bd1360e68a3edf4d84c9b63fc5ed801c55c82e319b7d906e1
+KSFinalCostLaw ea4f623fe10cf0b02740d6b18c05f23a749b6e79ad06786b2a428a0dc041d924
+KSFinalRight 8c39f997c3a39e6eba0cd245348aca86527739dc3df7ca2b5b8b176bf6e73683
+KSFinalBivector 9772f07fceaf7c5490403014993d16dd1a342f0b231b06093671e29916688c98
+KSFinalSupply c25d51a2b48b36fc726ed82a562dd174a85d801bec3ed172b3f7e4d43257e978
+KSFinalFourSigns f8918cf5edd0025b473183c82fb545a4a7467640ffbb9273e3cdd7d95a64f3fe
+KSFinalExact a699c11396173d837f6d54b5b2dcd2f2b18cfc54e279b7f4721f365335343470
+KSFinalSharpCheck 170bbeb8ff30dc5a2ad441f6a200d1cd4c5444fe0e3df7453a8b64dda2323cb4
+'KSFinal.Triple.Block' does not depend on any axioms
+'KSFinal.Triple.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.trace_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.trace_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.trace_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.adj_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.adj_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.flipLast' depends on axioms: [propext]
+'KSFinal.Triple.flipped_sq' depends on axioms: [propext]
+'KSFinal.Triple.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.adj_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.filterPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.run_as_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.filter_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.degree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.signLevel_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.lane' depends on axioms: [propext, Quot.sound]
+'KSFinal.Triple.lane_ne' depends on axioms: [propext, Quot.sound]
+'KSFinal.Triple.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.test_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.off_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.test_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.masked_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.masked_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.all_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.sharp_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.size_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.size_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.trace_letter_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.proj_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.read_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.axis_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.measured_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.transport_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.transport_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.transport_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.enlarged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.trace_flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.formBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.formBlock_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.form_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.adj_flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.enlarged_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.mask_flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.response_flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.measured_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Triple.sharp_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.Companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.commute_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.axis_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.common_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.mask_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.oddLane' depends on axioms: [propext, Quot.sound]
+'KSFinal.Family.signed_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.point_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.spectrum_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.degree_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.rightMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.right_multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.right_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.right_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.right_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.right_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.right_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.right_anticommute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.right_adjoint_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.right_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.biv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.biv_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.biv_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.biv_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.biv_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.biv_anti_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.biv_anti_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.two_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.share_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.share_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.share_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.right_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.right_companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.four_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Frame.exact_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 89 declarations
+NineEdges d34393a9edf00b7b0441aabb6ed469252abf9e8fc8640b92635ec0acd2f04423
+NineCuts a8e14364185815314ba89f0879fa162c182e4811358b0fc73ddb2170fbf87566
+NineData 95904f93c5c9cb7be42b006ecd7a2e8c87e1bb0f654e0b2eb3841d3b880a38e3
+NineMinor 63f7a0b57eb752cbb886ee38d2300e44d8ecdbf379d89d0f4607b18ae0cfb100
+NineCompute 667f89cd9cbacae975d683bb80ae03ddad5a9833e5a223ddf45bfdf56838b90e
+NineLift 36bda102c3db47e333f015f506cd32a781838164692c6b5ba0231838ebab295c
+NineProbe 6a4c2ae0f72582ae6d6e6202fe13451570aba217fbac1ab2663c356761369c7a
+NineSpin 82cfda8e47bcaafeac7b3532aaecec3330930fe76f60f55ba2bcd5aaf823b773
+NineMark 580bbd49ed471b047f18a2e4e1680704f2864d15c459c4621fc07a71dc6dfaf2
+KSFullRows e58b4d004ebda185ffb5e9afc68a6679ff3c663e99ce483a285b1b4528f67a13
+KSFullGauss d7ab54d4616084b5f44ca6edb6432d78a42a6233c3c6f5bbc7c9889765e68aee
+KSFullM0 7594bfe00e7f6c9d785ce075eac961a362eb839be095458dc4ef8be95cba325d
+KSFullM1 bc8279d1c66037f546f5426c560f60f16596a33dd2a74b96dc7160e3474bc853
+KSFullM2 dd37a985d866d3211f1a94e2279ed08c03f5f269d91adbf673b6edb2526172e4
+KSFullM3 1d73465c68a108ca1e75269933fb3e943a54b839865b6f231f87f8d5bf0599f9
+KSFullY0 77a5058d4ce0516e994285df5fd478e0f718916c7e4f792eccb15d5882a4f332
+KSFullY1 46458f9c4e431f9c2a62ad83d2c27a6bc7135d7ca242dd2f0d111030f03c0b64
+KSFullY2 16cd206812fc1ddc4f624f3feece06d880a2fc7ea1409c461f326f8093bda79c
+KSFullY3 48df9e387a437743e5bfcbb66da91d84a06c6b6f2cebb5355a17b1c32304c132
+KSFullX0 68a3a1bcfd3d8f39a7ba02e7e52331aa80abbb37ed683cb77f5b1526673170a4
+KSFullX1 95c3ae314cbedae52e96a70d23d8afe5032868fb427ab37f773997b88788f0c8
+KSFullX2 78b1a93e4064a54a16ba1a3de0564f3b35b6a15c28e77058ffa76647bc3a3a6b
+KSFullX3 a0af24050b7a9e82d8c639966c798815699e84d48c66da1ff9bc8b75bbce8a56
+KSFullMoment 29531472e65a5d0bb6e977ff62d110226730576626b62eaed5dc37cfd669583c
+KSFullPolar bfd4c10793b1601573114ed0669e7973a18a8887ff414c846ff9894aec7f6d28
+KSFullSix 6de6bb3f30c95ca81dea87f35e3160580c4b6c8425a957193ca4a4c93ba416c9
+KSFullCross 2d9f20a5d2f975e009fc838b2cec004c2309215b6438cecf6c7c4853ed6b006d
+KSFullInf a56bad744713ac3cf58e88af30cb617d0b5a7a82b8bf7a04e97fe9a50b9f1d76
+KSFullSigned ed314466c3fd6f1721a94db1a08c3446a5adfabbdb8fc3408da0f898b58ba8d2
+KSFullColumns fc54484c0ae82b27c13776671ee3732aaf2fb57194b24507d84d1e9d3100006b
+KSFullClosure 7de0efc9738db82b30bc0ca5713a90f99db12b7dd938ad800d7d8ae27c48cca2
+KSFullSpin 62201b9b17983a8639699698e3f7d5ed9a839b55f6d429c3fedfb368093b87a1
+KSFullBorder 10c37f49d1dbe1d7aa4217354874e22449fd26fdf1dc5caa73fa7222f362389f
+KSFullMinor 12dbe6fef15af867f8756222d18bfbacbdf218a6178ae712d83f086119b87c36
+KSFullSlot 5f525924aa7d6078597623c3c46829d44d4a0c2db8b6e013466fc88995633287
+KSFullSlots 0312cfe22a2e95ae4abf03092a5db99270ef2eed94cb5e73f88fe9ea68d89e0a
+KSFullOdd 23332221cbbfa94ac2885ee2517c104bf728a2c8fa4315ea3106c72be86ea889
+KSFullRead 11c07588faeb8414c78a6081b7173abfd76e271cb2e61596cf816303c3f1ac04
+KSFullTransform 57e7c118688446a3dd05778f7a7a27a24968c3e9ed468cce4b04eab3170ff1e2
+KSFullAxes 2e604e56199adeb09b0cd101afc756f334e4ab6c7429cf9bedbff95358ccfa42
+KSFullFilter ea38474466cf68c381a71daa503109544c8d2425c98af8c99cfcdab7af3ea0b4
+KSFullSeparation 503444a549cffa868527aea39e00ab6bbbe5085e2d5cf74dee00a9a33685ac50
+KSFullSystems 7a382ad8b9d87a1421ffe289a12ec7cba5d32f87024bbab7c9d0ffe5c2305ecb
+KSFullBand 89f9c6fbe159269277359b30212114b9d3d73e763f3d3e1bc40b04564320a7be
+KSFullObservable d5ad3910bf7cc7b9c6b9c5533810f1959308900eb207aece09e9201c987fc41f
+KSFullRational 4f262884997e89c181dc37068224ffde431286d28b0737b4c21559fb58918e9e
+KSFullDecode 507f631aa5dd3e28ee83780ae0cf6524a024b4e1e1e7c94795a12022f643c4b0
+KSFullFrame 1ce6fc678768d113379867ef7be6e8c406eac65342128577c65d650766284f7e
+KSFullSplit 7bf07d913375298b1910cf22bc9515a78eb640e4426bc57d63d3c1e6b49a737f
+KSFinalAdjTrace dfd212390db4acd16c9aaaac83baae0e2de0f2dc2754ce8ff19cd01624c2dee6
+KSFinalReverse 858fe32ec323574393eb99006cb18f1a0834479b79d408236a1bc156331b6982
+KSFinalCenterTrace 263478f32c950824789fcb61d08ff86b98ad0c062bb38d9b682a7ad2d1541d43
+KSFinalMultiplicity 402c60e7487b07ec8925c8822dede5361fa062e9c51095d35a9e494e1a871631
+KSFinalAxisSigns 46929638451b5820ca0f67b900b361d62de84e4605a91a9f3154dc7b31e608f5
+KSFinalAxisFixed 747020f563672f66129fd36dabc3ed3b40c028ff347aeebb19ee34dd81d0d2b9
+KSFinalCommonCenter 3554199311d312b4d30a6e2cffe75484b9f004b083b678ce6d1d7c45ef417baf
+KSFinalWitness32 86367b1219379e17ed10d30984bd47479201db9ddb777ce0dbbb7fe00a42f878
+KSFinalAllowed c46bb22c3da9c512f5eab82d258308c394af2b1e407d939fa7c99fedb6864d77
+KSFinalFilter32 84612de462cad33a876172e6942018176197cd7b9d97c7c5717ec9da186dd196
+KSFinalDegree32 010b765beb8908c8cbdebcee332559b898cccf6dcc35e28d5554bbc2916e32c9
+KSFinalPacket32 3bf1c7850e87d4a29154d22fa4ddf3bc9f37ae437b1bc1d88dcb8df6350c185e
+KSFinalAmbient 11c2d9755b955fd712830d1d1483c513b1d3ccf0a1911c9c288715d876e0549b
+KSFinalWeighted 980edf565a6659bc08c1ea83d2145205109e623d6598df67ce4b4ecc3d138f78
+KSFinalModes fa44133d915829e0853677665fc13218964b072de43e1e50c6baa3e553dd7ea5
+KSFinalModeList 95725feb0022572b479ba72649577002b23e0950010254c5086d3d4b006bac61
+KSFinalCriterion 17c87ec47a539c34687c79234942457887296777ab0c83c46fa41a04a61c6f7b
+KSFinalRoots c1d441a2a8c1403dca3bfb845a7523caaabf06baded1736f1681990da4c337cd
+KSFinalInterpolation 0d4d6fd7df87225a70a0977b079ed30a8b69fcf58436e8d58ffcb737771f5b10
+KSFinalUniqueWeight 6f9b12821f1b8a78a5e6491248a1f0e8c62acee34535870d3c9a5f68fd696bf9
+KSFinalSwitch 21af50de94cb6623870de3d07875a7f346e3d02a67f1266121cfc4c15a215810
+KSFinalTable 1252966c24a5c8453aa2541e53c2bceb2611cb679f68c67fd36ef601b09d0831
+KSFinalDiagram ff95598db77da4399482f9279bf25449fd81477a32263b6db32d7d00ff4242c6
+KSFinalApplied 59f487f08bac12733d582f6c63bc742827a48448f92b2f8a4ecc93ee11996f95
+KSFinalReadout 8bc16cb15ba4006fb8bf3201bf0b02209758d6697b849c6a064f58798d4c704e
+KSFinalEightTarget d4d45452fdde51226c98acf39ee2ab91cd831c6b7500bd819bb544e11cc44405
+KSFinalRationalSwitch 2411a7f626a7827829af0da9a9047378a0fa0c76c3abbbc2032fdf36cc6c47fa
+KSFinalAmbientCheck 7843def996d0b1567cf7fe987fc02605bc0eb34760380f0cbf300d8640648c55
+'KSFinal.Forms.matrix_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.skew_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.revSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.revSign_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.word_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.reverse_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.reverse_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.centerAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.center_adj_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.putWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.takeWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.word_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.put_resolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.adj_word_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.full_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.sum_reverse_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.center_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.center_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.center_fixed_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.scalar_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.skew_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.move_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.move_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.axis_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.proj_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.axis_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.missing_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.nine_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.common_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.common_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.signed_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.selfadjoint_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.allowed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.allowed_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.allowed_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.count_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.count_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.residuals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.residual_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.allowed_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.separates_residuals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.signs_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.residual_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.filter_sign_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.filter_thirty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.all_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Family.degree_thirty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.exactCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.cost_thirty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.cost_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.cost_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.eraseAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.axisLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.axisLine_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.packet_restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.line_restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.ambient_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.readWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.measure_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.marked_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.marked_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.weighted_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.line_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.full_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.target_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.full_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.present' does not depend on any axioms
+'KSFinal.Forms.weightEigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.choose_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.response_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.projection_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.mode_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.evenRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.rootsFor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.eval_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.interpolation_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.interpolation_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.even_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.roots_at_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.base_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.few_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.weight_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.degree_four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.unique_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.all_intersections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.exceptional_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.rowValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.row_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.generic_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.generic_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.special_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.reversing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.signed_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Forms.phase_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.χ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.axis_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.weight_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.axis_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.good_of_projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.marked_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.axis_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.packet_measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.wanted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.line_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.plane_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.source_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.extracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.actual_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.rational_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Actual.recover_omit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 135 declarations
+Clean build PASS (local files)
+Inspector 6cd5e298dac3346c41fa609b486cf0260cb1bba3c3b8357b17064f8abd4f12e5
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.agrees
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.target
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.target -> KSFinal.Actual.plane_val
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.target -> KSFinal.Actual.plane_val -> KSFinal.Actual.line_val
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.source_eq
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.source_eq -> KSFinal.Actual.packet_measured
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.source_eq -> KSFinal.Actual.packet_measured -> KSFinal.Actual.axis_sum
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.source_eq -> KSFinal.Actual.marked_eq
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.source_eq -> KSFinal.Actual.packet_measured -> KSFinal.Actual.rotation
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.source_eq -> KSFinal.Actual.packet_measured -> KSFinal.Actual.rotation -> KSFinal.Actual.mix
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.compatible
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.compatible -> KSFinal.Actual.good_of_projected
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.compatible -> KSFinal.Actual.axis_fixed
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.target -> KSFinal.Actual.plane_val -> KSFull.eightSplit
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.compatible -> KSFinal.Actual.axis_fixed -> KSFull.qprojPos
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.compatible -> KSFinal.Actual.axis_fixed -> KSFull.qprojV
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.source_eq -> KSFinal.Actual.packet_measured -> KSFull.actualOmega
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.source_eq -> KSFinal.Actual.packet_measured -> KSFull.actualOmega -> KSFull.measuredOmega
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.source_eq -> KSFinal.Actual.packet_measured -> KSFull.actualOmega -> KSFull.measuredOmega -> KSFull.rawPacket
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.source_eq -> KSFinal.Actual.packet_measured -> KSFull.actualOmega -> KSFull.axesOmega
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.source_eq -> KSFinal.Actual.packet_measured -> KSFull.actualOmega -> KSFull.measuredOmega -> KSFull.rawPacket -> KSFull.transform4 -> KSFull.f4 -> KSFull.assemble4
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.source_eq -> KSFinal.Actual.packet_measured -> KSFull.actualOmega -> KSFull.measuredOmega -> KSFull.rawPacket -> KSFull.integral -> KSFull.momentY
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.source_eq -> KSFinal.Actual.packet_measured -> KSFull.actualOmega -> KSFull.measuredOmega -> KSFull.rawPacket -> KSFull.integral -> KSFull.momentX
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.source_eq -> KSFinal.Actual.packet_measured -> KSFull.actualOmega -> KSFull.measuredOmega -> KSFull.rawPacket -> KSFull.packet
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.target -> KSFinal.Actual.plane_val -> KSFull.eightSplit -> KSFull.nineSplit -> KSFull.decodePlane -> KSFull.decode
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.target -> KSFinal.Actual.plane_val -> KSFull.eightSplit -> KSFull.nineSplit -> KSFull.decodePlane
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Actual.target -> KSFinal.Actual.plane_val -> KSFull.eightSplit -> KSFull.nineSplit -> KSFull.decodePlane -> KSFull.decode -> KSClifford.System.projection
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch -> KSFinal.Forms.degree_four_iff
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch -> KSFinal.Forms.degree_four_iff -> KSFinal.Forms.few_roots
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch -> KSFinal.Forms.roots_at_negative
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch -> KSFinal.Forms.weight_law
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.interpolation
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch -> KSFinal.Forms.weight_law -> KSFinal.Forms.interpolation_upper
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch -> KSFinal.Forms.weight_law -> KSFinal.Forms.interpolation_lower
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch -> KSFinal.Forms.even_card
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch -> KSFinal.Forms.degree_four_iff -> KSFinal.Forms.few_roots -> KSFinal.Forms.few_roots._simp_1_3 -> KSFinal.Forms.shifted
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch -> KSFinal.Forms.weight_law -> KSFinal.Forms.collisions
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Forms.choose_mode
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Forms.response_value
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Forms.response_value -> KSFinal.Forms.full_signal
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Forms.projection_value
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Forms.projection_value -> KSFinal.Forms.target_value
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Forms.response_value -> KSFinal.Forms.line_value
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Forms.response_value -> KSFinal.Forms.weighted_formula -> KSFinal.Forms.marked_val
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch -> KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Forms.observe_packet -> KSFinal.Forms.contracted_axis
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch -> KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Forms.observe_packet -> KSFinal.Forms.contracted_axis -> KSFinal.Forms.halfWedge_contract
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch -> KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Forms.observe_packet -> KSFinal.Forms.contracted_axis -> KSFinal.Forms.halfWedge_contract -> KSFinal.Forms.by_trace
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Forms.response_value -> KSFinal.Forms.weighted_formula
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch -> KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Forms.observe_packet
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Forms.response_value -> KSFinal.Forms.full_signal -> KSFinal.Forms.full_value
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Forms.response_value -> KSFinal.Forms.weighted_formula -> KSFinal.Forms.marked_val -> KSFinal.Forms.marked_contract
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Forms.response_value -> KSFinal.Forms.weighted_formula -> KSFinal.Forms.measure_linear
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch -> KSFinal.Forms.ambient_gain
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch -> KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.unique_switch -> KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_nine
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.nine_odd
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.common_scalar -> KSFinal.Family.scalar_fixed
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.common_scalar -> KSFinal.Family.scalar_fixed -> KSFinal.Family.center_fixed_rank
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.common_scalar -> KSFinal.Family.scalar_fixed -> KSFinal.Family.center_fixed_rank -> KSFinal.Family.center_trace
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.common_scalar -> KSFinal.Family.scalar_fixed -> KSFinal.Family.center_fixed_rank -> KSFinal.Family.center_trace -> KSFinal.Family.full_trace
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.common_scalar -> KSFinal.Family.scalar_fixed -> KSFinal.Family.center_fixed_rank -> KSFinal.Family.center_trace -> KSFinal.Family.full_trace -> KSFinal.Family.adj_word_retract
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.common_scalar -> KSFinal.Family.scalar_fixed -> KSFinal.Family.center_fixed_rank -> KSFinal.Family.center_trace -> KSFinal.Family.full_trace -> KSFinal.Family.adj_word_retract -> KSFinal.Family.center_adj_word
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.common_scalar -> KSFinal.Family.scalar_fixed -> KSFinal.Family.center_fixed_rank -> KSFinal.Family.center_rank
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.common_scalar -> KSFinal.Family.scalar_fixed -> KSFinal.Family.center_fixed_rank -> KSFinal.Family.center_trace -> KSFinal.Forms.skew_trace
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.common_scalar -> KSFinal.Family.scalar_fixed -> KSFinal.Family.center_fixed_rank -> KSFinal.Family.center_trace -> KSFinal.Forms.skew_trace -> KSFinal.Forms.matrix_trace
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.selfadjoint_signs -> KSFinal.Family.signed_word -> KSFinal.Family.common_skew
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.selfadjoint_signs -> KSFinal.Family.signed_word
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.selfadjoint_signs
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.nine_odd -> KSFinal.Family.reverse_word
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.signs_mask
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Forms.response_value -> KSFinal.Forms.full_signal -> KSFinal.Forms.full_value -> KSFinal.Family.missing_one
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Forms.response_value -> KSFinal.Forms.full_signal -> KSFinal.Forms.full_value -> KSFinal.Family.proj_residual
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Forms.response_value -> KSFinal.Forms.line_value -> KSFinal.Family.axis_scalar
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.nine_odd -> KSFinal.Family.move_full
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.Family.nine_odd -> KSFinal.Family.move_full -> KSFinal.Family.move_letters
+KSFinal.Actual.recover_omit -> KSFinal.Actual.rational_switch -> KSFinal.Forms.signed_formula -> KSFinal.Forms.mode_criterion -> KSFinal.signs_span
+KSFinal.Forms.ambient_gain -> KSFinal.Forms.packet_restore
+KSFinal.Forms.ambient_gain -> KSFinal.Forms.line_restore
+KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two
+KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Family.degree_thirty_two
+KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Family.degree_thirty_two -> KSFinal.Family.all_allowed
+KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Family.degree_thirty_two -> KSFinal.Family.all_allowed -> KSFinal.Family.residual_eigen
+KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Family.degree_thirty_two -> KSFinal.Family.filter_thirty_two
+KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Family.degree_thirty_two -> KSFinal.Family.filter_thirty_two -> KSFinal.Family.filter_sign_fixed
+KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Family.degree_thirty_two -> KSFinal.degree_lower
+KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Family.degree_thirty_two -> KSFinal.run_as_polynomial
+KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Family.degree_thirty_two -> KSFinal.filter_degree
+KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Family.degree_thirty_two -> KSFinal.allowed_injective
+KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Family.degree_thirty_two -> KSFinal.separates_residuals
+KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Family.degree_thirty_two -> KSFinal.separates_residuals -> KSFinal.signal_separated
+KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Family.degree_thirty_two -> KSFinal.filter_ne
+KSFinal.Forms.ambient_gain -> KSFinal.Forms.cost_eight -> KSFinal.Forms.cost_thirty_two -> KSFinal.Family.degree_thirty_two -> KSFinal.Family.filter_thirty_two -> KSFinal.Family.filter_sign_fixed -> KSFinal.filter_eigen
+KSFinal.Forms.phase_diagram -> KSFinal.Forms.weight_law
+KSFinal.Forms.phase_diagram -> KSFinal.Forms.generic_count
+KSFinal.Forms.phase_diagram -> KSFinal.Forms.special_count
+KSFinal.Forms.phase_diagram -> KSFinal.Forms.generic_count -> KSFinal.Forms.generic_injective -> KSFinal.Forms.all_intersections
+KSFinal.Forms.phase_diagram -> KSFinal.Forms.special_count -> KSFinal.Forms.exceptional_count
+KSFinal.Forms.phase_diagram -> KSFinal.Forms.generic_count -> KSFinal.Forms.row_list
+KSFinal.Forms.phase_diagram -> KSFinal.Forms.generic_count -> KSFinal.Forms.generic_injective
+KSFinal.Actual.actual_law -> KSFinal.Forms.weight_law
+KSFinal.Actual.actual_law -> KSFinal.Actual.source_eq -> KSFinal.Actual.packet_measured -> KSFull.actualOmega -> KSFull.measuredOmega -> KSFull.rawPacket
+KSFinal.Actual.anti -> KSFinal.Actual.orthogonal
+KSFinal.Actual.anti -> KSFull.antiFull
+KSFinal.Actual.axis_square -> KSFinal.Actual.orthogonal
+KSFinal.Actual.axis_square -> KSFull.antiFull
+KSFinal.Family.synthesize_injective -> KSFinal.signs_independent
+Proof term paths PASS: 110
+leanchecker --fresh KSFinalAmbientCheck
+replaying KSFinalAmbientCheck with --fresh
+Kernel replay PASS

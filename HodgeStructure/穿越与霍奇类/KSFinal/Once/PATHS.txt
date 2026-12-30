@@ -1,0 +1,134 @@
+import KSFinalOnceCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","KSFull.","KSClifford.","NineTable.","KSSpectrum."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Actual.ordinary_original
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Actual.ordinary_eq
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Actual.average_transpose
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Forms.measure_transpose
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Forms.mask_transpose
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Forms.line_transpose
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Actual.source_skew
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Forms.skew_half
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Forms.skew_con
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Actual.once_rational
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Actual.fixed_mult
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Actual.mult_incl
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Actual.mult_period
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Actual.mult_transpose
+  proofChain env ``KSFinal.Actual.every_period ``KSFull.centralPeriod
+  proofChain env ``KSFinal.Actual.every_period ``KSFull.normalPeriod
+  proofChain env ``KSFinal.Actual.every_period ``KSFull.allFrames
+  proofChain env ``KSFinal.Actual.every_period ``KSFull.eightRange
+  proofChain env ``KSFinal.Actual.every_period ``KSFull.rawPacket
+  proofChain env ``KSFinal.Actual.every_period ``KSFull.actualOmega
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Forms.one_read
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Forms.on_one_mode
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Forms.response_value
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Forms.target_value
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Forms.measure_mask
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.word_average
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.line_sign
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.center_adj_word
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.strip
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.nine_center
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.same_commutant
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.scalarCenter_even
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.matrixFrame
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.matrix_nondegenerate
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.hasFrame
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.centralTrace_bijective
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.central_nondegenerate
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.full_trace
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.center_fixed_rank
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.nine_odd
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.axis_scalar
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.rank_central
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.resolve
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.TraceFrame.average_scalar
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.TraceFrame.average_fixes
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.TraceFrame.average_left
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.TraceFrame.average_trace
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.TraceFrame.raw_identity
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.TraceFrame.raw_commutes
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.TraceFrame.raw_trace
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.signs_mask
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.Family.proj_mask
+  proofChain env ``KSFinal.Actual.every_period ``KSFinal.signs_span
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Actual.exact_read
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Actual.background_eq
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Actual.shared_period_iff
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Actual.seven_test
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Actual.probe_norm
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Actual.hyperbola_eq
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Actual.form_iff_shared
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Actual.form_intertwines
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Actual.tests_shared
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Actual.probe_pair
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Actual.test_first
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Actual.base_injective
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Actual.coefficient_nonzero
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Actual.expand_test
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Actual.expand_axis
+  proofChain env ``KSFinal.Actual.exact_original ``KSFull.expandV
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.product_criterion
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.shared_iff
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.one_is_exact
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.not_zero_reads
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.opposed
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.four_pair
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.signs_union
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.commute_sublist
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.zero_blind
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.shared_commutes
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.shared_fixed
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.same_commutant
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.trace_mem_blind
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.anti_vanish
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.trace_odd
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Background.left_mem
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Background.right_mem
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Background.adj_mem
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.average_mem
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.shared_Z
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.shared_axis
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.left_right
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.line_mem
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Family.mask_mem
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Forms.one_read
+  proofChain env ``KSFinal.Actual.exact_original ``KSFull.rawPacket
+  proofChain env ``KSFinal.Actual.exact_original ``KSFinal.Actual.target
+  proofChain env ``KSFinal.Actual.exact_original ``KSFull.eightSplit
+  proofChain env ``KSFinal.Forms.oneRead_homogeneous ``KSFinal.lineMask_homogeneous
+  proofChain env ``KSFinal.TraceFrame.average_idempotent ``KSFinal.TraceFrame.average_fixes
+  proofChain env ``KSFinal.TraceFrame.average_idempotent ``KSFinal.TraceFrame.average_commutes
+  proofChain env ``KSFinal.Actual.simultaneous ``KSFinal.Actual.dual_exists
+  proofChain env ``KSFinal.Actual.simultaneous ``KSFinal.Actual.once_rational
+  proofChain env ``KSFinal.Actual.simultaneous ``KSFinal.Actual.packet_measured
+  proofChain env ``KSFinal.Forms.once_exists ``KSFinal.Family.nine_center
+  proofChain env ``KSFinal.Forms.once_exists ``KSFinal.Forms.one_read

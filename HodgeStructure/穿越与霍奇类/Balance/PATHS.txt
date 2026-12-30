@@ -1,0 +1,97 @@
+import BalanceLimit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["JointSlope."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``JointSlope.levels ``JointSlope.onPos
+  proofChain env ``JointSlope.lower ``JointSlope.levels
+  proofChain env ``JointSlope.strictDual ``JointSlope.lower
+  proofChain env ``JointSlope.nonpos ``JointSlope.rigid
+  proofChain env ``JointSlope.rigid ``JointSlope.lower
+  proofChain env ``JointSlope.exposed ``JointSlope.polarity
+  proofChain env ``JointSlope.exposed ``JointSlope.equality
+  proofChain env ``JointSlope.exposed ``JointSlope.score
+  proofChain env ``JointSlope.exposed ``JointSlope.rigid
+  proofChain env ``JointSlope.below ``JointSlope.polarity
+  proofChain env ``JointSlope.below ``JointSlope.score
+  proofChain env ``JointSlope.below ``JointSlope.nonpos
+  proofChain env ``JointSlope.edgeExact ``JointSlope.edgeBound
+  proofChain env ``JointSlope.saturate ``JointSlope.edgeBound
+  proofChain env ``JointSlope.saturate ``JointSlope.edgeExact
+  proofChain env ``JointSlope.saturate ``JointSlope.exposed
+  proofChain env ``JointSlope.saturate ``JointSlope.productBond
+  proofChain env ``JointSlope.readBond ``JointSlope.read
+  proofChain env ``JointSlope.average ``JointSlope.readBond
+  proofChain env ``JointSlope.mass ``JointSlope.average
+  proofChain env ``JointSlope.zero ``JointSlope.average
+  proofChain env ``JointSlope.positive ``JointSlope.strictDual
+  proofChain env ``JointSlope.positive ``JointSlope.zero
+  proofChain env ``JointSlope.positive ``JointSlope.average
+  proofChain env ``JointSlope.positive ``JointSlope.productBond
+  proofChain env ``JointSlope.attainable ``JointSlope.below
+  proofChain env ``JointSlope.attainable ``JointSlope.readBond
+  proofChain env ``JointSlope.mixture ``JointSlope.attainable
+  proofChain env ``JointSlope.canStretch ``JointSlope.stretchScore
+  proofChain env ``JointSlope.allEdges ``JointSlope.canStretch
+  proofChain env ``JointSlope.allEdges ``JointSlope.blend
+  proofChain env ``JointSlope.allEdges ``JointSlope.mixture
+  proofChain env ``JointSlope.allEdges ``JointSlope.stretchMass
+  proofChain env ``JointSlope.allEdges ``JointSlope.mass
+  proofChain env ``JointSlope.allEdges ``JointSlope.zero
+  proofChain env ``JointSlope.signs ``JointSlope.source
+  proofChain env ``JointSlope.signs ``JointSlope.negative
+  proofChain env ``JointSlope.forceMass ``JointSlope.source
+  proofChain env ``JointSlope.forceMass ``JointSlope.negative
+  proofChain env ``JointSlope.represent ``JointSlope.join
+  proofChain env ``JointSlope.represent ``JointSlope.allEdges
+  proofChain env ``JointSlope.represent ``JointSlope.positive
+  proofChain env ``JointSlope.represent ``JointSlope.mass
+  proofChain env ``JointSlope.joint ``JointSlope.represent
+  proofChain env ``JointSlope.joint ``JointSlope.positive
+  proofChain env ``JointSlope.joint ``JointSlope.signs
+  proofChain env ``JointSlope.joint ``JointSlope.forceMass
+  proofChain env ``JointSlope.joint ``JointSlope.mass
+  proofChain env ``JointSlope.joint ``JointSlope.average
+  proofChain env ``JointSlope.joint ``JointSlope.below
+  proofChain env ``JointSlope.joint ``JointSlope.levels
+  proofChain env ``JointSlope.joint ``JointSlope.polarity
+  proofChain env ``JointSlope.joint ``JointSlope.mixture
+  proofChain env ``JointSlope.joint ``JointSlope.allEdges
+  proofChain env ``JointSlope.joint ``JointSlope.strictDual
+  proofChain env ``JointSlope.exclude ``JointSlope.saturate
+  proofChain env ``JointSlope.exclude ``JointSlope.signs
+  proofChain env ``JointSlope.strictMix ``JointSlope.exclude
+  proofChain env ``JointSlope.strictMix ``JointSlope.moment
+  proofChain env ``JointSlope.strictMix ``JointSlope.equality
+  proofChain env ``JointSlope.strictMix ``JointSlope.polarity
+  proofChain env ``JointSlope.strictMix ``JointSlope.edgeBound
+  proofChain env ``JointSlope.near ``JointSlope.limitBound
+  proofChain env ``JointSlope.near ``JointSlope.signs
+  proofChain env ``JointSlope.near ``JointSlope.below
+  proofChain env ``JointSlope.near ``JointSlope.productBond
+  proofChain env ``JointSlope.orthogonal ``JointSlope.near
+  proofChain env ``JointSlope.orthogonal ``JointSlope.lower
