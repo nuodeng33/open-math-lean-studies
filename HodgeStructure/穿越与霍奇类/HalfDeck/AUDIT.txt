@@ -1,0 +1,39 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+HalfDeckComplement eec14dc10f0c16c8cf91a52309d4fbf07f1a22e5ed2f5326d7b94efb6295b925
+HalfDeckRows dadcd02fdb8c95de57203ad75b1e8574403a5fd8850239541369277e6d06c27f
+HalfDeckAssemble 4c70243c4f47e863eadc46de61c76261f67641e2df4022f7bcb4d348fae089ad
+HalfDeckAudit fa03be9d9ef9d9db7194d1b821c76bc5744b323b738fc943fb91c780e491fdc9
+'HalfDeck.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfDeck.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfDeck.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfDeck.alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfDeck.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfDeck.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfDeck.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfDeck.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfDeck.array' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfDeck.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfDeck.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfDeck.matchWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 12 declarations
+Clean build PASS (local files)
+Inspector 9af3a1bd67a44b49a264b3a8cf38e73f5fc46e12bbe94d7f0796e37357d887cc
+HalfDeck.compress -> HalfDeck.extend
+HalfDeck.compress -> HalfDeck.extend -> HalfDeck.choose
+HalfDeck.compress -> HalfDeck.extend -> HalfDeck.choose -> HalfDeck.cost
+HalfDeck.compress -> HalfDeck.array
+HalfDeck.compress -> HalfDeck.array -> HalfDeck.layout
+HalfDeck.compress -> HalfDeck.array -> HalfDeck.layout -> HalfDeck.room
+HalfDeck.extend -> HalfDeck.choose
+HalfDeck.extend -> HalfDeck.choose -> HalfDeck.cost
+HalfDeck.array -> HalfDeck.layout
+HalfDeck.array -> HalfDeck.layout -> HalfDeck.room
+HalfDeck.choose -> HalfDeck.cost
+HalfDeck.matchWord -> HalfDeck.shift
+Proof term paths PASS: 12
+Local module replay PASS 4
+leanchecker --fresh HalfDeckAudit
+replaying HalfDeckAudit with --fresh
+Kernel replay PASS
