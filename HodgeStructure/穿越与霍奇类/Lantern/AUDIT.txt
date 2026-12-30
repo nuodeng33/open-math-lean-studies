@@ -1,0 +1,188 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+LanternSign 65d1185c6c0effe97790ec13605c3159609f9b703d49e691e6e0b5a947c816b0
+LanternScan a107125ba70c4deb84d503fdd5db254a2bcedd506eeb7c7d1b1972924d1aedc9
+LanternSmall 011118cc96a217e50824b2922cf3c752d7f9ae22544b5d61341f4d7aec13684d
+LanternSeventeen 3e8afcbba2db817cf9a83098f9a279f5be98a82e2eaa323f11a7f9b9a5b3c7b4
+LanternFirst f3bcd43c11bed6275088a32a6f362658855a144bb3d4a577bad3c186aeb415cd
+LanternSecond 9b3c8da00f37d6d9dc8655329989741edf942a574ac62bc299ec63225af612dc
+LanternNineteen fea039c10882ed32726e56df9209952bf58998c0adf87d8c8748efb8ec1dfc06
+LanternConnected 34fc2e5c23664efd519cf6dd66aff843c9a1325b48492e908c05121ae875699c
+LanternPotential 39bb3a88b2cebb0634a3e14d22a1ef222e823be7a34066472a81ea4e6b037b31
+LanternPair cc054785f5e0bd5a695bad1e08c6fa1ca68160f8106a2df30d8d4aa97ef9f708
+LanternCharge e008e6a4e7c0e8e02ea51bb660d2893fdd12024de9ce6c8eb55c6529a3717446
+LanternColumn e1572fc66a1d8b3642dc523fbfd035d44964386b8d9a165a2fa96ea2ef1ff318
+LanternTransfer 0d9d5c6e6eedec4e1b0888e3c6860bc22f8d6258877ddb24338cb345ab1bf988
+LanternAudit 8981c0b3259eca6617f380710eae008b433bac8043e0d77d900005a47fdfd303
+'Lantern.bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.pass3_1' depends on axioms: [propext, Classical.choice]
+'Lantern.got3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.cover3' depends on axioms: [propext, Classical.choice]
+'Lantern.pass5_1' depends on axioms: [propext, Classical.choice]
+'Lantern.got5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.cover5' depends on axioms: [propext, Classical.choice]
+'Lantern.pass7_1' depends on axioms: [propext, Classical.choice]
+'Lantern.got7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.cover7' depends on axioms: [propext, Classical.choice]
+'Lantern.pass11_1' depends on axioms: [propext, Classical.choice]
+'Lantern.pass11_2' depends on axioms: [propext, Classical.choice]
+'Lantern.got11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.cover11' depends on axioms: [propext, Classical.choice]
+'Lantern.pass13_1' depends on axioms: [propext, Classical.choice]
+'Lantern.pass13_2' depends on axioms: [propext, Classical.choice]
+'Lantern.pass13_3' depends on axioms: [propext, Classical.choice]
+'Lantern.got13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.cover13' depends on axioms: [propext, Classical.choice]
+'Lantern.pass17_1' depends on axioms: [propext, Classical.choice]
+'Lantern.pass17_2' depends on axioms: [propext, Classical.choice]
+'Lantern.pass17_3' depends on axioms: [propext, Classical.choice]
+'Lantern.pass17_4' depends on axioms: [propext, Classical.choice]
+'Lantern.pass17_5' depends on axioms: [propext, Classical.choice]
+'Lantern.pass17_6' depends on axioms: [propext, Classical.choice]
+'Lantern.pass17_7' depends on axioms: [propext, Classical.choice]
+'Lantern.got17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.cover17' depends on axioms: [propext, Classical.choice]
+'Lantern.pass19_1' depends on axioms: [propext, Classical.choice]
+'Lantern.pass19_2' depends on axioms: [propext, Classical.choice]
+'Lantern.pass19_3' depends on axioms: [propext, Classical.choice]
+'Lantern.pass19_4' depends on axioms: [propext, Classical.choice]
+'Lantern.pass19_5' depends on axioms: [propext, Classical.choice]
+'Lantern.pass19_6' depends on axioms: [propext, Classical.choice]
+'Lantern.pass19_7' depends on axioms: [propext, Classical.choice]
+'Lantern.pass19_8' depends on axioms: [propext, Classical.choice]
+'Lantern.pass19_9' depends on axioms: [propext, Classical.choice]
+'Lantern.pass19_10' depends on axioms: [propext, Classical.choice]
+'Lantern.pass19_11' depends on axioms: [propext, Classical.choice]
+'Lantern.got19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.cover19' depends on axioms: [propext, Classical.choice]
+'Lantern.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.counts' depends on axioms: [propext, Classical.choice]
+'Lantern.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.toggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.regular_pair' depends on axioms: [propext, Classical.choice]
+'Lantern.pair_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.inventory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.layer_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.layer_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.checks' does not depend on any axioms
+'Lantern.trivialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lantern.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 72 declarations
+Clean build PASS (local files)
+Inspector 61f3ec4ca95bdc638bcb2e28bc65acae2bae0550b80294f186e1fe0cabc0ae1a
+Lantern.shorten -> Lantern.realize
+Lantern.shorten -> Lantern.realize -> Lantern.layer_sum
+Lantern.shorten -> Lantern.realize -> Lantern.layer_sum -> Lantern.layer_bit
+Lantern.shorten -> Lantern.realize -> Lantern.bound
+Lantern.shorten -> Lantern.realize -> Lantern.layer_sum -> Lantern.layer_bit -> Lantern.bit
+Lantern.shorten -> Lantern.realize -> Lantern.small
+Lantern.shorten -> Lantern.replace
+Lantern.shorten -> Lantern.replace -> Lantern.inventory
+Lantern.shorten -> Lantern.replace -> Lantern.pair
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.pair_total
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.regular_pair
+Lantern.shorten -> Lantern.replace -> Lantern.inventory -> Lantern.collect
+Lantern.shorten -> Lantern.replace -> Lantern.inventory -> Lantern.formula
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.propagate
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.propagate -> Lantern.toggle
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.propagate -> Lantern.toggle -> Lantern.change
+Lantern.shorten -> Lantern.replace -> Lantern.checks
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.centers
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got3 -> Lantern.scan
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got3 -> Lantern.scan -> Lantern.step
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got3 -> Lantern.scan -> Lantern.step -> Lantern.append
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got3 -> Lantern.seed
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got3
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.cover3
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got3 -> Lantern.pass3_1
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got5
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.cover5
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got5 -> Lantern.pass5_1
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got7
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.cover7
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got7 -> Lantern.pass7_1
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got11
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.cover11
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got11 -> Lantern.pass11_1
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got11 -> Lantern.pass11_2
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got13
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.cover13
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got13 -> Lantern.pass13_1
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got13 -> Lantern.pass13_2
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got13 -> Lantern.pass13_3
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got17
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.cover17
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got17 -> Lantern.pass17_1
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got17 -> Lantern.pass17_2
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got17 -> Lantern.pass17_3
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got17 -> Lantern.pass17_4
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got17 -> Lantern.pass17_5
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got17 -> Lantern.pass17_6
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got17 -> Lantern.pass17_7
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got19
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.cover19
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got19 -> Lantern.pass19_1
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got19 -> Lantern.pass19_2
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got19 -> Lantern.pass19_3
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got19 -> Lantern.pass19_4
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got19 -> Lantern.pass19_5
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got19 -> Lantern.pass19_6
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got19 -> Lantern.pass19_7
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got19 -> Lantern.pass19_8
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got19 -> Lantern.pass19_9
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got19 -> Lantern.pass19_10
+Lantern.shorten -> Lantern.replace -> Lantern.pair -> Lantern.orbit -> Lantern.got19 -> Lantern.pass19_11
+Lantern.trivialize -> Lantern.balance
+Lantern.trivialize -> Lantern.balance -> Lantern.pair
+Lantern.trivialize -> Lantern.balance -> Lantern.pair -> Lantern.pair_total
+Lantern.trivialize -> Lantern.balance -> Lantern.inventory
+Lantern.trivialize -> Lantern.balance -> Lantern.inventory -> Lantern.collect
+Lantern.trivialize -> Lantern.balance -> Lantern.inventory -> Lantern.formula
+Lantern.trivialize -> Lantern.balance -> Lantern.pair -> Lantern.propagate
+Lantern.trivialize -> Lantern.balance -> Lantern.pair -> Lantern.propagate -> Lantern.toggle
+Lantern.trivialize -> Lantern.balance -> Lantern.pair -> Lantern.propagate -> Lantern.toggle -> Lantern.change
+Lantern.trivialize -> Lantern.balance -> Lantern.pair -> Lantern.orbit
+Lantern.trivialize -> Lantern.balance -> Lantern.pair -> Lantern.orbit -> Lantern.got3 -> Lantern.scan
+Lantern.trivialize -> Lantern.balance -> Lantern.pair -> Lantern.centers
+Lantern.trivialize -> Lantern.checks
+Lantern.every -> Lantern.orbit
+Lantern.every -> Lantern.centers
+Lantern.every -> Lantern.orbit -> Lantern.got3 -> Lantern.scan
+Lantern.every -> Lantern.orbit -> Lantern.got3 -> Lantern.scan -> Lantern.step
+Lantern.every -> Lantern.orbit -> Lantern.got3 -> Lantern.scan -> Lantern.step -> Lantern.append
+Lantern.every -> Lantern.orbit -> Lantern.got3 -> Lantern.seed
+Lantern.cube -> Lantern.orbit
+Lantern.cube -> Lantern.small
+Lantern.cube -> Lantern.orbit -> Lantern.got3 -> Lantern.scan
+Lantern.effect -> Lantern.change
+Lantern.effect -> Lantern.read
+Lantern.effect -> Lantern.read -> Lantern.bit
+Lantern.marked -> Lantern.orbit
+Lantern.marked -> Lantern.orbit -> Lantern.got3 -> Lantern.scan
+Lantern.marked -> Lantern.orbit -> Lantern.got3 -> Lantern.scan -> Lantern.step
+Proof term paths PASS: 91
+Local module replay PASS 14
+leanchecker --fresh LanternAudit
+replaying LanternAudit with --fresh
+Kernel replay PASS

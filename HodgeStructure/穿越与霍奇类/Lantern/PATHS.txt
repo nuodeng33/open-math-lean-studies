@@ -1,0 +1,120 @@
+import LanternTransfer
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Lantern."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Lantern.shorten ``Lantern.realize
+  proofChain env ``Lantern.shorten ``Lantern.layer_sum
+  proofChain env ``Lantern.shorten ``Lantern.layer_bit
+  proofChain env ``Lantern.shorten ``Lantern.bound
+  proofChain env ``Lantern.shorten ``Lantern.bit
+  proofChain env ``Lantern.shorten ``Lantern.small
+  proofChain env ``Lantern.shorten ``Lantern.replace
+  proofChain env ``Lantern.shorten ``Lantern.inventory
+  proofChain env ``Lantern.shorten ``Lantern.pair
+  proofChain env ``Lantern.shorten ``Lantern.pair_total
+  proofChain env ``Lantern.shorten ``Lantern.regular_pair
+  proofChain env ``Lantern.shorten ``Lantern.collect
+  proofChain env ``Lantern.shorten ``Lantern.formula
+  proofChain env ``Lantern.shorten ``Lantern.propagate
+  proofChain env ``Lantern.shorten ``Lantern.toggle
+  proofChain env ``Lantern.shorten ``Lantern.change
+  proofChain env ``Lantern.shorten ``Lantern.checks
+  proofChain env ``Lantern.shorten ``Lantern.centers
+  proofChain env ``Lantern.shorten ``Lantern.orbit
+  proofChain env ``Lantern.shorten ``Lantern.scan
+  proofChain env ``Lantern.shorten ``Lantern.step
+  proofChain env ``Lantern.shorten ``Lantern.append
+  proofChain env ``Lantern.shorten ``Lantern.seed
+  proofChain env ``Lantern.shorten ``Lantern.got3
+  proofChain env ``Lantern.shorten ``Lantern.cover3
+  proofChain env ``Lantern.shorten ``Lantern.pass3_1
+  proofChain env ``Lantern.shorten ``Lantern.got5
+  proofChain env ``Lantern.shorten ``Lantern.cover5
+  proofChain env ``Lantern.shorten ``Lantern.pass5_1
+  proofChain env ``Lantern.shorten ``Lantern.got7
+  proofChain env ``Lantern.shorten ``Lantern.cover7
+  proofChain env ``Lantern.shorten ``Lantern.pass7_1
+  proofChain env ``Lantern.shorten ``Lantern.got11
+  proofChain env ``Lantern.shorten ``Lantern.cover11
+  proofChain env ``Lantern.shorten ``Lantern.pass11_1
+  proofChain env ``Lantern.shorten ``Lantern.pass11_2
+  proofChain env ``Lantern.shorten ``Lantern.got13
+  proofChain env ``Lantern.shorten ``Lantern.cover13
+  proofChain env ``Lantern.shorten ``Lantern.pass13_1
+  proofChain env ``Lantern.shorten ``Lantern.pass13_2
+  proofChain env ``Lantern.shorten ``Lantern.pass13_3
+  proofChain env ``Lantern.shorten ``Lantern.got17
+  proofChain env ``Lantern.shorten ``Lantern.cover17
+  proofChain env ``Lantern.shorten ``Lantern.pass17_1
+  proofChain env ``Lantern.shorten ``Lantern.pass17_2
+  proofChain env ``Lantern.shorten ``Lantern.pass17_3
+  proofChain env ``Lantern.shorten ``Lantern.pass17_4
+  proofChain env ``Lantern.shorten ``Lantern.pass17_5
+  proofChain env ``Lantern.shorten ``Lantern.pass17_6
+  proofChain env ``Lantern.shorten ``Lantern.pass17_7
+  proofChain env ``Lantern.shorten ``Lantern.got19
+  proofChain env ``Lantern.shorten ``Lantern.cover19
+  proofChain env ``Lantern.shorten ``Lantern.pass19_1
+  proofChain env ``Lantern.shorten ``Lantern.pass19_2
+  proofChain env ``Lantern.shorten ``Lantern.pass19_3
+  proofChain env ``Lantern.shorten ``Lantern.pass19_4
+  proofChain env ``Lantern.shorten ``Lantern.pass19_5
+  proofChain env ``Lantern.shorten ``Lantern.pass19_6
+  proofChain env ``Lantern.shorten ``Lantern.pass19_7
+  proofChain env ``Lantern.shorten ``Lantern.pass19_8
+  proofChain env ``Lantern.shorten ``Lantern.pass19_9
+  proofChain env ``Lantern.shorten ``Lantern.pass19_10
+  proofChain env ``Lantern.shorten ``Lantern.pass19_11
+  proofChain env ``Lantern.trivialize ``Lantern.balance
+  proofChain env ``Lantern.trivialize ``Lantern.pair
+  proofChain env ``Lantern.trivialize ``Lantern.pair_total
+  proofChain env ``Lantern.trivialize ``Lantern.inventory
+  proofChain env ``Lantern.trivialize ``Lantern.collect
+  proofChain env ``Lantern.trivialize ``Lantern.formula
+  proofChain env ``Lantern.trivialize ``Lantern.propagate
+  proofChain env ``Lantern.trivialize ``Lantern.toggle
+  proofChain env ``Lantern.trivialize ``Lantern.change
+  proofChain env ``Lantern.trivialize ``Lantern.orbit
+  proofChain env ``Lantern.trivialize ``Lantern.scan
+  proofChain env ``Lantern.trivialize ``Lantern.centers
+  proofChain env ``Lantern.trivialize ``Lantern.checks
+  proofChain env ``Lantern.every ``Lantern.orbit
+  proofChain env ``Lantern.every ``Lantern.centers
+  proofChain env ``Lantern.every ``Lantern.scan
+  proofChain env ``Lantern.every ``Lantern.step
+  proofChain env ``Lantern.every ``Lantern.append
+  proofChain env ``Lantern.every ``Lantern.seed
+  proofChain env ``Lantern.cube ``Lantern.orbit
+  proofChain env ``Lantern.cube ``Lantern.small
+  proofChain env ``Lantern.cube ``Lantern.scan
+  proofChain env ``Lantern.effect ``Lantern.change
+  proofChain env ``Lantern.effect ``Lantern.read
+  proofChain env ``Lantern.effect ``Lantern.bit
+  proofChain env ``Lantern.marked ``Lantern.orbit
+  proofChain env ``Lantern.marked ``Lantern.scan
+  proofChain env ``Lantern.marked ``Lantern.step
