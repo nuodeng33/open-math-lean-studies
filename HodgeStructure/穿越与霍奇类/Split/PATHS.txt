@@ -1,0 +1,75 @@
+import SplitFinal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SignedBlocks."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SignedBlocks.restore ``SignedBlocks.centralMul
+  proofChain env ``SignedBlocks.restore ``SignedBlocks.halve
+  proofChain env ``SignedBlocks.centralMul ``SignedBlocks.halve
+  proofChain env ``SignedBlocks.twiceBracket ``SignedBlocks.twoStep
+  proofChain env ``SignedBlocks.twiceBracket ``SignedBlocks.short
+  proofChain env ``SignedBlocks.fromCrossing ``SignedBlocks.twiceBracket
+  proofChain env ``SignedBlocks.combine ``SignedBlocks.blockProduct
+  proofChain env ``SignedBlocks.compression ``SignedBlocks.fromCrossing
+  proofChain env ``SignedBlocks.compression ``SignedBlocks.combine
+  proofChain env ``SignedBlocks.restoreFamily ``SignedBlocks.restore
+  proofChain env ``SignedBlocks.restoreFamily ``SignedBlocks.compression
+  proofChain env ``SignedBlocks.restoreFamily ``SignedBlocks.linearity
+  proofChain env ``SignedBlocks.times ``SignedBlocks.halve
+  proofChain env ``SignedBlocks.wipe ``SignedBlocks.times
+  proofChain env ``SignedBlocks.wipe ``SignedBlocks.difference
+  proofChain env ``SignedBlocks.isolate ``SignedBlocks.wipe
+  proofChain env ``SignedBlocks.follow ``SignedBlocks.loopD
+  proofChain env ``SignedBlocks.follow ``SignedBlocks.linkMul
+  proofChain env ``SignedBlocks.reach ``SignedBlocks.select
+  proofChain env ``SignedBlocks.reach ``SignedBlocks.follow
+  proofChain env ``SignedBlocks.reach ``SignedBlocks.loopD
+  proofChain env ``SignedBlocks.full ``SignedBlocks.expand
+  proofChain env ``SignedBlocks.full ``SignedBlocks.reach
+  proofChain env ``SignedBlocks.full ``SignedBlocks.isolate
+  proofChain env ``SignedBlocks.full ``SignedBlocks.halve
+  proofChain env ``SignedBlocks.initial ``SignedBlocks.fromUnit
+  proofChain env ``SignedBlocks.initial ``SignedBlocks.compression
+  proofChain env ``SignedBlocks.initial ``SignedBlocks.halve
+  proofChain env ``SignedBlocks.recover ``SignedBlocks.restoreFamily
+  proofChain env ``SignedBlocks.recover ``SignedBlocks.initial
+  proofChain env ``SignedBlocks.recover ``SignedBlocks.full
+  proofChain env ``SignedBlocks.recover ``SignedBlocks.upDiag
+  proofChain env ``SignedBlocks.recover ``SignedBlocks.upEdge
+  proofChain env ``SignedBlocks.recover ``SignedBlocks.blockCenter
+  proofChain env ``SignedBlocks.recover ``SignedBlocks.invertibleDiag
+  proofChain env ``SignedBlocks.recover ``SignedBlocks.fromUnit
+  proofChain env ``SignedBlocks.recoverLine ``SignedBlocks.recover
+  proofChain env ``SignedBlocks.recoverLine ``SignedBlocks.oneLine
+  proofChain env ``SignedBlocks.recoverLine ``SignedBlocks.restore
+  proofChain env ``SignedBlocks.recoverLine ``SignedBlocks.twiceBracket
+  proofChain env ``SignedBlocks.recoverLine ``SignedBlocks.isolate
+  proofChain env ``SignedBlocks.recoverLine ``SignedBlocks.select
+  proofChain env ``SignedBlocks.recoverLine ``SignedBlocks.linkMul
+  proofChain env ``SignedBlocks.recoverLine ``SignedBlocks.linearity
+  proofChain env ``SignedBlocks.recoverLine ``SignedBlocks.combine
+  proofChain env ``SignedBlocks.recoverLine ``SignedBlocks.reach

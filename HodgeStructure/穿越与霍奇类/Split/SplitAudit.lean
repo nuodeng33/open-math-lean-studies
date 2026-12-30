@@ -1,0 +1,34 @@
+import SplitFinal
+
+#print axioms SignedBlocks.linearity
+#print axioms SignedBlocks.halve
+#print axioms SignedBlocks.centralMul
+#print axioms SignedBlocks.restore
+#print axioms SignedBlocks.twoStep
+#print axioms SignedBlocks.short
+#print axioms SignedBlocks.twiceBracket
+#print axioms SignedBlocks.fromCrossing
+#print axioms SignedBlocks.blockProduct
+#print axioms SignedBlocks.combine
+#print axioms SignedBlocks.compression
+#print axioms SignedBlocks.restoreFamily
+#print axioms SignedBlocks.blockCenter
+#print axioms SignedBlocks.invertibleDiag
+#print axioms SignedBlocks.times
+#print axioms SignedBlocks.difference
+#print axioms SignedBlocks.wipe
+#print axioms SignedBlocks.isolate
+#print axioms SignedBlocks.loopD
+#print axioms SignedBlocks.select
+#print axioms SignedBlocks.linkMul
+#print axioms SignedBlocks.follow
+#print axioms SignedBlocks.reach
+#print axioms SignedBlocks.expand
+#print axioms SignedBlocks.full
+#print axioms SignedBlocks.oneLine
+#print axioms SignedBlocks.fromUnit
+#print axioms SignedBlocks.initial
+#print axioms SignedBlocks.upDiag
+#print axioms SignedBlocks.upEdge
+#print axioms SignedBlocks.recover
+#print axioms SignedBlocks.recoverLine

@@ -1,0 +1,244 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+NineEdges d34393a9edf00b7b0441aabb6ed469252abf9e8fc8640b92635ec0acd2f04423
+NineCuts a8e14364185815314ba89f0879fa162c182e4811358b0fc73ddb2170fbf87566
+NineData 95904f93c5c9cb7be42b006ecd7a2e8c87e1bb0f654e0b2eb3841d3b880a38e3
+NineMinor 63f7a0b57eb752cbb886ee38d2300e44d8ecdbf379d89d0f4607b18ae0cfb100
+NineCompute 667f89cd9cbacae975d683bb80ae03ddad5a9833e5a223ddf45bfdf56838b90e
+NineLift 36bda102c3db47e333f015f506cd32a781838164692c6b5ba0231838ebab295c
+NineProbe 6a4c2ae0f72582ae6d6e6202fe13451570aba217fbac1ab2663c356761369c7a
+KSFullTwoDiff edb10ae4df9dad32acb4a25d6c599be9353207ab532e516d84537c48f553145f
+KSFullBlocks cb37650fc9a9a66fe60b4683653cefd2d75e7f9eadff2656aa7d0a3e354a25bf
+KSFullFiltered c90fa5416936d0e4680555ede1e2bf6212181ade3676dc77bbc85f80ff73fc0d
+KSFullIdempotents 0a85d76fa48fa0ec3d28228e87967e548f66c8029b3ddbf5ab2b8cf00ed8e4c1
+KSFullComposition 07fe2a9ac62e8a9c9a65392cbf21005ab56e86f9cef097a782bf766558990f46
+KSFullCorrect b772fd8966c5eb8c56c49ebf77d9dc03369597a67aba20580e985258e25eca1b
+KSFullFiniteMC 9794663a473e8bc60b40093b9f99f06244278bc2ff16000cb8dd22ddcd35517c
+KSFullGridSigns dd045c0dac5f52837f47c857d99e6964dda111ca7e2f18a8163983f20f9617df
+KSFullGridProducts c196c788ffe43b021a28c96261d3ee0b2f0c9e3c8b03679379d2ccfac1df1b6e
+KSFullIntegrate 8019df8fedeb6294de3b11eacaa0025eb9e8acc40080a490284f1997d5753d60
+KSFullGreen 9de58df743ce11d94b6846007f19a76819b745924a2fe4850f56efbb46e871ed
+KSFullLabels 510f46b6e76adf86a2a7de1aa4de5696f418fd38d1b4ed7b975fd803088c1fc5
+KSFullStrict 745ba1926efb2013a28c6d6afe1d26f2f8559997c04d27025ff5397722dc68b0
+KSFullBranches 863d461dbe2043c322e25f0e7f5352ae34c676634cf84668942d8306857c6ca7
+KSFullTower 74963e215315a31692fce168b19bef0ce753380e52ce4c5318f9b1aff0b1f1c9
+KSFullMultiplicity 8cc65091e488058a7c43d4d271d5ec6e885b0eba049a8e9bd707b2f012d3eeb9
+KSFullEuler b3e0e24597ade45adef683974f17e359107155fbc282bd32cb220a376d6d435b
+KSFullRank fbcf075ab8a04af857937dba774f54a0866dd25b507c1eb447e3b954b8326f2e
+KSFullTowerAudit a9023c104cbc77e3dfddac128c3a7c814434f527928dda037091147a0790ee8b
+'NineTable.grading' depends on axioms: [propext]
+'NineTable.connect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.weakCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.zeroCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.netFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.strictCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.posL' depends on axioms: [propext]
+'NineTable.posR' depends on axioms: [propext]
+'NineTable.balance' depends on axioms: [propext]
+'NineTable.allCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.row0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.row1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.row2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.row3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.row4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.row5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.row6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.row7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.allGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.normBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.signCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.strictFromMinors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.quadraticReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.notZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.signedDiamond' depends on axioms: [propext, Quot.sound]
+'NineTable.massTotal' depends on axioms: [propext, Classical.choice]
+'NineTable.probeTotal' depends on axioms: [propext, Classical.choice]
+'NineTable.unitMass' depends on axioms: [propext, Classical.choice]
+'NineTable.unitProbe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineTable.unscaledRank' depends on axioms: [propext, Classical.choice]
+'KSTower.Pair.pick' depends on axioms: [propext]
+'KSTower.Pair.changedClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Pair.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Pair.curvatureType' depends on axioms: [propext]
+'KSTower.Pair.bianchi' depends on axioms: [propext]
+'KSTower.Pair.curvaturePreimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Pair.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.atMap' depends on axioms: [propext, Quot.sound]
+'KSTower.evenMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.oddMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Pair.block_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Pair.block_δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.pureLayer' depends on axioms: [Quot.sound]
+'KSTower.layer_exact' depends on axioms: [propext, Quot.sound]
+'KSTower.layer_mem' depends on axioms: [propext, Quot.sound]
+'KSTower.map_layer' depends on axioms: [propext, Quot.sound]
+'KSTower.weight.ord' does not depend on any axioms
+'KSTower.weight.mapBy' depends on axioms: [propext, Quot.sound]
+'KSTower.weight.add' does not depend on any axioms
+'KSTower.order.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.order.add' does not depend on any axioms
+'KSTower.order.sub' depends on axioms: [propext]
+'KSTower.order.mapBy' depends on axioms: [propext, Quot.sound]
+'KSTower.order.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.order.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Corners.atCut' depends on axioms: [propext, Quot.sound]
+'KSTower.Corners.always' depends on axioms: [propext, Quot.sound]
+'KSTower.Corners.left' depends on axioms: [propext, Quot.sound]
+'KSTower.Corners.right' depends on axioms: [propext, Quot.sound]
+'KSTower.Corners.orderCut' depends on axioms: [propext, Quot.sound]
+'KSTower.Corners.weightCut' depends on axioms: [propext, Quot.sound]
+'KSTower.Corners.cutZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Corners.cut_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Corners.cut_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Corners.cut_dd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Corners.plus' depends on axioms: [propext, Quot.sound]
+'KSTower.Corners.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Corners.offDiagonal' depends on axioms: [propext, Quot.sound]
+'KSTower.Corners.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Corners.actualProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Corners.actualComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Corners.take_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Corners.take_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Corners.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Corners.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Pair.chooseJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Pair.bianchiOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Pair.correctOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Pair.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Pair.jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Pair.finiteMC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Pair.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.signedArrows' depends on axioms: [propext]
+'KSGrid.signedSupport' depends on axioms: [propext, Quot.sound]
+'KSGrid.layerStep' depends on axioms: [propext, Quot.sound]
+'KSGrid.heightBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.levelsBound' depends on axioms: [propext]
+'KSGrid.leftCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.rightCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.entryL' depends on axioms: [propext, Quot.sound]
+'KSGrid.entryR' depends on axioms: [propext, Quot.sound]
+'KSGrid.tableWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.laneProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.turnProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.crossProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.primary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTower.Green.primitiveD' depends on axioms: [propext]
+'KSTower.Green.primitiveDelta' depends on axioms: [propext]
+'KSGrid.constantRoot' depends on axioms: [propext, Quot.sound]
+'KSGrid.onto' depends on axioms: [propext, Quot.sound]
+'KSGrid.cardPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.countParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.branchCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.bitMono' depends on axioms: [propext]
+'KSGrid.descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.weightedStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.raises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.step_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.originalArrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.Pieces.passComponent' depends on axioms: [propext, Quot.sound]
+'KSGrid.Pieces.classChange' depends on axioms: [propext, Quot.sound]
+'KSGrid.Pieces.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.Pieces.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.Pieces.liftArrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.indices' depends on axioms: [propext, Classical.choice]
+'KSGrid.geometryCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.geometryTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.euler0' depends on axioms: [propext, Classical.choice]
+'KSGrid.euler1' depends on axioms: [propext, Classical.choice]
+'KSGrid.euler2' depends on axioms: [propext, Classical.choice]
+'KSGrid.euler3' depends on axioms: [propext, Classical.choice]
+'KSGrid.euler4' depends on axioms: [propext, Classical.choice]
+'KSGrid.euler5' depends on axioms: [propext, Classical.choice]
+'KSGrid.euler6' depends on axioms: [propext, Classical.choice]
+'KSGrid.euler7' depends on axioms: [propext, Classical.choice]
+'KSGrid.checkedEuler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.multiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.allRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.labelCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.actualTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGrid.finiteLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 145 declarations
+Clean build PASS (local files)
+Inspector 7ca113605f96cc19b571130d9965ef9c3e9d43831182c7e142ad101ef888498c
+KSGrid.finiteLift -> KSGrid.realize
+KSGrid.finiteLift -> KSGrid.realize -> KSTower.Green.primitiveD
+KSGrid.finiteLift -> KSGrid.realize -> KSTower.Green.primitiveDelta
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSGrid.primary
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSGrid.primary -> KSGrid.obstruction
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSGrid.primary -> KSGrid.obstruction -> KSGrid.laneProducts
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSGrid.primary -> KSGrid.obstruction -> KSGrid.crossProducts
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSGrid.primary -> KSGrid.obstruction -> KSGrid.leftCancellation
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSGrid.primary -> KSGrid.obstruction -> KSGrid.rightCancellation
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.raises
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.Pieces.liftArrows -> KSGrid.originalArrows
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSGrid.tableWeight
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.Pieces.liftArrows -> KSGrid.originalArrows -> KSGrid.signedArrows
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSGrid.tableWeight -> KSGrid.layerStep -> KSGrid.signedSupport
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.raises -> NineTable.grading
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.Pieces.liftArrows
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.Pieces.nonzero
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.Pieces.nonzero -> KSGrid.Pieces.classChange
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.Pieces.nonzero -> KSGrid.Pieces.passComponent
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.Pieces.strict
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.Pieces.strict -> KSGrid.weightedStrict
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.Pieces.strict -> KSGrid.weightedStrict -> KSGrid.nonconstant
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.Pieces.strict -> KSGrid.weightedStrict -> KSGrid.nonconstant -> KSGrid.onto
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.Pieces.strict -> KSGrid.weightedStrict -> KSGrid.descends -> KSGrid.tally -> KSGrid.uniform
+KSGrid.finiteLift -> KSGrid.actualTotal
+KSGrid.finiteLift -> KSGrid.actualTotal -> KSGrid.denominator
+KSGrid.finiteLift -> KSGrid.actualTotal -> KSGrid.denominator -> KSGrid.geometryCounts
+KSGrid.finiteLift -> KSGrid.actualTotal -> KSGrid.denominator -> KSGrid.geometryCounts -> KSGrid.indices
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.Pieces.strict -> KSGrid.weightedStrict -> NineTable.strictFromMinors
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.Pieces.strict -> KSGrid.weightedStrict -> NineTable.strictFromMinors -> NineTable.readings
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.Pieces.strict -> KSGrid.weightedStrict -> NineTable.strictFromMinors -> NineTable.allCuts -> NineTable.posL
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.Pieces.strict -> KSGrid.weightedStrict -> NineTable.strictFromMinors -> NineTable.allCuts -> NineTable.posR
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.Pieces.strict -> KSGrid.weightedStrict -> NineTable.strictFromMinors -> NineTable.allCuts -> NineTable.balance
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSTower.Pair.finiteMC
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSTower.Pair.finiteMC -> KSTower.Pair.chooseJoint
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSTower.Pair.finiteMC -> KSTower.Pair.chooseJoint -> KSTower.Pair.normalized
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSTower.Pair.finiteMC -> KSTower.Pair.chooseJoint -> KSTower.Pair.normalized -> KSTower.Pair.changedClass
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSTower.Pair.finiteMC -> KSTower.Pair.jet
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSTower.Pair.finiteMC -> KSTower.Pair.jet -> KSTower.Pair.improve
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSTower.Pair.finiteMC -> KSTower.Pair.jet -> KSTower.Pair.curvaturePreimage
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSTower.Pair.finiteMC -> KSTower.Pair.jet -> KSTower.Pair.improve -> KSTower.Pair.correctOne
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSTower.Pair.finiteMC -> KSTower.Pair.jet -> KSTower.Pair.improve -> KSTower.Pair.bianchiOrder
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSTower.Pair.finiteMC -> KSTower.Pair.jet -> KSTower.Pair.improve -> KSTower.Pair.bianchiOrder -> KSTower.Pair.bianchi
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSTower.Corners.flat
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSTower.Corners.flat -> KSTower.Corners.actualProduct
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSTower.Corners.actualComponent
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSTower.Corners.flat -> KSTower.Corners.actualProduct -> KSTower.Corners.offDiagonal
+KSGrid.finiteLift -> KSGrid.realize -> KSGrid.integrate -> KSTower.Pair.finiteMC -> KSTower.Pair.chooseJoint -> KSTower.Corners.cut_dd
+KSGrid.allRanks -> NineTable.unscaledRank
+KSGrid.allRanks -> KSGrid.geometryCounts
+KSGrid.allRanks -> KSGrid.multiplicities
+KSGrid.allRanks -> KSGrid.multiplicities -> KSGrid.checkedEuler
+KSGrid.allRanks -> KSGrid.multiplicities -> KSGrid.checkedEuler -> KSGrid.euler0
+KSGrid.allRanks -> KSGrid.multiplicities -> KSGrid.checkedEuler -> KSGrid.euler1
+KSGrid.allRanks -> KSGrid.multiplicities -> KSGrid.checkedEuler -> KSGrid.euler2
+KSGrid.allRanks -> KSGrid.multiplicities -> KSGrid.checkedEuler -> KSGrid.euler3
+KSGrid.allRanks -> KSGrid.multiplicities -> KSGrid.checkedEuler -> KSGrid.euler4
+KSGrid.allRanks -> KSGrid.multiplicities -> KSGrid.checkedEuler -> KSGrid.euler5
+KSGrid.allRanks -> KSGrid.multiplicities -> KSGrid.checkedEuler -> KSGrid.euler6
+KSGrid.allRanks -> KSGrid.multiplicities -> KSGrid.checkedEuler -> KSGrid.euler7
+Proof term paths PASS: 61
+Local import closure PASS: 26 modules
+leanchecker --fresh KSFullTowerAudit
+replaying KSFullTowerAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3708

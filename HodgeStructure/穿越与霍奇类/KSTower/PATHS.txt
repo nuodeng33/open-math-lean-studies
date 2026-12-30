@@ -1,0 +1,90 @@
+import KSFullRank
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSTower.","KSGrid.","NineTable."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSGrid.finiteLift ``KSGrid.realize
+  proofChain env ``KSGrid.finiteLift ``KSTower.Green.primitiveD
+  proofChain env ``KSGrid.finiteLift ``KSTower.Green.primitiveDelta
+  proofChain env ``KSGrid.finiteLift ``KSGrid.integrate
+  proofChain env ``KSGrid.finiteLift ``KSGrid.primary
+  proofChain env ``KSGrid.finiteLift ``KSGrid.obstruction
+  proofChain env ``KSGrid.finiteLift ``KSGrid.laneProducts
+  proofChain env ``KSGrid.finiteLift ``KSGrid.crossProducts
+  proofChain env ``KSGrid.finiteLift ``KSGrid.leftCancellation
+  proofChain env ``KSGrid.finiteLift ``KSGrid.rightCancellation
+  proofChain env ``KSGrid.finiteLift ``KSGrid.raises
+  proofChain env ``KSGrid.finiteLift ``KSGrid.originalArrows
+  proofChain env ``KSGrid.finiteLift ``KSGrid.tableWeight
+  proofChain env ``KSGrid.finiteLift ``KSGrid.signedArrows
+  proofChain env ``KSGrid.finiteLift ``KSGrid.signedSupport
+  proofChain env ``KSGrid.finiteLift ``NineTable.grading
+  proofChain env ``KSGrid.finiteLift ``KSGrid.Pieces.liftArrows
+  proofChain env ``KSGrid.finiteLift ``KSGrid.Pieces.nonzero
+  proofChain env ``KSGrid.finiteLift ``KSGrid.Pieces.classChange
+  proofChain env ``KSGrid.finiteLift ``KSGrid.Pieces.passComponent
+  proofChain env ``KSGrid.finiteLift ``KSGrid.Pieces.strict
+  proofChain env ``KSGrid.finiteLift ``KSGrid.weightedStrict
+  proofChain env ``KSGrid.finiteLift ``KSGrid.nonconstant
+  proofChain env ``KSGrid.finiteLift ``KSGrid.onto
+  proofChain env ``KSGrid.finiteLift ``KSGrid.uniform
+  proofChain env ``KSGrid.finiteLift ``KSGrid.actualTotal
+  proofChain env ``KSGrid.finiteLift ``KSGrid.denominator
+  proofChain env ``KSGrid.finiteLift ``KSGrid.geometryCounts
+  proofChain env ``KSGrid.finiteLift ``KSGrid.indices
+  proofChain env ``KSGrid.finiteLift ``NineTable.strictFromMinors
+  proofChain env ``KSGrid.finiteLift ``NineTable.readings
+  proofChain env ``KSGrid.finiteLift ``NineTable.posL
+  proofChain env ``KSGrid.finiteLift ``NineTable.posR
+  proofChain env ``KSGrid.finiteLift ``NineTable.balance
+  proofChain env ``KSGrid.finiteLift ``KSTower.Pair.finiteMC
+  proofChain env ``KSGrid.finiteLift ``KSTower.Pair.chooseJoint
+  proofChain env ``KSGrid.finiteLift ``KSTower.Pair.normalized
+  proofChain env ``KSGrid.finiteLift ``KSTower.Pair.changedClass
+  proofChain env ``KSGrid.finiteLift ``KSTower.Pair.jet
+  proofChain env ``KSGrid.finiteLift ``KSTower.Pair.improve
+  proofChain env ``KSGrid.finiteLift ``KSTower.Pair.curvaturePreimage
+  proofChain env ``KSGrid.finiteLift ``KSTower.Pair.correctOne
+  proofChain env ``KSGrid.finiteLift ``KSTower.Pair.bianchiOrder
+  proofChain env ``KSGrid.finiteLift ``KSTower.Pair.bianchi
+  proofChain env ``KSGrid.finiteLift ``KSTower.Corners.flat
+  proofChain env ``KSGrid.finiteLift ``KSTower.Corners.actualProduct
+  proofChain env ``KSGrid.finiteLift ``KSTower.Corners.actualComponent
+  proofChain env ``KSGrid.finiteLift ``KSTower.Corners.offDiagonal
+  proofChain env ``KSGrid.finiteLift ``KSTower.Corners.cut_dd
+  proofChain env ``KSGrid.allRanks ``NineTable.unscaledRank
+  proofChain env ``KSGrid.allRanks ``KSGrid.geometryCounts
+  proofChain env ``KSGrid.allRanks ``KSGrid.multiplicities
+  proofChain env ``KSGrid.allRanks ``KSGrid.checkedEuler
+  proofChain env ``KSGrid.allRanks ``KSGrid.euler0
+  proofChain env ``KSGrid.allRanks ``KSGrid.euler1
+  proofChain env ``KSGrid.allRanks ``KSGrid.euler2
+  proofChain env ``KSGrid.allRanks ``KSGrid.euler3
+  proofChain env ``KSGrid.allRanks ``KSGrid.euler4
+  proofChain env ``KSGrid.allRanks ``KSGrid.euler5
+  proofChain env ``KSGrid.allRanks ``KSGrid.euler6
+  proofChain env ``KSGrid.allRanks ``KSGrid.euler7

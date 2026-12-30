@@ -1,0 +1,122 @@
+import ScopeExact
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SignedBlocks."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SignedBlocks.minimize ``SignedBlocks.eigen
+  proofChain env ``SignedBlocks.minimize ``SignedBlocks.halve
+  proofChain env ``SignedBlocks.direction ``SignedBlocks.eigen
+  proofChain env ``SignedBlocks.scalarCorner ``SignedBlocks.direction
+  proofChain env ``SignedBlocks.scalarCorner ``SignedBlocks.corner
+  proofChain env ``SignedBlocks.equalTest ``SignedBlocks.scalarCorner
+  proofChain env ``SignedBlocks.equalTest ``SignedBlocks.symmetricEval
+  proofChain env ``SignedBlocks.unitRay ``SignedBlocks.sqpos
+  proofChain env ``SignedBlocks.singleRange ``SignedBlocks.unitRay
+  proofChain env ``SignedBlocks.singleRange ``SignedBlocks.equalTest
+  proofChain env ``SignedBlocks.singleRange ``SignedBlocks.unitNotZero
+  proofChain env ``SignedBlocks.findRay ``SignedBlocks.minimum
+  proofChain env ``SignedBlocks.findRay ``SignedBlocks.minimize
+  proofChain env ``SignedBlocks.findRay ``SignedBlocks.singleRange
+  proofChain env ``SignedBlocks.findRay ``SignedBlocks.unitRay
+  proofChain env ``SignedBlocks.findRay ``SignedBlocks.symmetricEval
+  proofChain env ``SignedBlocks.testPair ``SignedBlocks.symmetricEval
+  proofChain env ``SignedBlocks.generated ``SignedBlocks.invisible
+  proofChain env ``SignedBlocks.generated ``SignedBlocks.testPair
+  proofChain env ``SignedBlocks.independentRays ``SignedBlocks.generated
+  proofChain env ``SignedBlocks.independentRays ``SignedBlocks.findRay
+  proofChain env ``SignedBlocks.independentRays ``SignedBlocks.allPairs
+  proofChain env ``SignedBlocks.coversTest ``SignedBlocks.rayEval
+  proofChain env ``SignedBlocks.complete ``SignedBlocks.matrixPair
+  proofChain env ``SignedBlocks.complete ``SignedBlocks.independentRays
+  proofChain env ``SignedBlocks.complete ``SignedBlocks.expand
+  proofChain env ``SignedBlocks.complete ``SignedBlocks.halve
+  proofChain env ``SignedBlocks.criterion ``SignedBlocks.complete
+  proofChain env ``SignedBlocks.criterion ``SignedBlocks.coversTest
+  proofChain env ``SignedBlocks.hiddenPair ``SignedBlocks.unitRay
+  proofChain env ``SignedBlocks.bad ``SignedBlocks.estimate
+  proofChain env ``SignedBlocks.bad ``SignedBlocks.rayEval
+  proofChain env ``SignedBlocks.lowTells ``SignedBlocks.hiddenPair
+  proofChain env ``SignedBlocks.lowTells ``SignedBlocks.bad
+  proofChain env ``SignedBlocks.strictIff ``SignedBlocks.criterion
+  proofChain env ``SignedBlocks.strictIff ``SignedBlocks.lowTells
+  proofChain env ``SignedBlocks.strictIff ``SignedBlocks.canExact
+  proofChain env ``SignedBlocks.threshold ``SignedBlocks.strictIff
+  proofChain env ``SignedBlocks.threshold ``SignedBlocks.midpoint
+  proofChain env ``SignedBlocks.threshold ``SignedBlocks.canExact
+  proofChain env ``SignedBlocks.visUnit ``SignedBlocks.unital
+  proofChain env ``SignedBlocks.visJordan ``SignedBlocks.automatic
+  proofChain env ``SignedBlocks.recoverTest ``SignedBlocks.criterion
+  proofChain env ``SignedBlocks.recoverTest ``SignedBlocks.visJordan
+  proofChain env ``SignedBlocks.recoverTest ``SignedBlocks.visUnit
+  proofChain env ``SignedBlocks.recoverTest ``SignedBlocks.visAdj
+  proofChain env ``SignedBlocks.recoverTest ``SignedBlocks.output
+  proofChain env ``SignedBlocks.price ``SignedBlocks.threshold
+  proofChain env ``SignedBlocks.price ``SignedBlocks.criterion
+  proofChain env ``SignedBlocks.price ``SignedBlocks.visJordan
+  proofChain env ``SignedBlocks.fixedTwo ``SignedBlocks.hiddenPair
+  proofChain env ``SignedBlocks.fixedTwo ``SignedBlocks.bad
+  proofChain env ``SignedBlocks.fixedTwo ``SignedBlocks.recoverTest
+  proofChain env ``SignedBlocks.fixedTwo ``SignedBlocks.reverseBracket
+  proofChain env ``SignedBlocks.fixedTwo ``SignedBlocks.twiceBracket
+  proofChain env ``SignedBlocks.fixedTwo ``SignedBlocks.splice
+  proofChain env ``SignedBlocks.correct ``SignedBlocks.readD
+  proofChain env ``SignedBlocks.cheapPlane ``SignedBlocks.cheapEval
+  proofChain env ``SignedBlocks.cheapPlane ``SignedBlocks.correct
+  proofChain env ``SignedBlocks.cheapPlane ``SignedBlocks.bounded
+  proofChain env ``SignedBlocks.reallyStrict ``SignedBlocks.cheapPlane
+  proofChain env ``SignedBlocks.witness ``SignedBlocks.lowTells
+  proofChain env ``SignedBlocks.witness ``SignedBlocks.reallyStrict
+  proofChain env ``SignedBlocks.witness ``SignedBlocks.criterion
+  proofChain env ``SignedBlocks.witness ``SignedBlocks.misses
+  proofChain env ``SignedBlocks.witness ``SignedBlocks.unitPlane
+  proofChain env ``SignedBlocks.diagonalBound ``SignedBlocks.estimate
+  proofChain env ``SignedBlocks.diagonalBound ``SignedBlocks.unitDiag
+  proofChain env ``SignedBlocks.planeLower ``SignedBlocks.unitDiag
+  proofChain env ``SignedBlocks.planeLower ``SignedBlocks.diagonalBound
+  proofChain env ``SignedBlocks.planeSharp ``SignedBlocks.cheapPlane
+  proofChain env ``SignedBlocks.planeSharp ``SignedBlocks.planeLower
+  proofChain env ``SignedBlocks.globalLaw ``SignedBlocks.criterion
+  proofChain env ``SignedBlocks.globalLaw ``SignedBlocks.strictIff
+  proofChain env ``SignedBlocks.globalLaw ``SignedBlocks.threshold
+  proofChain env ``SignedBlocks.globalLaw ``SignedBlocks.hiddenPair
+  proofChain env ``SignedBlocks.globalLaw ``SignedBlocks.bad
+  proofChain env ``SignedBlocks.globalLaw ``SignedBlocks.minimize
+  proofChain env ``SignedBlocks.globalLaw ``SignedBlocks.minimum
+  proofChain env ``SignedBlocks.globalLaw ``SignedBlocks.generated
+  proofChain env ``SignedBlocks.globalLaw ``SignedBlocks.findRay
+  proofChain env ``SignedBlocks.globalLaw ``SignedBlocks.testPair
+  proofChain env ``SignedBlocks.globalLaw ``SignedBlocks.allPairs
+  proofChain env ``SignedBlocks.globalLaw ``SignedBlocks.singleRange
+  proofChain env ``SignedBlocks.globalLaw ``SignedBlocks.equalTest
+  proofChain env ``SignedBlocks.globalLaw ``SignedBlocks.splice
+  proofChain env ``SignedBlocks.globalLaw ``SignedBlocks.crossId
+  proofChain env ``SignedBlocks.sharpContrast ``SignedBlocks.witness
+  proofChain env ``SignedBlocks.sharpContrast ``SignedBlocks.planeSharp
+  proofChain env ``SignedBlocks.sharpContrast ``SignedBlocks.planeLower
+  proofChain env ``SignedBlocks.sharpContrast ``SignedBlocks.bounded
+  proofChain env ``SignedBlocks.sharpContrast ``SignedBlocks.cheapEval
+  proofChain env ``SignedBlocks.sharpContrast ``SignedBlocks.criterion

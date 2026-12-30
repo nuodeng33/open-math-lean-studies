@@ -1,0 +1,105 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SplitSandwich b1051926472d75fad173f4fc5e4ce9a2cd1b4f8dbddba8a771c514778c7e8d6d
+SplitLift 63fe8baa3ec97af6053edbe4546bdf979dc843bf2af160e9f1da4de8cc481cd8
+SplitMask 744b30fd1218a29ac03301f3aefc528a4f481af682c251ac2e7a965c51e39a05
+SplitDiagonal 1087ca239764747fef683593681f4f681a20da6a48d807fc084ef2260830eff0
+SplitUnits f9f132071056117419b32728e8293e75fc68227cc9fd4e35da752fdada91e899
+SplitRank f2980033189a9d6f2ce6aa80df54b58570bf1bd2e516b676ac8ab7441ecb1c80
+SplitPool a5dc7ee32f803def62a3899b64d7c7817590c599eb18d3e2ae45d2dfd83524e8
+SplitFinal 2734957c5f5f54147ac90f12814492434fd91a18f8374e9e66f54d75f3a1ff9b
+PressReverse 506b9d0a32d15a382df10ef1819afd6ed6af2a713f93297e2827a7eb12dfce9f
+PressRecover aa4c5787037cfdda41e13cb0d20efa2e12921b80bf561ee6f9d7558ec4c4ea56
+PressFinal 5ff995797adaeab15291d9d6355953bf41cca05de96a8beaa01ecca407743b0c
+PressRay 5b051e981db6591bbdc5815b60c48f0e249d8ef47f2838d10d183cfc49783de9
+PressOrbit 18311eb294eab1cda057d66a903f159b90201ad24681eb81768265e52ff6a41f
+PressCore 91613970ec27d3f3626643f5db050a293fdaee308332c96cc67fa65bcd59787a
+PressAudit ff3332ec11a229eb1e19aae9ddb7600c7c786c6cc67fecb08d853dc5c3254c44
+'SignedBlocks.reverseBracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.compressPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.liftTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.includeTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.automatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.seeAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.giveAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.giveLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.braceSelf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.crossId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.extendRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.onward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.characterize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.allPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.allRays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.monotoneOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.centralTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.symmetricImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedBlocks.linearImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 26 declarations
+Clean build PASS (local files)
+Inspector 7c4c7bf5ceafbdc7a829f818844beeba6d9b65a00eddd929433ccfba5c9ce7f5
+SignedBlocks.compressPair -> SignedBlocks.reverseBracket
+SignedBlocks.liftTest -> SignedBlocks.twiceBracket
+SignedBlocks.includeTests -> SignedBlocks.unital
+SignedBlocks.includeTests -> SignedBlocks.raw
+SignedBlocks.automatic -> SignedBlocks.compressPair
+SignedBlocks.output -> SignedBlocks.liftTest
+SignedBlocks.seeAll -> SignedBlocks.full
+SignedBlocks.seeAll -> SignedBlocks.automatic
+SignedBlocks.seeAll -> SignedBlocks.includeTests
+SignedBlocks.seeAll -> SignedBlocks.upDiag
+SignedBlocks.seeAll -> SignedBlocks.upEdge
+SignedBlocks.seeAll -> SignedBlocks.unital
+SignedBlocks.giveAll -> SignedBlocks.output
+SignedBlocks.giveAll -> SignedBlocks.seeAll
+SignedBlocks.giveLine -> SignedBlocks.giveAll
+SignedBlocks.giveLine -> SignedBlocks.oneLine
+SignedBlocks.giveLine -> SignedBlocks.giveAll -> SignedBlocks.seeAll -> SignedBlocks.automatic -> SignedBlocks.compressPair -> SignedBlocks.reverseBracket
+SignedBlocks.giveLine -> SignedBlocks.giveAll -> SignedBlocks.output -> SignedBlocks.liftTest -> SignedBlocks.twiceBracket
+SignedBlocks.giveLine -> SignedBlocks.giveAll -> SignedBlocks.seeAll -> SignedBlocks.full -> SignedBlocks.isolate
+SignedBlocks.giveLine -> SignedBlocks.giveAll -> SignedBlocks.seeAll -> SignedBlocks.full -> SignedBlocks.reach -> SignedBlocks.follow
+SignedBlocks.giveLine -> SignedBlocks.giveAll -> SignedBlocks.seeAll -> SignedBlocks.full -> SignedBlocks.reach -> SignedBlocks.select
+SignedBlocks.splice -> SignedBlocks.crossId
+SignedBlocks.extendRay -> SignedBlocks.splice
+SignedBlocks.extendRay -> SignedBlocks.braceSelf
+SignedBlocks.extendRay -> SignedBlocks.first
+SignedBlocks.extendRay -> SignedBlocks.intertwine
+SignedBlocks.onward -> SignedBlocks.extendRay
+SignedBlocks.onward -> SignedBlocks.braceSelf
+SignedBlocks.characterize -> SignedBlocks.inward
+SignedBlocks.characterize -> SignedBlocks.onward
+SignedBlocks.allPairs -> SignedBlocks.splice
+SignedBlocks.allPairs -> SignedBlocks.braceSelf
+SignedBlocks.allPairs -> SignedBlocks.onward
+SignedBlocks.allRays -> SignedBlocks.allPairs
+SignedBlocks.allRays -> SignedBlocks.halve
+SignedBlocks.centralTest -> SignedBlocks.automatic
+SignedBlocks.centralTest -> SignedBlocks.automatic -> SignedBlocks.compressPair -> SignedBlocks.reverseBracket
+SignedBlocks.centralTest -> SignedBlocks.characterize
+SignedBlocks.centralTest -> SignedBlocks.characterize -> SignedBlocks.inward
+SignedBlocks.centralTest -> SignedBlocks.characterize -> SignedBlocks.onward
+SignedBlocks.symmetricImage -> SignedBlocks.output
+SignedBlocks.symmetricImage -> SignedBlocks.allPairs
+SignedBlocks.symmetricImage -> SignedBlocks.automatic
+SignedBlocks.symmetricImage -> SignedBlocks.monotoneOrbit
+SignedBlocks.linearImage -> SignedBlocks.output
+SignedBlocks.linearImage -> SignedBlocks.allRays
+SignedBlocks.linearImage -> SignedBlocks.automatic
+SignedBlocks.linearImage -> SignedBlocks.monotoneOrbit
+SignedBlocks.linearImage -> SignedBlocks.includeTests
+SignedBlocks.linearImage -> SignedBlocks.allRays -> SignedBlocks.allPairs -> SignedBlocks.onward -> SignedBlocks.extendRay -> SignedBlocks.first
+SignedBlocks.linearImage -> SignedBlocks.allRays -> SignedBlocks.allPairs -> SignedBlocks.onward -> SignedBlocks.extendRay
+SignedBlocks.linearImage -> SignedBlocks.allRays -> SignedBlocks.allPairs -> SignedBlocks.splice -> SignedBlocks.crossId
+SignedBlocks.linearImage -> SignedBlocks.automatic -> SignedBlocks.compressPair -> SignedBlocks.reverseBracket
+SignedBlocks.linearImage -> SignedBlocks.output -> SignedBlocks.liftTest -> SignedBlocks.twiceBracket
+Proof term paths PASS: 54
+leanchecker --fresh PressAudit
+replaying PressAudit with --fresh
+Kernel replay PASS
