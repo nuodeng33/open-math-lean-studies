@@ -1,0 +1,47 @@
+import OnlyOrbitJoint
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["OnlyOrbit."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``OnlyOrbit.necessary ``OnlyOrbit.succeeds
+  proofChain env ``OnlyOrbit.necessary ``OnlyOrbit.divisors
+  proofChain env ``OnlyOrbit.necessary ``OnlyOrbit.detected
+  proofChain env ``OnlyOrbit.necessary ``OnlyOrbit.blocked
+  proofChain env ``OnlyOrbit.necessary ``OnlyOrbit.mark
+  proofChain env ``OnlyOrbit.necessary ``OnlyOrbit.unique
+  proofChain env ``OnlyOrbit.necessary ``OnlyOrbit.tables
+  proofChain env ``OnlyOrbit.necessary ``OnlyOrbit.check1
+  proofChain env ``OnlyOrbit.necessary ``OnlyOrbit.check2
+  proofChain env ``OnlyOrbit.necessary ``OnlyOrbit.check3
+  proofChain env ``OnlyOrbit.necessary ``OnlyOrbit.check4
+  proofChain env ``OnlyOrbit.succeeds ``OnlyOrbit.detected
+  proofChain env ``OnlyOrbit.succeeds ``OnlyOrbit.blocked
+  proofChain env ``OnlyOrbit.succeeds ``OnlyOrbit.mark
+  proofChain env ``OnlyOrbit.succeeds ``OnlyOrbit.unique
+  proofChain env ``OnlyOrbit.succeeds ``OnlyOrbit.unit_mem
+  proofChain env ``OnlyOrbit.mark ``OnlyOrbit.unique
+  proofChain env ``OnlyOrbit.mark ``OnlyOrbit.tables

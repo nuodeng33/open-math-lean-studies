@@ -1,0 +1,47 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+OnlyOrbitGrid 328b61a984a660a16748dcebf1a02f65261d3188173f9b54a7aa8b477d9f81f8
+OnlyOrbitUnique a7eb1bd21803f6dcd3eb773249cb1e6fe7e3bcf6cbabe2e2729017a63a9e4ddd
+OnlyOrbitMaps 3bf6ab469103bec8a23b7fb4aea4c50e14bbb536e58c7fad6a9d390fc2e57eb0
+OnlyOrbitJoint 27f22473591c3353920e911cc18c2ab8844d7b86ec4685eb35b015c4bad9dcde
+OnlyOrbitAudit a596efa583dd07e94c88ed99534871df577749a66d3cbb4e928c14506317f039
+'OnlyOrbit.check1' depends on axioms: [propext, Classical.choice]
+'OnlyOrbit.check2' depends on axioms: [propext, Classical.choice]
+'OnlyOrbit.check3' depends on axioms: [propext, Classical.choice]
+'OnlyOrbit.check4' depends on axioms: [propext, Classical.choice]
+'OnlyOrbit.tables' depends on axioms: [propext, Classical.choice]
+'OnlyOrbit.unit_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlyOrbit.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlyOrbit.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlyOrbit.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlyOrbit.detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlyOrbit.succeeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlyOrbit.divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlyOrbit.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 13 declarations
+Clean build PASS (local files)
+Inspector 61a1ea902281c5934e579c6db0d57b08fffcf965fcf770d72b090f89c68c4c24
+OnlyOrbit.necessary -> OnlyOrbit.succeeds
+OnlyOrbit.necessary -> OnlyOrbit.divisors
+OnlyOrbit.necessary -> OnlyOrbit.succeeds -> OnlyOrbit.detected
+OnlyOrbit.necessary -> OnlyOrbit.succeeds -> OnlyOrbit.detected -> OnlyOrbit.blocked
+OnlyOrbit.necessary -> OnlyOrbit.succeeds -> OnlyOrbit.detected -> OnlyOrbit.blocked -> OnlyOrbit.mark
+OnlyOrbit.necessary -> OnlyOrbit.succeeds -> OnlyOrbit.detected -> OnlyOrbit.blocked -> OnlyOrbit.mark -> OnlyOrbit.unique
+OnlyOrbit.necessary -> OnlyOrbit.succeeds -> OnlyOrbit.detected -> OnlyOrbit.blocked -> OnlyOrbit.mark -> OnlyOrbit.unique -> OnlyOrbit.tables
+OnlyOrbit.necessary -> OnlyOrbit.succeeds -> OnlyOrbit.detected -> OnlyOrbit.blocked -> OnlyOrbit.mark -> OnlyOrbit.unique -> OnlyOrbit.tables -> OnlyOrbit.check1
+OnlyOrbit.necessary -> OnlyOrbit.succeeds -> OnlyOrbit.detected -> OnlyOrbit.blocked -> OnlyOrbit.mark -> OnlyOrbit.unique -> OnlyOrbit.tables -> OnlyOrbit.check2
+OnlyOrbit.necessary -> OnlyOrbit.succeeds -> OnlyOrbit.detected -> OnlyOrbit.blocked -> OnlyOrbit.mark -> OnlyOrbit.unique -> OnlyOrbit.tables -> OnlyOrbit.check3
+OnlyOrbit.necessary -> OnlyOrbit.succeeds -> OnlyOrbit.detected -> OnlyOrbit.blocked -> OnlyOrbit.mark -> OnlyOrbit.unique -> OnlyOrbit.tables -> OnlyOrbit.check4
+OnlyOrbit.succeeds -> OnlyOrbit.detected
+OnlyOrbit.succeeds -> OnlyOrbit.detected -> OnlyOrbit.blocked
+OnlyOrbit.succeeds -> OnlyOrbit.detected -> OnlyOrbit.blocked -> OnlyOrbit.mark
+OnlyOrbit.succeeds -> OnlyOrbit.detected -> OnlyOrbit.blocked -> OnlyOrbit.mark -> OnlyOrbit.unique
+OnlyOrbit.succeeds -> OnlyOrbit.detected -> OnlyOrbit.blocked -> OnlyOrbit.mark -> OnlyOrbit.unique -> OnlyOrbit.unit_mem
+OnlyOrbit.mark -> OnlyOrbit.unique
+OnlyOrbit.mark -> OnlyOrbit.unique -> OnlyOrbit.tables
+Proof term paths PASS: 18
+Local module replay PASS 5
+leanchecker --fresh OnlyOrbitAudit
+replaying OnlyOrbitAudit with --fresh
+Kernel replay PASS
