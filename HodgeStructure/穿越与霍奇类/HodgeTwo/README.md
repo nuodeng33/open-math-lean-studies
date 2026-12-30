@@ -45,3 +45,16 @@
 ## 指定整格余类后的精确代价
 
 [38](./38-exact-lift.md) 把辅助核的两枚参数同时取到 $(m,1)$。[39](./39-all-primes.md) 在可分离的混合周期族上计算最小残余周期和最小首步参数，包含没有改善时的情形。38 的整提升及其与已有有限链判据的连接见 [ExactTransfer](../ExactTransfer/README.md)。几何应用和 39 的混合周期推导仍为手证。
+
+## 从局部方向到真实支撑
+
+| 目标 | 入口 |
+|---|---|
+| 奇素数的共同因子、低秩时到希尔伯特平方的实际路径 | [40](./40-common-content.md)、[41](./41-small-rank.md) |
+| 两个非零平方类及单点法的首个长度 | [42](./42-two-values.md)、[43](./43-one-point.md)、[有限验算](./single-check.py)、[OnePoint 的 Lean 核验](../OnePoint/README.md) |
+| 二次扭曲的奇系数与较高周期 | [44](./44-two-bridge.md)、[45](./45-two-roots.md)、[46](./46-two-visible.md) |
+| 正负根给出的拉格朗日曲面及全部陈特征的传递 | [47](./47-positive-root.md)、[48](./48-negative-root.md)、[49](./49-square-action.md) |
+| 各向异性二面的整实现，秩十一时全部扭曲的统一乘数 | [50](./50-anisotropic-plane.md)、[51](./51-eleven.md)、[TangentRoots 的 Lean 核验](../TangentRoots/README.md) |
+| 以三次四维体的直线簇补齐七处 | [52](./52-cubic.md)、[53](./53-seven.md) |
+
+在 51 的超越自伴标量条件下，秩至少十一时 53 把同扭整商阶的统一上界从整除 168 加强为整除 24。这里的整商指同一扭曲下整霍奇 K 类除以代数 K 类的像。这个上界不预设商非零。两组 Lean 验证的边界写在各自导读中，完整几何推论仍为手证。

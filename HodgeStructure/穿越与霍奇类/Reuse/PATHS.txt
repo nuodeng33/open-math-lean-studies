@@ -1,0 +1,72 @@
+import ReuseOptimal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Reuse.","OrderWindow."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Reuse.optimal ``Reuse.simultaneous
+  proofChain env ``Reuse.optimal ``Reuse.sharp
+  proofChain env ``Reuse.optimal ``Reuse.spectral_price
+  proofChain env ``Reuse.optimal ``Reuse.count_roots
+  proofChain env ``Reuse.optimal ``Reuse.move
+  proofChain env ``Reuse.optimal ``Reuse.width
+  proofChain env ``Reuse.optimal ``Reuse.digits
+  proofChain env ``Reuse.optimal ``Reuse.reader
+  proofChain env ``Reuse.optimal ``Reuse.separate
+  proofChain env ``Reuse.optimal ``Reuse.functional_eval
+  proofChain env ``Reuse.optimal ``Reuse.slots
+  proofChain env ``Reuse.optimal ``Reuse.independent_of_readers
+  proofChain env ``Reuse.optimal ``Reuse.exact_price
+  proofChain env ``Reuse.optimal ``Reuse.return_tape
+  proofChain env ``Reuse.optimal ``Reuse.output
+  proofChain env ``Reuse.recovers ``Reuse.expose
+  proofChain env ``Reuse.recovers ``Reuse.detected
+  proofChain env ``Reuse.recovers ``Reuse.not_nil
+  proofChain env ``Reuse.recovers ``Reuse.keeps
+  proofChain env ``Reuse.recovers ``OrderWindow.trace_window
+  proofChain env ``Reuse.recovers ``OrderWindow.visible
+  proofChain env ``Reuse.recovers ``OrderWindow.shifted_injective
+  proofChain env ``Reuse.recovers ``OrderWindow.card_bound
+  proofChain env ``Reuse.recovers ``OrderWindow.positive_power
+  proofChain env ``Reuse.cuts ``Reuse.rank_obstruction
+  proofChain env ``Reuse.cuts ``Reuse.pullback_bound
+  proofChain env ``Reuse.return_tape ``Reuse.digits
+  proofChain env ``Reuse.return_tape ``Reuse.reader
+  proofChain env ``Reuse.return_tape ``Reuse.separate
+  proofChain env ``Reuse.return_tape ``Reuse.functional_eval
+  proofChain env ``Reuse.return_tape ``Reuse.slots
+  proofChain env ``Reuse.return_tape ``Reuse.output
+  proofChain env ``Reuse.sharp ``Reuse.width
+  proofChain env ``Reuse.sharp ``Reuse.spectral_price
+  proofChain env ``Reuse.sharp ``Reuse.count_roots
+  proofChain env ``Reuse.sharp ``Reuse.independent_of_readers
+  proofChain env ``Reuse.width ``Reuse.digits
+  proofChain env ``Reuse.width ``Reuse.reader
+  proofChain env ``Reuse.width ``Reuse.separate
+  proofChain env ``Reuse.width ``Reuse.functional_eval
+  proofChain env ``Reuse.width ``Reuse.slots
+  proofChain env ``Reuse.width ``Reuse.exact_price
+  proofChain env ``Reuse.width ``Reuse.independent_of_readers

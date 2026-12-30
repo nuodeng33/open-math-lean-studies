@@ -1,0 +1,106 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+WindowCore 4c9edc7eed224bb76499045ad0ae94847d2fc2adf7151884427c5b4908af9206
+WindowSpectrum 18bb659a115dfcbca59d033da28118e3dcfa4c5650cdac873ff6f9c580427982
+WindowTrace 1b3ea52272a100a1505a381b55b002c17668bfaab6fa0512cb996634564e9c36
+ReuseTrace 991875f2a929a45303f88cb9a8cc7be1840ddb9083fe27e555069856d505a8bf
+ReuseKernel c0f0b8fed9c75f07b53e1c74f9b3527eaaedf07be67cbc6748d77de92d84fc31
+ReuseReturn 0b849cdbbe4b9f7c0ac02ed86688a1b590d7e933a0ef2dbbcbca3404853791bf
+ReuseRadical b9a77114ba32450861e53d4ca0f2e6dd9f87077f42791d6a89ffb3fc92e680b4
+ReuseOrbit 97a55f07b9ef0a4449e40927865b30e21b93ef4b70df2d68bf54ef87defdf2b2
+ReuseRoots 626504db14969de16564aef1ec1383a0a97255f3ad7aee6cde9e15e989e7ed83
+ReuseRead b7d17235a966da55046787e1a40cce99e4e87392116c6207f3084ea7d2906279
+ReuseSelect 167674270ed251e1af33056f32c3dee6114626e7cd7a5730fe4b22b0b65ed2f8
+ReusePure 0cb9c404dcb93d92e6377565cef60b8c335076fe400f8f403e9bc47ecf2805cc
+ReuseSlots 561b90a846a8972a7790d840c2a84f167936ebc38174905ec86bf4dad1de2c2a
+ReuseReaders bdb7b60c37cb94cdb3a5dad51d7fbe173001097d80e2f048adcf7de616e52d37
+ReuseBasis 9deaa71ece1fcaa49c2c277e6bcffb1abb70d9653f9f38b8c54d8d566ff16219
+ReuseEquivariant 90af9ffd0ad9db16cc1ac3c482d61671e6ff13a391acdeeaadbc66f51ea9ecb5
+ReuseSimultaneous b9a847c402a08cf2845e94f356e729f28e58faa0442421b3b7d12b2f4e4d8381
+ReuseSpectrum 19df9dea847118a17257896d8fff5f19d4640e5695cfe91d465e674c5abee52f
+ReuseOptimal 9d01461d635a0fa638fce8d91373095b025bf97131945528746e00fc30170b14
+ReuseAudit c1ff75d846acdb93024e75038b45aa4edf113ce9ec4cdf2be3776f1cdcc85300
+'Reuse.keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.not_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.pullback_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.rank_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.expose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.requirement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.count_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.independent_of_readers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.exact_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.functional_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.return_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.spectral_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderWindow.trace_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderWindow.shifted_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderWindow.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderWindow.positive_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderWindow.card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 32 declarations
+Clean build PASS (local files)
+Inspector 45dd312d389743cdb6ceeba375884f0f2a67d6978d2a709454b0d058c89e7d32
+Reuse.optimal -> Reuse.simultaneous
+Reuse.optimal -> Reuse.sharp
+Reuse.optimal -> Reuse.sharp -> Reuse.spectral_price
+Reuse.optimal -> Reuse.simultaneous -> Reuse.count_roots
+Reuse.optimal -> Reuse.simultaneous -> Reuse.move
+Reuse.optimal -> Reuse.simultaneous -> Reuse.width
+Reuse.optimal -> Reuse.simultaneous -> Reuse.return_tape -> Reuse.digits
+Reuse.optimal -> Reuse.simultaneous -> Reuse.return_tape -> Reuse.digits -> Reuse.reader
+Reuse.optimal -> Reuse.simultaneous -> Reuse.return_tape -> Reuse.digits -> Reuse.reader -> Reuse.separate
+Reuse.optimal -> Reuse.simultaneous -> Reuse.return_tape -> Reuse.digits -> Reuse.reader -> Reuse.functional_eval
+Reuse.optimal -> Reuse.simultaneous -> Reuse.return_tape -> Reuse.digits -> Reuse.reader -> Reuse.slots
+Reuse.optimal -> Reuse.simultaneous -> Reuse.width -> Reuse.exact_price -> Reuse.independent_of_readers
+Reuse.optimal -> Reuse.simultaneous -> Reuse.width -> Reuse.exact_price
+Reuse.optimal -> Reuse.simultaneous -> Reuse.return_tape
+Reuse.optimal -> Reuse.simultaneous -> Reuse.return_tape -> Reuse.output
+Reuse.recovers -> Reuse.expose
+Reuse.recovers -> Reuse.expose -> Reuse.detected
+Reuse.recovers -> Reuse.expose -> Reuse.detected -> Reuse.not_nil
+Reuse.recovers -> Reuse.expose -> Reuse.detected -> Reuse.not_nil -> Reuse.keeps
+Reuse.recovers -> Reuse.expose -> Reuse.detected -> OrderWindow.trace_window
+Reuse.recovers -> Reuse.expose -> Reuse.detected -> OrderWindow.trace_window -> OrderWindow.visible
+Reuse.recovers -> Reuse.expose -> Reuse.detected -> OrderWindow.trace_window -> OrderWindow.visible -> OrderWindow.shifted_injective
+Reuse.recovers -> Reuse.expose -> Reuse.detected -> OrderWindow.card_bound
+Reuse.recovers -> Reuse.expose -> Reuse.detected -> OrderWindow.trace_window -> OrderWindow.positive_power
+Reuse.cuts -> Reuse.rank_obstruction
+Reuse.cuts -> Reuse.rank_obstruction -> Reuse.pullback_bound
+Reuse.return_tape -> Reuse.digits
+Reuse.return_tape -> Reuse.digits -> Reuse.reader
+Reuse.return_tape -> Reuse.digits -> Reuse.reader -> Reuse.separate
+Reuse.return_tape -> Reuse.digits -> Reuse.reader -> Reuse.functional_eval
+Reuse.return_tape -> Reuse.digits -> Reuse.reader -> Reuse.slots
+Reuse.return_tape -> Reuse.output
+Reuse.sharp -> Reuse.width
+Reuse.sharp -> Reuse.spectral_price
+Reuse.sharp -> Reuse.spectral_price -> Reuse.count_roots
+Reuse.sharp -> Reuse.width -> Reuse.exact_price -> Reuse.independent_of_readers
+Reuse.width -> Reuse.digits
+Reuse.width -> Reuse.digits -> Reuse.reader
+Reuse.width -> Reuse.digits -> Reuse.reader -> Reuse.separate
+Reuse.width -> Reuse.digits -> Reuse.reader -> Reuse.functional_eval
+Reuse.width -> Reuse.digits -> Reuse.reader -> Reuse.slots
+Reuse.width -> Reuse.exact_price
+Reuse.width -> Reuse.exact_price -> Reuse.independent_of_readers
+Proof term paths PASS: 43
+Local module replay PASS 20
+leanchecker --fresh ReuseAudit
+replaying ReuseAudit with --fresh
+Kernel replay PASS

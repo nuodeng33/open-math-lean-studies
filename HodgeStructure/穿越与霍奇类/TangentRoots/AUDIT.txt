@@ -1,0 +1,72 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M1100 -DwarningAsError=true
+RootIncidence 672891bef5265358babcd674a01c6e6cfb12a3e032c69a2d384e131b31589f06
+RootLattice 1d923b1f03184deac38f821412382e87512f507f37d200e9d6e176f8f9eb36c0
+RootTrace 55b86aa291a77d2ada0f4ba9f9a735d3ee6cb67d4dde6fbffd9710ea941ee616
+RootLift 51d205ce1c2d17ace5a335c9ef5fb8c1a743670c59622b44fc36f31e17a669ef
+RootAudit 8c0e8e0444278fdd3262efaa503d13b9d26131590cb697a337654dc4400e04fe
+'TangentRoots.ClearOdd' depends on axioms: [propext]
+'TangentRoots.Form' depends on axioms: [propext, Quot.sound]
+'TangentRoots.Active' depends on axioms: [propext, Quot.sound]
+'TangentRoots.Symmetric' depends on axioms: [propext, Quot.sound]
+'TangentRoots.ZeroOnPlane' depends on axioms: [propext, Quot.sound]
+'TangentRoots.Roots' depends on axioms: [propext, Quot.sound]
+'TangentRoots.change_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentRoots.common_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentRoots.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentRoots.pass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentRoots.all_roots_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentRoots.even_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentRoots.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentRoots.eliminate' depends on axioms: [propext, Quot.sound]
+'TangentRoots.eliminate_apply' depends on axioms: [propext, Quot.sound]
+'TangentRoots.paired_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentRoots.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentRoots.NegativeInput' depends on axioms: [propext, Quot.sound]
+'TangentRoots.PositiveInput' depends on axioms: [propext, Quot.sound]
+'TangentRoots.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentRoots.NegativeInput.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentRoots.evaluate' depends on axioms: [propext, Quot.sound]
+'TangentRoots.evaluate_ratio' depends on axioms: [propext, Quot.sound]
+'TangentRoots.kill_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentRoots.Sat' depends on axioms: [propext]
+'TangentRoots.in_sat' depends on axioms: [propext]
+'TangentRoots.clear_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentRoots.Supported' depends on axioms: [propext, Quot.sound]
+'TangentRoots.Supported.negative_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentRoots.Supported.positive_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentRoots.evaluate_map' depends on axioms: [propext, Quot.sound]
+'TangentRoots.Supported.odd_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentRoots.table' does not depend on any axioms
+'TangentRoots.trace_lift' depends on axioms: [propext, Quot.sound]
+'TangentRoots.Supported.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 35 declarations
+Clean build PASS (local files)
+Inspector e74b3d00da2e06407098c96ec0024ccca093639fb0a1ef19e3b401593e890e8a
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.kill_even -> TangentRoots.factor -> TangentRoots.paired_anchor -> TangentRoots.change_reading
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.kill_even -> TangentRoots.factor -> TangentRoots.saturation -> TangentRoots.even_image -> TangentRoots.all_roots_zero -> TangentRoots.common_reading
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.kill_even -> TangentRoots.factor -> TangentRoots.comparison
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.kill_even -> TangentRoots.factor -> TangentRoots.saturation -> TangentRoots.even_image -> TangentRoots.all_roots_zero -> TangentRoots.pass_zero
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.kill_even -> TangentRoots.factor -> TangentRoots.saturation -> TangentRoots.even_image -> TangentRoots.all_roots_zero
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.kill_even -> TangentRoots.factor -> TangentRoots.saturation -> TangentRoots.even_image
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.kill_even -> TangentRoots.factor -> TangentRoots.saturation
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.kill_even -> TangentRoots.factor -> TangentRoots.eliminate_apply
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.kill_even -> TangentRoots.factor -> TangentRoots.paired_anchor
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.kill_even -> TangentRoots.factor
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.kill_even -> TangentRoots.NegativeInput.roots -> TangentRoots.perturb
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.kill_even -> TangentRoots.NegativeInput.roots
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.kill_even -> TangentRoots.evaluate_ratio
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.kill_even
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.Supported.negative_input -> TangentRoots.in_sat
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.clear_quotient
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.Supported.negative_input
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.Supported.positive_input
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple -> TangentRoots.evaluate_map
+TangentRoots.Supported.realize -> TangentRoots.Supported.odd_multiple
+TangentRoots.Supported.realize -> TangentRoots.trace_lift
+Proof term paths PASS: 21
+Local module replay PASS 5
+leanchecker --fresh RootAudit
+replaying RootAudit with --fresh
+Kernel replay PASS

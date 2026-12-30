@@ -1,0 +1,50 @@
+import RootLift
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["TangentRoots."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.change_reading
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.common_reading
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.comparison
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.pass_zero
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.all_roots_zero
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.even_image
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.saturation
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.eliminate_apply
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.paired_anchor
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.factor
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.perturb
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.NegativeInput.roots
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.evaluate_ratio
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.kill_even
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.in_sat
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.clear_quotient
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.Supported.negative_input
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.Supported.positive_input
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.evaluate_map
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.Supported.odd_multiple
+  proofChain env ``TangentRoots.Supported.realize ``TangentRoots.trace_lift

@@ -1,0 +1,37 @@
+import RootLift
+
+#print axioms TangentRoots.ClearOdd
+#print axioms TangentRoots.Form
+#print axioms TangentRoots.Active
+#print axioms TangentRoots.Symmetric
+#print axioms TangentRoots.ZeroOnPlane
+#print axioms TangentRoots.Roots
+#print axioms TangentRoots.change_reading
+#print axioms TangentRoots.common_reading
+#print axioms TangentRoots.comparison
+#print axioms TangentRoots.pass_zero
+#print axioms TangentRoots.all_roots_zero
+#print axioms TangentRoots.even_image
+#print axioms TangentRoots.saturation
+#print axioms TangentRoots.eliminate
+#print axioms TangentRoots.eliminate_apply
+#print axioms TangentRoots.paired_anchor
+#print axioms TangentRoots.factor
+#print axioms TangentRoots.NegativeInput
+#print axioms TangentRoots.PositiveInput
+#print axioms TangentRoots.perturb
+#print axioms TangentRoots.NegativeInput.roots
+#print axioms TangentRoots.evaluate
+#print axioms TangentRoots.evaluate_ratio
+#print axioms TangentRoots.kill_even
+#print axioms TangentRoots.Sat
+#print axioms TangentRoots.in_sat
+#print axioms TangentRoots.clear_quotient
+#print axioms TangentRoots.Supported
+#print axioms TangentRoots.Supported.negative_input
+#print axioms TangentRoots.Supported.positive_input
+#print axioms TangentRoots.evaluate_map
+#print axioms TangentRoots.Supported.odd_multiple
+#print axioms TangentRoots.table
+#print axioms TangentRoots.trace_lift
+#print axioms TangentRoots.Supported.realize

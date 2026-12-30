@@ -1,0 +1,34 @@
+import ReuseOptimal
+
+#print axioms Reuse.keeps
+#print axioms Reuse.not_nil
+#print axioms Reuse.detected
+#print axioms Reuse.pullback_bound
+#print axioms Reuse.rank_obstruction
+#print axioms Reuse.expose
+#print axioms Reuse.cuts
+#print axioms Reuse.recovers
+#print axioms Reuse.contains
+#print axioms Reuse.images
+#print axioms Reuse.requirement
+#print axioms Reuse.count_roots
+#print axioms Reuse.independent_of_readers
+#print axioms Reuse.output
+#print axioms Reuse.exact_price
+#print axioms Reuse.separate
+#print axioms Reuse.functional_eval
+#print axioms Reuse.slots
+#print axioms Reuse.reader
+#print axioms Reuse.digits
+#print axioms Reuse.width
+#print axioms Reuse.return_tape
+#print axioms Reuse.move
+#print axioms Reuse.simultaneous
+#print axioms Reuse.spectral_price
+#print axioms Reuse.sharp
+#print axioms Reuse.optimal
+#print axioms OrderWindow.trace_window
+#print axioms OrderWindow.shifted_injective
+#print axioms OrderWindow.visible
+#print axioms OrderWindow.positive_power
+#print axioms OrderWindow.card_bound
