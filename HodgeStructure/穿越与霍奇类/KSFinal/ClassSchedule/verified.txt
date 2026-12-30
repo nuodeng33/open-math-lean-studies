@@ -1,0 +1,157 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+KSFinalPsBasic 8521f9d6aa9392f25f860dc4ab3dfd2f85455840d46ebd94aca01967408c8366
+KSFinalPsKoszul 8b4ad2a7b5986d4474fe0e43effc75dad2f46302537a56839d47700a14f582c0
+KSFinalPsNumerics 5561937cba39fe511768fe9b7d3b1339ab274a0279f6017e80293356e58ce0db
+KSFinalPsPair 1aa99baa32dd0d920e8f1a488a89a0e12b72ca25a03e8d53b74947f8ca046704
+KSFinalPsSingle aa91ae44b0e61347c49e9b8d7b6750a39c3a39e30fa4d8672e6ad89e926e50fd
+KSFinalPsWedge 237b2ef0a2fd6fc3a6ce1f73be71448a1099390fd160789cba969d0606c690f8
+KSFinalPsSigned 04ec639e0386207e5c3985c3f953a7b87842b09340adf22c2d1f5c89b9413af2
+KSFinalPsBudget 4a6fbc10f0bae30579de8be8a7c938ceeaca99a5d0dd1dcb3e05cf293f6030e5
+KSFinalPsLift 8bac9e4e01fe9e937e19f01447148159136b57b2394f283c54ac3a3fd9e8f099
+KSFinalPsUniform 84500e3e589b6531ee3ad66c003ecf6839efde591503e1c49afb4ddbfc662077
+KSFinalPsIntegral 514a2de3b904d009385ddbcfbcfa54eb81134e10e85661e6e7d46d08b88ef46d
+KSFinalPsCombine f90d46bd0bdfdc60887f4a11c500f86f8c9876b4ac2e653b22238bb194dd752a
+KSFinalClassScheduleCheck 7be58652d3fb1fdb8ca0a21da77b1af3f215cf30aee52a92b30a0f7ece92a253
+'KSFinal.ClassSchedule.block' does not depend on any axioms
+'KSFinal.ClassSchedule.base' does not depend on any axioms
+'KSFinal.ClassSchedule.Rules' depends on axioms: [propext]
+'KSFinal.ClassSchedule.two_d_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.residue_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.Difference' depends on axioms: [propext]
+'KSFinal.ClassSchedule.diff_add' depends on axioms: [propext]
+'KSFinal.ClassSchedule.diff_defect' depends on axioms: [propext, Quot.sound]
+'KSFinal.ClassSchedule.diff_defect_pow' depends on axioms: [propext, Quot.sound]
+'KSFinal.ClassSchedule.untwist_step' depends on axioms: [propext, Quot.sound]
+'KSFinal.ClassSchedule.untwist' depends on axioms: [propext, Quot.sound]
+'KSFinal.ClassSchedule.det_one' depends on axioms: [propext]
+'KSFinal.ClassSchedule.det_const' depends on axioms: [propext]
+'KSFinal.ClassSchedule.rank_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.det_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.rank_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.det_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.generated_const' depends on axioms: [propext]
+'KSFinal.ClassSchedule.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.reduced_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.single_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.ExactAt' depends on axioms: [propext]
+'KSFinal.ClassSchedule.exact_of_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.exact_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.generated_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.det_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.signed_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.generated_mul' depends on axioms: [propext]
+'KSFinal.ClassSchedule.signed_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.depth' depends on axioms: [propext]
+'KSFinal.ClassSchedule.covers' depends on axioms: [propext]
+'KSFinal.ClassSchedule.exponent_le' depends on axioms: [propext]
+'KSFinal.ClassSchedule.contact_le' depends on axioms: [propext]
+'KSFinal.ClassSchedule.past_contact' depends on axioms: [propext]
+'KSFinal.ClassSchedule.schedule_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.schedule_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.finite_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.subgroup_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.Contact' depends on axioms: [propext]
+'KSFinal.ClassSchedule.no_false_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.eventual_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.eventual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.Supply' depends on axioms: [propext]
+'KSFinal.ClassSchedule.supplied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.ClassSchedule.integral_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 49 declarations
+Clean build PASS (local files)
+Inspector 00a74917154be69eaddc6688c779a8a7055995fa5b562c11525a6841710a3993
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_exact
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.covers
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_exact -> KSFinal.ClassSchedule.exact_eventual
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.single_step
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.residue_lt
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.threshold
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.reduced_pair
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.reduced_pair -> KSFinal.ClassSchedule.compress
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.reduced_pair -> KSFinal.ClassSchedule.untwist
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.reduced_pair -> KSFinal.ClassSchedule.untwist -> KSFinal.ClassSchedule.untwist_step
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.reduced_pair -> KSFinal.ClassSchedule.untwist -> KSFinal.ClassSchedule.untwist_step -> KSFinal.ClassSchedule.diff_defect_pow
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.reduced_pair -> KSFinal.ClassSchedule.untwist -> KSFinal.ClassSchedule.untwist_step -> KSFinal.ClassSchedule.diff_defect_pow -> KSFinal.ClassSchedule.diff_defect
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.reduced_pair -> KSFinal.ClassSchedule.untwist -> KSFinal.ClassSchedule.untwist_step -> KSFinal.ClassSchedule.diff_add
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.eventual_iff
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.eventual_group
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.eventual_group -> KSFinal.ClassSchedule.no_false_read
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.eventual_group -> KSFinal.ClassSchedule.no_false_read -> KSFinal.ClassSchedule.past_contact
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.eventual_group -> KSFinal.ClassSchedule.no_false_read -> KSFinal.ClassSchedule.past_contact -> KSFinal.ClassSchedule.contact_le
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.eventual_group -> KSFinal.ClassSchedule.no_false_read -> KSFinal.ClassSchedule.past_contact -> KSFinal.ClassSchedule.contact_le -> KSFinal.ClassSchedule.exponent_le
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.eventual_group -> KSFinal.ClassSchedule.finite_threshold
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.eventual_group -> KSFinal.ClassSchedule.subgroup_sandwich
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_exact -> KSFinal.ClassSchedule.exact_eventual -> KSFinal.ClassSchedule.exact_of_generated -> KSFinal.ClassSchedule.det_base
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_exact -> KSFinal.ClassSchedule.exact_eventual -> KSFinal.ClassSchedule.exact_of_generated -> KSFinal.ClassSchedule.rank_base
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_exact -> KSFinal.ClassSchedule.exact_eventual -> KSFinal.ClassSchedule.exact_of_generated -> KSFinal.ClassSchedule.det_base -> KSFinal.ClassSchedule.det_block
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.single_step -> KSFinal.ClassSchedule.rank_block
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.reduced_pair -> KSFinal.ClassSchedule.compress -> KSFinal.ClassSchedule.det_const
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.reduced_pair -> KSFinal.ClassSchedule.compress -> KSFinal.ClassSchedule.det_const -> KSFinal.ClassSchedule.det_one
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.reduced_pair -> KSFinal.ClassSchedule.compress -> KSFinal.ClassSchedule.generated_const
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.threshold -> KSFinal.ClassSchedule.two_d_pos
+KSFinal.ClassSchedule.integral_schedule -> KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_exact -> KSFinal.ClassSchedule.exact_eventual -> KSFinal.ClassSchedule.exact_of_generated
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold -> KSFinal.ClassSchedule.generated_sum
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold -> KSFinal.ClassSchedule.det_sum
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.generated_mul
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold -> KSFinal.ClassSchedule.exact_threshold
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold -> KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.exact_of_generated
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold -> KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.single_step
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold -> KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.threshold
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold -> KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.compress
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold -> KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.compress -> KSFinal.ClassSchedule.det_const
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold -> KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.single_step -> KSFinal.ClassSchedule.rank_block
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold -> KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.exact_of_generated -> KSFinal.ClassSchedule.rank_base
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold -> KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.exact_of_generated -> KSFinal.ClassSchedule.det_base
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold -> KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.exact_of_generated -> KSFinal.ClassSchedule.det_base -> KSFinal.ClassSchedule.det_block
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold -> KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.compress -> KSFinal.ClassSchedule.det_const -> KSFinal.ClassSchedule.det_one
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold -> KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.residue_lt
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold -> KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.compress -> KSFinal.ClassSchedule.generated_const
+KSFinal.ClassSchedule.projected -> KSFinal.ClassSchedule.signed_copies -> KSFinal.ClassSchedule.signed_threshold -> KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.threshold -> KSFinal.ClassSchedule.two_d_pos
+KSFinal.ClassSchedule.exact_eventual -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.reduced_pair
+KSFinal.ClassSchedule.exact_eventual -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.reduced_pair -> KSFinal.ClassSchedule.untwist
+KSFinal.ClassSchedule.exact_eventual -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.reduced_pair -> KSFinal.ClassSchedule.untwist -> KSFinal.ClassSchedule.untwist_step -> KSFinal.ClassSchedule.diff_defect_pow -> KSFinal.ClassSchedule.diff_defect
+KSFinal.ClassSchedule.exact_eventual -> KSFinal.ClassSchedule.exact_of_generated -> KSFinal.ClassSchedule.det_base -> KSFinal.ClassSchedule.det_block
+KSFinal.ClassSchedule.exact_eventual -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.reduced_pair -> KSFinal.ClassSchedule.compress -> KSFinal.ClassSchedule.generated_const
+KSFinal.ClassSchedule.exact_eventual -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.single_step -> KSFinal.ClassSchedule.rank_block
+KSFinal.ClassSchedule.exact_eventual -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.single_step
+KSFinal.ClassSchedule.schedule_exact -> KSFinal.ClassSchedule.covers
+KSFinal.ClassSchedule.schedule_exact -> KSFinal.ClassSchedule.exact_eventual -> KSFinal.ClassSchedule.single
+KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_exact
+KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single
+KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.covers
+KSFinal.ClassSchedule.supplied -> KSFinal.ClassSchedule.schedule_single -> KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.single_step
+KSFinal.ClassSchedule.eventual_group -> KSFinal.ClassSchedule.finite_threshold
+KSFinal.ClassSchedule.eventual_group -> KSFinal.ClassSchedule.no_false_read -> KSFinal.ClassSchedule.past_contact
+KSFinal.ClassSchedule.eventual_group -> KSFinal.ClassSchedule.subgroup_sandwich
+KSFinal.ClassSchedule.eventual_group -> KSFinal.ClassSchedule.no_false_read
+KSFinal.ClassSchedule.eventual_group -> KSFinal.ClassSchedule.no_false_read -> KSFinal.ClassSchedule.past_contact -> KSFinal.ClassSchedule.contact_le -> KSFinal.ClassSchedule.exponent_le
+KSFinal.ClassSchedule.eventual_iff -> KSFinal.ClassSchedule.no_false_read -> KSFinal.ClassSchedule.past_contact
+KSFinal.ClassSchedule.eventual_iff -> KSFinal.ClassSchedule.no_false_read
+KSFinal.ClassSchedule.eventual_iff -> KSFinal.ClassSchedule.no_false_read -> KSFinal.ClassSchedule.past_contact -> KSFinal.ClassSchedule.contact_le
+KSFinal.ClassSchedule.eventual_iff -> KSFinal.ClassSchedule.no_false_read -> KSFinal.ClassSchedule.past_contact -> KSFinal.ClassSchedule.contact_le -> KSFinal.ClassSchedule.exponent_le
+KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.compress
+KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.threshold
+KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.single_step
+KSFinal.ClassSchedule.exact_threshold -> KSFinal.ClassSchedule.exact_of_generated
+KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.reduced_pair -> KSFinal.ClassSchedule.compress
+KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.single_step
+KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.threshold
+KSFinal.ClassSchedule.single -> KSFinal.ClassSchedule.reduced_pair -> KSFinal.ClassSchedule.untwist
+KSFinal.ClassSchedule.compress -> KSFinal.ClassSchedule.generated_const
+KSFinal.ClassSchedule.compress -> KSFinal.ClassSchedule.det_const
+KSFinal.ClassSchedule.compress -> KSFinal.ClassSchedule.det_const -> KSFinal.ClassSchedule.det_one
+Proof term paths PASS: 85
+leanchecker --fresh KSFinalClassScheduleCheck
+replaying KSFinalClassScheduleCheck with --fresh
+Kernel replay PASS

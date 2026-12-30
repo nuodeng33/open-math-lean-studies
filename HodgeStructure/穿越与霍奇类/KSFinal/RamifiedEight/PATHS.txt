@@ -1,0 +1,123 @@
+import KSFinalRamifiedEightCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead.","SupportChoice.","StructureCompetition.","SpectralMenu."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.missed_both
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.missed_of_iff
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.robust_iff
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.stable_iff
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.unsupported
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.middle_pareto
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.never_weighted
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.intrinsic_table
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.intrinsic
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.gap_one
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.worst_peak
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.covers_peak
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.coverage
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.peak_exact
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.peak_lower
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.peak_upper
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.one_lower
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.two_lower
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.three_lower
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.any_lower
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.plan1
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.plan2
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.plan3
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedEight.plan4
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedJet.same_iff
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedJet.exact_order
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedJet.monomial_zero
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedJet.exact_caps
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``KSFinal.RamifiedJet.top_multiple
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``SpectralMenu.axes_components
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``SpectralMenu.axes_gap
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``SupportChoice.minimum
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``SupportChoice.realize
+  proofChain env ``KSFinal.RamifiedEight.actual_eight ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.RamifiedEight.table ``KSFinal.RamifiedEight.intrinsic_table
+  proofChain env ``KSFinal.RamifiedEight.table ``KSFinal.RamifiedEight.intrinsic
+  proofChain env ``KSFinal.RamifiedEight.table ``KSFinal.RamifiedEight.peak_exact
+  proofChain env ``KSFinal.RamifiedEight.table ``KSFinal.RamifiedEight.slots_fit
+  proofChain env ``KSFinal.RamifiedEight.table ``KSFinal.RamifiedEight.fit_slots
+  proofChain env ``KSFinal.RamifiedEight.table ``KSFinal.RamifiedEight.slots_of_cover
+  proofChain env ``KSFinal.RamifiedEight.table ``KSFinal.RamifiedEight.slots_cover
+  proofChain env ``KSFinal.RamifiedEight.table ``KSFinal.RamifiedEight.closed
+  proofChain env ``KSFinal.RamifiedEight.table ``KSFinal.RamifiedEight.accepted
+  proofChain env ``KSFinal.RamifiedEight.table ``KSFinal.RamifiedJet.same_iff
+  proofChain env ``KSFinal.RamifiedEight.table ``KSFinal.RamifiedJet.exact_order
+  proofChain env ``KSFinal.RamifiedEight.table ``KSFinal.RamifiedJet.fits_of_menu
+  proofChain env ``KSFinal.RamifiedEight.table ``KSFinal.RamifiedJet.menu_of_fits
+  proofChain env ``KSFinal.RamifiedEight.table ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.RamifiedEight.table ``SupportChoice.minimum
+  proofChain env ``KSFinal.RamifiedEight.table ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.RamifiedEight.robust_iff ``KSFinal.RamifiedEight.intrinsic_table
+  proofChain env ``KSFinal.RamifiedEight.robust_iff ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.RamifiedEight.robust_iff ``SupportChoice.robust_score
+  proofChain env ``KSFinal.RamifiedEight.robust_iff ``SupportChoice.minimum
+  proofChain env ``KSFinal.RamifiedEight.robust_iff ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.RamifiedEight.robust_iff ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.RamifiedEight.stable_iff ``KSFinal.RamifiedEight.intrinsic_table
+  proofChain env ``KSFinal.RamifiedEight.stable_iff ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.RamifiedEight.stable_iff ``SupportChoice.stable_score
+  proofChain env ``KSFinal.RamifiedEight.stable_iff ``SupportChoice.minimum
+  proofChain env ``KSFinal.RamifiedEight.stable_iff ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.RamifiedEight.stable_iff ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.RamifiedEight.all_inputs ``KSFinal.RamifiedEight.coverage
+  proofChain env ``KSFinal.RamifiedEight.all_inputs ``KSFinal.RamifiedJet.exact_caps
+  proofChain env ``KSFinal.RamifiedEight.all_inputs ``KSFinal.RamifiedJet.witness_iff
+  proofChain env ``KSFinal.RamifiedEight.all_inputs ``KSFinal.RamifiedJet.safe_of_exact
+  proofChain env ``KSFinal.RamifiedEight.all_inputs ``KSFinal.RamifiedJet.hits_of_exact
+  proofChain env ``KSFinal.RamifiedEight.all_inputs ``KSFinal.RamifiedJet.seen_sound
+  proofChain env ``KSFinal.RamifiedEight.all_inputs ``KSFinal.RamifiedJet.seen_complete
+  proofChain env ``KSFinal.RamifiedEight.all_inputs ``KSFinal.RamifiedJet.exact_order
+  proofChain env ``KSFinal.RamifiedEight.all_inputs ``KSFinal.RamifiedJet.monomial_zero
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedEight.good_iff
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedEight.peak_exact
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedEight.peak_upper
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedEight.peak_lower
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedEight.one_lower
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedEight.two_lower
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedEight.three_lower
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedEight.any_lower
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedEight.plan1
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedEight.plan2
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedEight.plan3
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedEight.plan4
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedEight.pack_four
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedEight.shared
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedEight.from_plan
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.RamifiedEight.unsupported ``KSFinal.RamifiedJet.same_iff
+  proofChain env ``KSFinal.RamifiedEight.gap_one ``KSFinal.RamifiedEight.covers_peak
+  proofChain env ``KSFinal.RamifiedEight.gap_one ``KSFinal.RamifiedEight.accepted
+  proofChain env ``KSFinal.RamifiedEight.gap_one ``SpectralMenu.axes_gap
+  proofChain env ``KSFinal.RamifiedEight.gap_one ``KSFinal.RamifiedJet.same_iff

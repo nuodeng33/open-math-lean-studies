@@ -1,0 +1,113 @@
+import KSFinalRamifiedJetCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_lower ``KSFinal.RamifiedJet.actual_cover
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_lower ``KSFinal.RamifiedJet.actual_vertical
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_lower ``KSFinal.RamifiedJet.cover_iff
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_lower ``KSFinal.RamifiedJet.vertical_iff
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_lower ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_lower ``KSFinal.RamifiedJet.root_iff
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_lower ``KSFinal.RamifiedJet.exact_order
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_lower ``KSFinal.RamifiedJet.same_iff
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_lower ``KSFinal.RamifiedJet.monomial_zero
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_lower ``KSFinal.RamifiedJet.vanish_iff
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_attainment ``KSFinal.RamifiedJet.actual_cover
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_attainment ``KSFinal.RamifiedJet.actual_vertical
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_attainment ``KSFinal.RamifiedJet.cover_iff
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_attainment ``KSFinal.RamifiedJet.vertical_iff
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_attainment ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_attainment ``KSFinal.RamifiedJet.root_iff
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_attainment ``KSFinal.RamifiedJet.exact_order
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_attainment ``KSFinal.RamifiedJet.same_iff
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_attainment ``KSFinal.RamifiedJet.monomial_zero
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_attainment ``KSFinal.RamifiedJet.vanish_iff
+  proofChain env ``KSFinal.RamifiedJet.exact_caps ``KSFinal.RamifiedJet.witness_iff
+  proofChain env ``KSFinal.RamifiedJet.exact_caps ``KSFinal.RamifiedJet.fits_of_menu
+  proofChain env ``KSFinal.RamifiedJet.exact_caps ``KSFinal.RamifiedJet.menu_of_fits
+  proofChain env ``KSFinal.RamifiedJet.exact_caps ``KSFinal.RamifiedJet.hits_of_exact
+  proofChain env ``KSFinal.RamifiedJet.exact_caps ``KSFinal.RamifiedJet.safe_of_exact
+  proofChain env ``KSFinal.RamifiedJet.exact_caps ``KSFinal.RamifiedJet.root_iff
+  proofChain env ``KSFinal.RamifiedJet.exact_caps ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.RamifiedJet.exact_caps ``KSFinal.RamifiedJet.exact_order
+  proofChain env ``KSFinal.RamifiedJet.exact_caps ``KSFinal.RamifiedJet.same_iff
+  proofChain env ``KSFinal.RamifiedJet.exact_caps ``KSFinal.RamifiedJet.monomial_zero
+  proofChain env ``KSFinal.RamifiedJet.exact_caps ``KSFinal.RamifiedJet.vanish_iff
+  proofChain env ``KSFinal.RamifiedJet.exact_caps ``KSFinal.RamifiedJet.seen_exact
+  proofChain env ``KSFinal.RamifiedJet.exact_caps ``KSFinal.RamifiedJet.seen_complete
+  proofChain env ``KSFinal.RamifiedJet.exact_caps ``KSFinal.RamifiedJet.seen_sound
+  proofChain env ``KSFinal.RamifiedJet.exact_caps ``KSFinal.RamifiedJet.top_multiple
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_caps ``KSFinal.RamifiedJet.transfer
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_caps ``KSFinal.RamifiedJet.seen_exact
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_caps ``KSFinal.RamifiedJet.seen_sound
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_caps ``KSFinal.RamifiedJet.seen_complete
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_caps ``KSFinal.RamifiedJet.hits_of_exact
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_caps ``KSFinal.RamifiedJet.safe_of_exact
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_caps ``KSFinal.RamifiedJet.root_iff
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_caps ``KSFinal.RamifiedJet.exact_order
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_caps ``KSFinal.RamifiedJet.same_iff
+  proofChain env ``KSFinal.RamifiedJet.simultaneous_caps ``KSFinal.RamifiedJet.monomial_zero
+  proofChain env ``KSFinal.RamifiedJet.universal_cutoff ``KSFinal.RamifiedJet.minimum_cap
+  proofChain env ``KSFinal.RamifiedJet.universal_cutoff ``KSFinal.RamifiedJet.standard_cap
+  proofChain env ``KSFinal.RamifiedJet.universal_cutoff ``KSFinal.RamifiedJet.standard_pos
+  proofChain env ``KSFinal.RamifiedJet.universal_cutoff ``KSFinal.RamifiedJet.standard_exact
+  proofChain env ``KSFinal.RamifiedJet.universal_cutoff ``KSFinal.RamifiedJet.standard_hits
+  proofChain env ``KSFinal.RamifiedJet.universal_cutoff ``KSFinal.RamifiedJet.standard_safe
+  proofChain env ``KSFinal.RamifiedJet.universal_cutoff ``KSFinal.RamifiedJet.top_multiple
+  proofChain env ``KSFinal.RamifiedJet.universal_cutoff ``KSFinal.RamifiedJet.hits_of_exact
+  proofChain env ``KSFinal.RamifiedJet.universal_cutoff ``KSFinal.RamifiedJet.safe_of_exact
+  proofChain env ``KSFinal.RamifiedJet.universal_cutoff ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.RamifiedJet.universal_cutoff ``KSFinal.RamifiedJet.exact_order
+  proofChain env ``KSFinal.RamifiedJet.universal_cutoff ``KSFinal.RamifiedJet.monomial_zero
+  proofChain env ``KSFinal.RamifiedJet.universal_cutoff ``KSFinal.RamifiedJet.same_iff
+  proofChain env ``KSFinal.RamifiedJet.universal_cutoff ``KSFinal.RamifiedJet.seen_sound
+  proofChain env ``KSFinal.RamifiedJet.universal_cutoff ``KSFinal.RamifiedJet.seen_complete
+  proofChain env ``KSFinal.RamifiedJet.standard_required ``KSFinal.RamifiedJet.top_forced
+  proofChain env ``KSFinal.RamifiedJet.standard_required ``KSFinal.RamifiedJet.hits_of_exact
+  proofChain env ``KSFinal.RamifiedJet.standard_required ``KSFinal.RamifiedJet.safe_of_exact
+  proofChain env ``KSFinal.RamifiedJet.standard_required ``KSFinal.RamifiedJet.exact_order
+  proofChain env ``KSFinal.RamifiedJet.standard_required ``KSFinal.RamifiedJet.root_iff
+  proofChain env ``KSFinal.RamifiedJet.standard_required ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.RamifiedJet.standard_required ``KSFinal.RamifiedJet.monomial_zero
+  proofChain env ``KSFinal.RamifiedJet.standard_required ``KSFinal.RamifiedJet.same_iff
+  proofChain env ``KSFinal.RamifiedJet.witness_iff ``KSFinal.RamifiedJet.hits_of_exact
+  proofChain env ``KSFinal.RamifiedJet.witness_iff ``KSFinal.RamifiedJet.safe_of_exact
+  proofChain env ``KSFinal.RamifiedJet.witness_iff ``KSFinal.RamifiedJet.seen_sound
+  proofChain env ``KSFinal.RamifiedJet.witness_iff ``KSFinal.RamifiedJet.seen_complete
+  proofChain env ``KSFinal.RamifiedJet.witness_iff ``KSFinal.RamifiedJet.exact_order
+  proofChain env ``KSFinal.RamifiedJet.witness_iff ``KSFinal.RamifiedJet.same_iff
+  proofChain env ``KSFinal.RamifiedJet.standard_exact ``KSFinal.RamifiedJet.top_multiple
+  proofChain env ``KSFinal.RamifiedJet.standard_exact ``KSFinal.RamifiedJet.seen_exact
+  proofChain env ``KSFinal.RamifiedJet.standard_exact ``KSFinal.RamifiedJet.seen_sound
+  proofChain env ``KSFinal.RamifiedJet.standard_exact ``KSFinal.RamifiedJet.seen_complete
+  proofChain env ``KSFinal.RamifiedJet.standard_exact ``KSFinal.RamifiedJet.monomial_zero
+  proofChain env ``KSFinal.RamifiedJet.standard_exact ``KSFinal.RamifiedJet.same_iff
+  proofChain env ``KSFinal.RamifiedJet.hits_of_exact ``KSFinal.RamifiedJet.safe_of_exact
+  proofChain env ``KSFinal.RamifiedJet.hits_of_exact ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.RamifiedJet.hits_of_exact ``KSFinal.RamifiedJet.exact_order
+  proofChain env ``KSFinal.RamifiedJet.hits_of_exact ``KSFinal.RamifiedJet.monomial_zero

@@ -1,0 +1,114 @@
+import KSFinalQuarticJetCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead.","SupportChoice.","StructureCompetition.","SpectralMenu."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.QuarticJet.canR_iff
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.QuarticJet.canM_iff
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.QuarticJet.allowed_eq
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.QuarticJet.exact_order
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.QuarticJet.same_line
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.QuarticJet.unique_lift
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.QuarticJet.read_line
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.QuarticJet.expand_line
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.QuarticJet.nil_cubic
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.QuarticJet.nil_pair
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.QuarticJet.nil_power
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.QuarticJet.vanish_line
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.RamifiedEight.missed_of_iff
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.RamifiedEight.never_weighted
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.RamifiedEight.middle_pareto
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.RamifiedEight.robust_iff
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.RamifiedEight.stable_iff
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.RamifiedEight.intrinsic_table
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.RamifiedEight.peak_exact
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``KSFinal.RamifiedJet.monomial_zero
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``SupportChoice.minimum
+  proofChain env ``KSFinal.QuarticJet.quartic_missed ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.QuarticJet.allowed_eq
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.QuarticJet.exact_order
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.QuarticJet.unique_lift
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.QuarticJet.read_line
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.QuarticJet.expand_line
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.QuarticJet.nil_pair
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.QuarticJet.nil_cubic
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.QuarticJet.nil_power
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.RamifiedEight.intrinsic_table
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.RamifiedEight.peak_lower
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.RamifiedEight.peak_upper
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.RamifiedEight.one_lower
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.RamifiedEight.two_lower
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.RamifiedEight.three_lower
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.RamifiedEight.any_lower
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.RamifiedEight.plan1
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.RamifiedEight.plan2
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.RamifiedEight.plan3
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.RamifiedEight.plan4
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.RamifiedJet.exact_order
+  proofChain env ``KSFinal.QuarticJet.exact_table ``KSFinal.RamifiedJet.monomial_zero
+  proofChain env ``KSFinal.QuarticJet.exact_table ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.QuarticJet.exact_table ``SupportChoice.minimum
+  proofChain env ``KSFinal.QuarticJet.exact_table ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.QuarticJet.intrinsic_gap ``KSFinal.QuarticJet.allowed_eq
+  proofChain env ``KSFinal.QuarticJet.intrinsic_gap ``KSFinal.QuarticJet.unique_lift
+  proofChain env ``KSFinal.QuarticJet.intrinsic_gap ``KSFinal.QuarticJet.expand_line
+  proofChain env ``KSFinal.QuarticJet.intrinsic_gap ``KSFinal.RamifiedEight.gap_one
+  proofChain env ``KSFinal.QuarticJet.intrinsic_gap ``SpectralMenu.axes_gap
+  proofChain env ``KSFinal.QuarticJet.intrinsic_gap ``KSFinal.RamifiedJet.exact_order
+  proofChain env ``KSFinal.QuarticJet.intrinsic_gap ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.QuarticJet.no_change ``KSFinal.QuarticJet.second_coeff
+  proofChain env ``KSFinal.QuarticJet.no_change ``KSFinal.QuarticJet.on_diagonal
+  proofChain env ``KSFinal.QuarticJet.no_change ``KSFinal.QuarticJet.central_misses
+  proofChain env ``KSFinal.QuarticJet.no_change ``KSFinal.QuarticJet.jacobian_misses
+  proofChain env ``KSFinal.QuarticJet.no_change ``KSFinal.QuarticJet.variation
+  proofChain env ``KSFinal.QuarticJet.no_change ``KSFinal.QuarticJet.binary_delta
+  proofChain env ``KSFinal.QuarticJet.no_change ``KSFinal.QuarticJet.fix_product
+  proofChain env ``KSFinal.QuarticJet.no_change ``KSFinal.QuarticJet.fix_four
+  proofChain env ``KSFinal.QuarticJet.horizontal_line ``KSFinal.QuarticJet.vertical
+  proofChain env ``KSFinal.QuarticJet.horizontal_line ``KSFinal.QuarticJet.horizontal
+  proofChain env ``KSFinal.QuarticJet.horizontal_line ``KSFinal.QuarticJet.exact_order
+  proofChain env ``KSFinal.QuarticJet.horizontal_line ``KSFinal.QuarticJet.expand_line
+  proofChain env ``KSFinal.QuarticJet.horizontal_line ``KSFinal.QuarticJet.nil_cubic
+  proofChain env ``KSFinal.QuarticJet.horizontal_line ``KSFinal.QuarticJet.nil_pair
+  proofChain env ``KSFinal.QuarticJet.horizontal_line ``KSFinal.QuarticJet.unique_lift
+  proofChain env ``KSFinal.QuarticJet.horizontal_line ``KSFinal.QuarticJet.read_line
+  proofChain env ``KSFinal.QuarticJet.horizontal_line ``KSFinal.RamifiedJet.monomial_zero
+  proofChain env ``KSFinal.QuarticJet.horizontal_line ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.QuarticJet.horizontal_line ``KSFinal.RamifiedJet.exact_order
+  proofChain env ``KSFinal.QuarticJet.canM_iff ``KSFinal.QuarticJet.allowed_eq
+  proofChain env ``KSFinal.QuarticJet.canM_iff ``KSFinal.QuarticJet.unique_lift
+  proofChain env ``KSFinal.QuarticJet.canM_iff ``KSFinal.RamifiedEight.stable_iff
+  proofChain env ``KSFinal.QuarticJet.canM_iff ``SupportChoice.minimum
+  proofChain env ``KSFinal.QuarticJet.canM_iff ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.QuarticJet.canR_iff ``KSFinal.QuarticJet.allowed_eq
+  proofChain env ``KSFinal.QuarticJet.canR_iff ``KSFinal.QuarticJet.unique_lift
+  proofChain env ``KSFinal.QuarticJet.canR_iff ``KSFinal.RamifiedEight.robust_iff
+  proofChain env ``KSFinal.QuarticJet.canR_iff ``SupportChoice.minimum
+  proofChain env ``KSFinal.QuarticJet.canR_iff ``StructureCompetition.theorem1_simultaneous_minimum

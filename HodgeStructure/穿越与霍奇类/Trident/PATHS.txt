@@ -1,0 +1,95 @@
+import TridentSynthesis
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Cross."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Cross.iso_pair ``Cross.mukai_act
+  proofChain env ``Cross.iso_pair ``Cross.sign_isom
+  proofChain env ``Cross.iso_primitive ``Cross.iso_input
+  proofChain env ``Cross.low_read ``Cross.iso_input
+  proofChain env ``Cross.mix_read ``Cross.low_read
+  proofChain env ``Cross.mix_read ``Cross.iso_input
+  proofChain env ``Cross.xi_scaled ``Cross.low_read
+  proofChain env ``Cross.xi_scaled ``Cross.mix_read
+  proofChain env ``Cross.xi_scaled ``Cross.iso_input
+  proofChain env ``Cross.join_scaled ``Cross.xi_scaled
+  proofChain env ``Cross.join_scaled ``Cross.join_value
+  proofChain env ``Cross.integral_head ``Cross.reach
+  proofChain env ``Cross.low_erase ``Cross.delta_map
+  proofChain env ``Cross.low_erase ``Cross.erase
+  proofChain env ``Cross.low_erase ``Cross.step_add
+  proofChain env ``Cross.low_erase ``Cross.step_comm
+  proofChain env ``Cross.low_erase ``Cross.step_fixed
+  proofChain env ``Cross.cut_head ``Cross.cut_ch
+  proofChain env ``Cross.cut_head ``Cross.integral_head
+  proofChain env ``Cross.cut_head ``Cross.low_erase
+  proofChain env ``Cross.cut_head ``Cross.reach
+  proofChain env ``Cross.anchored_integral ``Cross.integral_head
+  proofChain env ``Cross.anchored_integral ``Cross.reach
+  proofChain env ``Cross.anchored_integral ``Cross.grade_fixed
+  proofChain env ``Cross.anchored_integral ``Cross.grade_two
+  proofChain env ``Cross.anchored_integral ``Cross.anchored_delta
+  proofChain env ``Cross.anchored_integral ``Cross.anchored_ch
+  proofChain env ``Cross.anchored_integral ``Cross.cut_ch
+  proofChain env ``Cross.anchored_integral ``Cross.delta_map
+  proofChain env ``Cross.anchored_integral ``Cross.step_comm
+  proofChain env ``Cross.anchored_integral ``Cross.step_fixed
+  proofChain env ``Cross.recover_ordinary ``Cross.point_ne
+  proofChain env ``Cross.recover_ordinary ``Cross.point_rank
+  proofChain env ``Cross.recover_ordinary ``Cross.measure_value
+  proofChain env ``Cross.recover_ordinary ``Cross.join_value
+  proofChain env ``Cross.recover_ordinary ``Cross.low_read
+  proofChain env ``Cross.one_cycle ``Cross.anchored_integral
+  proofChain env ``Cross.one_cycle ``Cross.reach
+  proofChain env ``Cross.one_cycle ``Cross.grade_two
+  proofChain env ``Cross.one_cycle ``Cross.recover_ordinary
+  proofChain env ``Cross.one_cycle ``Cross.point_rank
+  proofChain env ``Cross.one_cycle ``Cross.all_scaled
+  proofChain env ``Cross.one_cycle ``Cross.xi_scaled
+  proofChain env ``Cross.one_cycle ``Cross.mix_read
+  proofChain env ``Cross.in_span ``Cross.rebuild
+  proofChain env ``Cross.in_span ``Cross.all_scaled
+  proofChain env ``Cross.in_span ``Cross.xi_scaled
+  proofChain env ``Cross.in_span ``Cross.five_iff
+  proofChain env ``Cross.quota ``Cross.if_multiple
+  proofChain env ``Cross.quota ``Cross.all_scaled
+  proofChain env ``Cross.quota ``Cross.xi_scaled
+  proofChain env ``Cross.synthesis ``Cross.one_cycle
+  proofChain env ``Cross.synthesis ``Cross.in_span
+  proofChain env ``Cross.synthesis ``Cross.quota
+  proofChain env ``Cross.synthesis ``Cross.probe_agree
+  proofChain env ``Cross.synthesis ``Cross.by_observation
+  proofChain env ``Cross.synthesis ``Cross.anchored_integral
+  proofChain env ``Cross.synthesis ``Cross.grade_two
+  proofChain env ``Cross.synthesis ``Cross.point_ne
+  proofChain env ``Cross.synthesis ``Cross.measure_value
+  proofChain env ``Cross.synthesis ``Cross.cut_ch
+  proofChain env ``Cross.synthesis ``Cross.step_comm
+  proofChain env ``Cross.synthesis ``Cross.rebuild
+  proofChain env ``Cross.synthesis ``Cross.five_iff
+  proofChain env ``Cross.synthesis ``Cross.reach
+  proofChain env ``Cross.synthesis ``Cross.iso_input

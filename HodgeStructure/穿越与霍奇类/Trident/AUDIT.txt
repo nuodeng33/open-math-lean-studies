@@ -1,0 +1,139 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TridentMukai e7b58cf653a39d88300894bb3bbfd7c1133c01b1d84d52094a8233488ee683b7
+TridentMark d5df84b28aa1edd760008237a993b886db96b1492c8ff86b59a9b13bfc9bd9e7
+TridentRead 00c3eb66591e0f55fe36bbb4accfc3968f5314a2d26c865c103fd8f3f19e908d
+TridentXi 4e0e32346ba7c157c8b21b35cb26b5389f5abc4f99f3965456596d2c649f4602
+TridentLayers 24f0d05b0e76ea81daf6bf42b70355c04194b528af77b541d5f8ead678f2ca90
+TridentCoefficients d16762e1f2fa67d31366fad055a394ff14eac6759165b26c3c5eb1777909141e
+TridentDifference 82a1e998239bebb272c17b8aa4999510e40256d632648d5c465e7a674fcfe636
+TridentMissing b5a5c862254e582b8e4aa785ee4ebdf91793a0197b25fafde21d998b7021fa03
+TridentCut 1656eb61cdd58df5e79c45e7f94d032b127d87b13a0f391e6dc8f6abcc2f1f76
+TridentProduct a7c3336c1603a622b0a8726164ffe8bfaf790e2a55b0036a7245dc071fa96201
+TridentLift 664c4034afdc2ef7153c45091426ab2ee7d1f0a3954df707de4e7dd713fb3360
+TridentOrdinary bbaa1cd2c6938fc2e8dcf7473d8d4011c14cfb894c392a9f3f665738c323742b
+TridentOne ada18a10e19c9d00676fb0cda34523132c7a6472a046aa7ab7e481c7600bcc3f
+TridentBasis 7325c417bf0cb9f9623c9cfbddaecd4bd0b37ac13d6f036d1801ba11d956b22c
+TridentProbe eb4560f6647e478d126d9a796040e8f0a60700c16762f757c6c4a98b689bd1aa
+TridentQuota c92269bf48d2a4063ba66cda59d4f79e5f7f7fd9fde0075edafd6acf46a1ff88
+TridentSynthesis 04a03572ea82dad1d70cdde537edfdca6e9428de9bd2142221cb341b5a599a42
+TridentAudit d2c3375ea02b07d75be2a37fe699bd0f14e12936d97587b43fe5e00fe42c617e
+'Cross.back_act' depends on axioms: [propext, Quot.sound]
+'Cross.act_back' depends on axioms: [propext, Quot.sound]
+'Cross.mukai_act' depends on axioms: [propext, Quot.sound]
+'Cross.invol_orient' depends on axioms: [propext]
+'Cross.sign_isom' depends on axioms: [propext]
+'Cross.iso_pair' depends on axioms: [propext, Quot.sound]
+'Cross.iso_input' depends on axioms: [propext, Quot.sound]
+'Cross.iso_primitive' depends on axioms: [propext, Quot.sound]
+'Cross.point_rank' depends on axioms: [propext, Quot.sound]
+'Cross.low_read' depends on axioms: [propext, Quot.sound]
+'Cross.mix_read' depends on axioms: [propext, Quot.sound]
+'Cross.join_value' depends on axioms: [propext, Quot.sound]
+'Cross.xi_scaled' depends on axioms: [propext, Quot.sound]
+'Cross.join_scaled' depends on axioms: [propext, Quot.sound]
+'Cross.reach' does not depend on any axioms
+'Cross.integral_head' does not depend on any axioms
+'Cross.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.five_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.step_add' depends on axioms: [propext]
+'Cross.step_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.delta_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.step_fixed' depends on axioms: [propext]
+'Cross.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.low_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.cut_ch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.cut_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.grade_two' depends on axioms: [propext]
+'Cross.grade_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.anchored_ch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.anchored_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.anchored_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.point_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.measure_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.recover_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.all_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.one_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.rebuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.in_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.probe_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.by_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.if_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.synthesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 44 declarations
+Clean build PASS (local files)
+Inspector 8b48ddb7af8677203c3795e9267313e09ce7a562cff35ad9149ca74466d3c049
+Cross.iso_pair -> Cross.mukai_act
+Cross.iso_pair -> Cross.sign_isom
+Cross.iso_primitive -> Cross.iso_input
+Cross.low_read -> Cross.iso_input
+Cross.mix_read -> Cross.low_read
+Cross.mix_read -> Cross.iso_input
+Cross.xi_scaled -> Cross.low_read
+Cross.xi_scaled -> Cross.mix_read
+Cross.xi_scaled -> Cross.mix_read -> Cross.iso_input
+Cross.join_scaled -> Cross.xi_scaled
+Cross.join_scaled -> Cross.join_value
+Cross.integral_head -> Cross.reach
+Cross.low_erase -> Cross.delta_map
+Cross.low_erase -> Cross.erase
+Cross.low_erase -> Cross.erase -> Cross.step_add
+Cross.low_erase -> Cross.erase -> Cross.step_comm
+Cross.low_erase -> Cross.erase -> Cross.step_fixed
+Cross.cut_head -> Cross.cut_ch
+Cross.cut_head -> Cross.integral_head
+Cross.cut_head -> Cross.low_erase
+Cross.cut_head -> Cross.integral_head -> Cross.reach
+Cross.anchored_integral -> Cross.integral_head
+Cross.anchored_integral -> Cross.integral_head -> Cross.reach
+Cross.anchored_integral -> Cross.grade_fixed
+Cross.anchored_integral -> Cross.grade_fixed -> Cross.grade_two
+Cross.anchored_integral -> Cross.anchored_delta
+Cross.anchored_integral -> Cross.anchored_delta -> Cross.anchored_ch
+Cross.anchored_integral -> Cross.cut_ch
+Cross.anchored_integral -> Cross.cut_ch -> Cross.delta_map
+Cross.anchored_integral -> Cross.anchored_delta -> Cross.step_comm
+Cross.anchored_integral -> Cross.step_fixed
+Cross.recover_ordinary -> Cross.point_ne
+Cross.recover_ordinary -> Cross.point_ne -> Cross.point_rank
+Cross.recover_ordinary -> Cross.measure_value
+Cross.recover_ordinary -> Cross.measure_value -> Cross.join_value
+Cross.recover_ordinary -> Cross.measure_value -> Cross.join_value -> Cross.low_read
+Cross.one_cycle -> Cross.anchored_integral
+Cross.one_cycle -> Cross.anchored_integral -> Cross.integral_head -> Cross.reach
+Cross.one_cycle -> Cross.anchored_integral -> Cross.grade_fixed -> Cross.grade_two
+Cross.one_cycle -> Cross.recover_ordinary
+Cross.one_cycle -> Cross.recover_ordinary -> Cross.point_ne -> Cross.point_rank
+Cross.one_cycle -> Cross.all_scaled
+Cross.one_cycle -> Cross.all_scaled -> Cross.xi_scaled
+Cross.one_cycle -> Cross.all_scaled -> Cross.xi_scaled -> Cross.mix_read
+Cross.in_span -> Cross.rebuild
+Cross.in_span -> Cross.rebuild -> Cross.all_scaled
+Cross.in_span -> Cross.rebuild -> Cross.all_scaled -> Cross.xi_scaled
+Cross.in_span -> Cross.five_iff
+Cross.quota -> Cross.if_multiple
+Cross.quota -> Cross.if_multiple -> Cross.all_scaled
+Cross.quota -> Cross.if_multiple -> Cross.all_scaled -> Cross.xi_scaled
+Cross.synthesis -> Cross.one_cycle
+Cross.synthesis -> Cross.in_span
+Cross.synthesis -> Cross.quota
+Cross.synthesis -> Cross.by_observation -> Cross.probe_agree
+Cross.synthesis -> Cross.by_observation
+Cross.synthesis -> Cross.one_cycle -> Cross.anchored_integral
+Cross.synthesis -> Cross.one_cycle -> Cross.anchored_integral -> Cross.grade_fixed -> Cross.grade_two
+Cross.synthesis -> Cross.one_cycle -> Cross.recover_ordinary -> Cross.point_ne
+Cross.synthesis -> Cross.one_cycle -> Cross.recover_ordinary -> Cross.measure_value
+Cross.synthesis -> Cross.one_cycle -> Cross.anchored_integral -> Cross.cut_ch
+Cross.synthesis -> Cross.one_cycle -> Cross.anchored_integral -> Cross.anchored_delta -> Cross.step_comm
+Cross.synthesis -> Cross.in_span -> Cross.rebuild
+Cross.synthesis -> Cross.in_span -> Cross.five_iff
+Cross.synthesis -> Cross.one_cycle -> Cross.anchored_integral -> Cross.integral_head -> Cross.reach
+Cross.synthesis -> Cross.quota -> Cross.iso_input
+Proof term paths PASS: 66
+Local module replay PASS 18
+leanchecker --fresh TridentAudit
+replaying TridentAudit with --fresh
+Kernel replay PASS

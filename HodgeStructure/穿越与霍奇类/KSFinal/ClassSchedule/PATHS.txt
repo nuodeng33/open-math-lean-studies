@@ -1,0 +1,114 @@
+import KSFinalClassScheduleCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.supplied
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.schedule_single
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.schedule_exact
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.covers
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.exact_eventual
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.single
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.single_step
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.residue_lt
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.threshold
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.reduced_pair
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.compress
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.untwist
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.untwist_step
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.diff_defect_pow
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.diff_defect
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.diff_add
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.eventual_iff
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.eventual_group
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.no_false_read
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.past_contact
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.contact_le
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.exponent_le
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.finite_threshold
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.subgroup_sandwich
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.det_base
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.rank_base
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.det_block
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.rank_block
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.det_const
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.det_one
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.generated_const
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.two_d_pos
+  proofChain env ``KSFinal.ClassSchedule.integral_schedule ``KSFinal.ClassSchedule.exact_of_generated
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.signed_copies
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.signed_threshold
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.generated_sum
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.det_sum
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.generated_mul
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.exact_threshold
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.exact_of_generated
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.single_step
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.threshold
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.compress
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.det_const
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.rank_block
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.rank_base
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.det_base
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.det_block
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.det_one
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.residue_lt
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.generated_const
+  proofChain env ``KSFinal.ClassSchedule.projected ``KSFinal.ClassSchedule.two_d_pos
+  proofChain env ``KSFinal.ClassSchedule.exact_eventual ``KSFinal.ClassSchedule.reduced_pair
+  proofChain env ``KSFinal.ClassSchedule.exact_eventual ``KSFinal.ClassSchedule.untwist
+  proofChain env ``KSFinal.ClassSchedule.exact_eventual ``KSFinal.ClassSchedule.diff_defect
+  proofChain env ``KSFinal.ClassSchedule.exact_eventual ``KSFinal.ClassSchedule.det_block
+  proofChain env ``KSFinal.ClassSchedule.exact_eventual ``KSFinal.ClassSchedule.generated_const
+  proofChain env ``KSFinal.ClassSchedule.exact_eventual ``KSFinal.ClassSchedule.rank_block
+  proofChain env ``KSFinal.ClassSchedule.exact_eventual ``KSFinal.ClassSchedule.single_step
+  proofChain env ``KSFinal.ClassSchedule.schedule_exact ``KSFinal.ClassSchedule.covers
+  proofChain env ``KSFinal.ClassSchedule.schedule_exact ``KSFinal.ClassSchedule.single
+  proofChain env ``KSFinal.ClassSchedule.supplied ``KSFinal.ClassSchedule.schedule_exact
+  proofChain env ``KSFinal.ClassSchedule.supplied ``KSFinal.ClassSchedule.schedule_single
+  proofChain env ``KSFinal.ClassSchedule.supplied ``KSFinal.ClassSchedule.covers
+  proofChain env ``KSFinal.ClassSchedule.supplied ``KSFinal.ClassSchedule.single_step
+  proofChain env ``KSFinal.ClassSchedule.eventual_group ``KSFinal.ClassSchedule.finite_threshold
+  proofChain env ``KSFinal.ClassSchedule.eventual_group ``KSFinal.ClassSchedule.past_contact
+  proofChain env ``KSFinal.ClassSchedule.eventual_group ``KSFinal.ClassSchedule.subgroup_sandwich
+  proofChain env ``KSFinal.ClassSchedule.eventual_group ``KSFinal.ClassSchedule.no_false_read
+  proofChain env ``KSFinal.ClassSchedule.eventual_group ``KSFinal.ClassSchedule.exponent_le
+  proofChain env ``KSFinal.ClassSchedule.eventual_iff ``KSFinal.ClassSchedule.past_contact
+  proofChain env ``KSFinal.ClassSchedule.eventual_iff ``KSFinal.ClassSchedule.no_false_read
+  proofChain env ``KSFinal.ClassSchedule.eventual_iff ``KSFinal.ClassSchedule.contact_le
+  proofChain env ``KSFinal.ClassSchedule.eventual_iff ``KSFinal.ClassSchedule.exponent_le
+  proofChain env ``KSFinal.ClassSchedule.exact_threshold ``KSFinal.ClassSchedule.compress
+  proofChain env ``KSFinal.ClassSchedule.exact_threshold ``KSFinal.ClassSchedule.threshold
+  proofChain env ``KSFinal.ClassSchedule.exact_threshold ``KSFinal.ClassSchedule.single_step
+  proofChain env ``KSFinal.ClassSchedule.exact_threshold ``KSFinal.ClassSchedule.exact_of_generated
+  proofChain env ``KSFinal.ClassSchedule.single ``KSFinal.ClassSchedule.compress
+  proofChain env ``KSFinal.ClassSchedule.single ``KSFinal.ClassSchedule.single_step
+  proofChain env ``KSFinal.ClassSchedule.single ``KSFinal.ClassSchedule.threshold
+  proofChain env ``KSFinal.ClassSchedule.single ``KSFinal.ClassSchedule.untwist
+  proofChain env ``KSFinal.ClassSchedule.compress ``KSFinal.ClassSchedule.generated_const
+  proofChain env ``KSFinal.ClassSchedule.compress ``KSFinal.ClassSchedule.det_const
+  proofChain env ``KSFinal.ClassSchedule.compress ``KSFinal.ClassSchedule.det_one
