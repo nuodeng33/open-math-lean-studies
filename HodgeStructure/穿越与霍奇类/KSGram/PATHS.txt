@@ -1,0 +1,178 @@
+import KSFullGramEnd
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSGram.centerSum ``KSGram.centerGood
+  proofChain env ``KSGram.centerSum ``KSGram.centerZ
+  proofChain env ``KSGram.centerSum ``KSFull.chargeExact
+  proofChain env ``KSGram.centerSum ``KSEnergy.sharp
+  proofChain env ``KSGram.centerSum ``KSEnergy.faithfulOne
+  proofChain env ``KSGram.centerSum ``KSGram.standardAxis
+  proofChain env ``KSGram.centerSum ``KSGram.standardInverse
+  proofChain env ``KSGram.centerZ ``KSGram.actualMass
+  proofChain env ``KSGram.centerZ ``KSFull.overField
+  proofChain env ``KSGram.centerZ ``KSGram.splitOmega
+  proofChain env ``KSGram.centerZ ``KSGram.Quaternion.firstMass
+  proofChain env ``KSGram.centerZ ``KSGram.Quaternion.secondMass
+  proofChain env ``KSGram.centerZ ``KSGram.factorsSum
+  proofChain env ``KSGram.Quaternion.secondMass ``KSGram.Quaternion.secondAverage
+  proofChain env ``KSGram.Quaternion.secondMass ``KSGram.wedgeComp
+  proofChain env ``KSGram.Quaternion.secondMass ``KSGram.wedgeOdd
+  proofChain env ``KSGram.Quaternion.secondMass ``KSGram.wedgeEven
+  proofChain env ``KSGram.Quaternion.secondMass ``KSGram.wedgeCov
+  proofChain env ``KSGram.wedgeCov ``KSGram.covariance
+  proofChain env ``KSGram.wedgeCov ``KSGram.reflect
+  proofChain env ``KSGram.wedgeCov ``KSGram.innerAtom
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.Ortho.window
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.Window.pairAverage
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.Window.coreAverage
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.Window.coreMass
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.Window.pairWedge
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.wedgeOdd
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.wedgeEven
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.wedgeCov
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.covariance
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.deleteAverage
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.oneWedge
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.oneAtom
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.Ortho.residualMass
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.Ortho.pythagoras
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.quat
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.antiVectors
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.restDistinct
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.restAnti
+  proofChain env ``KSGram.Ortho.decomposition ``KSFull.overField
+  proofChain env ``KSGram.Ortho.decomposition ``KSGram.splitOmega
+  proofChain env ``KSGram.Ortho.decomposition ``KSFull.closedForm
+  proofChain env ``KSGram.Ortho.commonPieces ``KSGram.Window.own
+  proofChain env ``KSGram.Ortho.commonPieces ``KSGram.Window.coreShared
+  proofChain env ``KSGram.Ortho.commonPieces ``KSGram.Window.sharedExtra
+  proofChain env ``KSGram.Ortho.commonPieces ``KSGram.Ortho.residualShared
+  proofChain env ``KSGram.Ortho.commonPieces ``KSGram.antiVectors
+  proofChain env ``KSGram.Ortho.gapExact ``KSGram.Ortho.decomposition
+  proofChain env ``KSGram.Ortho.gapExact ``KSGram.Window.onCommon
+  proofChain env ``KSGram.Ortho.gapExact ``KSGram.Ortho.commonPieces
+  proofChain env ``KSGram.Ortho.gapExact ``KSGram.Ortho.seeAll
+  proofChain env ``KSGram.Ortho.gapExact ``KSGram.Ortho.mixEigen
+  proofChain env ``KSGram.Ortho.gapExact ``KSGram.mixedD
+  proofChain env ``KSGram.Ortho.gapExact ``KSGram.mixedResidual
+  proofChain env ``KSGram.Ortho.gapExact ``KSGram.ownCharge
+  proofChain env ``KSGram.Ortho.gapExact ``KSEnergy.Adapted.chargeSquare
+  proofChain env ``KSGram.Triple.exclusion ``KSGram.Ortho.gapExact
+  proofChain env ``KSGram.Triple.exclusion ``KSGram.Triple.noSquare
+  proofChain env ``KSGram.Triple.exclusion ``KSGram.Window.thirdZero
+  proofChain env ``KSGram.Ortho.unrestricted ``KSGram.overPair
+  proofChain env ``KSGram.Ortho.unrestricted ``KSGram.baseTests.period
+  proofChain env ``KSGram.Ortho.unrestricted ``KSGram.turnByCp
+  proofChain env ``KSGram.Ortho.unrestricted ``KSGram.byCommuting
+  proofChain env ``KSGram.Ortho.unrestricted ``KSGram.planeAll
+  proofChain env ``KSGram.Ortho.unrestricted ``KSClifford.System.dPlane
+  proofChain env ``KSGram.Ortho.unrestricted ``KSClifford.System.dChi
+  proofChain env ``KSGram.Ortho.unrestricted ``KSGram.Ortho.commonPieces
+  proofChain env ``KSGram.Ortho.unrestricted ``KSGram.Ortho.decomposition
+  proofChain env ``KSGram.Triple.outside ``KSGram.over.test
+  proofChain env ``KSGram.Triple.outside ``KSGram.over.b
+  proofChain env ``KSGram.Triple.outside ``KSGram.fixed.test
+  proofChain env ``KSGram.Triple.outside ``KSGram.boostFrame
+  proofChain env ``KSGram.Triple.outside ``KSGram.boostRotation
+  proofChain env ``KSGram.Triple.outside ``KSGram.Triple.exclusion
+  proofChain env ``KSGram.Triple.signedOnly ``KSGram.Triple.commonShifted
+  proofChain env ``KSGram.Triple.signedOnly ``KSGram.Triple.shiftCost
+  proofChain env ``KSGram.Triple.signedOnly ``KSGram.Triple.balance
+  proofChain env ``KSGram.Triple.signedOnly ``KSGram.Triple.needsNegative
+  proofChain env ``KSGram.Triple.commonShifted ``KSGram.Triple.both
+  proofChain env ``KSGram.Triple.commonShifted ``KSGram.specialShift
+  proofChain env ``KSGram.Triple.commonShifted ``KSGram.antiShift
+  proofChain env ``KSGram.Triple.commonShifted ``KSGram.commShift
+  proofChain env ``KSGram.Triple.commonShifted ``KSGram.bridgeTwist
+  proofChain env ``KSGram.Triple.commonShifted ``KSGram.bridgeInvolution
+  proofChain env ``KSGram.Triple.commonShifted ``KSGram.fromGenerators
+  proofChain env ``KSGram.Triple.commonShifted ``KSGram.baseTests.exact
+  proofChain env ``KSGram.Triple.shiftCost ``KSGram.Ortho.decomposition
+  proofChain env ``KSGram.Triple.shiftCost ``KSGram.shiftReal
+  proofChain env ``KSGram.Triple.shiftCost ``KSGram.bridgeZ
+  proofChain env ``KSGram.Triple.shiftCost ``KSGram.bridgeSpin
+  proofChain env ``KSGram.Triple.shiftCost ``KSGram.bridgeScale
+  proofChain env ``KSGram.Triple.shiftCost ``KSGram.vecScales
+  proofChain env ``KSGram.Triple.shiftCost ``KSGram.parallelogram
+  proofChain env ``KSGram.Triple.shiftCost ``KSGram.pullSq
+  proofChain env ``KSGram.Triple.shiftCost ``KSClifford.evaluate₂
+  proofChain env ``KSGram.Triple.shiftCost ``KSTorus.onCoordinates
+  proofChain env ``KSGram.Triple.shiftCost ``KSClifford.System.scaleOmega
+  proofChain env ``KSGram.Triple.shiftCost ``KSClifford.System.scaleChi
+  proofChain env ``KSGram.Triple.balance ``KSGram.Triple.ordinary
+  proofChain env ``KSGram.Triple.balance ``KSGram.Ortho.gapExact
+  proofChain env ``KSGram.Triple.balance ``KSGram.fixedPair
+  proofChain env ``KSGram.Triple.balance ``KSGram.antiTrace
+  proofChain env ``KSGram.Triple.balance ``KSGram.twistsAnti
+  proofChain env ``KSGram.Triple.balance ``KSGram.ownCharge
+  proofChain env ``KSGram.Quartet.outside ``KSGram.Quartet.target
+  proofChain env ``KSGram.Quartet.outside ``KSGram.Quartet.vanishes
+  proofChain env ``KSGram.Quartet.outside ``KSGram.Quartet.exclusion
+  proofChain env ``KSGram.Quartet.outside ``KSGram.Quartet.shiftedBack
+  proofChain env ``KSGram.Quartet.outside ``KSGram.fixed.returnBoth
+  proofChain env ``KSGram.Quartet.outside ``KSGram.oppositeShift
+  proofChain env ``KSGram.Quartet.outside ``KSGram.axisFromTwist
+  proofChain env ``KSGram.Quartet.outside ``KSGram.fixed.test
+  proofChain env ``KSGram.Quartet.outside ``KSGram.shiftReal
+  proofChain env ``KSGram.Quartet.outside ``KSGram.bridgeZ
+  proofChain env ``KSGram.Quartet.outside ``KSGram.Triple.noSquare
+  proofChain env ``KSGram.Quartet.boundaries ``KSGram.sameFiber
+  proofChain env ``KSGram.Quartet.boundaries ``KSGram.invariantIff
+  proofChain env ``KSGram.Quartet.boundaries ``KSTorus.allPeriods
+  proofChain env ``KSGram.Quartet.boundaries ``KSGram.truncateOne
+  proofChain env ``KSGram.Quartet.boundaries ``KSGram.Ortho.positiveAll
+  proofChain env ``KSGram.Quartet.boundaries ``KSGram.Triple.fullBreak
+  proofChain env ``KSGram.Quartet.boundaries ``KSGram.Ortho.positiveFixed
+  proofChain env ``KSGram.Quartet.boundaries ``KSGram.Triple.productsOnly
+  proofChain env ``KSGram.Quartet.boundaries ``KSGram.Quartet.fixedBreak
+  proofChain env ``KSGram.Quartet.boundaries ``KSGram.Triple.notEvenLimit
+  proofChain env ``KSGram.Quartet.boundaries ``KSGram.positiveTest
+  proofChain env ``KSGram.Quartet.boundaries ``KSGram.productsEq
+  proofChain env ``KSGram.Quartet.boundaries ``KSGram.noProductLimit
+  proofChain env ``KSGram.atAnchor ``KSGram.chosen
+  proofChain env ``KSGram.atAnchor ``KSGram.Quartet.boundaries
+  proofChain env ``KSGram.atAnchor ``KSGram.tiltEnergy
+  proofChain env ``KSGram.atAnchor ``KSGram.lineTilt
+  proofChain env ``KSGram.atAnchor ``KSFull.axisFrame
+  proofChain env ``KSGram.atAnchor ``KSFull.axisForm
+  proofChain env ``KSGram.atAnchor ``KSGram.Ortho.liveEnergy
+  proofChain env ``KSGram.atAnchor ``KSGram.sharedPrimitive
+  proofChain env ``KSGram.atAnchor ``KSGram.sharedTrace
+  proofChain env ``KSGram.atAnchor ``KSGram.inverseFormula
+  proofChain env ``KSGram.atAnchor ``KSGram.noTrace
+  proofChain env ``KSGram.atAnchor ``KSGram.tracePair
+  proofChain env ``KSGram.atAnchor ``KSEnergy.Adapted.decomposition
+  proofChain env ``KSGram.atAnchor ``KSFull.chargeExact
+  proofChain env ``KSGram.atAnchor ``KSFull.flux
+  proofChain env ``KSGram.atAnchor ``KSGram.Triple.shiftCost
+  proofChain env ``KSGram.atAnchor ``KSGram.Quartet.vanishes
+  proofChain env ``KSGram.atAnchor ``KSGram.Window.coreMass
+  proofChain env ``KSGram.atAnchor ``KSGram.covariance
+  proofChain env ``KSGram.atAnchor ``KSFull.overField
+  proofChain env ``KSGram.atAnchor ``KSFull.closedForm

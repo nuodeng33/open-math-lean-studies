@@ -1,0 +1,77 @@
+import ShortLaw
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["TestCost.", "TiltChoice."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``TestCost.sharp_trace ``TestCost.sharp_law
+  proofChain env ``TestCost.sharp_trace ``TestCost.extract
+  proofChain env ``TestCost.sharp_trace ``TestCost.certify
+  proofChain env ``TestCost.sharp_trace ``TestCost.outer_price
+  proofChain env ``TestCost.sharp_trace ``TestCost.cube
+  proofChain env ``TestCost.sharp_trace ``TestCost.find_vector
+  proofChain env ``TestCost.sharp_trace ``TestCost.witness
+  proofChain env ``TestCost.sharp_trace ``TestCost.split_coordinates
+  proofChain env ``TestCost.sharp_trace ``TiltChoice.radical
+  proofChain env ``TestCost.sharp_trace ``TiltChoice.local_coeff
+  proofChain env ``TestCost.sharp_law ``TestCost.outer_ne
+  proofChain env ``TestCost.sharp_law ``TestCost.outer_clear
+  proofChain env ``TestCost.sharp_law ``TestCost.outer_price
+  proofChain env ``TestCost.sharp_law ``TestCost.extract
+  proofChain env ``TestCost.outer_clear ``TestCost.outer_symm
+  proofChain env ``TestCost.outer_clear ``TestCost.square
+  proofChain env ``TestCost.outer_clear ``TiltChoice.worldwide
+  proofChain env ``TestCost.outer_symm ``TestCost.converted
+  proofChain env ``TestCost.square ``TestCost.converted
+  proofChain env ``TestCost.outer_price ``TestCost.converted
+  proofChain env ``TestCost.extract ``TestCost.certify
+  proofChain env ``TestCost.extract ``TestCost.witness
+  proofChain env ``TestCost.extract ``TiltChoice.radical
+  proofChain env ``TestCost.extract ``TiltChoice.full_nonneg
+  proofChain env ``TestCost.certify ``TiltChoice.full_nonneg
+  proofChain env ``TestCost.witness ``TestCost.split_coordinates
+  proofChain env ``TestCost.witness ``TestCost.lift_section
+  proofChain env ``TestCost.witness ``TestCost.find_vector
+  proofChain env ``TestCost.witness ``TestCost.transported
+  proofChain env ``TestCost.witness ``TestCost.respects
+  proofChain env ``TestCost.witness ``TestCost.move_vec
+  proofChain env ``TestCost.respects ``TestCost.recover_null
+  proofChain env ``TestCost.respects ``TestCost.move_vec
+  proofChain env ``TestCost.recover_null ``TestCost.lift_section
+  proofChain env ``TestCost.lift_section ``TestCost.nonsingular
+  proofChain env ``TestCost.lift_section ``TestCost.toR_det
+  proofChain env ``TestCost.lift_section ``TestCost.int_symm
+  proofChain env ``TestCost.lift_section ``TestCost.rewrite_form
+  proofChain env ``TestCost.lift_section ``TestCost.toR_prod
+  proofChain env ``TestCost.lift_section ``TestCost.toR_transpose
+  proofChain env ``TestCost.nonsingular ``TestCost.reflected
+  proofChain env ``TestCost.rewrite_form ``TestCost.reflected
+  proofChain env ``TestCost.find_vector ``TestCost.root_matrix
+  proofChain env ``TestCost.find_vector ``TestCost.orthogonalize
+  proofChain env ``TestCost.find_vector ``TestCost.cube
+  proofChain env ``TestCost.find_vector ``TestCost.weighted
+  proofChain env ``TestCost.root_matrix ``TestCost.spectrum
+  proofChain env ``TestCost.orthogonalize ``TestCost.spectrum

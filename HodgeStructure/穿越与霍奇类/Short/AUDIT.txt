@@ -1,0 +1,99 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TiltLine a2318d2cb259e03d46fd8a20489a1145aa39735c742034adbf877f1a9cedf09b
+TiltRadical 216acc096c3a76db6db77f4f110307ea0437bee7158e8414881580f5f582c107
+ShortBox 0d099f040ad9a9319fa6426e7e53d8d761ad592fe1888e9603753299100c0d9b
+ShortSquare 2a8fdca378c67551b947726a817635613018ed3c173303e4a74c5c32dc23b534
+ShortTrace c7cd118ed2513e12c9774676c7a7b2a73c4dc6be32ca84db014a82902f82d383
+ShortSplit d8a993599b1af3beb33b5c8ebdba2832ac7443b1a87a61b5bda1a13aec0a9d73
+ShortLift e6eee050ff4e1a4a86d55ead6f8f560dbac01cc527859c1262593e46065a2895
+ShortWitness 9246b20b7f2beaf0ff050a53840ea17468bf333784c90094476ed82db038f887
+ShortRankOne 87f7531ee98ddaf064fe99ea3ca9d96fb6bce1dea7a02b062d8179d21662199d
+ShortLaw 5ea4fbb3f11507e57993a54d0b54208e56bb0af544cfa552fca2b7b50d273a6a
+ShortAudit 1d204b8c946f303dfcde8ef371c976a4fe82f8c966aee8d0ec5c9a435e16037f
+'TestCost.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.root_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.orthogonalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.find_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.split_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.rewrite_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.nonsingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.toR_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.toR_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.toR_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.int_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.lift_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.recover_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.move_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.transported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.respects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.converted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.outer_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.outer_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.outer_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.outer_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.sharp_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestCost.sharp_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 30 declarations
+Clean build PASS (local files)
+Inspector def8ef37cb40f1f3daab9633da40ca134deb3b818eb2577a7de9ef86cd6ceb7f
+TestCost.sharp_trace -> TestCost.sharp_law
+TestCost.sharp_trace -> TestCost.sharp_law -> TestCost.extract
+TestCost.sharp_trace -> TestCost.sharp_law -> TestCost.extract -> TestCost.certify
+TestCost.sharp_trace -> TestCost.sharp_law -> TestCost.outer_price
+TestCost.sharp_trace -> TestCost.sharp_law -> TestCost.extract -> TestCost.witness -> TestCost.find_vector -> TestCost.cube
+TestCost.sharp_trace -> TestCost.sharp_law -> TestCost.extract -> TestCost.witness -> TestCost.find_vector
+TestCost.sharp_trace -> TestCost.sharp_law -> TestCost.extract -> TestCost.witness
+TestCost.sharp_trace -> TestCost.sharp_law -> TestCost.extract -> TestCost.witness -> TestCost.split_coordinates
+TestCost.sharp_trace -> TestCost.sharp_law -> TestCost.extract -> TiltChoice.radical
+TestCost.sharp_trace -> TestCost.sharp_law -> TestCost.extract -> TiltChoice.radical -> TiltChoice.all_lines -> TiltChoice.local_coeff
+TestCost.sharp_law -> TestCost.outer_ne
+TestCost.sharp_law -> TestCost.outer_clear
+TestCost.sharp_law -> TestCost.outer_price
+TestCost.sharp_law -> TestCost.extract
+TestCost.outer_clear -> TestCost.outer_symm
+TestCost.outer_clear -> TestCost.square
+TestCost.outer_clear -> TiltChoice.worldwide
+TestCost.outer_symm -> TestCost.converted
+TestCost.square -> TestCost.converted
+TestCost.outer_price -> TestCost.converted
+TestCost.extract -> TestCost.certify
+TestCost.extract -> TestCost.witness
+TestCost.extract -> TiltChoice.radical
+TestCost.extract -> TiltChoice.full_nonneg
+TestCost.certify -> TiltChoice.full_nonneg
+TestCost.witness -> TestCost.split_coordinates
+TestCost.witness -> TestCost.lift_section
+TestCost.witness -> TestCost.find_vector
+TestCost.witness -> TestCost.transported
+TestCost.witness -> TestCost.respects
+TestCost.witness -> TestCost.move_vec
+TestCost.respects -> TestCost.recover_null
+TestCost.respects -> TestCost.move_vec
+TestCost.recover_null -> TestCost.lift_section
+TestCost.lift_section -> TestCost.nonsingular
+TestCost.lift_section -> TestCost.toR_det
+TestCost.lift_section -> TestCost.int_symm
+TestCost.lift_section -> TestCost.rewrite_form
+TestCost.lift_section -> TestCost.toR_prod
+TestCost.lift_section -> TestCost.toR_transpose
+TestCost.nonsingular -> TestCost.reflected
+TestCost.rewrite_form -> TestCost.reflected
+TestCost.find_vector -> TestCost.root_matrix
+TestCost.find_vector -> TestCost.orthogonalize
+TestCost.find_vector -> TestCost.cube
+TestCost.find_vector -> TestCost.weighted
+TestCost.root_matrix -> TestCost.spectrum
+TestCost.orthogonalize -> TestCost.spectrum
+Proof term paths PASS: 48
+leanchecker --fresh ShortAudit
+replaying ShortAudit with --fresh
+Kernel replay PASS

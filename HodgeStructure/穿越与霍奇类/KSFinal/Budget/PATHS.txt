@@ -1,0 +1,183 @@
+import KSFinalBudgetCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","KSFull.","KSClifford.","NineTable.","KSSpectrum.","KSEnergy."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.cube_exists
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.simple_cube
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.cube_not_rat
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.single_cubic
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.singleton_maps
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.singleton_products
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.FamilyData.polarized
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.FamilyData.obstruction
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.three_not_four
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.three_enough
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.FamilyData.six_error
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.FamilyData.six_certificate
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.FamilyData.short_pair
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.FamilyData.sharp_of_six
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.pair_data
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.FamilyData.shared_read
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.Readings.six_detect
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.three_readings
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.six_layers
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.Readings.six_small
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.Readings.recover_reading
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.Readings.bilinear
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.Readings.unnormalized
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.Readings.signal_read
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.Readings.expansion
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.eventual_span
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.recover_pair
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.jet.bracket
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.jet.direction
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.jet.position
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.coordinate_data
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Budget.rotations_on_closed
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.fields_all
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.fields_complete
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.FamilyData.obstruction
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.FamilyData.all_complete
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.readings_exist
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.family_exists
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.punctured
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.every_tensor
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.all_small
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.eventually_good
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.generated_closed
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.generated_le
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.jet_exists
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.first_attainable
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.signal_read
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.centre_read
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.expansion
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.by_parts
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.ac
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.bc
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.ae
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.be
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.continuous_rest
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.continuous_high
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.continuous_tail
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.recover_reading
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.joint_scalar
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.bilinear
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.left_expansion
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.right_expansion
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.Readings.scaled_period
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.from_two_layers
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.recover_next
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.recover_pair
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.twice_left
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.bracket_vanish
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.left_cross
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.X_cross_Y
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.jet.isolate
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.jet.bracket
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.jet.direction
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.jet.position
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.eventual_span
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.continuous_form
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.attainable_closed
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.rotations_closed
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.basic_closed
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.same_start
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.coordinate_data
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Budget.off_one
+  proofChain env ``KSFinal.Budget.FamilyData.all_tests ``KSFinal.Budget.FamilyData.common_eq
+  proofChain env ``KSFinal.Budget.FamilyData.all_tests ``KSFinal.Budget.FamilyData.products_eq
+  proofChain env ``KSFinal.Budget.FamilyData.all_tests ``KSFinal.Budget.FamilyData.independent_types
+  proofChain env ``KSFinal.Budget.FamilyData.all_tests ``KSFinal.Budget.FamilyData.all_complete
+  proofChain env ``KSFinal.Budget.FamilyData.free_of_divisors ``KSFinal.Budget.FamilyData.one_use
+  proofChain env ``KSFinal.Budget.FamilyData.free_of_divisors ``KSFinal.Budget.FamilyData.basic_le
+  proofChain env ``KSFinal.Budget.FamilyData.free_of_divisors ``KSFinal.Budget.FamilyData.shared_read
+  proofChain env ``KSFinal.Budget.FamilyData.free_of_divisors ``KSFinal.Budget.FamilyData.square_in
+  proofChain env ``KSFinal.Budget.three_not_four ``KSFinal.Budget.six_exists
+  proofChain env ``KSFinal.Budget.three_not_four ``KSFinal.Budget.FamilyData.sharp_of_six
+  proofChain env ``KSFinal.Budget.three_not_four ``KSFinal.Budget.FamilyData.six_identity
+  proofChain env ``KSFinal.Budget.three_not_four ``KSFinal.Budget.FamilyData.six_blind
+  proofChain env ``KSFinal.Budget.three_not_four ``KSFinal.Budget.reverse_anti
+  proofChain env ``KSFinal.Budget.three_not_four ``KSFinal.Budget.trace_odd_unit
+  proofChain env ``KSFinal.Budget.three_not_four ``KSFinal.Budget.commute_even
+  proofChain env ``KSFinal.Budget.three_not_four ``KSFinal.Budget.small_letter
+  proofChain env ``KSFinal.Budget.three_not_four ``KSFinal.Budget.pair_control
+  proofChain env ``KSFinal.Budget.three_not_four ``KSFinal.Budget.short_star
+  proofChain env ``KSFinal.Budget.three_not_four ``KSFinal.Budget.short_all
+  proofChain env ``KSFinal.Budget.three_not_four ``KSFinal.Budget.Readings.short_reading
+  proofChain env ``KSFinal.Budget.three_not_four ``KSFinal.Budget.FamilyData.needed
+  proofChain env ``KSFinal.Budget.rationals_three ``KSFinal.Budget.three_not_four
+  proofChain env ``KSFinal.Budget.rationals_three ``KSFinal.Budget.FamilyData.six_certificate
+  proofChain env ``KSFinal.Budget.rationals_four ``KSFinal.Budget.total_degree
+  proofChain env ``KSFinal.Budget.rationals_four ``KSFinal.Budget.FamilyData.obstruction
+  proofChain env ``KSFinal.Budget.rationals_four ``KSFinal.Budget.Readings.every_tensor
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFull.allPolar
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFull.transfer
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFull.allFrames
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFull.rationalTransport
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFull.pulledPositive
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSEnergy.pullPolar
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Actual.exact_original
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Actual.ordinary_threshold
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Actual.uniform_pair
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Forms.contracted_axis
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFull.eV_anti
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFull.eV_square
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSClifford.System.dChi
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSClifford.System.dPlane
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSClifford.System.pureOmega
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Quartic.split_two
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Quartic.stabilizer_closed
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Quartic.pair_intertwines
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Quartic.complex_weights
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Quartic.certificate_observed
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Quartic.certificate_raw
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Quartic.observed_signals
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFull.rawPacket
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Forms.full_signal
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Actual.factor_similarity
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Actual.trial_ne
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFull.weightedInverse
+  proofChain env ``KSFinal.Budget.genuine_cubic ``KSFinal.Actual.orthogonal_universal
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Actual.orthogonal_universal
+  proofChain env ``KSFinal.Budget.total_degree ``KSFull.weightedInverse
+  proofChain env ``KSFinal.Budget.total_degree ``KSFull.isometryV
+  proofChain env ``KSFinal.Budget.total_degree ``KSFull.expandV
+  proofChain env ``KSFinal.Budget.total_degree ``KSClifford.System.swap
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Quartic.all_actions
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Quartic.pair_intertwines
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Quartic.action_commutator
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Quartic.slot_other
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Quartic.slot_same
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Quartic.star_all
+  proofChain env ``KSFinal.Budget.total_degree ``KSFinal.Quartic.complete_star
+  proofChain env ``KSFinal.Budget.FamilyData.all_tests ``KSFinal.Quartic.certificate_zero
+  proofChain env ``KSFinal.Budget.FamilyData.all_tests ``KSFinal.Quartic.type_iff
+  proofChain env ``KSFinal.Budget.FamilyData.all_tests ``KSFinal.Quartic.universal_tensor
+  proofChain env ``KSFinal.Budget.FamilyData.all_tests ``KSFinal.Quartic.lie_generation
+  proofChain env ``KSFinal.Budget.FamilyData.all_tests ``KSFinal.Actual.ordinary_threshold
+  proofChain env ``KSFinal.Budget.FamilyData.all_tests ``KSFinal.Actual.exact_original

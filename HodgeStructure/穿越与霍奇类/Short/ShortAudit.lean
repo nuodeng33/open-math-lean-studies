@@ -1,0 +1,32 @@
+import ShortLaw
+
+#print axioms TestCost.cube
+#print axioms TestCost.spectrum
+#print axioms TestCost.root_matrix
+#print axioms TestCost.orthogonalize
+#print axioms TestCost.weighted
+#print axioms TestCost.find_vector
+#print axioms TestCost.split_coordinates
+#print axioms TestCost.reflected
+#print axioms TestCost.rewrite_form
+#print axioms TestCost.nonsingular
+#print axioms TestCost.toR_prod
+#print axioms TestCost.toR_transpose
+#print axioms TestCost.toR_det
+#print axioms TestCost.int_symm
+#print axioms TestCost.lift_section
+#print axioms TestCost.recover_null
+#print axioms TestCost.move_vec
+#print axioms TestCost.transported
+#print axioms TestCost.respects
+#print axioms TestCost.witness
+#print axioms TestCost.converted
+#print axioms TestCost.outer_ne
+#print axioms TestCost.outer_symm
+#print axioms TestCost.square
+#print axioms TestCost.outer_price
+#print axioms TestCost.certify
+#print axioms TestCost.outer_clear
+#print axioms TestCost.extract
+#print axioms TestCost.sharp_law
+#print axioms TestCost.sharp_trace

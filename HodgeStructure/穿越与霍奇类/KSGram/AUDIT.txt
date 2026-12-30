@@ -1,0 +1,560 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+NineEdges d34393a9edf00b7b0441aabb6ed469252abf9e8fc8640b92635ec0acd2f04423
+NineCuts a8e14364185815314ba89f0879fa162c182e4811358b0fc73ddb2170fbf87566
+NineData 95904f93c5c9cb7be42b006ecd7a2e8c87e1bb0f654e0b2eb3841d3b880a38e3
+NineMinor 63f7a0b57eb752cbb886ee38d2300e44d8ecdbf379d89d0f4607b18ae0cfb100
+NineCompute 667f89cd9cbacae975d683bb80ae03ddad5a9833e5a223ddf45bfdf56838b90e
+NineLift 36bda102c3db47e333f015f506cd32a781838164692c6b5ba0231838ebab295c
+NineProbe 6a4c2ae0f72582ae6d6e6202fe13451570aba217fbac1ab2663c356761369c7a
+NineSpin 82cfda8e47bcaafeac7b3532aaecec3330930fe76f60f55ba2bcd5aaf823b773
+NineMark 580bbd49ed471b047f18a2e4e1680704f2864d15c459c4621fc07a71dc6dfaf2
+KSFullRows e58b4d004ebda185ffb5e9afc68a6679ff3c663e99ce483a285b1b4528f67a13
+KSFullGauss d7ab54d4616084b5f44ca6edb6432d78a42a6233c3c6f5bbc7c9889765e68aee
+KSFullM0 7594bfe00e7f6c9d785ce075eac961a362eb839be095458dc4ef8be95cba325d
+KSFullM1 bc8279d1c66037f546f5426c560f60f16596a33dd2a74b96dc7160e3474bc853
+KSFullM2 dd37a985d866d3211f1a94e2279ed08c03f5f269d91adbf673b6edb2526172e4
+KSFullM3 1d73465c68a108ca1e75269933fb3e943a54b839865b6f231f87f8d5bf0599f9
+KSFullY0 77a5058d4ce0516e994285df5fd478e0f718916c7e4f792eccb15d5882a4f332
+KSFullY1 46458f9c4e431f9c2a62ad83d2c27a6bc7135d7ca242dd2f0d111030f03c0b64
+KSFullY2 16cd206812fc1ddc4f624f3feece06d880a2fc7ea1409c461f326f8093bda79c
+KSFullY3 48df9e387a437743e5bfcbb66da91d84a06c6b6f2cebb5355a17b1c32304c132
+KSFullX0 68a3a1bcfd3d8f39a7ba02e7e52331aa80abbb37ed683cb77f5b1526673170a4
+KSFullX1 95c3ae314cbedae52e96a70d23d8afe5032868fb427ab37f773997b88788f0c8
+KSFullX2 78b1a93e4064a54a16ba1a3de0564f3b35b6a15c28e77058ffa76647bc3a3a6b
+KSFullX3 a0af24050b7a9e82d8c639966c798815699e84d48c66da1ff9bc8b75bbce8a56
+KSFullMoment 29531472e65a5d0bb6e977ff62d110226730576626b62eaed5dc37cfd669583c
+KSFullPolar bfd4c10793b1601573114ed0669e7973a18a8887ff414c846ff9894aec7f6d28
+KSFullSix 6de6bb3f30c95ca81dea87f35e3160580c4b6c8425a957193ca4a4c93ba416c9
+KSFullCross 2d9f20a5d2f975e009fc838b2cec004c2309215b6438cecf6c7c4853ed6b006d
+KSFullInf a56bad744713ac3cf58e88af30cb617d0b5a7a82b8bf7a04e97fe9a50b9f1d76
+KSFullSigned ed314466c3fd6f1721a94db1a08c3446a5adfabbdb8fc3408da0f898b58ba8d2
+KSFullColumns fc54484c0ae82b27c13776671ee3732aaf2fb57194b24507d84d1e9d3100006b
+KSFullClosure 7de0efc9738db82b30bc0ca5713a90f99db12b7dd938ad800d7d8ae27c48cca2
+KSFullSpin 62201b9b17983a8639699698e3f7d5ed9a839b55f6d429c3fedfb368093b87a1
+KSFullBorder 10c37f49d1dbe1d7aa4217354874e22449fd26fdf1dc5caa73fa7222f362389f
+KSFullMinor 12dbe6fef15af867f8756222d18bfbacbdf218a6178ae712d83f086119b87c36
+KSFullSlot 5f525924aa7d6078597623c3c46829d44d4a0c2db8b6e013466fc88995633287
+KSFullSlots 0312cfe22a2e95ae4abf03092a5db99270ef2eed94cb5e73f88fe9ea68d89e0a
+KSFullOdd 23332221cbbfa94ac2885ee2517c104bf728a2c8fa4315ea3106c72be86ea889
+KSFullRead 11c07588faeb8414c78a6081b7173abfd76e271cb2e61596cf816303c3f1ac04
+KSFullTransform 57e7c118688446a3dd05778f7a7a27a24968c3e9ed468cce4b04eab3170ff1e2
+KSFullFilter ea38474466cf68c381a71daa503109544c8d2425c98af8c99cfcdab7af3ea0b4
+KSFullSeparation 503444a549cffa868527aea39e00ab6bbbe5085e2d5cf74dee00a9a33685ac50
+KSFullSystems 7a382ad8b9d87a1421ffe289a12ec7cba5d32f87024bbab7c9d0ffe5c2305ecb
+KSFullBand 89f9c6fbe159269277359b30212114b9d3d73e763f3d3e1bc40b04564320a7be
+KSFullObservable d5ad3910bf7cc7b9c6b9c5533810f1959308900eb207aece09e9201c987fc41f
+KSFullAxes 2e604e56199adeb09b0cd101afc756f334e4ab6c7429cf9bedbff95358ccfa42
+KSFullRational 4f262884997e89c181dc37068224ffde431286d28b0737b4c21559fb58918e9e
+KSFullDecode 507f631aa5dd3e28ee83780ae0cf6524a024b4e1e1e7c94795a12022f643c4b0
+KSFullFrame 1ce6fc678768d113379867ef7be6e8c406eac65342128577c65d650766284f7e
+KSFullSplit 7bf07d913375298b1910cf22bc9515a78eb640e4426bc57d63d3c1e6b49a737f
+KSFullAxisSpin aecbadbb62cf75a6485cfeb13f7fcad5f54ffb856ec97aab09e3a31fc32159c8
+KSFullCoreSpin 431d56e7932945d599d1e0466669b206f67b49cdf028a0ac5c498c17622cba89
+KSFullTyped 4705cddd289224220a629e35f986efcefa736e5358ed5d6ec2a79ab04fc95fe2
+KSFullHodge b06a339d3fe47ec1ac533f413a1e104462ced51c3e578bf033e8fca80e3a0126
+KSFullExtension 23863cc8b6c1616977114128c0dbd4774f6ffa4cb92cc1fa2b97e36ee8c7cfcc
+KSFullPeriodV 9cfd6789e0ed060c455c7a774a7969cc202647c2326cab5941154469b3f45b31
+KSFullReflection dc3e4af04fe3e0de6a492af6e8d32bf240acc0fd74a45226d5ad586c02ae73c7
+KSFullOrbit f638e03e107d778a2002cc1d2555eabea1687d122d06b9bad0999999ad6a5cbd
+KSFullDense 937909b35dffdc1e0f5ba9c43349a0a02223be7a67329c51e1fba44d2282291e
+KSFullCovariant a6b8d8be5a2568161d93ba69468789864233a9ba4e2b824cf7ec5a663055d20c
+KSFullConformal 64f1f9910a5e548d6cc3f70c02b570f1dc91abd3817ce20f8c7c8d56d727d418
+KSFullRationalMove b7098937eb175393b4d89ff13e404e8756e9f6f5f8596311e8529beaa3f07f2e
+KSFullReach e92d9fc9d354a44ee2ea6b5fd02af5ecca6294d9570f5ebc9c0b8cc049b35b00
+KSFullThreePlane f5e69a9f5c120f00f731638134512564393f065717b54c62722c6b03c26cbbf8
+KSFullNormals 743361149e2a7c95019767866ff04660657780989162b90fee9f6f735ffe71ca
+KSFullOriented 162b09d1301a190425e8d09e8e27f346e04b2011e10b78d232cfb2d752e4be87
+KSFullTurns 3a1699ffdd9d580949ce6f1c1bcc27eee486de67096615928adb3c77876e14e0
+KSFullAnchor 8b861b3ffeb0367732a7ed12ae79563b6363ec4106d51a0701c29be2468311a8
+KSFullEnergy 2589d6223dad0068ed27e77ad5a6885c5bb7e8c7889805dc8e6a5af9e0851de7
+KSFullDefect 451b7ecf58bc9739c7e9ca2ba9689da21eba6183bd47eb2521831b358c078284
+KSFullCharge 395867c0600552f3e086147f1146b98fac22e1c2c17a777911f598f5aeb910b8
+KSFullMetric 7be2b03a433f3218d03aa9123a07849d255e8013294813d66cb615c08ca93835
+KSFullIntegral 68f5deb144a458f0585c833355dfa4132c4661c1ea87d6d919da62a49a8eb339
+KSFullTransport 445d603812137ede5ca436f14fba4588c697a52927b369c2b3081a8078abff0b
+KSFullCalibrate 98b19fd001d15a79ad45662ee86e8964211f8b3e48f8ab62cf899aaa26bf9294
+KSFullVolume 1e365ae91907643ae65df35f3d08a2413a7658ae9934bbf54a459c8a53504711
+KSFullOrientMetric c36013cc2d926807078da616a246a29641d1b839f767bb78781e678bdb06a120
+KSFullUnit cfb9d93591257a73765681ec5fc6c798fe577e06e823a4392064e6219eb8a7a2
+KSFullPositive 577065776dcd4edc600b710d8beea8bb4c66d22cac8b068b278089502e5d459a
+KSFullMetricOpen bcce6dc221b7dd6341af5f3346177ddf2c3f9fb8ec7ab3144bc4b1827eef181a
+KSFullFredholm a6d65c4777a5bec0662a855dcbdcebc9a4fad69a67898b82532c4f5c19e94955
+KSFullTriangular 8b70c6f23ccd55a75b570f42dec75ff2a29ca662719c7c780973d0aa81232a3b
+KSFullGauge 7fa1dca4e2694557c2c0a915852ede71aaf5ecd5e06f8503d2cbab9fcbd63971
+KSFullStages a4a932240eee3136a4b41abfee6a98dd12e73b4507d830ffacdb7ea0230dce0b
+KSFullTravel ba3abcf1747bf2d37fba4c0b3404c8e39159e3868f23a80f633d7a52508c24b3
+KSFullOpen f083858c787c84dda357759b1ef5f29e6b4979cbf3dd605b1b932e505b3f82d9
+KSFullSandwich e1604d2c12833835161d51dee5e9bd96612e31ccbf061d614d92290ef08a733e
+KSFullPolarized c1834fbea34f0d8ae1d103cca3d46ca53199a958ed0a1120279f4e05a15fd006
+KSFullPullPolar 3b041ea333556d2249a1d05fa9f9a43cf727afed9343bbeac565a1f2041e7dbe
+KSFullMarked c1411464d4d2fbaf46b95c8d58c5b05264b1d2c5c527fce256e94cdeced51e7c
+KSFullPower 85b99899946d211fddcdf66aafb2ea562ad56c56fb2273ce73bc9b8102823328
+KSFullDenom 733567668170c4622e6dfedc49afd90f775f402f994e7e821e0aceaaafd397d0
+KSFullAdditive e65935ada8384be0b25f729cb3b7b39deaf62e7c1978a83699100383f0488299
+KSFullComplex 34b99250dc401ec8049313fa30ceef6d79449c609df7dfd70db2a52bc52c90cd
+KSFullLattice a5861b3c7e4d0a3037ddb79b235a73ca641f3e1ea09cd4cf5ea5a71673740fc5
+KSFullCharts b6d23022ccdf24b30552511283918a0bc4bf73690bf57821664decb9a0162174
+KSFullLie 7dc2c9554a71a19641ee3ccf835b2d391d75ca9fcd218232cc77167ffff63bb1
+KSFullMorph 14bcf49897655e08f2f67fd18706f96c57f725f4b5a4e41378d71d47804a219b
+KSFullIsogeny 404719f86b8cc3ccbce554eae1691eac8f224d04167fb137a5933eda45cdce0a
+KSFullRiemann 74a494dd535a25f9fe2ce653c8b7ce15d5e5b6657bd3e9103cfde13ccff61629
+KSFullTensor 9edd51c45593edfaed9e8c1874fbf204384ecb35292c0710cce114623b307a2f
+KSFullSixteen 1ab1dd14bdb93dda65af3d713179ef34499f09a3220bd74eb56d39639054f1d1
+KSFullIsogenous 7f58d13c036e29bc30c1b492292c4a749751ebfc9998a0888ac613bc6fb13b31
+KSFullDifferential 3aa393e574b6a758541da34d19409cf1d5f40c147e9e063a842db5e2d13484d4
+KSFullAlternating d3d13acbf5572449263c95de45384d5395326e3398ec508515a489e4454d315c
+KSFullPullForm 792a60f4211f7cfc48dcde24740377a6ba56cc2bf27f05a583f0410cd5b31a63
+KSFullPeriodForm 8d4ed28c1c6ba25493631bbf2c052d3f0d942d5801c3fb9a71b59dcca7416d86
+KSFullTypeII 07b89fe5b7dfdc0e859fa6225b60ed6d441e80426d953307fea3e7618c58903f
+KSFullAverage 20def8c677ec0675b34e66b23614dd2acda313591cb66ae72b4d623bd5d85744
+KSFullStokes d0122f2ee01301f7a2c967af48aecfd29d8a1ff80b9e7cf95ff9127f6a7b4b37
+KSFullConstantClass f014da6835860245811d150298d8b73aed8af40b5b7a38ce42c9c0591376a8f0
+KSFullFlat e77c6e35fcadcf16f99902b88f357551984764900a0f0ad285a6b679f5842557
+KSFullPolarClass 29c63599190b367756618c2ede3977c8230e348da2094c13648b7a97973f82a9
+KSFullHaar a4137ef6331ca98bb0d4502ef5c6ee4b06111b0482be1ef814eb1d25a5ae491d
+KSFullMeasureClass bba6a7faedb6df618c18dbd43ab01c6fa2edcd433c4f0d77b3ae63f57651b73c
+KSFullFaithful 4799874114eee6ef5c1fd0524dd16043a8402ca77eaef9c672bcb85596f39a4d
+KSFullChainPull 5e96452fae1be4e02a7980f7ec7c9596730115c079c28e7eb82fd8565a9d96fb
+KSFullCurvaturePull 0d85e24cf4ba6f5eb81af16a750b4dd4b88e58c0a87b7161fe09c6d91bf14a96
+KSFullMetricPull 460d2cee1569157e283ba8425a729c340fc454d845643c9eaaccfaa8ac64c7b0
+KSFullOriginal 45218f63575e7ce60073a9fe858a45f9a61dc3384507682232fb063dddcde0b6
+KSFullTransgression 7722869439dac8be663a429693e8a5c09334f8d238e66dbd460e29a280f60563
+KSFullBundle 13748973911a21baf22b5c8a8000d098d264de03005d48587746e42598604cdd
+KSFullReturned 0794800f0cdc7dbea124d41dbe95806220436f1cb0da4e2f8f025312bf4753b9
+KSFullGramBase 47cec60f9364924254e55d230e854004fa49d337237034a5a7832ef7f4b30242
+KSFullGramFilter 5530d83302d4582427bb3052e6daeb77d5e55fc470fe1f931551e3a28e738be2
+KSFullGramWedge 0604faca5bb31eac218fc642633b6d94afe1b955d21d4512c119a31a0b219c07
+KSFullGramQuat c67a301bd09d9738b348c3d620d3241e8d8b8a801250a9ccdb5f3a2560e99b6e
+KSFullGramFactors f8bb8e208d0c71f332c33155f5b12595c7a08a2dcf76d23fe70d4c9da20012e4
+KSFullGramSigned 823439fc93612f3dcad376ec2515761c9aa9ef9d61dc85f5c6d4502dae30297f
+KSFullGramCenter 6c7b5a45eaaf6a1dd4bf55ef5e7d4a64c5faa717ff8bd28c9d0adb344f4e2fa9
+KSFullGramPair 3331324b86a967f090efc18abb6548bb4ab674ea25d90d3edbfc130f72132796
+KSFullGramDelete c8450588e7222472e2c552f5e31df16ab778f795f7c757a3160f9f69ac5d8742
+KSFullGramWindow 37167df8e6e901ca219a6730b70276d6da974e37c98a2402b86a904f1ca55480
+KSFullGramMass 5378fbbcc27ac73dda28860b2c53f3d5c3c5c404eb1691c6fa2b9f25e78e3930
+KSFullGramShared 8433272eb126af0cc05b727b258d4cc2154168ef03f47a3a7c1aaef121e5e0d3
+KSFullGramNegative 3e2be918aabe057989477fd8105db650e2ec83f0d40603525c34a3cdb06f289f
+KSFullGramVector 64541368e99b8336b581194095d87e260f9ac31f6c2aba3c3286b1804529eb13
+KSFullGramResidual 8ec1face0528d61972799fea29f2f1f43e65f63360e49232839bf90333be7824
+KSFullGramConvex 15ff131fa67779b60e045877f974b4925fb639fe1d8ba1b2d5c2dee8b1f3e27b
+KSFullGramProbe 599a91bf026f375732184b3f53ce582e69bb7cae12f092dcefed31eb61dd03d6
+KSFullGramSees 0b6d6379255a6e17bf3e9c12a4b376be092486dae0d984691e4366baeb5cabef
+KSFullGramLimit a9498b76a40fbf81da124802158fe2afdade072ab5329b0d79c886d1441dd9b0
+KSFullGramPeriod 419e56764ebde24f2f68efaf7627ad3de40a6d143bc930598d9b3927c2276052
+KSFullGramSuffices dce3e13b7dc54443e755053addf58bdc9f3202cf83cfe2c89a20d4eb951a530d
+KSFullGramForced 551341294ab4fc1b35526065438634fdfb8851f912925972c46b2cb7d1ad7454
+KSFullGramFiber 4ea477c7554d353477f77a948076ca11abb8690d2e00f420cda4bcd98377959c
+KSFullGramBalance f71cb83cc7ce63dfd7bf8b1bd536e96287d461bf8d57498af562440efa771c68
+KSFullGramShift 1f0349f7ad0b8cf280e556c16b33743609578a5d2cf458da1d2f91dd8e16630b
+KSFullGramReal 7158a94ebaf4d535bea2a52e966951d1f34a2c3a3b519d3fca6807fbef3b2d10
+KSFullGramNull 16654f38efb70f19d9559ee34c33f80205413bb43daeb86be2f492df735ae7d0
+KSFullGramCross f1e32689a87cf4523c29150cdaf457d918d609dc8e1bc165a1ad97d3fb5c1ab1
+KSFullGramThird 9b54cc0e1d21a77662b9aeb5120b878dbbd319248c9e7981baa67969c01caf41
+KSFullGramShiftTotal f50f089e612728e28d1e30433ea9a418fd5aa67c677a014c2e697735d2b1186e
+KSFullGramReturn 9e0bbdd180c42c1346a0235b767060ea55e6dff7b1778c7ee6ba0846e6654d35
+KSFullGramQuartet 70ad06444ca6343d84ff59ff398da514b95fbcd3a60df10557d2c3d807c5d597
+KSFullGramProducts a90d20e5964b6aa6ee12cd05915cfc070b891da11b13a29910e8f9087aa8823b
+KSFullGramClosed 1565a62a79cd1e9f1e45e578b264bb6250cfc8fffc6589a4371dc08e8bf9f6cc
+KSFullGramOne d07d9cf1517f7d63f659deb582cef146210afafb9e0da8b800e1cd824d5d59dd
+KSFullGramNormal 5729138514fb90f34107b4723d9c7991f7c161c2db9c06f9529ee270165c1c4f
+KSFullGramEnergy 0c1707e3120428acfc998f105a8219c225cf40976282f4b57099b17dad493b75
+KSFullGramEnd a7262be61dcdf2b54059e3c9d22de7cb4be13f2be6ef32db2301ae29e54d3fe0
+KSFullGramAudit bca2d3f4fa21af067892fb540b049c56779d7a4388013d9d32ec93c92298a1d1
+'KSGram.innerApply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.innerComm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.innerScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.innerAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.skewAtom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.innerAtom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.conAtom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.conAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.dropSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.conIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.conSkew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.conSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.plusApply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.commuteAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.commuteOrdinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.commuteId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.commuteMore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.identityAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.fixedPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.stillFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.addAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.wedgeCov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.wedgeEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.wedgeOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.addRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.composedRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.wedgeBasic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.wedgeComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quaternion.firstAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quaternion.secondAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quaternion.firstFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quaternion.secondFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quaternion.productSkew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quaternion.pairSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quaternion.firstMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quaternion.secondMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quaternion.traceZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quaternion.primitiveOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.scaleSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.factorsSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.actualMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.goodFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.centerCommutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.restCommutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.liftP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.liftD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.quat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.thirdAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.turnsFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.frameTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.standardAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.standardInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.signsOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.splitOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.centerZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.centerGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.centerSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.minusApply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.subtractAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.commuteLess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.minusFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.signedRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.signedUnder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.conByCommutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.conByAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.oneApply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.oneAtom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.oneWedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.diffWedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.deleteAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.cmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.symmetricProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.productSymplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.ordinaryFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.oppositeFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Window.pairAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Window.own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Window.pairEigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Window.coreAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Window.pairWedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Window.coreMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Window.sharedExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.sharedSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.sharedScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Window.keepsAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Window.pairShared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Window.coreShared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.restSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.restAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.restDistinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.negAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.negAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.sympLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.vSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.antiHeads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.antiHead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.antiVectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.vecCommutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.vecNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.vecAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Ortho.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.residualD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Ortho.pythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Ortho.residualCov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Ortho.residualMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Ortho.residualShared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.weightsPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Ortho.commonPieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Ortho.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.gapApply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.ownCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.pairCommutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.crossZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Window.sympMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Window.onCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Window.thirdZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.mixedD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.mixedResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Ortho.mixNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Ortho.mixEigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Ortho.seeAtom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Ortho.seeAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Ortho.gapExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Triple.noSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Triple.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.symTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.twistD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.planeAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.vecByPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.atCp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.turnByCp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.byCommuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.baseTests.withCp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.baseTests.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.baseTests.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.baseTests.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.twistScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.twistAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.fromGenerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.twistAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.overPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.boostTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.boostZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.boostFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.boostRotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.fixed.a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.fixed.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.over.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.over.b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.over.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Ortho.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Triple.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.antiTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.twistSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.kernelPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.twistsAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.fixedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Triple.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Triple.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Triple.needsNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Triple.noPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.pullAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.pullScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.pullSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.quarterAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.parallelogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.qScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.shiftReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.bridgeSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.bridgeSpin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.vecScales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.bridgeScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.bridgeZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.bridgeInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.bridgeA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.bridgeTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.bridgeTwistSelf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.bridgedTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.realSkew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.imagSkew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.commShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.antiShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.specialShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Triple.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Triple.commonShifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Triple.shiftCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Triple.signedOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.oppositeShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.dropB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.axisFromTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.fixed.returnBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quartet.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quartet.shiftedBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quartet.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quartet.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quartet.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.sumInto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.positivesInto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.productsEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.fixedAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.overAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.positiveTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Ortho.positiveFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Ortho.positiveAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Triple.notEvenLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Triple.productsOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.noProductLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Triple.fullBreak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quartet.fixedBreak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.truncateOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.firstZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.invariantIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.sameFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.inverseFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.tracePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.noTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.sharedTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.sharedPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Ortho.liveEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.lineTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.tiltEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.Quartet.boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGram.atAnchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 238 declarations
+Clean build PASS (local files)
+Inspector 5d875c60a211e74fc5fec82d51b72d59122ef6b55f1036e4d0bcf4fe0d37d18a
+KSGram.centerSum -> KSGram.centerGood
+KSGram.centerSum -> KSGram.centerZ
+KSGram.centerSum -> KSFull.chargeExact
+KSGram.centerSum -> KSEnergy.sharp
+KSGram.centerSum -> KSEnergy.faithfulOne
+KSGram.centerSum -> KSGram.centerGood -> KSGram.standardAxis
+KSGram.centerSum -> KSGram.centerGood -> KSGram.standardInverse
+KSGram.centerZ -> KSGram.actualMass
+KSGram.centerZ -> KSFull.overField
+KSGram.centerZ -> KSGram.splitOmega
+KSGram.centerZ -> KSGram.actualMass -> KSGram.Quaternion.firstMass
+KSGram.centerZ -> KSGram.actualMass -> KSGram.Quaternion.secondMass
+KSGram.centerZ -> KSGram.actualMass -> KSGram.factorsSum
+KSGram.Quaternion.secondMass -> KSGram.Quaternion.secondAverage
+KSGram.Quaternion.secondMass -> KSGram.wedgeComp
+KSGram.Quaternion.secondMass -> KSGram.wedgeOdd
+KSGram.Quaternion.secondMass -> KSGram.wedgeEven
+KSGram.Quaternion.secondMass -> KSGram.wedgeCov
+KSGram.wedgeCov -> KSGram.covariance
+KSGram.wedgeCov -> KSGram.covariance -> KSGram.reflect
+KSGram.wedgeCov -> KSGram.covariance -> KSGram.innerAtom
+KSGram.Ortho.decomposition -> KSGram.Ortho.window
+KSGram.Ortho.decomposition -> KSGram.Window.coreMass -> KSGram.Window.coreAverage -> KSGram.Window.pairAverage
+KSGram.Ortho.decomposition -> KSGram.Window.coreMass -> KSGram.Window.coreAverage
+KSGram.Ortho.decomposition -> KSGram.Window.coreMass
+KSGram.Ortho.decomposition -> KSGram.Window.coreMass -> KSGram.Window.pairWedge
+KSGram.Ortho.decomposition -> KSGram.Window.coreMass -> KSGram.Window.pairWedge -> KSGram.wedgeOdd
+KSGram.Ortho.decomposition -> KSGram.Window.coreMass -> KSGram.Window.pairWedge -> KSGram.wedgeEven
+KSGram.Ortho.decomposition -> KSGram.Window.coreMass -> KSGram.wedgeCov
+KSGram.Ortho.decomposition -> KSGram.Window.coreMass -> KSGram.wedgeCov -> KSGram.covariance
+KSGram.Ortho.decomposition -> KSGram.Window.coreMass -> KSGram.Window.coreAverage -> KSGram.deleteAverage
+KSGram.Ortho.decomposition -> KSGram.Window.coreMass -> KSGram.oneWedge
+KSGram.Ortho.decomposition -> KSGram.Window.coreMass -> KSGram.oneWedge -> KSGram.oneAtom
+KSGram.Ortho.decomposition -> KSGram.Ortho.residualMass
+KSGram.Ortho.decomposition -> KSGram.Ortho.residualMass -> KSGram.Ortho.residualCov -> KSGram.Ortho.pythagoras
+KSGram.Ortho.decomposition -> KSGram.Ortho.window -> KSGram.quat
+KSGram.Ortho.decomposition -> KSGram.Ortho.window -> KSGram.vecNegative -> KSGram.antiVectors
+KSGram.Ortho.decomposition -> KSGram.Ortho.window -> KSGram.vecNegative -> KSGram.antiVectors -> KSGram.antiHead -> KSGram.antiHeads -> KSGram.negAnti -> KSGram.restDistinct
+KSGram.Ortho.decomposition -> KSGram.Ortho.window -> KSGram.vecNegative -> KSGram.vecCommutes -> KSGram.negAxis -> KSGram.restAnti
+KSGram.Ortho.decomposition -> KSFull.overField
+KSGram.Ortho.decomposition -> KSGram.splitOmega
+KSGram.Ortho.decomposition -> KSFull.overField -> KSFull.closedForm
+KSGram.Ortho.commonPieces -> KSGram.Window.own
+KSGram.Ortho.commonPieces -> KSGram.Window.coreShared
+KSGram.Ortho.commonPieces -> KSGram.Window.sharedExtra
+KSGram.Ortho.commonPieces -> KSGram.Ortho.residualShared
+KSGram.Ortho.commonPieces -> KSGram.Ortho.residualShared -> KSGram.antiVectors
+KSGram.Ortho.gapExact -> KSGram.Ortho.decomposition
+KSGram.Ortho.gapExact -> KSGram.Window.onCommon
+KSGram.Ortho.gapExact -> KSGram.Ortho.commonPieces
+KSGram.Ortho.gapExact -> KSGram.Ortho.seeAll
+KSGram.Ortho.gapExact -> KSGram.Ortho.seeAll -> KSGram.Ortho.seeAtom -> KSGram.Ortho.mixEigen
+KSGram.Ortho.gapExact -> KSGram.mixedD
+KSGram.Ortho.gapExact -> KSGram.mixedResidual
+KSGram.Ortho.gapExact -> KSGram.Window.onCommon -> KSGram.ownCharge
+KSGram.Ortho.gapExact -> KSGram.Window.onCommon -> KSGram.ownCharge -> KSEnergy.Adapted.chargeSquare
+KSGram.Triple.exclusion -> KSGram.Ortho.gapExact
+KSGram.Triple.exclusion -> KSGram.Triple.noSquare
+KSGram.Triple.exclusion -> KSGram.Triple.noSquare -> KSGram.Window.thirdZero
+KSGram.Ortho.unrestricted -> KSGram.overPair
+KSGram.Ortho.unrestricted -> KSGram.overPair -> KSGram.baseTests.all -> KSGram.baseTests.period
+KSGram.Ortho.unrestricted -> KSGram.overPair -> KSGram.baseTests.all -> KSGram.baseTests.period -> KSGram.turnByCp
+KSGram.Ortho.unrestricted -> KSGram.overPair -> KSGram.baseTests.all -> KSGram.baseTests.period -> KSGram.byCommuting
+KSGram.Ortho.unrestricted -> KSGram.overPair -> KSGram.baseTests.all -> KSGram.baseTests.period -> KSGram.baseTests.withCp -> KSGram.atCp -> KSGram.planeAll
+KSGram.Ortho.unrestricted -> KSGram.overPair -> KSGram.baseTests.all -> KSGram.baseTests.period -> KSGram.byCommuting -> KSClifford.System.dPlane
+KSGram.Ortho.unrestricted -> KSGram.overPair -> KSGram.baseTests.all -> KSGram.baseTests.period -> KSClifford.System.dChi
+KSGram.Ortho.unrestricted -> KSGram.Ortho.commonPieces
+KSGram.Ortho.unrestricted -> KSGram.Ortho.decomposition
+KSGram.Triple.outside -> KSGram.over.test
+KSGram.Triple.outside -> KSGram.over.b
+KSGram.Triple.outside -> KSGram.over.test -> KSGram.fixed.test
+KSGram.Triple.outside -> KSGram.over.test -> KSGram.fixed.test -> KSGram.boostFrame
+KSGram.Triple.outside -> KSGram.over.test -> KSGram.fixed.test -> KSGram.boostRotation
+KSGram.Triple.outside -> KSGram.Triple.exclusion
+KSGram.Triple.signedOnly -> KSGram.Triple.commonShifted
+KSGram.Triple.signedOnly -> KSGram.Triple.shiftCost
+KSGram.Triple.signedOnly -> KSGram.Triple.balance
+KSGram.Triple.signedOnly -> KSGram.Triple.needsNegative
+KSGram.Triple.commonShifted -> KSGram.Triple.both
+KSGram.Triple.commonShifted -> KSGram.Triple.both -> KSGram.specialShift
+KSGram.Triple.commonShifted -> KSGram.Triple.both -> KSGram.antiShift
+KSGram.Triple.commonShifted -> KSGram.Triple.both -> KSGram.commShift
+KSGram.Triple.commonShifted -> KSGram.Triple.both -> KSGram.bridgeTwist
+KSGram.Triple.commonShifted -> KSGram.Triple.both -> KSGram.bridgeInvolution
+KSGram.Triple.commonShifted -> KSGram.Triple.both -> KSGram.fromGenerators
+KSGram.Triple.commonShifted -> KSGram.Triple.both -> KSGram.baseTests.exact
+KSGram.Triple.shiftCost -> KSGram.Ortho.decomposition
+KSGram.Triple.shiftCost -> KSGram.shiftReal
+KSGram.Triple.shiftCost -> KSGram.bridgeZ
+KSGram.Triple.shiftCost -> KSGram.bridgeZ -> KSGram.bridgeScale -> KSGram.bridgeSpin
+KSGram.Triple.shiftCost -> KSGram.bridgeZ -> KSGram.bridgeScale
+KSGram.Triple.shiftCost -> KSGram.bridgeZ -> KSGram.bridgeScale -> KSGram.vecScales
+KSGram.Triple.shiftCost -> KSGram.shiftReal -> KSGram.parallelogram
+KSGram.Triple.shiftCost -> KSGram.shiftReal -> KSGram.pullSq
+KSGram.Triple.shiftCost -> KSGram.shiftReal -> KSGram.pullSq -> KSClifford.evaluate₂
+KSGram.Triple.shiftCost -> KSGram.shiftReal -> KSGram.pullSq -> KSTorus.onCoordinates
+KSGram.Triple.shiftCost -> KSGram.bridgeZ -> KSGram.bridgeScale -> KSGram.vecScales -> KSClifford.System.scaleOmega
+KSGram.Triple.shiftCost -> KSGram.bridgeZ -> KSGram.bridgeScale -> KSGram.vecScales -> KSClifford.System.scaleChi
+KSGram.Triple.balance -> KSGram.Triple.ordinary
+KSGram.Triple.balance -> KSGram.Ortho.gapExact
+KSGram.Triple.balance -> KSGram.Triple.ordinary -> KSGram.fixedPair
+KSGram.Triple.balance -> KSGram.Triple.ordinary -> KSGram.antiTrace
+KSGram.Triple.balance -> KSGram.Triple.ordinary -> KSGram.twistsAnti
+KSGram.Triple.balance -> KSGram.Triple.ordinary -> KSGram.ownCharge
+KSGram.Quartet.outside -> KSGram.Quartet.exclusion -> KSGram.Quartet.target
+KSGram.Quartet.outside -> KSGram.Quartet.exclusion -> KSGram.Quartet.vanishes
+KSGram.Quartet.outside -> KSGram.Quartet.exclusion
+KSGram.Quartet.outside -> KSGram.Quartet.exclusion -> KSGram.Quartet.vanishes -> KSGram.Quartet.shiftedBack
+KSGram.Quartet.outside -> KSGram.Quartet.exclusion -> KSGram.Quartet.vanishes -> KSGram.Quartet.shiftedBack -> KSGram.fixed.returnBoth
+KSGram.Quartet.outside -> KSGram.Quartet.exclusion -> KSGram.Quartet.vanishes -> KSGram.Quartet.shiftedBack -> KSGram.fixed.returnBoth -> KSGram.oppositeShift
+KSGram.Quartet.outside -> KSGram.Quartet.exclusion -> KSGram.Quartet.vanishes -> KSGram.Quartet.shiftedBack -> KSGram.axisFromTwist
+KSGram.Quartet.outside -> KSGram.Quartet.exclusion -> KSGram.Quartet.vanishes -> KSGram.Quartet.shiftedBack -> KSGram.fixed.test
+KSGram.Quartet.outside -> KSGram.Quartet.exclusion -> KSGram.Quartet.vanishes -> KSGram.shiftReal
+KSGram.Quartet.outside -> KSGram.Quartet.exclusion -> KSGram.Quartet.target -> KSGram.bridgeZ
+KSGram.Quartet.outside -> KSGram.Quartet.exclusion -> KSGram.Quartet.vanishes -> KSGram.Triple.noSquare
+KSGram.Quartet.boundaries -> KSGram.sameFiber
+KSGram.Quartet.boundaries -> KSGram.sameFiber -> KSGram.invariantIff
+KSGram.Quartet.boundaries -> KSGram.sameFiber -> KSTorus.allPeriods
+KSGram.Quartet.boundaries -> KSGram.sameFiber -> KSGram.truncateOne
+KSGram.Quartet.boundaries -> KSGram.Ortho.positiveAll
+KSGram.Quartet.boundaries -> KSGram.Triple.fullBreak
+KSGram.Quartet.boundaries -> KSGram.Ortho.positiveFixed
+KSGram.Quartet.boundaries -> KSGram.Triple.productsOnly
+KSGram.Quartet.boundaries -> KSGram.Quartet.fixedBreak
+KSGram.Quartet.boundaries -> KSGram.Triple.productsOnly -> KSGram.Triple.notEvenLimit
+KSGram.Quartet.boundaries -> KSGram.Triple.productsOnly -> KSGram.Triple.notEvenLimit -> KSGram.positiveTest
+KSGram.Quartet.boundaries -> KSGram.Triple.fullBreak -> KSGram.productsEq
+KSGram.Quartet.boundaries -> KSGram.Triple.fullBreak -> KSGram.noProductLimit
+KSGram.atAnchor -> KSGram.chosen
+KSGram.atAnchor -> KSGram.Quartet.boundaries
+KSGram.atAnchor -> KSGram.tiltEnergy
+KSGram.atAnchor -> KSGram.tiltEnergy -> KSGram.lineTilt
+KSGram.atAnchor -> KSGram.tiltEnergy -> KSFull.axisFrame
+KSGram.atAnchor -> KSGram.tiltEnergy -> KSFull.axisForm
+KSGram.atAnchor -> KSGram.tiltEnergy -> KSGram.Ortho.liveEnergy
+KSGram.atAnchor -> KSGram.tiltEnergy -> KSGram.Ortho.liveEnergy -> KSGram.sharedPrimitive
+KSGram.atAnchor -> KSGram.tiltEnergy -> KSGram.Ortho.liveEnergy -> KSGram.sharedPrimitive -> KSGram.sharedTrace
+KSGram.atAnchor -> KSGram.tiltEnergy -> KSGram.Ortho.liveEnergy -> KSGram.sharedPrimitive -> KSGram.sharedTrace -> KSGram.inverseFormula
+KSGram.atAnchor -> KSGram.tiltEnergy -> KSGram.Ortho.liveEnergy -> KSGram.sharedPrimitive -> KSGram.sharedTrace -> KSGram.noTrace
+KSGram.atAnchor -> KSGram.tiltEnergy -> KSGram.Ortho.liveEnergy -> KSGram.sharedPrimitive -> KSGram.sharedTrace -> KSGram.tracePair
+KSGram.atAnchor -> KSGram.tiltEnergy -> KSGram.Ortho.liveEnergy -> KSEnergy.Adapted.decomposition
+KSGram.atAnchor -> KSGram.tiltEnergy -> KSGram.Ortho.liveEnergy -> KSFull.chargeExact
+KSGram.atAnchor -> KSGram.tiltEnergy -> KSGram.Ortho.liveEnergy -> KSFull.chargeExact -> KSFull.flux
+KSGram.atAnchor -> KSGram.Quartet.boundaries -> KSGram.Triple.productsOnly -> KSGram.Triple.shiftCost
+KSGram.atAnchor -> KSGram.Quartet.boundaries -> KSGram.Quartet.fixedBreak -> KSGram.Quartet.outside -> KSGram.Quartet.exclusion -> KSGram.Quartet.vanishes
+KSGram.atAnchor -> KSGram.Ortho.decomposition -> KSGram.Window.coreMass
+KSGram.atAnchor -> KSGram.Ortho.decomposition -> KSGram.Window.coreMass -> KSGram.wedgeCov -> KSGram.covariance
+KSGram.atAnchor -> KSGram.Ortho.decomposition -> KSFull.overField
+KSGram.atAnchor -> KSGram.Ortho.decomposition -> KSFull.overField -> KSFull.closedForm
+Proof term paths PASS: 149
+Local import closure PASS: 161 modules
+leanchecker --fresh KSFullGramAudit
+replaying KSFullGramAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 5346

@@ -1,0 +1,327 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+KSFinalGShape dac87aac956d9e6077ef3555b3632cd9a8a63b9ae0d0c9970d65bd27b6f389bc
+KSFinalGBracket 1717a5fcdffeed06f5b851cb6a17e491913cebb14c82515a01f1acf86da415e5
+KSFinalGClosed d2739eddbc529537516eba510b8931172831e5c019aecf6293c73ab4286c3616
+KSFinalGOpen 5935c810c55d517344a1d06dbd6bcdd560db505451c1b4017d14c9cace9b8f0c
+KSFinalGJets 34a3c5d6d277c1883adb3e53e31401d4ae6ed16c3344677cbcde838749f54815
+KSFinalGLayers c6a55f3a7ba9ed09d7c688bf25985b8cecf872821d54043596f87f965228cb23
+KSFinalGGeneration 9a1ba8cb25723939fae2e9767b53454ae80fced0570ea98b0c954fcf610e950b
+KSFinalGCoordinates c120c5bb19aa1da6c42a3b8b5b8b91d2f15425e4d6e969f41cbb5da2b5f12636
+KSFinalGChart 36928950e561462b2c202ed4f310b9a5a51caa2bc1090a662807f042d6febb59
+KSFinalGRecovery 3b8098508f407dbaf2bbfc20aa31509a184c1fb52f4de1a6734b616e5379dd0a
+KSFinalGDomain 64e5f4d5ead4c93e88b24c7afccc50a9f0b6045e3243aa36d0dbd7655e0ccd17
+KSFinalGChartNorm 7d89ed15a8c21a760a9dde2047b0a5b00cb0b89beeecd4b536a03e4a70d2df9f
+KSFinalGFrames 572a1e2f49a101cbf71acf4ee8ff919fc0953f7ce2afae048a7590dc44764b30
+KSFinalGArrays fa4bcc42fafd0c214870356d350312fcb62e5f6d82e47d85d8b5c683021a7962
+KSFinalGTensors e4ca180d7666fad07749c179cf8fd915525f51e8e598ab04dfc1c93ea1b4277b
+KSFinalGFirst 8ce528815f67c6b91b0aab2598ffb57172312f84e5092bdfad6c8b5b755c75c8
+KSFinalGLower daa7ce5b8744fb1017bcea2ee3d772eb45a2954edd60fa97b4df972b756cab1a
+KSFinalGExact f348028e5fc5a66296970e6c238d6597a7822d66251171dce7f56c309381acd2
+KSFinalGEleven a25b6a59fef57d27acf1662d1cf5a32cb224bd500c3b71b927effdbb34238792
+KSFinalGeneralCheck e5d2860d3869e3cbb85ccb6c285337b02077348f354ad9879ead21f23b2d9718
+'KSFinal.Standard.Axis' does not depend on any axioms
+'KSFinal.Standard.Mat' does not depend on any axioms
+'KSFinal.Standard.a' does not depend on any axioms
+'KSFinal.Standard.b' does not depend on any axioms
+'KSFinal.Standard.c' does not depend on any axioms
+'KSFinal.Standard.e' does not depend on any axioms
+'KSFinal.Standard.Shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.cases_axis' does not depend on any axioms
+'KSFinal.Standard.Shape.w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.w_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.w_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.w_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.w_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.w_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.rot_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.rot_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.br' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.unit_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.br_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.br_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.br_scale'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.br_neg_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.br_neg_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.br_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.br_add'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.same_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.rotations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.in_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.rot_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.rotations_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.undo_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.continuous_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.attainable_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.eventual_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.jet.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.jet.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.jet.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.jet.smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.jet.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.jet.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.same_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.xp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.yp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.xxp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.xyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.yxp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.xz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.complete_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.buddy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.buddy_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.detect_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.off_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.coordinate_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.chart_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.ia' does not depend on any axioms
+'KSFinal.Standard.ib' does not depend on any axioms
+'KSFinal.Standard.Chart.S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.xc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.yc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.reading_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.by_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.continuous_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.bc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.be' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.centre_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.continuous_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.continuous_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.stepY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.next_buddy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.signal_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.generated_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.generated_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.in_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.first_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.jet_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.all_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Domain.invert_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Domain.jointMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Domain.joint_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Domain.tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Domain.Bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Domain.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Domain.nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.liftQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.liftQ_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.dot_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.turn_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Frames.X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Frames.Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Frames.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.rawX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.rawY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.leftDen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.rightDen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.left_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.right_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.raw_normX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.raw_normY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.raw_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.raw_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.eventually_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.normalized_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.normal_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.ArrayT' does not depend on any axioms
+'KSFinal.Standard.inSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.slot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.slot_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.slot_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.slot_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.linearAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.linearTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.twice_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.action_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.stabilizer_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.liftArray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.action_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Frames.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.all_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.joint_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.recover_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.every_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Chart.punctured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Vector' does not depend on any axioms
+'KSFinal.Standard.firstTensor' depends on axioms: [propext]
+'KSFinal.Standard.castVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.turn_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.first_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.first_killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.axis_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.dot_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.a_dot_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.axis_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.base_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.dot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.dot_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.neg_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.tilt_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.first_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.linearProbe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Shape.probe_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Frames.probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Frames.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.Frames.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.exact_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.tied_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.field_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.rank_twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.eleven_not_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.simple_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.eleven_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.one_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.eleven_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Standard.ten_rational_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 194 declarations
+Clean build PASS (local files)
+Inspector 98f5ab229bb360937cffced5ba9a10b1485133d76b04621ad6a3b58c301ba77b
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Frames.missed
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Frames.missed -> KSFinal.Standard.Shape.probe_apply
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Frames.missed -> KSFinal.Standard.Shape.first_killed
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Shape.first_none
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Shape.first_none -> KSFinal.Standard.Shape.first_value -> KSFinal.Standard.Shape.turn_entry
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Shape.first_none -> KSFinal.Standard.Shape.first_value
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Shape.first_none -> KSFinal.Standard.Shape.tilt_legal
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Shape.first_none -> KSFinal.Standard.Shape.base_legal
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Shape.first_none -> KSFinal.Standard.Shape.tilt_legal -> KSFinal.Standard.Shape.neg_other
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Shape.first_none -> KSFinal.Standard.Shape.dot_scale
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Shape.first_none -> KSFinal.Standard.Shape.dot_add
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Shape.first_none -> KSFinal.Standard.Shape.tilt_legal -> KSFinal.Standard.Shape.dot_symm
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Shape.first_none -> KSFinal.Standard.Shape.base_legal -> KSFinal.Standard.Shape.axis_self
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Shape.first_none -> KSFinal.Standard.Shape.axis_dot
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.cardinality
+KSFinal.Standard.exact_domain -> KSFinal.Standard.chart_exists
+KSFinal.Standard.exact_domain -> KSFinal.Standard.chart_exists -> KSFinal.Standard.coordinate_data
+KSFinal.Standard.exact_domain -> KSFinal.Standard.chart_exists -> KSFinal.Standard.coordinate_data -> KSFinal.Standard.off_one
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor -> KSFinal.Standard.Chart.recover_reading
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor -> KSFinal.Standard.Chart.recover_reading -> KSFinal.Standard.Chart.joint_scalar
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor -> KSFinal.Standard.Chart.recover_reading -> KSFinal.Standard.Chart.normalized_turn
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor -> KSFinal.Standard.Chart.recover_reading -> KSFinal.Standard.Chart.raw_turn
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor -> KSFinal.Standard.Chart.recover_reading -> KSFinal.Standard.Chart.normal_nonzero
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.eventually_normal
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.eventually_normal -> KSFinal.Standard.Chart.left_den
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.eventually_normal -> KSFinal.Standard.Chart.right_den
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.generated_le
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.generated_closed
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.first_jet -> KSFinal.Standard.Chart.in_generated
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.reading_rotation
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.first_jet
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.jet_exists
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.next_buddy
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.jet_exists -> KSFinal.Standard.Chart.signal_read
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.first_jet -> KSFinal.Standard.Chart.centre_read
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.jet_exists -> KSFinal.Standard.Chart.continuous_rest
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.first_jet -> KSFinal.Standard.Chart.continuous_high
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.first_jet -> KSFinal.Standard.Chart.continuous_high -> KSFinal.Standard.Chart.continuous_tail
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.first_jet -> KSFinal.Standard.Chart.centre_read -> KSFinal.Standard.Chart.expansion
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.first_jet -> KSFinal.Standard.Chart.centre_read -> KSFinal.Standard.Chart.expansion -> KSFinal.Standard.Chart.by_parts
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.first_jet -> KSFinal.Standard.Chart.centre_read -> KSFinal.Standard.Chart.expansion -> KSFinal.Standard.Chart.ac
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.first_jet -> KSFinal.Standard.Chart.centre_read -> KSFinal.Standard.Chart.expansion -> KSFinal.Standard.Chart.bc
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.first_jet -> KSFinal.Standard.Chart.centre_read -> KSFinal.Standard.Chart.expansion -> KSFinal.Standard.Chart.ae
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Chart.first_jet -> KSFinal.Standard.Chart.centre_read -> KSFinal.Standard.Chart.expansion -> KSFinal.Standard.Chart.be
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers -> KSFinal.Standard.Shape.detect_pair
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers -> KSFinal.Standard.Shape.complete_star
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers -> KSFinal.Standard.Shape.detect_pair -> KSFinal.Standard.Shape.xxp
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers -> KSFinal.Standard.Shape.detect_pair -> KSFinal.Standard.Shape.xyp
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers -> KSFinal.Standard.Shape.detect_pair -> KSFinal.Standard.Shape.yxp
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers -> KSFinal.Standard.Shape.detect_pair -> KSFinal.Standard.Shape.xz
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers -> KSFinal.Standard.Shape.complete_star -> KSFinal.Standard.Shape.same_end -> KSFinal.Standard.Shape.same_start
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.rotations_closed -> KSFinal.Standard.Shape.rot_closed
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.rotations_closed
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.rotations_closed -> KSFinal.Standard.Shape.rot_closed -> KSFinal.Standard.Shape.unequal
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.rotations_closed -> KSFinal.Standard.Shape.rot_closed -> KSFinal.Standard.Shape.unequal -> KSFinal.Standard.unit_prod
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.jet.position
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers -> KSFinal.Standard.Shape.detect_pair -> KSFinal.Standard.jet.direction
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers -> KSFinal.Standard.Shape.detect_pair -> KSFinal.Standard.jet.add
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers -> KSFinal.Standard.Shape.detect_pair -> KSFinal.Standard.jet.smul
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers -> KSFinal.Standard.Shape.detect_pair -> KSFinal.Standard.jet.bracket
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers -> KSFinal.Standard.eventual_span
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers -> KSFinal.Standard.eventual_span -> KSFinal.Standard.continuous_form
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers -> KSFinal.Standard.attainable_closed
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor -> KSFinal.Standard.stabilizer_closed
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor -> KSFinal.Standard.stabilizer_closed -> KSFinal.Standard.action_commutator
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor -> KSFinal.Standard.stabilizer_closed -> KSFinal.Standard.action_commutator -> KSFinal.Standard.twice_action
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor -> KSFinal.Standard.stabilizer_closed -> KSFinal.Standard.action_commutator -> KSFinal.Standard.slot_same
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor -> KSFinal.Standard.stabilizer_closed -> KSFinal.Standard.action_commutator -> KSFinal.Standard.slot_other
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor -> KSFinal.Standard.all_actions -> KSFinal.Standard.action_cast
+KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor -> KSFinal.Standard.all_actions
+KSFinal.Standard.field_law -> KSFinal.Standard.threshold
+KSFinal.Standard.field_law -> KSFinal.Standard.exact_domain
+KSFinal.Standard.field_law -> KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary
+KSFinal.Standard.field_law -> KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured
+KSFinal.Standard.tied_law -> KSFinal.Standard.threshold
+KSFinal.Standard.tied_law -> KSFinal.Standard.exact_domain
+KSFinal.Standard.tied_law -> KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor -> KSFinal.Standard.Chart.recover_reading -> KSFinal.Standard.Chart.joint_scalar
+KSFinal.Standard.tied_law -> KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers -> KSFinal.Standard.Shape.detect_pair
+KSFinal.Standard.tied_law -> KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary
+KSFinal.Standard.one_eleven -> KSFinal.Standard.eleven_exists
+KSFinal.Standard.one_eleven -> KSFinal.Standard.simple_eleven
+KSFinal.Standard.one_eleven -> KSFinal.Standard.simple_eleven -> KSFinal.Standard.eleven_not_rat
+KSFinal.Standard.one_eleven -> KSFinal.Standard.rank_twenty_one
+KSFinal.Standard.one_eleven -> KSFinal.Standard.rank_twenty_one -> KSFinal.Standard.field_law
+KSFinal.Standard.one_eleven -> KSFinal.Standard.rank_twenty_one -> KSFinal.Standard.field_law -> KSFinal.Standard.exact_domain
+KSFinal.Standard.one_eleven -> KSFinal.Standard.rank_twenty_one -> KSFinal.Standard.field_law -> KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured
+KSFinal.Standard.one_eleven -> KSFinal.Standard.rank_twenty_one -> KSFinal.Standard.field_law -> KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small -> KSFinal.Standard.Shape.layers
+KSFinal.Standard.one_eleven -> KSFinal.Standard.rank_twenty_one -> KSFinal.Standard.field_law -> KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor
+KSFinal.Standard.one_eleven -> KSFinal.Standard.rank_twenty_one -> KSFinal.Standard.field_law -> KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor -> KSFinal.Standard.Chart.recover_reading
+KSFinal.Standard.one_eleven -> KSFinal.Standard.rank_twenty_one -> KSFinal.Standard.field_law -> KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Shape.first_none -> KSFinal.Standard.Shape.first_value -> KSFinal.Standard.Shape.turn_entry
+KSFinal.Standard.one_eleven -> KSFinal.Standard.rank_twenty_one -> KSFinal.Standard.field_law -> KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Shape.first_none -> KSFinal.Standard.Shape.tilt_legal
+KSFinal.Standard.one_eleven -> KSFinal.Standard.rank_twenty_one -> KSFinal.Standard.field_law -> KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.every_tensor -> KSFinal.Standard.stabilizer_closed -> KSFinal.Standard.action_commutator
+KSFinal.Standard.ten_rational_fail -> KSFinal.Standard.rank_twenty_one
+KSFinal.Standard.ten_rational_fail -> KSFinal.Standard.rank_twenty_one -> KSFinal.Standard.field_law -> KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Shape.first_none
+KSFinal.Standard.ten_rational_fail -> KSFinal.Standard.rank_twenty_one -> KSFinal.Standard.field_law -> KSFinal.Standard.exact_domain -> KSFinal.Standard.Frames.necessary -> KSFinal.Standard.Frames.missed
+KSFinal.Standard.eleven_rational -> KSFinal.Standard.rank_twenty_one
+KSFinal.Standard.eleven_rational -> KSFinal.Standard.rank_twenty_one -> KSFinal.Standard.field_law -> KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured
+KSFinal.Standard.eleven_rational -> KSFinal.Standard.rank_twenty_one -> KSFinal.Standard.field_law -> KSFinal.Standard.exact_domain -> KSFinal.Standard.Chart.punctured -> KSFinal.Standard.Chart.all_small
+Proof term paths PASS: 103
+leanchecker --fresh KSFinalGeneralCheck
+replaying KSFinalGeneralCheck with --fresh
+Kernel replay PASS

@@ -1,0 +1,132 @@
+import KSFinalGeneralCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","KSFull.","KSClifford.","NineTable.","KSSpectrum.","KSEnergy."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Frames.necessary
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Frames.missed
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.probe_apply
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.first_killed
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.first_none
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.turn_entry
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.first_value
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.tilt_legal
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.base_legal
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.neg_other
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.dot_scale
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.dot_add
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.dot_symm
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.axis_self
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.axis_dot
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.cardinality
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.chart_exists
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.coordinate_data
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.off_one
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.punctured
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.every_tensor
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.recover_reading
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.joint_scalar
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.normalized_turn
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.raw_turn
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.normal_nonzero
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.eventually_normal
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.left_den
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.right_den
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.all_small
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.generated_le
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.generated_closed
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.in_generated
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.reading_rotation
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.first_jet
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.jet_exists
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.next_buddy
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.signal_read
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.centre_read
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.continuous_rest
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.continuous_high
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.continuous_tail
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.expansion
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.by_parts
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.ac
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.bc
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.ae
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Chart.be
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.layers
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.detect_pair
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.complete_star
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.xxp
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.xyp
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.yxp
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.xz
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.same_start
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.rot_closed
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.rotations_closed
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.Shape.unequal
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.unit_prod
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.jet.position
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.jet.direction
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.jet.add
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.jet.smul
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.jet.bracket
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.eventual_span
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.continuous_form
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.attainable_closed
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.stabilizer_closed
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.action_commutator
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.twice_action
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.slot_same
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.slot_other
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.action_cast
+  proofChain env ``KSFinal.Standard.exact_domain ``KSFinal.Standard.all_actions
+  proofChain env ``KSFinal.Standard.field_law ``KSFinal.Standard.threshold
+  proofChain env ``KSFinal.Standard.field_law ``KSFinal.Standard.exact_domain
+  proofChain env ``KSFinal.Standard.field_law ``KSFinal.Standard.Frames.necessary
+  proofChain env ``KSFinal.Standard.field_law ``KSFinal.Standard.Chart.punctured
+  proofChain env ``KSFinal.Standard.tied_law ``KSFinal.Standard.threshold
+  proofChain env ``KSFinal.Standard.tied_law ``KSFinal.Standard.exact_domain
+  proofChain env ``KSFinal.Standard.tied_law ``KSFinal.Standard.Chart.joint_scalar
+  proofChain env ``KSFinal.Standard.tied_law ``KSFinal.Standard.Shape.detect_pair
+  proofChain env ``KSFinal.Standard.tied_law ``KSFinal.Standard.Frames.necessary
+  proofChain env ``KSFinal.Standard.one_eleven ``KSFinal.Standard.eleven_exists
+  proofChain env ``KSFinal.Standard.one_eleven ``KSFinal.Standard.simple_eleven
+  proofChain env ``KSFinal.Standard.one_eleven ``KSFinal.Standard.eleven_not_rat
+  proofChain env ``KSFinal.Standard.one_eleven ``KSFinal.Standard.rank_twenty_one
+  proofChain env ``KSFinal.Standard.one_eleven ``KSFinal.Standard.field_law
+  proofChain env ``KSFinal.Standard.one_eleven ``KSFinal.Standard.exact_domain
+  proofChain env ``KSFinal.Standard.one_eleven ``KSFinal.Standard.Chart.punctured
+  proofChain env ``KSFinal.Standard.one_eleven ``KSFinal.Standard.Shape.layers
+  proofChain env ``KSFinal.Standard.one_eleven ``KSFinal.Standard.Chart.every_tensor
+  proofChain env ``KSFinal.Standard.one_eleven ``KSFinal.Standard.Chart.recover_reading
+  proofChain env ``KSFinal.Standard.one_eleven ``KSFinal.Standard.Shape.turn_entry
+  proofChain env ``KSFinal.Standard.one_eleven ``KSFinal.Standard.Shape.tilt_legal
+  proofChain env ``KSFinal.Standard.one_eleven ``KSFinal.Standard.action_commutator
+  proofChain env ``KSFinal.Standard.ten_rational_fail ``KSFinal.Standard.rank_twenty_one
+  proofChain env ``KSFinal.Standard.ten_rational_fail ``KSFinal.Standard.Shape.first_none
+  proofChain env ``KSFinal.Standard.ten_rational_fail ``KSFinal.Standard.Frames.missed
+  proofChain env ``KSFinal.Standard.eleven_rational ``KSFinal.Standard.rank_twenty_one
+  proofChain env ``KSFinal.Standard.eleven_rational ``KSFinal.Standard.Chart.punctured
+  proofChain env ``KSFinal.Standard.eleven_rational ``KSFinal.Standard.Chart.all_small
