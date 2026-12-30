@@ -1,0 +1,136 @@
+monograph fe18309ba63388af480aa1ebd3190139ce9bdd05
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
+StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
+StructureCompetition.FiniteCover 4a3578ec3eef06393d98019de752792ad0c710966ad0f30ef9d6270972a10960
+StructureCompetition.OpenLocus 7609f8592badef30cae2996fd39af9324e20502356bdfb4821caf40fbe28ac7d
+StructureCompetition.Components c303585c15dbb53a002849f7ccb8975d955dfcbded5c27df7cb6316bf7a1075f
+StructureCompetition.Presentation 69d1c3bedb2beda034d02c8e643580bc55837ad5825f0c4dec20a591278d829e
+StructureCompetition.StableCore.Glaeser 332cd6ecb1bc2f7206b6133653e0939457dcaac3bed1f4bc522d2895ed33291e
+StructureCompetition.NormRobustness 7a412188d455f707e298666fcacd7af01a76c99be9a0b9c2900b8f2df9a3b431
+StructureCompetition.StableCore.CoreEquivalence f42252be05b3429e119769e7d6b70456bd76908261a5e2c1cbf033ac013e8adf
+LiftHull 345cadc216dd2003e8b81897f61bf0caebc4b0d375cbe423b0a47d11751c4923
+LiftPrefix 10d20996b42040ad7e35ce1985c489f78384a5bb5ae8be31271440494d78f7b2
+LiftPanel 458996638b660c12da002058a38d251cfc106f6f2b101d1888d0b6d5084cd23e
+LiftBook 9e4864f6d15fdd6832cb6b00387d400f1e4de66d434dfbe5463c62387cc8a8a1
+LiftSharp c858146347bd5ed8ded0e6d132a6ac52f98f579f3845dd5b56b434c37019bddb
+LiftArbitrary 7a14503bd197b67a5326a9b3015aca5d16aa72ff8d29b52fe3fe5064bae30ed5
+LiftComponents db18b3f1f03da5feb858c7b506208be0261f4d14ff4f52ff092ad2458645cd72
+LiftIntrinsic aae2c2987639c2e95b308dcfdeff7036b465e85891ea9ad40f5329a39a9ed436
+LiftRational 119d32a11af699f6c6dd7234f3b6f482be1665ecad879c391051358b52836bab
+LiftWeights 635e28669b3052b834ada2af504e567eff5615853425188e36fa8bf727c3d946
+LiftAssembly d0534e0b998b381cd0242c72b10de633ace4f1045b3e9c7e954f24849a82911b
+LiftObject 3efb1a7b20c88b27ff4a22cd8eb3737970a06495368e81608d82c0e29277460f
+LiftJoint e7456625dc93efeeed49de3afb47fe66b273f9f9b972b93720a833b0b0e5a919
+LiftDense bca3642da9ac93c09898097ec27cd17f3228c36e418e7cb830c4e361fbe8714a
+LiftAudit 02f25eefa62afcf2008392e17f6c0db86d03485b964fc381f614ae8f77243b42
+'SharedLift.inner_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.unitMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.testHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.hullFromTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.nextLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.finiteLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.batchOfFresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.remainFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.compactUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.selectMenu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.adversary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.angle_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.optimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.obstructAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.physicalRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.freeCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.intrinsicUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.intrinsicLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.vary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.rationalOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.positiveMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.finiteRetraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.castMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.descendWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.exactWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.freeZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.freeAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.freeN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.supplyAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.supplySum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.supplyQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.supplyScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.oneObject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.compilePanel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.jointMenu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.jointCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedLift.applyLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 46 declarations
+Clean build PASS (local files)
+Inspector 6655d63ba8b3ce8d85dfe86955bcee640c5802b0f00205f485f85d4b3f7a1c71
+SharedLift.batchOfFresh -> SharedLift.survive -> SharedLift.finiteLift -> SharedLift.nextLift
+SharedLift.batchOfFresh -> SharedLift.survive -> SharedLift.chain
+SharedLift.batchOfFresh -> SharedLift.survive -> SharedLift.finiteLift
+SharedLift.batchOfFresh -> SharedLift.survive
+SharedLift.realize -> SharedLift.unitMove
+SharedLift.realize -> SharedLift.hullFromTests
+SharedLift.universal -> SharedLift.selectMenu
+SharedLift.universal -> SharedLift.realize
+SharedLift.universal -> SharedLift.cap
+SharedLift.universal -> SharedLift.cap -> SharedLift.chord
+SharedLift.universal -> SharedLift.selectMenu -> StructureCompetition.W_le_iff_closed_nbhd_cover
+SharedLift.obstruction -> SharedLift.adversary
+SharedLift.obstruction -> SharedLift.chord
+SharedLift.optimize -> SharedLift.cap
+SharedLift.optimize -> SharedLift.realize
+SharedLift.obstructAll -> SharedLift.adversary
+SharedLift.obstructAll -> SharedLift.chord
+SharedLift.obstructAll -> SharedLift.angle_nonneg
+SharedLift.best -> SharedLift.intrinsicUpper
+SharedLift.best -> SharedLift.intrinsicLower
+SharedLift.best -> SharedLift.intrinsicUpper -> StructureCompetition.theorem1_simultaneous_minimum
+SharedLift.best -> SharedLift.intrinsicLower -> SharedLift.optimize
+SharedLift.best -> SharedLift.freeCopies
+SharedLift.best -> SharedLift.batchOfFresh
+SharedLift.best -> SharedLift.intrinsicUpper -> SharedLift.obstructAll
+SharedLift.exactWeights -> SharedLift.descendWeights
+SharedLift.exactWeights -> SharedLift.descendWeights -> SharedLift.finiteRetraction
+SharedLift.exactWeights -> SharedLift.descendWeights -> SharedLift.finiteRetraction -> SharedLift.positiveMap -> SharedLift.rationalOn
+SharedLift.exactWeights -> SharedLift.descendWeights -> SharedLift.finiteRetraction -> SharedLift.positiveMap -> SharedLift.vary
+SharedLift.oneObject -> SharedLift.assemble
+SharedLift.oneObject -> SharedLift.exactWeights
+SharedLift.oneObject -> SharedLift.supplyScale
+SharedLift.oneObject -> SharedLift.assemble -> SharedLift.supplySum
+SharedLift.oneObject -> SharedLift.assemble -> SharedLift.supplyQ
+SharedLift.oneObject -> SharedLift.assemble -> SharedLift.supplySum -> SharedLift.supplyAdd -> SharedLift.freeAdd
+SharedLift.oneObject -> SharedLift.assemble -> SharedLift.supplyQ -> SharedLift.freeN
+SharedLift.oneObject -> SharedLift.assemble -> SharedLift.supplySum -> SharedLift.freeZero
+SharedLift.jointMenu -> SharedLift.universal
+SharedLift.jointMenu -> SharedLift.compilePanel
+SharedLift.jointMenu -> SharedLift.compilePanel -> SharedLift.oneObject
+SharedLift.jointMenu -> SharedLift.universal -> SharedLift.selectMenu -> StructureCompetition.W_le_iff_closed_nbhd_cover
+SharedLift.jointCore -> SharedLift.intrinsicLower
+SharedLift.jointCore -> SharedLift.compilePanel
+SharedLift.jointCore -> SharedLift.compilePanel -> SharedLift.oneObject
+SharedLift.jointCore -> SharedLift.intrinsicLower -> StructureCompetition.theorem1_simultaneous_minimum
+SharedLift.applyLocal -> SharedLift.jointCore
+SharedLift.applyLocal -> SharedLift.freeCopies
+SharedLift.applyLocal -> SharedLift.batchOfFresh
+SharedLift.applyLocal -> SharedLift.jointCore -> SharedLift.compilePanel
+SharedLift.applyLocal -> SharedLift.exactWeights
+SharedLift.applyLocal -> SharedLift.jointCore -> SharedLift.compilePanel -> SharedLift.oneObject
+SharedLift.applyLocal -> SharedLift.jointCore -> SharedLift.compilePanel -> SharedLift.oneObject -> SharedLift.assemble -> SharedLift.supplySum -> SharedLift.supplyAdd -> SharedLift.freeAdd
+SharedLift.applyLocal -> SharedLift.exactWeights -> SharedLift.descendWeights
+SharedLift.applyLocal -> SharedLift.jointCore -> SharedLift.intrinsicLower -> StructureCompetition.theorem1_simultaneous_minimum
+Proof term paths PASS: 54
+Local module replay PASS 24
+leanchecker --fresh LiftAudit
+replaying LiftAudit with --fresh
+Kernel replay PASS

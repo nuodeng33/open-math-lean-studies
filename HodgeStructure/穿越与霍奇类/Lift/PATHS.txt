@@ -1,0 +1,83 @@
+import LiftDense
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SharedLift.", "StructureCompetition."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SharedLift.batchOfFresh ``SharedLift.nextLift
+  proofChain env ``SharedLift.batchOfFresh ``SharedLift.chain
+  proofChain env ``SharedLift.batchOfFresh ``SharedLift.finiteLift
+  proofChain env ``SharedLift.batchOfFresh ``SharedLift.survive
+  proofChain env ``SharedLift.realize ``SharedLift.unitMove
+  proofChain env ``SharedLift.realize ``SharedLift.hullFromTests
+  proofChain env ``SharedLift.universal ``SharedLift.selectMenu
+  proofChain env ``SharedLift.universal ``SharedLift.realize
+  proofChain env ``SharedLift.universal ``SharedLift.cap
+  proofChain env ``SharedLift.universal ``SharedLift.chord
+  proofChain env ``SharedLift.universal ``StructureCompetition.W_le_iff_closed_nbhd_cover
+  proofChain env ``SharedLift.obstruction ``SharedLift.adversary
+  proofChain env ``SharedLift.obstruction ``SharedLift.chord
+  proofChain env ``SharedLift.optimize ``SharedLift.cap
+  proofChain env ``SharedLift.optimize ``SharedLift.realize
+  proofChain env ``SharedLift.obstructAll ``SharedLift.adversary
+  proofChain env ``SharedLift.obstructAll ``SharedLift.chord
+  proofChain env ``SharedLift.obstructAll ``SharedLift.angle_nonneg
+  proofChain env ``SharedLift.best ``SharedLift.intrinsicUpper
+  proofChain env ``SharedLift.best ``SharedLift.intrinsicLower
+  proofChain env ``SharedLift.best ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``SharedLift.best ``SharedLift.optimize
+  proofChain env ``SharedLift.best ``SharedLift.freeCopies
+  proofChain env ``SharedLift.best ``SharedLift.batchOfFresh
+  proofChain env ``SharedLift.best ``SharedLift.obstructAll
+  proofChain env ``SharedLift.exactWeights ``SharedLift.descendWeights
+  proofChain env ``SharedLift.exactWeights ``SharedLift.finiteRetraction
+  proofChain env ``SharedLift.exactWeights ``SharedLift.rationalOn
+  proofChain env ``SharedLift.exactWeights ``SharedLift.vary
+  proofChain env ``SharedLift.oneObject ``SharedLift.assemble
+  proofChain env ``SharedLift.oneObject ``SharedLift.exactWeights
+  proofChain env ``SharedLift.oneObject ``SharedLift.supplyScale
+  proofChain env ``SharedLift.oneObject ``SharedLift.supplySum
+  proofChain env ``SharedLift.oneObject ``SharedLift.supplyQ
+  proofChain env ``SharedLift.oneObject ``SharedLift.freeAdd
+  proofChain env ``SharedLift.oneObject ``SharedLift.freeN
+  proofChain env ``SharedLift.oneObject ``SharedLift.freeZero
+  proofChain env ``SharedLift.jointMenu ``SharedLift.universal
+  proofChain env ``SharedLift.jointMenu ``SharedLift.compilePanel
+  proofChain env ``SharedLift.jointMenu ``SharedLift.oneObject
+  proofChain env ``SharedLift.jointMenu ``StructureCompetition.W_le_iff_closed_nbhd_cover
+  proofChain env ``SharedLift.jointCore ``SharedLift.intrinsicLower
+  proofChain env ``SharedLift.jointCore ``SharedLift.compilePanel
+  proofChain env ``SharedLift.jointCore ``SharedLift.oneObject
+  proofChain env ``SharedLift.jointCore ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``SharedLift.applyLocal ``SharedLift.jointCore
+  proofChain env ``SharedLift.applyLocal ``SharedLift.freeCopies
+  proofChain env ``SharedLift.applyLocal ``SharedLift.batchOfFresh
+  proofChain env ``SharedLift.applyLocal ``SharedLift.compilePanel
+  proofChain env ``SharedLift.applyLocal ``SharedLift.exactWeights
+  proofChain env ``SharedLift.applyLocal ``SharedLift.oneObject
+  proofChain env ``SharedLift.applyLocal ``SharedLift.freeAdd
+  proofChain env ``SharedLift.applyLocal ``SharedLift.descendWeights
+  proofChain env ``SharedLift.applyLocal ``StructureCompetition.theorem1_simultaneous_minimum
