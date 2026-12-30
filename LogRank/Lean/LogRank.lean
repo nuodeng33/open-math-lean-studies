@@ -145,3 +145,5 @@ public import LogRank.PrecisionLeading
 public import LogRank.QuadraticScaleLeading
 public import LogRank.ThinRunLeading
 public import LogRank.ArcRunLeading
+public import LogRank.BrookRank
+public import LogRank.BasinRank

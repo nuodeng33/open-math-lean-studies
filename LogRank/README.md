@@ -36,6 +36,36 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Successive spectral windows
+
+[BasinRun.rank_bound and BasinRun.unrestricted](Lean/LogRank/BasinRank.lean) give the following bound for every sufficiently large $r$ and all finite Boolean tables of ordinary real 0/1 matrix rank at most $r$.
+$$
+ \ln(D+1)\le \frac{16386}{\sqrt{29056000}}\sqrt{J\ln J}
+ \le \frac{76}{25}\sqrt{J\ln J},\qquad J=2+\ln(r+1).
+$$
+The [coefficient](Lean/LogRank/BasinRunLeading.lean) is strictly below $3.04$. This improves a constant within the same asymptotic order. It leaves the polylogarithmic question unresolved.
+
+* The [successive estimates](Lean/LogRank/BasinIter.lean) split off an output band, charge its derivatives to the weighted gradient, and use the [reversed operator](Lean/LogRank/BasinBlock.lean) on the remaining input. The threshold rises to the sixteenth power at each step. The [scale calculation](Lean/LogRank/BasinScale.lean) bounds the cumulative cost. Two such steps suffice for the [sharper bound](Lean/LogRank/BasinSharp.lean) when $L\ge 2^{6400}$ and $d\le L^{2048}$.
+* The [same trajectory](Lean/LogRank/BrookFluxTravel.lean) and its two exact derivative identities now give the [inverse](Lean/LogRank/BasinTransfer.lean) at input scale $dL$, which can be proportional to $d^{1+1/2048}$ for large $d$. The [refit](Lean/LogRank/BasinRunFit.lean) uses $L=c$ for $c^{1000p}=B$, and the [squared radius](Lean/LogRank/BasinRunEnergy.lean) pays $c^{2009}$ per step.
+* The [schedule](Lean/LogRank/BasinRunSchedule.lean) uses $32p$ steps at each precision from 6 through 169, fills out $7938p$ steps at 170, then uses 3760 steps at precision one. The [discrete theorem](Lean/LogRank/BasinRunDiscrete.lean) covers $r+1\le B^{14530012p}$ with cost at most $B^{16386}$. Its proof passes through the new inverse, the rank-dependent selection and the original deterministic protocol. The audit checks that the preceding inverse and final bounds do not enter.
+
+
+### Continuous transport of the slots
+
+[BrookRun.unrestricted](Lean/LogRank/BrookRank.lean) applies to every sufficiently large $r$ and all finite Boolean tables with ordinary real 0/1 matrix rank at most $r$. With $J=2+\ln(r+1)$ it gives
+$$
+ \ln(D+1)\le \frac{17828}{\sqrt{31314000}}\sqrt{J\ln J}
+ \le 3.186\sqrt{J\ln J}.
+$$
+The exact coefficient occurs in the theorem `rank_bound`. The [rounding step](Lean/LogRank/BrookRunLeading.lean) bounds it strictly by $3.186$. This is still a subpolynomial bound on communication. The polylogarithmic conjecture remains open in this project.
+
+* The [inverse](Lean/LogRank/BrookTransfer.lean) takes the short length $d=2k$ and a scale $L\ge 4$ with $2^{6400}d^3\le L^{32}$. Its full input scale is $dL$, which can now be chosen proportional to $d^{35/32}$. The [recovery](Lean/LogRank/BrookRunRecovery.lean) preserves values on all rows. It uses the earlier screening of physical length and total weight.
+* Work in the eigenbasis of the weighted Hankel square. The [first diagonal](Lean/LogRank/BrookDial.lean) passes through the spectral bands continuously, ending at the identity. The [second diagonal](Lean/LogRank/BrookDialLift.lean) stays between $1/2$ and $1$ and contributes to the derivative estimate. For weighted multiplication $M$, write $E(x)=\exp_M(x)-1$. The [chart](Lean/LogRank/BrookChart.lean) is the unique positive-order solution of $K=W(x-E(K)+K)$. Its finite expansion and [inverse differential](Lean/LogRank/BrookResolveSum.lean) use the nilpotent ideal of positive words.
+* In the [two-slot algebra](Lean/LogRank/BrookSplitFuse.lean) vary the input by $X_s=x+y+M(E(K_s(x)),E(K_s(y)))$. The [two boundaries](Lean/LogRank/BrookFluxPair.lean) give the square of the transformed input and the transformed old product. To compare them at fixed time $t$, the [finite algebra generated by the path](Lean/LogRank/BrookStreamBase.lean) lets us [integrate the marked linear forms](Lean/LogRank/BrookIntegral.lean) from $t$ to the endpoint. This yields [an exact change identity](Lean/LogRank/BrookIntegralChange.lean) and a [differential equation](Lean/LogRank/BrookIntegralDynamics.lean) for the same marks. The [lower endpoint term](Lean/LogRank/BrookFluxSource.lean) uses a composition of derivatives on a single input before pairing it with a second copy.
+* [Reversing the marked chains](Lean/LogRank/BrookChainPrice.lean) controls the differential operator across separated bands. The [operator estimate](Lean/LogRank/BrookFire.lean), [source estimate](Lean/LogRank/BrookSource.lean) and [weighted maximum](Lean/LogRank/BrookPeak.lean) give [uniform control](Lean/LogRank/BrookPeakAll.lean) over the whole interval. The [readout comparison](Lean/LogRank/BrookRatesInverse.lean) converts this control back to the original tensor tests.
+* The [fitting step](Lean/LogRank/BrookRunFit.lean) uses $L=c^{100}$ where $c^{1000p}=B$. The [squared radius](Lean/LogRank/BrookRunEnergy.lean) increases by at most $c^{2207}$ per step. The [schedule](Lean/LogRank/BrookRunSchedule.lean) uses $\lfloor2912p/100\rfloor$ steps at each precision from 6 through 184, fills out $7879p$ steps at 185, and ends with 3760 steps at precision one. The [protocol](Lean/LogRank/BrookRunDiscrete.lean) covers $r+1\le B^{15658288p}$ at cost at most $B^{17828}$. The proof audit checks the new inverse, both differential identities, recovery, rectangle extraction and deterministic protocol. It excludes use of the preceding final bounds and the separate structural competition theorem.
+
+
 ### A separate quadratic correction at each projection
 
 [ArcRun.leading](Lean/LogRank/ArcRunLeading.lean) and its coefficient comparison give, for every sufficiently large $r$ and all finite Boolean tables of ordinary real 0/1 rank at most $r$,
