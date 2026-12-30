@@ -1,0 +1,50 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ArcPrym.Graph 4fea9e4cd47a322b46cc31ff0c3ddff5dc22aaaf8b7cc55a0edb6526badfed98
+ArcPrym.Local 57d7821ddf50cfef25f557935904c696fff845a12308d3c06d2fdcd7e458e95e
+ArcPrym.Split 04bbe2f6daec32bb581ad28165dad4dee74903063a5e34d692325f54f5f4021e
+ArcPrym.Transport 8c1c35d5815fc4ac86bed39342747763345e7822276f152da051c73a3bcbe12b
+ArcPrym.Audit b389390b8ec2b26177ce276665ddfcc45e69707408d67af556b7133c96fb16e9
+'ArcPrym.mulVec' does not depend on any axioms
+'ArcPrym.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.along_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.two_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.color_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.two_families' does not depend on any axioms
+'ArcPrym.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.disk_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.two_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.undivided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.first_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.phase_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.excluded_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.every_summand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.missing' does not depend on any axioms
+'ArcPrym.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.complete_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcPrym.travel' does not depend on any axioms
+'ArcPrym.fixes_all' does not depend on any axioms
+'ArcPrym.lift_return' does not depend on any axioms
+'ArcPrym.two_levels' does not depend on any axioms
+Axiom audit PASS: 25 declarations
+Clean build PASS (local files)
+Inspector c0511085c8588eb1c3482b19f8700a5a6ee9c60b8b037b35e4ae2b9b856845d1
+ArcPrym.along_edge -> ArcPrym.ratio
+ArcPrym.color_lines -> ArcPrym.along_edge
+ArcPrym.color_lines -> ArcPrym.two_colors
+ArcPrym.disk_loop -> ArcPrym.faithful
+ArcPrym.excluded_color -> ArcPrym.phase_test
+ArcPrym.complete_split -> ArcPrym.every_summand -> ArcPrym.isolate
+ArcPrym.complete_split -> ArcPrym.pairing -> ArcPrym.parity
+ArcPrym.complete_split -> ArcPrym.pairing
+ArcPrym.two_levels -> ArcPrym.fixes_all
+ArcPrym.two_levels -> ArcPrym.lift_return
+Proof term paths PASS: 10
+Local module replay PASS 5
+leanchecker --fresh ArcPrym.Audit
+replaying ArcPrym.Audit with --fresh
+Kernel replay PASS

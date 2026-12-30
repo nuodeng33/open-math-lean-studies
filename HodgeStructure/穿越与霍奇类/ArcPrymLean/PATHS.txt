@@ -1,0 +1,42 @@
+import ArcPrym.Graph
+import ArcPrym.Local
+import ArcPrym.Split
+import ArcPrym.Transport
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ArcPrym."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ArcPrym.along_edge ``ArcPrym.ratio
+  proofChain env ``ArcPrym.color_lines ``ArcPrym.along_edge
+  proofChain env ``ArcPrym.color_lines ``ArcPrym.two_colors
+  proofChain env ``ArcPrym.disk_loop ``ArcPrym.faithful
+  proofChain env ``ArcPrym.excluded_color ``ArcPrym.phase_test
+  proofChain env ``ArcPrym.complete_split ``ArcPrym.isolate
+  proofChain env ``ArcPrym.complete_split ``ArcPrym.parity
+  proofChain env ``ArcPrym.complete_split ``ArcPrym.pairing
+  proofChain env ``ArcPrym.two_levels ``ArcPrym.fixes_all
+  proofChain env ``ArcPrym.two_levels ``ArcPrym.lift_return

@@ -1,0 +1,81 @@
+import KSFinalIntegralLimitCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Expr.add
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Expr.relax
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.shift_anti
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Expr.val
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Expr.pin
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Expr.diff
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Tests.eval
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Expr.tests
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.swapD_sub
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Tests.sub
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Tests.trim
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.swapD_branch
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.rem_card
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.insert_next
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.branch_arg
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.next_set
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Tests.branch
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.NullSlice.diff
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.diff_val
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.low_value
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.high_value
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.low_shift
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.high_shift
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Expr.erase
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.OnSlice.low
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.OnSlice.high
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Tests.rebuild
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Tests.congr
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.slice_iff
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.gate_atom
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Polynomial.select
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Expr.poly
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.atom_expr
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Polynomial.expr
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.integer_slice
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.paired_anti
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.paired_recovery
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.paired_difference
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Tests.add
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Obeys.tests
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Obeys.reconstruct
+  proofChain env ``KSFinal.IntegralLimit.symplectic_reconstruction ``KSFinal.IntegralLimit.Rules.expansion
+  proofChain env ``KSFinal.IntegralLimit.Obeys.leading ``KSFinal.IntegralLimit.top_recovery
+  proofChain env ``KSFinal.IntegralLimit.Obeys.leading ``KSFinal.IntegralLimit.Expr.constant
+  proofChain env ``KSFinal.IntegralLimit.Obeys.leading ``KSFinal.IntegralLimit.Obeys.tests
+  proofChain env ``KSFinal.IntegralLimit.Obeys.leading ``KSFinal.IntegralLimit.Tests.rebuild
+  proofChain env ``KSFinal.IntegralLimit.Obeys.leading ``KSFinal.IntegralLimit.integer_slice
+  proofChain env ``KSFinal.IntegralLimit.Obeys.reconstruct ``KSFinal.IntegralLimit.high_shift
+  proofChain env ``KSFinal.IntegralLimit.Obeys.reconstruct ``KSFinal.IntegralLimit.low_shift
+  proofChain env ``KSFinal.IntegralLimit.Obeys.reconstruct ``KSFinal.IntegralLimit.Expr.diff
+  proofChain env ``KSFinal.IntegralLimit.Obeys.reconstruct ``KSFinal.IntegralLimit.Expr.pin
+  proofChain env ``KSFinal.IntegralLimit.Obeys.reconstruct ``KSFinal.IntegralLimit.paired_recovery

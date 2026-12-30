@@ -1,0 +1,52 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TwistFiltration.LocalTwist 9a45c9b5751b108f4b41346716c300538f572ca0b56934d2d67e60aa16be53e9
+TwistFiltration.Shear 6cc9b2f7a4da66eb7787a459391f8c532333f268c90c7056bf0b5491c0da913e
+TwistFiltration.Total 87937071328ce055c618ef50c32a70d1caf2e0fce2c4744dd622f5c8f9cc483a
+TwistFiltration.Separation 10b8c68cbf821c34e6cf82df7e990729ea79cc143dc424607b3378efa83198ff
+TwistFiltration.Audit 5eebffd712dcfb4b0548bba7222c445a8007ff41e2f526b74288588d4d8780ea
+'TwistFiltration.minor' does not depend on any axioms
+'TwistFiltration.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.crossed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.common_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.divided_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.repeat_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.divided_handle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.transported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.shear_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.recover_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.full_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.pair_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.kill_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.scalar_on_spanning_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.translated_handle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.two_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.rescale' does not depend on any axioms
+'TwistFiltration.line_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.scalar_spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.affine_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.two_step_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.independent_conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.separate_summands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistFiltration.transport_coefficients' does not depend on any axioms
+Axiom audit PASS: 27 declarations
+Clean build PASS (local files)
+Inspector 6f3ff35164ef9eed9ffc1b2abe990357c2650d51022823d83bea2f57938ecd8b
+TwistFiltration.divided_pair -> TwistFiltration.crossed_pair
+TwistFiltration.divided_pair -> TwistFiltration.common_factor
+TwistFiltration.divided_handle -> TwistFiltration.commutator
+TwistFiltration.shear_value -> TwistFiltration.transported
+TwistFiltration.full_support -> TwistFiltration.recover_factor
+TwistFiltration.pair_support -> TwistFiltration.full_support
+TwistFiltration.scalar_on_spanning_lines -> TwistFiltration.kill_output
+TwistFiltration.line_eigenvalue -> TwistFiltration.two_values -> TwistFiltration.link
+TwistFiltration.line_eigenvalue -> TwistFiltration.two_values
+TwistFiltration.separate_summands -> TwistFiltration.independent_conjugation
+Proof term paths PASS: 10
+Local module replay PASS 5
+leanchecker --fresh TwistFiltration.Audit
+replaying TwistFiltration.Audit with --fresh
+Kernel replay PASS
