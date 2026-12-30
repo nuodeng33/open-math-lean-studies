@@ -1,0 +1,76 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+KSFinalAnProbe a0f1248c57e770e411dc01b40919651e1472103bba08678e2064345c8dc8178a
+KSFinalAnTest f9f4b2c6818b24560c2987e1109363dd59ff9ab3a42c2b534f31bc625fab6fbf
+KSFinalAnMove a91d5cf7ed935d28e4995743b5f47776021064bd41200a97322f47af7a2aaff8
+KSFinalAnOpen 82bc9faae887c5d87f9085def532e89b54e526b7a5651715318e2cc81b914aaa
+KSFinalAnSpecial d894b54db3f8959005ebd7d83ad902a0c5b1f4a1ecbd91c2254e83487c09287a
+KSFinalAnRows 7a12f7448b2fdda9c62b0458a9e1ed29937208a8df860d134ba594d6b02ab4fe
+KSFinalAnTop 65b2dcd7a6d0ca4dec003b557851109022e9fbcb6b314b8ecaa74878ab0cfa63
+KSFinalAnProduct 7efb784f5392f7ae4fd8611fe2c8ee273a255e55d8bb8f8000f1bf18e3a3efe5
+KSFinalAnchorCheck 28220c878f189d0e29f48a5d4c02cfde56bc3fb1a33598537529b16bc811d4e9
+'KSFinal.Anchor.slant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.slant_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.tensorLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.tensorLevel.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.probes.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.probes.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.tensorLevel.probes_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.Splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.coefficient_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.probes_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.probes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.slant_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.transported_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.short_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.projection_zero_clopen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.projection_propagates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.special_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.force_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.box.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.rebuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.rebuild_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.rebuild_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.rebuild_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.with_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.top_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.decompose_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.independent_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Anchor.gap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 33 declarations
+Clean build PASS (local files)
+Inspector b2690e3ace0730f362b3bcddcdf95b14b596702c581907ce1a34bbe7947f4f5d
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.special_transfer -> KSFinal.Anchor.transfer -> KSFinal.Anchor.probes_recover -> KSFinal.Anchor.coefficient_sum -> KSFinal.Anchor.slant_pure
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.special_transfer -> KSFinal.Anchor.transfer -> KSFinal.Anchor.probes_recover -> KSFinal.Anchor.tensorLevel.pure
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.special_transfer -> KSFinal.Anchor.transfer -> KSFinal.Anchor.probes_recover -> KSFinal.Anchor.probes.read
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.special_transfer -> KSFinal.Anchor.transfer -> KSFinal.Anchor.probes_iff -> KSFinal.Anchor.probes.mono
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.special_transfer -> KSFinal.Anchor.transfer -> KSFinal.Anchor.probes_iff -> KSFinal.Anchor.tensorLevel.probes_le
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.special_transfer -> KSFinal.Anchor.transfer -> KSFinal.Anchor.probes_recover -> KSFinal.Anchor.coefficient_sum
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.special_transfer -> KSFinal.Anchor.transfer -> KSFinal.Anchor.probes_recover
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.special_transfer -> KSFinal.Anchor.transfer -> KSFinal.Anchor.probes_iff
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.special_transfer -> KSFinal.Anchor.transfer -> KSFinal.Anchor.transported_read -> KSFinal.Anchor.slant_transport
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.special_transfer -> KSFinal.Anchor.transfer -> KSFinal.Anchor.transported_read
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.special_transfer -> KSFinal.Anchor.transfer
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.special_transfer -> KSFinal.Anchor.projection_propagates -> KSFinal.Anchor.projection_zero_clopen -> KSFinal.Anchor.short_projection
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.special_transfer -> KSFinal.Anchor.projection_propagates -> KSFinal.Anchor.projection_zero_clopen
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.special_transfer -> KSFinal.Anchor.projection_propagates
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.special_transfer
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.decompose_top -> KSFinal.Anchor.top_level -> KSFinal.Anchor.box.pure
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.decompose_top -> KSFinal.Anchor.decompose -> KSFinal.Anchor.with_radical -> KSFinal.Anchor.remainder -> KSFinal.Anchor.rebuild_pure
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.decompose_top -> KSFinal.Anchor.decompose -> KSFinal.Anchor.with_radical -> KSFinal.Anchor.remainder -> KSFinal.Anchor.rebuild_add
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.decompose_top -> KSFinal.Anchor.decompose -> KSFinal.Anchor.with_radical -> KSFinal.Anchor.remainder -> KSFinal.Anchor.rebuild_smul
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.decompose_top -> KSFinal.Anchor.decompose -> KSFinal.Anchor.with_radical -> KSFinal.Anchor.remainder
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.decompose_top -> KSFinal.Anchor.decompose -> KSFinal.Anchor.with_radical
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.decompose_top -> KSFinal.Anchor.top_level
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.decompose_top -> KSFinal.Anchor.decompose
+KSFinal.Anchor.independent_product -> KSFinal.Anchor.decompose_top
+Proof term paths PASS: 24
+leanchecker --fresh KSFinalAnchorCheck
+replaying KSFinalAnchorCheck with --fresh
+Kernel replay PASS

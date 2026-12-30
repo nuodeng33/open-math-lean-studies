@@ -1,0 +1,61 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ExtractTest afec00e876a76db7924e20aba0b3e890099d9f3c075032724c5cfb67df988c02
+ExtractImprove c8e02ef99f16e9f3172ce6764c5d89bc5a4383709e5e0c0991b9d85d71306911
+ExtractRun 03bf11492321e6043267ea491ad283b0c21903324f744f53db99841e3396af08
+ExtractFinish efbc968ba98d1eba2752dbf3817ca000b17d6e2bc0f59e092e8a3a4dbc0cad4a
+ExtractTransfer aa2a534e6311b3159789f1cd33092f6d02f95a0e9de45ccdfa4d73bc9e1e08e0
+ExtractSource 8fbf9b633212c2aeb2793d6b3a7bfb4f369cba662887f48e5dc2ca53f1162584
+ExtractProject 283206c02f8a1d0e2fe077537ad8f0b0b4b11b009218d433bb41e025b6d216bf
+ExtractSlice ae75bec0fd95f0f756be52ae0a941ad78b84ed92f492d437f53ef44904827389
+ExtractAudit dd463bcf8b2630d4c7679788f44f9959f4c75d0862cb46bdf389c3281efc3f29
+'Extract.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extract.separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extract.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extract.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extract.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extract.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extract.certifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extract.take_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extract.finite_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extract.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extract.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extract.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extract.coincide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extract.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 14 declarations
+Clean build PASS (local files)
+Inspector 2b90d8dc913f78cf831d58fdd4b1ca4d482a74109055189a1f0b5094186d6ec8
+Extract.lift -> Extract.transport
+Extract.lift -> Extract.finite_return
+Extract.lift -> Extract.finite_return -> Extract.reach
+Extract.lift -> Extract.finite_return -> Extract.take_out
+Extract.lift -> Extract.finite_return -> Extract.reach -> Extract.step
+Extract.lift -> Extract.finite_return -> Extract.reach -> Extract.step -> Extract.expand
+Extract.lift -> Extract.finite_return -> Extract.reach -> Extract.step -> Extract.separator
+Extract.lift -> Extract.finite_return -> Extract.reach -> Extract.step -> Extract.expand -> Extract.detect
+Extract.lift -> Extract.finite_return -> Extract.take_out -> Extract.certifies
+Extract.invisible -> Extract.inside
+Extract.invisible -> Extract.transport
+Extract.invisible -> Extract.inside -> Extract.detect
+Extract.invisible -> Extract.inside -> Extract.separator
+Extract.split -> Extract.coincide
+Extract.finite_return -> Extract.reach
+Extract.finite_return -> Extract.take_out
+Extract.finite_return -> Extract.reach -> Extract.step
+Extract.finite_return -> Extract.reach -> Extract.step -> Extract.separator
+Extract.finite_return -> Extract.reach -> Extract.step -> Extract.expand
+Extract.finite_return -> Extract.reach -> Extract.step -> Extract.expand -> Extract.detect
+Extract.finite_return -> Extract.take_out -> Extract.certifies
+Extract.inside -> Extract.separator
+Extract.inside -> Extract.detect
+Extract.reach -> Extract.step
+Extract.reach -> Extract.step -> Extract.separator
+Extract.reach -> Extract.step -> Extract.expand
+Extract.reach -> Extract.step -> Extract.expand -> Extract.detect
+Proof term paths PASS: 27
+Local module replay PASS 9
+leanchecker --fresh ExtractAudit
+replaying ExtractAudit with --fresh
+Kernel replay PASS

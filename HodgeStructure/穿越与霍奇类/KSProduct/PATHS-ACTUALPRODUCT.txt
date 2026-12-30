@@ -1,0 +1,75 @@
+import KSFullActualProductWeight
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let tag := name.toString
+    if !(["KSKoszul.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSTranslate.","KSEquiv.","KSTransition.","KSNetwork.","KSProjection.","KSInvariant.","KSDown.","KSPatching.","KSDetection.","KSPin.","KSStem.","KSBlade.","KSJet.","KSLanding.","KSActualProduct.","KSActiveEdges.","KSStrongProduct.","KSLiveScan.","KSActiveTest.","KSAnchorChart.","KSAnchor.","KSScanSplit.","KSScanRow.","KSFixedSide.","KSEvaluateProduct.","KSPairPoint.","KSContractSlot.","KSRawDescend.","KSRawGerm.","KSSlit.","KSFlex.","KSCrossGrid.","KSRectangular.","KSCocycleRows.","KSBoxMap.","KSProductOpen.","KSBalanced.","KSOctet.","KSTotalLaw.","KSExteriorLaw.","KSJoined.","KSWall.","KSRoof.","KSExtZero.","KSSquares.","KSComponent.","KSSegment.","KSIsolate.","KSPieces.","KSRealGrid.","KSPresent.","KSUntie.","KSPhysical.","KSMoved.","KSPorted.","KSRealign.","KSTurning.","KSIncidence.","KSPrecise.","KSLeading.","KSProbe.","KSConvey.","KSCarrier.","KSRealize.","KSBundle.","KSSurface.","KSNative.","KSStratum.","KSResolve.","KSRestrict.","KSLineage.","KSSite.","KSValuation.","KSConductor.","KSWorld.","KSOutcome.","KSDeflate.","KSEscape.","KSReduced.","KSLocus.","KSSpecialize.","KSLocale.","KSCrop.","KSVanishing.","KSRegular.","KSBands.","KSLifts.","KSLocals.","KSLaws.","KSSections.","KSFibre.","KSSheaf.","KSCovering.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => tag.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      let desc := n.toString
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSTranslate.","KSEquiv.","KSTransition.","KSNetwork.","KSProjection.","KSInvariant.","KSDown.","KSPatching.","KSDetection.","KSPin.","KSStem.","KSBlade.","KSJet.","KSLanding.","KSActualProduct.","KSActiveEdges.","KSStrongProduct.","KSLiveScan.","KSActiveTest.","KSAnchorChart.","KSAnchor.","KSScanSplit.","KSScanRow.","KSFixedSide.","KSEvaluateProduct.","KSPairPoint.","KSContractSlot.","KSRawDescend.","KSRawGerm.","KSSlit.","KSFlex.","KSCrossGrid.","KSRectangular.","KSCocycleRows.","KSBoxMap.","KSProductOpen.","KSBalanced.","KSOctet.","KSTotalLaw.","KSExteriorLaw.","KSJoined.","KSWall.","KSRoof.","KSExtZero.","KSSquares.","KSComponent.","KSSegment.","KSIsolate.","KSPieces.","KSRealGrid.","KSPresent.","KSUntie.","KSPhysical.","KSMoved.","KSPorted.","KSRealign.","KSTurning.","KSIncidence.","KSPrecise.","KSLeading.","KSProbe.","KSConvey.","KSCarrier.","KSRealize.","KSBundle.","KSSurface.","KSNative.","KSStratum.","KSResolve.","KSRestrict.","KSLineage.","KSSite.","KSValuation.","KSConductor.","KSWorld.","KSOutcome.","KSDeflate.","KSEscape.","KSReduced.","KSLocus.","KSSpecialize.","KSLocale.","KSCrop.","KSVanishing.","KSRegular.","KSBands.","KSLifts.","KSLocals.","KSLaws.","KSSections.","KSFibre.","KSSheaf.","KSCovering.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => desc.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSActualProduct.east ``KSCrossGrid.east
+  proofChain env ``KSActualProduct.east ``KSCocycleRows.x
+  proofChain env ``KSActualProduct.west ``KSCrossGrid.west
+  proofChain env ``KSActualProduct.west ``KSCocycleRows.y
+  proofChain env ``KSActualProduct.detectEast ``KSStrongProduct.first
+  proofChain env ``KSActualProduct.detectEast ``KSActiveEdges.readLeft
+  proofChain env ``KSActualProduct.detectEast ``KSActiveEdges.direct
+  proofChain env ``KSActualProduct.detectEast ``KSAnchorChart.activeRight
+  proofChain env ``KSActualProduct.detectWest ``KSStrongProduct.second
+  proofChain env ``KSActualProduct.detectWest ``KSActiveEdges.readRight
+  proofChain env ``KSActualProduct.detectWest ``KSActiveEdges.dual
+  proofChain env ``KSActualProduct.detectWest ``KSAnchorChart.activeLeft
+  proofChain env ``KSActualProduct.existsLevel ``KSGrid.labelCount
+  proofChain env ``KSActualProduct.existsLevel ``KSGrid.tag
+  proofChain env ``KSActualProduct.existsLevel ``KSTag.atOrigin
+  proofChain env ``KSActualProduct.liveEast ``KSActualProduct.detectEast
+  proofChain env ``KSActualProduct.liveEast ``KSActualProduct.existsLevel
+  proofChain env ``KSActualProduct.liveEast ``KSProjection.onto
+  proofChain env ``KSActualProduct.liveWest ``KSActualProduct.detectWest
+  proofChain env ``KSActualProduct.liveWest ``KSActualProduct.existsLevel
+  proofChain env ``KSActualProduct.liveWest ``KSProjection.onto
+  proofChain env ``KSActualProduct.every ``KSActualProduct.detectEast
+  proofChain env ``KSActualProduct.every ``KSActualProduct.detectWest
+  proofChain env ``KSActualProduct.every ``KSIncidence.positions
+  proofChain env ``KSActualProduct.equivalent ``KSActualProduct.every
+  proofChain env ``KSActualProduct.negativeWeight ``KSTag.negative
+  proofChain env ``KSActualProduct.negativeWeight ``KSActualProduct.equivalent
+  proofChain env ``KSActualProduct.applied ``KSCrossGrid.actual
+  proofChain env ``KSActualProduct.applied ``KSActualProduct.liveEast
+  proofChain env ``KSActualProduct.applied ``KSActualProduct.liveWest
+  proofChain env ``KSActualProduct.applied ``KSActualProduct.equivalent
+  proofChain env ``KSActualProduct.applied ``KSActualProduct.negativeWeight
+  proofChain env ``KSActualProduct.all ``KSTag.number
+  proofChain env ``KSActualProduct.all ``KSCrossGrid.all
+  proofChain env ``KSActualProduct.all ``KSActualProduct.applied
+  proofChain env ``KSActualProduct.all ``KSScanSplit.recovers
+  proofChain env ``KSActualProduct.all ``KSScanRow.projectD
+  proofChain env ``KSActualProduct.all ``KSFixedSide.returnedLeft
+  proofChain env ``KSActualProduct.all ``KSFixedSide.returnedRight
+  proofChain env ``KSActualProduct.all ``KSRawGerm.invertible
+  proofChain env ``KSActualProduct.all ``KSRawDescend.sameSide
+  proofChain env ``KSActualProduct.all ``KSAnchor.separate
+  proofChain env ``KSActualProduct.all ``KSConductor.identify
+  proofChain env ``KSActualProduct.all ``KSExteriorLaw.mixed

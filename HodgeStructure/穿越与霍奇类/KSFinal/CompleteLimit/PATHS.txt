@@ -1,0 +1,83 @@
+import KSFinalCompleteLimitCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.Pair.wind_torus
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.Pair.two_reads
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.Pair.stable
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.Pair.lattice
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.Pair.reads
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.Pair.vanishing
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.gram_fixed
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.gram_zero
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.Pair.sphere_form
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.Pair.orbit_form
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.Pair.restriction
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.Pair.isotropic
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.Pair.bank_zero
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.finite_orbit
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.Pair.list_reads
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.Pair.residual
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.Pair.finite_iff
+  proofChain env ``KSFinal.CompleteLimit.Pair.exact_cost ``KSFinal.CompleteLimit.Pair.exact_test
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.Pair.wind_torus
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.Pair.two_reads
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.Pair.stable
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.Pair.lattice
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.Pair.reads
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.Pair.vanishing
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.gram_fixed
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.gram_zero
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.Pair.sphere_form
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.Pair.orbit_form
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.Pair.restriction
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.Pair.isotropic
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.Pair.bank_zero
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.finite_orbit
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.Pair.residual
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.Pair.finite_iff
+  proofChain env ``KSFinal.CompleteLimit.Pair.residual_separation ``KSFinal.CompleteLimit.Pair.extend
+  proofChain env ``KSFinal.CompleteLimit.Pair.observe_kernel ``KSFinal.CompleteLimit.Pair.wind_torus
+  proofChain env ``KSFinal.CompleteLimit.Pair.observe_kernel ``KSFinal.CompleteLimit.Pair.two_reads
+  proofChain env ``KSFinal.CompleteLimit.Pair.observe_kernel ``KSFinal.CompleteLimit.Pair.stable
+  proofChain env ``KSFinal.CompleteLimit.Pair.observe_kernel ``KSFinal.CompleteLimit.Pair.lattice
+  proofChain env ``KSFinal.CompleteLimit.Pair.observe_kernel ``KSFinal.CompleteLimit.Pair.reads
+  proofChain env ``KSFinal.CompleteLimit.Pair.observe_kernel ``KSFinal.CompleteLimit.Pair.vanishing
+  proofChain env ``KSFinal.CompleteLimit.Pair.costed ``KSFinal.CompleteLimit.Pair.wind_torus
+  proofChain env ``KSFinal.CompleteLimit.Pair.costed ``KSFinal.CompleteLimit.Pair.two_reads
+  proofChain env ``KSFinal.CompleteLimit.Pair.costed ``KSFinal.CompleteLimit.Pair.stable
+  proofChain env ``KSFinal.CompleteLimit.Pair.costed ``KSFinal.CompleteLimit.Pair.lattice
+  proofChain env ``KSFinal.CompleteLimit.Pair.costed ``KSFinal.CompleteLimit.Pair.reads
+  proofChain env ``KSFinal.CompleteLimit.Pair.costed ``KSFinal.CompleteLimit.Pair.primitive
+  proofChain env ``KSFinal.CompleteLimit.Pair.hidden ``KSFinal.CompleteLimit.Pair.wind_torus
+  proofChain env ``KSFinal.CompleteLimit.Pair.hidden ``KSFinal.CompleteLimit.Pair.two_reads
+  proofChain env ``KSFinal.CompleteLimit.Pair.hidden ``KSFinal.CompleteLimit.Pair.stable
+  proofChain env ``KSFinal.CompleteLimit.Pair.hidden ``KSFinal.CompleteLimit.Pair.lattice
+  proofChain env ``KSFinal.CompleteLimit.Pair.hidden ``KSFinal.CompleteLimit.Pair.reads
+  proofChain env ``KSFinal.CompleteLimit.Pair.hidden ``KSFinal.CompleteLimit.Pair.vanishing
+  proofChain env ``KSFinal.CompleteLimit.finite_orbit ``KSFinal.CompleteLimit.turnPerm

@@ -1,0 +1,45 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PrimeSweep.Orbit ee22a82a6d2c38abca178bbeab4c1c758ec2018f36425a7f892821a12c8b040e
+PrimeSweep.Disks 4ed69df151a758b39cf8b1c7d0b9391c3b9ac37b5019942d3fa66e47722f17ec
+PrimeSweep.Inertia 6486a0f150be081ad6d9c8e4539d7f8219fc471bcb2e99c42056e20a5d99fd46
+PrimeSweep.Shear be33ea43d039e1b9add2c03f7cae243c169e6e2ea71936332425ae8f13dc6c3a
+PrimeSweep.Audit 18e9a1133d1c1a8de8185a4443b3d4416bd3a31eb8700d963c365dd30cbd82d4
+'PrimeSweep.difference' does not depend on any axioms
+'PrimeSweep.at_swapped' depends on axioms: [propext]
+'PrimeSweep.at_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSweep.commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSweep.proper_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSweep.every_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSweep.zero_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSweep.digit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSweep.integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSweep.disc_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSweep.growth' does not depend on any axioms
+'PrimeSweep.impossible_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSweep.cycle_gap' does not depend on any axioms
+'PrimeSweep.small_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSweep.no_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSweep.count' does not depend on any axioms
+'PrimeSweep.repeated_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSweep.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSweep.every_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSweep.kill_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSweep.remove_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 21 declarations
+Clean build PASS (local files)
+Inspector 4dbc17fd49242ae9388765d2d750a06a3d71846dc1af9663cf0c751f1459e0a1
+PrimeSweep.commutator -> PrimeSweep.at_swapped
+PrimeSweep.commutator -> PrimeSweep.at_fixed
+PrimeSweep.zero_difference -> PrimeSweep.every_lift -> PrimeSweep.proper_phase
+PrimeSweep.zero_difference -> PrimeSweep.every_lift
+PrimeSweep.integral_bound -> PrimeSweep.digit_bound
+PrimeSweep.impossible_nonzero -> PrimeSweep.growth
+PrimeSweep.no_perm -> PrimeSweep.small_gap -> PrimeSweep.cycle_gap
+PrimeSweep.no_perm -> PrimeSweep.small_gap
+PrimeSweep.every_column -> PrimeSweep.twice
+Proof term paths PASS: 9
+Local module replay PASS 5
+leanchecker --fresh PrimeSweep.Audit
+replaying PrimeSweep.Audit with --fresh
+Kernel replay PASS
