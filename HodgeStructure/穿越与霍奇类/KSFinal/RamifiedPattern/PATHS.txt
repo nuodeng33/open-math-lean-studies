@@ -1,0 +1,121 @@
+import KSFinalRamifiedPatternCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead.","SupportChoice.","StructureCompetition.","SpectralMenu."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.number_injective
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.good_order
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.same_jet
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.read_support
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.read_cover
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.intrinsic
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.coverage
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.cover_of_table
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.table_of_cover
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.period_injective
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.read_cell
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.specialise
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.common_row
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.unpack
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.weight
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.on_curve
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.switch
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.active_iff
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.row_root
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.some_root
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.separate
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.piece_unit
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.piece_root
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.long_period
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.period_exact
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.product_iff
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.product_divides
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.mismatch
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.other_unit
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.apart
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.nil_t
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.jet_local
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedPattern.jet_nontrivial
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.QuarticJet.exact_order
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.QuarticJet.unique_lift
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.QuarticJet.nil_cubic
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.QuarticJet.nil_pair
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.QuarticJet.expand_line
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedJet.monomial_zero
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.RamifiedPattern.universal ``KSFinal.RamifiedJet.same_iff
+  proofChain env ``KSFinal.RamifiedPattern.universal ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.RamifiedPattern.universal ``SpectralMenu.axes_score
+  proofChain env ``KSFinal.RamifiedPattern.universal ``SupportChoice.minimum
+  proofChain env ``KSFinal.RamifiedPattern.universal ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.RamifiedPattern.read_support ``KSFinal.RamifiedPattern.read_cell
+  proofChain env ``KSFinal.RamifiedPattern.read_support ``KSFinal.RamifiedPattern.specialise
+  proofChain env ``KSFinal.RamifiedPattern.read_support ``KSFinal.RamifiedPattern.common_row
+  proofChain env ``KSFinal.RamifiedPattern.read_support ``KSFinal.RamifiedPattern.unpack
+  proofChain env ``KSFinal.RamifiedPattern.read_support ``KSFinal.RamifiedPattern.weight
+  proofChain env ``KSFinal.RamifiedPattern.read_support ``KSFinal.RamifiedPattern.on_curve
+  proofChain env ``KSFinal.RamifiedPattern.read_support ``KSFinal.RamifiedPattern.switch
+  proofChain env ``KSFinal.RamifiedPattern.read_support ``KSFinal.RamifiedPattern.active_iff
+  proofChain env ``KSFinal.RamifiedPattern.read_support ``KSFinal.RamifiedPattern.period_exact
+  proofChain env ``KSFinal.RamifiedPattern.read_support ``KSFinal.RamifiedPattern.product_iff
+  proofChain env ``KSFinal.RamifiedPattern.read_support ``KSFinal.RamifiedPattern.mismatch
+  proofChain env ``KSFinal.RamifiedPattern.read_support ``KSFinal.RamifiedPattern.separate
+  proofChain env ``KSFinal.RamifiedPattern.read_support ``KSFinal.RamifiedPattern.piece_root
+  proofChain env ``KSFinal.RamifiedPattern.read_support ``KSFinal.RamifiedPattern.long_period
+  proofChain env ``KSFinal.RamifiedPattern.read_support ``KSFinal.QuarticJet.expand_line
+  proofChain env ``KSFinal.RamifiedPattern.read_support ``KSFinal.RamifiedJet.same_iff
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``KSFinal.RamifiedPattern.coverage
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``KSFinal.RamifiedPattern.cover_of_table
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``KSFinal.RamifiedPattern.table_of_cover
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``KSFinal.RamifiedPattern.active_iff
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``KSFinal.RamifiedPattern.specialise
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``KSFinal.RamifiedPattern.common_row
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``KSFinal.RamifiedPattern.unpack
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``KSFinal.RamifiedPattern.weight
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``KSFinal.RamifiedPattern.on_curve
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``KSFinal.RamifiedPattern.switch
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``KSFinal.RamifiedPattern.product_divides
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``KSFinal.RamifiedPattern.mismatch
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``KSFinal.QuarticJet.unique_lift
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``SupportChoice.minimum
+  proofChain env ``KSFinal.RamifiedPattern.intrinsic ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.RamifiedPattern.components ``SpectralMenu.axes_components
+  proofChain env ``KSFinal.RamifiedPattern.components ``SupportChoice.realize
+  proofChain env ``KSFinal.RamifiedPattern.row_centre ``KSFinal.RamifiedPattern.same_centre
+  proofChain env ``KSFinal.RamifiedPattern.piece_root ``KSFinal.RamifiedPattern.product_iff
+  proofChain env ``KSFinal.RamifiedPattern.piece_root ``KSFinal.RamifiedPattern.mismatch
+  proofChain env ``KSFinal.RamifiedPattern.piece_root ``KSFinal.RamifiedPattern.period_exact
+  proofChain env ``KSFinal.RamifiedPattern.piece_root ``KSFinal.RamifiedPattern.long_period
+  proofChain env ``KSFinal.RamifiedPattern.piece_root ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.RamifiedPattern.row_root ``KSFinal.RamifiedPattern.apart
+  proofChain env ``KSFinal.RamifiedPattern.row_root ``KSFinal.RamifiedPattern.jet_nontrivial
+  proofChain env ``KSFinal.RamifiedPattern.row_root ``KSFinal.RamifiedPattern.other_unit
+  proofChain env ``KSFinal.RamifiedPattern.row_root ``KSFinal.RamifiedPattern.unit_factor
+  proofChain env ``KSFinal.RamifiedPattern.row_root ``KSFinal.RamifiedPattern.separate
+  proofChain env ``KSFinal.RamifiedPattern.row_root ``KSFinal.RamifiedPattern.product_divides

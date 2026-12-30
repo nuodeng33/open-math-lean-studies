@@ -1,0 +1,91 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ConicBase 4ef08498e76436883521ccc2882f186b8590fe7d6a33aefae3aad07341cc3b77
+ConicMod df4384466f28325ae1a26d9724592c0f4e7f852fe7b477663b55e662d599d8da
+ConicLift 15f3e7ad56082fc91218a57794fdf392af71367690c9fb56313940be26740cc8
+ConicValue f637d3b629f64aeeae64c897ca664a2a13a84715ebc05fa6e00002cd02d944a8
+ConicChart dedc4b8107580a8d82c8f2e34b3a97c40f238e09412b4f9c8d4b87a97a6f3539
+ConicLinear f7b14450c329d80cc84c31ed361c3f93c95a9af82a996db501f8d8cf6971c290
+ConicDetect fce1d13c3618de4b161a16c9e666d203ac1759f3cfa0a99b2f7c2ced051cb5c5
+ConicSurvive 115ca3ac2187cadd068b20af3a0529a1616d081876a943528d3116ee3f4dd479
+ConicDouble 8d2184981e6b5fe6c9714832aa7d703b3fa48c2c5ebd2d1294123bf68bc3803c
+ConicFamily ca27626c6191fb8ee5dd1d693a96ccbb780851d86550e0e895bde8fc51d4df95
+ConicExact 7c49ef8b0d36ba1c69b9e7c0529aebda9a275155d893ad611a4b518da91da5e5
+ConicAudit fd83ff85f721ca874cad63c7669a2652c061f2ac25c4465ce3c2afa4185a8fde
+'Conic.exact_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.coprime_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.mod_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.cancel_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.full_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.put_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.at_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.on_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.plane_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.reduce_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.put_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.reduce_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.eval_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.product_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.chart_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.pair_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.bent_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.power_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.period_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.both_planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.index_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 26 declarations
+Clean build PASS (local files)
+Inspector 93ef48f613b8a15a6bd29d3bc6d055020173e3e8ddfc74233a6d4416661967ee
+Conic.coprime_test -> Conic.scalar
+Conic.mod_step -> Conic.coprime_test
+Conic.mod_step -> Conic.exact_lift
+Conic.full_order -> Conic.cancel_p
+Conic.full_order -> Conic.mod_step -> Conic.exact_lift
+Conic.full_order -> Conic.mod_step
+Conic.prime_power -> Conic.full_order
+Conic.combine -> Conic.prime_power
+Conic.combine -> Conic.prime_power -> Conic.full_order -> Conic.mod_step -> Conic.coprime_test -> Conic.scalar
+Conic.on_chart -> Conic.at_chart
+Conic.on_chart -> Conic.at_chart -> Conic.put_rest
+Conic.plane_ne -> Conic.at_chart
+Conic.detect -> Conic.eval_restriction
+Conic.product_survives -> Conic.detect
+Conic.product_survives -> Conic.put_linear
+Conic.product_survives -> Conic.reduce_linear
+Conic.product_survives -> Conic.on_chart
+Conic.chart_order -> Conic.product_survives
+Conic.chart_order -> Conic.plane_ne
+Conic.chart_order -> Conic.prime_power
+Conic.chart_order -> Conic.prime_power -> Conic.full_order
+Conic.period_lower -> Conic.chart_order
+Conic.period_lower -> Conic.power_survives
+Conic.both_planes -> Conic.bent_plane -> Conic.pair_plane
+Conic.both_planes -> Conic.bent_plane
+Conic.both_planes -> Conic.reduce_plane
+Conic.index_exact -> Conic.period_lower
+Conic.index_exact -> Conic.period_lower -> Conic.power_survives
+Conic.index_exact -> Conic.both_planes
+Conic.index_exact -> Conic.both_planes -> Conic.bent_plane -> Conic.pair_plane
+Conic.index_exact -> Conic.period_lower -> Conic.chart_order
+Conic.index_exact -> Conic.period_lower -> Conic.chart_order -> Conic.product_survives
+Conic.index_exact -> Conic.period_lower -> Conic.chart_order -> Conic.prime_power -> Conic.full_order -> Conic.mod_step -> Conic.exact_lift
+Conic.index_exact -> Conic.period_lower -> Conic.chart_order -> Conic.prime_power
+Conic.index_exact -> Conic.period_lower -> Conic.chart_order -> Conic.prime_power -> Conic.full_order
+Conic.index_exact -> Conic.period_lower -> Conic.chart_order -> Conic.product_survives -> Conic.on_chart
+Conic.index_exact -> Conic.period_lower -> Conic.chart_order -> Conic.plane_ne -> Conic.at_chart -> Conic.put_rest
+Conic.index_exact -> Conic.period_lower -> Conic.chart_order -> Conic.product_survives -> Conic.detect
+Conic.index_exact -> Conic.detects
+Conic.index_exact -> Conic.period_lower -> Conic.chart_order -> Conic.prime_power -> Conic.full_order -> Conic.mod_step
+Conic.index_exact -> Conic.period_lower -> Conic.chart_order -> Conic.prime_power -> Conic.full_order -> Conic.mod_step -> Conic.coprime_test -> Conic.scalar
+Conic.index_exact -> Conic.period_lower -> Conic.chart_order -> Conic.prime_power -> Conic.full_order -> Conic.cancel_p
+Proof term paths PASS: 42
+Local module replay PASS 12
+leanchecker --fresh ConicAudit
+replaying ConicAudit with --fresh
+Kernel replay PASS

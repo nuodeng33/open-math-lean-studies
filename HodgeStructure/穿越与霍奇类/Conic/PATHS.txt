@@ -1,0 +1,71 @@
+import ConicExact
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Conic."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Conic.coprime_test ``Conic.scalar
+  proofChain env ``Conic.mod_step ``Conic.coprime_test
+  proofChain env ``Conic.mod_step ``Conic.exact_lift
+  proofChain env ``Conic.full_order ``Conic.cancel_p
+  proofChain env ``Conic.full_order ``Conic.exact_lift
+  proofChain env ``Conic.full_order ``Conic.mod_step
+  proofChain env ``Conic.prime_power ``Conic.full_order
+  proofChain env ``Conic.combine ``Conic.prime_power
+  proofChain env ``Conic.combine ``Conic.scalar
+  proofChain env ``Conic.on_chart ``Conic.at_chart
+  proofChain env ``Conic.on_chart ``Conic.put_rest
+  proofChain env ``Conic.plane_ne ``Conic.at_chart
+  proofChain env ``Conic.detect ``Conic.eval_restriction
+  proofChain env ``Conic.product_survives ``Conic.detect
+  proofChain env ``Conic.product_survives ``Conic.put_linear
+  proofChain env ``Conic.product_survives ``Conic.reduce_linear
+  proofChain env ``Conic.product_survives ``Conic.on_chart
+  proofChain env ``Conic.chart_order ``Conic.product_survives
+  proofChain env ``Conic.chart_order ``Conic.plane_ne
+  proofChain env ``Conic.chart_order ``Conic.prime_power
+  proofChain env ``Conic.chart_order ``Conic.full_order
+  proofChain env ``Conic.period_lower ``Conic.chart_order
+  proofChain env ``Conic.period_lower ``Conic.power_survives
+  proofChain env ``Conic.both_planes ``Conic.pair_plane
+  proofChain env ``Conic.both_planes ``Conic.bent_plane
+  proofChain env ``Conic.both_planes ``Conic.reduce_plane
+  proofChain env ``Conic.index_exact ``Conic.period_lower
+  proofChain env ``Conic.index_exact ``Conic.power_survives
+  proofChain env ``Conic.index_exact ``Conic.both_planes
+  proofChain env ``Conic.index_exact ``Conic.pair_plane
+  proofChain env ``Conic.index_exact ``Conic.chart_order
+  proofChain env ``Conic.index_exact ``Conic.product_survives
+  proofChain env ``Conic.index_exact ``Conic.exact_lift
+  proofChain env ``Conic.index_exact ``Conic.prime_power
+  proofChain env ``Conic.index_exact ``Conic.full_order
+  proofChain env ``Conic.index_exact ``Conic.on_chart
+  proofChain env ``Conic.index_exact ``Conic.put_rest
+  proofChain env ``Conic.index_exact ``Conic.detect
+  proofChain env ``Conic.index_exact ``Conic.detects
+  proofChain env ``Conic.index_exact ``Conic.mod_step
+  proofChain env ``Conic.index_exact ``Conic.scalar
+  proofChain env ``Conic.index_exact ``Conic.cancel_p

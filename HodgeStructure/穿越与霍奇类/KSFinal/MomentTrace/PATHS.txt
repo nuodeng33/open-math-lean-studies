@@ -1,0 +1,75 @@
+import KSFinalMomentTraceCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.MomentTrace.scalar_formula ``KSFinal.MomentTrace.commute_of_pairing
+  proofChain env ``KSFinal.MomentTrace.scalar_formula ``KSFinal.MomentTrace.signed_on_lines
+  proofChain env ``KSFinal.MomentTrace.scalar_formula ``KSFinal.MomentTrace.signed_vanish
+  proofChain env ``KSFinal.MomentTrace.scalar_formula ``KSFinal.MomentTrace.trace_test
+  proofChain env ``KSFinal.MomentTrace.finite_order ``KSFinal.MomentTrace.test_injective
+  proofChain env ``KSFinal.MomentTrace.finite_order ``KSFinal.MomentTrace.pairing_zero
+  proofChain env ``KSFinal.MomentTrace.lift_idempotent ``KSFinal.MomentTrace.correction_preserves
+  proofChain env ``KSFinal.MomentTrace.lift_idempotent ``KSFinal.MomentTrace.correction_difference
+  proofChain env ``KSFinal.MomentTrace.lift_idempotent ``KSFinal.MomentTrace.correction_step
+  proofChain env ``KSFinal.MomentTrace.lift_idempotent ``KSFinal.MomentTrace.correction_defect
+  proofChain env ``KSFinal.MomentTrace.rational_orbit ``KSFinal.MomentTrace.fixed_positions
+  proofChain env ``KSFinal.MomentTrace.rational_orbit ``KSFinal.MomentTrace.orbit_factor
+  proofChain env ``KSFinal.MomentTrace.rational_orbit ``KSFinal.MomentTrace.orbit_const
+  proofChain env ``KSFinal.MomentTrace.rational_orbit ``KSFinal.MomentTrace.descend_rows
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.all_minors
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.full_rows
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.jet_length
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.top_bound
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.high_minor
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.lift_coordinate
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.dual_onto
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.composite_faithful
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.jet_minor
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.minor_survives
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.det_unit_perturb
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.shorter_kernel
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.top_faithful
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.top_scalar
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.kill_tick
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.residue_top
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.top_apply
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.tick_zero
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.tick_apply
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.length_coker
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.kernel_powers
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.MomentTrace.kernel_comp
+  proofChain env ``KSFinal.MomentTrace.hidden_identity ``KSFinal.MomentTrace.motion_iff
+  proofChain env ``KSFinal.MomentTrace.hidden_identity ``KSFinal.MomentTrace.motion_zero
+  proofChain env ``KSFinal.MomentTrace.hidden_identity ``KSFinal.MomentTrace.motion_visible
+  proofChain env ``KSFinal.MomentTrace.hidden_identity ``KSFinal.MomentTrace.motion_dvd
+  proofChain env ``KSFinal.MomentTrace.hidden_identity ``KSFinal.MomentTrace.multiple_det
+  proofChain env ``KSFinal.MomentTrace.hidden_identity ``KSFinal.MomentTrace.motion_low
+  proofChain env ``KSFinal.MomentTrace.hidden_identity ``KSFinal.MomentTrace.motion_entry
+  proofChain env ``KSFinal.MomentTrace.truncated_hankel ``KSFinal.RamifiedJet.monomial_zero
+  proofChain env ``KSFinal.MomentTrace.hidden_identity ``KSFinal.RamifiedJet.monomial_zero
+  proofChain env ``KSFinal.MomentTrace.hidden_identity ``KSFinal.MomentTrace.shorter_jet

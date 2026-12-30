@@ -1,0 +1,139 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ArcadeWords 239a2e936d51288e5f395a7df83f1f199e0c64aea5f0a68d5a4e28a20183c876
+ArcadeExpand dfd0c32bc18ce4c32a0a7d729e033a782002dd75475bb0c23d6a1b074ef16858
+ArcadeGraph 607ef7cbe434b00ef7a1e60583e64a11db84b42a5e5a3878b9729ab4ac879d33
+ArcadeProduct cf161ce3c6f657d6844190c75844044e2e193d9e37c16833dac9c7911b96673a
+ArcadePolar 78fa697af47910f9bc982c0dbdf4c06f02276062ffb9a5622d4828fce50bd521
+ArcadeSix 711f10db0f7a969ef3b7859931f675e8d00130fc329b15969a4d8119825c1b72
+ArcadeJoin 1628f05855956f6cdda357a458eeeff22b0906f61c0d4ad0cf090877d62e713f
+ArcadeGram db23431cc9ed0e433d0a2041deaca130c58772f6f16cd01d34cae4735f7f9de1
+ArcadeUnits b60476b5de281d37b8210aeef6331653b9543a58dcfbb90c738ee4144b95cec7
+ArcadeCover f28ed8a84b62687cdbb46b3467874e86bb71d9526376141134e8b2cb5cffb292
+ArcadeFrame 7d376b4aaede0605f54d9e576d2b38819c616ac921439fe5a8093da91107a49c
+ArcadeTransfer a53d9ab57581c318a5351f39f966d79aa8aaea8148e2d553a124a53b5a18baac
+ArcadeCommon a910309003b3feb0c3cd06677ef1d7ad5e2741383ae7038f976ebf6abf72fa1c
+ArcadeFinal ceaff65e2244082cf9c353fd74cb58fab9189a1634c8aafd03f48ec2080c2f39
+ArcadeAudit e0e275e9ed95e963a55c1b7760852cf0ceffcc1f675f4453cd4f22e72aa2238c
+'AbelSurface.flip_result' depends on axioms: [propext]
+'AbelSurface.left_result' depends on axioms: [propext]
+'AbelSurface.sort_result' depends on axioms: [propext]
+'AbelSurface.prepend_result' depends on axioms: [propext]
+'AbelSurface.word_result' depends on axioms: [propext]
+'AbelSurface.word_product' depends on axioms: [propext]
+'AbelSurface.row' depends on axioms: [propext]
+'AbelSurface.expand_append' depends on axioms: [propext]
+'AbelSurface.expand_times' depends on axioms: [propext]
+'AbelSurface.keep_print' depends on axioms: [propext]
+'AbelSurface.evaluate' depends on axioms: [propext, Quot.sound]
+'AbelSurface.order_test' does not depend on any axioms
+'AbelSurface.total' does not depend on any axioms
+'AbelSurface.filtered' does not depend on any axioms
+'AbelSurface.survivors' depends on axioms: [propext]
+'AbelSurface.isolated' depends on axioms: [propext, Quot.sound]
+'AbelSurface.combine' depends on axioms: [propext, Quot.sound]
+'AbelSurface.polar_eq' depends on axioms: [propext]
+'AbelSurface.pull_value' depends on axioms: [propext, Quot.sound]
+'AbelSurface.sign_six' does not depend on any axioms
+'AbelSurface.count_six' does not depend on any axioms
+'AbelSurface.filter_six' does not depend on any axioms
+'AbelSurface.clean_six' depends on axioms: [propext]
+'AbelSurface.expand_six' depends on axioms: [propext, Quot.sound]
+'AbelSurface.pull_six' depends on axioms: [propext, Quot.sound]
+'AbelSurface.test_both' depends on axioms: [propext, Quot.sound]
+'AbelSurface.single_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.det_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.det_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.oriented_value' depends on axioms: [propext, Quot.sound]
+'AbelSurface.unit_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.unit_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.two_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.closed_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.closed_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.two_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.fixed_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.swap_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.in_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.kernel_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.part_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.through_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.equal_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.double_span' depends on axioms: [propext]
+'AbelSurface.uniform_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.six_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelSurface.last_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 49 declarations
+Clean build PASS (local files)
+Inspector 2f725a3f693297af1eac625135315b3b81219fea196dd1b106496cee82b76af7
+AbelSurface.sort_result -> AbelSurface.left_result
+AbelSurface.prepend_result -> AbelSurface.sort_result
+AbelSurface.prepend_result -> AbelSurface.flip_result
+AbelSurface.word_result -> AbelSurface.prepend_result
+AbelSurface.expand_times -> AbelSurface.row
+AbelSurface.expand_times -> AbelSurface.row -> AbelSurface.word_product
+AbelSurface.expand_times -> AbelSurface.expand_append
+AbelSurface.evaluate -> AbelSurface.keep_print
+AbelSurface.evaluate -> AbelSurface.word_result
+AbelSurface.isolated -> AbelSurface.survivors
+AbelSurface.isolated -> AbelSurface.survivors -> AbelSurface.filtered
+AbelSurface.isolated -> AbelSurface.survivors -> AbelSurface.order_test
+AbelSurface.isolated -> AbelSurface.evaluate
+AbelSurface.combine -> AbelSurface.isolated
+AbelSurface.combine -> AbelSurface.expand_times
+AbelSurface.pull_value -> AbelSurface.polar_eq
+AbelSurface.pull_value -> AbelSurface.combine
+AbelSurface.pull_value -> AbelSurface.combine -> AbelSurface.isolated -> AbelSurface.survivors -> AbelSurface.filtered
+AbelSurface.expand_six -> AbelSurface.clean_six
+AbelSurface.expand_six -> AbelSurface.clean_six -> AbelSurface.sign_six
+AbelSurface.expand_six -> AbelSurface.clean_six -> AbelSurface.filter_six
+AbelSurface.expand_six -> AbelSurface.evaluate
+AbelSurface.expand_six -> AbelSurface.expand_six._simp_1_1 -> AbelSurface.expand_times
+AbelSurface.pull_six -> AbelSurface.expand_six
+AbelSurface.test_both -> AbelSurface.pull_six
+AbelSurface.test_both -> AbelSurface.pull_value
+AbelSurface.unit_five -> AbelSurface.det_five
+AbelSurface.unit_five -> AbelSurface.det_five -> AbelSurface.single_row
+AbelSurface.unit_six -> AbelSurface.det_six
+AbelSurface.unit_six -> AbelSurface.det_six -> AbelSurface.single_row
+AbelSurface.two_units -> AbelSurface.oriented_value -> AbelSurface.test_both
+AbelSurface.two_units -> AbelSurface.oriented_value
+AbelSurface.two_units -> AbelSurface.oriented_value -> AbelSurface.test_both -> AbelSurface.pull_value
+AbelSurface.two_units -> AbelSurface.oriented_value -> AbelSurface.test_both -> AbelSurface.pull_six
+AbelSurface.two_units -> AbelSurface.oriented_value -> AbelSurface.test_both -> AbelSurface.pull_value -> AbelSurface.combine -> AbelSurface.isolated -> AbelSurface.survivors -> AbelSurface.filtered
+AbelSurface.two_units -> AbelSurface.oriented_value -> AbelSurface.test_both -> AbelSurface.pull_six -> AbelSurface.expand_six -> AbelSurface.clean_six -> AbelSurface.filter_six
+AbelSurface.two_units -> AbelSurface.oriented_value -> AbelSurface.test_both -> AbelSurface.pull_six -> AbelSurface.expand_six -> AbelSurface.evaluate
+AbelSurface.two_units -> AbelSurface.oriented_value -> AbelSurface.test_both -> AbelSurface.pull_six -> AbelSurface.expand_six -> AbelSurface.evaluate -> AbelSurface.word_result
+AbelSurface.two_units -> AbelSurface.oriented_value -> AbelSurface.test_both -> AbelSurface.pull_six -> AbelSurface.expand_six -> AbelSurface.clean_six -> AbelSurface.sign_six
+AbelSurface.two_units -> AbelSurface.oriented_value -> AbelSurface.test_both -> AbelSurface.pull_value -> AbelSurface.combine -> AbelSurface.isolated -> AbelSurface.survivors -> AbelSurface.order_test
+AbelSurface.two_units -> AbelSurface.oriented_value -> AbelSurface.test_both -> AbelSurface.pull_value -> AbelSurface.polar_eq
+AbelSurface.two_units -> AbelSurface.unit_five -> AbelSurface.det_five
+AbelSurface.two_units -> AbelSurface.unit_six -> AbelSurface.det_six
+AbelSurface.two_units -> AbelSurface.unit_five -> AbelSurface.det_five -> AbelSurface.single_row
+AbelSurface.through_frame -> AbelSurface.part_test
+AbelSurface.through_frame -> AbelSurface.kernel_test
+AbelSurface.through_frame -> AbelSurface.projected
+AbelSurface.through_frame -> AbelSurface.in_cut
+AbelSurface.equal_inputs -> AbelSurface.through_frame
+AbelSurface.equal_inputs -> AbelSurface.two_cuts -> AbelSurface.cover
+AbelSurface.equal_inputs -> AbelSurface.two_cuts
+AbelSurface.equal_inputs -> AbelSurface.through_frame -> AbelSurface.kernel_test -> AbelSurface.closed_sub
+AbelSurface.uniform_remainder -> AbelSurface.double_span
+AbelSurface.last_class -> AbelSurface.six_reduction
+AbelSurface.last_class -> AbelSurface.six_reduction -> AbelSurface.uniform_remainder
+AbelSurface.last_class -> AbelSurface.six_reduction -> AbelSurface.uniform_remainder -> AbelSurface.double_span
+AbelSurface.last_class -> AbelSurface.equal_inputs
+AbelSurface.last_class -> AbelSurface.equal_inputs -> AbelSurface.two_cuts
+AbelSurface.last_class -> AbelSurface.equal_inputs -> AbelSurface.two_cuts -> AbelSurface.cover
+AbelSurface.last_class -> AbelSurface.equal_inputs -> AbelSurface.through_frame -> AbelSurface.projected
+AbelSurface.last_class -> AbelSurface.equal_inputs -> AbelSurface.through_frame -> AbelSurface.kernel_test
+AbelSurface.last_class -> AbelSurface.equal_inputs -> AbelSurface.through_frame -> AbelSurface.part_test
+AbelSurface.last_class -> AbelSurface.swap_even
+AbelSurface.last_class -> AbelSurface.swap_even -> AbelSurface.fixed_edge
+Proof term paths PASS: 64
+Local module replay PASS 15
+leanchecker --fresh ArcadeAudit
+replaying ArcadeAudit with --fresh
+Kernel replay PASS

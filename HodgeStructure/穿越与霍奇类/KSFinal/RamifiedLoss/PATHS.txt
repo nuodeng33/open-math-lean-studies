@@ -1,0 +1,121 @@
+import KSFinalRamifiedLossCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead.","SupportChoice.","StructureCompetition.","SpectralMenu."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.encode_injective
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.correct_of_comparison
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.paid
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.count
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.exact_score
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.covers_iff
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.serves_iff
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.at_full_depth
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.exact_cut
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.exact_price
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.recover_at
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.recover
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.row_of_survival
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.take_shared
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.free
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.encoded
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedLoss.take_row
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.good_order
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.same_jet
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.read_cell
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.specialise
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.common_row
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.on_curve
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.weight
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.unpack
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.switch
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.table_of_cover
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.cover_of_table
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.period_injective
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.active_iff
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.apart
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.separate
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.product_divides
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.mismatch
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.period_exact
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.long_period
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedPattern.jet_local
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.QuarticJet.exact_order
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.QuarticJet.nil_cubic
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.QuarticJet.nil_pair
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.QuarticJet.expand_line
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``KSFinal.RamifiedJet.same_iff
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``SupportChoice.minimum
+  proofChain env ``KSFinal.RamifiedLoss.all_tables ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedLoss.count
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedLoss.recover_at
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedLoss.recover
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedLoss.row_of_survival
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedLoss.take_shared
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedLoss.take_row
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedLoss.encoded
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedLoss.free
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedPattern.specialise
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedPattern.unpack
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedPattern.switch
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedPattern.on_curve
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedPattern.product_divides
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedPattern.mismatch
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedPattern.separate
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedPattern.period_exact
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedPattern.long_period
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.QuarticJet.expand_line
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedJet.root_divides
+  proofChain env ``KSFinal.RamifiedLoss.exact_price ``KSFinal.RamifiedJet.same_iff
+  proofChain env ``KSFinal.RamifiedLoss.exact_score ``KSFinal.RamifiedLoss.serves_iff
+  proofChain env ``KSFinal.RamifiedLoss.exact_score ``KSFinal.RamifiedLoss.at_full_depth
+  proofChain env ``KSFinal.RamifiedLoss.exact_score ``KSFinal.RamifiedLoss.exact_cut
+  proofChain env ``KSFinal.RamifiedLoss.exact_score ``KSFinal.RamifiedLoss.covers_iff
+  proofChain env ``KSFinal.RamifiedLoss.exact_score ``KSFinal.RamifiedLoss.take_shared
+  proofChain env ``KSFinal.RamifiedLoss.exact_score ``KSFinal.RamifiedLoss.take_row
+  proofChain env ``KSFinal.RamifiedLoss.exact_score ``KSFinal.RamifiedPattern.product_divides
+  proofChain env ``KSFinal.RamifiedLoss.exact_score ``KSFinal.RamifiedPattern.separate
+  proofChain env ``KSFinal.RamifiedLoss.exact_score ``KSFinal.RamifiedPattern.read_cell
+  proofChain env ``KSFinal.RamifiedLoss.exact_score ``KSFinal.RamifiedPattern.active_iff
+  proofChain env ``KSFinal.RamifiedLoss.exact_score ``KSFinal.RamifiedPattern.table_of_cover
+  proofChain env ``KSFinal.RamifiedLoss.exact_score ``KSFinal.RamifiedPattern.cover_of_table
+  proofChain env ``KSFinal.RamifiedLoss.exact_score ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.RamifiedLoss.exact_score ``SupportChoice.minimum
+  proofChain env ``KSFinal.RamifiedLoss.exact_score ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.RamifiedLoss.take_shared ``KSFinal.RamifiedLoss.take_row
+  proofChain env ``KSFinal.RamifiedLoss.take_shared ``KSFinal.RamifiedLoss.encoded
+  proofChain env ``KSFinal.RamifiedLoss.take_shared ``KSFinal.RamifiedPattern.unpack
+  proofChain env ``KSFinal.RamifiedLoss.take_shared ``KSFinal.RamifiedPattern.switch
+  proofChain env ``KSFinal.RamifiedLoss.take_shared ``KSFinal.RamifiedPattern.on_curve
+  proofChain env ``KSFinal.RamifiedLoss.correct_of_comparison ``KSFinal.RamifiedLoss.exact_price
+  proofChain env ``KSFinal.RamifiedLoss.correct_of_comparison ``KSFinal.RamifiedLoss.exact_score
+  proofChain env ``KSFinal.RamifiedLoss.correct_of_comparison ``KSFinal.RamifiedLoss.take_shared
+  proofChain env ``KSFinal.RamifiedLoss.correct_of_comparison ``KSFinal.RamifiedLoss.recover_at
+  proofChain env ``KSFinal.RamifiedLoss.correct_of_comparison ``KSFinal.RamifiedPattern.product_divides
+  proofChain env ``KSFinal.RamifiedLoss.correct_of_comparison ``KSFinal.QuarticJet.expand_line

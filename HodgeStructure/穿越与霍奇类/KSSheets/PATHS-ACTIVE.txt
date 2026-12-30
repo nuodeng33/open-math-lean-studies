@@ -1,0 +1,107 @@
+import KSFullActiveRealization
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(["KSKoszul.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => name.toString.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSActive.pullD ``KSActive.onceD
+  proofChain env ``KSActive.pushD ``KSActive.onceD
+  proofChain env ``KSActive.pushD ``KSUniform.inter
+  proofChain env ``KSActive.pullP ``KSActive.twoD
+  proofChain env ``KSActive.pushP ``KSActive.twoD
+  proofChain env ``KSActive.pushP ``KSUniform.inter
+  proofChain env ``KSActive.round ``KSUniform.left
+  proofChain env ``KSActive.pairRound ``KSActive.round
+  proofChain env ``KSActive.back ``KSUniform.right
+  proofChain env ``KSActive.pairBack ``KSActive.back
+  proofChain env ``KSActive.localD ``KSUniform.normal
+  proofChain env ``KSActive.localReg ``KSGerm.regularPair
+  proofChain env ``KSActive.localReg ``KSUnary.differs
+  proofChain env ``KSActive.away ``KSHomotopy.oneStep
+  proofChain env ``KSActive.away ``KSUniform.oneInverse
+  proofChain env ``KSActive.away ``KSUniform.empty
+  proofChain env ``KSActive.oneLift ``KSHomotopy.oneStep
+  proofChain env ``KSActive.oneLift ``KSActive.round
+  proofChain env ``KSActive.oneLift ``KSActive.localD
+  proofChain env ``KSActive.oneLift ``KSKoszul.normal
+  proofChain env ``KSActive.oneLift ``KSActive.pullD
+  proofChain env ``KSActive.oneLift ``KSActive.pushD
+  proofChain env ``KSActive.oneTest ``KSActive.oneLift
+  proofChain env ``KSActive.oneTest ``KSKoszul.Dideal
+  proofChain env ``KSActive.oneTest ``KSKoszul.quotient
+  proofChain env ``KSActive.singleZero ``KSActive.away
+  proofChain env ``KSActive.singleZero ``KSActive.oneTest
+  proofChain env ``KSActive.oneAll ``KSSummand.oneBounds
+  proofChain env ``KSActive.oneAll ``KSActive.singleZero
+  proofChain env ``KSActive.far ``KSHomotopy.twoStep
+  proofChain env ``KSActive.far ``KSUniform.twoInverse
+  proofChain env ``KSActive.far ``KSUniform.empty
+  proofChain env ``KSActive.near ``KSUniform.normalized
+  proofChain env ``KSActive.near ``KSActive.pullP
+  proofChain env ``KSActive.near ``KSActive.pushP
+  proofChain env ``KSActive.near ``KSKoszul.measured
+  proofChain env ``KSActive.near ``KSGerm.sequence
+  proofChain env ``KSActive.near ``KSActive.pairRound
+  proofChain env ``KSActive.near ``KSHomotopy.twoStep
+  proofChain env ``KSActive.doubleZero ``KSActive.near
+  proofChain env ``KSActive.doubleZero ``KSActive.far
+  proofChain env ``KSActive.pairAll ``KSSummand.bothBound
+  proofChain env ``KSActive.pairAll ``KSActive.doubleZero
+  proofChain env ``KSActive.activePair ``KSActive.near
+  proofChain env ``KSActive.activePair ``KSKoszul.productSub
+  proofChain env ``KSActive.singleSet ``KSUniform.shifted
+  proofChain env ``KSActive.doubleSet ``KSActive.singleSet
+  proofChain env ``KSActive.onOne ``KSGerm.ker
+  proofChain env ``KSActive.onOne ``KSGerm.clipFree
+  proofChain env ``KSActive.onOne ``KSPatch.zeroCoords
+  proofChain env ``KSActive.onBoth ``KSGerm.localNormal
+  proofChain env ``KSActive.onBoth ``KSGerm.clipFree
+  proofChain env ``KSActive.onBoth ``KSPatch.allFour
+  proofChain env ``KSActive.oneCheck ``KSActive.finiteTest
+  proofChain env ``KSActive.oneCheck ``KSActive.singleSet
+  proofChain env ``KSActive.oneCheck ``KSActive.onOne
+  proofChain env ``KSActive.jointCheck ``KSActive.finiteTest
+  proofChain env ``KSActive.jointCheck ``KSActive.doubleSet
+  proofChain env ``KSActive.jointCheck ``KSActive.onBoth
+  proofChain env ``KSActive.singleExact ``KSActive.oneAll
+  proofChain env ``KSActive.singleExact ``KSActive.singleCondition
+  proofChain env ``KSActive.singleExact ``KSActive.oneCheck
+  proofChain env ``KSActive.singleExact ``KSUniform.isolated
+  proofChain env ``KSActive.singleExact ``KSGerm.regularPair
+  proofChain env ``KSActive.pairedExact ``KSActive.pairAll
+  proofChain env ``KSActive.pairedExact ``KSActive.pairCondition
+  proofChain env ``KSActive.pairedExact ``KSActive.jointCheck
+  proofChain env ``KSActive.pairedExact ``KSUniform.isolated
+  proofChain env ``KSActive.pairedExact ``KSGerm.sequence
+  proofChain env ``KSActive.nonzeroSingle ``KSUniform.onto
+  proofChain env ``KSActive.nonzeroSingle ``KSActive.oneAll
+  proofChain env ``KSActive.nonzeroSingle ``KSActive.spanSingle
+  proofChain env ``KSActive.nonzeroSingle ``KSActive.away
+  proofChain env ``KSActive.nonzeroPair ``KSUniform.joint
+  proofChain env ``KSActive.nonzeroPair ``KSActive.pairAll
+  proofChain env ``KSActive.nonzeroPair ``KSActive.spanPair
+  proofChain env ``KSActive.nonzeroPair ``KSActive.far
+  proofChain env ``KSActive.nonzeroPair ``KSGerm.allIdeal

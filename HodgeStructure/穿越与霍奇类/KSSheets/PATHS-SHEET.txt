@@ -1,0 +1,96 @@
+import KSFullSheetRigid
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(["KSKoszul.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => name.toString.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSSheet.retains ``KSSheet.split
+  proofChain env ``KSSheet.clearAdd ``KSSheet.retains
+  proofChain env ``KSSheet.clearAdd ``KSPlane.shiftPlus
+  proofChain env ``KSSheet.atSupport ``KSSheet.actualCoords
+  proofChain env ``KSSheet.preserved ``KSSheet.clearAdd
+  proofChain env ``KSSheet.preserved ``KSSingle.preserves
+  proofChain env ``KSSheet.singles ``KSPlane.torsor
+  proofChain env ``KSSheet.singles ``KSSheet.atSupport
+  proofChain env ``KSSheet.singles ``KSReframe.singles
+  proofChain env ``KSSheet.singles ``KSSheet.unique
+  proofChain env ``KSSheet.sectorClear ``KSSheet.clearAdd
+  proofChain env ``KSSheet.conjugation ``KSSheet.retains
+  proofChain env ``KSSheet.conjugation ``KSSheet.clearAdd
+  proofChain env ``KSSheet.conjugation ``KSPlane.Lift.comp
+  proofChain env ``KSSheet.conjugation ``KSSingle.atInput
+  proofChain env ``KSSheet.descends ``KSUnary.Arrow.equivariance
+  proofChain env ``KSSheet.descends ``KSSheet.conjugation
+  proofChain env ``KSSheet.face ``KSUnary.Arrow.boundary
+  proofChain env ``KSSheet.valid ``KSSheet.actualCoords
+  proofChain env ``KSSheet.valid ``KSSheet.face
+  proofChain env ``KSSheet.valid ``KSUnary.Arrow.low
+  proofChain env ``KSSheet.valid ``KSUnary.Arrow.high
+  proofChain env ``KSSheet.valid ``KSUnary.Arrow.left
+  proofChain env ``KSSheet.valid ``KSUnary.Arrow.right
+  proofChain env ``KSSheet.pulling ``KSSingle.Pull.agrees
+  proofChain env ``KSSheet.markTransfer ``KSSingle.follow
+  proofChain env ``KSSheet.markTransfer ``KSSingle.markValue
+  proofChain env ``KSSheet.markTransfer ``KSPlane.release
+  proofChain env ``KSSheet.pull ``KSSheet.normalize
+  proofChain env ``KSSheet.pull ``KSSheet.roll
+  proofChain env ``KSSheet.pull ``KSSingle.aligns
+  proofChain env ``KSSheet.pull ``KSSingle.pull
+  proofChain env ``KSSheet.movement ``KSSingle.lower
+  proofChain env ``KSSheet.movement ``KSSingle.upper
+  proofChain env ``KSSheet.movement ``KSSingle.both
+  proofChain env ``KSSheet.movement ``KSSingle.transferAction
+  proofChain env ``KSSheet.movement ``KSSingle.rowMove
+  proofChain env ``KSSheet.fullEntering ``KSSheet.fullIn
+  proofChain env ``KSSheet.fullEntering ``KSSheet.fullAmbient
+  proofChain env ``KSSheet.fullEntering ``KSSheet.movement
+  proofChain env ``KSSheet.fullLeaving ``KSSheet.fullOut
+  proofChain env ``KSSheet.fullLeaving ``KSSheet.fullAmbient
+  proofChain env ``KSSheet.fullLeaving ``KSSheet.movement
+  proofChain env ``KSSheet.restore ``KSSheet.split
+  proofChain env ``KSSheet.restore ``KSSheet.sectorClear
+  proofChain env ``KSSheet.frame ``KSSheet.restore
+  proofChain env ``KSSheet.frame ``KSSheet.markTransfer
+  proofChain env ``KSSheet.frame ``KSSingle.transferAction
+  proofChain env ``KSSheet.literal ``KSSheet.pulling
+  proofChain env ``KSSheet.literal ``KSSheet.frame
+  proofChain env ``KSSheet.stays ``KSSingle.atInput
+  proofChain env ``KSSheet.stays ``KSSingle.held
+  proofChain env ``KSSheet.stays ``KSSingle.moves
+  proofChain env ``KSSheet.readout ``KSSheet.stays
+  proofChain env ``KSSheet.readout ``KSSingle.normalMove
+  proofChain env ``KSSheet.readout ``KSSheet.transport
+  proofChain env ``KSSheet.tracked ``KSSheet.literal
+  proofChain env ``KSSheet.forces ``KSSheet.cochainExt
+  proofChain env ``KSSheet.forces ``KSSheet.recovers
+  proofChain env ``KSSheet.forces ``KSSheet.exactTrack
+  proofChain env ``KSSheet.decided ``KSSheet.tracked
+  proofChain env ``KSSheet.decided ``KSSheet.forces
+  proofChain env ``KSSheet.decided ``KSSheet.literal
+  proofChain env ``KSSheet.decided ``KSSheet.pulling
+  proofChain env ``KSSheet.decided ``KSSheet.frame
+  proofChain env ``KSSheet.decided ``KSSheet.transport
+  proofChain env ``KSSheet.decided ``KSSheet.pull

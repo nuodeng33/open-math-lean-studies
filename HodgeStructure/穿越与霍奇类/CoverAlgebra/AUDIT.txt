@@ -1,0 +1,18 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+Closed 618f7a6e98e528761b58ed3c97f9e4c9b71da16ba65ea79a8cc44784ccdf53ab
+'ClosedCover.someOn' does not depend on any axioms
+'ClosedCover.fixedOn' depends on axioms: [propext]
+'ClosedCover.equalAfterPull' depends on axioms: [propext]
+'ClosedCover.simultaneous' depends on axioms: [propext, Classical.choice]
+'ClosedCover.simultaneousUnique' depends on axioms: [Quot.sound]
+Transfer 633c47b6d7bacd0fb0d748a8ef8c1844da418bc116dbd7482abf18f4479f9585
+'Transfer.killed_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.order_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 10 declarations
+leanchecker --fresh CoverAlgebraCheck
+replaying CoverAlgebraCheck with --fresh
+Kernel replay PASS

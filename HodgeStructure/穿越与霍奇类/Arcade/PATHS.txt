@@ -1,0 +1,93 @@
+import ArcadeFinal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["AbelSurface."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``AbelSurface.sort_result ``AbelSurface.left_result
+  proofChain env ``AbelSurface.prepend_result ``AbelSurface.sort_result
+  proofChain env ``AbelSurface.prepend_result ``AbelSurface.flip_result
+  proofChain env ``AbelSurface.word_result ``AbelSurface.prepend_result
+  proofChain env ``AbelSurface.expand_times ``AbelSurface.row
+  proofChain env ``AbelSurface.expand_times ``AbelSurface.word_product
+  proofChain env ``AbelSurface.expand_times ``AbelSurface.expand_append
+  proofChain env ``AbelSurface.evaluate ``AbelSurface.keep_print
+  proofChain env ``AbelSurface.evaluate ``AbelSurface.word_result
+  proofChain env ``AbelSurface.isolated ``AbelSurface.survivors
+  proofChain env ``AbelSurface.isolated ``AbelSurface.filtered
+  proofChain env ``AbelSurface.isolated ``AbelSurface.order_test
+  proofChain env ``AbelSurface.isolated ``AbelSurface.evaluate
+  proofChain env ``AbelSurface.combine ``AbelSurface.isolated
+  proofChain env ``AbelSurface.combine ``AbelSurface.expand_times
+  proofChain env ``AbelSurface.pull_value ``AbelSurface.polar_eq
+  proofChain env ``AbelSurface.pull_value ``AbelSurface.combine
+  proofChain env ``AbelSurface.pull_value ``AbelSurface.filtered
+  proofChain env ``AbelSurface.expand_six ``AbelSurface.clean_six
+  proofChain env ``AbelSurface.expand_six ``AbelSurface.sign_six
+  proofChain env ``AbelSurface.expand_six ``AbelSurface.filter_six
+  proofChain env ``AbelSurface.expand_six ``AbelSurface.evaluate
+  proofChain env ``AbelSurface.expand_six ``AbelSurface.expand_times
+  proofChain env ``AbelSurface.pull_six ``AbelSurface.expand_six
+  proofChain env ``AbelSurface.test_both ``AbelSurface.pull_six
+  proofChain env ``AbelSurface.test_both ``AbelSurface.pull_value
+  proofChain env ``AbelSurface.unit_five ``AbelSurface.det_five
+  proofChain env ``AbelSurface.unit_five ``AbelSurface.single_row
+  proofChain env ``AbelSurface.unit_six ``AbelSurface.det_six
+  proofChain env ``AbelSurface.unit_six ``AbelSurface.single_row
+  proofChain env ``AbelSurface.two_units ``AbelSurface.test_both
+  proofChain env ``AbelSurface.two_units ``AbelSurface.oriented_value
+  proofChain env ``AbelSurface.two_units ``AbelSurface.pull_value
+  proofChain env ``AbelSurface.two_units ``AbelSurface.pull_six
+  proofChain env ``AbelSurface.two_units ``AbelSurface.filtered
+  proofChain env ``AbelSurface.two_units ``AbelSurface.filter_six
+  proofChain env ``AbelSurface.two_units ``AbelSurface.evaluate
+  proofChain env ``AbelSurface.two_units ``AbelSurface.word_result
+  proofChain env ``AbelSurface.two_units ``AbelSurface.sign_six
+  proofChain env ``AbelSurface.two_units ``AbelSurface.order_test
+  proofChain env ``AbelSurface.two_units ``AbelSurface.polar_eq
+  proofChain env ``AbelSurface.two_units ``AbelSurface.det_five
+  proofChain env ``AbelSurface.two_units ``AbelSurface.det_six
+  proofChain env ``AbelSurface.two_units ``AbelSurface.single_row
+  proofChain env ``AbelSurface.through_frame ``AbelSurface.part_test
+  proofChain env ``AbelSurface.through_frame ``AbelSurface.kernel_test
+  proofChain env ``AbelSurface.through_frame ``AbelSurface.projected
+  proofChain env ``AbelSurface.through_frame ``AbelSurface.in_cut
+  proofChain env ``AbelSurface.equal_inputs ``AbelSurface.through_frame
+  proofChain env ``AbelSurface.equal_inputs ``AbelSurface.cover
+  proofChain env ``AbelSurface.equal_inputs ``AbelSurface.two_cuts
+  proofChain env ``AbelSurface.equal_inputs ``AbelSurface.closed_sub
+  proofChain env ``AbelSurface.uniform_remainder ``AbelSurface.double_span
+  proofChain env ``AbelSurface.last_class ``AbelSurface.six_reduction
+  proofChain env ``AbelSurface.last_class ``AbelSurface.uniform_remainder
+  proofChain env ``AbelSurface.last_class ``AbelSurface.double_span
+  proofChain env ``AbelSurface.last_class ``AbelSurface.equal_inputs
+  proofChain env ``AbelSurface.last_class ``AbelSurface.two_cuts
+  proofChain env ``AbelSurface.last_class ``AbelSurface.cover
+  proofChain env ``AbelSurface.last_class ``AbelSurface.projected
+  proofChain env ``AbelSurface.last_class ``AbelSurface.kernel_test
+  proofChain env ``AbelSurface.last_class ``AbelSurface.part_test
+  proofChain env ``AbelSurface.last_class ``AbelSurface.swap_even
+  proofChain env ``AbelSurface.last_class ``AbelSurface.fixed_edge

@@ -1,0 +1,137 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+KSFinalMtBasic 66b0264151de1aec56879d8b075fca0f519da7f49fbe743d50cc1d76a2b9e85c
+KSFinalMtScalar e161e32dc6a19de3593f6d99e111ee309bb33579ffa28573ee1d73cabef68aa9
+KSFinalMtOrder 05bb0d15b738713daf6ac4ecbe3d2d96f54cc465553ed60c2d092c0a5154c2cc
+KSFinalMtIdem c49f056bf61b3a870edcc7f7660eb480a3ed658d65267973478f1f9d3eac7dfb
+KSFinalMtAverage 9746248c6232983643db85445bce949c9e472971428c0180354b62a6ca566883
+KSFinalMtMinor 075dc108ecdfed5db2d78bd0798c92db0163db82eb1f9be569a5136750c16aba
+KSFinalMtDual a19aa3bad9c23e09f46817012a0e349d762e844d9ac4fdb50717ac08862b731c
+KSFinalMtDiscriminant 0257393e562f20684228673edd442262af309163719f23daad041bf1c5452135
+KSFinalRjBasic 40f1220ae4d7ea1d9432d8f9dcb8189ecc968b45bdaa2ee70480773a6d8d564b
+KSFinalMtJetTrace 1821eecfbfb00cfd566388f3ea2011db473af56fed32ba77fc2b2f6dc27a70ec
+KSFinalMtLength ecd6277e7cd72c3dac99e449f4165d986726c48625776d02508413c6fbbb6856
+KSFinalMtJetTop e0f3288a4182ab79dddb4ffde922fd99fa28e367d016e1d7e3050d7ef192a001
+KSFinalMtRows 9a8b62e5abfee4b02f439e5bd4ee4619be5dff50dbf2b24577933e99cdf0822d
+KSFinalMtHankel 01f698933ded02f8c6fa9a68a4ae067e83ce52983fa6bd1a7959dadb9c7b8212
+KSFinalMtMotion 8eff76c9c6216ca6cfb356716d3c73cc4b92d23efa076754c6cf44ab7d745721
+KSFinalMtCritical 5a5a85625f1721feacfa3b0be396716f3c08d81f0eec051f7a67c8341970489d
+KSFinalMomentTraceCheck 2fdd2075bdebca9164510521cb408a9a8b8cdc320b09206ee32d521a6219928b
+'KSFinal.MomentTrace.Blocks' does not depend on any axioms
+'KSFinal.MomentTrace.signedTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.trace_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.signed_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.signed_on_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.commute_of_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.scalar_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.positive_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.testMap' depends on axioms: [propext, Quot.sound]
+'KSFinal.MomentTrace.pairing_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.test_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.finite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.defect' does not depend on any axioms
+'KSFinal.MomentTrace.correct' depends on axioms: [propext]
+'KSFinal.MomentTrace.correction_defect' depends on axioms: [propext, Quot.sound]
+'KSFinal.MomentTrace.correction_difference' depends on axioms: [propext]
+'KSFinal.MomentTrace.correction_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.correction_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.lift_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.orbitSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.orbit_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.orbit_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.fixed_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.descend_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.rational_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.det_unit_perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.minor_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.jet_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.readDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.dual_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.composite_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.lift_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.high_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.top_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.topCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.top_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.top_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.shorter_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.shorter_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.residue_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.kernel_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.kernel_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.length_coker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.tick_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.tick_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.kill_tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.top_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.jet_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.full_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.probeRows' depends on axioms: [propext, Quot.sound]
+'KSFinal.MomentTrace.all_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.truncated_hankel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.moving' does not depend on any axioms
+'KSFinal.MomentTrace.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.motion_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.motion_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.multiple_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.motion_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.motion_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.motion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.motion_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.MomentTrace.hidden_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 64 declarations
+Clean build PASS (local files)
+Inspector a5f3625add907459a4208a4099126d711bc6dd83bdc4023d592bf12f972a5f63
+KSFinal.MomentTrace.scalar_formula -> KSFinal.MomentTrace.commute_of_pairing
+KSFinal.MomentTrace.scalar_formula -> KSFinal.MomentTrace.signed_on_lines
+KSFinal.MomentTrace.scalar_formula -> KSFinal.MomentTrace.signed_on_lines -> KSFinal.MomentTrace.signed_vanish
+KSFinal.MomentTrace.scalar_formula -> KSFinal.MomentTrace.signed_on_lines -> KSFinal.MomentTrace.signed_vanish -> KSFinal.MomentTrace.trace_test
+KSFinal.MomentTrace.finite_order -> KSFinal.MomentTrace.test_injective
+KSFinal.MomentTrace.finite_order -> KSFinal.MomentTrace.test_injective -> KSFinal.MomentTrace.pairing_zero
+KSFinal.MomentTrace.lift_idempotent -> KSFinal.MomentTrace.correction_preserves
+KSFinal.MomentTrace.lift_idempotent -> KSFinal.MomentTrace.correction_preserves -> KSFinal.MomentTrace.correction_difference
+KSFinal.MomentTrace.lift_idempotent -> KSFinal.MomentTrace.correction_step
+KSFinal.MomentTrace.lift_idempotent -> KSFinal.MomentTrace.correction_defect
+KSFinal.MomentTrace.rational_orbit -> KSFinal.MomentTrace.fixed_positions
+KSFinal.MomentTrace.rational_orbit -> KSFinal.MomentTrace.orbit_factor
+KSFinal.MomentTrace.rational_orbit -> KSFinal.MomentTrace.orbit_factor -> KSFinal.MomentTrace.orbit_const
+KSFinal.MomentTrace.rational_orbit -> KSFinal.MomentTrace.descend_rows
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.all_minors
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.all_minors -> KSFinal.MomentTrace.full_rows
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.top_bound
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.top_bound -> KSFinal.MomentTrace.high_minor
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.top_bound -> KSFinal.MomentTrace.high_minor -> KSFinal.MomentTrace.lift_coordinate
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.top_bound -> KSFinal.MomentTrace.high_minor -> KSFinal.MomentTrace.lift_coordinate -> KSFinal.MomentTrace.dual_onto
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.top_bound -> KSFinal.MomentTrace.high_minor -> KSFinal.MomentTrace.lift_coordinate -> KSFinal.MomentTrace.composite_faithful
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.top_bound -> KSFinal.MomentTrace.high_minor -> KSFinal.MomentTrace.jet_minor
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.top_bound -> KSFinal.MomentTrace.high_minor -> KSFinal.MomentTrace.jet_minor -> KSFinal.MomentTrace.minor_survives
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.top_bound -> KSFinal.MomentTrace.high_minor -> KSFinal.MomentTrace.jet_minor -> KSFinal.MomentTrace.minor_survives -> KSFinal.MomentTrace.det_unit_perturb
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.shorter_kernel
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.top_faithful
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.top_scalar
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.top_scalar -> KSFinal.MomentTrace.kill_tick
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.top_scalar -> KSFinal.MomentTrace.residue_top
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.top_faithful -> KSFinal.MomentTrace.top_apply
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.tick_zero
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.tick_zero -> KSFinal.MomentTrace.tick_apply
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.length_coker
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.length_coker -> KSFinal.MomentTrace.kernel_powers
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.MomentTrace.length_coker -> KSFinal.MomentTrace.kernel_powers -> KSFinal.MomentTrace.kernel_comp
+KSFinal.MomentTrace.hidden_identity -> KSFinal.MomentTrace.motion_iff
+KSFinal.MomentTrace.hidden_identity -> KSFinal.MomentTrace.motion_iff -> KSFinal.MomentTrace.motion_zero
+KSFinal.MomentTrace.hidden_identity -> KSFinal.MomentTrace.motion_iff -> KSFinal.MomentTrace.motion_visible
+KSFinal.MomentTrace.hidden_identity -> KSFinal.MomentTrace.motion_iff -> KSFinal.MomentTrace.motion_zero -> KSFinal.MomentTrace.motion_dvd
+KSFinal.MomentTrace.hidden_identity -> KSFinal.MomentTrace.motion_iff -> KSFinal.MomentTrace.motion_zero -> KSFinal.MomentTrace.multiple_det
+KSFinal.MomentTrace.hidden_identity -> KSFinal.MomentTrace.motion_low
+KSFinal.MomentTrace.hidden_identity -> KSFinal.MomentTrace.motion_low -> KSFinal.MomentTrace.motion_entry
+KSFinal.MomentTrace.truncated_hankel -> KSFinal.MomentTrace.jet_length -> KSFinal.RamifiedJet.monomial_zero
+KSFinal.MomentTrace.hidden_identity -> KSFinal.RamifiedJet.monomial_zero
+KSFinal.MomentTrace.hidden_identity -> KSFinal.MomentTrace.shorter_jet
+Proof term paths PASS: 46
+leanchecker --fresh KSFinalMomentTraceCheck
+replaying KSFinalMomentTraceCheck with --fresh
+Kernel replay PASS

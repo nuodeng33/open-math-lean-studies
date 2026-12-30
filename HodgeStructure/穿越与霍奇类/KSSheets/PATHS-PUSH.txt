@@ -1,0 +1,85 @@
+import KSFullPushAll
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(["KSKoszul.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => name.toString.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSPush.slots ``KSPlane.Lift.placed
+  proofChain env ``KSPush.onSingle ``KSSheet.tracks
+  proofChain env ``KSPush.transferred ``KSPush.slots
+  proofChain env ``KSPush.transferred ``KSCell.readout
+  proofChain env ``KSPush.transferred ``KSPush.spreadChosen
+  proofChain env ``KSPush.transferred ``KSPush.spreadMasked
+  proofChain env ``KSPush.naturalComp ``KSPush.naturalApply
+  proofChain env ``KSPush.fromDouble ``KSPush.transferred
+  proofChain env ``KSPush.fromDouble ``KSPush.naturalApply
+  proofChain env ``KSPush.fromDouble ``KSDg.beginning
+  proofChain env ``KSPush.fromDouble ``KSOperator.beginMapDegree
+  proofChain env ``KSPush.viaAmbient ``KSPush.transferred
+  proofChain env ``KSPush.viaAmbient ``KSPush.naturalComp
+  proofChain env ``KSPush.viaAmbient ``KSDg.crossing
+  proofChain env ``KSPush.viaAmbient ``KSOperator.middleDegree
+  proofChain env ``KSPush.toDouble ``KSPush.transferred
+  proofChain env ``KSPush.toDouble ``KSPush.naturalComp
+  proofChain env ``KSPush.toDouble ``KSDg.ending
+  proofChain env ``KSPush.toDouble ``KSOperator.endMapDegree
+  proofChain env ``KSPush.reverse ``KSSheet.pulling
+  proofChain env ``KSPush.reverse ``KSTurn.Map.pulls
+  proofChain env ``KSPush.reverseMap ``KSPush.reverse
+  proofChain env ``KSPush.reverseVector ``KSPush.reverse
+  proofChain env ``KSPush.reverseScalar ``KSPush.reverse
+  proofChain env ``KSPush.leftVerified ``KSPush.twoA
+  proofChain env ``KSPush.leftVerified ``KSPush.twoB
+  proofChain env ``KSPush.leftVerified ``KSPush.twoC
+  proofChain env ``KSPush.leftVerified ``KSPaths.first
+  proofChain env ``KSPush.leftVerified ``KSPaths.last
+  proofChain env ``KSPush.leftVerified ``KSPaths.via
+  proofChain env ``KSPush.leftVerified ``KSPush.fromDouble
+  proofChain env ``KSPush.leftVerified ``KSPush.viaAmbient
+  proofChain env ``KSPush.leftVerified ``KSPush.toDouble
+  proofChain env ``KSPush.rightVerified ``KSPush.backA
+  proofChain env ``KSPush.rightVerified ``KSPush.backB
+  proofChain env ``KSPush.rightVerified ``KSPush.backC
+  proofChain env ``KSPush.rightVerified ``KSPush.reverseMap
+  proofChain env ``KSPush.rightVerified ``KSPush.reverseVector
+  proofChain env ``KSPush.rightVerified ``KSPush.reverseScalar
+  proofChain env ``KSPush.rightVerified ``KSPaths.first
+  proofChain env ``KSPush.rightVerified ``KSPaths.last
+  proofChain env ``KSPush.rightVerified ``KSPaths.via
+  proofChain env ``KSPush.checked ``KSPush.leftVerified
+  proofChain env ``KSPush.checked ``KSPush.rightVerified
+  proofChain env ``KSPush.checked ``KSPaths.determined
+  proofChain env ``KSPush.checked ``KSPaths.paired
+  proofChain env ``KSPush.checked ``KSPaths.dualPaired
+  proofChain env ``KSPush.all ``KSDg.all
+  proofChain env ``KSPush.all ``KSPush.checked
+  proofChain env ``KSPush.all ``KSSheet.literal
+  proofChain env ``KSPush.all ``KSSheet.movement
+  proofChain env ``KSPush.all ``KSSheet.exactTrack
+  proofChain env ``KSPush.all ``KSUnary.leibniz
+  proofChain env ``KSPush.all ``NineTable.strictFromMinors
+  proofChain env ``KSPush.all ``KSPush.transferred
+  proofChain env ``KSPush.all ``KSPush.reverse
