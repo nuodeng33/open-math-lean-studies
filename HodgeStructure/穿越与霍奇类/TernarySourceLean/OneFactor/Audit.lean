@@ -1,0 +1,39 @@
+import OneFactor.Global
+import OneFactor.Inversion
+
+#print axioms OneFactor.centered
+#print axioms OneFactor.sign
+#print axioms OneFactor.triple
+#print axioms OneFactor.carry
+#print axioms OneFactor.reduction
+#print axioms OneFactor.pattern
+#print axioms OneFactor.triple_shape
+#print axioms OneFactor.eval
+#print axioms OneFactor.append_last
+#print axioms OneFactor.rotate
+#print axioms OneFactor.balanced_digit
+#print axioms OneFactor.good
+#print axioms OneFactor.bit
+#print axioms OneFactor.sumProfile
+#print axioms OneFactor.cluster
+#print axioms OneFactor.shape
+#print axioms OneFactor.select_line
+#print axioms OneFactor.witnessed
+#print axioms OneFactor.one_factor
+#print axioms OneFactor.acc
+#print axioms OneFactor.add_acc
+#print axioms OneFactor.scale_acc
+#print axioms OneFactor.zero_acc
+#print axioms OneFactor.swap
+#print axioms OneFactor.on_list
+#print axioms OneFactor.isolate
+#print axioms OneFactor.concat_acc
+#print axioms OneFactor.geo
+#print axioms OneFactor.weight
+#print axioms OneFactor.prod_pow
+#print axioms OneFactor.vanish
+#print axioms OneFactor.test
+#print axioms OneFactor.invert_at
+#print axioms OneFactor.signed
+#print axioms OneFactor.lone
+#print axioms OneFactor.no_denominator

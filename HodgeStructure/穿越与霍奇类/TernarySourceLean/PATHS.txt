@@ -1,0 +1,48 @@
+import OneFactor.Global
+import OneFactor.Inversion
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["OneFactor."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``OneFactor.one_factor ``OneFactor.balanced_digit
+  proofChain env ``OneFactor.one_factor ``OneFactor.rotate
+  proofChain env ``OneFactor.one_factor ``OneFactor.append_last
+  proofChain env ``OneFactor.one_factor ``OneFactor.reduction
+  proofChain env ``OneFactor.one_factor ``OneFactor.select_line
+  proofChain env ``OneFactor.one_factor ``OneFactor.shape
+  proofChain env ``OneFactor.one_factor ``OneFactor.cluster
+  proofChain env ``OneFactor.one_factor ``OneFactor.pattern
+  proofChain env ``OneFactor.no_denominator ``OneFactor.lone
+  proofChain env ``OneFactor.no_denominator ``OneFactor.invert_at
+  proofChain env ``OneFactor.no_denominator ``OneFactor.isolate
+  proofChain env ``OneFactor.no_denominator ``OneFactor.on_list
+  proofChain env ``OneFactor.no_denominator ``OneFactor.swap
+  proofChain env ``OneFactor.no_denominator ``OneFactor.scale_acc
+  proofChain env ``OneFactor.no_denominator ``OneFactor.vanish
+  proofChain env ``OneFactor.no_denominator ``OneFactor.prod_pow
+  proofChain env ``OneFactor.no_denominator ``OneFactor.geo
+  proofChain env ``OneFactor.no_denominator ``OneFactor.concat_acc

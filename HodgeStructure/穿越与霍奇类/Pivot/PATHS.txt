@@ -1,0 +1,101 @@
+import PivotLift
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Pivot."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Pivot.ordinary_case ``Pivot.finish_unit
+  proofChain env ``Pivot.ordinary_case ``Pivot.finish
+  proofChain env ``Pivot.ordinary_case ``Pivot.div_unit
+  proofChain env ``Pivot.ordinary_case ``Pivot.gap
+  proofChain env ``Pivot.ordinary_case ``Pivot.rewrite_hit
+  proofChain env ``Pivot.ordinary_case ``Pivot.front_full
+  proofChain env ``Pivot.ordinary_case ``Pivot.front_linear
+  proofChain env ``Pivot.ordinary_case ``Pivot.four_span
+  proofChain env ``Pivot.ordinary_case ``Pivot.lift_full
+  proofChain env ``Pivot.ordinary_case ``Pivot.reduce_sub
+  proofChain env ``Pivot.ordinary_case ``Pivot.reduce_det
+  proofChain env ``Pivot.ordinary_case ``Pivot.layout
+  proofChain env ``Pivot.ordinary_case ``Pivot.unit_change
+  proofChain env ``Pivot.ordinary_case ``Pivot.full_of_unit
+  proofChain env ``Pivot.ordinary_case ``Pivot.det_right
+  proofChain env ``Pivot.unit_case ``Pivot.finish_side
+  proofChain env ``Pivot.unit_case ``Pivot.extend_rows
+  proofChain env ``Pivot.unit_case ``Pivot.straighten
+  proofChain env ``Pivot.unit_case ``Pivot.take_out
+  proofChain env ``Pivot.unit_case ``Pivot.side_full
+  proofChain env ``Pivot.unit_case ``Pivot.side_linear
+  proofChain env ``Pivot.unit_case ``Pivot.lift_full
+  proofChain env ``Pivot.unit_case ``Pivot.div_unit
+  proofChain env ``Pivot.unit_case ``Pivot.gap
+  proofChain env ``Pivot.unit_case ``Pivot.full_of_unit
+  proofChain env ``Pivot.unit_case ``Pivot.det_right
+  proofChain env ``Pivot.four_sharp ``Pivot.four_span
+  proofChain env ``Pivot.four_sharp ``Pivot.three_fail
+  proofChain env ``Pivot.four_sharp ``Pivot.two_vectors
+  proofChain env ``Pivot.four_sharp ``Pivot.triple_sub
+  proofChain env ``Pivot.four_sharp ``Pivot.layout
+  proofChain env ``Pivot.four_sharp ``Pivot.unit_change
+  proofChain env ``Pivot.four_sharp ``Pivot.lift_full
+  proofChain env ``Pivot.slope_case ``Pivot.table_lift
+  proofChain env ``Pivot.slope_case ``Pivot.common_rank
+  proofChain env ``Pivot.slope_case ``Pivot.read_unit
+  proofChain env ``Pivot.slope_case ``Pivot.residue_five
+  proofChain env ``Pivot.slope_case ``Pivot.sign_rows
+  proofChain env ``Pivot.slope_case ``Pivot.orthogonal
+  proofChain env ``Pivot.slope_case ``Pivot.five_case
+  proofChain env ``Pivot.slope_case ``Pivot.two_signs
+  proofChain env ``Pivot.slope_case ``Pivot.pair_det
+  proofChain env ``Pivot.slope_case ``Pivot.head
+  proofChain env ``Pivot.slope_case ``Pivot.isolate
+  proofChain env ``Pivot.slope_case ``Pivot.take_out
+  proofChain env ``Pivot.slope_case ``Pivot.rewrite_hit
+  proofChain env ``Pivot.slope_case ``Pivot.fives
+  proofChain env ``Pivot.slope_case ``Pivot.finish
+  proofChain env ``Pivot.slope_case ``Pivot.gap
+  proofChain env ``Pivot.two_case ``Pivot.plane_lift
+  proofChain env ``Pivot.two_case ``Pivot.three_budgets
+  proofChain env ``Pivot.two_case ``Pivot.even_lost
+  proofChain env ``Pivot.two_case ``Pivot.step_read
+  proofChain env ``Pivot.two_case ``Pivot.odd_unit
+  proofChain env ``Pivot.two_case ``Pivot.choose_axes
+  proofChain env ``Pivot.two_case ``Pivot.axis_full
+  proofChain env ``Pivot.two_case ``Pivot.axis_det
+  proofChain env ``Pivot.two_case ``Pivot.front_full
+  proofChain env ``Pivot.two_case ``Pivot.front_linear
+  proofChain env ``Pivot.two_case ``Pivot.lift_full
+  proofChain env ``Pivot.two_case ``Pivot.reduce_det
+  proofChain env ``Pivot.two_case ``Pivot.full_of_unit
+  proofChain env ``Pivot.two_case ``Pivot.det_right
+  proofChain env ``Pivot.two_case ``Pivot.parity_surface
+  proofChain env ``Pivot.two_case ``Pivot.transferred
+  proofChain env ``Pivot.two_case ``Pivot.fixed_surface
+  proofChain env ``Pivot.two_case ``Pivot.via_tensor
+  proofChain env ``Pivot.two_case ``Pivot.finish_unit
+  proofChain env ``Pivot.two_case ``Pivot.div_unit
+  proofChain env ``Pivot.two_case ``Pivot.finish
+  proofChain env ``Pivot.two_case ``Pivot.gap
+  proofChain env ``Pivot.two_case ``Pivot.rewrite_hit

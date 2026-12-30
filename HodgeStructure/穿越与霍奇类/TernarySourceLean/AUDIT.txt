@@ -1,0 +1,68 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+OneFactor.Ternary 054ebe4287906e0daf5fa0ecd121423f33d257f11b0d01752f6ef0cef4dc8d07
+OneFactor.Global b9d900837a00a02d8aff32add2fcaf3115d17d06bbd9a77036f72fd52989e175
+OneFactor.Inversion 2dfe83471cdfe3d992893f4a6692a429853913a237dabeb73142eac7d4d4df16
+OneFactor.Audit 15f8529ca404d1b8e096bab61977dab0a8996cb80dee23fec27e54d3569a9535
+'OneFactor.centered' does not depend on any axioms
+'OneFactor.sign' does not depend on any axioms
+'OneFactor.triple' does not depend on any axioms
+'OneFactor.carry' does not depend on any axioms
+'OneFactor.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.triple_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.eval' does not depend on any axioms
+'OneFactor.append_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.balanced_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.good' does not depend on any axioms
+'OneFactor.bit' does not depend on any axioms
+'OneFactor.sumProfile' does not depend on any axioms
+'OneFactor.cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.select_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.witnessed' does not depend on any axioms
+'OneFactor.one_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.acc' does not depend on any axioms
+'OneFactor.add_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.scale_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.zero_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.on_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.concat_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.geo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.weight' does not depend on any axioms
+'OneFactor.prod_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.test' does not depend on any axioms
+'OneFactor.invert_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.signed' does not depend on any axioms
+'OneFactor.lone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFactor.no_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 36 declarations
+Clean build PASS (local files)
+Inspector 74b4a36677233cbe3c6a71a5cd591d0056463288040da72da902b909e740fa6c
+OneFactor.one_factor -> OneFactor.balanced_digit
+OneFactor.one_factor -> OneFactor.balanced_digit -> OneFactor.rotate
+OneFactor.one_factor -> OneFactor.balanced_digit -> OneFactor.rotate -> OneFactor.append_last
+OneFactor.one_factor -> OneFactor.balanced_digit -> OneFactor.reduction
+OneFactor.one_factor -> OneFactor.select_line
+OneFactor.one_factor -> OneFactor.select_line -> OneFactor.shape
+OneFactor.one_factor -> OneFactor.select_line -> OneFactor.cluster
+OneFactor.one_factor -> OneFactor.select_line -> OneFactor.pattern
+OneFactor.no_denominator -> OneFactor.lone
+OneFactor.no_denominator -> OneFactor.lone -> OneFactor.invert_at
+OneFactor.no_denominator -> OneFactor.lone -> OneFactor.isolate
+OneFactor.no_denominator -> OneFactor.lone -> OneFactor.invert_at -> OneFactor.on_list
+OneFactor.no_denominator -> OneFactor.lone -> OneFactor.invert_at -> OneFactor.swap
+OneFactor.no_denominator -> OneFactor.lone -> OneFactor.invert_at -> OneFactor.scale_acc
+OneFactor.no_denominator -> OneFactor.lone -> OneFactor.invert_at -> OneFactor.vanish
+OneFactor.no_denominator -> OneFactor.lone -> OneFactor.invert_at -> OneFactor.prod_pow
+OneFactor.no_denominator -> OneFactor.lone -> OneFactor.invert_at -> OneFactor.vanish -> OneFactor.geo
+OneFactor.no_denominator -> OneFactor.lone -> OneFactor.invert_at -> OneFactor.vanish -> OneFactor.geo -> OneFactor.concat_acc
+Proof term paths PASS: 18
+Local module replay PASS 4
+leanchecker --fresh OneFactor.Audit
+replaying OneFactor.Audit with --fresh
+Kernel replay PASS

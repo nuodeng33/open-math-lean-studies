@@ -1,0 +1,159 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PivotPoint 68ed7f78660cfd2bc8879b000c72d55d8a27012963292326789cb688c6328a18
+PivotLocal 0f2f4137f5bc3887da151c207303b47b69879a8685940046740efa86724091a5
+PivotConic 3d87f60ff9c3b1df3f8d05edfb42802ce6c4f6f533cf5fc99de3de066d63cba3
+PivotFour 582e24232948fd85e52a3e670a9d602ad747b5aece9b317f89a9cc35769aaa56
+PivotSupply 4ba3172683e13f3a2fe8499035308057dc1ed8f0c78e7629dd4d9df023159869
+PivotLast 53f2dc45d896450693a930f524ebd7be89f6a1aa8eb02f5714537a32a327074b
+PivotProjection 5aaca9acb80ed7dc7d90eed1ec1576ccd58a28bbb7e19d062f643d017cc7e5a7
+PivotUnit f024e9e5ecc9fcf6042509df2b5feebb1bff8e728dcb3a68d55128faaefc09f3
+PivotAxis 8565c8862f138cec9d606e819dab086ef7a40760eeeb63333df87e2b4819a826
+PivotCommon bf08682e38a65af600fe731c9f213a0661d7b36bb176efd53e6745a6f5d3e8ed
+PivotFive 93b2d2beffdc13adbf92d3aa5448521fdc1237c3ebfe0f6627be05ca4e255f98
+PivotFiveEnd abaf77f043703bb4887f7db092807c10f78909fbf7e6c58f37e8f7f2606db9c9
+PivotRecipe 1428a779e513dd9bca12332cae3e6eefc5fab0630895b5f24280c31a7630e258
+PivotFiveTable 63b6552695c1e427861238f6457a28fecf83425d657b13a69b9b52552f1380f8
+PivotSurface 1b630db0078f773994638eb464c06bb18546430c914cf16705eb50f314a5cb05
+PivotParity 06743af98e953fa43d43d9957ffd95fd9873bd853aa5a673bb13ca544c896a96
+PivotTwo d9b8513870441c53d5e1b6c0e70d50cc9f80547cbbe0d260458c8d8c800c5444
+PivotLift 80028abd089488547f4561b3cd7d8f62379211b502b988e46d706b260b569153
+PivotAudit 1d7b80950a665969b91fd7eccad809cbbaca7288e9ec5c02f696ea722ff39217
+'Pivot.det_right' depends on axioms: [propext, Quot.sound]
+'Pivot.full_of_unit' depends on axioms: [propext, Quot.sound]
+'Pivot.reduce_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.reduce_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.lift_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.det_zero' depends on axioms: [propext, Quot.sound]
+'Pivot.two_vectors' depends on axioms: [propext, Quot.sound]
+'Pivot.triple_sub' depends on axioms: [propext, Quot.sound]
+'Pivot.three_fail' depends on axioms: [propext, Quot.sound]
+'Pivot.product' depends on axioms: [propext]
+'Pivot.chart' depends on axioms: [propext, Quot.sound]
+'Pivot.layout' depends on axioms: [propext, Quot.sound]
+'Pivot.unit_change' depends on axioms: [propext, Quot.sound]
+'Pivot.four_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.four_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.fixed_z' depends on axioms: [propext]
+'Pivot.take_out' depends on axioms: [propext]
+'Pivot.rewrite_hit' does not depend on any axioms
+'Pivot.gap' depends on axioms: [propext, Quot.sound]
+'Pivot.div_unit' depends on axioms: [propext]
+'Pivot.finish' depends on axioms: [propext, Quot.sound]
+'Pivot.finish_unit' depends on axioms: [propext, Quot.sound]
+'Pivot.front_linear' does not depend on any axioms
+'Pivot.front_full' does not depend on any axioms
+'Pivot.side_linear' does not depend on any axioms
+'Pivot.side_full' does not depend on any axioms
+'Pivot.finish_side' depends on axioms: [propext, Quot.sound]
+'Pivot.extend_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.axis_det' depends on axioms: [propext, Quot.sound]
+'Pivot.axis_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.choose_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.straighten' depends on axioms: [propext]
+'Pivot.unit_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.ordinary_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.two_signs' depends on axioms: [propext, Quot.sound]
+'Pivot.pair_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.isolate' depends on axioms: [propext]
+'Pivot.head' depends on axioms: [propext]
+'Pivot.fives' depends on axioms: [propext]
+'Pivot.five_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.orthogonal' depends on axioms: [propext, Quot.sound]
+'Pivot.sign_rows' depends on axioms: [propext, Quot.sound]
+'Pivot.residue_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.table_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.common_rank' depends on axioms: [propext, Quot.sound]
+'Pivot.fixed_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.transferred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.parity_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.three_budgets' depends on axioms: [propext]
+'Pivot.even_lost' depends on axioms: [propext]
+'Pivot.odd_unit' depends on axioms: [propext]
+'Pivot.step_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.plane_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.via_tensor' depends on axioms: [propext, Quot.sound]
+'Pivot.two_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.read_unit' depends on axioms: [propext]
+'Pivot.slope_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 57 declarations
+Clean build PASS (local files)
+Inspector 70baf75f06d9097a1370903ac9e7ce53c354c015958fd3898b590035bc93afa5
+Pivot.ordinary_case -> Pivot.finish_unit
+Pivot.ordinary_case -> Pivot.finish_unit -> Pivot.finish
+Pivot.ordinary_case -> Pivot.finish_unit -> Pivot.div_unit
+Pivot.ordinary_case -> Pivot.finish_unit -> Pivot.finish -> Pivot.gap
+Pivot.ordinary_case -> Pivot.finish_unit -> Pivot.rewrite_hit
+Pivot.ordinary_case -> Pivot.front_full
+Pivot.ordinary_case -> Pivot.front_full -> Pivot.front_linear
+Pivot.ordinary_case -> Pivot.four_span
+Pivot.ordinary_case -> Pivot.four_span -> Pivot.lift_full
+Pivot.ordinary_case -> Pivot.four_span -> Pivot.reduce_sub
+Pivot.ordinary_case -> Pivot.four_span -> Pivot.lift_full -> Pivot.reduce_det
+Pivot.ordinary_case -> Pivot.four_span -> Pivot.layout
+Pivot.ordinary_case -> Pivot.four_span -> Pivot.unit_change
+Pivot.ordinary_case -> Pivot.four_span -> Pivot.lift_full -> Pivot.full_of_unit
+Pivot.ordinary_case -> Pivot.four_span -> Pivot.lift_full -> Pivot.full_of_unit -> Pivot.det_right
+Pivot.unit_case -> Pivot.finish_side
+Pivot.unit_case -> Pivot.extend_rows
+Pivot.unit_case -> Pivot.straighten
+Pivot.unit_case -> Pivot.straighten -> Pivot.take_out
+Pivot.unit_case -> Pivot.extend_rows -> Pivot.side_full
+Pivot.unit_case -> Pivot.extend_rows -> Pivot.side_full -> Pivot.side_linear
+Pivot.unit_case -> Pivot.extend_rows -> Pivot.lift_full
+Pivot.unit_case -> Pivot.finish_side -> Pivot.div_unit
+Pivot.unit_case -> Pivot.finish_side -> Pivot.gap
+Pivot.unit_case -> Pivot.extend_rows -> Pivot.lift_full -> Pivot.full_of_unit
+Pivot.unit_case -> Pivot.extend_rows -> Pivot.lift_full -> Pivot.full_of_unit -> Pivot.det_right
+Pivot.four_sharp -> Pivot.four_span
+Pivot.four_sharp -> Pivot.three_fail
+Pivot.four_sharp -> Pivot.three_fail -> Pivot.two_vectors
+Pivot.four_sharp -> Pivot.three_fail -> Pivot.triple_sub
+Pivot.four_sharp -> Pivot.four_span -> Pivot.layout
+Pivot.four_sharp -> Pivot.four_span -> Pivot.unit_change
+Pivot.four_sharp -> Pivot.four_span -> Pivot.lift_full
+Pivot.slope_case -> Pivot.table_lift
+Pivot.slope_case -> Pivot.common_rank
+Pivot.slope_case -> Pivot.read_unit
+Pivot.slope_case -> Pivot.table_lift -> Pivot.residue_five
+Pivot.slope_case -> Pivot.table_lift -> Pivot.sign_rows
+Pivot.slope_case -> Pivot.table_lift -> Pivot.sign_rows -> Pivot.orthogonal
+Pivot.slope_case -> Pivot.table_lift -> Pivot.five_case
+Pivot.slope_case -> Pivot.table_lift -> Pivot.five_case -> Pivot.two_signs
+Pivot.slope_case -> Pivot.table_lift -> Pivot.five_case -> Pivot.pair_det
+Pivot.slope_case -> Pivot.table_lift -> Pivot.five_case -> Pivot.head
+Pivot.slope_case -> Pivot.table_lift -> Pivot.five_case -> Pivot.head -> Pivot.isolate
+Pivot.slope_case -> Pivot.table_lift -> Pivot.five_case -> Pivot.head -> Pivot.isolate -> Pivot.take_out
+Pivot.slope_case -> Pivot.table_lift -> Pivot.sign_rows -> Pivot.rewrite_hit
+Pivot.slope_case -> Pivot.table_lift -> Pivot.five_case -> Pivot.fives
+Pivot.slope_case -> Pivot.table_lift -> Pivot.five_case -> Pivot.finish
+Pivot.slope_case -> Pivot.table_lift -> Pivot.five_case -> Pivot.finish -> Pivot.gap
+Pivot.two_case -> Pivot.plane_lift
+Pivot.two_case -> Pivot.plane_lift -> Pivot.three_budgets
+Pivot.two_case -> Pivot.plane_lift -> Pivot.even_lost
+Pivot.two_case -> Pivot.plane_lift -> Pivot.step_read
+Pivot.two_case -> Pivot.odd_unit
+Pivot.two_case -> Pivot.plane_lift -> Pivot.choose_axes
+Pivot.two_case -> Pivot.plane_lift -> Pivot.choose_axes -> Pivot.axis_full
+Pivot.two_case -> Pivot.plane_lift -> Pivot.choose_axes -> Pivot.axis_full -> Pivot.axis_det
+Pivot.two_case -> Pivot.plane_lift -> Pivot.choose_axes -> Pivot.axis_full -> Pivot.front_full
+Pivot.two_case -> Pivot.plane_lift -> Pivot.choose_axes -> Pivot.axis_full -> Pivot.front_full -> Pivot.front_linear
+Pivot.two_case -> Pivot.plane_lift -> Pivot.choose_axes -> Pivot.axis_full -> Pivot.lift_full
+Pivot.two_case -> Pivot.plane_lift -> Pivot.choose_axes -> Pivot.axis_full -> Pivot.lift_full -> Pivot.reduce_det
+Pivot.two_case -> Pivot.plane_lift -> Pivot.choose_axes -> Pivot.axis_full -> Pivot.lift_full -> Pivot.full_of_unit
+Pivot.two_case -> Pivot.plane_lift -> Pivot.choose_axes -> Pivot.axis_full -> Pivot.lift_full -> Pivot.full_of_unit -> Pivot.det_right
+Pivot.two_case -> Pivot.parity_surface
+Pivot.two_case -> Pivot.parity_surface -> Pivot.transferred
+Pivot.two_case -> Pivot.parity_surface -> Pivot.fixed_surface
+Pivot.two_case -> Pivot.via_tensor
+Pivot.two_case -> Pivot.via_tensor -> Pivot.finish_unit
+Pivot.two_case -> Pivot.via_tensor -> Pivot.finish_unit -> Pivot.div_unit
+Pivot.two_case -> Pivot.via_tensor -> Pivot.finish_unit -> Pivot.finish
+Pivot.two_case -> Pivot.via_tensor -> Pivot.finish_unit -> Pivot.finish -> Pivot.gap
+Pivot.two_case -> Pivot.via_tensor -> Pivot.finish_unit -> Pivot.rewrite_hit
+Proof term paths PASS: 72
+Local module replay PASS 19
+leanchecker --fresh PivotAudit
+replaying PivotAudit with --fresh
+Kernel replay PASS
