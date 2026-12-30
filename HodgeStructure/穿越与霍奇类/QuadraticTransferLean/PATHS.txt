@@ -1,0 +1,56 @@
+import PairedEndpoints.Short
+import PairedEndpoints.Coordinates
+import PairedEndpoints.Period
+import PairedEndpoints.Orbits
+import PairedEndpoints.Third
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PairedEndpoints."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PairedEndpoints.short_oriented ``PairedEndpoints.short_part
+  proofChain env ``PairedEndpoints.short_oriented ``PairedEndpoints.short_zero
+  proofChain env ``PairedEndpoints.short_oriented ``PairedEndpoints.oriented
+  proofChain env ``PairedEndpoints.short_oriented ``PairedEndpoints.weighted
+  proofChain env ``PairedEndpoints.short_oriented ``PairedEndpoints.balance
+  proofChain env ``PairedEndpoints.short_oriented ``PairedEndpoints.chain
+  proofChain env ``PairedEndpoints.short_oriented ``PairedEndpoints.alternating
+  proofChain env ``PairedEndpoints.short_oriented ``PairedEndpoints.unit_sign
+  proofChain env ``PairedEndpoints.classify_short ``PairedEndpoints.exact_small
+  proofChain env ``PairedEndpoints.classify_short ``PairedEndpoints.exact_64
+  proofChain env ``PairedEndpoints.classify_short ``PairedEndpoints.listed_representative
+  proofChain env ``PairedEndpoints.third_conversion ``PairedEndpoints.double
+  proofChain env ``PairedEndpoints.third_conversion ``PairedEndpoints.half_reduced
+  proofChain env ``PairedEndpoints.third_conversion ``PairedEndpoints.triple_reduced
+  proofChain env ``PairedEndpoints.right_split ``PairedEndpoints.clear
+  proofChain env ``PairedEndpoints.inverse ``PairedEndpoints.clear
+  proofChain env ``PairedEndpoints.exchange ``PairedEndpoints.clear
+  proofChain env ``PairedEndpoints.high_two ``PairedEndpoints.by_order
+  proofChain env ``PairedEndpoints.high_three ``PairedEndpoints.by_order
+  proofChain env ``PairedEndpoints.high_five ``PairedEndpoints.by_order
+  proofChain env ``PairedEndpoints.low_three ``PairedEndpoints.by_cross
+  proofChain env ``PairedEndpoints.low_two ``PairedEndpoints.by_cross
+  proofChain env ``PairedEndpoints.high_five ``PairedEndpoints.by_cross

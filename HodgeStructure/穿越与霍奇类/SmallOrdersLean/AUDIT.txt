@@ -1,0 +1,77 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SmallCover.Rules 59112890b075bcd7e0854bff0362b04f3478b05c2ac45da24d038f645bd7c9f0
+SmallCover.Witnesses 3674c54f90e8ab271f8dbde70d8c6f7cc150c79ed4816528828cb0cefac5fcaf
+SmallCover.Orders 61245b87fa6bf0961ec79a3bd53ebd7bb91f84d41d7ca798319edd2103efa4aa
+SmallCover.Align bc22d39d2bf811e1e18cca8d5b155957211bcfdcd38623c718bd83e84cd6dd5c
+SmallCover.Audit 212536e954771957ccaf8025e8b3cd86a24e3ee0c9ec84a4980646e816ecb60c
+'SmallCover.Row' does not depend on any axioms
+'SmallCover.Step' does not depend on any axioms
+'SmallCover.table' does not depend on any axioms
+'SmallCover.valid' does not depend on any axioms
+'SmallCover.entries' does not depend on any axioms
+'SmallCover.same' does not depend on any axioms
+'SmallCover.ok' does not depend on any axioms
+'SmallCover.sideX' does not depend on any axioms
+'SmallCover.sideZ' does not depend on any axioms
+'SmallCover.permitted' does not depend on any axioms
+'SmallCover.moved' does not depend on any axioms
+'SmallCover.axis' does not depend on any axioms
+'SmallCover.tests' does not depend on any axioms
+'SmallCover.value' does not depend on any axioms
+'SmallCover.profile' does not depend on any axioms
+'SmallCover.key' does not depend on any axioms
+'SmallCover.active' does not depend on any axioms
+'SmallCover.opposite' does not depend on any axioms
+'SmallCover.matchTarget' does not depend on any axioms
+'SmallCover.target' does not depend on any axioms
+'SmallCover.strategy' does not depend on any axioms
+'SmallCover.certified' does not depend on any axioms
+'SmallCover.accept' does not depend on any axioms
+'SmallCover.search' does not depend on any axioms
+'SmallCover.accept_of_search' depends on axioms: [propext, Quot.sound]
+'SmallCover.certified_of_accept' does not depend on any axioms
+'SmallCover.order20' does not depend on any axioms
+'SmallCover.order18' does not depend on any axioms
+'SmallCover.order16' does not depend on any axioms
+'SmallCover.order15' does not depend on any axioms
+'SmallCover.order14' does not depend on any axioms
+'SmallCover.order12' does not depend on any axioms
+'SmallCover.order10' does not depend on any axioms
+'SmallCover.order9' does not depend on any axioms
+'SmallCover.order8' does not depend on any axioms
+'SmallCover.order7' does not depend on any axioms
+'SmallCover.order5' does not depend on any axioms
+'SmallCover.Selected' does not depend on any axioms
+'SmallCover.all_orders' does not depend on any axioms
+'SmallCover.live' depends on axioms: [propext, Quot.sound]
+'SmallCover.Input' does not depend on any axioms
+'SmallCover.Arrives' does not depend on any axioms
+'SmallCover.label' does not depend on any axioms
+'SmallCover.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallCover.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallCover.align_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 46 declarations
+Clean build PASS (local files)
+Inspector 88646fb2a4d644c75c252e1fa3ac59a5eb64c7ce06e79b5f14cf7d16179f94c5
+SmallCover.align_finite -> SmallCover.realizes -> SmallCover.live -> SmallCover.all_orders -> SmallCover.order20
+SmallCover.align_finite -> SmallCover.realizes -> SmallCover.live -> SmallCover.all_orders -> SmallCover.order18
+SmallCover.align_finite -> SmallCover.realizes -> SmallCover.live -> SmallCover.all_orders -> SmallCover.order16
+SmallCover.align_finite -> SmallCover.realizes -> SmallCover.live -> SmallCover.all_orders -> SmallCover.order15
+SmallCover.align_finite -> SmallCover.realizes -> SmallCover.live -> SmallCover.all_orders -> SmallCover.order14
+SmallCover.align_finite -> SmallCover.realizes -> SmallCover.live -> SmallCover.all_orders -> SmallCover.order12
+SmallCover.align_finite -> SmallCover.realizes -> SmallCover.live -> SmallCover.all_orders -> SmallCover.order10
+SmallCover.align_finite -> SmallCover.realizes -> SmallCover.live -> SmallCover.all_orders -> SmallCover.order9
+SmallCover.align_finite -> SmallCover.realizes -> SmallCover.live -> SmallCover.all_orders -> SmallCover.order8
+SmallCover.align_finite -> SmallCover.realizes -> SmallCover.live -> SmallCover.all_orders -> SmallCover.order7
+SmallCover.align_finite -> SmallCover.realizes -> SmallCover.live -> SmallCover.all_orders -> SmallCover.order5
+SmallCover.align -> SmallCover.realizes
+SmallCover.align -> SmallCover.realizes -> SmallCover.live -> SmallCover.certified_of_accept
+SmallCover.align -> SmallCover.realizes -> SmallCover.live -> SmallCover.accept_of_search
+SmallCover.align -> SmallCover.realizes -> SmallCover.live -> SmallCover.all_orders
+Proof term paths PASS: 15
+Local module replay PASS 5
+leanchecker --fresh SmallCover.Audit
+replaying SmallCover.Audit with --fresh
+Kernel replay PASS
+Peak committed MiB: 2299

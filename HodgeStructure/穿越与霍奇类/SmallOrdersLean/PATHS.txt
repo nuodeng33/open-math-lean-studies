@@ -1,0 +1,46 @@
+import SmallCover.Align
+
+
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SmallCover."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SmallCover.align_finite ``SmallCover.order20
+  proofChain env ``SmallCover.align_finite ``SmallCover.order18
+  proofChain env ``SmallCover.align_finite ``SmallCover.order16
+  proofChain env ``SmallCover.align_finite ``SmallCover.order15
+  proofChain env ``SmallCover.align_finite ``SmallCover.order14
+  proofChain env ``SmallCover.align_finite ``SmallCover.order12
+  proofChain env ``SmallCover.align_finite ``SmallCover.order10
+  proofChain env ``SmallCover.align_finite ``SmallCover.order9
+  proofChain env ``SmallCover.align_finite ``SmallCover.order8
+  proofChain env ``SmallCover.align_finite ``SmallCover.order7
+  proofChain env ``SmallCover.align_finite ``SmallCover.order5
+  proofChain env ``SmallCover.align ``SmallCover.realizes
+  proofChain env ``SmallCover.align ``SmallCover.certified_of_accept
+  proofChain env ``SmallCover.align ``SmallCover.accept_of_search
+  proofChain env ``SmallCover.align ``SmallCover.all_orders

@@ -1,0 +1,49 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FrobeniusChecks.Prime ad17eb843b252297b27c0518fa808fdaf8eff48c1921bc6725b34df26002c4ab
+FrobeniusChecks.Period 70fee34a1d29675ca37d756c638ae13db1c65ae098fda14335f6259af9c16dc2
+FrobeniusChecks.Audit c8f2066a780dc186e03fb5e7153a45c645cc5087d4ba53fe9903a701debf32a3
+'FrobeniusChecks.Row' does not depend on any axioms
+'FrobeniusChecks.scale' does not depend on any axioms
+'FrobeniusChecks.chi' does not depend on any axioms
+'FrobeniusChecks.jacobi' does not depend on any axioms
+'FrobeniusChecks.good' does not depend on any axioms
+'FrobeniusChecks.boundary' does not depend on any axioms
+'FrobeniusChecks.trace' does not depend on any axioms
+'FrobeniusChecks.proj' does not depend on any axioms
+'FrobeniusChecks.score' does not depend on any axioms
+'FrobeniusChecks.mask' depends on axioms: [propext, Classical.choice]
+'FrobeniusChecks.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobeniusChecks.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobeniusChecks.row1' depends on axioms: [propext, Classical.choice]
+'FrobeniusChecks.row2' depends on axioms: [propext, Classical.choice]
+'FrobeniusChecks.row3' depends on axioms: [propext, Classical.choice]
+'FrobeniusChecks.row4' depends on axioms: [propext, Classical.choice]
+'FrobeniusChecks.Disjoint59' does not depend on any axioms
+'FrobeniusChecks.disjoint_of_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobeniusChecks.disjoint_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobeniusChecks.total' does not depend on any axioms
+'FrobeniusChecks.height' does not depend on any axioms
+'FrobeniusChecks.Cross' does not depend on any axioms
+'FrobeniusChecks.Separate' does not depend on any axioms
+'FrobeniusChecks.separate_of_cross' depends on axioms: [propext]
+'FrobeniusChecks.crossed' depends on axioms: [propext]
+'FrobeniusChecks.separate_all' depends on axioms: [propext]
+Axiom audit PASS: 26 declarations
+Clean build PASS (local files)
+Inspector a6d24054a3f200fd2e929d72161cea3a4617caa1290441338d1c53c4f9c4bd12
+FrobeniusChecks.disjoint_all -> FrobeniusChecks.row1
+FrobeniusChecks.disjoint_all -> FrobeniusChecks.row2
+FrobeniusChecks.disjoint_all -> FrobeniusChecks.row3
+FrobeniusChecks.disjoint_all -> FrobeniusChecks.row4
+FrobeniusChecks.disjoint_all -> FrobeniusChecks.disjoint_of_mask -> FrobeniusChecks.separated
+FrobeniusChecks.disjoint_all -> FrobeniusChecks.disjoint_of_mask -> FrobeniusChecks.separated -> FrobeniusChecks.member
+FrobeniusChecks.disjoint_all -> FrobeniusChecks.disjoint_of_mask
+FrobeniusChecks.separate_all -> FrobeniusChecks.separate_of_cross
+FrobeniusChecks.separate_all -> FrobeniusChecks.crossed
+Proof term paths PASS: 9
+Local module replay PASS 3
+leanchecker --fresh FrobeniusChecks.Audit
+replaying FrobeniusChecks.Audit with --fresh
+Kernel replay PASS
+Peak committed MiB: 2297
