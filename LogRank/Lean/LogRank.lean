@@ -110,3 +110,4 @@ public import LogRank.WeaveBudget
 public import LogRank.PhaseGramRank
 public import LogRank.SlotMixSeparation
 public import LogRank.SlotMenuExponential
+public import LogRank.JointAddressOnce

@@ -36,6 +36,36 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### What survives on every large rectangle
+
+Measure a rectangle by the least integer loss $b\ge0$ for which each side retains a fraction at least $2^{-b}$. Write $M(f)$ for the least loss of a monochromatic rectangle of $f$. Ranks are ordinary real ranks of 0/1 matrices.
+
+**Unconditional comparison.** Fix any nonempty finite Boolean table of rank $r_0$ and any integer $n\ge\max(8,H(r_0))$, where $H$ denotes bit length. In [the amplified table](Lean/LogRank/JointAddressAmplify.lean) the players supply $66n$ input positions of $f$ and, on each side, a word with $2^{66n}$ letters of $132n$ bits each. The $66n$ output bits form the common address. Output the inner product modulo two of the letters at that position. The new rank lies between $r_0^{66n}$ and $(8(r_0+1))^{66n}$.
+
+* $B(f,n)$ is the [first loss](Lean/LogRank/JointAddressThresholds.lean) on the amplified table at which **either** test succeeds. One test allows an arbitrary real response with sup error at most $1/2$ on the whole retained sign table at product budget $2^{4n}$. The other allows a menu of $2^{2n}$ policies of budget $2^{2n}$ on that rectangle and asks for $W_{2^{2n}}\le1/2$. This includes equality of the infimum with the threshold, without assuming attainment. Both tests allow fresh masks after restriction. A half unit of signed error is a quarter on the 0/1 scale.
+* A [menu target](Lean/LogRank/JointAddressMenuCore.lean) is the retained sign table on one pair of fixed outer words, zero outside those fibers. A policy fixes the masks. The response and its factors can change with the target. The [extension lemma](Lean/LogRank/JointAddressMenuExtend.lean) extends any policy on nonempty fibers without increasing rank, preserving feasibility of zero-extended responses in both directions.
+* $E(f,n)$ is the first loss for [simultaneous exact success](Lean/LogRank/JointAddressLoss.lean). One actual policy of the smaller budget must realize the full restricted sign table and every target. Realizing the full table suffices because the two factors can be cut by indicators. The same rectangle passes the larger exact product test.
+
+[JointAddress.interval](Lean/LogRank/JointAddressInterval.lean) gives
+$$
+ M(f)\le 2\lfloor B(f,n)/n\rfloor+134,\qquad
+ B(f,n)\le E(f,n)\le 66n M(f).
+$$
+The [upper construction](Lean/LogRank/JointReturn.lean) keeps all selector inputs in a fixed monochromatic rectangle so one stored letter suffices.
+
+For every nonempty $f$ of rank at most $r$, [JointAddress.measure](Lean/LogRank/JointAddressMeasure.lean) selects one nonempty restriction $g$ before $n$ is specified. For all $n\ge\max(8,H(r))$, with $H=H(r)$,
+$$
+ D(f)\le (H+1)(2\lfloor B(g,n)/n\rfloor+138+H)+3,\qquad
+ E(g,n)\le 66n(D(f)+1).
+$$
+In particular [at $n=2H+8$](Lean/LogRank/JointAddressOnce.lean) the bound is $D(f)\le(H+1)(H+138)+3+B(g,n)$ and the amplified rank is at most $2^{(3+H)66n}$. There is no separate polynomial charge for the mask budget in this estimate. The restriction $g$ may be small. Bounding $B$ on some easy restriction does not bound the one selected here. The rank of the test table has increased. No smaller asymptotic general bound for $D$ follows yet.
+
+**Where the estimates come from.**
+
+1. Assume both colors occur on every rectangle of loss at most $2m+6$, $m\ge64$. On $s\ge66n$ copies retain any two sets at loss at most $nm$. Give each row word and each column word its own list of at most $2^{8n}$ guesses for the full address. [JointSelect.escape](Lean/LogRank/JointSelectEscape.lean) gives a pair missed by **both** lists. The lists may use the entire local word and both retained sets. There is no minority-frequency assumption. The proof [charges a mismatch by a factor of four](Lean/LogRank/JointSelectPower.lean). At each position either affordable letters realize the prescribed bit or a [large conditional weight](Lean/LogRank/JointSelect.lean) pays for a mismatch. Averaging over target strings gives the contradiction.
+2. In each [large fiber](Lean/LogRank/JointAddressFibers.lean), [translations](Lean/LogRank/RelayCover.lean) cover the entire word space. Attach the translation number to the mask. [Transport](Lean/LogRank/JointAddressTransport.lean) preserves both the price and every pulled-back error by correcting the Walsh signs in the two factors. The [short lists](Lean/LogRank/JointAddressList.lean) are the positions at which conditional covariance tests fail. A [common position](Lean/LogRank/JointAddressPair.lean) defeats both masks. For menus the proof first tensors the members and then uses the monograph's [closed-cover theorem](Lean/LogRank/JointAddressMenuLower.lean). The [amplification theorem](Lean/LogRank/JointAddressForce.lean) includes a simultaneous lower bound on $W_j$ and the competition advantage, with $W_\infty=0$.
+3. [JointAddress.separation](Lean/LogRank/JointAddressSeparation.lean) gives actual examples of unbounded rank with $D\le H^2$. For any fixed polynomial in $H$ as the mask budget and any fixed $\alpha<\log_2 3$, even loss $O(H^\alpha)$ is insufficient. The Lean statement uses integer powers $2^p<3^v$ for rational exponents $p/v$. On the displayed sequence $H=\Theta(h^3 2^h)$ and the excluded loss is $2h^2(h+1)3^h-1=\Theta(D)$. Here [even grid moments](Lean/LogRank/RelayGrid.lean) supply list avoidance directly. The examples satisfy the conjectured communication bound.
+
 ### Switching masks after the two addresses become known
 
 Here we use the actual $W_j,W_\infty,\Gamma$ of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336). The signed outputs carry the sup norm. The full proof dependencies of [SlotMenu.tradeoff](Lean/LogRank/SlotMenuTrade.lean) and [SlotMenu.exponential](Lean/LogRank/SlotMenuExponential.lean) include the book's closed-neighborhood covering theorem.
