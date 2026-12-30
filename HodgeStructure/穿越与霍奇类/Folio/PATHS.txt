@@ -1,0 +1,99 @@
+import FolioCross
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Folio."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Folio.den_mul ``Folio.recover_num
+  proofChain env ``Folio.divide ``Folio.bezout_den
+  proofChain env ``Folio.lower ``Folio.bezout_den
+  proofChain env ``Folio.restrict ``Folio.twist_split
+  proofChain env ``Folio.top_bound ``Folio.den_int
+  proofChain env ``Folio.top_bound ``Folio.den_mul
+  proofChain env ``Folio.top_bound ``Folio.restrict
+  proofChain env ``Folio.numerator_bound ``Folio.top_bound
+  proofChain env ``Folio.numerator_bound ``Folio.divide
+  proofChain env ``Folio.numerator_bound ``Folio.isolate_more
+  proofChain env ``Folio.one_top ``Folio.lower
+  proofChain env ``Folio.one_top ``Folio.bundle_twist
+  proofChain env ``Folio.one_top ``Folio.bundle_valid
+  proofChain env ``Folio.one_top ``Folio.bundle_split
+  proofChain env ``Folio.simultaneous ``Folio.one_top
+  proofChain env ``Folio.simultaneous ``Folio.valid_sum
+  proofChain env ``Folio.simultaneous ``Folio.tw_add
+  proofChain env ``Folio.simultaneous ``Folio.lower
+  proofChain env ``Folio.sharp ``Folio.simultaneous
+  proofChain env ``Folio.sharp ``Folio.separate
+  proofChain env ``Folio.sharp ``Folio.normalized
+  proofChain env ``Folio.sharp ``Folio.top_bound
+  proofChain env ``Folio.sharp ``Folio.isolate_more
+  proofChain env ``Folio.sharp ``Folio.bundle_valid
+  proofChain env ``Folio.sharp ``Folio.divide
+  proofChain env ``Folio.w_charge ``Folio.divide
+  proofChain env ``Folio.w_charge ``Folio.w_restrict
+  proofChain env ``Folio.column_law ``Folio.column
+  proofChain env ``Folio.column_law ``Folio.w_charge
+  proofChain env ``Folio.column_law ``Folio.table_row
+  proofChain env ``Folio.no_compensation ``Folio.ratio
+  proofChain env ``Folio.no_compensation ``Folio.normalized
+  proofChain env ``Folio.no_compensation ``Folio.numerator_bound
+  proofChain env ``Folio.no_compensation ``Folio.column_law
+  proofChain env ``Folio.no_compensation ``Folio.price_ne
+  proofChain env ``Folio.every_partition ``Folio.column_law
+  proofChain env ``Folio.every_partition ``Folio.price_pos
+  proofChain env ``Folio.every_partition ``Folio.smallest
+  proofChain env ``Folio.every_partition ``Folio.common
+  proofChain env ``Folio.every_partition ``Folio.grid
+  proofChain env ``Folio.every_partition ``Folio.realize
+  proofChain env ``Folio.every_partition ``Folio.simultaneous
+  proofChain env ``Folio.every_partition ``Folio.one_top
+  proofChain env ``Folio.every_partition ``Folio.separate
+  proofChain env ``Folio.every_partition ``Folio.divide
+  proofChain env ``Folio.every_partition ``Folio.top_bound
+  proofChain env ``Folio.every_partition ``Folio.bundle_valid
+  proofChain env ``Folio.every_partition ``Folio.valid_sum
+  proofChain env ``Folio.every_partition ``Folio.lower
+  proofChain env ``Folio.two_good ``Folio.restrict
+  proofChain env ``Folio.two_good ``Folio.test0
+  proofChain env ``Folio.pair_kernel ``Folio.no_compensation
+  proofChain env ``Folio.pair_kernel ``Folio.two_good
+  proofChain env ``Folio.pair_kernel ``Folio.allocated
+  proofChain env ``Folio.pair_kernel ``Folio.no_slots
+  proofChain env ``Folio.pair_kernel ``Folio.singleton_out
+  proofChain env ``Folio.pair_kernel ``Folio.residual_out
+  proofChain env ``Folio.pair_kernel ``Folio.all_rows
+  proofChain env ``Folio.pair_kernel ``Folio.no_charge
+  proofChain env ``Folio.cross_answer ``Folio.pair_kernel
+  proofChain env ``Folio.cross_answer ``Folio.no_compensation
+  proofChain env ``Folio.cross_answer ``Folio.column_law
+  proofChain env ``Folio.cross_answer ``Folio.ratio
+  proofChain env ``Folio.cross_answer ``Folio.numerator_bound
+  proofChain env ``Folio.cross_answer ``Folio.twist_split
+  proofChain env ``Folio.cross_answer ``Folio.isolate_more
+  proofChain env ``Folio.cross_answer ``Folio.w_charge
+  proofChain env ``Folio.cross_answer ``Folio.divide
+  proofChain env ``Folio.cross_answer ``Folio.bezout_den
+  proofChain env ``Folio.cross_answer ``Folio.smallest

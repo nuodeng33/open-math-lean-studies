@@ -1,0 +1,163 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FolioIntegers f2c19e73f1fb34a322bce5f68bcfee1b24faf6b7256b3899b0571ee754f53337
+FolioBezout a5be9d26a3f8f672fe03c46d39b8482bc2fddfd88399ad77a8690cd853a6b74c
+FolioTwist c96dc87fb9826f3e21e786a02adbc883fd159f80b031f0f6e7eb914dad4d42dc
+FolioUpper 5e194da1ce89b803d1241263ce0d9328465b56dc5e033c7b24f46f4d6865239b
+FolioNecessary e51d2cec8593caebce11f3df75e5c74d9c19b4daaaa9fbb795fca1068829f464
+FolioFactor e74dd45e4adbdc3482c07f52245014e7c0d9280d4f72767551568f72d9930a73
+FolioBuild 9a98b1a710e741e291061387f171233b155ded32d97b7edae6e05425343b7888
+FolioSums f4e7db42746d9bd92a4bb8a7d0b52a1f2745b7a5582e2e5fab0ee5d02af70474
+FolioTogether ffa26c7c21361a00071d23293b8ed8dc034817bf444bf6b1e07fc22050f830ef
+FolioRatio 434df6ddd4b07850c0a8345f3f6e291a670427dfe01837e528b11dfd552ee586
+FolioColumn e7a8a8cb723a484b7a5b395fc79af22fbaa03eea9d6f90198b62770b69867769
+FolioLayout 5a1b0bbdfde20a51ef23904d14ff62300a05dfcbec875a23052d222098355514
+FolioLaw 0a138e4070788bdc7ecb144f34309fd048b5c2c966d5b8ca28d7653c17a52fb8
+FolioUniform 0cf4308bfe46b59c280a79a84aab47dc3641677bfdb26304fbf8033c24faade3
+FolioFirst d5f5768b0ebbef088b03cb432a4b53763e0ce313aa22fe2890a84975e84d54c6
+FolioCore cf4cc81a88fda31d83a9e9b07e2d3ab9a8a9128575faadd67b12cc3df5e6ec57
+FolioTwo 6dac44e35cea1106bec99fa9441fc5d84d5f47465b12c9508cc8d39564fe7b33
+FolioRows 6f497860003238c5abdb802d68945462bf608bec9083eff60bf1814767ff5027
+FolioCross ccd518fc916cb387c3aef152b1c14d70983f7cfe228eb767d16b857c7dc48fe7
+FolioAudit 3a81c2b3295d32deecaa21c8df7a0d232374766a5280dde587330c99edb7d1ad
+'Folio.w_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.w_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.w_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.w_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.w_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.w_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.den_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.den_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.recover_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.den_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.bezout_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.twist_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.twist_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.w_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.top_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.isolate_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.numerator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.w_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.bundle_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.bundle_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.bundle_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.step_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.one_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.w_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.tw_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.valid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.w_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.w_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.w_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.slots_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.table_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.price_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.column_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.no_compensation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.step_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.price_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.smallest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.every_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.test0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.two_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.no_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.allocated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.no_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.singleton_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.residual_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.pair_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Folio.cross_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 62 declarations
+Clean build PASS (local files)
+Inspector 066199659b13788eee818c9d331c21c251daae94b416638f3ad7f1d80addf9e3
+Folio.den_mul -> Folio.recover_num
+Folio.divide -> Folio.bezout_den
+Folio.lower -> Folio.bezout_den
+Folio.restrict -> Folio.twist_split
+Folio.top_bound -> Folio.den_int
+Folio.top_bound -> Folio.den_mul
+Folio.top_bound -> Folio.restrict
+Folio.numerator_bound -> Folio.top_bound
+Folio.numerator_bound -> Folio.divide
+Folio.numerator_bound -> Folio.isolate_more
+Folio.one_top -> Folio.lower
+Folio.one_top -> Folio.bundle_valid -> Folio.bundle_twist
+Folio.one_top -> Folio.bundle_valid
+Folio.one_top -> Folio.bundle_valid -> Folio.bundle_twist -> Folio.bundle_split
+Folio.simultaneous -> Folio.one_top
+Folio.simultaneous -> Folio.valid_sum
+Folio.simultaneous -> Folio.valid_sum -> Folio.tw_add
+Folio.simultaneous -> Folio.one_top -> Folio.lower
+Folio.sharp -> Folio.simultaneous
+Folio.sharp -> Folio.separate
+Folio.sharp -> Folio.normalized
+Folio.sharp -> Folio.normalized -> Folio.numerator_bound -> Folio.top_bound
+Folio.sharp -> Folio.normalized -> Folio.numerator_bound -> Folio.isolate_more
+Folio.sharp -> Folio.simultaneous -> Folio.one_top -> Folio.bundle_valid
+Folio.sharp -> Folio.normalized -> Folio.numerator_bound -> Folio.divide
+Folio.w_charge -> Folio.divide
+Folio.w_charge -> Folio.w_restrict
+Folio.column_law -> Folio.column
+Folio.column_law -> Folio.column -> Folio.w_charge
+Folio.column_law -> Folio.table_row
+Folio.no_compensation -> Folio.ratio
+Folio.no_compensation -> Folio.ratio -> Folio.normalized
+Folio.no_compensation -> Folio.ratio -> Folio.normalized -> Folio.numerator_bound
+Folio.no_compensation -> Folio.column_law
+Folio.no_compensation -> Folio.price_ne
+Folio.every_partition -> Folio.column_law
+Folio.every_partition -> Folio.price_pos
+Folio.every_partition -> Folio.smallest
+Folio.every_partition -> Folio.common
+Folio.every_partition -> Folio.grid
+Folio.every_partition -> Folio.common -> Folio.realize
+Folio.every_partition -> Folio.common -> Folio.realize -> Folio.simultaneous
+Folio.every_partition -> Folio.common -> Folio.realize -> Folio.simultaneous -> Folio.one_top
+Folio.every_partition -> Folio.grid -> Folio.separate
+Folio.every_partition -> Folio.column_law -> Folio.column -> Folio.w_charge -> Folio.divide
+Folio.every_partition -> Folio.grid -> Folio.ratio -> Folio.normalized -> Folio.numerator_bound -> Folio.top_bound
+Folio.every_partition -> Folio.common -> Folio.realize -> Folio.simultaneous -> Folio.one_top -> Folio.bundle_valid
+Folio.every_partition -> Folio.common -> Folio.realize -> Folio.simultaneous -> Folio.valid_sum
+Folio.every_partition -> Folio.common -> Folio.realize -> Folio.simultaneous -> Folio.one_top -> Folio.lower
+Folio.two_good -> Folio.restrict
+Folio.two_good -> Folio.test0
+Folio.pair_kernel -> Folio.no_compensation
+Folio.pair_kernel -> Folio.two_good
+Folio.pair_kernel -> Folio.allocated
+Folio.pair_kernel -> Folio.no_slots
+Folio.pair_kernel -> Folio.singleton_out
+Folio.pair_kernel -> Folio.residual_out
+Folio.pair_kernel -> Folio.all_rows
+Folio.pair_kernel -> Folio.no_charge
+Folio.cross_answer -> Folio.pair_kernel
+Folio.cross_answer -> Folio.pair_kernel -> Folio.no_compensation
+Folio.cross_answer -> Folio.pair_kernel -> Folio.no_compensation -> Folio.column_law
+Folio.cross_answer -> Folio.pair_kernel -> Folio.no_compensation -> Folio.ratio
+Folio.cross_answer -> Folio.pair_kernel -> Folio.no_compensation -> Folio.ratio -> Folio.normalized -> Folio.numerator_bound
+Folio.cross_answer -> Folio.pair_kernel -> Folio.two_good -> Folio.restrict -> Folio.twist_split
+Folio.cross_answer -> Folio.pair_kernel -> Folio.no_compensation -> Folio.ratio -> Folio.normalized -> Folio.numerator_bound -> Folio.isolate_more
+Folio.cross_answer -> Folio.pair_kernel -> Folio.no_compensation -> Folio.column_law -> Folio.column -> Folio.w_charge
+Folio.cross_answer -> Folio.pair_kernel -> Folio.no_compensation -> Folio.ratio -> Folio.normalized -> Folio.numerator_bound -> Folio.divide
+Folio.cross_answer -> Folio.pair_kernel -> Folio.no_compensation -> Folio.ratio -> Folio.normalized -> Folio.numerator_bound -> Folio.divide -> Folio.bezout_den
+Folio.cross_answer -> Folio.smallest
+Proof term paths PASS: 70
+Local module replay PASS 20
+leanchecker --fresh FolioAudit
+replaying FolioAudit with --fresh
+Kernel replay PASS
