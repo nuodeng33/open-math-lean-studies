@@ -1,0 +1,101 @@
+import KSFinalPolarGapCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.PolarGap.Comparison.minima ``KSFinal.PolarGap.Comparison.left
+  proofChain env ``KSFinal.PolarGap.Comparison.minima ``KSFinal.PolarGap.sparse_of_tails
+  proofChain env ``KSFinal.PolarGap.Comparison.minima ``KSFinal.PolarGap.mark_inside
+  proofChain env ``KSFinal.PolarGap.Comparison.minima ``KSFinal.PolarGap.Comparison.right
+  proofChain env ``KSFinal.PolarGap.Comparison.minima ``KSFinal.PolarGap.restricted
+  proofChain env ``KSFinal.PolarGap.Comparison.minima ``KSFinal.PolarGap.degree
+  proofChain env ``KSFinal.PolarGap.Comparison.minima ``KSFinal.PolarGap.cost
+  proofChain env ``KSFinal.PolarGap.Comparison.minima ``KSFinal.PolarGap.price_le
+  proofChain env ``KSFinal.PolarGap.Comparison.minima ``KSFinal.PolarGap.bracket
+  proofChain env ``KSFinal.PolarGap.Comparison.minima ``KSFinal.PolarGap.near_ends
+  proofChain env ``KSFinal.PolarGap.Comparison.minima ``KSFinal.PolarGap.span_upper
+  proofChain env ``KSFinal.PolarGap.Comparison.minima ``KSFinal.PolarGap.full
+  proofChain env ``KSFinal.PolarGap.Comparison.minima ``KSFinal.PolarGap.progress
+  proofChain env ``KSFinal.PolarGap.Comparison.minima ``KSFinal.PolarGap.succ_step
+  proofChain env ``KSFinal.PolarGap.Comparison.minima ``KSFinal.PolarGap.jumps
+  proofChain env ``KSFinal.PolarGap.Comparison.minima ``KSFinal.PolarGap.sandwich
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.Comparison.left
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.sparse_of_tails
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.mark_inside
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.increase
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.Comparison.right
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.restricted
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.degree
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.cost
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.price_le
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.bracket
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.near_ends
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.span_upper
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.full
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.progress
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.succ_step
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.jumps
+  proofChain env ``KSFinal.PolarGap.bounded ``KSFinal.PolarGap.sandwich
+  proofChain env ``KSFinal.PolarGap.long_runs ``KSFinal.PolarGap.Comparison.obstruction
+  proofChain env ``KSFinal.PolarGap.long_runs ``KSFinal.PolarGap.failure
+  proofChain env ``KSFinal.PolarGap.long_runs ``KSFinal.PolarGap.degree
+  proofChain env ``KSFinal.PolarGap.long_runs ``KSFinal.PolarGap.cost
+  proofChain env ``KSFinal.PolarGap.long_runs ``KSFinal.PolarGap.price_le
+  proofChain env ``KSFinal.PolarGap.long_runs ``KSFinal.PolarGap.bracket
+  proofChain env ``KSFinal.PolarGap.long_runs ``KSFinal.PolarGap.near_ends
+  proofChain env ``KSFinal.PolarGap.long_runs ``KSFinal.PolarGap.span_upper
+  proofChain env ``KSFinal.PolarGap.long_runs ``KSFinal.PolarGap.full
+  proofChain env ``KSFinal.PolarGap.long_runs ``KSFinal.PolarGap.progress
+  proofChain env ``KSFinal.PolarGap.long_runs ``KSFinal.PolarGap.succ_step
+  proofChain env ``KSFinal.PolarGap.long_runs ``KSFinal.PolarGap.jumps
+  proofChain env ``KSFinal.PolarGap.long_runs ``KSFinal.PolarGap.sandwich
+  proofChain env ``KSFinal.PolarGap.failure ``KSFinal.PolarGap.degree
+  proofChain env ``KSFinal.PolarGap.failure ``KSFinal.PolarGap.cost
+  proofChain env ``KSFinal.PolarGap.failure ``KSFinal.PolarGap.price_le
+  proofChain env ``KSFinal.PolarGap.failure ``KSFinal.PolarGap.bracket
+  proofChain env ``KSFinal.PolarGap.failure ``KSFinal.PolarGap.near_ends
+  proofChain env ``KSFinal.PolarGap.failure ``KSFinal.PolarGap.span_upper
+  proofChain env ``KSFinal.PolarGap.failure ``KSFinal.PolarGap.full
+  proofChain env ``KSFinal.PolarGap.failure ``KSFinal.PolarGap.progress
+  proofChain env ``KSFinal.PolarGap.failure ``KSFinal.PolarGap.succ_step
+  proofChain env ``KSFinal.PolarGap.failure ``KSFinal.PolarGap.jumps
+  proofChain env ``KSFinal.PolarGap.failure ``KSFinal.PolarGap.sandwich
+  proofChain env ``KSFinal.PolarGap.jumps ``KSFinal.PolarGap.sandwich
+  proofChain env ``KSFinal.PolarGap.progress ``KSFinal.PolarGap.succ_step
+  proofChain env ``KSFinal.PolarGap.progress ``KSFinal.PolarGap.jumps
+  proofChain env ``KSFinal.PolarGap.near_ends ``KSFinal.PolarGap.full
+  proofChain env ``KSFinal.PolarGap.near_ends ``KSFinal.PolarGap.progress
+  proofChain env ``KSFinal.PolarGap.near_ends ``KSFinal.PolarGap.jumps
+  proofChain env ``KSFinal.PolarGap.bracket ``KSFinal.PolarGap.span_upper
+  proofChain env ``KSFinal.PolarGap.bracket ``KSFinal.PolarGap.near_ends
+  proofChain env ``KSFinal.PolarGap.degree ``KSFinal.PolarGap.price_le
+  proofChain env ``KSFinal.PolarGap.degree ``KSFinal.PolarGap.cost
+  proofChain env ``KSFinal.PolarGap.degree ``KSFinal.PolarGap.span_upper
+  proofChain env ``KSFinal.PolarGap.degree ``KSFinal.PolarGap.full
+  proofChain env ``KSFinal.PolarGap.Comparison.obstruction ``KSFinal.PolarGap.failure
+  proofChain env ``KSFinal.PolarGap.Comparison.obstruction ``KSFinal.PolarGap.degree
+  proofChain env ``KSFinal.PolarGap.Comparison.obstruction ``KSFinal.PolarGap.jumps

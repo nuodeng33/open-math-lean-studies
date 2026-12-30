@@ -1,0 +1,73 @@
+import KSFullTurnEndpoints
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(["KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => name.toString.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSTurn.Map.pulls ``KSTurn.Map.inverse
+  proofChain env ``KSTurn.Map.pulls ``KSTurn.Map.commutes
+  proofChain env ``KSTurn.Map.reverse ``KSTurn.Map.pulls
+  proofChain env ``KSTurn.Map.reverse ``KSSingle.Pull.apply
+  proofChain env ``KSTurn.Map.survives ``KSArrow.present
+  proofChain env ``KSTurn.equalClasses ``KSDeck.Data.allCycles
+  proofChain env ``KSTurn.equalClasses ``KSPlane.downZero
+  proofChain env ``KSTurn.equalClasses ``KSPlane.downSame
+  proofChain env ``KSTurn.Diagram.reverseActual ``KSUnary.ProductRule.constant
+  proofChain env ``KSTurn.Diagram.reverseActual ``KSTurn.Map.reverse
+  proofChain env ``KSTurn.start ``KSTurn.Diagram.reverseActual
+  proofChain env ``KSTurn.start ``KSTurn.reverseStart
+  proofChain env ``KSTurn.between ``KSTurn.Diagram.reverseActual
+  proofChain env ``KSTurn.between ``KSTurn.reverseMiddle
+  proofChain env ``KSTurn.finish ``KSTurn.Diagram.reverseActual
+  proofChain env ``KSTurn.finish ``KSTurn.reverseEnd
+  proofChain env ``KSTurn.starts ``KSTurn.start
+  proofChain env ``KSTurn.starts ``KSTurn.equalClasses
+  proofChain env ``KSTurn.starts ``KSTurn.evaluation
+  proofChain env ``KSTurn.starts ``KSArrow.firstPresent
+  proofChain env ``KSTurn.via ``KSTurn.between
+  proofChain env ``KSTurn.via ``KSTurn.equalClasses
+  proofChain env ``KSTurn.via ``KSTurn.transpose
+  proofChain env ``KSTurn.via ``KSArrow.leftPresent
+  proofChain env ``KSTurn.ends ``KSTurn.finish
+  proofChain env ``KSTurn.ends ``KSTurn.equalClasses
+  proofChain env ``KSTurn.ends ``KSDeck.targetNZ
+  proofChain env ``KSTurn.all ``KSTurn.starts
+  proofChain env ``KSTurn.all ``KSTurn.via
+  proofChain env ``KSTurn.all ``KSTurn.ends
+  proofChain env ``KSTurn.actual ``KSTurn.all
+  proofChain env ``KSTurn.actual ``KSReceipt.complete
+  proofChain env ``KSTurn.actual ``KSCob.nonzero
+  proofChain env ``KSTurn.actual ``KSSingle.Twelve.every
+  proofChain env ``KSTurn.actual ``KSTurn.start
+  proofChain env ``KSTurn.actual ``KSTurn.between
+  proofChain env ``KSTurn.actual ``KSTurn.finish
+  proofChain env ``KSTurn.actual ``KSTurn.Map.reverse
+  proofChain env ``KSTurn.actual ``KSTurn.Diagram.reverseActual
+  proofChain env ``KSTurn.actual ``KSPlane.downSame
+  proofChain env ``KSTurn.actual ``KSDeck.Data.allCycles
+  proofChain env ``KSTurn.actual ``KSUnary.leibniz
+  proofChain env ``KSTurn.actual ``KSUnary.Pair.solve
+  proofChain env ``KSTurn.actual ``NineTable.strictFromMinors

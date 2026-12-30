@@ -1,0 +1,104 @@
+import KSFullUnaryRealized
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(["KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => name.toString.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSUnary.leftSum ``KSUnary.reach
+  proofChain env ``KSUnary.leftSum ``KSUnary.skip
+  proofChain env ``KSUnary.rightSum ``KSUnary.skip
+  proofChain env ``KSUnary.rightSum ``KSUnary.past
+  proofChain env ``KSUnary.rightSum ``KSUnary.head
+  proofChain env ``KSUnary.leibniz ``KSUnary.leftSum
+  proofChain env ``KSUnary.leibniz ``KSUnary.rightSum
+  proofChain env ``KSUnary.Pair.nextPair ``KSUnary.Action.cancels
+  proofChain env ``KSUnary.Pair.final ``KSUnary.Action.boundary
+  proofChain env ``KSUnary.Pair.solve ``KSUnary.Pair.nextPair
+  proofChain env ``KSUnary.Pair.solve ``KSUnary.Pair.final
+  proofChain env ``KSUnary.Pair.criterion ``KSUnary.Pair.solve
+  proofChain env ``KSUnary.Arrow.equivariance ``KSUnary.Action.highEq
+  proofChain env ``KSUnary.Arrow.equivariance ``KSUnary.Action.midEq
+  proofChain env ``KSUnary.Arrow.equivariance ``KSUnary.Action.lowEq
+  proofChain env ``KSUnary.Arrow.left ``KSUnary.Action.midD
+  proofChain env ``KSUnary.Arrow.right ``KSUnary.Action.midD
+  proofChain env ``KSUnary.Arrow.high ``KSUnary.Action.highD
+  proofChain env ``KSUnary.Arrow.low ``KSUnary.Action.lowD
+  proofChain env ``KSUnary.Coupling.focus ``KSUnary.Arrow.focus
+  proofChain env ``KSUnary.Coupling.focus ``KSUnary.depends
+  proofChain env ``KSUnary.Coupling.transport ``KSUnary.Arrow.equivariance
+  proofChain env ``KSUnary.Coupling.step ``KSUnary.leibniz
+  proofChain env ``KSUnary.Coupling.step ``KSUnary.Arrow.focus
+  proofChain env ``KSUnary.Coupling.step ``KSUnary.deltaNeg
+  proofChain env ``KSUnary.Coupling.closed ``KSUnary.Coupling.step
+  proofChain env ``KSUnary.Coupling.closed ``KSUnary.Arrow.high
+  proofChain env ``KSUnary.Coupling.closed ``KSUnary.Arrow.low
+  proofChain env ``KSUnary.Coupling.closed ``KSUnary.Arrow.left
+  proofChain env ``KSUnary.Coupling.closed ``KSUnary.Arrow.right
+  proofChain env ``KSUnary.shifted ``KSUnary.wordErase
+  proofChain env ``KSUnary.Cochain.moves ``KSUnary.shifted
+  proofChain env ``KSUnary.Cochain.alt ``KSUnary.Cochain.moves
+  proofChain env ``KSUnary.Cochain.totalFace ``KSUnary.Cochain.alt
+  proofChain env ``KSUnary.Cochain.atNext ``KSUnary.vertical
+  proofChain env ``KSUnary.Cochain.atNext ``KSUnary.project
+  proofChain env ``KSUnary.Cochain.atNext ``KSUnary.selected
+  proofChain env ``KSUnary.Cochain.atNext ``KSUnary.Cochain.totalFace
+  proofChain env ``KSUnary.Cochain.cycle ``KSUnary.Cochain.degree
+  proofChain env ``KSUnary.Cochain.cycle ``KSUnary.Cochain.atZero
+  proofChain env ``KSUnary.Cochain.cycle ``KSUnary.Cochain.atNext
+  proofChain env ``KSUnary.pure ``KSUnary.Coupling.top
+  proofChain env ``KSUnary.pure ``KSUnary.wordZero
+  proofChain env ``KSUnary.pairCycle ``KSUnary.Cochain.cycle
+  proofChain env ``KSUnary.pairCycle ``KSUnary.pure
+  proofChain env ``KSUnary.Cochain.swap ``KSUnary.inverted
+  proofChain env ``KSUnary.Cochain.swap ``KSUnary.commuteTwist
+  proofChain env ``KSUnary.Cochain.swap ``KSUnary.linearTwist
+  proofChain env ``KSUnary.reversedCycle ``KSUnary.Cochain.cycle
+  proofChain env ``KSUnary.reversedCycle ``KSUnary.Cochain.swappedTop
+  proofChain env ``KSUnary.scalarIdeal ``KSDeck.ker
+  proofChain env ``KSUnary.scalarIdeal ``KSPatch.zeroCoords
+  proofChain env ``KSUnary.sectionIdeal ``KSUnary.scalarIdeal
+  proofChain env ``KSUnary.sectionIdeal ``KSKoszul.coordinateIdeal
+  proofChain env ``KSUnary.sectionIdeal ``KSKoszul.ideal_linear
+  proofChain env ``KSUnary.fullIdeal ``KSUnary.sectionIdeal
+  proofChain env ``KSUnary.legitimate ``KSUnary.regularPi
+  proofChain env ``KSUnary.legitimate ``KSUnary.regularBack
+  proofChain env ``KSUnary.legitimate ``KSDeck.regularPair
+  proofChain env ``KSUnary.extension ``KSUnary.fullIdeal
+  proofChain env ``KSUnary.chooseArrow ``KSUnary.extension
+  proofChain env ``KSUnary.chooseArrow ``KSUnary.Pair.solve
+  proofChain env ``KSUnary.chooseArrow ``KSDeck.division
+  proofChain env ``KSUnary.detected ``KSUnary.fullIdeal
+  proofChain env ``KSUnary.ProductRule.packed ``KSUnary.ProductRule.scaleLeft
+  proofChain env ``KSUnary.ProductRule.packed ``KSUnary.ProductRule.scaleRight
+  proofChain env ``KSUnary.ProductRule.closed ``KSUnary.reversedCycle
+  proofChain env ``KSUnary.ProductRule.closed ``KSUnary.pairCycle
+  proofChain env ``KSUnary.ProductRule.closed ``KSUnary.Coupling.closed
+  proofChain env ``KSUnary.ProductRule.closed ``KSUnary.leibniz
+  proofChain env ``KSUnary.ProductRule.closed ``KSUnary.wordErase
+  proofChain env ``KSUnary.ProductRule.closed ``KSUnary.Cochain.totalFace
+  proofChain env ``KSUnary.ProductRule.constant ``KSUnary.ProductRule.closed
+  proofChain env ``KSUnary.ProductRule.actual ``KSUnary.ProductRule.constant
+  proofChain env ``KSUnary.ProductRule.actual ``KSPlane.Lift.actualIff

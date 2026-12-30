@@ -1,0 +1,129 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+KSFinalPgProfile c9cb099ce35ae4b217e9fb79e9a3a208df8d98b3561bb68ee7fb38bb5949796b
+KSFinalPgReach 2326b9094e815eb2455f540fa61c3d04abbea5f23711999027e632dc52c32c70
+KSFinalPgEnds c9929e71144ba766f70b455991669ae1805be9205983d7046cb8edb383af9289
+KSFinalPgCost f4e0bb5a6fa5c66013bf81eb4d1ae47d85767f2b3383090fdf26321cef3d9b94
+KSFinalPgTails 5fe5cfe80ccffe6fc5a3ef89efd4d92542f3731720773c23583c05660829a1ee
+KSFinalPgCompare 8779377cd981b27857652de8145e87fc4eb7e813aeed3c3d3ded606880c508a4
+KSFinalPgUniform 0c9ae4eda04f5ac730c10ec3ffbb316ad6d5340701caeda923152696da7582d8
+KSFinalPolarGapCheck 44280aead78bf452e5451dec8a4fa23346969c672c2795c9cc28068f52cc5b25
+'KSFinal.PolarGap.Profile' does not depend on any axioms
+'KSFinal.PolarGap.dense' does not depend on any axioms
+'KSFinal.PolarGap.width' does not depend on any axioms
+'KSFinal.PolarGap.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.atStep' does not depend on any axioms
+'KSFinal.PolarGap.succ_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.spanLength' does not depend on any axioms
+'KSFinal.PolarGap.span_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.endpoints' does not depend on any axioms
+'KSFinal.PolarGap.near_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.price' does not depend on any axioms
+'KSFinal.PolarGap.budget' does not depend on any axioms
+'KSFinal.PolarGap.price_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.limit' depends on axioms: [propext]
+'KSFinal.PolarGap.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.Marks' does not depend on any axioms
+'KSFinal.PolarGap.clear' does not depend on any axioms
+'KSFinal.PolarGap.sparse' does not depend on any axioms
+'KSFinal.PolarGap.tails' does not depend on any axioms
+'KSFinal.PolarGap.mark_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.sparse_of_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.restricted' does not depend on any axioms
+'KSFinal.PolarGap.hidden_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.Comparison' does not depend on any axioms
+'KSFinal.PolarGap.widths' does not depend on any axioms
+'KSFinal.PolarGap.Comparison.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.Comparison.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.Comparison.minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.Comparison.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.long_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.PolarGap.size_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 39 declarations
+Clean build PASS (local files)
+Inspector e76a2df5eaf0205e719aac17389507ffcf430c4042a1ec775f9c9b8bc3cfb428
+KSFinal.PolarGap.Comparison.minima -> KSFinal.PolarGap.Comparison.left
+KSFinal.PolarGap.Comparison.minima -> KSFinal.PolarGap.Comparison.left -> KSFinal.PolarGap.sparse_of_tails
+KSFinal.PolarGap.Comparison.minima -> KSFinal.PolarGap.Comparison.left -> KSFinal.PolarGap.sparse_of_tails -> KSFinal.PolarGap.mark_inside
+KSFinal.PolarGap.Comparison.minima -> KSFinal.PolarGap.Comparison.right
+KSFinal.PolarGap.Comparison.minima -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.restricted
+KSFinal.PolarGap.Comparison.minima -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree
+KSFinal.PolarGap.Comparison.minima -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost
+KSFinal.PolarGap.Comparison.minima -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.price_le
+KSFinal.PolarGap.Comparison.minima -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket
+KSFinal.PolarGap.Comparison.minima -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends
+KSFinal.PolarGap.Comparison.minima -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.span_upper
+KSFinal.PolarGap.Comparison.minima -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full
+KSFinal.PolarGap.Comparison.minima -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress
+KSFinal.PolarGap.Comparison.minima -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress -> KSFinal.PolarGap.succ_step
+KSFinal.PolarGap.Comparison.minima -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress -> KSFinal.PolarGap.jumps
+KSFinal.PolarGap.Comparison.minima -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress -> KSFinal.PolarGap.jumps -> KSFinal.PolarGap.sandwich
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.Comparison.left
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.Comparison.left -> KSFinal.PolarGap.sparse_of_tails
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.Comparison.left -> KSFinal.PolarGap.sparse_of_tails -> KSFinal.PolarGap.mark_inside
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.increase
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.Comparison.right
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.restricted
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.price_le
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.span_upper
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress -> KSFinal.PolarGap.succ_step
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress -> KSFinal.PolarGap.jumps
+KSFinal.PolarGap.bounded -> KSFinal.PolarGap.Comparison.right -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress -> KSFinal.PolarGap.jumps -> KSFinal.PolarGap.sandwich
+KSFinal.PolarGap.long_runs -> KSFinal.PolarGap.Comparison.obstruction
+KSFinal.PolarGap.long_runs -> KSFinal.PolarGap.Comparison.obstruction -> KSFinal.PolarGap.failure
+KSFinal.PolarGap.long_runs -> KSFinal.PolarGap.Comparison.obstruction -> KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree
+KSFinal.PolarGap.long_runs -> KSFinal.PolarGap.Comparison.obstruction -> KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost
+KSFinal.PolarGap.long_runs -> KSFinal.PolarGap.Comparison.obstruction -> KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.price_le
+KSFinal.PolarGap.long_runs -> KSFinal.PolarGap.Comparison.obstruction -> KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket
+KSFinal.PolarGap.long_runs -> KSFinal.PolarGap.Comparison.obstruction -> KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends
+KSFinal.PolarGap.long_runs -> KSFinal.PolarGap.Comparison.obstruction -> KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.span_upper
+KSFinal.PolarGap.long_runs -> KSFinal.PolarGap.Comparison.obstruction -> KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full
+KSFinal.PolarGap.long_runs -> KSFinal.PolarGap.Comparison.obstruction -> KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress
+KSFinal.PolarGap.long_runs -> KSFinal.PolarGap.Comparison.obstruction -> KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress -> KSFinal.PolarGap.succ_step
+KSFinal.PolarGap.long_runs -> KSFinal.PolarGap.Comparison.obstruction -> KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress -> KSFinal.PolarGap.jumps
+KSFinal.PolarGap.long_runs -> KSFinal.PolarGap.Comparison.obstruction -> KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress -> KSFinal.PolarGap.jumps -> KSFinal.PolarGap.sandwich
+KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree
+KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost
+KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.price_le
+KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket
+KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends
+KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.span_upper
+KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full
+KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress
+KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress -> KSFinal.PolarGap.succ_step
+KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress -> KSFinal.PolarGap.jumps
+KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress -> KSFinal.PolarGap.jumps -> KSFinal.PolarGap.sandwich
+KSFinal.PolarGap.jumps -> KSFinal.PolarGap.sandwich
+KSFinal.PolarGap.progress -> KSFinal.PolarGap.succ_step
+KSFinal.PolarGap.progress -> KSFinal.PolarGap.jumps
+KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full
+KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress
+KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress -> KSFinal.PolarGap.jumps
+KSFinal.PolarGap.bracket -> KSFinal.PolarGap.span_upper
+KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends
+KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.price_le
+KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost
+KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.span_upper
+KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full
+KSFinal.PolarGap.Comparison.obstruction -> KSFinal.PolarGap.failure
+KSFinal.PolarGap.Comparison.obstruction -> KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree
+KSFinal.PolarGap.Comparison.obstruction -> KSFinal.PolarGap.failure -> KSFinal.PolarGap.degree -> KSFinal.PolarGap.cost -> KSFinal.PolarGap.bracket -> KSFinal.PolarGap.near_ends -> KSFinal.PolarGap.full -> KSFinal.PolarGap.progress -> KSFinal.PolarGap.jumps
+Proof term paths PASS: 72
+leanchecker --fresh KSFinalPolarGapCheck
+replaying KSFinalPolarGapCheck with --fresh
+Kernel replay PASS

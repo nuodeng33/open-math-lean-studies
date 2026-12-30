@@ -1,0 +1,141 @@
+import KSFullSingleAll
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(["KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => name.toString.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSSingle.regular ``KSUnary.regularBack
+  proofChain env ``KSSingle.regular ``KSUnary.regularPi
+  proofChain env ``KSSingle.regular ``KSDeck.regularPair
+  proofChain env ``KSSingle.system ``KSSingle.regular
+  proofChain env ``KSSingle.system ``KSSingle.commuting
+  proofChain env ``KSSingle.system ``KSSingle.preserves
+  proofChain env ``KSSingle.system ``KSKoszul.syzygy
+  proofChain env ``KSSingle.available ``KSUnary.sectionIdeal
+  proofChain env ``KSSingle.available ``KSUnary.Pair.solve
+  proofChain env ``KSSingle.available ``KSSingle.atInput
+  proofChain env ``KSSingle.available ``KSSingle.held
+  proofChain env ``KSSingle.cut ``KSSingle.here
+  proofChain env ``KSSingle.cut ``KSSingle.upper
+  proofChain env ``KSSingle.cut ``KSSingle.lower
+  proofChain env ``KSSingle.cut ``KSSingle.moves
+  proofChain env ``KSSingle.ambient ``KSSingle.currentC
+  proofChain env ``KSSingle.ambient ``KSSingle.currentD
+  proofChain env ``KSSingle.ambient ``KSSingle.currentY
+  proofChain env ``KSSingle.ambient ``KSSingle.currentZ
+  proofChain env ``KSSingle.replacement ``KSSeed.LatticeMap.reversePull
+  proofChain env ``KSSingle.enterAt ``KSSingle.ambient
+  proofChain env ``KSSingle.enterAt ``KSSingle.incoming
+  proofChain env ``KSSingle.enterAt ``KSSingle.cut
+  proofChain env ``KSSingle.enterAt ``KSCov.enters
+  proofChain env ``KSSingle.enterAt ``KSReframe.enters
+  proofChain env ``KSSingle.enterAt ``KSSingle.replacement
+  proofChain env ``KSSingle.leaveAt ``KSSingle.ambient
+  proofChain env ``KSSingle.leaveAt ``KSSingle.outgoing
+  proofChain env ``KSSingle.leaveAt ``KSSingle.cut
+  proofChain env ``KSSingle.leaveAt ``KSCov.leaves
+  proofChain env ``KSSingle.leaveAt ``KSReframe.leaves
+  proofChain env ``KSSingle.leaveAt ``KSSingle.replacement
+  proofChain env ``KSSingle.fromAt ``KSArrow.startVertex
+  proofChain env ``KSSingle.fromAt ``KSSingle.incoming
+  proofChain env ``KSSingle.fromAt ``KSSingle.cut
+  proofChain env ``KSSingle.toAt ``KSArrow.finalVertex
+  proofChain env ``KSSingle.toAt ``KSSingle.outgoing
+  proofChain env ``KSSingle.toAt ``KSSingle.cut
+  proofChain env ``KSSingle.existsTwelve ``KSSingle.available
+  proofChain env ``KSSingle.existsTwelve ``KSSingle.enterAt
+  proofChain env ``KSSingle.existsTwelve ``KSSingle.leaveAt
+  proofChain env ``KSSingle.existsTwelve ``KSSingle.fromAt
+  proofChain env ``KSSingle.existsTwelve ``KSSingle.toAt
+  proofChain env ``KSSingle.existsTwelve ``KSDeck.entering
+  proofChain env ``KSSingle.existsTwelve ``KSDeck.leaving
+  proofChain env ``KSSingle.transfer ``KSSingle.exchangeAdd
+  proofChain env ``KSSingle.transferAction ``KSSingle.natural
+  proofChain env ``KSSingle.transferAction ``KSSingle.exchangeAdd
+  proofChain env ``KSSingle.transferAction ``KSPlane.translates
+  proofChain env ``KSSingle.moveShift ``KSSingle.transferAction
+  proofChain env ``KSSingle.moveShift ``KSPlane.tangential
+  proofChain env ``KSSingle.markIndex ``KSSingle.follow
+  proofChain env ``KSSingle.markIndex ``KSPlane.release
+  proofChain env ``KSSingle.normalMove ``KSSingle.coordsMove
+  proofChain env ``KSSingle.normalMove ``KSSingle.follow
+  proofChain env ``KSSingle.rowMove ``KSReframe.rowVector
+  proofChain env ``KSSingle.rowMove ``KSSingle.unpacked
+  proofChain env ``KSSingle.measuredMove ``KSSingle.rowMove
+  proofChain env ``KSSingle.measuredMove ``KSSingle.moveShift
+  proofChain env ``KSSingle.measuredMove ``KSSingle.upper
+  proofChain env ``KSSingle.measuredMove ``KSSingle.lower
+  proofChain env ``KSSingle.measuredMove ``KSSingle.both
+  proofChain env ``KSSingle.enteringMove ``KSSingle.incomingMove
+  proofChain env ``KSSingle.enteringMove ``KSSingle.ambientMove
+  proofChain env ``KSSingle.enteringMove ``KSSingle.measuredMove
+  proofChain env ``KSSingle.leavingMove ``KSSingle.outgoingMove
+  proofChain env ``KSSingle.leavingMove ``KSSingle.ambientMove
+  proofChain env ``KSSingle.leavingMove ``KSSingle.measuredMove
+  proofChain env ``KSSingle.enterRestrict ``KSSingle.enterValue
+  proofChain env ``KSSingle.enterRestrict ``KSSingle.rowMove
+  proofChain env ``KSSingle.leaveRestrict ``KSSingle.leaveValue
+  proofChain env ``KSSingle.leaveRestrict ``KSSingle.rowMove
+  proofChain env ``KSSingle.aligns ``KSSingle.atInput
+  proofChain env ``KSSingle.aligns ``KSSingle.markIndex
+  proofChain env ``KSSingle.aligns ``KSSingle.moveShift
+  proofChain env ``KSSingle.pull ``KSSingle.aligns
+  proofChain env ``KSSingle.pull ``KSSingle.coordsMove
+  proofChain env ``KSSingle.select ``KSSingle.Pull.apply
+  proofChain env ``KSSingle.select ``KSSingle.pull
+  proofChain env ``KSSingle.select ``KSSingle.normalMove
+  proofChain env ``KSSingle.Twelve.middle ``KSSingle.enteringMove
+  proofChain env ``KSSingle.Twelve.middle ``KSSingle.leavingMove
+  proofChain env ``KSSingle.Twelve.middle ``KSSingle.enterRestrict
+  proofChain env ``KSSingle.Twelve.middle ``KSSingle.leaveRestrict
+  proofChain env ``KSSingle.Twelve.middle ``KSSingle.select
+  proofChain env ``KSSingle.Twelve.before ``KSSingle.mainNonzero
+  proofChain env ``KSSingle.Twelve.before ``KSArrow.firstFull
+  proofChain env ``KSSingle.Twelve.after ``KSSingle.mainNonzero
+  proofChain env ``KSSingle.Twelve.after ``KSArrow.lastFull
+  proofChain env ``KSSingle.Twelve.every ``KSSingle.Twelve.before
+  proofChain env ``KSSingle.Twelve.every ``KSSingle.Twelve.after
+  proofChain env ``KSSingle.Twelve.every ``KSArrow.meet
+  proofChain env ``KSSingle.Twelve.every ``KSArrow.early
+  proofChain env ``KSSingle.Twelve.every ``KSArrow.late
+  proofChain env ``KSSingle.Twelve.every ``KSSingle.Twelve.middle
+  proofChain env ``KSSingle.Twelve.every ``KSSingle.measuredMove
+  proofChain env ``KSSingle.Twelve.every ``KSSingle.pull
+  proofChain env ``KSSingle.Twelve.every ``KSSingle.select
+  proofChain env ``KSSingle.Twelve.every ``KSArrow.successful
+  proofChain env ``KSSingle.Twelve.every ``KSUnary.leibniz
+  proofChain env ``KSSingle.Twelve.every ``KSUnary.inverted
+  proofChain env ``KSSingle.all ``KSSingle.existsTwelve
+  proofChain env ``KSSingle.all ``KSSingle.Twelve.every
+  proofChain env ``KSSingle.twoSides ``KSSingle.all
+  proofChain env ``KSSingle.twoSides ``KSUnary.Pair.solve
+  proofChain env ``KSSingle.twoSides ``KSSingle.enterAt
+  proofChain env ``KSSingle.twoSides ``KSSingle.leaveAt
+  proofChain env ``KSSingle.twoSides ``KSUnary.sectionIdeal
+  proofChain env ``KSSingle.twoSides ``KSDeck.division
+  proofChain env ``KSSingle.twoSides ``KSUnary.wordErase
+  proofChain env ``KSSingle.twoSides ``KSUnary.leibniz
+  proofChain env ``KSSingle.twoSides ``KSSingle.transferAction

@@ -1,0 +1,82 @@
+import KSFullDgAll
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(["KSKoszul.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => name.toString.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSDg.assoc ``KSDg.sum
+  proofChain env ``KSDg.sign ``KSDg.neg
+  proofChain env ``KSDg.applied ``KSDg.sign
+  proofChain env ``KSDg.applied ``KSOperator.parityAt
+  proofChain env ``KSDg.action ``KSDg.applied
+  proofChain env ``KSDg.action ``KSDg.terms
+  proofChain env ``KSDg.offset ``KSDg.sum
+  proofChain env ``KSDg.offset ``KSDg.square
+  proofChain env ``KSDg.balance ``KSDg.sum
+  proofChain env ``KSDg.balance ``KSDg.offset
+  proofChain env ``KSDg.horizontalD ``KSUnary.leibniz
+  proofChain env ``KSDg.horizontalD ``KSDg.factor
+  proofChain env ``KSDg.horizontalD ``KSDg.balance
+  proofChain env ``KSDg.verticalD ``KSDg.homDScale
+  proofChain env ``KSDg.verticalD ``KSDg.homDFactors
+  proofChain env ``KSDg.verticalD ``KSDg.offset
+  proofChain env ``KSDg.expanded ``KSDg.terms
+  proofChain env ``KSDg.expanded ``KSDg.signedGrade
+  proofChain env ``KSDg.expanded ``KSOperator.profile
+  proofChain env ``KSDg.expanded ``KSOperator.sheet
+  proofChain env ``KSDg.beginning ``KSDg.expanded
+  proofChain env ``KSDg.beginning ``KSDg.fromZero
+  proofChain env ``KSDg.beginning ``KSDg.fromZ
+  proofChain env ``KSDg.crossing ``KSDg.expanded
+  proofChain env ``KSDg.crossing ``KSDg.intoZero
+  proofChain env ``KSDg.crossing ``KSDg.intoZ
+  proofChain env ``KSDg.ending ``KSDg.expanded
+  proofChain env ``KSDg.ending ``KSDg.adjoinZero
+  proofChain env ``KSDg.ending ``KSDg.adjoinZ
+  proofChain env ``KSDg.ending ``KSDg.backZero
+  proofChain env ``KSDg.ending ``KSDg.backZ
+  proofChain env ``KSDg.actualStart ``KSDg.beginning
+  proofChain env ``KSDg.actualStart ``KSCell.start
+  proofChain env ``KSDg.actualMiddle ``KSDg.crossing
+  proofChain env ``KSDg.actualMiddle ``KSCell.between
+  proofChain env ``KSDg.actualEnd ``KSDg.ending
+  proofChain env ``KSDg.actualEnd ``KSCell.finish
+  proofChain env ``KSDg.forward ``KSDg.actualStart
+  proofChain env ``KSDg.forward ``KSDg.actualMiddle
+  proofChain env ``KSDg.forward ``KSDg.actualEnd
+  proofChain env ``KSDg.backward ``KSDg.actualStart
+  proofChain env ``KSDg.backward ``KSDg.actualMiddle
+  proofChain env ``KSDg.backward ``KSDg.actualEnd
+  proofChain env ``KSDg.all ``KSCell.all
+  proofChain env ``KSDg.all ``KSDg.forward
+  proofChain env ``KSDg.all ``KSDg.backward
+  proofChain env ``KSDg.all ``KSDg.signedGrade
+  proofChain env ``KSDg.all ``KSUnary.leibniz
+  proofChain env ``KSDg.all ``KSOperator.initialFormula
+  proofChain env ``KSDg.all ``KSOperator.finalFormula
+  proofChain env ``KSDg.all ``KSOperator.middleFormula
+  proofChain env ``KSDg.all ``KSCob.congruent
+  proofChain env ``KSDg.all ``NineTable.strictFromMinors

@@ -1,0 +1,92 @@
+import KSFullReceiptAll
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(["KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => name.toString.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSReceipt.centers ``KSPlane.Lift.eval
+  proofChain env ``KSReceipt.centers ``KSPlane.Lift.actualIff
+  proofChain env ``KSReceipt.entering ``KSReceipt.centers
+  proofChain env ``KSReceipt.entering ``KSReframe.first
+  proofChain env ``KSReceipt.entering ``KSSingle.Twelve.every
+  proofChain env ``KSReceipt.leaving ``KSReceipt.centers
+  proofChain env ``KSReceipt.leaving ``KSReframe.final
+  proofChain env ``KSReceipt.leaving ``KSSingle.Twelve.every
+  proofChain env ``KSReceipt.passing ``KSReceipt.centers
+  proofChain env ``KSReceipt.passing ``KSReframe.mixed
+  proofChain env ``KSReceipt.passing ``KSSingle.Twelve.every
+  proofChain env ``KSReceipt.compared ``KSReceipt.entering
+  proofChain env ``KSReceipt.compared ``KSReceipt.leaving
+  proofChain env ``KSReceipt.compared ``KSReceipt.passing
+  proofChain env ``KSReceipt.compared ``KSReframe.restricted
+  proofChain env ``KSReceipt.compared ``KSReframe.physical
+  proofChain env ``KSReceipt.anywhere ``KSPlane.anywhere
+  proofChain env ``KSReceipt.anywhere ``KSReceipt.compared
+  proofChain env ``KSReceipt.synchronize ``KSReceipt.anywhere
+  proofChain env ``KSReceipt.synchronize ``KSAmbient.acts
+  proofChain env ``KSReceipt.incidence ``KSReceipt.synchronize
+  proofChain env ``KSReceipt.incidence ``KSAmbient.along
+  proofChain env ``KSReceipt.cut ``KSReceipt.synchronize
+  proofChain env ``KSReceipt.cut ``KSAmbient.negative
+  proofChain env ``KSReceipt.complete ``KSReceipt.independent
+  proofChain env ``KSReceipt.complete ``KSSingle.twoSides
+  proofChain env ``KSReceipt.complete ``KSSingle.existsTwelve
+  proofChain env ``KSReceipt.complete ``KSSingle.available
+  proofChain env ``KSReceipt.complete ``KSSingle.enterAt
+  proofChain env ``KSReceipt.complete ``KSSingle.leaveAt
+  proofChain env ``KSReceipt.complete ``KSSingle.measuredMove
+  proofChain env ``KSReceipt.complete ``KSSingle.transferAction
+  proofChain env ``KSReceipt.complete ``KSSingle.select
+  proofChain env ``KSReceipt.complete ``KSSingle.Twelve.every
+  proofChain env ``KSReceipt.complete ``KSSingle.Twelve.middle
+  proofChain env ``KSReceipt.complete ``KSReceipt.compared
+  proofChain env ``KSReceipt.complete ``KSReceipt.passing
+  proofChain env ``KSReceipt.complete ``KSReceipt.leaving
+  proofChain env ``KSReceipt.complete ``KSReceipt.entering
+  proofChain env ``KSReceipt.complete ``KSReceipt.centers
+  proofChain env ``KSReceipt.complete ``KSReceipt.synchronize
+  proofChain env ``KSReceipt.complete ``KSReceipt.cut
+  proofChain env ``KSReceipt.complete ``KSReceipt.incidence
+  proofChain env ``KSReceipt.complete ``KSReceipt.anywhere
+  proofChain env ``KSReceipt.complete ``KSUnary.ProductRule.actual
+  proofChain env ``KSReceipt.complete ``KSUnary.ProductRule.closed
+  proofChain env ``KSReceipt.complete ``KSUnary.Cochain.cycle
+  proofChain env ``KSReceipt.complete ``KSUnary.pairCycle
+  proofChain env ``KSReceipt.complete ``KSUnary.reversedCycle
+  proofChain env ``KSReceipt.complete ``KSUnary.leibniz
+  proofChain env ``KSReceipt.complete ``KSUnary.inverted
+  proofChain env ``KSReceipt.complete ``KSUnary.wordErase
+  proofChain env ``KSReceipt.complete ``KSUnary.Pair.solve
+  proofChain env ``KSReceipt.complete ``KSUnary.sectionIdeal
+  proofChain env ``KSReceipt.complete ``KSUnary.Coupling.closed
+  proofChain env ``KSReceipt.complete ``KSPlane.allEight
+  proofChain env ``KSReceipt.complete ``KSPlane.compare
+  proofChain env ``KSReceipt.complete ``KSDeck.cover
+  proofChain env ``KSReceipt.complete ``KSDeck.division
+  proofChain env ``KSReceipt.complete ``KSReframe.comparison
+  proofChain env ``KSReceipt.complete ``KSAmbient.Step.tensor
+  proofChain env ``KSReceipt.complete ``KSTag.negative
+  proofChain env ``KSReceipt.complete ``NineTable.strictFromMinors

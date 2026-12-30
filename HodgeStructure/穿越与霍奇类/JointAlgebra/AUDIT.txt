@@ -1,0 +1,14 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+Contract 78c70fd2cf53a6b7abb98e99081d2e7ece520ee74d65c845091ef12bd477d1c7
+'Signed.contract' does not depend on any axioms
+'Signed.agree' does not depend on any axioms
+'Signed.fromUnits' does not depend on any axioms
+Union 0ebfb4decc1b93fe4be4ae6fd0b29a4aed6cbf02222c5ffe34994bfa881859bf
+'Signed.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 6 declarations
+leanchecker --fresh JointAlgebraCheck
+replaying JointAlgebraCheck with --fresh
+Kernel replay PASS
