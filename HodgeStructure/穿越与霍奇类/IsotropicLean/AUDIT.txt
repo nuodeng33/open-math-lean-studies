@@ -1,0 +1,54 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+IsoInsert de20b6bb277edf69796de247f7758dd433d9a05050379a3ea65d9d3108fdcaf4
+IsoBox 8cae2ee8e9f3ce2179a189e3619176f604407b71685bca9d36ab060bc0950378
+IsoCases 9bab08ae32a8d0f9a7e41df34ab7c94f57002b173829873c85642f06e1bbabce
+IsoAudit 18a24ad43ca542f8a644136fd5f28706497a912b273ec4be2d3a437b3df29b6a
+'IsoInsert.Plane' does not depend on any axioms
+'IsoInsert.Bigger' does not depend on any axioms
+'IsoInsert.quad' does not depend on any axioms
+'IsoInsert.polar' does not depend on any axioms
+'IsoInsert.Dual' does not depend on any axioms
+'IsoInsert.extend' depends on axioms: [propext]
+'IsoInsert.probe' depends on axioms: [propext]
+'IsoInsert.preserved' depends on axioms: [propext]
+'IsoInsert.each' depends on axioms: [propext]
+'IsoInsert.extended_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsoInsert.sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsoInsert.Box' does not depend on any axioms
+'IsoInsert.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsoInsert.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsoInsert.unit' does not depend on any axioms
+'IsoInsert.cross_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsoInsert.zero_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsoInsert.cross_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsoInsert.unit_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsoInsert.unit_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsoInsert.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsoInsert.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsoInsert.Examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsoInsert.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsoInsert.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsoInsert.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 26 declarations
+Clean build PASS (local files)
+Inspector 6cbf8ff1a23de9f608d10e1cbdd8117037f3f407867a48551788181bdf5d2617
+IsoInsert.all_lengths -> IsoInsert.many -> IsoInsert.preserved
+IsoInsert.all_lengths -> IsoInsert.many -> IsoInsert.each
+IsoInsert.all_lengths -> IsoInsert.many -> IsoInsert.sum_zero -> IsoInsert.extended_sum
+IsoInsert.all_lengths -> IsoInsert.many -> IsoInsert.sum_zero
+IsoInsert.all_lengths -> IsoInsert.two -> IsoInsert.cross_zero
+IsoInsert.all_lengths -> IsoInsert.two -> IsoInsert.zero_cross
+IsoInsert.all_lengths -> IsoInsert.many -> IsoInsert.cross_scalar
+IsoInsert.all_lengths -> IsoInsert.two -> IsoInsert.unit_iso
+IsoInsert.all_lengths -> IsoInsert.two -> IsoInsert.unit_pair
+IsoInsert.all_lengths -> IsoInsert.many -> IsoInsert.chosen
+IsoInsert.all_lengths -> IsoInsert.many
+IsoInsert.all_lengths -> IsoInsert.reindex
+IsoInsert.all_lengths -> IsoInsert.two
+Proof term paths PASS: 13
+Local module replay PASS 4
+leanchecker --fresh IsoAudit
+replaying IsoAudit with --fresh
+Kernel replay PASS

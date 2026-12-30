@@ -1,0 +1,486 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+NineEdges d34393a9edf00b7b0441aabb6ed469252abf9e8fc8640b92635ec0acd2f04423
+NineCuts a8e14364185815314ba89f0879fa162c182e4811358b0fc73ddb2170fbf87566
+NineData 95904f93c5c9cb7be42b006ecd7a2e8c87e1bb0f654e0b2eb3841d3b880a38e3
+NineMinor 63f7a0b57eb752cbb886ee38d2300e44d8ecdbf379d89d0f4607b18ae0cfb100
+NineCompute 667f89cd9cbacae975d683bb80ae03ddad5a9833e5a223ddf45bfdf56838b90e
+NineLift 36bda102c3db47e333f015f506cd32a781838164692c6b5ba0231838ebab295c
+NineProbe 6a4c2ae0f72582ae6d6e6202fe13451570aba217fbac1ab2663c356761369c7a
+NineSpin 82cfda8e47bcaafeac7b3532aaecec3330930fe76f60f55ba2bcd5aaf823b773
+NineMark 580bbd49ed471b047f18a2e4e1680704f2864d15c459c4621fc07a71dc6dfaf2
+KSFullRows e58b4d004ebda185ffb5e9afc68a6679ff3c663e99ce483a285b1b4528f67a13
+KSFullGauss d7ab54d4616084b5f44ca6edb6432d78a42a6233c3c6f5bbc7c9889765e68aee
+KSFullM0 7594bfe00e7f6c9d785ce075eac961a362eb839be095458dc4ef8be95cba325d
+KSFullM1 bc8279d1c66037f546f5426c560f60f16596a33dd2a74b96dc7160e3474bc853
+KSFullM2 dd37a985d866d3211f1a94e2279ed08c03f5f269d91adbf673b6edb2526172e4
+KSFullM3 1d73465c68a108ca1e75269933fb3e943a54b839865b6f231f87f8d5bf0599f9
+KSFullY0 77a5058d4ce0516e994285df5fd478e0f718916c7e4f792eccb15d5882a4f332
+KSFullY1 46458f9c4e431f9c2a62ad83d2c27a6bc7135d7ca242dd2f0d111030f03c0b64
+KSFullY2 16cd206812fc1ddc4f624f3feece06d880a2fc7ea1409c461f326f8093bda79c
+KSFullY3 48df9e387a437743e5bfcbb66da91d84a06c6b6f2cebb5355a17b1c32304c132
+KSFullX0 68a3a1bcfd3d8f39a7ba02e7e52331aa80abbb37ed683cb77f5b1526673170a4
+KSFullX1 95c3ae314cbedae52e96a70d23d8afe5032868fb427ab37f773997b88788f0c8
+KSFullX2 78b1a93e4064a54a16ba1a3de0564f3b35b6a15c28e77058ffa76647bc3a3a6b
+KSFullX3 a0af24050b7a9e82d8c639966c798815699e84d48c66da1ff9bc8b75bbce8a56
+KSFullMoment 29531472e65a5d0bb6e977ff62d110226730576626b62eaed5dc37cfd669583c
+KSFullPolar bfd4c10793b1601573114ed0669e7973a18a8887ff414c846ff9894aec7f6d28
+KSFullSix 6de6bb3f30c95ca81dea87f35e3160580c4b6c8425a957193ca4a4c93ba416c9
+KSFullCross 2d9f20a5d2f975e009fc838b2cec004c2309215b6438cecf6c7c4853ed6b006d
+KSFullInf a56bad744713ac3cf58e88af30cb617d0b5a7a82b8bf7a04e97fe9a50b9f1d76
+KSFullSigned ed314466c3fd6f1721a94db1a08c3446a5adfabbdb8fc3408da0f898b58ba8d2
+KSFullColumns fc54484c0ae82b27c13776671ee3732aaf2fb57194b24507d84d1e9d3100006b
+KSFullClosure 7de0efc9738db82b30bc0ca5713a90f99db12b7dd938ad800d7d8ae27c48cca2
+KSFullSpin 62201b9b17983a8639699698e3f7d5ed9a839b55f6d429c3fedfb368093b87a1
+KSFullBorder 10c37f49d1dbe1d7aa4217354874e22449fd26fdf1dc5caa73fa7222f362389f
+KSFullMinor 12dbe6fef15af867f8756222d18bfbacbdf218a6178ae712d83f086119b87c36
+KSFullSlot 5f525924aa7d6078597623c3c46829d44d4a0c2db8b6e013466fc88995633287
+KSFullSlots 0312cfe22a2e95ae4abf03092a5db99270ef2eed94cb5e73f88fe9ea68d89e0a
+KSFullOdd 23332221cbbfa94ac2885ee2517c104bf728a2c8fa4315ea3106c72be86ea889
+KSFullRead 11c07588faeb8414c78a6081b7173abfd76e271cb2e61596cf816303c3f1ac04
+KSFullTransform 57e7c118688446a3dd05778f7a7a27a24968c3e9ed468cce4b04eab3170ff1e2
+KSFullFilter ea38474466cf68c381a71daa503109544c8d2425c98af8c99cfcdab7af3ea0b4
+KSFullSeparation 503444a549cffa868527aea39e00ab6bbbe5085e2d5cf74dee00a9a33685ac50
+KSFullSystems 7a382ad8b9d87a1421ffe289a12ec7cba5d32f87024bbab7c9d0ffe5c2305ecb
+KSFullBand 89f9c6fbe159269277359b30212114b9d3d73e763f3d3e1bc40b04564320a7be
+KSFullObservable d5ad3910bf7cc7b9c6b9c5533810f1959308900eb207aece09e9201c987fc41f
+KSFullAxes 2e604e56199adeb09b0cd101afc756f334e4ab6c7429cf9bedbff95358ccfa42
+KSFullRational 4f262884997e89c181dc37068224ffde431286d28b0737b4c21559fb58918e9e
+KSFullDecode 507f631aa5dd3e28ee83780ae0cf6524a024b4e1e1e7c94795a12022f643c4b0
+KSFullFrame 1ce6fc678768d113379867ef7be6e8c406eac65342128577c65d650766284f7e
+KSFullSplit 7bf07d913375298b1910cf22bc9515a78eb640e4426bc57d63d3c1e6b49a737f
+KSFullAxisSpin aecbadbb62cf75a6485cfeb13f7fcad5f54ffb856ec97aab09e3a31fc32159c8
+KSFullCoreSpin 431d56e7932945d599d1e0466669b206f67b49cdf028a0ac5c498c17622cba89
+KSFullTyped 4705cddd289224220a629e35f986efcefa736e5358ed5d6ec2a79ab04fc95fe2
+KSFullHodge b06a339d3fe47ec1ac533f413a1e104462ced51c3e578bf033e8fca80e3a0126
+KSFullExtension 23863cc8b6c1616977114128c0dbd4774f6ffa4cb92cc1fa2b97e36ee8c7cfcc
+KSFullPeriodV 9cfd6789e0ed060c455c7a774a7969cc202647c2326cab5941154469b3f45b31
+KSFullReflection dc3e4af04fe3e0de6a492af6e8d32bf240acc0fd74a45226d5ad586c02ae73c7
+KSFullOrbit f638e03e107d778a2002cc1d2555eabea1687d122d06b9bad0999999ad6a5cbd
+KSFullDense 937909b35dffdc1e0f5ba9c43349a0a02223be7a67329c51e1fba44d2282291e
+KSFullCovariant a6b8d8be5a2568161d93ba69468789864233a9ba4e2b824cf7ec5a663055d20c
+KSFullConformal 64f1f9910a5e548d6cc3f70c02b570f1dc91abd3817ce20f8c7c8d56d727d418
+KSFullRationalMove b7098937eb175393b4d89ff13e404e8756e9f6f5f8596311e8529beaa3f07f2e
+KSFullReach e92d9fc9d354a44ee2ea6b5fd02af5ecca6294d9570f5ebc9c0b8cc049b35b00
+KSFullThreePlane f5e69a9f5c120f00f731638134512564393f065717b54c62722c6b03c26cbbf8
+KSFullNormals 743361149e2a7c95019767866ff04660657780989162b90fee9f6f735ffe71ca
+KSFullOriented 162b09d1301a190425e8d09e8e27f346e04b2011e10b78d232cfb2d752e4be87
+KSFullTurns 3a1699ffdd9d580949ce6f1c1bcc27eee486de67096615928adb3c77876e14e0
+KSFullAnchor 8b861b3ffeb0367732a7ed12ae79563b6363ec4106d51a0701c29be2468311a8
+KSFullEnergy 2589d6223dad0068ed27e77ad5a6885c5bb7e8c7889805dc8e6a5af9e0851de7
+KSFullDefect 451b7ecf58bc9739c7e9ca2ba9689da21eba6183bd47eb2521831b358c078284
+KSFullCharge 395867c0600552f3e086147f1146b98fac22e1c2c17a777911f598f5aeb910b8
+KSFullMetric 7be2b03a433f3218d03aa9123a07849d255e8013294813d66cb615c08ca93835
+KSFullIntegral 68f5deb144a458f0585c833355dfa4132c4661c1ea87d6d919da62a49a8eb339
+KSFullTransport 445d603812137ede5ca436f14fba4588c697a52927b369c2b3081a8078abff0b
+KSFullCalibrate 98b19fd001d15a79ad45662ee86e8964211f8b3e48f8ab62cf899aaa26bf9294
+KSFullVolume 1e365ae91907643ae65df35f3d08a2413a7658ae9934bbf54a459c8a53504711
+KSFullOrientMetric c36013cc2d926807078da616a246a29641d1b839f767bb78781e678bdb06a120
+KSFullUnit cfb9d93591257a73765681ec5fc6c798fe577e06e823a4392064e6219eb8a7a2
+KSFullPositive 577065776dcd4edc600b710d8beea8bb4c66d22cac8b068b278089502e5d459a
+KSFullMetricOpen bcce6dc221b7dd6341af5f3346177ddf2c3f9fb8ec7ab3144bc4b1827eef181a
+KSFullFredholm a6d65c4777a5bec0662a855dcbdcebc9a4fad69a67898b82532c4f5c19e94955
+KSFullTriangular 8b70c6f23ccd55a75b570f42dec75ff2a29ca662719c7c780973d0aa81232a3b
+KSFullGauge 7fa1dca4e2694557c2c0a915852ede71aaf5ecd5e06f8503d2cbab9fcbd63971
+KSFullStages a4a932240eee3136a4b41abfee6a98dd12e73b4507d830ffacdb7ea0230dce0b
+KSFullTravel ba3abcf1747bf2d37fba4c0b3404c8e39159e3868f23a80f633d7a52508c24b3
+KSFullOpen f083858c787c84dda357759b1ef5f29e6b4979cbf3dd605b1b932e505b3f82d9
+KSFullSandwich e1604d2c12833835161d51dee5e9bd96612e31ccbf061d614d92290ef08a733e
+KSFullPolarized c1834fbea34f0d8ae1d103cca3d46ca53199a958ed0a1120279f4e05a15fd006
+KSFullPullPolar 3b041ea333556d2249a1d05fa9f9a43cf727afed9343bbeac565a1f2041e7dbe
+KSFullMarked c1411464d4d2fbaf46b95c8d58c5b05264b1d2c5c527fce256e94cdeced51e7c
+KSFullPower 85b99899946d211fddcdf66aafb2ea562ad56c56fb2273ce73bc9b8102823328
+KSFullDenom 733567668170c4622e6dfedc49afd90f775f402f994e7e821e0aceaaafd397d0
+KSFullAdditive e65935ada8384be0b25f729cb3b7b39deaf62e7c1978a83699100383f0488299
+KSFullComplex 34b99250dc401ec8049313fa30ceef6d79449c609df7dfd70db2a52bc52c90cd
+KSFullLattice a5861b3c7e4d0a3037ddb79b235a73ca641f3e1ea09cd4cf5ea5a71673740fc5
+KSFullCharts b6d23022ccdf24b30552511283918a0bc4bf73690bf57821664decb9a0162174
+KSFullLie 7dc2c9554a71a19641ee3ccf835b2d391d75ca9fcd218232cc77167ffff63bb1
+KSFullMorph 14bcf49897655e08f2f67fd18706f96c57f725f4b5a4e41378d71d47804a219b
+KSFullIsogeny 404719f86b8cc3ccbce554eae1691eac8f224d04167fb137a5933eda45cdce0a
+KSFullRiemann 74a494dd535a25f9fe2ce653c8b7ce15d5e5b6657bd3e9103cfde13ccff61629
+KSFullThetaSquare d041451febb9004fb4245fee7df77164a9f6f539c9271f5278af9dec0d68b84f
+KSFullThetaObstruction 7fce60546bef88c1f346d77b649566f80a009c16e70f2fe00df462a806602770
+KSFullThetaSeed 698508492ab9ab8bd2c2dc81507bba723c83b36feeb90cd13daf1e44ef1f369e
+KSFullThetaPeriod be239e59dcc3bb056e44542407b43eba23e448b68b1492cb732056464f6f47ec
+KSFullThetaDeck eca8125a9a6cddc1ab21c960bf6b6b90b5d76152ccd3f13f88c4469b3fb4d006
+KSFullThetaTrace 83c1a7b3151bad23fdb09562fd12c71f92e9a3cf9f80875c63e6eefc427843e0
+KSFullThetaSimple 484095631f3091bd7a6e0a73ad3c52359ebe41842e9aaf4aec3a74797a3a3638
+KSFullThetaHom e423dd3a0afe6044ef6523c9f711e58190cc95259aa73b105011e0bb4703b0c9
+KSFullThetaIndex 1be1342c4d7ad6e875668afe72f9c0d42f80dfe727b69aec0b3c1e3baaceee12
+KSFullThetaCoordinates a6e8ea89b3aead765170543911cb0444d374c763419856093f493c7539c0ecb1
+KSFullThetaLink 6b95aaf662890009cbad3d3c681e7cb284d8962688165ec65a2dfd0f9aa92f63
+KSFullThetaAtlas ff75a2c6a0a88dad9fa4012db471a7e66ea54d48b2f79d189e31d37e03d7363c
+KSFullThetaBundle eb0a87f04bc5eee2dd4a5c5761ac50170f41f5c64a2a8a59fbdb961099f1620a
+KSFullThetaLift 7e8e35e12bcf20cc350da370ea37d55c46acf0a1b503c0836b90fcbf037c2c1b
+KSFullThetaGaussian 9fab2ba4cb878856b4f9a1e7884597dced582c8211057a1750bc0a155b90a91c
+KSFullThetaDouble 7e379c40efb7ffdf72f8454600e8cfdcddf6b4e0f722ece5c3de0bc864037769
+KSFullThetaTwist 13e86997640e31570ab85bb564229a76ca752dc0856b6346d50956f31cb5ca5a
+KSFullThetaTwistedBundle 8922e82e57a884fc265b7c3d6306781b7c9aec28bc23bc6f47d2535695a7ad62
+KSFullThetaDivisor eddfc59b2c27b083477fb3c63fb40bb13d572fe6287741a49eda51ba69328e08
+KSFullThetaIsogeny 020ce06627eb28867d35bacf10a32df5876c6d9a18c58fe50d5d99a6639bbcb0
+KSFullThetaDegree 4572ae24668abe8fbfc6b69c09fbc311cec464801c23a0633f7ffda5b71c9b33
+KSFullThetaMirror a94ace96bbb130d91730fe781b7c28f8719fe240f6cf2a98e45283cd469beb03
+KSFullThetaReverse b4abdcb48395b709bd7bff5487a43b642b7cbdbcfdd58f44cb8fd9de7bbcd9bf
+KSFullThetaOffset 9dd0e5defd15dc26ed575fe69d1c9cbf503c1787793a9ccb6351bf25df36f127
+KSFullThetaAction 92afe731febf0b726f975a4e691193f7cd491e2539e3b648d08f618c4795977f
+KSFullThetaChartHom e801e35e0010e2a18c92c78392f2899bfbb8e5e47d2478e0ea64c52734721832
+KSFullThetaSection 85cc94b6b6b69ba84e744898836efa8373e9d5642914f4021289550003a85133
+KSFullThetaEnd 19bfd1618963a0c90fbdf7deda4e30a91cb4c9d10dcd13562ca8a8b1a76953f1
+KSFullThetaAll 31f98d55e76a93aef5fd744680aee97c221ec81cf70cc60516bd1dec23af7347
+KSFullThetaAudit 98a8b1d6f4c7309bf535b1e0e0cf7aa1d18e4a204b78c462e1c94de6c88746bc
+'KSSeed.thetaPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.thetaShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.thetaEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.thetaEntire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.phiUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.phiPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.inversePhi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.meanTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.thetaMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.periodicShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.noSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.reversesU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.reversesV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.noRightInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.phaseZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.phaseOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.phaseAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.phasePeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.shiftGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.ladderNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.ladderZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.ladderOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.ladderAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.ladderPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.displace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.thetaReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.stepPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.stepZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.stepInvertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.phaseAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.ladderAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.solutionBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.solutionShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.solutionDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.phiNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.solutionPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.cycleSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.noSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.noLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.compactSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.vanishingTheta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.shiftNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.negativeKills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.stepU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.stepV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.stepReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.Hom.lowerLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.Hom.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.Hom.upperEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.Hom.equalDiagonals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.Hom.upperRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.Hom.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.finiteSubgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.simpleOnFiniteCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.noFiniteSplitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.leftSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.coordinatesHome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.coordinatesRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.coordinatesLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.integerCoords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.integerRecover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.quotientKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.displacementInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.projects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.locallyConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.chartAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.chartwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.opEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.stepAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.pullZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.pullPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.transitionAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.reflexive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.mulDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.diagUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.factorAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.quotientTransition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.trivialBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.shiftBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.noSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.actVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.actProduct' depends on axioms: [propext, Quot.sound]
+'KSSeed.twiceMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.phaseDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.determinantLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.detPull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.detOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.twistZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.twistLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.firstLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.lastLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.twistSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.twistNoSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.twistAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.twistedAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.finalVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.finalRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.finalExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.firstIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.liftDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.liftPolar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.secondIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.kValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.actualIsogeny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.quotientReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.lambdaOnCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.linearLambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.lambdaNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.lambdaLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.lambdaRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.lambdaSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.codeDecode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.sameIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.allIndices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.thirtyTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.phaseEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.ladderReflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.reverseFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.reverseStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.indexAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.pullAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.reverseAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.reverseTwice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.reversePull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.reverseTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.projectDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.projectAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.analyticQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.canonicalLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.offsetVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.atLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.offsetAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.overlapNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.chartNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.offsetNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.flipShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.Action.atCanonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.Action.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.Action.localFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.opMult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.Presents.chartMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.Presents.framedAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.analyticEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.liftEntire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.globalSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.opSurj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.scalarSections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.simpleBundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.simpleFinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.noProjector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.rankTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.holo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.finalBundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.LatticeMap.finalHolo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.analyticEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeed.SimpleBundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 190 declarations
+Clean build PASS (local files)
+Inspector 5efbda7d4e13857c733d29462fa3c4c152b5d62e019dad95b5ab72020b6f366e
+KSSeed.thetaMean -> KSSeed.meanTerm
+KSSeed.forbidden -> KSSeed.periodicShift
+KSSeed.forbidden -> KSSeed.thetaMean
+KSSeed.noRightInverse -> KSSeed.noSplit
+KSSeed.noRightInverse -> KSSeed.noSplit -> KSSeed.nonzero
+KSSeed.noRightInverse -> KSSeed.noSplit -> KSSeed.forbidden
+KSSeed.noRightInverse -> KSSeed.noSplit -> KSSeed.thetaShift
+KSSeed.reversesU -> KSSeed.thetaShift
+KSSeed.reversesU -> KSSeed.inversePhi
+KSSeed.reversesV -> KSSeed.thetaEven
+KSSeed.reversesV -> KSSeed.inversePhi
+KSSeed.stepPlus -> KSSeed.phaseAdd
+KSSeed.stepPlus -> KSSeed.phasePeriod
+KSSeed.stepPlus -> KSSeed.ladderPeriod
+KSSeed.stepPlus -> KSSeed.ladderAdd
+KSSeed.stepPlus -> KSSeed.thetaReal
+KSSeed.stepPlus -> KSSeed.shiftGeneral
+KSSeed.reverseStep -> KSSeed.reverseFactor
+KSSeed.reverseStep -> KSSeed.ladderReflection
+KSSeed.reverseStep -> KSSeed.thetaEven
+KSSeed.reverseStep -> KSSeed.reverseFactor -> KSSeed.phaseEven
+KSSeed.reverseStep -> KSSeed.shiftGeneral
+KSSeed.noLarge -> KSSeed.cycleSum
+KSSeed.noLarge -> KSSeed.solutionBase
+KSSeed.noLarge -> KSSeed.solutionPeriod
+KSSeed.noLarge -> KSSeed.solutionShift
+KSSeed.noLarge -> KSSeed.solutionDiff
+KSSeed.noLarge -> KSSeed.noSingle
+KSSeed.noLarge -> KSSeed.noSingle -> KSSeed.forbidden
+KSSeed.noLarge -> KSSeed.noSingle -> KSSeed.forbidden -> KSSeed.thetaMean -> KSSeed.meanTerm
+KSSeed.negativeKills -> KSSeed.constant
+KSSeed.negativeKills -> KSSeed.constant -> KSSeed.compactSquare
+KSSeed.negativeKills -> KSSeed.constant -> KSSeed.reduce
+KSSeed.negativeKills -> KSSeed.nonzero
+KSSeed.negativeKills -> KSSeed.thetaEntire
+KSSeed.negativeKills -> KSSeed.vanishingTheta
+KSSeed.negativeKills -> KSSeed.shiftNat
+KSSeed.Hom.scalar -> KSSeed.Hom.lowerLeft
+KSSeed.Hom.scalar -> KSSeed.Hom.upperRight
+KSSeed.Hom.scalar -> KSSeed.Hom.diagonal
+KSSeed.Hom.scalar -> KSSeed.Hom.equalDiagonals
+KSSeed.Hom.scalar -> KSSeed.Hom.upperRight -> KSSeed.Hom.upperEq
+KSSeed.Hom.scalar -> KSSeed.Hom.upperRight -> KSSeed.negativeKills
+KSSeed.Hom.scalar -> KSSeed.Hom.equalDiagonals -> KSSeed.noLarge
+KSSeed.simpleOnFiniteCover -> KSSeed.finiteSubgroup
+KSSeed.simpleOnFiniteCover -> KSSeed.restrict
+KSSeed.simpleOnFiniteCover -> KSSeed.Hom.scalar
+KSSeed.simpleOnFiniteCover -> KSSeed.restrict -> KSSeed.stepReal
+KSSeed.simpleOnFiniteCover -> KSSeed.restrict -> KSSeed.stepU
+KSSeed.simpleOnFiniteCover -> KSSeed.restrict -> KSSeed.stepV
+KSSeed.noFiniteSplitting -> KSSeed.finiteSubgroup
+KSSeed.noFiniteSplitting -> KSSeed.noLarge
+KSSeed.noFiniteSplitting -> KSSeed.stepReal
+KSSeed.noFiniteSplitting -> KSSeed.stepV
+KSSeed.LatticeMap.bundle -> KSSeed.LatticeMap.reflexive
+KSSeed.LatticeMap.bundle -> KSSeed.LatticeMap.bundle._proof_5 -> KSSeed.LatticeMap.transitive
+KSSeed.LatticeMap.bundle -> KSSeed.LatticeMap.bundle._proof_4 -> KSSeed.LatticeMap.transitionAnalytic
+KSSeed.LatticeMap.bundle -> KSSeed.LatticeMap.bundle._proof_5 -> KSSeed.LatticeMap.transitive -> KSSeed.LatticeMap.pullPlus -> KSSeed.stepPlus
+KSSeed.LatticeMap.bundle -> KSSeed.LatticeMap.bundle._proof_4 -> KSSeed.LatticeMap.transitionAnalytic -> KSSeed.chartwise
+KSSeed.LatticeMap.bundle -> KSSeed.LatticeMap.bundle._proof_4 -> KSSeed.LatticeMap.transitionAnalytic -> KSSeed.chartwise -> KSSeed.locallyConstant
+KSSeed.LatticeMap.bundle -> KSSeed.LatticeMap.bundle._proof_4 -> KSSeed.LatticeMap.transitionAnalytic -> KSSeed.chartwise -> KSSeed.chartAnalytic
+KSSeed.LatticeMap.bundle -> KSSeed.LatticeMap.bundle._proof_4 -> KSSeed.LatticeMap.transitionAnalytic -> KSSeed.stepAnalytic
+KSSeed.LatticeMap.holo -> KSSeed.LatticeMap.transitionAnalytic
+KSSeed.LatticeMap.holo -> KSSeed.LatticeMap.transitionAnalytic -> KSSeed.stepAnalytic
+KSSeed.LatticeMap.holo -> KSSeed.LatticeMap.transitionAnalytic -> KSSeed.chartwise -> KSSeed.locallyConstant
+KSSeed.LatticeMap.finalBundle -> KSSeed.LatticeMap.finalBundle._proof_3 -> KSSeed.LatticeMap.twistZero
+KSSeed.LatticeMap.finalBundle -> KSSeed.LatticeMap.finalBundle._proof_5 -> KSSeed.LatticeMap.twistedAnalytic
+KSSeed.LatticeMap.finalBundle -> KSSeed.LatticeMap.finalBundle._proof_6 -> KSSeed.LatticeMap.twistLaw
+KSSeed.LatticeMap.finalBundle -> KSSeed.LatticeMap.finalBundle._proof_6 -> KSSeed.composition
+KSSeed.LatticeMap.finalBundle -> KSSeed.LatticeMap.finalBundle._proof_6 -> KSSeed.trans
+KSSeed.LatticeMap.finalHolo -> KSSeed.LatticeMap.twistedAnalytic
+KSSeed.LatticeMap.finalHolo -> KSSeed.LatticeMap.twistedAnalytic -> KSSeed.LatticeMap.twistAnalytic
+KSSeed.LatticeMap.twistLaw -> KSSeed.LatticeMap.cocycle
+KSSeed.LatticeMap.twistLaw -> KSSeed.LatticeMap.pullPlus
+KSSeed.LatticeMap.twistLaw -> KSSeed.LatticeMap.pullPlus -> KSSeed.stepPlus
+KSSeed.LatticeMap.twistSimple -> KSSeed.LatticeMap.simple
+KSSeed.LatticeMap.twistSimple -> KSSeed.LatticeMap.simple -> KSSeed.LatticeMap.shiftBack
+KSSeed.LatticeMap.twistSimple -> KSSeed.LatticeMap.simple -> KSSeed.restrict
+KSSeed.LatticeMap.twistSimple -> KSSeed.LatticeMap.simple -> KSSeed.Hom.scalar
+KSSeed.LatticeMap.twistNoSection -> KSSeed.LatticeMap.noSection
+KSSeed.LatticeMap.twistNoSection -> KSSeed.LatticeMap.noSection -> KSSeed.noLarge
+KSSeed.LatticeMap.twistNoSection -> KSSeed.determinantLine
+KSSeed.LatticeMap.twistNoSection -> KSSeed.determinantLine -> KSSeed.phaseDouble
+KSSeed.LatticeMap.reverseTwist -> KSSeed.LatticeMap.reversePull
+KSSeed.LatticeMap.reverseTwist -> KSSeed.LatticeMap.reversePull -> KSSeed.reverseStep
+KSSeed.LatticeMap.reverseTwist -> KSSeed.reverseFactor
+KSSeed.LatticeMap.finalExtension -> KSSeed.LatticeMap.firstLine
+KSSeed.LatticeMap.finalExtension -> KSSeed.LatticeMap.lastLine
+KSSeed.LatticeMap.finalExtension -> KSSeed.LatticeMap.lastLine -> KSSeed.LatticeMap.mulDiag
+KSSeed.LatticeMap.finalExtension -> KSSeed.LatticeMap.firstLine -> KSSeed.LatticeMap.fixes
+KSSeed.LatticeMap.finalExtension -> KSSeed.LatticeMap.lastLine -> KSSeed.determinantLine
+KSSeed.actualIsogeny -> KSTorus.isogeny
+KSSeed.actualIsogeny -> KSSeed.inverse
+KSSeed.actualIsogeny -> KSSeed.commutes
+KSSeed.lambdaOnCover -> KSSeed.actualIsogeny
+KSSeed.lambdaOnCover -> KSSeed.quotientReal
+KSSeed.lambdaOnCover -> KSSeed.coordinatesHome
+KSSeed.thirtyTwo -> KSSeed.labels
+KSSeed.thirtyTwo -> KSSeed.labels -> KSSeed.labels._proof_1 -> KSSeed.allIndices
+KSSeed.thirtyTwo -> KSSeed.labels -> KSSeed.labels._proof_1 -> KSSeed.sameIndex
+KSSeed.thirtyTwo -> KSSeed.labels -> KSSeed.labels._proof_1 -> KSSeed.codeDecode
+KSSeed.thirtyTwo -> KSSeed.labels -> KSSeed.labels._proof_1 -> KSSeed.sameIndex -> KSSeed.congruent
+KSSeed.thirtyTwo -> KSSeed.labels -> KSSeed.labels._proof_1 -> KSSeed.sameIndex -> KSSeed.quotientKernel
+KSSeed.thirtyTwo -> KSSeed.labels -> KSSeed.labels._proof_1 -> KSSeed.allIndices -> KSSeed.lambdaOnCover
+KSSeed.pullAct -> KSSeed.indexAct
+KSSeed.pullAct -> KSSeed.acts
+KSSeed.pullAct -> KSSeed.indexAct -> KSSeed.linearLambda
+KSSeed.pullAct -> KSSeed.indexAct -> KSSeed.displacementInjective
+KSSeed.globalSimple -> KSSeed.liftEntire
+KSSeed.globalSimple -> KSSeed.liftEntire -> KSSeed.analyticEntry
+KSSeed.globalSimple -> KSSeed.Action.atCanonical
+KSSeed.globalSimple -> KSSeed.liftEntire -> KSSeed.Action.localFormula
+KSSeed.globalSimple -> KSSeed.Action.natural
+KSSeed.globalSimple -> KSSeed.liftEntire -> KSSeed.Presents.framedAnalytic -> KSSeed.Presents.chartMatrix
+KSSeed.globalSimple -> KSSeed.liftEntire -> KSSeed.Presents.framedAnalytic
+KSSeed.globalSimple -> KSSeed.liftEntire -> KSSeed.Action.localFormula -> KSSeed.offsetNear
+KSSeed.globalSimple -> KSSeed.liftEntire -> KSSeed.Action.localFormula -> KSSeed.chartNear
+KSSeed.globalSimple -> KSSeed.Action.natural -> KSSeed.offsetAdd
+KSSeed.scalarSections -> KSSeed.globalSimple
+KSSeed.scalarSections -> KSSeed.opSurj
+KSSeed.scalarSections -> KSSeed.globalSimple -> KSSeed.liftEntire -> KSSeed.analyticQuotient
+KSSeed.seeds -> KSSeed.LatticeMap.vector
+KSSeed.seeds -> KSSeed.LatticeMap.finalVector
+KSSeed.seeds -> KSSeed.LatticeMap.simple
+KSSeed.seeds -> KSSeed.LatticeMap.twistSimple
+KSSeed.seeds -> KSSeed.LatticeMap.finalExtension
+KSSeed.seeds -> KSSeed.LatticeMap.noSection
+KSSeed.seeds -> KSSeed.LatticeMap.twistNoSection
+KSSeed.seeds -> KSSeed.LatticeMap.detOne
+KSSeed.seeds -> KSSeed.firstIntersection
+KSSeed.seeds -> KSSeed.secondIntersection
+KSSeed.rankTwo -> KSSeed.seeds
+KSSeed.rankTwo -> KSSeed.thirtyTwo
+KSSeed.rankTwo -> KSSeed.actualIsogeny
+KSSeed.rankTwo -> KSSeed.pullAct
+KSSeed.rankTwo -> KSSeed.LatticeMap.reversePull
+KSSeed.rankTwo -> KSSeed.LatticeMap.reverseTwice
+KSSeed.rankTwo -> KSSeed.LatticeMap.reverseTwist
+KSSeed.rankTwo -> KSSeed.LatticeMap.simpleFinal
+KSSeed.rankTwo -> KSSeed.LatticeMap.simpleBundle
+KSSeed.rankTwo -> KSSeed.LatticeMap.simpleBundle -> KSSeed.scalarSections
+KSSeed.rankTwo -> KSSeed.LatticeMap.simpleBundle -> KSSeed.scalarSections -> KSSeed.globalSimple -> KSSeed.liftEntire
+KSSeed.rankTwo -> KSSeed.seeds -> KSSeed.LatticeMap.noSection -> KSSeed.nonzero -> KSSeed.thetaMean -> KSSeed.meanTerm
+KSSeed.rankTwo -> KSSeed.seeds -> KSSeed.LatticeMap.simple -> KSSeed.Hom.scalar -> KSSeed.Hom.upperRight -> KSSeed.negativeKills
+KSSeed.rankTwo -> KSSeed.seeds -> KSSeed.LatticeMap.simple -> KSSeed.Hom.scalar -> KSSeed.Hom.diagonal -> KSSeed.constant
+KSSeed.rankTwo -> KSSeed.seeds -> KSSeed.LatticeMap.noSection -> KSSeed.nonzero
+KSSeed.rankTwo -> KSSeed.seeds -> KSSeed.LatticeMap.simple -> KSSeed.Hom.scalar -> KSSeed.Hom.upperRight -> KSSeed.negativeKills -> KSSeed.vanishingTheta
+KSSeed.rankTwo -> KSSeed.LatticeMap.simpleBundle -> KSSeed.LatticeMap.pullPlus -> KSSeed.stepPlus
+KSSeed.rankTwo -> KSSeed.LatticeMap.reversePull -> KSSeed.reverseStep -> KSSeed.ladderReflection
+KSSeed.rankTwo -> KSSeed.seeds -> KSSeed.LatticeMap.noSection -> KSSeed.noLarge -> KSSeed.noSingle -> KSSeed.forbidden
+KSSeed.rankTwo -> KSSeed.seeds -> KSSeed.LatticeMap.noSection -> KSSeed.noLarge
+KSSeed.rankTwo -> KSSeed.seeds -> KSSeed.LatticeMap.detOne -> KSSeed.determinantLine
+KSSeed.rankTwo -> KSSeed.seeds -> KSSeed.firstIntersection
+KSSeed.rankTwo -> KSSeed.seeds -> KSSeed.secondIntersection
+KSSeed.rankTwo -> KSSeed.actualIsogeny -> KSTorus.isogeny
+Proof term paths PASS: 155
+Local import closure PASS: 129 modules
+leanchecker --fresh KSFullThetaAudit
+replaying KSFullThetaAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 5695

@@ -1,0 +1,569 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+NineEdges d34393a9edf00b7b0441aabb6ed469252abf9e8fc8640b92635ec0acd2f04423
+NineCuts a8e14364185815314ba89f0879fa162c182e4811358b0fc73ddb2170fbf87566
+NineData 95904f93c5c9cb7be42b006ecd7a2e8c87e1bb0f654e0b2eb3841d3b880a38e3
+NineMinor 63f7a0b57eb752cbb886ee38d2300e44d8ecdbf379d89d0f4607b18ae0cfb100
+NineCompute 667f89cd9cbacae975d683bb80ae03ddad5a9833e5a223ddf45bfdf56838b90e
+NineLift 36bda102c3db47e333f015f506cd32a781838164692c6b5ba0231838ebab295c
+NineProbe 6a4c2ae0f72582ae6d6e6202fe13451570aba217fbac1ab2663c356761369c7a
+NineSpin 82cfda8e47bcaafeac7b3532aaecec3330930fe76f60f55ba2bcd5aaf823b773
+NineMark 580bbd49ed471b047f18a2e4e1680704f2864d15c459c4621fc07a71dc6dfaf2
+KSFullRows e58b4d004ebda185ffb5e9afc68a6679ff3c663e99ce483a285b1b4528f67a13
+KSFullGauss d7ab54d4616084b5f44ca6edb6432d78a42a6233c3c6f5bbc7c9889765e68aee
+KSFullM0 7594bfe00e7f6c9d785ce075eac961a362eb839be095458dc4ef8be95cba325d
+KSFullM1 bc8279d1c66037f546f5426c560f60f16596a33dd2a74b96dc7160e3474bc853
+KSFullM2 dd37a985d866d3211f1a94e2279ed08c03f5f269d91adbf673b6edb2526172e4
+KSFullM3 1d73465c68a108ca1e75269933fb3e943a54b839865b6f231f87f8d5bf0599f9
+KSFullY0 77a5058d4ce0516e994285df5fd478e0f718916c7e4f792eccb15d5882a4f332
+KSFullY1 46458f9c4e431f9c2a62ad83d2c27a6bc7135d7ca242dd2f0d111030f03c0b64
+KSFullY2 16cd206812fc1ddc4f624f3feece06d880a2fc7ea1409c461f326f8093bda79c
+KSFullY3 48df9e387a437743e5bfcbb66da91d84a06c6b6f2cebb5355a17b1c32304c132
+KSFullX0 68a3a1bcfd3d8f39a7ba02e7e52331aa80abbb37ed683cb77f5b1526673170a4
+KSFullX1 95c3ae314cbedae52e96a70d23d8afe5032868fb427ab37f773997b88788f0c8
+KSFullX2 78b1a93e4064a54a16ba1a3de0564f3b35b6a15c28e77058ffa76647bc3a3a6b
+KSFullX3 a0af24050b7a9e82d8c639966c798815699e84d48c66da1ff9bc8b75bbce8a56
+KSFullMoment 29531472e65a5d0bb6e977ff62d110226730576626b62eaed5dc37cfd669583c
+KSFullPolar bfd4c10793b1601573114ed0669e7973a18a8887ff414c846ff9894aec7f6d28
+KSFullSix 6de6bb3f30c95ca81dea87f35e3160580c4b6c8425a957193ca4a4c93ba416c9
+KSFullCross 2d9f20a5d2f975e009fc838b2cec004c2309215b6438cecf6c7c4853ed6b006d
+KSFullInf a56bad744713ac3cf58e88af30cb617d0b5a7a82b8bf7a04e97fe9a50b9f1d76
+KSFullSigned ed314466c3fd6f1721a94db1a08c3446a5adfabbdb8fc3408da0f898b58ba8d2
+KSFullColumns fc54484c0ae82b27c13776671ee3732aaf2fb57194b24507d84d1e9d3100006b
+KSFullClosure 7de0efc9738db82b30bc0ca5713a90f99db12b7dd938ad800d7d8ae27c48cca2
+KSFullSpin 62201b9b17983a8639699698e3f7d5ed9a839b55f6d429c3fedfb368093b87a1
+KSFullBorder 10c37f49d1dbe1d7aa4217354874e22449fd26fdf1dc5caa73fa7222f362389f
+KSFullMinor 12dbe6fef15af867f8756222d18bfbacbdf218a6178ae712d83f086119b87c36
+KSFullSlot 5f525924aa7d6078597623c3c46829d44d4a0c2db8b6e013466fc88995633287
+KSFullSlots 0312cfe22a2e95ae4abf03092a5db99270ef2eed94cb5e73f88fe9ea68d89e0a
+KSFullOdd 23332221cbbfa94ac2885ee2517c104bf728a2c8fa4315ea3106c72be86ea889
+KSFullRead 11c07588faeb8414c78a6081b7173abfd76e271cb2e61596cf816303c3f1ac04
+KSFullTransform 57e7c118688446a3dd05778f7a7a27a24968c3e9ed468cce4b04eab3170ff1e2
+KSFullFilter ea38474466cf68c381a71daa503109544c8d2425c98af8c99cfcdab7af3ea0b4
+KSFullSeparation 503444a549cffa868527aea39e00ab6bbbe5085e2d5cf74dee00a9a33685ac50
+KSFullSystems 7a382ad8b9d87a1421ffe289a12ec7cba5d32f87024bbab7c9d0ffe5c2305ecb
+KSFullBand 89f9c6fbe159269277359b30212114b9d3d73e763f3d3e1bc40b04564320a7be
+KSFullObservable d5ad3910bf7cc7b9c6b9c5533810f1959308900eb207aece09e9201c987fc41f
+KSFullAxes 2e604e56199adeb09b0cd101afc756f334e4ab6c7429cf9bedbff95358ccfa42
+KSFullRational 4f262884997e89c181dc37068224ffde431286d28b0737b4c21559fb58918e9e
+KSFullDecode 507f631aa5dd3e28ee83780ae0cf6524a024b4e1e1e7c94795a12022f643c4b0
+KSFullFrame 1ce6fc678768d113379867ef7be6e8c406eac65342128577c65d650766284f7e
+KSFullSplit 7bf07d913375298b1910cf22bc9515a78eb640e4426bc57d63d3c1e6b49a737f
+KSFullAxisSpin aecbadbb62cf75a6485cfeb13f7fcad5f54ffb856ec97aab09e3a31fc32159c8
+KSFullCoreSpin 431d56e7932945d599d1e0466669b206f67b49cdf028a0ac5c498c17622cba89
+KSFullTyped 4705cddd289224220a629e35f986efcefa736e5358ed5d6ec2a79ab04fc95fe2
+KSFullHodge b06a339d3fe47ec1ac533f413a1e104462ced51c3e578bf033e8fca80e3a0126
+KSFullExtension 23863cc8b6c1616977114128c0dbd4774f6ffa4cb92cc1fa2b97e36ee8c7cfcc
+KSFullPeriodV 9cfd6789e0ed060c455c7a774a7969cc202647c2326cab5941154469b3f45b31
+KSFullReflection dc3e4af04fe3e0de6a492af6e8d32bf240acc0fd74a45226d5ad586c02ae73c7
+KSFullOrbit f638e03e107d778a2002cc1d2555eabea1687d122d06b9bad0999999ad6a5cbd
+KSFullDense 937909b35dffdc1e0f5ba9c43349a0a02223be7a67329c51e1fba44d2282291e
+KSFullCovariant a6b8d8be5a2568161d93ba69468789864233a9ba4e2b824cf7ec5a663055d20c
+KSFullConformal 64f1f9910a5e548d6cc3f70c02b570f1dc91abd3817ce20f8c7c8d56d727d418
+KSFullRationalMove b7098937eb175393b4d89ff13e404e8756e9f6f5f8596311e8529beaa3f07f2e
+KSFullReach e92d9fc9d354a44ee2ea6b5fd02af5ecca6294d9570f5ebc9c0b8cc049b35b00
+KSFullThreePlane f5e69a9f5c120f00f731638134512564393f065717b54c62722c6b03c26cbbf8
+KSFullNormals 743361149e2a7c95019767866ff04660657780989162b90fee9f6f735ffe71ca
+KSFullOriented 162b09d1301a190425e8d09e8e27f346e04b2011e10b78d232cfb2d752e4be87
+KSFullTurns 3a1699ffdd9d580949ce6f1c1bcc27eee486de67096615928adb3c77876e14e0
+KSFullAnchor 8b861b3ffeb0367732a7ed12ae79563b6363ec4106d51a0701c29be2468311a8
+KSFullEnergy 2589d6223dad0068ed27e77ad5a6885c5bb7e8c7889805dc8e6a5af9e0851de7
+KSFullDefect 451b7ecf58bc9739c7e9ca2ba9689da21eba6183bd47eb2521831b358c078284
+KSFullCharge 395867c0600552f3e086147f1146b98fac22e1c2c17a777911f598f5aeb910b8
+KSFullMetric 7be2b03a433f3218d03aa9123a07849d255e8013294813d66cb615c08ca93835
+KSFullIntegral 68f5deb144a458f0585c833355dfa4132c4661c1ea87d6d919da62a49a8eb339
+KSFullTransport 445d603812137ede5ca436f14fba4588c697a52927b369c2b3081a8078abff0b
+KSFullCalibrate 98b19fd001d15a79ad45662ee86e8964211f8b3e48f8ab62cf899aaa26bf9294
+KSFullVolume 1e365ae91907643ae65df35f3d08a2413a7658ae9934bbf54a459c8a53504711
+KSFullOrientMetric c36013cc2d926807078da616a246a29641d1b839f767bb78781e678bdb06a120
+KSFullUnit cfb9d93591257a73765681ec5fc6c798fe577e06e823a4392064e6219eb8a7a2
+KSFullPositive 577065776dcd4edc600b710d8beea8bb4c66d22cac8b068b278089502e5d459a
+KSFullMetricOpen bcce6dc221b7dd6341af5f3346177ddf2c3f9fb8ec7ab3144bc4b1827eef181a
+KSFullFredholm a6d65c4777a5bec0662a855dcbdcebc9a4fad69a67898b82532c4f5c19e94955
+KSFullTriangular 8b70c6f23ccd55a75b570f42dec75ff2a29ca662719c7c780973d0aa81232a3b
+KSFullGauge 7fa1dca4e2694557c2c0a915852ede71aaf5ecd5e06f8503d2cbab9fcbd63971
+KSFullStages a4a932240eee3136a4b41abfee6a98dd12e73b4507d830ffacdb7ea0230dce0b
+KSFullTravel ba3abcf1747bf2d37fba4c0b3404c8e39159e3868f23a80f633d7a52508c24b3
+KSFullOpen f083858c787c84dda357759b1ef5f29e6b4979cbf3dd605b1b932e505b3f82d9
+KSFullSandwich e1604d2c12833835161d51dee5e9bd96612e31ccbf061d614d92290ef08a733e
+KSFullPolarized c1834fbea34f0d8ae1d103cca3d46ca53199a958ed0a1120279f4e05a15fd006
+KSFullPullPolar 3b041ea333556d2249a1d05fa9f9a43cf727afed9343bbeac565a1f2041e7dbe
+KSFullMarked c1411464d4d2fbaf46b95c8d58c5b05264b1d2c5c527fce256e94cdeced51e7c
+KSFullPower 85b99899946d211fddcdf66aafb2ea562ad56c56fb2273ce73bc9b8102823328
+KSFullDenom 733567668170c4622e6dfedc49afd90f775f402f994e7e821e0aceaaafd397d0
+KSFullAdditive e65935ada8384be0b25f729cb3b7b39deaf62e7c1978a83699100383f0488299
+KSFullComplex 34b99250dc401ec8049313fa30ceef6d79449c609df7dfd70db2a52bc52c90cd
+KSFullLattice a5861b3c7e4d0a3037ddb79b235a73ca641f3e1ea09cd4cf5ea5a71673740fc5
+KSFullCharts b6d23022ccdf24b30552511283918a0bc4bf73690bf57821664decb9a0162174
+KSFullLie 7dc2c9554a71a19641ee3ccf835b2d391d75ca9fcd218232cc77167ffff63bb1
+KSFullMorph 14bcf49897655e08f2f67fd18706f96c57f725f4b5a4e41378d71d47804a219b
+KSFullIsogeny 404719f86b8cc3ccbce554eae1691eac8f224d04167fb137a5933eda45cdce0a
+KSFullRiemann 74a494dd535a25f9fe2ce653c8b7ce15d5e5b6657bd3e9103cfde13ccff61629
+KSFullThetaSquare d041451febb9004fb4245fee7df77164a9f6f539c9271f5278af9dec0d68b84f
+KSFullThetaObstruction 7fce60546bef88c1f346d77b649566f80a009c16e70f2fe00df462a806602770
+KSFullThetaSeed 698508492ab9ab8bd2c2dc81507bba723c83b36feeb90cd13daf1e44ef1f369e
+KSFullThetaPeriod be239e59dcc3bb056e44542407b43eba23e448b68b1492cb732056464f6f47ec
+KSFullThetaDeck eca8125a9a6cddc1ab21c960bf6b6b90b5d76152ccd3f13f88c4469b3fb4d006
+KSFullThetaTrace 83c1a7b3151bad23fdb09562fd12c71f92e9a3cf9f80875c63e6eefc427843e0
+KSFullThetaSimple 484095631f3091bd7a6e0a73ad3c52359ebe41842e9aaf4aec3a74797a3a3638
+KSFullThetaHom e423dd3a0afe6044ef6523c9f711e58190cc95259aa73b105011e0bb4703b0c9
+KSFullThetaIndex 1be1342c4d7ad6e875668afe72f9c0d42f80dfe727b69aec0b3c1e3baaceee12
+KSFullThetaCoordinates a6e8ea89b3aead765170543911cb0444d374c763419856093f493c7539c0ecb1
+KSFullThetaLink 6b95aaf662890009cbad3d3c681e7cb284d8962688165ec65a2dfd0f9aa92f63
+KSFullThetaAtlas ff75a2c6a0a88dad9fa4012db471a7e66ea54d48b2f79d189e31d37e03d7363c
+KSFullThetaBundle eb0a87f04bc5eee2dd4a5c5761ac50170f41f5c64a2a8a59fbdb961099f1620a
+KSFullThetaLift 7e8e35e12bcf20cc350da370ea37d55c46acf0a1b503c0836b90fcbf037c2c1b
+KSFullThetaGaussian 9fab2ba4cb878856b4f9a1e7884597dced582c8211057a1750bc0a155b90a91c
+KSFullThetaDouble 7e379c40efb7ffdf72f8454600e8cfdcddf6b4e0f722ece5c3de0bc864037769
+KSFullThetaTwist 13e86997640e31570ab85bb564229a76ca752dc0856b6346d50956f31cb5ca5a
+KSFullThetaTwistedBundle 8922e82e57a884fc265b7c3d6306781b7c9aec28bc23bc6f47d2535695a7ad62
+KSFullThetaDivisor eddfc59b2c27b083477fb3c63fb40bb13d572fe6287741a49eda51ba69328e08
+KSFullThetaIsogeny 020ce06627eb28867d35bacf10a32df5876c6d9a18c58fe50d5d99a6639bbcb0
+KSFullThetaDegree 4572ae24668abe8fbfc6b69c09fbc311cec464801c23a0633f7ffda5b71c9b33
+KSFullThetaMirror a94ace96bbb130d91730fe781b7c28f8719fe240f6cf2a98e45283cd469beb03
+KSFullThetaReverse b4abdcb48395b709bd7bff5487a43b642b7cbdbcfdd58f44cb8fd9de7bbcd9bf
+KSFullThetaOffset 9dd0e5defd15dc26ed575fe69d1c9cbf503c1787793a9ccb6351bf25df36f127
+KSFullThetaAction 92afe731febf0b726f975a4e691193f7cd491e2539e3b648d08f618c4795977f
+KSFullThetaChartHom e801e35e0010e2a18c92c78392f2899bfbb8e5e47d2478e0ea64c52734721832
+KSFullThetaSection 85cc94b6b6b69ba84e744898836efa8373e9d5642914f4021289550003a85133
+KSFullThetaEnd 19bfd1618963a0c90fbdf7deda4e30a91cb4c9d10dcd13562ca8a8b1a76953f1
+KSFullThetaAll 31f98d55e76a93aef5fd744680aee97c221ec81cf70cc60516bd1dec23af7347
+KSFullSigmaProduct 9580f09cdcc2f46b7b622dadf46b314ddaae903d6fa85eb9bee8a9c9c5753e95
+KSFullSigmaZeros 7a7fa76fd9d95b9b5b74db735eb383c1a340f45c5554704e85cdae8101a45032
+KSFullSigmaLift cc644d9bec987653248f8f047f1fb803984ece5949ef51e9e8855be15dc2d972
+KSFullSigmaRemove e4478bd0fe0d75ca88a4085bdc30104a892e14df717a83d613a69c27f6351ff2
+KSFullSigmaDegree fb0f489e6fb7c8f6eaf937b37f7e26596b67fa9a47c8b1b628b76bc38549c746
+KSFullSigmaPositive 03b919d1a139ab0792885c981de274eeb449e92108fe65f3176a1e3c68c782a5
+KSFullSigmaLine ae3eadb246b7765765bca8982c5eebe4c52de39e35ec29faa27af9fd152ded83
+KSFullSigmaBiadd 61a7f3047d13a6f272f81a7134f4503d0f53bad42755858d2cfdbefa23952645
+KSFullSigmaPair 64137818c7b29f83926fefa708a02b6c3c4c29fe8ea9a6827a899c260c027883
+KSFullSigmaScale ad2f6cd9dfb8650446c7297afa5846047e968ce9c841c8658a446aedcbdb7fee
+KSFullSigmaVector 8dc1001e56240b31ee934cd26b7f8d2a58deb57572aa9eda9ee216c435248e17
+KSFullSigmaReject 8eb0fb787c777cfb64024a5d27aa5180c75a908a2298518c6ff2621490759818
+KSFullSigmaTranslate be83fa6b19f013a7d86023b0242eba382a7df87488e9d7bcb82ee741bc7acca4
+KSFullSigmaOrbit d91da3d34e6e4cba6f498e809e64fc0c9a09aa70f21737b83812c73169bb1fef
+KSFullSigmaSlope e3ebcef91b31b6d190a99cab3865458e835073a59290c5dcefe43b51bda4f1be
+KSFullSigmaAdjoint d46ef25facd48132dcec0db1e0a96b6cb476c6f2622bf09ad8039e79362952b7
+KSFullSigmaTwist 4b9193a05b7ddf10afdc7dde27f13ed63e2841c5777aa2c788813e2ec8bda3ac
+KSFullSigmaSubgroup 93c691e8a497cc55303436a6a41eb04072601f477713998972755737a47f642b
+KSFullSigmaInvariant bc2f58e6b6509a6114b9497b2a9679c92d7cc04d290860e3115db20583259dba
+KSFullSigmaIntersection 6b834def0a3c28974d7d594a508a3235feb5993486fc7a12552a1af17525228a
+KSFullSigmaFull be9bb7259f26e9a00da816b36d97c328bafff4f059838a2df39181be7179c01f
+KSFullTensor 9edd51c45593edfaed9e8c1874fbf204384ecb35292c0710cce114623b307a2f
+KSFullSixteen 1ab1dd14bdb93dda65af3d713179ef34499f09a3220bd74eb56d39639054f1d1
+KSFullIsogenous 7f58d13c036e29bc30c1b492292c4a749751ebfc9998a0888ac613bc6fb13b31
+KSFullDifferential 3aa393e574b6a758541da34d19409cf1d5f40c147e9e063a842db5e2d13484d4
+KSFullAlternating d3d13acbf5572449263c95de45384d5395326e3398ec508515a489e4454d315c
+KSFullPullForm 792a60f4211f7cfc48dcde24740377a6ba56cc2bf27f05a583f0410cd5b31a63
+KSFullPeriodForm 8d4ed28c1c6ba25493631bbf2c052d3f0d942d5801c3fb9a71b59dcca7416d86
+KSFullTypeII 07b89fe5b7dfdc0e859fa6225b60ed6d441e80426d953307fea3e7618c58903f
+KSFullAverage 20def8c677ec0675b34e66b23614dd2acda313591cb66ae72b4d623bd5d85744
+KSFullStokes d0122f2ee01301f7a2c967af48aecfd29d8a1ff80b9e7cf95ff9127f6a7b4b37
+KSFullConstantClass f014da6835860245811d150298d8b73aed8af40b5b7a38ce42c9c0591376a8f0
+KSFullFlat e77c6e35fcadcf16f99902b88f357551984764900a0f0ad285a6b679f5842557
+KSFullPolarClass 29c63599190b367756618c2ede3977c8230e348da2094c13648b7a97973f82a9
+KSFullHaar a4137ef6331ca98bb0d4502ef5c6ee4b06111b0482be1ef814eb1d25a5ae491d
+KSFullMeasureClass bba6a7faedb6df618c18dbd43ab01c6fa2edcd433c4f0d77b3ae63f57651b73c
+KSFullFaithful 4799874114eee6ef5c1fd0524dd16043a8402ca77eaef9c672bcb85596f39a4d
+KSFullChainPull 5e96452fae1be4e02a7980f7ec7c9596730115c079c28e7eb82fd8565a9d96fb
+KSFullCurvaturePull 0d85e24cf4ba6f5eb81af16a750b4dd4b88e58c0a87b7161fe09c6d91bf14a96
+KSFullMetricPull 460d2cee1569157e283ba8425a729c340fc454d845643c9eaaccfaa8ac64c7b0
+KSFullOriginal 45218f63575e7ce60073a9fe858a45f9a61dc3384507682232fb063dddcde0b6
+KSFullTransgression 7722869439dac8be663a429693e8a5c09334f8d238e66dbd460e29a280f60563
+KSFullBundle 13748973911a21baf22b5c8a8000d098d264de03005d48587746e42598604cdd
+KSFullReturned 0794800f0cdc7dbea124d41dbe95806220436f1cb0da4e2f8f025312bf4753b9
+KSFullCSBase e3d5423380b10d0a3557369645ace3eb8a3ff3b27fd0afccd5ee401d6b52297f
+KSFullCSTrace b5e272e5e86169b66c474ac5c651ca783859f446d2ea3ff84441e5003ee74501
+KSFullCSPotential 99f46c6d48081542bc460fa7e2234d4cbb5f4951245b3a7c94a2810846c13ec3
+KSFullCSBianchi 84ef2d9b869662b0ccfcab396786e1a149635629ef01ec866163a96df3a280ec
+KSFullCSPair 51cbddb74605304d8d3d48276f8c3d7bda9e5efd1e97cda92ba1b0fc95d62d2a
+KSFullCSRule 5458ac8dbe6bf52a21d66d9cbafd9893530382067c6ed7384dd56bd13e357dd4
+KSFullCSFinite 76dfa32f3ce71231a31899c929a9b4ce31c07de4e3dbc6d1594f6c514c15dbc3
+KSFullCSFiniteCoord d5879ffff5017aa162604ed006aad700ab5c80b03ad2609b7f0df5fed142da35
+KSFullCSAlt 9ffe8efa24f43e2aa6a42c8240313332f6b8f47dd0bcd5efd6fe202232fa24c4
+KSFullCSSmooth 563e596c2fccab8d2b796b1c1f36cd250226671ae965ec831c50cfdc34d4523a
+KSFullCSDerivative 129a02e0c0abafce810cfe305710b549a657e516e856ea6db5a2316cfc4725c8
+KSFullCSIntegrate 13a63de6ca67568a9c9c614643a66d4df3c78c9e079bc8fc8d21a92bba0e9d7e
+KSFullCSColor 7fcc45659752515bd1c17e499bf6cf78f9e3d97f2a61209bc74a3fe11a7b2ee3
+KSFullCSPrimitive 404e244f482ef6fdb4a7b41b564e83704cb4df76d9ce061ecf3982fe454d0b37
+KSFullCSDeck b6cd668298f49251808072b31d098a120ded51c5a1c030a6ca122280cbc02a00
+KSFullCSDescend 85670027b660915d11aae96636ce63e79b269497defd02bd15c1bb22c0386048
+KSFullCSContra a566753912e28aeb63a04b6b2efc7feb8c1f5c2ba19ab0f3a141155f8de855a8
+KSFullCSDolbeault e7ed8f92a3fe724d30ec5b9ff4a2e8ad3c62574346dfdd70af009aad2fe178ad
+KSFullCSCommutator 747bb548bf731339202c2d14b8011db935f24113f7ed8f03fce1de80976ee86f
+KSFullCSOperator 4e6a5165ddbdddadc1ad155dbc51a511863abc61821ed54faa87268d72bb669e
+KSFullCSReadout 4d7ed2c14ce4ee1c7e67d7934980a80f423f84785827830f05b229496ebd67d3
+KSFullCSVariance f109e84ba0f4e9ffb1d13f62839d2bcdeac614141612fcdeba689f193e1cfb0c
+KSFullCSOrbit c939fdd91ab29f3d97641f057c0833e7484365a7affb439c226386b49e26f2fd
+KSFullCSGauge 553f22241493e033605b83cf0bc9107187ce011a680ecbb86e249bc028090dc0
+KSFullCSScale 5477d2bbf6165a69a20199417900e5df2cc8489f7c7ebb6bd9e837023216820f
+KSFullSmoothSwitch d0727f2f8aa1285fac2452fb3754936db74d7d38f865de2b72dad38a4154176a
+KSFullSmoothSplice e460883f2eac76ff80da8f755eccc299f9fb7d0d78006e34b542f6141aa3def4
+KSFullSmoothUnit 454fa4cc7d5cd3c8fa968e7f14e095813187ca62191518d4f009020534c864e1
+KSFullSmoothDiagonal 81ba4830981168835ae9d59dc40db8a1aca9885f477b4a4e4bd6928be8368f43
+KSFullSmoothPotential cd1117b8e2b73e9c731b27f515acd409373422022fd35c66ba24cb52550b69e7
+KSFullSmoothFlux 757a421e4c131f8209d121ab0dd706713b6c25649512a7a26aed5a74d744fcac
+KSFullSmoothMatrix 03f1255f1f7a746673de69f290330c09175c6e2f0a4f161ed73af470cd569d02
+KSFullSmoothRegular 6bc0417606e031b7a41ddd0089c4fe3c8a5273ddf43e8a67e26c1d7302de709e
+KSFullSmoothBar 60d9aa71ebbe7517a87d0f34782eef3415804536423a49cd9f8ea9c3eea73219
+KSFullSmoothChern 992cb8a333af12c188f9d6aed0fbc7a18ab527e30a7849e570d3cbc5ebbc67ea
+KSFullSmoothEquivariant 43f8b0ef0b38adbe33d5b2be84ca01a11ebf37089da2ecb5fd1d902553282525
+KSFullSmoothEndpoint 7272da302c50a563b96b7c4317976a9a311e0188296ff8bd3810341c37242506
+KSFullSmoothAtZero 0ab01934a2b458beece1932541f941b6b59ab4159a37b801c2a7d90461bce9db
+KSFullSmoothPrimitive 13fdee2ba8530cc757691e7513fca29712e34068ac2548db73eba2c32421a519
+KSFullPullBase f7c5386417f376d824d785d0a99692abe2edb263c7a8564fde3cbb279b48472f
+KSFullPullConnection 4d189b0a9d57d0aee51471bac27a38c086f37a6a0c49236cc1bd133da46bceac
+KSFullPullRaw 1a9a0d17aadeeddf46ea560c4164a4b87ac6303b2ed0156f66ee5f3e1bc37244
+KSFullPullIntegral 81de97b01ae97da72fbe8704482405a23882842ec9fb7a2e5444072cfc9eeb5c
+KSFullPullExample fae324624f4262ad2a60d9094791ae2f14838b7d19d3959d1e139ac9cec11d66
+KSFullPullIntegrable 234f0260c6d9499ab281dd44eedd513822695a89ad0af5fb2f93306819363f05
+KSFullPullRows abc0ce83e9a996d89e42c6308d03d401c633ba5fec2c5d930b92033652fe74e0
+KSFullPullWitness 6328816755822a9b72730afd26df4bd4c7d6052a4c919ef118ede70edcf0eee7
+KSFullPullAudit 43f3d16fcb56b78770c1695ec1730135fb2e7b369efefc947fb9895c1e58fcac
+'KSSmooth.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.stripSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.agreeNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.expresses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.realShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.imagShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.frameDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.regular.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.realSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.weightUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.weightSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.spinLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.spinSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.periodWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.heightUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.heightSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.rotationUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.rotationSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.ratioLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.diagProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.diagScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.diagDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.diagSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.diagStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.diagOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.diagUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.workingU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.workingV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.heightL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.frameL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.gaugeUSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.gaugeVSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.oneStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.unitaryU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.unitaryV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.etaAddX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.etaAddV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.etaScaleX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.etaScaleV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.chiOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.chiTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.chiDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.gaugeLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.etaAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.exactCurvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.latticeCurvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.normalizedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.pairU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.pairV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.weightSixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.scalePlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.scaleMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.scaleNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.diagDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.potentialSkew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.transitionLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.pictureU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.pictureV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.flowU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.flowV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.fromAnalyticOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.analytic.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.regular.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.regular.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.regular.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.regular.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.regular.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.regular.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.regular.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.diffAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.diffI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.diffTranslate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.diffMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.antiMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.antiTranslate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.analytic.antiZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.antiSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.isSkew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.extracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.responseMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.compatibleFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.chernRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.responseAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.responseScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.chernAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.chernScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.betaGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.betaModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.skewCovariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.skewDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.frameLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.characterSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.transitionSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.zeroModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.trueModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.exactModels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.vanished' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.exps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.localGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.logDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.logRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.responseD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.radialReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.radialTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.diagResponse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.stripChern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.agreesNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.sameNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.trueAtZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.primitiveFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.derivativeEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.regularDeck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.pulledAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.splitField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.fromHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.readable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.traceDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.pairIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.onGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.actualRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.originalRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.twiceClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.liftedRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.blockClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.flatSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.flatSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.antiZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.antiOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.typeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.jeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.blockRespects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.addRespects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.scaleRespects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.wordRespects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.rowTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.surfaceWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.chern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.Compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.gaugeU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.gaugeV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSmooth.chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.trueConn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.baseConn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPull.evaluated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 173 declarations
+Clean build PASS (local files)
+Inspector c4a9d1bbf5f1ed25faa96d70d59da897e8ed8bfe21c2013c5d742e6fd31a5542
+KSSmooth.smooth -> KSSmooth.expresses -> KSSmooth.agree
+KSSmooth.smooth -> KSSmooth.expresses -> KSSmooth.agree -> KSSmooth.agreeNext
+KSSmooth.smooth -> KSSmooth.stripSmooth -> KSSmooth.weighted
+KSSmooth.smooth -> KSSmooth.covers
+KSSmooth.smooth -> KSSmooth.stripSmooth
+KSSmooth.direct -> KSSmooth.deck
+KSSmooth.direct -> KSSmooth.deck -> KSSmooth.imagShift
+KSSmooth.direct -> KSSmooth.deck -> KSSmooth.realShift
+KSSmooth.direct -> KSSmooth.deck -> KSSmooth.imagShift -> KSSeed.ladderAdd
+KSSmooth.direct -> KSSmooth.deck -> KSSeed.shiftGeneral
+KSSmooth.gaugeVSmooth -> KSSmooth.heightL -> KSSmooth.heightSmooth
+KSSmooth.gaugeVSmooth -> KSSmooth.frameL -> KSSmooth.realSmooth
+KSSmooth.gaugeVSmooth -> KSSmooth.frameL -> KSSmooth.realSmooth -> KSSmooth.smooth
+KSSmooth.unitaryU -> KSSmooth.oneStep
+KSSmooth.unitaryU -> KSSmooth.separate -> KSSmooth.direct
+KSSmooth.unitaryU -> KSSmooth.oneStep -> KSSmooth.ratioLaw -> KSSmooth.periodWeight
+KSSmooth.unitaryV -> KSSmooth.oneStep
+KSSmooth.unitaryV -> KSSmooth.separate -> KSSmooth.direct
+KSSmooth.unitaryV -> KSSmooth.oneStep -> KSSmooth.ratioLaw -> KSSmooth.periodWeight
+KSSmooth.unitaryV -> KSSeed.determinantLine
+KSSmooth.flowU -> KSSmooth.cocycle
+KSSmooth.flowU -> KSSmooth.unitaryU
+KSSmooth.flowV -> KSSmooth.cocycle
+KSSmooth.flowV -> KSSmooth.unitaryV
+KSSmooth.flowV -> KSSeed.LatticeMap.twistLaw
+KSSmooth.transitionLaw -> KSSmooth.gaugeLaw
+KSSmooth.transitionLaw -> KSSmooth.gaugeLaw -> KSSmooth.chiDerivative
+KSSmooth.transitionLaw -> KSSmooth.diagDiff
+KSSmooth.principal -> KSSmooth.diagDiff
+KSSmooth.weightSixteen -> KSSmooth.pairV -> KSSmooth.normalizedPair
+KSSmooth.weightSixteen -> KSSmooth.pairV -> KSSmooth.normalizedPair -> KSSmooth.latticeCurvature
+KSSmooth.weightSixteen -> KSSmooth.pairV -> KSSmooth.normalizedPair -> KSSmooth.latticeCurvature -> KSSmooth.exactCurvature
+KSSmooth.weightSixteen -> KSDegree.top -> KSDegree.normIndex
+KSSmooth.weightSixteen -> KSDegree.top
+KSSmooth.responseMix -> KSSmooth.diffI
+KSSmooth.responseMix -> KSSmooth.moves
+KSSmooth.betaGauge -> KSSmooth.analytic.antiZero
+KSSmooth.betaGauge -> KSSmooth.compatibleFrame
+KSSmooth.betaGauge -> KSSmooth.antiTranslate
+KSSmooth.betaGauge -> KSSmooth.antiMul
+KSSmooth.betaGauge -> KSSmooth.antiMul -> KSSmooth.diffMul
+KSSmooth.frameLaw -> KSSmooth.betaGauge
+KSSmooth.frameLaw -> KSSmooth.betaModel
+KSSmooth.frameLaw -> KSSmooth.skewCovariance
+KSSmooth.frameLaw -> KSSmooth.skewDiff
+KSSmooth.frameLaw -> KSSmooth.extracts
+KSSmooth.frameLaw -> KSSmooth.responseMix
+KSSmooth.trueModel -> KSSmooth.chernRegular
+KSSmooth.trueModel -> KSSmooth.frameLaw
+KSSmooth.trueModel -> KSSmooth.transitionLaw
+KSSmooth.trueModel -> KSSmooth.isSkew
+KSSmooth.trueModel -> KSSmooth.chernScale
+KSSmooth.trueModel -> KSSmooth.chernAdd
+KSSmooth.trueModel -> KSSmooth.chernRegular -> KSSmooth.regular.inv
+KSSmooth.trueModel -> KSSmooth.chernRegular -> KSSmooth.antiSmooth -> KSSmooth.regular.derivative
+KSSmooth.original -> KSSmooth.workingU
+KSSmooth.original -> KSSmooth.unitaryU
+KSSmooth.original -> KSSmooth.gaugeUSmooth
+KSSmooth.original -> KSSmooth.flowU
+KSSmooth.original -> KSSmooth.turns
+KSSmooth.lifted -> KSSmooth.workingV
+KSSmooth.lifted -> KSSmooth.unitaryV
+KSSmooth.lifted -> KSSmooth.gaugeVSmooth
+KSSmooth.lifted -> KSSmooth.flowV
+KSSmooth.lifted -> KSSmooth.turns
+KSSmooth.primitiveFails -> KSSmooth.trueAtZero
+KSSmooth.primitiveFails -> KSSmooth.trueAtZero -> KSSmooth.sameNear
+KSSmooth.primitiveFails -> KSSmooth.trueAtZero -> KSSmooth.agreesNear
+KSSmooth.primitiveFails -> KSSmooth.trueAtZero -> KSSmooth.sameNear -> KSSmooth.stripChern
+KSSmooth.primitiveFails -> KSSmooth.trueAtZero -> KSSmooth.sameNear -> KSSmooth.localGauge
+KSSmooth.primitiveFails -> KSSmooth.trueAtZero -> KSSmooth.sameNear -> KSSmooth.localGauge -> KSSmooth.vanished
+KSSmooth.primitiveFails -> KSSmooth.trueAtZero -> KSSmooth.sameNear -> KSSmooth.stripChern -> KSSmooth.diagResponse -> KSSmooth.radialTurn
+KSSmooth.primitiveFails -> KSSmooth.trueAtZero -> KSSmooth.sameNear -> KSSmooth.stripChern -> KSSmooth.diagResponse -> KSSmooth.responseD -> KSSmooth.logDerivative
+KSSmooth.primitiveFails -> KSSmooth.latticeCurvature
+KSSmooth.primitiveFails -> KSDegree.midDegrees
+KSPull.directional -> KSPull.derivativeEntry
+KSPull.directional -> KSPull.unpack
+KSPull.moved -> KSPull.directional
+KSPull.natural -> KSPull.directional
+KSPull.compare -> KSChern.normHomologous
+KSPull.compare -> KSChern.normHomologous -> KSChern.transgression
+KSPull.compare -> KSChern.normHomologous -> KSChern.transgression -> KSChern.exactChange
+KSPull.compare -> KSChern.normHomologous -> KSChern.transgression -> KSChern.exactChange -> KSChern.simpsonEdges -> KSChern.derivation -> KSChern.bianchiPair -> KSChern.bianchi
+KSPull.compare -> KSSmooth.trueModel
+KSPull.compare -> KSSmooth.zeroModel
+KSPull.onGrid -> KSPull.pairIntegral
+KSPull.onGrid -> KSPull.splitField
+KSPull.onGrid -> KSSmooth.latticeCurvature
+KSPull.onGrid -> KSPull.splitField -> KSPull.natural
+KSPull.actualRead -> KSPull.compare
+KSPull.actualRead -> KSPull.onGrid
+KSPull.actualRead -> KSPull.fromHalf
+KSPull.actualRead -> KSTorus.integralExact
+KSPull.actualRead -> KSPull.fromHalf -> KSChern.fullRead
+KSPull.actualRead -> KSPull.compare -> KSChern.normHomologous -> KSChern.transgression
+KSPull.actualRead -> KSPull.compare -> KSChern.normHomologous -> KSChern.transgression -> KSChern.exactChange -> KSChern.simpsonEdges -> KSChern.derivation -> KSChern.bianchiPair -> KSChern.bianchi
+KSPull.blockClass -> KSPull.originalRead
+KSPull.blockClass -> KSPull.liftedRead
+KSPull.blockClass -> KSPull.originalRead -> KSDegree.top
+KSPull.blockClass -> KSPull.originalRead -> KSPull.actualRead
+KSPull.blockClass -> KSPull.originalRead -> KSPull.actualRead -> KSPull.compare -> KSChern.normHomologous -> KSChern.transgression
+KSPull.intertwines -> KSPull.antiZero
+KSPull.intertwines -> KSPull.antiOne
+KSPull.intertwines -> KSSmooth.compatibleFrame
+KSPull.intertwines -> KSPull.directional
+KSPull.square -> KSChern.barConjugate
+KSPull.square -> KSPull.intertwines
+KSPull.square -> KSPull.flatSquare
+KSPull.square -> KSPull.flatSquare -> KSChern.readBar
+KSPull.typeOne -> KSPull.square
+KSPull.typeOne -> KSChern.normalizedSymbol
+KSPull.typeOne -> KSChern.normalizedSymbol -> KSChern.actualSymbol -> KSChern.readBar -> KSChern.barSquare -> KSChern.antiCommutator
+KSPull.blockRespects -> KSPull.axes
+KSPull.blockRespects -> KSPull.jeAt
+KSPull.wordRespects -> KSPull.blockRespects
+KSPull.wordRespects -> KSPull.addRespects
+KSPull.wordRespects -> KSPull.scaleRespects
+KSPull.rowTheorem -> KSPull.square
+KSPull.rowTheorem -> KSPull.typeOne
+KSPull.rowTheorem -> KSPull.wordRespects
+KSPull.rowTheorem -> KSPull.rows
+KSPull.rowTheorem -> KSPull.rows -> KSPull.actualRead
+KSPull.rowTheorem -> KSPull.moved
+KSPull.rowTheorem -> KSPull.square -> KSChern.barConjugate
+KSPull.rowTheorem -> KSPull.rows -> KSPull.actualRead -> KSPull.compare -> KSChern.normHomologous -> KSChern.transgression
+KSPull.rowTheorem -> KSPull.rows -> KSPull.actualRead -> KSPull.compare -> KSChern.normHomologous -> KSChern.transgression -> KSChern.exactChange -> KSChern.simpsonEdges -> KSChern.derivation -> KSChern.bianchiPair -> KSChern.bianchi
+KSPull.rowTheorem -> KSPull.rows -> KSPull.actualRead -> KSTorus.integralExact
+KSPull.rowTheorem -> KSSmooth.trueModel -> KSSmooth.frameLaw
+KSPull.rowTheorem -> KSSmooth.lifted
+KSPull.rowTheorem -> KSSmooth.trueModel -> KSSmooth.frameLaw -> KSSmooth.betaGauge -> KSSmooth.analytic.antiZero
+KSPull.rowTheorem -> KSSmooth.trueModel -> KSSmooth.frameLaw -> KSSmooth.betaGauge -> KSSmooth.antiMul -> KSSmooth.diffMul
+KSPull.rowTheorem -> KSSmooth.lifted -> KSSmooth.gaugeVSmooth
+KSPull.rowTheorem -> KSSmooth.lifted -> KSSmooth.gaugeVSmooth -> KSSmooth.frameL -> KSSmooth.realSmooth -> KSSmooth.smooth
+KSPull.rowTheorem -> KSSmooth.lifted -> KSSmooth.flowV -> KSSeed.LatticeMap.twistLaw -> KSSeed.LatticeMap.pullPlus -> KSSeed.stepPlus -> KSSeed.ladderAdd
+KSPull.rowTheorem -> KSPull.rows -> KSPull.actualRead -> KSPull.onGrid -> KSSmooth.latticeCurvature -> KSDegree.normIndex
+KSPull.examples -> KSPull.square
+KSPull.examples -> KSPull.typeOne
+KSPull.examples -> KSPull.blockClass
+KSPull.examples -> KSSmooth.trueModel
+KSPull.examples -> KSSmooth.trueModel -> KSSmooth.transitionLaw -> KSSmooth.gaugeLaw
+KSPull.examples -> KSSmooth.lifted -> KSSmooth.unitaryV
+KSPull.examples -> KSPull.blockClass -> KSPull.originalRead -> KSPull.actualRead -> KSPull.onGrid
+KSPull.examples -> KSPull.blockClass -> KSPull.originalRead -> KSPull.actualRead -> KSTorus.integralExact
+KSPull.examples -> KSPull.blockClass -> KSPull.originalRead -> KSPull.actualRead -> KSPull.compare -> KSChern.normHomologous -> KSChern.transgression
+KSPull.surfaceWitness -> KSPull.examples
+KSPull.surfaceWitness -> KSDegree.strict
+KSPull.surfaceWitness -> KSDegree.rankTwoTests
+KSPull.surfaceWitness -> KSPull.examples -> KSPull.square
+KSPull.surfaceWitness -> KSPull.examples -> KSPull.blockClass
+KSPull.surfaceWitness -> KSPull.examples -> KSPull.blockClass -> KSPull.originalRead -> KSPull.actualRead -> KSPull.compare
+KSPull.surfaceWitness -> KSSmooth.primitiveFails
+KSPull.surfaceWitness -> KSSmooth.primitiveFails -> KSSmooth.trueAtZero
+KSPull.surfaceWitness -> KSSmooth.lifted -> KSSmooth.gaugeVSmooth -> KSSmooth.frameL -> KSSmooth.realSmooth -> KSSmooth.smooth
+KSPull.surfaceWitness -> KSSmooth.trueModel -> KSSmooth.isSkew
+KSPull.surfaceWitness -> KSSmooth.trueModel -> KSSmooth.frameLaw -> KSSmooth.responseMix
+KSPull.surfaceWitness -> KSSmooth.exactModels -> KSSmooth.compatibleFrame
+KSPull.surfaceWitness -> KSPull.examples -> KSPull.blockClass -> KSPull.originalRead -> KSPull.actualRead -> KSPull.compare -> KSChern.normHomologous -> KSChern.transgression -> KSChern.exactChange -> KSChern.simpsonEdges -> KSChern.derivation -> KSChern.bianchiPair -> KSChern.bianchi
+KSPull.surfaceWitness -> KSPull.examples -> KSPull.blockClass -> KSPull.originalRead -> KSPull.actualRead -> KSPull.compare -> KSChern.normHomologous -> KSChern.transgression
+KSPull.surfaceWitness -> KSPull.examples -> KSPull.blockClass -> KSPull.originalRead -> KSPull.actualRead -> KSTorus.integralExact
+KSPull.surfaceWitness -> KSDegree.strict -> KSDegree.onAllFiniteCovers -> KSDegree.originalStable -> KSDegree.stable
+KSPull.surfaceWitness -> KSDegree.strict -> KSDegree.onAllFiniteCovers -> KSDegree.originalStable -> KSDegree.stable -> KSDegree.Vector.sameAxis -> KSDegree.Vector.aligned
+KSPull.surfaceWitness -> KSDegree.strict -> KSDegree.onAllFiniteCovers -> KSDegree.originalStable -> KSDegree.stable -> KSDegree.Vector.crosses -> KSDegree.Scalar.bounds -> KSDegree.nonnegative
+KSPull.surfaceWitness -> KSDegree.rankTwoTests -> KSSeed.rankTwo -> KSSeed.LatticeMap.simpleBundle -> KSSeed.scalarSections
+KSPull.surfaceWitness -> KSDegree.rankTwoTests -> KSSeed.seeds -> KSSeed.LatticeMap.noSection -> KSSeed.nonzero -> KSSeed.thetaMean -> KSSeed.meanTerm
+Proof term paths PASS: 164
+Local import closure PASS: 220 modules
+leanchecker --fresh KSFullPullAudit
+replaying KSFullPullAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 5897

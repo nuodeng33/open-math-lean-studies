@@ -1,0 +1,184 @@
+import KSFullThetaAll
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(info.isTheorem || name == ``KSSeed.LatticeMap.bundle || name == ``KSSeed.LatticeMap.finalBundle || name == ``KSSeed.labels || name == ``KSSeed.LatticeMap.holo || name == ``KSSeed.LatticeMap.finalHolo) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSSeed.thetaMean ``KSSeed.meanTerm
+  proofChain env ``KSSeed.forbidden ``KSSeed.periodicShift
+  proofChain env ``KSSeed.forbidden ``KSSeed.thetaMean
+  proofChain env ``KSSeed.noRightInverse ``KSSeed.noSplit
+  proofChain env ``KSSeed.noRightInverse ``KSSeed.nonzero
+  proofChain env ``KSSeed.noRightInverse ``KSSeed.forbidden
+  proofChain env ``KSSeed.noRightInverse ``KSSeed.thetaShift
+  proofChain env ``KSSeed.reversesU ``KSSeed.thetaShift
+  proofChain env ``KSSeed.reversesU ``KSSeed.inversePhi
+  proofChain env ``KSSeed.reversesV ``KSSeed.thetaEven
+  proofChain env ``KSSeed.reversesV ``KSSeed.inversePhi
+  proofChain env ``KSSeed.stepPlus ``KSSeed.phaseAdd
+  proofChain env ``KSSeed.stepPlus ``KSSeed.phasePeriod
+  proofChain env ``KSSeed.stepPlus ``KSSeed.ladderPeriod
+  proofChain env ``KSSeed.stepPlus ``KSSeed.ladderAdd
+  proofChain env ``KSSeed.stepPlus ``KSSeed.thetaReal
+  proofChain env ``KSSeed.stepPlus ``KSSeed.shiftGeneral
+  proofChain env ``KSSeed.reverseStep ``KSSeed.reverseFactor
+  proofChain env ``KSSeed.reverseStep ``KSSeed.ladderReflection
+  proofChain env ``KSSeed.reverseStep ``KSSeed.thetaEven
+  proofChain env ``KSSeed.reverseStep ``KSSeed.phaseEven
+  proofChain env ``KSSeed.reverseStep ``KSSeed.shiftGeneral
+  proofChain env ``KSSeed.noLarge ``KSSeed.cycleSum
+  proofChain env ``KSSeed.noLarge ``KSSeed.solutionBase
+  proofChain env ``KSSeed.noLarge ``KSSeed.solutionPeriod
+  proofChain env ``KSSeed.noLarge ``KSSeed.solutionShift
+  proofChain env ``KSSeed.noLarge ``KSSeed.solutionDiff
+  proofChain env ``KSSeed.noLarge ``KSSeed.noSingle
+  proofChain env ``KSSeed.noLarge ``KSSeed.forbidden
+  proofChain env ``KSSeed.noLarge ``KSSeed.meanTerm
+  proofChain env ``KSSeed.negativeKills ``KSSeed.constant
+  proofChain env ``KSSeed.negativeKills ``KSSeed.compactSquare
+  proofChain env ``KSSeed.negativeKills ``KSSeed.reduce
+  proofChain env ``KSSeed.negativeKills ``KSSeed.nonzero
+  proofChain env ``KSSeed.negativeKills ``KSSeed.thetaEntire
+  proofChain env ``KSSeed.negativeKills ``KSSeed.vanishingTheta
+  proofChain env ``KSSeed.negativeKills ``KSSeed.shiftNat
+  proofChain env ``KSSeed.Hom.scalar ``KSSeed.Hom.lowerLeft
+  proofChain env ``KSSeed.Hom.scalar ``KSSeed.Hom.upperRight
+  proofChain env ``KSSeed.Hom.scalar ``KSSeed.Hom.diagonal
+  proofChain env ``KSSeed.Hom.scalar ``KSSeed.Hom.equalDiagonals
+  proofChain env ``KSSeed.Hom.scalar ``KSSeed.Hom.upperEq
+  proofChain env ``KSSeed.Hom.scalar ``KSSeed.negativeKills
+  proofChain env ``KSSeed.Hom.scalar ``KSSeed.noLarge
+  proofChain env ``KSSeed.simpleOnFiniteCover ``KSSeed.finiteSubgroup
+  proofChain env ``KSSeed.simpleOnFiniteCover ``KSSeed.restrict
+  proofChain env ``KSSeed.simpleOnFiniteCover ``KSSeed.Hom.scalar
+  proofChain env ``KSSeed.simpleOnFiniteCover ``KSSeed.stepReal
+  proofChain env ``KSSeed.simpleOnFiniteCover ``KSSeed.stepU
+  proofChain env ``KSSeed.simpleOnFiniteCover ``KSSeed.stepV
+  proofChain env ``KSSeed.noFiniteSplitting ``KSSeed.finiteSubgroup
+  proofChain env ``KSSeed.noFiniteSplitting ``KSSeed.noLarge
+  proofChain env ``KSSeed.noFiniteSplitting ``KSSeed.stepReal
+  proofChain env ``KSSeed.noFiniteSplitting ``KSSeed.stepV
+  proofChain env ``KSSeed.LatticeMap.bundle ``KSSeed.LatticeMap.reflexive
+  proofChain env ``KSSeed.LatticeMap.bundle ``KSSeed.LatticeMap.transitive
+  proofChain env ``KSSeed.LatticeMap.bundle ``KSSeed.LatticeMap.transitionAnalytic
+  proofChain env ``KSSeed.LatticeMap.bundle ``KSSeed.stepPlus
+  proofChain env ``KSSeed.LatticeMap.bundle ``KSSeed.chartwise
+  proofChain env ``KSSeed.LatticeMap.bundle ``KSSeed.locallyConstant
+  proofChain env ``KSSeed.LatticeMap.bundle ``KSSeed.chartAnalytic
+  proofChain env ``KSSeed.LatticeMap.bundle ``KSSeed.stepAnalytic
+  proofChain env ``KSSeed.LatticeMap.holo ``KSSeed.LatticeMap.transitionAnalytic
+  proofChain env ``KSSeed.LatticeMap.holo ``KSSeed.stepAnalytic
+  proofChain env ``KSSeed.LatticeMap.holo ``KSSeed.locallyConstant
+  proofChain env ``KSSeed.LatticeMap.finalBundle ``KSSeed.LatticeMap.twistZero
+  proofChain env ``KSSeed.LatticeMap.finalBundle ``KSSeed.LatticeMap.twistedAnalytic
+  proofChain env ``KSSeed.LatticeMap.finalBundle ``KSSeed.LatticeMap.twistLaw
+  proofChain env ``KSSeed.LatticeMap.finalBundle ``KSSeed.composition
+  proofChain env ``KSSeed.LatticeMap.finalBundle ``KSSeed.trans
+  proofChain env ``KSSeed.LatticeMap.finalHolo ``KSSeed.LatticeMap.twistedAnalytic
+  proofChain env ``KSSeed.LatticeMap.finalHolo ``KSSeed.LatticeMap.twistAnalytic
+  proofChain env ``KSSeed.LatticeMap.twistLaw ``KSSeed.LatticeMap.cocycle
+  proofChain env ``KSSeed.LatticeMap.twistLaw ``KSSeed.LatticeMap.pullPlus
+  proofChain env ``KSSeed.LatticeMap.twistLaw ``KSSeed.stepPlus
+  proofChain env ``KSSeed.LatticeMap.twistSimple ``KSSeed.LatticeMap.simple
+  proofChain env ``KSSeed.LatticeMap.twistSimple ``KSSeed.LatticeMap.shiftBack
+  proofChain env ``KSSeed.LatticeMap.twistSimple ``KSSeed.restrict
+  proofChain env ``KSSeed.LatticeMap.twistSimple ``KSSeed.Hom.scalar
+  proofChain env ``KSSeed.LatticeMap.twistNoSection ``KSSeed.LatticeMap.noSection
+  proofChain env ``KSSeed.LatticeMap.twistNoSection ``KSSeed.noLarge
+  proofChain env ``KSSeed.LatticeMap.twistNoSection ``KSSeed.determinantLine
+  proofChain env ``KSSeed.LatticeMap.twistNoSection ``KSSeed.phaseDouble
+  proofChain env ``KSSeed.LatticeMap.reverseTwist ``KSSeed.LatticeMap.reversePull
+  proofChain env ``KSSeed.LatticeMap.reverseTwist ``KSSeed.reverseStep
+  proofChain env ``KSSeed.LatticeMap.reverseTwist ``KSSeed.reverseFactor
+  proofChain env ``KSSeed.LatticeMap.finalExtension ``KSSeed.LatticeMap.firstLine
+  proofChain env ``KSSeed.LatticeMap.finalExtension ``KSSeed.LatticeMap.lastLine
+  proofChain env ``KSSeed.LatticeMap.finalExtension ``KSSeed.LatticeMap.mulDiag
+  proofChain env ``KSSeed.LatticeMap.finalExtension ``KSSeed.LatticeMap.fixes
+  proofChain env ``KSSeed.LatticeMap.finalExtension ``KSSeed.determinantLine
+  proofChain env ``KSSeed.actualIsogeny ``KSTorus.isogeny
+  proofChain env ``KSSeed.actualIsogeny ``KSSeed.inverse
+  proofChain env ``KSSeed.actualIsogeny ``KSSeed.commutes
+  proofChain env ``KSSeed.lambdaOnCover ``KSSeed.actualIsogeny
+  proofChain env ``KSSeed.lambdaOnCover ``KSSeed.quotientReal
+  proofChain env ``KSSeed.lambdaOnCover ``KSSeed.coordinatesHome
+  proofChain env ``KSSeed.thirtyTwo ``KSSeed.labels
+  proofChain env ``KSSeed.thirtyTwo ``KSSeed.allIndices
+  proofChain env ``KSSeed.thirtyTwo ``KSSeed.sameIndex
+  proofChain env ``KSSeed.thirtyTwo ``KSSeed.codeDecode
+  proofChain env ``KSSeed.thirtyTwo ``KSSeed.congruent
+  proofChain env ``KSSeed.thirtyTwo ``KSSeed.quotientKernel
+  proofChain env ``KSSeed.thirtyTwo ``KSSeed.lambdaOnCover
+  proofChain env ``KSSeed.pullAct ``KSSeed.indexAct
+  proofChain env ``KSSeed.pullAct ``KSSeed.acts
+  proofChain env ``KSSeed.pullAct ``KSSeed.linearLambda
+  proofChain env ``KSSeed.pullAct ``KSSeed.displacementInjective
+  proofChain env ``KSSeed.globalSimple ``KSSeed.liftEntire
+  proofChain env ``KSSeed.globalSimple ``KSSeed.analyticEntry
+  proofChain env ``KSSeed.globalSimple ``KSSeed.Action.atCanonical
+  proofChain env ``KSSeed.globalSimple ``KSSeed.Action.localFormula
+  proofChain env ``KSSeed.globalSimple ``KSSeed.Action.natural
+  proofChain env ``KSSeed.globalSimple ``KSSeed.Presents.chartMatrix
+  proofChain env ``KSSeed.globalSimple ``KSSeed.Presents.framedAnalytic
+  proofChain env ``KSSeed.globalSimple ``KSSeed.offsetNear
+  proofChain env ``KSSeed.globalSimple ``KSSeed.chartNear
+  proofChain env ``KSSeed.globalSimple ``KSSeed.offsetAdd
+  proofChain env ``KSSeed.scalarSections ``KSSeed.globalSimple
+  proofChain env ``KSSeed.scalarSections ``KSSeed.opSurj
+  proofChain env ``KSSeed.scalarSections ``KSSeed.analyticQuotient
+  proofChain env ``KSSeed.seeds ``KSSeed.LatticeMap.vector
+  proofChain env ``KSSeed.seeds ``KSSeed.LatticeMap.finalVector
+  proofChain env ``KSSeed.seeds ``KSSeed.LatticeMap.simple
+  proofChain env ``KSSeed.seeds ``KSSeed.LatticeMap.twistSimple
+  proofChain env ``KSSeed.seeds ``KSSeed.LatticeMap.finalExtension
+  proofChain env ``KSSeed.seeds ``KSSeed.LatticeMap.noSection
+  proofChain env ``KSSeed.seeds ``KSSeed.LatticeMap.twistNoSection
+  proofChain env ``KSSeed.seeds ``KSSeed.LatticeMap.detOne
+  proofChain env ``KSSeed.seeds ``KSSeed.firstIntersection
+  proofChain env ``KSSeed.seeds ``KSSeed.secondIntersection
+  proofChain env ``KSSeed.rankTwo ``KSSeed.seeds
+  proofChain env ``KSSeed.rankTwo ``KSSeed.thirtyTwo
+  proofChain env ``KSSeed.rankTwo ``KSSeed.actualIsogeny
+  proofChain env ``KSSeed.rankTwo ``KSSeed.pullAct
+  proofChain env ``KSSeed.rankTwo ``KSSeed.LatticeMap.reversePull
+  proofChain env ``KSSeed.rankTwo ``KSSeed.LatticeMap.reverseTwice
+  proofChain env ``KSSeed.rankTwo ``KSSeed.LatticeMap.reverseTwist
+  proofChain env ``KSSeed.rankTwo ``KSSeed.LatticeMap.simpleFinal
+  proofChain env ``KSSeed.rankTwo ``KSSeed.LatticeMap.simpleBundle
+  proofChain env ``KSSeed.rankTwo ``KSSeed.scalarSections
+  proofChain env ``KSSeed.rankTwo ``KSSeed.liftEntire
+  proofChain env ``KSSeed.rankTwo ``KSSeed.meanTerm
+  proofChain env ``KSSeed.rankTwo ``KSSeed.negativeKills
+  proofChain env ``KSSeed.rankTwo ``KSSeed.constant
+  proofChain env ``KSSeed.rankTwo ``KSSeed.nonzero
+  proofChain env ``KSSeed.rankTwo ``KSSeed.vanishingTheta
+  proofChain env ``KSSeed.rankTwo ``KSSeed.stepPlus
+  proofChain env ``KSSeed.rankTwo ``KSSeed.ladderReflection
+  proofChain env ``KSSeed.rankTwo ``KSSeed.forbidden
+  proofChain env ``KSSeed.rankTwo ``KSSeed.noLarge
+  proofChain env ``KSSeed.rankTwo ``KSSeed.determinantLine
+  proofChain env ``KSSeed.rankTwo ``KSSeed.firstIntersection
+  proofChain env ``KSSeed.rankTwo ``KSSeed.secondIntersection
+  proofChain env ``KSSeed.rankTwo ``KSTorus.isogeny

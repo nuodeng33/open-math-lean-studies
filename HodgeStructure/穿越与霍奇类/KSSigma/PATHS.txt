@@ -1,0 +1,204 @@
+import KSFullSigmaFull
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(info.isTheorem || name == ``KSDegree.divided || name == ``KSDegree.blockSection || name == ``KSDegree.Scalar.row || name == ``KSDegree.Scalar.column || name == ``KSDegree.Line.D || name == ``KSDegree.someScale || name == ``KSDegree.Line.logF) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSDegree.firstEntire ``KSDegree.uniform
+  proofChain env ``KSDegree.firstEntire ``KSDegree.bound
+  proofChain env ``KSDegree.firstEntire ``KSDegree.qSmall
+  proofChain env ``KSDegree.simpleZero ``KSDegree.firstEntire
+  proofChain env ``KSDegree.simpleZero ``KSDegree.split
+  proofChain env ``KSDegree.simpleZero ``KSDegree.firstI
+  proofChain env ``KSDegree.simpleZero ``KSDegree.root
+  proofChain env ``KSDegree.sigmaI ``KSDegree.split
+  proofChain env ``KSDegree.sigmaI ``KSDegree.eAdd
+  proofChain env ``KSDegree.allRoots ``KSDegree.sigmaZero
+  proofChain env ``KSDegree.allRoots ``KSDegree.simpleZero
+  proofChain env ``KSDegree.allRoots ``KSDegree.rootTransport
+  proofChain env ``KSDegree.allRoots ``KSDegree.realMultiple
+  proofChain env ``KSDegree.simple ``KSDegree.allRoots
+  proofChain env ``KSDegree.simple ``KSDegree.latticeRoot
+  proofChain env ``KSDegree.Section.nowhere ``KSDegree.logarithm
+  proofChain env ``KSDegree.Section.nowhere ``KSDegree.Section.logShift
+  proofChain env ``KSDegree.Section.nowhere ``KSDegree.sameLogGap
+  proofChain env ``KSDegree.divided ``KSDegree.cutMotion
+  proofChain env ``KSDegree.divided ``KSDegree.cancelContinuous
+  proofChain env ``KSDegree.divided ``KSDegree.multCut
+  proofChain env ``KSDegree.divided ``KSDegree.differCut
+  proofChain env ``KSDegree.blockSection ``KSDegree.shiftFormula
+  proofChain env ``KSDegree.blockSection ``KSDegree.shiftStep
+  proofChain env ``KSDegree.blockSection ``KSDegree.sigmaI
+  proofChain env ``KSDegree.blockSection ``KSDegree.sigmaEntire
+  proofChain env ``KSDegree.blockSection ``KSDegree.sigmaReal
+  proofChain env ``KSDegree.blockSimple ``KSDegree.simple
+  proofChain env ``KSDegree.blockSimple ``KSDegree.allRoots
+  proofChain env ``KSDegree.blockZeros ``KSDegree.Section.vanishesAgain
+  proofChain env ``KSDegree.blockZeros ``KSDegree.latticeRoot
+  proofChain env ``KSDegree.nonnegative ``KSDegree.lesser
+  proofChain env ``KSDegree.nonnegative ``KSDegree.coverZeros
+  proofChain env ``KSDegree.nonnegative ``KSDegree.countDrop
+  proofChain env ``KSDegree.nonnegative ``KSDegree.inBox
+  proofChain env ``KSDegree.nonnegative ``KSDegree.finiteOrder
+  proofChain env ``KSDegree.nonnegative ``KSDegree.divided
+  proofChain env ``KSDegree.nonnegative ``KSDegree.blockSection
+  proofChain env ``KSDegree.nonnegative ``KSDegree.blockSimple
+  proofChain env ``KSDegree.nonnegative ``KSDegree.blockZeros
+  proofChain env ``KSDegree.nonnegative ``KSDegree.firstEntire
+  proofChain env ``KSDegree.nonnegative ``KSDegree.uniform
+  proofChain env ``KSDegree.nonnegative ``KSDegree.Section.nowhere
+  proofChain env ``KSDegree.survives ``KSDegree.nonnegative
+  proofChain env ``KSDegree.survives ``KSDegree.divided
+  proofChain env ``KSDegree.survives ``KSDegree.blockSimple
+  proofChain env ``KSDegree.survives ``KSDegree.blockLive
+  proofChain env ``KSDegree.noZeros ``KSDegree.survives
+  proofChain env ``KSDegree.noZeros ``KSDegree.blockZeros
+  proofChain env ``KSDegree.Line.crossInteger ``KSDegree.Line.expLog
+  proofChain env ``KSDegree.Line.crossInteger ``KSDegree.Line.logCont
+  proofChain env ``KSDegree.Line.crossInteger ``KSDegree.sameLogGap
+  proofChain env ``KSDegree.Line.direction ``KSDegree.Line.crossD
+  proofChain env ``KSDegree.Line.direction ``KSDegree.Line.logChange
+  proofChain env ``KSDegree.Line.direction ``KSDegree.Line.crossInteger
+  proofChain env ``KSDegree.Line.addD ``KSDegree.Line.direction
+  proofChain env ``KSDegree.Line.addD ``KSDegree.Line.crossD
+  proofChain env ``KSDegree.Line.pullD ``KSDegree.Line.direction
+  proofChain env ``KSDegree.Line.ratioD ``KSDegree.Line.direction
+  proofChain env ``KSDegree.Line.productD ``KSDegree.Line.direction
+  proofChain env ``KSDegree.Line.translatedD ``KSDegree.Line.direction
+  proofChain env ``KSDegree.Scalar.row ``KSDegree.Line.expLog
+  proofChain env ``KSDegree.Scalar.row ``KSDegree.Line.crossD
+  proofChain env ``KSDegree.Scalar.row ``KSDegree.dxMove
+  proofChain env ``KSDegree.Scalar.column ``KSDegree.Line.expLog
+  proofChain env ``KSDegree.Scalar.column ``KSDegree.Line.crossD
+  proofChain env ``KSDegree.Scalar.column ``KSDegree.dyMove
+  proofChain env ``KSDegree.Scalar.unit ``KSDegree.Scalar.bounds
+  proofChain env ``KSDegree.Scalar.unit ``KSDegree.noZeros
+  proofChain env ``KSDegree.Scalar.unit ``KSDegree.nonnegative
+  proofChain env ``KSDegree.Scalar.restrictOrbit ``KSDegree.survives
+  proofChain env ``KSDegree.Scalar.restrictOrbit ``KSDegree.latticeRoot
+  proofChain env ``KSDegree.normIndex ``KSDegree.Line.direction
+  proofChain env ``KSDegree.normIndex ``KSDegree.normLogCont
+  proofChain env ``KSDegree.normIndex ``KSDegree.expNormLog
+  proofChain env ``KSDegree.coverDegrees ``KSDegree.normIndex
+  proofChain env ``KSDegree.Vector.nontrivial ``KSDegree.Vector.lowerLine
+  proofChain env ``KSDegree.Vector.nontrivial ``KSDegree.Scalar.bounds
+  proofChain env ``KSDegree.Vector.nontrivial ``KSDegree.Line.ratioD
+  proofChain env ``KSDegree.Vector.ruledOut ``KSSeed.LatticeMap.simple
+  proofChain env ``KSDegree.Vector.ruledOut ``KSDegree.Vector.projectedBoth
+  proofChain env ``KSDegree.Vector.ruledOut ``KSDegree.Vector.both
+  proofChain env ``KSDegree.Vector.ruledOut ``KSDegree.onColumns
+  proofChain env ``KSDegree.Vector.ruledOut ``KSDegree.diagonalCommutes
+  proofChain env ``KSDegree.Vector.ruledOut ``KSDegree.nonScalar
+  proofChain env ``KSDegree.Vector.ruledOut ``KSSeed.Hom.scalar
+  proofChain env ``KSDegree.Vector.aligned ``KSDegree.Vector.ruledOut
+  proofChain env ``KSDegree.Vector.aligned ``KSDegree.Vector.wedge
+  proofChain env ``KSDegree.Vector.aligned ``KSDegree.Scalar.unit
+  proofChain env ``KSDegree.Vector.aligned ``KSDegree.survives
+  proofChain env ``KSDegree.translatedVector ``KSDegree.pullExchange
+  proofChain env ``KSDegree.translatedVector ``KSDegree.alternateAnalytic
+  proofChain env ``KSDegree.translatedVector ``KSDegree.reduces
+  proofChain env ``KSDegree.Vector.crosses ``KSDegree.thetaLive
+  proofChain env ``KSDegree.Vector.crosses ``KSDegree.Vector.nontrivial
+  proofChain env ``KSDegree.Vector.crosses ``KSDegree.Vector.projected
+  proofChain env ``KSDegree.Vector.crosses ``KSDegree.Scalar.restrictOrbit
+  proofChain env ``KSDegree.Vector.crosses ``KSDegree.coverDegrees
+  proofChain env ``KSDegree.Vector.crosses ``KSDegree.shiftAt
+  proofChain env ``KSDegree.Vector.crosses ``KSSeed.LatticeMap.mulDiag
+  proofChain env ``KSDegree.Vector.sameAxis ``KSDegree.translatedVector
+  proofChain env ``KSDegree.Vector.sameAxis ``KSDegree.Vector.aligned
+  proofChain env ``KSDegree.Vector.sameAxis ``KSDegree.coverDegrees
+  proofChain env ``KSDegree.Vector.sameAxis ``KSDegree.Line.productD
+  proofChain env ``KSDegree.Vector.sameAxis ``KSDegree.Line.translatedD
+  proofChain env ``KSDegree.stable ``KSDegree.Vector.sameAxis
+  proofChain env ``KSDegree.stable ``KSDegree.Vector.crosses
+  proofChain env ``KSDegree.stable ``KSDegree.ratioEntire
+  proofChain env ``KSDegree.stable ``KSDegree.moved
+  proofChain env ``KSDegree.stable ``KSDegree.pathReal
+  proofChain env ``KSDegree.stable ``KSDegree.pathI
+  proofChain env ``KSDegree.stable ``KSSeed.noSingle
+  proofChain env ``KSDegree.stable ``KSSeed.forbidden
+  proofChain env ``KSDegree.stable ``KSSeed.thetaMean
+  proofChain env ``KSDegree.stable ``KSSeed.meanTerm
+  proofChain env ``KSDegree.convertTwist ``KSDegree.actsBack
+  proofChain env ``KSDegree.convertTwist ``KSDegree.backAdd
+  proofChain env ``KSDegree.convertTwist ``KSDegree.timesBack
+  proofChain env ``KSDegree.convertTwist ``KSSeed.pullAct
+  proofChain env ``KSDegree.mateDegree ``KSDegree.backDegrees
+  proofChain env ``KSDegree.mateDegree ``KSDegree.midDegrees
+  proofChain env ``KSDegree.mateDegree ``KSDegree.Line.addD
+  proofChain env ``KSDegree.mateDegree ``KSDegree.timesD
+  proofChain env ``KSDegree.stableTwist ``KSDegree.convertTwist
+  proofChain env ``KSDegree.stableTwist ``KSDegree.stable
+  proofChain env ``KSDegree.stableTwist ``KSDegree.mateDegree
+  proofChain env ``KSDegree.stableTwist ``KSDegree.backOnto
+  proofChain env ``KSDegree.originalStable ``KSDegree.scaledLive
+  proofChain env ``KSDegree.originalStable ``KSDegree.stable
+  proofChain env ``KSDegree.liftedStable ``KSDegree.scaledLive
+  proofChain env ``KSDegree.liftedStable ``KSDegree.stableTwist
+  proofChain env ``KSDegree.normalizedEq ``KSDegree.twoScales
+  proofChain env ``KSDegree.normalizedEq ``KSDegree.timesD
+  proofChain env ``KSDegree.strict ``KSDegree.onAllFiniteCovers
+  proofChain env ``KSDegree.strict ``KSDegree.originalStable
+  proofChain env ``KSDegree.strict ``KSDegree.liftedStable
+  proofChain env ``KSDegree.blocks ``KSSeed.LatticeMap.firstLine
+  proofChain env ``KSDegree.blocks ``KSSeed.LatticeMap.lastLine
+  proofChain env ``KSDegree.pure ``KSDegree.normIndex
+  proofChain env ``KSDegree.top ``KSDegree.normIndex
+  proofChain env ``KSDegree.top ``KSDegree.zeroSum
+  proofChain env ``KSDegree.rankTwoTests ``KSSeed.rankTwo
+  proofChain env ``KSDegree.rankTwoTests ``KSSeed.seeds
+  proofChain env ``KSDegree.rankTwoTests ``KSSeed.actualIsogeny
+  proofChain env ``KSDegree.rankTwoTests ``KSSeed.thirtyTwo
+  proofChain env ``KSDegree.rankTwoTests ``KSSeed.scalarSections
+  proofChain env ``KSDegree.rankTwoTests ``KSSeed.liftEntire
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.pure
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.blocks
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.top
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.strict
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.stable
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.stableTwist
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.Vector.crosses
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.Vector.sameAxis
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.Vector.aligned
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.Vector.ruledOut
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.nonnegative
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.divided
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.differCut
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.uniform
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.firstEntire
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.latticeRoot
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.sigmaI
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.allRoots
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.Section.nowhere
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.logarithm
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.translatedVector
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.ratioEntire
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.pathI
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.mateDegree
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.actsBack
+  proofChain env ``KSDegree.rankTwoTests ``KSDegree.convertTwist
+  proofChain env ``KSDegree.rankTwoTests ``KSSeed.forbidden
+  proofChain env ``KSDegree.rankTwoTests ``KSSeed.meanTerm

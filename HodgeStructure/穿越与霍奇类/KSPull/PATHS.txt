@@ -1,0 +1,193 @@
+import KSFullPullWitness
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(info.isTheorem || name == ``KSDegree.divided || name == ``KSDegree.blockSection || name == ``KSDegree.Scalar.row || name == ``KSDegree.Scalar.column || name == ``KSDegree.Line.D || name == ``KSDegree.someScale || name == ``KSDegree.Line.logF) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSSmooth.","KSPull."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSSmooth.smooth ``KSSmooth.agree
+  proofChain env ``KSSmooth.smooth ``KSSmooth.agreeNext
+  proofChain env ``KSSmooth.smooth ``KSSmooth.weighted
+  proofChain env ``KSSmooth.smooth ``KSSmooth.covers
+  proofChain env ``KSSmooth.smooth ``KSSmooth.stripSmooth
+  proofChain env ``KSSmooth.direct ``KSSmooth.deck
+  proofChain env ``KSSmooth.direct ``KSSmooth.imagShift
+  proofChain env ``KSSmooth.direct ``KSSmooth.realShift
+  proofChain env ``KSSmooth.direct ``KSSeed.ladderAdd
+  proofChain env ``KSSmooth.direct ``KSSeed.shiftGeneral
+  proofChain env ``KSSmooth.gaugeVSmooth ``KSSmooth.heightSmooth
+  proofChain env ``KSSmooth.gaugeVSmooth ``KSSmooth.realSmooth
+  proofChain env ``KSSmooth.gaugeVSmooth ``KSSmooth.smooth
+  proofChain env ``KSSmooth.unitaryU ``KSSmooth.oneStep
+  proofChain env ``KSSmooth.unitaryU ``KSSmooth.direct
+  proofChain env ``KSSmooth.unitaryU ``KSSmooth.periodWeight
+  proofChain env ``KSSmooth.unitaryV ``KSSmooth.oneStep
+  proofChain env ``KSSmooth.unitaryV ``KSSmooth.direct
+  proofChain env ``KSSmooth.unitaryV ``KSSmooth.periodWeight
+  proofChain env ``KSSmooth.unitaryV ``KSSeed.determinantLine
+  proofChain env ``KSSmooth.flowU ``KSSmooth.cocycle
+  proofChain env ``KSSmooth.flowU ``KSSmooth.unitaryU
+  proofChain env ``KSSmooth.flowV ``KSSmooth.cocycle
+  proofChain env ``KSSmooth.flowV ``KSSmooth.unitaryV
+  proofChain env ``KSSmooth.flowV ``KSSeed.LatticeMap.twistLaw
+  proofChain env ``KSSmooth.transitionLaw ``KSSmooth.gaugeLaw
+  proofChain env ``KSSmooth.transitionLaw ``KSSmooth.chiDerivative
+  proofChain env ``KSSmooth.transitionLaw ``KSSmooth.diagDiff
+  proofChain env ``KSSmooth.principal ``KSSmooth.diagDiff
+  proofChain env ``KSSmooth.weightSixteen ``KSSmooth.normalizedPair
+  proofChain env ``KSSmooth.weightSixteen ``KSSmooth.latticeCurvature
+  proofChain env ``KSSmooth.weightSixteen ``KSSmooth.exactCurvature
+  proofChain env ``KSSmooth.weightSixteen ``KSDegree.normIndex
+  proofChain env ``KSSmooth.weightSixteen ``KSDegree.top
+  proofChain env ``KSSmooth.responseMix ``KSSmooth.diffI
+  proofChain env ``KSSmooth.responseMix ``KSSmooth.moves
+  proofChain env ``KSSmooth.betaGauge ``KSSmooth.analytic.antiZero
+  proofChain env ``KSSmooth.betaGauge ``KSSmooth.compatibleFrame
+  proofChain env ``KSSmooth.betaGauge ``KSSmooth.antiTranslate
+  proofChain env ``KSSmooth.betaGauge ``KSSmooth.antiMul
+  proofChain env ``KSSmooth.betaGauge ``KSSmooth.diffMul
+  proofChain env ``KSSmooth.frameLaw ``KSSmooth.betaGauge
+  proofChain env ``KSSmooth.frameLaw ``KSSmooth.betaModel
+  proofChain env ``KSSmooth.frameLaw ``KSSmooth.skewCovariance
+  proofChain env ``KSSmooth.frameLaw ``KSSmooth.skewDiff
+  proofChain env ``KSSmooth.frameLaw ``KSSmooth.extracts
+  proofChain env ``KSSmooth.frameLaw ``KSSmooth.responseMix
+  proofChain env ``KSSmooth.trueModel ``KSSmooth.chernRegular
+  proofChain env ``KSSmooth.trueModel ``KSSmooth.frameLaw
+  proofChain env ``KSSmooth.trueModel ``KSSmooth.transitionLaw
+  proofChain env ``KSSmooth.trueModel ``KSSmooth.isSkew
+  proofChain env ``KSSmooth.trueModel ``KSSmooth.chernScale
+  proofChain env ``KSSmooth.trueModel ``KSSmooth.chernAdd
+  proofChain env ``KSSmooth.trueModel ``KSSmooth.regular.inv
+  proofChain env ``KSSmooth.trueModel ``KSSmooth.regular.derivative
+  proofChain env ``KSSmooth.original ``KSSmooth.workingU
+  proofChain env ``KSSmooth.original ``KSSmooth.unitaryU
+  proofChain env ``KSSmooth.original ``KSSmooth.gaugeUSmooth
+  proofChain env ``KSSmooth.original ``KSSmooth.flowU
+  proofChain env ``KSSmooth.original ``KSSmooth.turns
+  proofChain env ``KSSmooth.lifted ``KSSmooth.workingV
+  proofChain env ``KSSmooth.lifted ``KSSmooth.unitaryV
+  proofChain env ``KSSmooth.lifted ``KSSmooth.gaugeVSmooth
+  proofChain env ``KSSmooth.lifted ``KSSmooth.flowV
+  proofChain env ``KSSmooth.lifted ``KSSmooth.turns
+  proofChain env ``KSSmooth.primitiveFails ``KSSmooth.trueAtZero
+  proofChain env ``KSSmooth.primitiveFails ``KSSmooth.sameNear
+  proofChain env ``KSSmooth.primitiveFails ``KSSmooth.agreesNear
+  proofChain env ``KSSmooth.primitiveFails ``KSSmooth.stripChern
+  proofChain env ``KSSmooth.primitiveFails ``KSSmooth.localGauge
+  proofChain env ``KSSmooth.primitiveFails ``KSSmooth.vanished
+  proofChain env ``KSSmooth.primitiveFails ``KSSmooth.radialTurn
+  proofChain env ``KSSmooth.primitiveFails ``KSSmooth.logDerivative
+  proofChain env ``KSSmooth.primitiveFails ``KSSmooth.latticeCurvature
+  proofChain env ``KSSmooth.primitiveFails ``KSDegree.midDegrees
+  proofChain env ``KSPull.directional ``KSPull.derivativeEntry
+  proofChain env ``KSPull.directional ``KSPull.unpack
+  proofChain env ``KSPull.moved ``KSPull.directional
+  proofChain env ``KSPull.natural ``KSPull.directional
+  proofChain env ``KSPull.compare ``KSChern.normHomologous
+  proofChain env ``KSPull.compare ``KSChern.transgression
+  proofChain env ``KSPull.compare ``KSChern.exactChange
+  proofChain env ``KSPull.compare ``KSChern.bianchi
+  proofChain env ``KSPull.compare ``KSSmooth.trueModel
+  proofChain env ``KSPull.compare ``KSSmooth.zeroModel
+  proofChain env ``KSPull.onGrid ``KSPull.pairIntegral
+  proofChain env ``KSPull.onGrid ``KSPull.splitField
+  proofChain env ``KSPull.onGrid ``KSSmooth.latticeCurvature
+  proofChain env ``KSPull.onGrid ``KSPull.natural
+  proofChain env ``KSPull.actualRead ``KSPull.compare
+  proofChain env ``KSPull.actualRead ``KSPull.onGrid
+  proofChain env ``KSPull.actualRead ``KSPull.fromHalf
+  proofChain env ``KSPull.actualRead ``KSTorus.integralExact
+  proofChain env ``KSPull.actualRead ``KSChern.fullRead
+  proofChain env ``KSPull.actualRead ``KSChern.transgression
+  proofChain env ``KSPull.actualRead ``KSChern.bianchi
+  proofChain env ``KSPull.blockClass ``KSPull.originalRead
+  proofChain env ``KSPull.blockClass ``KSPull.liftedRead
+  proofChain env ``KSPull.blockClass ``KSDegree.top
+  proofChain env ``KSPull.blockClass ``KSPull.actualRead
+  proofChain env ``KSPull.blockClass ``KSChern.transgression
+  proofChain env ``KSPull.intertwines ``KSPull.antiZero
+  proofChain env ``KSPull.intertwines ``KSPull.antiOne
+  proofChain env ``KSPull.intertwines ``KSSmooth.compatibleFrame
+  proofChain env ``KSPull.intertwines ``KSPull.directional
+  proofChain env ``KSPull.square ``KSChern.barConjugate
+  proofChain env ``KSPull.square ``KSPull.intertwines
+  proofChain env ``KSPull.square ``KSPull.flatSquare
+  proofChain env ``KSPull.square ``KSChern.readBar
+  proofChain env ``KSPull.typeOne ``KSPull.square
+  proofChain env ``KSPull.typeOne ``KSChern.normalizedSymbol
+  proofChain env ``KSPull.typeOne ``KSChern.antiCommutator
+  proofChain env ``KSPull.blockRespects ``KSPull.axes
+  proofChain env ``KSPull.blockRespects ``KSPull.jeAt
+  proofChain env ``KSPull.wordRespects ``KSPull.blockRespects
+  proofChain env ``KSPull.wordRespects ``KSPull.addRespects
+  proofChain env ``KSPull.wordRespects ``KSPull.scaleRespects
+  proofChain env ``KSPull.rowTheorem ``KSPull.square
+  proofChain env ``KSPull.rowTheorem ``KSPull.typeOne
+  proofChain env ``KSPull.rowTheorem ``KSPull.wordRespects
+  proofChain env ``KSPull.rowTheorem ``KSPull.rows
+  proofChain env ``KSPull.rowTheorem ``KSPull.actualRead
+  proofChain env ``KSPull.rowTheorem ``KSPull.moved
+  proofChain env ``KSPull.rowTheorem ``KSChern.barConjugate
+  proofChain env ``KSPull.rowTheorem ``KSChern.transgression
+  proofChain env ``KSPull.rowTheorem ``KSChern.bianchi
+  proofChain env ``KSPull.rowTheorem ``KSTorus.integralExact
+  proofChain env ``KSPull.rowTheorem ``KSSmooth.frameLaw
+  proofChain env ``KSPull.rowTheorem ``KSSmooth.lifted
+  proofChain env ``KSPull.rowTheorem ``KSSmooth.analytic.antiZero
+  proofChain env ``KSPull.rowTheorem ``KSSmooth.diffMul
+  proofChain env ``KSPull.rowTheorem ``KSSmooth.gaugeVSmooth
+  proofChain env ``KSPull.rowTheorem ``KSSmooth.smooth
+  proofChain env ``KSPull.rowTheorem ``KSSeed.ladderAdd
+  proofChain env ``KSPull.rowTheorem ``KSDegree.normIndex
+  proofChain env ``KSPull.examples ``KSPull.square
+  proofChain env ``KSPull.examples ``KSPull.typeOne
+  proofChain env ``KSPull.examples ``KSPull.blockClass
+  proofChain env ``KSPull.examples ``KSSmooth.trueModel
+  proofChain env ``KSPull.examples ``KSSmooth.gaugeLaw
+  proofChain env ``KSPull.examples ``KSSmooth.unitaryV
+  proofChain env ``KSPull.examples ``KSPull.onGrid
+  proofChain env ``KSPull.examples ``KSTorus.integralExact
+  proofChain env ``KSPull.examples ``KSChern.transgression
+  proofChain env ``KSPull.surfaceWitness ``KSPull.examples
+  proofChain env ``KSPull.surfaceWitness ``KSDegree.strict
+  proofChain env ``KSPull.surfaceWitness ``KSDegree.rankTwoTests
+  proofChain env ``KSPull.surfaceWitness ``KSPull.square
+  proofChain env ``KSPull.surfaceWitness ``KSPull.blockClass
+  proofChain env ``KSPull.surfaceWitness ``KSPull.compare
+  proofChain env ``KSPull.surfaceWitness ``KSSmooth.primitiveFails
+  proofChain env ``KSPull.surfaceWitness ``KSSmooth.trueAtZero
+  proofChain env ``KSPull.surfaceWitness ``KSSmooth.smooth
+  proofChain env ``KSPull.surfaceWitness ``KSSmooth.isSkew
+  proofChain env ``KSPull.surfaceWitness ``KSSmooth.responseMix
+  proofChain env ``KSPull.surfaceWitness ``KSSmooth.compatibleFrame
+  proofChain env ``KSPull.surfaceWitness ``KSChern.bianchi
+  proofChain env ``KSPull.surfaceWitness ``KSChern.transgression
+  proofChain env ``KSPull.surfaceWitness ``KSTorus.integralExact
+  proofChain env ``KSPull.surfaceWitness ``KSDegree.stable
+  proofChain env ``KSPull.surfaceWitness ``KSDegree.Vector.aligned
+  proofChain env ``KSPull.surfaceWitness ``KSDegree.nonnegative
+  proofChain env ``KSPull.surfaceWitness ``KSSeed.scalarSections
+  proofChain env ``KSPull.surfaceWitness ``KSSeed.meanTerm
