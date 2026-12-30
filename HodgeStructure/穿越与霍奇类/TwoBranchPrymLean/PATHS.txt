@@ -1,0 +1,84 @@
+import BranchPrym.Trace
+import BranchPrym.Lift
+import BranchPrym.Certificate
+import BranchPrym.Plane
+import BranchPrym.F19
+import BranchPrym.F31
+import BranchPrym.F61
+import BranchPrym.F71
+import BranchPrym.Rank
+import BranchPrym.B19
+import BranchPrym.B31
+import BranchPrym.Combine
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["BranchPrym."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``BranchPrym.first_marker ``BranchPrym.two_markers
+  proofChain env ``BranchPrym.first_marker ``BranchPrym.marker
+  proofChain env ``BranchPrym.first_marker ``BranchPrym.first_term
+  proofChain env ``BranchPrym.first_marker ``BranchPrym.sixth
+  proofChain env ``BranchPrym.first_marker ``BranchPrym.inverse
+  proofChain env ``BranchPrym.first_marker ``BranchPrym.derivative_eq
+  proofChain env ``BranchPrym.first_marker ``BranchPrym.q19derivative
+  proofChain env ``BranchPrym.first_marker ``BranchPrym.q19combination
+  proofChain env ``BranchPrym.first_marker ``BranchPrym.certificate
+  proofChain env ``BranchPrym.first_marker ``BranchPrym.combined
+  proofChain env ``BranchPrym.first_marker ``BranchPrym.coefficients
+  proofChain env ``BranchPrym.first_marker ``BranchPrym.cast_equal
+  proofChain env ``BranchPrym.q19zero ``BranchPrym.q19verified
+  proofChain env ``BranchPrym.q19zero ``BranchPrym.separates
+  proofChain env ``BranchPrym.q19zero ``BranchPrym.single
+  proofChain env ``BranchPrym.q19zero ``BranchPrym.vanishing
+  proofChain env ``BranchPrym.q19zero ``BranchPrym.ev_equal
+  proofChain env ``BranchPrym.q19bound ``BranchPrym.q19fibre
+  proofChain env ``BranchPrym.second_marker ``BranchPrym.two_markers
+  proofChain env ``BranchPrym.second_marker ``BranchPrym.marker
+  proofChain env ``BranchPrym.second_marker ``BranchPrym.first_term
+  proofChain env ``BranchPrym.second_marker ``BranchPrym.sixth
+  proofChain env ``BranchPrym.second_marker ``BranchPrym.inverse
+  proofChain env ``BranchPrym.second_marker ``BranchPrym.derivative_eq
+  proofChain env ``BranchPrym.second_marker ``BranchPrym.q31derivative
+  proofChain env ``BranchPrym.second_marker ``BranchPrym.q31combination
+  proofChain env ``BranchPrym.second_marker ``BranchPrym.certificate
+  proofChain env ``BranchPrym.second_marker ``BranchPrym.combined
+  proofChain env ``BranchPrym.second_marker ``BranchPrym.coefficients
+  proofChain env ``BranchPrym.second_marker ``BranchPrym.cast_equal
+  proofChain env ``BranchPrym.q31zero ``BranchPrym.q31verified
+  proofChain env ``BranchPrym.q31zero ``BranchPrym.separates
+  proofChain env ``BranchPrym.q31zero ``BranchPrym.single
+  proofChain env ``BranchPrym.q31zero ``BranchPrym.vanishing
+  proofChain env ``BranchPrym.q31zero ``BranchPrym.ev_equal
+  proofChain env ``BranchPrym.q31bound ``BranchPrym.q31fibre
+  proofChain env ``BranchPrym.q61obstructs ``BranchPrym.obstruction
+  proofChain env ``BranchPrym.q61obstructs ``BranchPrym.q61combination
+  proofChain env ``BranchPrym.q61obstructs ``BranchPrym.certificate
+  proofChain env ``BranchPrym.q61obstructs ``BranchPrym.combined
+  proofChain env ``BranchPrym.q71obstructs ``BranchPrym.obstruction
+  proofChain env ``BranchPrym.q71obstructs ``BranchPrym.q71combination
+  proofChain env ``BranchPrym.q71obstructs ``BranchPrym.certificate
+  proofChain env ``BranchPrym.q71obstructs ``BranchPrym.combined

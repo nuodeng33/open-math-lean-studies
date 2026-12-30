@@ -1,0 +1,99 @@
+import RoutesConcrete
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Routes."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Routes.twenty_five ``Routes.conflict
+  proofChain env ``Routes.twenty_five ``Routes.first_run
+  proofChain env ``Routes.twenty_five ``Routes.two_runs
+  proofChain env ``Routes.twenty_five ``Routes.schedule
+  proofChain env ``Routes.twenty_five ``Routes.shared
+  proofChain env ``Routes.twenty_five ``Routes.optimal
+  proofChain env ``Routes.twenty_five ``Routes.one_opt
+  proofChain env ``Routes.twenty_five ``Routes.two_opt
+  proofChain env ``Routes.twenty_five ``Routes.strict
+  proofChain env ``Routes.twenty_five ``Routes.trim
+  proofChain env ``Routes.hundred_twenty_five ``Routes.forced
+  proofChain env ``Routes.hundred_twenty_five ``Routes.one_bound
+  proofChain env ``Routes.hundred_twenty_five ``Routes.idle
+  proofChain env ``Routes.hundred_twenty_five ``Routes.schedule
+  proofChain env ``Routes.hundred_twenty_five ``Routes.support
+  proofChain env ``Routes.hundred_twenty_five ``Routes.linked
+  proofChain env ``Routes.conflict ``Routes.first_table
+  proofChain env ``Routes.conflict ``Routes.two_axes
+  proofChain env ``Routes.conflict ``Routes.first_leg
+  proofChain env ``Routes.conflict ``Routes.first_run
+  proofChain env ``Routes.conflict ``Routes.two_runs
+  proofChain env ``Routes.conflict ``Routes.schedule
+  proofChain env ``Routes.conflict ``Routes.optimal
+  proofChain env ``Routes.conflict ``Routes.two_opt
+  proofChain env ``Routes.conflict ``Routes.strict
+  proofChain env ``Routes.conflict ``Routes.factor25
+  proofChain env ``Routes.conflict ``Routes.weight_product
+  proofChain env ``Routes.conflict ``Routes.tail_bound
+  proofChain env ``Routes.conflict ``Routes.last_step
+  proofChain env ``Routes.conflict ``Routes.min_exp
+  proofChain env ``Routes.conflict ``Routes.axis
+  proofChain env ``Routes.conflict ``Routes.half_power
+  proofChain env ``Routes.conflict ``Routes.entry_cost
+  proofChain env ``Routes.conflict ``Routes.one_opt
+  proofChain env ``Routes.conflict ``Routes.one_cost
+  proofChain env ``Routes.conflict ``Routes.one_bound
+  proofChain env ``Routes.conflict ``Routes.basic_cost
+  proofChain env ``Routes.conflict ``Routes.final_apart
+  proofChain env ``Routes.conflict ``Routes.final_period
+  proofChain env ``Routes.conflict ``Routes.final_null
+  proofChain env ``Routes.conflict ``Routes.meeting
+  proofChain env ``Routes.conflict ``Routes.support
+  proofChain env ``Routes.conflict ``Routes.middle
+  proofChain env ``Routes.conflict ``Routes.gauss
+  proofChain env ``Routes.conflict ``Routes.trim
+  proofChain env ``Routes.any_iff ``Routes.limits
+  proofChain env ``Routes.any_iff ``Routes.excess
+  proofChain env ``Routes.any_iff ``Routes.depth_le
+  proofChain env ``Routes.any_iff ``Routes.square_depth
+  proofChain env ``Routes.any_iff ``Routes.depth_ge
+  proofChain env ``Routes.any_iff ``Routes.half_power
+  proofChain env ``Routes.any_iff ``Routes.scale_read
+  proofChain env ``Routes.any_iff ``Routes.schedule
+  proofChain env ``Routes.any_iff ``Routes.support
+  proofChain env ``Routes.any_iff ``Routes.linked
+  proofChain env ``Routes.any_iff ``Routes.final_null
+  proofChain env ``Routes.any_iff ``Routes.final_period
+  proofChain env ``Routes.any_iff ``Routes.meeting
+  proofChain env ``Routes.any_iff ``Routes.tail_unit
+  proofChain env ``Routes.any_iff ``Routes.take_two
+  proofChain env ``Routes.any_iff ``Routes.lead
+  proofChain env ``Routes.any_iff ``Routes.cop
+  proofChain env ``Routes.one_iff ``Routes.limits
+  proofChain env ``Routes.one_iff ``Routes.one_opt
+  proofChain env ``Routes.one_iff ``Routes.first_run
+  proofChain env ``Routes.one_iff ``Routes.first_table
+  proofChain env ``Routes.one_iff ``Routes.basic_sep
+  proofChain env ``Routes.one_iff ``Routes.basic_cost
+  proofChain env ``Routes.one_iff ``Routes.base
+  proofChain env ``Routes.one_iff ``Routes.excess

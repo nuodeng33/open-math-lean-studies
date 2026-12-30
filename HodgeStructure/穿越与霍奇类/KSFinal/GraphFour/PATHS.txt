@@ -1,0 +1,90 @@
+import KSFinalGraphFourCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.GraphFour.across ``KSFinal.GraphFour.roll
+  proofChain env ``KSFinal.GraphFour.cut_edge ``KSFinal.GraphFour.cut_line
+  proofChain env ``KSFinal.GraphFour.proper ``KSFinal.GraphFour.cut_edge
+  proofChain env ``KSFinal.GraphFour.output_one ``KSFinal.GraphFour.cut_output
+  proofChain env ``KSFinal.GraphFour.row ``KSFinal.GraphFour.cut_edge
+  proofChain env ``KSFinal.GraphFour.row ``KSFinal.GraphFour.output_one
+  proofChain env ``KSFinal.GraphFour.choose_rows ``KSFinal.GraphFour.row
+  proofChain env ``KSFinal.GraphFour.choose_rows ``KSFinal.GraphFour.separate
+  proofChain env ``KSFinal.GraphFour.choose_rows ``KSFinal.GraphFour.subcount
+  proofChain env ``KSFinal.GraphFour.sum_cost ``KSFinal.CarrierUnion.subadd
+  proofChain env ``KSFinal.GraphFour.sum_value ``KSFinal.CarrierUnion.value_add
+  proofChain env ``KSFinal.GraphFour.assemble ``KSFinal.GraphFour.sum_cost
+  proofChain env ``KSFinal.GraphFour.assemble ``KSFinal.GraphFour.sum_value
+  proofChain env ``KSFinal.GraphFour.assemble ``KSFinal.GraphFour.across
+  proofChain env ``KSFinal.GraphFour.assemble ``KSFinal.CarrierUnion.cost_buy
+  proofChain env ``KSFinal.GraphFour.assemble ``KSFinal.CarrierUnion.value_buy
+  proofChain env ``KSFinal.GraphFour.possible_iff ``KSFinal.GraphFour.assemble
+  proofChain env ``KSFinal.GraphFour.possible_iff ``KSFinal.GraphFour.choose_rows
+  proofChain env ``KSFinal.GraphFour.tensor ``KSFinal.GraphFour.possible_iff
+  proofChain env ``KSFinal.GraphFour.tensor ``KSFinal.CarrierUnion.cover
+  proofChain env ``KSFinal.GraphFour.tensor ``KSFinal.CarrierUnion.count_slots
+  proofChain env ``KSFinal.GraphFour.tensor ``KSFinal.CarrierUnion.nonempty_slots
+  proofChain env ``KSFinal.GraphFour.tensor ``KSFinal.GraphFour.row
+  proofChain env ``KSFinal.GraphFour.tensor ``KSFinal.GraphFour.cut_edge
+  proofChain env ``KSFinal.GraphFour.tensor ``KSFinal.GraphFour.roll
+  proofChain env ``KSFinal.GraphFour.single ``KSFinal.GraphFour.tensor
+  proofChain env ``KSFinal.GraphFour.direct_sum ``KSFinal.GraphFour.single
+  proofChain env ``KSFinal.GraphFour.direct_sum ``KSFinal.GraphFour.tensor
+  proofChain env ``KSFinal.GraphFour.signs_to_balance ``KSFinal.GraphFour.same_sign
+  proofChain env ``KSFinal.GraphFour.signs_to_balance ``KSFinal.GraphFour.pair_mod
+  proofChain env ``KSFinal.GraphFour.detects ``KSFinal.GraphFour.signs_to_balance
+  proofChain env ``KSFinal.GraphFour.detects ``KSFinal.GraphFour.choose_rows
+  proofChain env ``KSFinal.GraphFour.detects ``KSFinal.GraphFour.row
+  proofChain env ``KSFinal.GraphFour.detects ``KSFinal.GraphFour.cut_edge
+  proofChain env ``KSFinal.GraphFour.split ``KSFinal.GraphFour.pair
+  proofChain env ``KSFinal.GraphFour.Chain.exact_count ``KSFinal.GraphFour.Chain.attain
+  proofChain env ``KSFinal.GraphFour.Chain.exact_count ``KSFinal.GraphFour.Chain.bound
+  proofChain env ``KSFinal.GraphFour.Chain.forced ``KSFinal.GraphFour.Chain.empty_middle
+  proofChain env ``KSFinal.GraphFour.Chain.jump ``KSFinal.GraphFour.Chain.pattern
+  proofChain env ``KSFinal.GraphFour.Counts.supported ``KSFinal.GraphFour.Counts.criterion
+  proofChain env ``KSFinal.GraphFour.Counts.tensor_support ``KSFinal.GraphFour.Counts.supported
+  proofChain env ``KSFinal.GraphFour.Counts.monotone ``KSFinal.GraphFour.Counts.supported
+  proofChain env ``KSFinal.GraphFour.Counts.one_full ``KSFinal.GraphFour.Counts.shared_iff
+  proofChain env ``KSFinal.GraphFour.Counts.one_full ``KSFinal.GraphFour.Counts.monotone
+  proofChain env ``KSFinal.GraphFour.Counts.one_full ``KSFinal.GraphFour.Counts.first
+  proofChain env ``KSFinal.GraphFour.Counts.degrees ``KSFinal.GraphFour.Counts.one_full
+  proofChain env ``KSFinal.GraphFour.Counts.degrees ``KSFinal.GraphFour.Counts.supported
+  proofChain env ``KSFinal.GraphFour.Counts.degrees ``KSFinal.GraphFour.Counts.criterion
+  proofChain env ``KSFinal.GraphFour.Counts.capacity ``KSFinal.GraphFour.Counts.shared_iff
+  proofChain env ``KSFinal.GraphFour.Counts.star_step ``KSFinal.GraphFour.Counts.criterion
+  proofChain env ``KSFinal.GraphFour.Counts.tower ``KSFinal.GraphFour.Counts.star_step
+  proofChain env ``KSFinal.GraphFour.Counts.tower ``KSFinal.GraphFour.Counts.shared_iff
+  proofChain env ``KSFinal.GraphFour.Counts.tower ``KSFinal.GraphFour.Counts.fourth
+  proofChain env ``KSFinal.GraphFour.Counts.top ``KSFinal.GraphFour.Counts.shared_iff
+  proofChain env ``KSFinal.GraphFour.Counts.top ``KSFinal.GraphFour.Counts.fourth
+  proofChain env ``KSFinal.GraphFour.Counts.first_gap ``KSFinal.GraphFour.Counts.tower
+  proofChain env ``KSFinal.GraphFour.Counts.first_gap ``KSFinal.GraphFour.Counts.top
+  proofChain env ``KSFinal.GraphFour.Counts.first_gap ``KSFinal.GraphFour.Counts.star_step
+  proofChain env ``KSFinal.GraphFour.Counts.growing_gap ``KSFinal.GraphFour.Counts.crude
+  proofChain env ``KSFinal.GraphFour.Counts.growing_gap ``KSFinal.GraphFour.Counts.grow_exp
+  proofChain env ``KSFinal.GraphFour.Counts.growing_gap ``KSFinal.GraphFour.Counts.eight

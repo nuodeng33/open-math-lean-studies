@@ -1,0 +1,190 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+RoutesSpace f0fe417ac5338d30616975026ac7464b43ef9278cda484c7343f88352cf560a2
+RoutesRows 3e551479e68b88036ac378a87cd0158c77a5ccf60d98402c28c5839997fada06
+RoutesPowers a8d5d05a6ac65ab585f82f1cf5ba2b1340a543b263efddc684571b0df46a32cf
+RoutesFloor db268006cc7a2309b414f6cc98eec5ef2fd56314fd28e211c98e3a802ab57f00
+RoutesScale 2faa702ade1e11eb483b616580694316d5fcda86d6c6e3e94eaa3cbe34c98b0e
+RoutesCeiling 3bec36196f8f1e7ea2c3d2e9a7c403881bfd96bbc3374f1b128e74fc1083b580
+RoutesLower d7c10554dc36b400d5bc7ad1ac72f0bfa21d1fe82556152c4bcf004f5ff5f95c
+RoutesOne 042f3c5d96fa7f64f149437d15ce76dbccfca668dd6cb1ea2b2cac1b59b2b98e
+RoutesWitness 53213664f4b115861e49a9cbb31eab910cf7ac8602fb9daa35dfb18f74fd6dea
+RoutesStart ffadd5bc0d6279a09275b96e8720566971625caef5152eb82fb7a5ed36febacd
+RoutesTail 9bc25970c9dc9b92f78466b4cb8307db5ad09c9021234f2c8378b2a7fb527e92
+RoutesLeading 6fb3c7c0e14a471be4aeee2e6edaa32080d65022f469bbce134b8f26a9662845
+RoutesFrame 63c0c281f8f2fc14416ac3aa2c339ce09f59eb3a855820cb9a89a0c75d56e97e
+RoutesIndex 87e7aff9b49d221cd852aff11866b91ca3051cdb4a30e7be8764fa679e937984
+RoutesMeet 98f184a55ee7d5affd2c0aa5df7a8992b21605dcf5ba2709bb11262a05ceace7
+RoutesRealized 1dff101b8f167775074d34c2e8e9c8bcac83f7a1b7f0fee17ef3ef51335e4f33
+RoutesCommon d925b084e1432f853acb6c156a971f74fbb66a9a111cea40ff21cdd9475677b7
+RoutesWalk b9f8bd8eaa9424ea24e18b5fce6ce2e4237cee0049528e9ee64d1fc856ab5706
+RoutesSteps 3be8d05e1a526f5c75f994e4c8ecff00f80060d0b1ba396c74a8323b0db4b196
+RoutesRates 9a45c20d18e5b324d5b89ead78d12ee054a774c0433f4d28eb1b145e9f0f4e17
+RoutesBudget e053ee41e2fa75e0812bc382a81c0230a1c987c23bbdf11949b5c0f30fbb81b2
+RoutesTwo 4f5da1921ea39b15662ec32d0218dd3491708c79e9d9a6fd13b17f85557f4fd4
+RoutesZero e7919d21a63e82fbd929ec94a20329560b8624ad5e385f1ac70db7214a85da3f
+RoutesTable 23c19310a642ae75cc7b38c4feb51b521e885096ac6c7cc6559c62da40d2b2be
+RoutesTrade 2567c67165bdbfc565c8dd38ddd53c9ef08958f495814c922d05bb511aeaf8ca
+RoutesPreference 5cb27a13ff4927c56fcfae13eb63605ab447b0be11b5e6bb33767c99b42af118
+RoutesConflict 91a7c3f6d7b2e1c0f784f9143ec458e06307998a587c96665910c805e881a567
+RoutesModel bfbb93dbb8dadd4f9e09c9c3d8380e382984f8ac8242841ba73f4c507d4648ab
+RoutesConcrete 2d89661f1ab48c965789bd9b7fd5026dd0c29bcd9ef6d2a7e9fa46787e33bcbc
+RoutesAudit ca3273217f8c210f7a7222a78fceaf34f9f20e93857c2fb513bf24ff31cc9c11
+'Routes.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.f_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.f_le' depends on axioms: [propext]
+'Routes.f_sum' depends on axioms: [propext]
+'Routes.f_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.f1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.skip_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.nonunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.half_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.min_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.square_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.scale_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.double_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.depth_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.depth_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.polar' depends on axioms: [propext, Quot.sound]
+'Routes.first' depends on axioms: [propext]
+'Routes.last_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.one_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.one_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.entry_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.odd' depends on axioms: [propext]
+'Routes.gauss' depends on axioms: [propext, Quot.sound]
+'Routes.two_axes' depends on axioms: [propext]
+'Routes.two_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.basic_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.basic_cost' depends on axioms: [propext, Quot.sound]
+'Routes.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.first_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.tail_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.lift_beta' depends on axioms: [propext]
+'Routes.take_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.cop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.exact_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.split_aim' depends on axioms: [propext]
+'Routes.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.moved' depends on axioms: [propext]
+'Routes.final_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.meeting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.final_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.final_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.separate' depends on axioms: [propext]
+'Routes.birth' depends on axioms: [propext]
+'Routes.sign' depends on axioms: [propext]
+'Routes.first_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.first_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.two_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.endpoint' depends on axioms: [propext]
+'Routes.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.one_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.factor25' depends on axioms: [propext]
+'Routes.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.two_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.initial' depends on axioms: [propext, Quot.sound]
+'Routes.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.any_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.weight_product' depends on axioms: [propext]
+'Routes.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.detect4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.twenty_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.hundred_twenty_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 79 declarations
+Clean build PASS (local files)
+Inspector d4f494999b6cca2e68ed713c491e10a76e5fd5fd0b08bc967045939296be3bbc
+Routes.twenty_five -> Routes.conflict
+Routes.twenty_five -> Routes.conflict -> Routes.first_run
+Routes.twenty_five -> Routes.conflict -> Routes.schedule -> Routes.two_runs
+Routes.twenty_five -> Routes.conflict -> Routes.schedule
+Routes.twenty_five -> Routes.conflict -> Routes.schedule -> Routes.shared
+Routes.twenty_five -> Routes.conflict -> Routes.optimal
+Routes.twenty_five -> Routes.conflict -> Routes.optimal -> Routes.one_opt
+Routes.twenty_five -> Routes.conflict -> Routes.optimal -> Routes.two_opt
+Routes.twenty_five -> Routes.conflict -> Routes.strict
+Routes.twenty_five -> Routes.conflict -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.support -> Routes.middle -> Routes.trim
+Routes.hundred_twenty_five -> Routes.forced
+Routes.hundred_twenty_five -> Routes.forced -> Routes.one_opt -> Routes.one_bound
+Routes.hundred_twenty_five -> Routes.forced -> Routes.idle
+Routes.hundred_twenty_five -> Routes.schedule
+Routes.hundred_twenty_five -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.support
+Routes.hundred_twenty_five -> Routes.schedule -> Routes.shared -> Routes.linked
+Routes.conflict -> Routes.first_table
+Routes.conflict -> Routes.first_table -> Routes.two_axes
+Routes.conflict -> Routes.first_run -> Routes.first_leg
+Routes.conflict -> Routes.first_run
+Routes.conflict -> Routes.schedule -> Routes.two_runs
+Routes.conflict -> Routes.schedule
+Routes.conflict -> Routes.optimal
+Routes.conflict -> Routes.optimal -> Routes.two_opt
+Routes.conflict -> Routes.strict
+Routes.conflict -> Routes.strict -> Routes.factor25
+Routes.conflict -> Routes.strict -> Routes.weight_product
+Routes.conflict -> Routes.optimal -> Routes.two_opt -> Routes.tail_bound
+Routes.conflict -> Routes.optimal -> Routes.two_opt -> Routes.tail_bound -> Routes.last_step
+Routes.conflict -> Routes.optimal -> Routes.two_opt -> Routes.tail_bound -> Routes.last_step -> Routes.min_exp
+Routes.conflict -> Routes.optimal -> Routes.one_opt -> Routes.one_bound -> Routes.axis
+Routes.conflict -> Routes.optimal -> Routes.one_opt -> Routes.one_bound -> Routes.axis -> Routes.half_power
+Routes.conflict -> Routes.optimal -> Routes.two_opt -> Routes.entry_cost
+Routes.conflict -> Routes.optimal -> Routes.one_opt
+Routes.conflict -> Routes.optimal -> Routes.one_opt -> Routes.one_cost
+Routes.conflict -> Routes.optimal -> Routes.one_opt -> Routes.one_bound
+Routes.conflict -> Routes.first_table -> Routes.base -> Routes.basic_cost
+Routes.conflict -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.final_apart
+Routes.conflict -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.final_period
+Routes.conflict -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.final_null
+Routes.conflict -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.meeting
+Routes.conflict -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.support
+Routes.conflict -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.support -> Routes.middle
+Routes.conflict -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.support -> Routes.middle -> Routes.gauss
+Routes.conflict -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.support -> Routes.middle -> Routes.trim
+Routes.any_iff -> Routes.limits
+Routes.any_iff -> Routes.limits -> Routes.depth_le -> Routes.excess
+Routes.any_iff -> Routes.limits -> Routes.depth_le
+Routes.any_iff -> Routes.limits -> Routes.depth_le -> Routes.excess -> Routes.square_depth
+Routes.any_iff -> Routes.limits -> Routes.depth_ge
+Routes.any_iff -> Routes.limits -> Routes.depth_ge -> Routes.axis -> Routes.half_power
+Routes.any_iff -> Routes.limits -> Routes.depth_le -> Routes.excess -> Routes.scale_read
+Routes.any_iff -> Routes.schedule
+Routes.any_iff -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.support
+Routes.any_iff -> Routes.schedule -> Routes.shared -> Routes.linked
+Routes.any_iff -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.final_null
+Routes.any_iff -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.final_period
+Routes.any_iff -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.meeting
+Routes.any_iff -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.final_apart -> Routes.tail_unit
+Routes.any_iff -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.support -> Routes.middle -> Routes.take_two
+Routes.any_iff -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.final_period -> Routes.lead
+Routes.any_iff -> Routes.schedule -> Routes.shared -> Routes.linked -> Routes.final_period -> Routes.lead -> Routes.cop
+Routes.one_iff -> Routes.limits
+Routes.one_iff -> Routes.one_opt
+Routes.one_iff -> Routes.first_run
+Routes.one_iff -> Routes.first_table
+Routes.one_iff -> Routes.first_table -> Routes.base -> Routes.basic_sep
+Routes.one_iff -> Routes.first_table -> Routes.base -> Routes.basic_cost
+Routes.one_iff -> Routes.first_table -> Routes.base
+Routes.one_iff -> Routes.limits -> Routes.depth_le -> Routes.excess
+Proof term paths PASS: 70
+Local module replay PASS 30
+leanchecker --fresh RoutesAudit
+replaying RoutesAudit with --fresh
+Kernel replay PASS

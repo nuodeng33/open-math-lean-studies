@@ -1,0 +1,86 @@
+import KSFinalCarrierUnionCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.CarrierUnion.Tags.vanishes ``KSFinal.CarrierUnion.Tags.off
+  proofChain env ``KSFinal.CarrierUnion.Tags.detects ``KSFinal.CarrierUnion.Tags.own
+  proofChain env ``KSFinal.CarrierUnion.Tags.detects ``KSFinal.CarrierUnion.Tags.off
+  proofChain env ``KSFinal.CarrierUnion.Tags.bucket_pos ``KSFinal.CarrierUnion.Tags.positive
+  proofChain env ``KSFinal.CarrierUnion.Tags.key_pos ``KSFinal.CarrierUnion.Tags.bucket_pos
+  proofChain env ``KSFinal.CarrierUnion.Tags.target_pos ``KSFinal.CarrierUnion.Tags.bucket_pos
+  proofChain env ``KSFinal.CarrierUnion.Tags.distinct ``KSFinal.CarrierUnion.Tags.detects
+  proofChain env ``KSFinal.CarrierUnion.Tags.distinct ``KSFinal.CarrierUnion.Tags.vanishes
+  proofChain env ``KSFinal.CarrierUnion.Tags.full_row ``KSFinal.CarrierUnion.Tags.detects
+  proofChain env ``KSFinal.CarrierUnion.Tags.full_row ``KSFinal.CarrierUnion.Tags.vanishes
+  proofChain env ``KSFinal.CarrierUnion.menu ``KSFinal.CarrierUnion.cost_le
+  proofChain env ``KSFinal.CarrierUnion.menu ``KSFinal.CarrierUnion.cost_buy
+  proofChain env ``KSFinal.CarrierUnion.menu ``KSFinal.CarrierUnion.value_buy
+  proofChain env ``KSFinal.CarrierUnion.menu ``KSFinal.CarrierUnion.Tags.full_row
+  proofChain env ``KSFinal.CarrierUnion.menu ``KSFinal.CarrierUnion.Tags.total
+  proofChain env ``KSFinal.CarrierUnion.encode ``KSFinal.CarrierUnion.menu
+  proofChain env ``KSFinal.CarrierUnion.encode ``KSFinal.CarrierUnion.nonempty_slots
+  proofChain env ``KSFinal.CarrierUnion.encode ``KSFinal.CarrierUnion.count_slots
+  proofChain env ``KSFinal.CarrierUnion.encode ``KSFinal.CarrierUnion.scale
+  proofChain env ``KSFinal.CarrierUnion.encode ``KSFinal.CarrierUnion.Tags.distinct
+  proofChain env ``KSFinal.CarrierUnion.encode ``KSFinal.CarrierUnion.Tags.key_pos
+  proofChain env ``KSFinal.CarrierUnion.encode ``KSFinal.CarrierUnion.Tags.target_pos
+  proofChain env ``KSFinal.CarrierUnion.simultaneous ``KSFinal.CarrierUnion.cover
+  proofChain env ``KSFinal.CarrierUnion.simultaneous ``KSFinal.CarrierUnion.encode
+  proofChain env ``KSFinal.CarrierUnion.simultaneous ``KSFinal.CarrierUnion.menu
+  proofChain env ``KSFinal.CarrierUnion.simultaneous ``KSFinal.CarrierUnion.Tags.own
+  proofChain env ``KSFinal.CarrierUnion.Use.signed ``KSFinal.CarrierUnion.Use.times
+  proofChain env ``KSFinal.CarrierUnion.unroll ``KSFinal.CarrierUnion.Use.signed
+  proofChain env ``KSFinal.CarrierUnion.unroll ``KSFinal.CarrierUnion.Use.sum
+  proofChain env ``KSFinal.CarrierUnion.net ``KSFinal.CarrierUnion.take_one
+  proofChain env ``KSFinal.CarrierUnion.net ``KSFinal.CarrierUnion.cost_neg
+  proofChain env ``KSFinal.CarrierUnion.net ``KSFinal.CarrierUnion.value_neg
+  proofChain env ``KSFinal.CarrierUnion.net ``KSFinal.CarrierUnion.subadd
+  proofChain env ``KSFinal.CarrierUnion.net ``KSFinal.CarrierUnion.value_add
+  proofChain env ``KSFinal.CarrierUnion.use_iff ``KSFinal.CarrierUnion.unroll
+  proofChain env ``KSFinal.CarrierUnion.use_iff ``KSFinal.CarrierUnion.net
+  proofChain env ``KSFinal.CarrierUnion.all ``KSFinal.CarrierUnion.simultaneous
+  proofChain env ``KSFinal.CarrierUnion.all ``KSFinal.CarrierUnion.menu
+  proofChain env ``KSFinal.CarrierUnion.all ``KSFinal.CarrierUnion.Tags.full_row
+  proofChain env ``KSFinal.CarrierUnion.all ``KSFinal.CarrierUnion.Tags.detects
+  proofChain env ``KSFinal.CarrierUnion.all ``KSFinal.CarrierUnion.Tags.own
+  proofChain env ``KSFinal.CarrierUnion.all ``KSFinal.CarrierUnion.Tags.off
+  proofChain env ``KSFinal.CarrierUnion.all ``KSFinal.CarrierUnion.use_iff
+  proofChain env ``KSFinal.CarrierUnion.all ``KSFinal.CarrierUnion.Use.sum
+  proofChain env ``KSFinal.CarrierUnion.all ``KSFinal.CarrierUnion.take_one
+  proofChain env ``KSFinal.CarrierUnion.Width.exact_frontier ``KSFinal.CarrierUnion.Width.floor
+  proofChain env ``KSFinal.CarrierUnion.Width.invisible ``KSFinal.CarrierUnion.Width.exact_frontier
+  proofChain env ``KSFinal.CarrierUnion.Width.invisible ``KSFinal.CarrierUnion.Width.floor
+  proofChain env ``KSFinal.CarrierUnion.descend ``KSFinal.CarrierUnion.toward
+  proofChain env ``KSFinal.CarrierUnion.descend ``KSFinal.CarrierUnion.opposite
+  proofChain env ``KSFinal.CarrierUnion.descend ``KSFinal.CarrierUnion.size_le
+  proofChain env ``KSFinal.CarrierUnion.descend ``KSFinal.CarrierUnion.tick
+  proofChain env ``KSFinal.CarrierUnion.shorten ``KSFinal.CarrierUnion.descend
+  proofChain env ``KSFinal.CarrierUnion.bounded ``KSFinal.CarrierUnion.shorten
+  proofChain env ``KSFinal.CarrierUnion.bounded ``KSFinal.CarrierUnion.opposite
+  proofChain env ``KSFinal.CarrierUnion.bounded ``KSFinal.CarrierUnion.toward
+  proofChain env ``KSFinal.CarrierUnion.bounded ``KSFinal.CarrierUnion.size_le

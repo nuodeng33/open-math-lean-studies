@@ -1,0 +1,174 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+KSFinalCuPrimes 53cfac9cbc2d6a25f417ee257b17f31399129bfecd0d149de0db196841a8817c
+KSFinalCuRows 3b3e8cd19d95ceba704828597a2e19c281b73d38a74a26101ca023d40c65bbe8
+KSFinalCuCost 6c3c7276a313ed8b828744d79bcc5648f5a9184f34cd7c0b2b2e1a9cdc374697
+KSFinalCuVectors 827311991b35f783635a279f0eaedaa11468a724c10145c500d2de9d10bf03e2
+KSFinalCuUpward a307509a59c3a7e97418e0fa3a32aedc2e7aa5a0eb2926ed8c9e758da25416e7
+KSFinalGfWalk 5e8a5cbe4b9123989f32773c4d506817be3076dc720bdd026530840d6bc34d47
+KSFinalGfCut f00cb85733a36e59c34139c48d8998efacccb90cee53268414b5fc638e7457d9
+KSFinalGfTest b363840e76de0e8d1bdbb93d853d8b19c91efb34bc47f40d2426a2fb91c4c12e
+KSFinalGfSelect 0c1fa17f1f1ec90279cead073c842cf82df572c3dcf1f6c905700986aa910b1c
+KSFinalCuUse 4a2a0dde819a050ab6fd65e60533125e080216bbbedaac6198b0f75205edd7d2
+KSFinalCuNet 7dbc186dc26552e1a611b2a6034b84288bd1872f4825f2fdacdaa1e73510a41a
+KSFinalGfBuild ef83a8295a5428db6a03f6c0ba68d72b2feebc32c38b162de98d44ac330c3044
+KSFinalGfBudget 24bc8338167651576bf9365067c4b65b57f0649753a101fde0f227a19e59e743
+KSFinalGfSigns 1079b67c5eaaa25a9eea3ccf27b21d7c2123e1e154c05851842b2f70bf37d689
+KSFinalGfContract ada0327b160042448101afe868c6671aa9859e9622245f93c3f54a0e68c9039f
+KSFinalGfPowers 82119885279c357064b499ab4955da66e7491175e8b98a32a32405ba83bac2f9
+KSFinalGfCounts 97f314c9bd25a1d91456cd75cde2f1e30e51105015e16fd138ebc3c64861a245
+KSFinalGfShared b58161a4ce1780648fc65faf82b5c472605072b52392b1704a7a9019d1671f47
+KSFinalGfStars 3ecbfd52cf01c7707b3f626cb3779947c32b584c86497b65395c19ca85fb62ca
+KSFinalGfGap 867ef49ba2ebd140222eee0f79e86ca41595e8a192dcd6fc91bc56dee95d3d5b
+KSFinalGraphFourCheck d13636322d012b3b94390c7304bbea7e37185ddbb72a8d3301bd996e98028443
+'KSFinal.GraphFour.Ends' does not depend on any axioms
+'KSFinal.GraphFour.source' does not depend on any axioms
+'KSFinal.GraphFour.sink' does not depend on any axioms
+'KSFinal.GraphFour.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.out' does not depend on any axioms
+'KSFinal.GraphFour.roll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.cut_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.cut_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.cut_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.output_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.separate' does not depend on any axioms
+'KSFinal.GraphFour.subcount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.choose_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.sum_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.sum_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.possible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.direct_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.same_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.pair_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.signs_to_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Row' does not depend on any axioms
+'KSFinal.GraphFour.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.insertPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.insertAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.projectAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.split_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.project_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Chain.Count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Chain.least' does not depend on any axioms
+'KSFinal.GraphFour.Chain.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Chain.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Chain.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Chain.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Chain.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Chain.empty_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Chain.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.mult' does not depend on any axioms
+'KSFinal.GraphFour.Counts.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.fourth' does not depend on any axioms
+'KSFinal.GraphFour.Counts.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.tensor_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.Space' does not depend on any axioms
+'KSFinal.GraphFour.Counts.Shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.shared_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.Full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.one_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.star_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.first_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.excess' depends on axioms: [propext]
+'KSFinal.GraphFour.Counts.crude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.grow_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.GraphFour.Counts.eight' depends on axioms: [propext]
+'KSFinal.GraphFour.Counts.growing_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 82 declarations
+Clean build PASS (local files)
+Inspector d07848cd4dc9ff8642925df65e44552880fed940b351ef385a281c3ee4c22e87
+KSFinal.GraphFour.across -> KSFinal.GraphFour.roll
+KSFinal.GraphFour.cut_edge -> KSFinal.GraphFour.cut_line
+KSFinal.GraphFour.proper -> KSFinal.GraphFour.cut_edge
+KSFinal.GraphFour.output_one -> KSFinal.GraphFour.cut_output
+KSFinal.GraphFour.row -> KSFinal.GraphFour.cut_edge
+KSFinal.GraphFour.row -> KSFinal.GraphFour.output_one
+KSFinal.GraphFour.choose_rows -> KSFinal.GraphFour.row
+KSFinal.GraphFour.choose_rows -> KSFinal.GraphFour.separate
+KSFinal.GraphFour.choose_rows -> KSFinal.GraphFour.subcount
+KSFinal.GraphFour.sum_cost -> KSFinal.CarrierUnion.subadd
+KSFinal.GraphFour.sum_value -> KSFinal.CarrierUnion.value_add
+KSFinal.GraphFour.assemble -> KSFinal.GraphFour.sum_cost
+KSFinal.GraphFour.assemble -> KSFinal.GraphFour.sum_value
+KSFinal.GraphFour.assemble -> KSFinal.GraphFour.across
+KSFinal.GraphFour.assemble -> KSFinal.CarrierUnion.cost_buy
+KSFinal.GraphFour.assemble -> KSFinal.CarrierUnion.value_buy
+KSFinal.GraphFour.possible_iff -> KSFinal.GraphFour.assemble
+KSFinal.GraphFour.possible_iff -> KSFinal.GraphFour.choose_rows
+KSFinal.GraphFour.tensor -> KSFinal.GraphFour.possible_iff
+KSFinal.GraphFour.tensor -> KSFinal.CarrierUnion.cover
+KSFinal.GraphFour.tensor -> KSFinal.CarrierUnion.count_slots
+KSFinal.GraphFour.tensor -> KSFinal.CarrierUnion.nonempty_slots
+KSFinal.GraphFour.tensor -> KSFinal.GraphFour.possible_iff -> KSFinal.GraphFour.choose_rows -> KSFinal.GraphFour.row
+KSFinal.GraphFour.tensor -> KSFinal.GraphFour.possible_iff -> KSFinal.GraphFour.choose_rows -> KSFinal.GraphFour.row -> KSFinal.GraphFour.cut_edge
+KSFinal.GraphFour.tensor -> KSFinal.GraphFour.possible_iff -> KSFinal.GraphFour.assemble -> KSFinal.GraphFour.across -> KSFinal.GraphFour.roll
+KSFinal.GraphFour.single -> KSFinal.GraphFour.tensor
+KSFinal.GraphFour.direct_sum -> KSFinal.GraphFour.single
+KSFinal.GraphFour.direct_sum -> KSFinal.GraphFour.single -> KSFinal.GraphFour.tensor
+KSFinal.GraphFour.signs_to_balance -> KSFinal.GraphFour.same_sign
+KSFinal.GraphFour.signs_to_balance -> KSFinal.GraphFour.pair_mod
+KSFinal.GraphFour.detects -> KSFinal.GraphFour.signs_to_balance
+KSFinal.GraphFour.detects -> KSFinal.GraphFour.choose_rows
+KSFinal.GraphFour.detects -> KSFinal.GraphFour.choose_rows -> KSFinal.GraphFour.row
+KSFinal.GraphFour.detects -> KSFinal.GraphFour.choose_rows -> KSFinal.GraphFour.row -> KSFinal.GraphFour.cut_edge
+KSFinal.GraphFour.split -> KSFinal.GraphFour.pair
+KSFinal.GraphFour.Chain.exact_count -> KSFinal.GraphFour.Chain.attain
+KSFinal.GraphFour.Chain.exact_count -> KSFinal.GraphFour.Chain.bound
+KSFinal.GraphFour.Chain.forced -> KSFinal.GraphFour.Chain.empty_middle
+KSFinal.GraphFour.Chain.jump -> KSFinal.GraphFour.Chain.pattern
+KSFinal.GraphFour.Counts.supported -> KSFinal.GraphFour.Counts.criterion
+KSFinal.GraphFour.Counts.tensor_support -> KSFinal.GraphFour.Counts.supported
+KSFinal.GraphFour.Counts.monotone -> KSFinal.GraphFour.Counts.supported
+KSFinal.GraphFour.Counts.one_full -> KSFinal.GraphFour.Counts.shared_iff
+KSFinal.GraphFour.Counts.one_full -> KSFinal.GraphFour.Counts.monotone
+KSFinal.GraphFour.Counts.one_full -> KSFinal.GraphFour.Counts.first
+KSFinal.GraphFour.Counts.degrees -> KSFinal.GraphFour.Counts.one_full
+KSFinal.GraphFour.Counts.degrees -> KSFinal.GraphFour.Counts.supported
+KSFinal.GraphFour.Counts.degrees -> KSFinal.GraphFour.Counts.supported -> KSFinal.GraphFour.Counts.criterion
+KSFinal.GraphFour.Counts.capacity -> KSFinal.GraphFour.Counts.shared_iff
+KSFinal.GraphFour.Counts.star_step -> KSFinal.GraphFour.Counts.criterion
+KSFinal.GraphFour.Counts.tower -> KSFinal.GraphFour.Counts.star_step
+KSFinal.GraphFour.Counts.tower -> KSFinal.GraphFour.Counts.shared_iff
+KSFinal.GraphFour.Counts.tower -> KSFinal.GraphFour.Counts.fourth
+KSFinal.GraphFour.Counts.top -> KSFinal.GraphFour.Counts.top._simp_1_1 -> KSFinal.GraphFour.Counts.shared_iff
+KSFinal.GraphFour.Counts.top -> KSFinal.GraphFour.Counts.fourth
+KSFinal.GraphFour.Counts.first_gap -> KSFinal.GraphFour.Counts.tower
+KSFinal.GraphFour.Counts.first_gap -> KSFinal.GraphFour.Counts.top
+KSFinal.GraphFour.Counts.first_gap -> KSFinal.GraphFour.Counts.tower -> KSFinal.GraphFour.Counts.star_step
+KSFinal.GraphFour.Counts.growing_gap -> KSFinal.GraphFour.Counts.crude
+KSFinal.GraphFour.Counts.growing_gap -> KSFinal.GraphFour.Counts.grow_exp
+KSFinal.GraphFour.Counts.growing_gap -> KSFinal.GraphFour.Counts.eight
+Proof term paths PASS: 61
+leanchecker --fresh KSFinalGraphFourCheck
+replaying KSFinalGraphFourCheck with --fresh
+Kernel replay PASS
