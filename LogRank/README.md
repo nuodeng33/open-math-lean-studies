@@ -36,6 +36,20 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Raising the required fraction of matches
+
+[Precision.leading and Precision.coefficient](Lean/LogRank/PrecisionLeading.lean) prove for every sufficiently large rank bound $r$ and every finite Boolean table of ordinary real 0/1 rank at most $r$ that
+$$
+   \ln(D+1)\le\frac{45336}{\sqrt{52000000}}\sqrt{J\ln J},
+   \qquad J=2+\ln(r+1),\qquad 45336/\sqrt{52000000}<6.287.
+$$
+The coefficient improves the previous proof on this branch. The threshold is very large and the order of growth still exceeds every fixed power of $\ln r$. No claim of optimality or priority is made.
+
+* [Uniform contraction](Lean/LogRank/MatchScale.lean) holds for any $d\ge16$ and $N=t^d$ under [Room](Lean/LogRank/MatchScaleBounds.lean). For a list of rank at most $r'\le t^e$, the logarithmic retention cost is at most $N^6 t^{32}\ln(r'+1)$, the squared probe scale is $4N^4 t^{30}$, and the common support width is $2(r'+1)N^4 t^{30}$. The selected population and probe must work for every subsequent pair of test maps in the theorem. The cost exponents in $N$ tend to six and four as $d$ grows. The base threshold grows too.
+* [The detector](Lean/LogRank/MatchScaleMatch.lean) requires $da$ matches among $(d+1)a$ selected positions. The full tensor length is $256(18^{d+1}4\cdot 2^d+1)da$. The [rank descent](Lean/LogRank/MatchScaleDescent.lean) pays the length multiplier in the initial sketch. The [independent tests](Lean/LogRank/MatchScaleStage.lean) reduce the rank cost at every further scale.
+* In the protocol take $d=1920$ and $B=L^{120}$. At precision $a$ the choice $t=L^a$ gives $N=(B^a)^{16}$ and squared probe scale $4B^{64.25a}$. The [schedule](Lean/LogRank/PrecisionSchedule.lean) spends $43p$ stages at each $a=70,74,\ldots,466$, then $1508p$ at $470$ and $3760$ at $1$. The [integer bound](Lean/LogRank/PrecisionDiscrete.lean) is $D\le B^{45336}$ under the scale hypotheses and $r+1\le B^{26021392p}$. [Rounding](Lean/LogRank/PrecisionRound.lean) pays for a multiple of 120 before converting to the stated bound. The audit traces this through the graded inverse, the new detector, the common rectangle and the protocol on the original inputs.
+
+
 ### Certificates only on actual columns
 
 With the same parameters $H,a,M,k$ as in the next section, [Pledge.alternative](Lean/LogRank/PledgeAlternative.lean) retains the bound $D\le(3a+1)H^2+3$ or the same limits of $M+2r$ Boolean targets and $(M+2r)r^{-a}$ actual row mass. Again the labels are chosen before the basis and targets afterwards. The hypothesis on an individual recovery in the second case is now **local on the actual inputs**.

@@ -141,3 +141,4 @@ public import LogRank.BraidAlternative
 public import LogRank.GlideAlternative
 public import LogRank.OracleAlternative
 public import LogRank.PledgeAlternative
+public import LogRank.PrecisionLeading

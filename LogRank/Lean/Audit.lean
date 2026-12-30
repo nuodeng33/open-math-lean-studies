@@ -820,6 +820,11 @@ open Lean
 #print axioms LogRank.Pledge.actual
 #print axioms LogRank.Pledge.independent
 
+#print axioms LogRank.Precision.leading
+#print axioms LogRank.Precision.discrete
+#print axioms LogRank.MatchScale.crossed_contraction_supported
+#print axioms LogRank.Precision.Run.schedule
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -8597,7 +8602,128 @@ private def checkList28 : List (Name × List Name) := [
   (``LogRank.Pledge.independent, [
     ``LogRank.Pledge.merge,
     ``LogRank.Pledge.number,
-    ``LogRank.Pledge.pad])]
+    ``LogRank.Pledge.pad]),
+  (``LogRank.Precision.leading, [
+    ``LogRank.Rollover.convert,
+    ``LogRank.Precision.rounded,
+    ``LogRank.Precision.exponent_bound,
+    ``LogRank.Precision.radix,
+    ``LogRank.Slope.feasible,
+    ``LogRank.Precision.discrete,
+    ``LogRank.Precision.Radix.budget,
+    ``LogRank.Precision.Radix.retain,
+    ``LogRank.Precision.inject,
+    ``LogRank.Precision.lift_price,
+    ``LogRank.Precision.terminal,
+    ``LogRank.Precision.start,
+    ``LogRank.Precision.initial,
+    ``LogRank.Precision.marks,
+    ``LogRank.Precision.letters,
+    ``LogRank.Precision.alphabet,
+    ``LogRank.Precision.Run.schedule,
+    ``LogRank.Precision.Run.block,
+    ``LogRank.Precision.Run.ramp,
+    ``LogRank.Precision.step,
+    ``LogRank.Precision.iterate,
+    ``LogRank.Precision.after_clip,
+    ``LogRank.Precision.blocks,
+    ``LogRank.Precision.protocol_bound,
+    ``LogRank.Slope.refit,
+    ``LogRank.Slope.Fit.price,
+    ``LogRank.Grade.DoubleMark.Strong.recover_base,
+    ``LogRank.Square.Fast.DoubleMark.Strong.inverse,
+    ``LogRank.Beacon.masked,
+    ``LogRank.Asym.Blocks.protocol,
+    ``LogRank.Asym.Blocks.bits,
+    ``LogRank.MatchScale.passes,
+    ``LogRank.MatchScale.select,
+    ``LogRank.MatchScale.advance,
+    ``LogRank.MatchScale.crossed_contraction_supported,
+    ``LogRank.MatchScale.crossed_contraction_cut,
+    ``LogRank.MatchScale.crossed_contraction_rank,
+    ``LogRank.MatchScale.impossible,
+    ``LogRank.MatchScale.Witness.sketch,
+    ``LogRank.MatchScale.detector_stage,
+    ``LogRank.MatchScale.choose,
+    ``LogRank.MatchScale.level,
+    ``LogRank.MatchScale.threshold,
+    ``LogRank.MatchScale.rare,
+    ``LogRank.MatchScale.match_error,
+    ``LogRank.MatchScale.match_cost,
+    ``LogRank.MatchScale.independent_cost,
+    ``LogRank.MatchScale.rank_bound,
+    ``LogRank.MatchScale.slots,
+    ``LogRank.MatchScale.missing,
+    ``LogRank.MatchScale.descent,
+    ``LogRank.MatchScale.length_le]),
+  (``LogRank.Precision.discrete, [
+    ``LogRank.Precision.Radix.budget,
+    ``LogRank.Precision.Radix.retain,
+    ``LogRank.Precision.inject,
+    ``LogRank.Precision.lift_price,
+    ``LogRank.Precision.terminal,
+    ``LogRank.Precision.start,
+    ``LogRank.Precision.initial,
+    ``LogRank.Precision.marks,
+    ``LogRank.Precision.letters,
+    ``LogRank.Precision.alphabet,
+    ``LogRank.Precision.Run.schedule,
+    ``LogRank.Precision.Run.block,
+    ``LogRank.Precision.Run.ramp,
+    ``LogRank.Precision.step,
+    ``LogRank.Precision.iterate,
+    ``LogRank.Precision.after_clip,
+    ``LogRank.Precision.blocks,
+    ``LogRank.Precision.protocol_bound,
+    ``LogRank.Slope.refit,
+    ``LogRank.Slope.Fit.price,
+    ``LogRank.Grade.DoubleMark.Strong.recover_base,
+    ``LogRank.Square.Fast.DoubleMark.Strong.inverse,
+    ``LogRank.Beacon.masked,
+    ``LogRank.Asym.Blocks.protocol,
+    ``LogRank.Asym.Blocks.bits,
+    ``LogRank.MatchScale.passes,
+    ``LogRank.MatchScale.select,
+    ``LogRank.MatchScale.advance,
+    ``LogRank.MatchScale.crossed_contraction_supported,
+    ``LogRank.MatchScale.crossed_contraction_cut,
+    ``LogRank.MatchScale.crossed_contraction_rank,
+    ``LogRank.MatchScale.impossible,
+    ``LogRank.MatchScale.Witness.sketch,
+    ``LogRank.MatchScale.detector_stage,
+    ``LogRank.MatchScale.choose,
+    ``LogRank.MatchScale.level,
+    ``LogRank.MatchScale.threshold,
+    ``LogRank.MatchScale.rare,
+    ``LogRank.MatchScale.match_error,
+    ``LogRank.MatchScale.match_cost,
+    ``LogRank.MatchScale.independent_cost,
+    ``LogRank.MatchScale.rank_bound,
+    ``LogRank.MatchScale.slots,
+    ``LogRank.MatchScale.missing,
+    ``LogRank.MatchScale.descent,
+    ``LogRank.MatchScale.length_le]),
+  (``LogRank.MatchScale.crossed_contraction_supported, [
+    ``LogRank.MatchScale.crossed_contraction_cut,
+    ``LogRank.MatchScale.crossed_contraction_rank,
+    ``LogRank.MatchScale.impossible,
+    ``LogRank.MatchScale.Witness.sketch,
+    ``LogRank.MatchScale.detector_stage,
+    ``LogRank.MatchScale.choose,
+    ``LogRank.MatchScale.level,
+    ``LogRank.MatchScale.threshold,
+    ``LogRank.MatchScale.rare,
+    ``LogRank.MatchScale.match_error,
+    ``LogRank.MatchScale.match_cost,
+    ``LogRank.MatchScale.independent_cost,
+    ``LogRank.MatchScale.rank_bound,
+    ``LogRank.MatchScale.slots,
+    ``LogRank.MatchScale.missing,
+    ``LogRank.MatchScale.descent,
+    ``LogRank.MatchScale.length_le]),
+  (``LogRank.Precision.Run.schedule, [
+    ``LogRank.Precision.Run.ramp,
+    ``LogRank.Precision.Run.block])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26, checkList27, checkList28].flatten
@@ -8767,6 +8893,11 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
   if [``LogRank.Pledge.alternative, ``LogRank.Pledge.actual, ``LogRank.Pledge.independent].contains root then
     for prior in [``LogRank.Slope.leading, ``LogRank.Beacon.masked, ``LogRank.Braid.alternative, ``LogRank.Bracket.alternative, ``LogRank.SpanList.alternative,
         ``LogRank.Oracle.alternative, ``LogRank.Oracle.collapse, ``LogRank.Oracle.fixed, ``LogRank.Oracle.menu, ``LogRank.Oracle.classify, ``LogRank.Oracle.tree, ``LogRank.Glide.alternative] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Precision.leading, ``LogRank.Precision.discrete, ``LogRank.MatchScale.crossed_contraction_supported].contains root then
+    for prior in [``LogRank.Slope.leading, ``LogRank.Slope.discrete, ``LogRank.Slope.step, ``LogRank.Ribbon.discrete, ``LogRank.Ribbon.passes_of_power, ``LogRank.Rollover.leading, ``LogRank.Jet.SharpCross.crossed_contraction_supported, ``LogRank.Grade.SharpCross.advance, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
       if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
       logInfo m!"EXCLUDES {root} -> {prior}"
   for dep in deps do
