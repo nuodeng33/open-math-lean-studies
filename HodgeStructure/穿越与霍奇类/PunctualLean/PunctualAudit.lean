@@ -1,0 +1,34 @@
+import PunctualProduct
+
+#print axioms Punctual.Stable
+#print axioms Punctual.SemisimplePair
+#print axioms Punctual.stable_sub_one
+#print axioms Punctual.semisimple_sub_one
+#print axioms Punctual.decompose
+#print axioms Punctual.fixed_disjoint_range
+#print axioms Punctual.nilpotent_of_range_split
+#print axioms Punctual.nilpotent_of_ker_split
+#print axioms Punctual.rank_one_dichotomy
+#print axioms Punctual.nilpotent_pair_trivial
+#print axioms Punctual.unipotent_pair_trivial
+#print axioms Punctual.gram_range
+#print axioms Punctual.twisted_gram_range
+#print axioms Punctual.transvection_range
+#print axioms Punctual.rank_one_of_line
+#print axioms Punctual.interior_trivial
+#print axioms Punctual.line_from_pairings
+#print axioms Punctual.vanishing_relation
+#print axioms Punctual.parity
+#print axioms Punctual.parity_square
+#print axioms Punctual.sign_cancel
+#print axioms Punctual.LocalPairings
+#print axioms Punctual.alternating
+#print axioms Punctual.repeated_zero
+#print axioms Punctual.pairing_line
+#print axioms Punctual.other_value
+#print axioms Punctual.alternating_vanishes
+#print axioms Punctual.off_product
+#print axioms Punctual.off_product_trivial
+#print axioms Punctual.delete_trivial_factors
+#print axioms Punctual.identity_coefficient
+#print axioms Punctual.product_relation

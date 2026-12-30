@@ -1,0 +1,164 @@
+import KSFullReturned
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSTorus.Mark.manifold ``KSTorus.Mark.transition
+  proofChain env ``KSTorus.Mark.lie ``KSTorus.Mark.addAnalytic
+  proofChain env ``KSTorus.Mark.lie ``KSTorus.Mark.negAnalytic
+  proofChain env ``KSTorus.Mark.lie ``KSTorus.Mark.postAnalytic
+  proofChain env ``KSTorus.Mark.lie ``KSTorus.Mark.transition
+  proofChain env ``KSTorus.Mark.transition ``KSTorus.Mark.chartInverse
+  proofChain env ``KSTorus.Mark.induceAnalytic ``KSTorus.Mark.analytic
+  proofChain env ``KSTorus.Mark.induceAnalytic ``KSTorus.Mark.postAnalytic
+  proofChain env ``KSTorus.Mark.induceAnalytic ``KSTorus.Mark.induceLift
+  proofChain env ``KSTorus.Mark.induceAnalytic ``KSTorus.coordinates
+  proofChain env ``KSTorus.Mark.induceAnalytic ``KSTorus.induceContinuous
+  proofChain env ``KSTorus.cover ``KSTorus.smallKernel
+  proofChain env ``KSTorus.cover ``KSTorus.onto
+  proofChain env ``KSTorus.cover ``KSTorus.killed
+  proofChain env ``KSTorus.cover ``KSTorus.divided
+  proofChain env ``KSTorus.cover ``KSTorus.lift
+  proofChain env ``KSTorus.cover ``KSTorus.compose
+  proofChain env ``KSTorus.cover ``KSTorus.scalarId
+  proofChain env ``KSTorus.polarPair ``KSTorus.integralClear
+  proofChain env ``KSTorus.polarPair ``KSTorus.twiceClear
+  proofChain env ``KSTorus.polarPair ``KSTorus.isogeny
+  proofChain env ``KSTorus.polarPair ``KSTorus.cover
+  proofChain env ``KSTorus.polarPair ``KSTorus.inverseLinear
+  proofChain env ``KSTorus.polarPair ``KSTorus.Mark.induceAnalytic
+  proofChain env ``KSTorus.polarPair ``KSTorus.Mark.chartDerivative
+  proofChain env ``KSTorus.polarPair ``KSTorus.Mark.oneForm
+  proofChain env ``KSTorus.Mark.integralRiemann ``KSTorus.Mark.imaginary
+  proofChain env ``KSTorus.Mark.integralRiemann ``KSTorus.complexCompatible
+  proofChain env ``KSTorus.Mark.integralRiemann ``KSTorus.integralValue
+  proofChain env ``KSTorus.Mark.integralRiemann ``KSTorus.kernelProj
+  proofChain env ``KSTorus.sixteen ``KSTorus.Mark.complexTorus
+  proofChain env ``KSTorus.sixteen ``KSTorus.Mark.lie
+  proofChain env ``KSTorus.sixteen ``KSTorus.Mark.dimension
+  proofChain env ``KSTorus.sixteen ``KSTorus.positiveMul
+  proofChain env ``KSTorus.sixteen ``KSTorus.Mark.integralRiemann
+  proofChain env ``KSTorus.allPeriods ``KSFull.allPolar
+  proofChain env ``KSTorus.allPeriods ``KSClifford.System.sandwich
+  proofChain env ``KSTorus.allPeriods ``KSTorus.sixteen
+  proofChain env ``KSTorus.Isogeny.pullbackOne ``KSTorus.Isogeny.mfCoordinates
+  proofChain env ``KSTorus.Isogeny.pullbackOne ``KSTorus.Isogeny.actualDerivative
+  proofChain env ``KSTorus.Isogeny.pullbackOne ``HasMFDerivAt.mfderiv
+  proofChain env ``KSTorus.pullForm ``KSTorus.Isogeny.pullbackFour
+  proofChain env ``KSTorus.pullForm ``KSTorus.Mark.pullFour
+  proofChain env ``KSTorus.pullForm ``KSTorus.Isogeny.actualDerivative
+  proofChain env ``KSTorus.pullForm ``KSTorus.clearedQuartic
+  proofChain env ``KSTorus.pullForm ``KSTorus.realQuartic
+  proofChain env ``KSTorus.pullForm ``KSFull.overField
+  proofChain env ``KSTorus.Mark.neverZero ``KSTorus.Mark.actualValue
+  proofChain env ``KSTorus.Mark.neverZero ``KSTorus.Mark.loopRead
+  proofChain env ``KSTorus.Mark.neverZero ``KSTorus.firstEntry
+  proofChain env ``KSTorus.Mark.neverZero ``KSFull.closedForm
+  proofChain env ``KSTorus.Mark.neverZero ``KSFull.integral
+  proofChain env ``KSTorus.Mark.neverZero ``KSFull.transformedEq
+  proofChain env ``KSTorus.Mark.translation ``KSTorus.Mark.addDerivative
+  proofChain env ``KSTorus.Mark.translation ``KSTorus.Mark.transition
+  proofChain env ``KSTorus.constantVanish ``KSTorus.constantTest
+  proofChain env ``KSTorus.constantVanish ``KSTorus.constantDerivative
+  proofChain env ``KSTorus.constantVanish ``KSTorus.derivativesConstant
+  proofChain env ``KSTorus.constantVanish ``KSTorus.zeroAverage
+  proofChain env ``KSTorus.constantVanish ``KSTorus.boxKill
+  proofChain env ``KSTorus.constantVanish ``KSTorus.lineCommute
+  proofChain env ``KSTorus.constantVanish ``extDeriv_apply
+  proofChain env ``KSTorus.constantVanish ``intervalIntegral.integral_eq_sub_of_hasDerivAt
+  proofChain env ``KSTorus.constantVanish ``MeasureTheory.intervalIntegral_intervalIntegral_swap
+  proofChain env ``KSTorus.differentClasses ``KSTorus.constantVanish
+  proofChain env ``KSTorus.Mark.noPeriodicPrimitive ``KSTorus.Mark.expPull
+  proofChain env ``KSTorus.Mark.noPeriodicPrimitive ``KSTorus.Mark.recover
+  proofChain env ``KSTorus.Mark.noPeriodicPrimitive ``KSTorus.Mark.expDerivative
+  proofChain env ``KSTorus.Mark.noPeriodicPrimitive ``KSTorus.markedClass
+  proofChain env ``KSTorus.Mark.noPeriodicPrimitive ``KSTorus.constantVanish
+  proofChain env ``KSTorus.Mark.noPeriodicPrimitive ``KSTorus.Mark.neverZero
+  proofChain env ``KSTorus.independent ``KSTorus.allPeriods
+  proofChain env ``KSTorus.independent ``KSTorus.typeII
+  proofChain env ``KSTorus.independent ``KSFull.arbitraryPlane
+  proofChain env ``KSTorus.independent ``KSTorus.Mark.complexRead
+  proofChain env ``KSTorus.independent ``KSTorus.Mark.canonicalComplex
+  proofChain env ``KSTorus.independent ``KSTorus.Mark.latticeValues
+  proofChain env ``KSTorus.independent ``KSTorus.Mark.translation
+  proofChain env ``KSTorus.independent ``KSTorus.Mark.noPeriodicPrimitive
+  proofChain env ``KSTorus.realize ``KSTorus.compare
+  proofChain env ``KSTorus.realize ``KSTorus.polarPair
+  proofChain env ``KSTorus.realize ``KSTorus.pullForm
+  proofChain env ``KSTorus.realize ``KSTorus.markedClassOf
+  proofChain env ``KSTorus.realize ``KSTorus.sixteen
+  proofChain env ``KSTorus.integralExact ``KSTorus.zeroAverage
+  proofChain env ``KSTorus.integralExact ``KSTorus.boxKill
+  proofChain env ``KSTorus.integralExact ``KSTorus.lineCommute
+  proofChain env ``KSTorus.integralExact ``KSTorus.recognizeMean
+  proofChain env ``KSTorus.integralExact ``KSTorus.pullAverage
+  proofChain env ``KSTorus.integralExact ``KSTorus.torBoxIntegral
+  proofChain env ``KSTorus.integralExact ``KSTorus.torLineIntegral
+  proofChain env ``KSTorus.integralExact ``MeasureTheory.intervalIntegral_integral_swap
+  proofChain env ``KSTorus.integralExact ``MeasureTheory.integral_add_right_eq_self
+  proofChain env ``KSTorus.coefficients ``KSTorus.integralExact
+  proofChain env ``KSTorus.coefficients ``KSTorus.onCoordinates
+  proofChain env ``KSTorus.uniqueScalar ``KSTorus.coefficients
+  proofChain env ``KSTorus.uniqueScalar ``KSTorus.firstEntry
+  proofChain env ``KSTorus.representPull ``KSTorus.chainValue
+  proofChain env ``KSTorus.representPull ``KSTorus.natural
+  proofChain env ``KSTorus.representPull ``extDeriv_pullback
+  proofChain env ``KSTorus.representPull ``KSTorus.pullDiff
+  proofChain env ``KSTorus.representPull ``KSTorus.pullPeriodic
+  proofChain env ``KSTorus.representPull ``KSTorus.latticeLift
+  proofChain env ``KSTorus.representPull ``KSTorus.readCurvature
+  proofChain env ``KSTorus.representPull ``KSTorus.coordinates
+  proofChain env ``KSTorus.moveBack ``KSTorus.positivityTransfer
+  proofChain env ``KSTorus.moveBack ``KSTorus.goodTransfer
+  proofChain env ``KSTorus.moveBack ``KSTorus.energyPull
+  proofChain env ``KSTorus.moveBack ``KSTorus.primitiveTransfer
+  proofChain env ``KSTorus.moveBack ``KSTorus.traceTransfer
+  proofChain env ``KSTorus.moveBack ``KSTorus.adaptedTransfer
+  proofChain env ``KSTorus.moveBack ``KSTorus.coefficients
+  proofChain env ``KSTorus.moveBack ``KSTorus.representPull
+  proofChain env ``KSTorus.moveBack ``KSTorus.inverseScale
+  proofChain env ``KSTorus.moveBack ``KSTorus.reverseProduct
+  proofChain env ``KSTorus.moveBack ``KSTorus.integerMapInjective
+  proofChain env ``KSTorus.moveBack ``KSTorus.circleAction
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSTorus.ConnectionFamily.initialToAll
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSTorus.ConnectionFamily.fromMarked
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSTorus.ConnectionFamily.same
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSTorus.changeConnection
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSTorus.uniqueScalar
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSTorus.moveBack
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSTorus.realize
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSTorus.Mark.noPeriodicPrimitive
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSTorus.constantVanish
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSTorus.Mark.integralRiemann
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSTorus.Isogeny.actualDerivative
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSTorus.polarPair
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSFull.Gauge.marked
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSFull.Gauge.openPeriod
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSElliptic.jointOpen
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSFull.goodParameter
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSFull.flux
+  proofChain env ``KSTorus.ConnectionFamily.transferAll ``KSFull.closedForm

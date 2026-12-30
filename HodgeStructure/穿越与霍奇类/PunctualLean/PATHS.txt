@@ -1,0 +1,55 @@
+import PunctualProduct
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Punctual."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Punctual.product_relation ``Punctual.stable_sub_one
+  proofChain env ``Punctual.product_relation ``Punctual.semisimple_sub_one
+  proofChain env ``Punctual.product_relation ``Punctual.decompose
+  proofChain env ``Punctual.product_relation ``Punctual.fixed_disjoint_range
+  proofChain env ``Punctual.product_relation ``Punctual.nilpotent_of_range_split
+  proofChain env ``Punctual.product_relation ``Punctual.nilpotent_of_ker_split
+  proofChain env ``Punctual.product_relation ``Punctual.rank_one_dichotomy
+  proofChain env ``Punctual.product_relation ``Punctual.nilpotent_pair_trivial
+  proofChain env ``Punctual.product_relation ``Punctual.unipotent_pair_trivial
+  proofChain env ``Punctual.product_relation ``Punctual.gram_range
+  proofChain env ``Punctual.product_relation ``Punctual.twisted_gram_range
+  proofChain env ``Punctual.product_relation ``Punctual.transvection_range
+  proofChain env ``Punctual.product_relation ``Punctual.rank_one_of_line
+  proofChain env ``Punctual.product_relation ``Punctual.interior_trivial
+  proofChain env ``Punctual.product_relation ``Punctual.line_from_pairings
+  proofChain env ``Punctual.product_relation ``Punctual.vanishing_relation
+  proofChain env ``Punctual.product_relation ``Punctual.parity_square
+  proofChain env ``Punctual.product_relation ``Punctual.sign_cancel
+  proofChain env ``Punctual.product_relation ``Punctual.repeated_zero
+  proofChain env ``Punctual.product_relation ``Punctual.pairing_line
+  proofChain env ``Punctual.product_relation ``Punctual.other_value
+  proofChain env ``Punctual.product_relation ``Punctual.alternating_vanishes
+  proofChain env ``Punctual.product_relation ``Punctual.off_product
+  proofChain env ``Punctual.product_relation ``Punctual.off_product_trivial
+  proofChain env ``Punctual.product_relation ``Punctual.delete_trivial_factors
+  proofChain env ``Punctual.product_relation ``Punctual.identity_coefficient

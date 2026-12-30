@@ -1,0 +1,107 @@
+import TwinTotal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["RulingTrace."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``RulingTrace.law ``RulingTrace.same_target
+  proofChain env ``RulingTrace.law ``RulingTrace.indistinguishable
+  proofChain env ``RulingTrace.law ``RulingTrace.minimum_error
+  proofChain env ``RulingTrace.law ``RulingTrace.boundary
+  proofChain env ``RulingTrace.law ``RulingTrace.full_bit
+  proofChain env ``RulingTrace.law ``RulingTrace.signal
+  proofChain env ``RulingTrace.law ``RulingTrace.risk
+  proofChain env ``RulingTrace.law ``RulingTrace.centered_pos
+  proofChain env ``RulingTrace.law ``RulingTrace.recover_last
+  proofChain env ``RulingTrace.law ``RulingTrace.correct_except
+  proofChain env ``RulingTrace.law ``RulingTrace.connected_moves
+  proofChain env ``RulingTrace.law ``RulingTrace.toggle
+  proofChain env ``RulingTrace.law ``RulingTrace.positive
+  proofChain env ``RulingTrace.law ``RulingTrace.square_sum
+  proofChain env ``RulingTrace.law ``RulingTrace.reduce_sign
+  proofChain env ``RulingTrace.same_target ``RulingTrace.marker_iff
+  proofChain env ``RulingTrace.indistinguishable ``RulingTrace.marker_iff
+  proofChain env ``RulingTrace.indistinguishable ``RulingTrace.flip_one
+  proofChain env ``RulingTrace.indistinguishable ``RulingTrace.flip_hidden
+  proofChain env ``RulingTrace.marker_iff ``RulingTrace.exactly_two
+  proofChain env ``RulingTrace.exactly_two ``RulingTrace.orient
+  proofChain env ``RulingTrace.exactly_two ``RulingTrace.reorder
+  proofChain env ``RulingTrace.exactly_two ``RulingTrace.preserve
+  proofChain env ``RulingTrace.orient ``RulingTrace.correct_except
+  proofChain env ``RulingTrace.orient ``RulingTrace.recover_last
+  proofChain env ``RulingTrace.orient ``RulingTrace.preserve
+  proofChain env ``RulingTrace.correct_except ``RulingTrace.toggle
+  proofChain env ``RulingTrace.reorder ``RulingTrace.connected_moves
+  proofChain env ``RulingTrace.toggle ``RulingTrace.connected_moves
+  proofChain env ``RulingTrace.connected_moves ``RulingTrace.any_sign
+  proofChain env ``RulingTrace.connected_moves ``RulingTrace.both_or_equal
+  proofChain env ``RulingTrace.connected_moves ``RulingTrace.triangle
+  proofChain env ``RulingTrace.connected_moves ``RulingTrace.direct_move
+  proofChain env ``RulingTrace.connected_moves ``RulingTrace.reverse
+  proofChain env ``RulingTrace.triangle ``RulingTrace.move_triangle
+  proofChain env ``RulingTrace.reverse ``RulingTrace.move_reverse
+  proofChain env ``RulingTrace.preserve ``RulingTrace.move_product
+  proofChain env ``RulingTrace.move_product ``RulingTrace.move_sign
+  proofChain env ``RulingTrace.move_product ``RulingTrace.single_product
+  proofChain env ``RulingTrace.minimum_error ``RulingTrace.risk
+  proofChain env ``RulingTrace.minimum_error ``RulingTrace.signal
+  proofChain env ``RulingTrace.minimum_error ``RulingTrace.calibration_pos
+  proofChain env ``RulingTrace.signal ``RulingTrace.factor_weight
+  proofChain env ``RulingTrace.calibration_pos ``RulingTrace.peak
+  proofChain env ``RulingTrace.factor_weight ``RulingTrace.total_factor
+  proofChain env ``RulingTrace.total_factor ``RulingTrace.one_factor
+  proofChain env ``RulingTrace.one_factor ``RulingTrace.reduce_sign
+  proofChain env ``RulingTrace.kernel_iff ``RulingTrace.signal
+  proofChain env ``RulingTrace.kernel_iff ``RulingTrace.face_iff
+  proofChain env ``RulingTrace.kernel_iff ``RulingTrace.calibration_pos
+  proofChain env ``RulingTrace.face_iff ``RulingTrace.zero_contrast
+  proofChain env ``RulingTrace.face_iff ``RulingTrace.remove_top
+  proofChain env ``RulingTrace.risk ``RulingTrace.residual
+  proofChain env ``RulingTrace.risk ``RulingTrace.remove_top
+  proofChain env ``RulingTrace.risk ``RulingTrace.zero_contrast
+  proofChain env ``RulingTrace.risk ``RulingTrace.parity_abs
+  proofChain env ``RulingTrace.remove_top ``RulingTrace.split_faces
+  proofChain env ``RulingTrace.remove_top ``RulingTrace.last_coefficient
+  proofChain env ``RulingTrace.remove_top ``RulingTrace.normal
+  proofChain env ``RulingTrace.remove_top ``RulingTrace.zero_contrast
+  proofChain env ``RulingTrace.last_coefficient ``RulingTrace.change_to
+  proofChain env ``RulingTrace.last_coefficient ``RulingTrace.parity_flip
+  proofChain env ``RulingTrace.last_coefficient ``RulingTrace.parity_sq
+  proofChain env ``RulingTrace.split_faces ``RulingTrace.face_piece
+  proofChain env ``RulingTrace.split_faces ``RulingTrace.face_add
+  proofChain env ``RulingTrace.split_faces ``RulingTrace.commute_flip
+  proofChain env ``RulingTrace.split_faces ``RulingTrace.flip_twice
+  proofChain env ``RulingTrace.zero_contrast ``RulingTrace.faces_zero
+  proofChain env ``RulingTrace.faces_zero ``RulingTrace.hidden_zero
+  proofChain env ``RulingTrace.boundary ``RulingTrace.includes_constant
+  proofChain env ``RulingTrace.boundary ``RulingTrace.strict_signal
+  proofChain env ``RulingTrace.boundary ``RulingTrace.zero_contrast
+  proofChain env ``RulingTrace.strict_signal ``RulingTrace.centered
+  proofChain env ``RulingTrace.strict_signal ``RulingTrace.centered_pos
+  proofChain env ``RulingTrace.full_bit ``RulingTrace.strict_read
+  proofChain env ``RulingTrace.strict_read ``RulingTrace.signal
+  proofChain env ``RulingTrace.strict_read ``RulingTrace.calibration_pos
+  proofChain env ``RulingTrace.strict_read ``RulingTrace.strict_signal

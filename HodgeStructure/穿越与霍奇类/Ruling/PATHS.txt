@@ -1,0 +1,83 @@
+import RulingBranches
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["RulingTrace."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``RulingTrace.thirty ``RulingTrace.even
+  proofChain env ``RulingTrace.thirty ``RulingTrace.count
+  proofChain env ``RulingTrace.thirty ``RulingTrace.positive
+  proofChain env ``RulingTrace.thirty ``RulingTrace.square_sum
+  proofChain env ``RulingTrace.thirty ``RulingTrace.extract
+  proofChain env ``RulingTrace.twenty_four ``RulingTrace.even
+  proofChain env ``RulingTrace.twenty_four ``RulingTrace.count
+  proofChain env ``RulingTrace.twenty_four ``RulingTrace.positive
+  proofChain env ``RulingTrace.twenty_four ``RulingTrace.square_sum
+  proofChain env ``RulingTrace.twenty_four ``RulingTrace.extract
+  proofChain env ``RulingTrace.even ``RulingTrace.orientation
+  proofChain env ``RulingTrace.even ``RulingTrace.count
+  proofChain env ``RulingTrace.even ``RulingTrace.half_cyclic
+  proofChain env ``RulingTrace.even ``RulingTrace.size
+  proofChain env ``RulingTrace.half_cyclic ``RulingTrace.card_half
+  proofChain env ``RulingTrace.orientation ``RulingTrace.scale_output
+  proofChain env ``RulingTrace.orientation ``RulingTrace.peak
+  proofChain env ``RulingTrace.scale_output ``RulingTrace.extract
+  proofChain env ``RulingTrace.peak ``RulingTrace.positive
+  proofChain env ``RulingTrace.peak ``RulingTrace.witness
+  proofChain env ``RulingTrace.peak ``RulingTrace.shift_add
+  proofChain env ``RulingTrace.unit_reading ``RulingTrace.peak
+  proofChain env ``RulingTrace.unit_reading ``RulingTrace.extract
+  proofChain env ``RulingTrace.positive ``RulingTrace.square_sum
+  proofChain env ``RulingTrace.square_sum ``RulingTrace.eigen
+  proofChain env ``RulingTrace.count ``RulingTrace.term
+  proofChain env ``RulingTrace.witness ``RulingTrace.term
+  proofChain env ``RulingTrace.term ``RulingTrace.marker_image
+  proofChain env ``RulingTrace.term ``RulingTrace.pair_sum
+  proofChain env ``RulingTrace.term ``RulingTrace.turn_sign
+  proofChain env ``RulingTrace.pair_sum ``RulingTrace.pair_eq
+  proofChain env ``RulingTrace.pair_sum ``RulingTrace.pair_zero
+  proofChain env ``RulingTrace.pair_eq ``RulingTrace.delta_basis
+  proofChain env ``RulingTrace.pair_zero ``RulingTrace.delta_perm
+  proofChain env ``RulingTrace.marker_image ``RulingTrace.turn_label
+  proofChain env ``RulingTrace.turn_label ``RulingTrace.label_flip
+  proofChain env ``RulingTrace.turn_sign ``RulingTrace.label_phase
+  proofChain env ``RulingTrace.label_phase ``RulingTrace.flip_phase
+  proofChain env ``RulingTrace.flip_phase ``RulingTrace.phase_neg
+  proofChain env ``RulingTrace.extract ``RulingTrace.delta_basis
+  proofChain env ``RulingTrace.extract ``RulingTrace.delta_perm
+  proofChain env ``RulingTrace.extract ``RulingTrace.alternate_perm
+  proofChain env ``RulingTrace.extract ``RulingTrace.repeat_zero
+  proofChain env ``RulingTrace.extract ``RulingTrace.alternate_dot
+  proofChain env ``RulingTrace.repeat_zero ``RulingTrace.alternate_perm
+  proofChain env ``RulingTrace.combine ``RulingTrace.reduce_sign
+  proofChain env ``RulingTrace.reduce_sign ``RulingTrace.phase_neg
+  proofChain env ``RulingTrace.positive_reading ``RulingTrace.combine
+  proofChain env ``RulingTrace.positive_reading ``RulingTrace.orientation
+  proofChain env ``RulingTrace.positive_reading ``RulingTrace.witness
+  proofChain env ``RulingTrace.positive_reading ``RulingTrace.square_sum
+  proofChain env ``RulingTrace.positive_reading ``RulingTrace.extract
+  proofChain env ``RulingTrace.all_sheets ``RulingTrace.combine
+  proofChain env ``RulingTrace.all_sheets ``RulingTrace.size

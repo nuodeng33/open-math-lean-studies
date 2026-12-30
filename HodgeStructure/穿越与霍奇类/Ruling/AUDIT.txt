@@ -1,0 +1,114 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+RulingKernel 1e424848742d02f6358597a8ef527e384ccf007530bdc5dcb497420899694fd5
+RulingSigns b63757e65a9b0b72d7c781b859f60445dfb1c9078f42bf88b35145039a706826
+RulingTable 15a89a957cd193097eb4acfa9bfd10405a0c382985b3d7ec47563d25abf94688
+RulingPair 04a6bf2ed486d86bf09c839b543bf2c25af983e2548b0a7aa75d468791e6930d
+RulingShift 978320a28957c2a7c7fb6717803da7d5a89d12bc8fdf33d2a7917cec46babfd0
+RulingWitness 0933869e56d981e06454d9f7e5608c01a13752cec3db54510586920c7197e46c
+RulingCount fb82aca672dc85254c95da677399b79a43feabcfcb8ce4d602763093aac80186
+RulingEven 0ca7422a014d80c27e0e263ddcd3e11b9d67e7000e3110f75a82c27ed9dc12b6
+RulingBranches b9e1bb0a1ebc18be98173efd62717a18533c8346fe5112fef50b04af95d73949
+RulingAudit a8d7ac5c2f5d56d011740193e3c9fb6617db1f86e754326be88eff54e4c296ae
+'RulingTrace.phase_zero' depends on axioms: [propext, Classical.choice]
+'RulingTrace.phase_neg' depends on axioms: [propext, Classical.choice]
+'RulingTrace.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.flip_phase' depends on axioms: [propext, Classical.choice]
+'RulingTrace.label_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.label_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.card_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.delta_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.delta_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.alternate_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.alternate_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.repeat_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.pair_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.shift_add' depends on axioms: [propext, Quot.sound]
+'RulingTrace.shift_zero' depends on axioms: [propext, Quot.sound]
+'RulingTrace.turn_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.turn_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.marker_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.unit_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.scale_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.half_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.twenty_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.reduce_sign' depends on axioms: [propext, Classical.choice]
+'RulingTrace.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.positive_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulingTrace.all_sheets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 39 declarations
+Clean build PASS (local files)
+Inspector ae93c6037540e129583883c2d9f9a255c5b2313ea3b57f114a5c2f47a186f451
+RulingTrace.thirty -> RulingTrace.even
+RulingTrace.thirty -> RulingTrace.even -> RulingTrace.count
+RulingTrace.thirty -> RulingTrace.even -> RulingTrace.orientation -> RulingTrace.peak -> RulingTrace.positive
+RulingTrace.thirty -> RulingTrace.even -> RulingTrace.orientation -> RulingTrace.peak -> RulingTrace.positive -> RulingTrace.square_sum
+RulingTrace.thirty -> RulingTrace.even -> RulingTrace.orientation -> RulingTrace.scale_output -> RulingTrace.extract
+RulingTrace.twenty_four -> RulingTrace.even
+RulingTrace.twenty_four -> RulingTrace.even -> RulingTrace.count
+RulingTrace.twenty_four -> RulingTrace.even -> RulingTrace.orientation -> RulingTrace.peak -> RulingTrace.positive
+RulingTrace.twenty_four -> RulingTrace.even -> RulingTrace.orientation -> RulingTrace.peak -> RulingTrace.positive -> RulingTrace.square_sum
+RulingTrace.twenty_four -> RulingTrace.even -> RulingTrace.orientation -> RulingTrace.scale_output -> RulingTrace.extract
+RulingTrace.even -> RulingTrace.orientation
+RulingTrace.even -> RulingTrace.count
+RulingTrace.even -> RulingTrace.half_cyclic
+RulingTrace.even -> RulingTrace.size
+RulingTrace.half_cyclic -> RulingTrace.card_half
+RulingTrace.orientation -> RulingTrace.scale_output
+RulingTrace.orientation -> RulingTrace.peak
+RulingTrace.scale_output -> RulingTrace.extract
+RulingTrace.peak -> RulingTrace.positive
+RulingTrace.peak -> RulingTrace.witness
+RulingTrace.peak -> RulingTrace.shift_add
+RulingTrace.unit_reading -> RulingTrace.peak
+RulingTrace.unit_reading -> RulingTrace.extract
+RulingTrace.positive -> RulingTrace.square_sum
+RulingTrace.square_sum -> RulingTrace.eigen
+RulingTrace.count -> RulingTrace.term
+RulingTrace.witness -> RulingTrace.term
+RulingTrace.term -> RulingTrace.marker_image
+RulingTrace.term -> RulingTrace.pair_sum
+RulingTrace.term -> RulingTrace.turn_sign
+RulingTrace.pair_sum -> RulingTrace.pair_eq
+RulingTrace.pair_sum -> RulingTrace.pair_zero
+RulingTrace.pair_eq -> RulingTrace.delta_basis
+RulingTrace.pair_zero -> RulingTrace.delta_perm
+RulingTrace.marker_image -> RulingTrace.turn_label
+RulingTrace.turn_label -> RulingTrace.label_flip
+RulingTrace.turn_sign -> RulingTrace.label_phase
+RulingTrace.label_phase -> RulingTrace.flip_phase
+RulingTrace.flip_phase -> RulingTrace.phase_neg
+RulingTrace.extract -> RulingTrace.delta_basis
+RulingTrace.extract -> RulingTrace.delta_perm
+RulingTrace.extract -> RulingTrace.alternate_perm
+RulingTrace.extract -> RulingTrace.repeat_zero
+RulingTrace.extract -> RulingTrace.alternate_dot
+RulingTrace.repeat_zero -> RulingTrace.alternate_perm
+RulingTrace.combine -> RulingTrace.reduce_sign
+RulingTrace.reduce_sign -> RulingTrace.phase_neg
+RulingTrace.positive_reading -> RulingTrace.combine
+RulingTrace.positive_reading -> RulingTrace.orientation
+RulingTrace.positive_reading -> RulingTrace.orientation -> RulingTrace.peak -> RulingTrace.witness
+RulingTrace.positive_reading -> RulingTrace.orientation -> RulingTrace.peak -> RulingTrace.positive -> RulingTrace.square_sum
+RulingTrace.positive_reading -> RulingTrace.orientation -> RulingTrace.scale_output -> RulingTrace.extract
+RulingTrace.all_sheets -> RulingTrace.combine
+RulingTrace.all_sheets -> RulingTrace.size
+Proof term paths PASS: 54
+Local module replay PASS 10
+leanchecker --fresh RulingAudit
+replaying RulingAudit with --fresh
+Kernel replay PASS

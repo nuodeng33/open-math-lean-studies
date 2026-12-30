@@ -1,0 +1,200 @@
+import KSFinalQuarticCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","KSFull.","KSClifford.","NineTable.","KSSpectrum.","KSEnergy."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.polarized_certificates
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.frame_norm
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.coordinates
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.s_mem
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.t_mem
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.one_period
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.shared_of_quartic
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.main_axis
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.scale_all
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.hasScale_mul
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.dominant
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.br_small
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.br_bound
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.sq_diff
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.sq_three
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.sq_plus
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.parts
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.join_commutes
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.join_zero
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.independent
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.independent_s
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.independent_t
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.nonSquare
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.frame_expand
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.first_expand
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.second_expand
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.join_times
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.first_join
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.all_moving
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.diagonal_split
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.get_pair
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.moving_odd
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.side_even
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.recover_others
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.split_two
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.split_unique
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.shared_selfadjoint
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.rational_divisors
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.type_iff
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.type_scale
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.marked_type
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.marked_independent
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.chi_type
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.read_products
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.read_divisor
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.products_eq
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.defect_zero
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.defect_observed
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.observed_signals
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.table_signal
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.certificate_zero
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.certificate_observed
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.raw_entry
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.certificate_chi
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.certificate_raw
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.raw_not_products
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.not_products
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.separates_period
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.cx_period
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.cx_dot
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.complex_weights
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.individual_risk
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.maps_eq
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Quartic.universal_tensor
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.lie_generation
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.all_actions
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.dot_actual
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.quit_rational
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.action_cast
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.stabilizer_closed
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.action_commutator
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.twice_action
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.slot_same
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.slot_other
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.first_block
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.sum_blocks
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.double_bracket
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.axis_members
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.axes_mixed
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.left_sq
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.all_high
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.isolate
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.solve_pair
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.undo_scale
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.complete_star
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.star_all
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.mixed_frequencies
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.br_mixed
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.br_slot
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.total
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.total_commute
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.block_commute
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.block_square
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.osc_pair
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.osc_pull
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.ad_pull
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.osc_block
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.Frequency.separate
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.numerical_gap
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.rate_bound
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.rate_zero
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.rate_pos
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.mass_ne
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.first_size
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.next_size
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.col_square
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.col_diagonal
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.col_separate
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.col_first
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.col_last
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.ia_ne_ib
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.ia_ne
+  proofChain env ``KSFinal.Quartic.universal_tensor ``KSFinal.Quartic.ib_ne
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFinal.Quartic.degree_obstruction
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFinal.Quartic.rank_obstruction
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFinal.Quartic.dependent
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFinal.Quartic.transverse
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFinal.Quartic.real_vector
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFinal.Quartic.dotS_val
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFinal.Quartic.complete_of_all
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFinal.Quartic.pair_intertwines
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFinal.Quartic.tensor_two_iff
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFinal.Quartic.tensor_two
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFinal.Quartic.universal_tensor
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFinal.Quartic.field_degree
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFinal.Quartic.rank_four
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFinal.Quartic.encode_inj
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFinal.Quartic.independent
+  proofChain env ``KSFinal.Quartic.typed_separation ``KSFinal.Quartic.single_period
+  proofChain env ``KSFinal.Quartic.typed_separation ``KSFinal.Quartic.complex_type
+  proofChain env ``KSFinal.Quartic.typed_separation ``KSFinal.Quartic.cx_raw
+  proofChain env ``KSFinal.Quartic.typed_separation ``KSFinal.Quartic.cx_observation
+  proofChain env ``KSFinal.Quartic.typed_separation ``KSFinal.Quartic.cx_period
+  proofChain env ``KSFinal.Quartic.typed_separation ``KSFinal.Quartic.complex_base_inj
+  proofChain env ``KSFinal.Quartic.typed_separation ``KSFinal.Quartic.complex_transpose
+  proofChain env ``KSFinal.Quartic.degree_four ``KSFinal.Quartic.parameters_exist
+  proofChain env ``KSFinal.Quartic.degree_four ``KSFinal.Quartic.degree_obstruction
+  proofChain env ``KSFinal.Quartic.degree_four ``KSFinal.Quartic.one_period
+  proofChain env ``KSFinal.Quartic.exists_separation ``KSFinal.Quartic.separates_period
+  proofChain env ``KSFinal.Quartic.exists_separation ``KSFinal.Quartic.parameters_exist
+  proofChain env ``KSFinal.Quartic.inv_closed ``KSFinal.Quartic.rank_four
+  proofChain env ``KSFinal.Quartic.degree_four ``KSFinal.Quartic.field_degree
+  proofChain env ``KSFinal.Quartic.single_period ``KSFull.allPolar
+  proofChain env ``KSFinal.Quartic.single_period ``KSFull.transfer
+  proofChain env ``KSFinal.Quartic.single_period ``KSFull.allFrames
+  proofChain env ``KSFinal.Quartic.single_period ``KSFull.overField
+  proofChain env ``KSFinal.Quartic.single_period ``KSFull.rawPacket
+  proofChain env ``KSFinal.Quartic.single_period ``KSFull.normalPeriod
+  proofChain env ``KSFinal.Quartic.single_period ``KSFull.rationalTransport
+  proofChain env ``KSFinal.Quartic.single_period ``KSFull.pulledPositive
+  proofChain env ``KSFinal.Quartic.single_period ``KSFull.reachedPositive
+  proofChain env ``KSFinal.Quartic.single_period ``KSEnergy.pullPolar
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Actual.exact_original
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Actual.ordinary_threshold
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Actual.uniform_pair
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Forms.contracted_axis
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Family.left_right_exists
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Forms.full_signal
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Actual.form_intertwines
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.Actual.seven_test
+  proofChain env ``KSFinal.Quartic.single_period ``KSFinal.TwoPairs.recover
+  proofChain env ``KSFinal.Quartic.single_period ``KSFull.eV_anti
+  proofChain env ``KSFinal.Quartic.single_period ``KSFull.eV_square
+  proofChain env ``KSFinal.Quartic.single_period ``KSClifford.System.dChi
+  proofChain env ``KSFinal.Quartic.single_period ``KSClifford.System.dPlane
+  proofChain env ``KSFinal.Quartic.single_period ``KSClifford.System.pureOmega
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFinal.Actual.orthogonal_universal
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFull.weightedInverse
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFull.isometryV
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSFull.expandV
+  proofChain env ``KSFinal.Quartic.optimal_field ``KSClifford.System.swap

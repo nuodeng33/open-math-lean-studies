@@ -1,0 +1,75 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PunctualPair ab7633b79e01db922911631113960be33a1ac9122b39e5274bffdabb9b96926f
+PunctualGram ff5763a29f7b4831f590cad6a784afa09d99e97182767a9c6444076bb017ed40
+PunctualEnd 074731120e5ccd4d9cd0e7252af9ae6ce8a3be67d1812a94b1dab59c6215d79d
+PunctualWords 7d1a3d398239104dba489263edd7560450f7f2c63db6264783e55b3b304b138a
+PunctualProduct 9e2cfcbd60957a17de78a06218905d5caf643309cdda3b1655185115ccc48ae7
+PunctualAudit b1f9684ea5e4fb9b580f4768c9bc85fe47d0caf225ee526bb161c52e74919e23
+'Punctual.Stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.SemisimplePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.stable_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.semisimple_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.fixed_disjoint_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.nilpotent_of_range_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.nilpotent_of_ker_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.rank_one_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.nilpotent_pair_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.unipotent_pair_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.gram_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.twisted_gram_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.transvection_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.rank_one_of_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.interior_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.line_from_pairings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.vanishing_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.parity_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.sign_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.LocalPairings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.repeated_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.pairing_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.other_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.alternating_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.off_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.off_product_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.delete_trivial_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.identity_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctual.product_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 32 declarations
+Clean build PASS (local files)
+Inspector 533fe9b8a62bb02fb1e1f718603cde9df71e3cd5ad06de9287f4efa63ce41c78
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.vanishing_relation -> Punctual.fixed_disjoint_range -> Punctual.stable_sub_one
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.vanishing_relation -> Punctual.interior_trivial -> Punctual.unipotent_pair_trivial -> Punctual.semisimple_sub_one
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.vanishing_relation -> Punctual.fixed_disjoint_range -> Punctual.decompose
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.vanishing_relation -> Punctual.fixed_disjoint_range
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.vanishing_relation -> Punctual.interior_trivial -> Punctual.unipotent_pair_trivial -> Punctual.nilpotent_pair_trivial -> Punctual.nilpotent_of_range_split
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.vanishing_relation -> Punctual.interior_trivial -> Punctual.unipotent_pair_trivial -> Punctual.nilpotent_pair_trivial -> Punctual.nilpotent_of_ker_split
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.vanishing_relation -> Punctual.interior_trivial -> Punctual.unipotent_pair_trivial -> Punctual.nilpotent_pair_trivial -> Punctual.rank_one_dichotomy
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.vanishing_relation -> Punctual.interior_trivial -> Punctual.unipotent_pair_trivial -> Punctual.nilpotent_pair_trivial
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.vanishing_relation -> Punctual.interior_trivial -> Punctual.unipotent_pair_trivial
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.vanishing_relation -> Punctual.transvection_range -> Punctual.twisted_gram_range -> Punctual.gram_range
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.vanishing_relation -> Punctual.transvection_range -> Punctual.twisted_gram_range
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.vanishing_relation -> Punctual.transvection_range
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.vanishing_relation -> Punctual.interior_trivial -> Punctual.rank_one_of_line
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.vanishing_relation -> Punctual.interior_trivial
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.vanishing_relation -> Punctual.line_from_pairings
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.vanishing_relation
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.pairing_line -> Punctual.sign_cancel -> Punctual.parity_square
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.pairing_line -> Punctual.sign_cancel
+Punctual.product_relation -> Punctual.off_product_trivial -> Punctual.other_value -> Punctual.repeated_zero
+Punctual.product_relation -> Punctual.alternating_vanishes -> Punctual.pairing_line
+Punctual.product_relation -> Punctual.off_product_trivial -> Punctual.other_value
+Punctual.product_relation -> Punctual.alternating_vanishes
+Punctual.product_relation -> Punctual.off_product_trivial -> Punctual.off_product
+Punctual.product_relation -> Punctual.off_product_trivial
+Punctual.product_relation -> Punctual.delete_trivial_factors
+Punctual.product_relation -> Punctual.identity_coefficient
+Proof term paths PASS: 26
+Local module replay PASS 6
+leanchecker --fresh PunctualAudit
+replaying PunctualAudit with --fresh
+Kernel replay PASS
