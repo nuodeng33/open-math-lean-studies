@@ -1,0 +1,37 @@
+import SlotPlanJoint
+
+#print axioms SlotPlan.local_triangle
+#print axioms SlotPlan.local_parity
+#print axioms SlotPlan.single_side
+#print axioms SlotPlan.side
+#print axioms SlotPlan.together
+#print axioms SlotPlan.corner
+#print axioms SlotPlan.triangle
+#print axioms SlotPlan.parity
+#print axioms SlotPlan.residual_bound
+#print axioms SlotPlan.sound
+#print axioms SlotPlan.reduce
+#print axioms SlotPlan.fill
+#print axioms SlotPlan.minimum
+#print axioms SlotPlan.realized
+#print axioms SlotPlan.rates
+#print axioms SlotPlan.shift
+#print axioms SlotPlan.one_side
+#print axioms SlotPlan.match_level
+#print axioms SlotPlan.rounded
+#print axioms SlotPlan.formula
+#print axioms SlotPlan.support_iff
+#print axioms SlotPlan.improves
+#print axioms SlotPlan.saturated
+#print axioms SlotPlan.by_counts
+#print axioms SlotPlan.row_cost
+#print axioms SlotPlan.lower
+#print axioms SlotPlan.optimal
+#print axioms SlotPlan.positive_max
+#print axioms SlotPlan.negative_max
+#print axioms SlotPlan.combine
+#print axioms SlotPlan.peak
+#print axioms SlotPlan.complete
+#print axioms SlotPlan.exact_test
+#print axioms SlotPlan.missing
+#print axioms SlotPlan.closed

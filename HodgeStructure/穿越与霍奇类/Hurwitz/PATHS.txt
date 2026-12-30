@@ -1,0 +1,78 @@
+import HurwitzDominant
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Hurwitz."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Hurwitz.full ``Hurwitz.sizes
+  proofChain env ``Hurwitz.full ``Hurwitz.period
+  proofChain env ``Hurwitz.full ``Hurwitz.sharp_bound
+  proofChain env ``Hurwitz.full ``Hurwitz.budget
+  proofChain env ``Hurwitz.full ``Hurwitz.totals
+  proofChain env ``Hurwitz.full ``Hurwitz.penalty
+  proofChain env ``Hurwitz.full ``Hurwitz.even_sum
+  proofChain env ``Hurwitz.full ``Hurwitz.lossless
+  proofChain env ``Hurwitz.full ``Hurwitz.bound
+  proofChain env ``Hurwitz.full ``Hurwitz.nonnegative
+  proofChain env ``Hurwitz.full ``Hurwitz.all_zero
+  proofChain env ``Hurwitz.full ``Hurwitz.actual
+  proofChain env ``Hurwitz.full ``Hurwitz.table
+  proofChain env ``Hurwitz.full ``Hurwitz.good_of_check
+  proofChain env ``Hurwitz.no_sixteen ``Hurwitz.classify
+  proofChain env ``Hurwitz.no_sixteen ``Hurwitz.actual
+  proofChain env ``Hurwitz.no_sixteen ``Hurwitz.table
+  proofChain env ``Hurwitz.no_sixteen ``Hurwitz.forced
+  proofChain env ``Hurwitz.no_sixteen ``Hurwitz.all_zero
+  proofChain env ``Hurwitz.no_sixteen ``Hurwitz.local_zero
+  proofChain env ``Hurwitz.no_sixteen ``Hurwitz.neutral
+  proofChain env ``Hurwitz.no_sixteen ``Hurwitz.budget
+  proofChain env ``Hurwitz.no_sixteen ``Hurwitz.bound
+  proofChain env ``Hurwitz.no_sixteen ``Hurwitz.nonnegative
+  proofChain env ``Hurwitz.period ``Hurwitz.actual
+  proofChain env ``Hurwitz.period ``Hurwitz.table
+  proofChain env ``Hurwitz.period ``Hurwitz.sharp_bound
+  proofChain env ``Hurwitz.period ``Hurwitz.budget
+  proofChain env ``Hurwitz.period ``Hurwitz.penalty
+  proofChain env ``Hurwitz.period ``Hurwitz.lossless
+  proofChain env ``Hurwitz.classify ``Hurwitz.actual
+  proofChain env ``Hurwitz.classify ``Hurwitz.table
+  proofChain env ``Hurwitz.classify ``Hurwitz.forced
+  proofChain env ``Hurwitz.classify ``Hurwitz.neutral
+  proofChain env ``Hurwitz.classify ``Hurwitz.all_zero
+  proofChain env ``Hurwitz.table ``Hurwitz.pass2
+  proofChain env ``Hurwitz.table ``Hurwitz.pass18
+  proofChain env ``Hurwitz.table ``Hurwitz.pass34
+  proofChain env ``Hurwitz.table ``Hurwitz.pass50
+  proofChain env ``Hurwitz.table ``Hurwitz.pass66
+  proofChain env ``Hurwitz.table ``Hurwitz.pass82
+  proofChain env ``Hurwitz.table ``Hurwitz.pass98
+  proofChain env ``Hurwitz.table ``Hurwitz.pass114
+  proofChain env ``Hurwitz.table ``Hurwitz.pass130
+  proofChain env ``Hurwitz.table ``Hurwitz.pass146
+  proofChain env ``Hurwitz.table ``Hurwitz.pass162
+  proofChain env ``Hurwitz.table ``Hurwitz.pass178
+  proofChain env ``Hurwitz.table ``Hurwitz.pass194
+  proofChain env ``Hurwitz.table ``Hurwitz.pass210

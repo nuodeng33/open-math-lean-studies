@@ -1,0 +1,68 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+QuarticSpecial.Parity d44f22402f7c2b999a741f04aa578235eb0b841898a321e10b5dad56cdeb517e
+QuarticSpecial.Profiles b5ff569825065c6bd589c6f689abe31c0a596c88229c3fcd3d4b29e04715e300
+QuarticSpecial.Sharp 62e2d2193a1b803c764f3f3489e07cbe398a578c62e12e11f7064b529bef9476
+QuarticSpecial.Links b0e593c4a945fdbfc7e778f40993df24e08ac5bb2e47c43a97f52ab12ea7984c
+QuarticSpecial.Audit 21c83886cef5c37f9174ae7187a26d70854ed1873b322cbd89b8c6c69839e925
+'QuarticSpecial.valid' does not depend on any axioms
+'QuarticSpecial.properSlot' does not depend on any axioms
+'QuarticSpecial.same' does not depend on any axioms
+'QuarticSpecial.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.parities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.partial_invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.add_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.generated' does not depend on any axioms
+'QuarticSpecial.generated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.first_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.unitSign' does not depend on any axioms
+'QuarticSpecial.match_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.match_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.full_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.no_constant_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.profile_or_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.two_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.quotient' does not depend on any axioms
+'QuarticSpecial.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.chord_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.product_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.dot' does not depend on any axioms
+'QuarticSpecial.dot_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.atRoot' does not depend on any axioms
+'QuarticSpecial.dot_root' depends on axioms: [propext]
+'QuarticSpecial.walk' does not depend on any axioms
+'QuarticSpecial.supplied' does not depend on any axioms
+'QuarticSpecial.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.fold_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.read_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticSpecial.component_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 37 declarations
+Clean build PASS (local files)
+Inspector 4ab7d34598c3fd6476bff7438d76ced53aeee0ad3e274a16916aae5f99f6ef58
+QuarticSpecial.first_class -> QuarticSpecial.generated_iff
+QuarticSpecial.generated_iff -> QuarticSpecial.partial_invisible
+QuarticSpecial.generated_iff -> QuarticSpecial.add_same
+QuarticSpecial.generated_iff -> QuarticSpecial.lattice
+QuarticSpecial.available -> QuarticSpecial.sides
+QuarticSpecial.full_profile -> QuarticSpecial.match_active
+QuarticSpecial.profile_or_dual -> QuarticSpecial.full_profile
+QuarticSpecial.two_places -> QuarticSpecial.inert
+QuarticSpecial.equality -> QuarticSpecial.maximum
+QuarticSpecial.chord_center -> QuarticSpecial.chord
+QuarticSpecial.product_center -> QuarticSpecial.product
+QuarticSpecial.component_criterion -> QuarticSpecial.fold_root
+QuarticSpecial.component_criterion -> QuarticSpecial.read_root
+QuarticSpecial.read_root -> QuarticSpecial.dot_append
+QuarticSpecial.read_root -> QuarticSpecial.dot_root
+QuarticSpecial.fold_root -> QuarticSpecial.transport
+Proof term paths PASS: 16
+Local module replay PASS 5
+leanchecker --fresh QuarticSpecial.Audit
+replaying QuarticSpecial.Audit with --fresh
+Kernel replay PASS

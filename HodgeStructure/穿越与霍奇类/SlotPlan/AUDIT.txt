@@ -1,0 +1,100 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SlotPlanBase c4dc35a6153b054ed4668af2c5f199e49aafb22f6e2900daba6d828c26950c6d
+SlotPlanCorner 7eaf2aeb4b110bf6c9afebfe146736498c0e8429ba1fe50c80d1ff292beb854d
+SlotPlanLists f9538af9c975f370d9dfe1516c797bdf5740fec24a59af222a6e21760dd0ce1e
+SlotPlanFill 4567f89ee5d65eeeddca536e5f79370f6c4610d18af0f6696e3e1711f0ec590d
+SlotPlanPairs d101770522e4e9dd5b7b31265a122b671505c86b1242dc26cc4f283996cda337
+SlotPlanOptimal 3922416e6d3b34a24f45f6d7942a5053a0223de0d5fe48d41349c194ea0204a7
+SlotPlanWitness 25560ff82444d2700f103075a2ffdb0da69f3de44a36a802a76d06da3fa3c2d7
+SlotPlanAngles c1775bbcf552ede5f554b3bd62349b40f49ea080e1af85a183a0210bdbd468ae
+SlotPlanPeak da4753282defd76fe2b1c20e2631ce1ba456c85826c78ab3ec3893727398f6ef
+SlotPlanJoint ca041e48891349851910ebb4aa9064cead9ceb9cf54b15b0e51e597dd8d70973
+SlotPlanAudit 0d04a469fc7b53e177602f966f47dec7da8362a05cfde633dfda870d885b764e
+'SlotPlan.local_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.local_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.single_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.match_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.by_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.row_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.positive_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.negative_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotPlan.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 35 declarations
+Clean build PASS (local files)
+Inspector f0215755fb8c99a6c3a3767bd953452a612dc585d9174e94ffb571cd71ed893d
+SlotPlan.complete -> SlotPlan.peak
+SlotPlan.complete -> SlotPlan.saturated
+SlotPlan.complete -> SlotPlan.saturated -> SlotPlan.realized
+SlotPlan.complete -> SlotPlan.saturated -> SlotPlan.shift -> SlotPlan.fill
+SlotPlan.complete -> SlotPlan.saturated -> SlotPlan.shift -> SlotPlan.fill -> SlotPlan.reduce
+SlotPlan.complete -> SlotPlan.saturated -> SlotPlan.shift -> SlotPlan.fill -> SlotPlan.reduce -> SlotPlan.corner
+SlotPlan.complete -> SlotPlan.saturated -> SlotPlan.shift -> SlotPlan.fill -> SlotPlan.reduce -> SlotPlan.corner -> SlotPlan.together
+SlotPlan.complete -> SlotPlan.saturated -> SlotPlan.shift -> SlotPlan.fill -> SlotPlan.reduce -> SlotPlan.corner -> SlotPlan.side
+SlotPlan.exact_test -> SlotPlan.peak
+SlotPlan.exact_test -> SlotPlan.peak -> SlotPlan.positive_max
+SlotPlan.exact_test -> SlotPlan.peak -> SlotPlan.negative_max
+SlotPlan.exact_test -> SlotPlan.peak -> SlotPlan.combine
+SlotPlan.exact_test -> SlotPlan.support_iff
+SlotPlan.exact_test -> SlotPlan.support_iff -> SlotPlan.formula
+SlotPlan.exact_test -> SlotPlan.support_iff -> SlotPlan.formula -> SlotPlan.rounded
+SlotPlan.exact_test -> SlotPlan.support_iff -> SlotPlan.formula -> SlotPlan.shift
+SlotPlan.optimal -> SlotPlan.lower
+SlotPlan.optimal -> SlotPlan.lower -> SlotPlan.row_cost
+SlotPlan.optimal -> SlotPlan.formula
+SlotPlan.optimal -> SlotPlan.realized
+SlotPlan.optimal -> SlotPlan.realized -> SlotPlan.fill
+SlotPlan.optimal -> SlotPlan.realized -> SlotPlan.minimum
+SlotPlan.optimal -> SlotPlan.formula -> SlotPlan.shift -> SlotPlan.sound -> SlotPlan.residual_bound
+SlotPlan.closed -> SlotPlan.missing
+SlotPlan.closed -> SlotPlan.saturated
+SlotPlan.closed -> SlotPlan.saturated -> SlotPlan.match_level
+SlotPlan.closed -> SlotPlan.saturated -> SlotPlan.match_level -> SlotPlan.one_side
+SlotPlan.closed -> SlotPlan.saturated -> SlotPlan.match_level -> SlotPlan.one_side -> SlotPlan.single_side
+SlotPlan.improves -> SlotPlan.shift
+SlotPlan.improves -> SlotPlan.rates
+SlotPlan.improves -> SlotPlan.shift -> SlotPlan.fill
+SlotPlan.improves -> SlotPlan.shift -> SlotPlan.fill -> SlotPlan.reduce -> SlotPlan.triangle
+SlotPlan.improves -> SlotPlan.shift -> SlotPlan.fill -> SlotPlan.reduce -> SlotPlan.triangle -> SlotPlan.local_triangle
+SlotPlan.minimum -> SlotPlan.sound
+SlotPlan.minimum -> SlotPlan.sound -> SlotPlan.residual_bound
+SlotPlan.peak -> SlotPlan.positive_max
+SlotPlan.peak -> SlotPlan.negative_max
+SlotPlan.peak -> SlotPlan.combine
+SlotPlan.formula -> SlotPlan.rates
+SlotPlan.formula -> SlotPlan.shift
+SlotPlan.formula -> SlotPlan.rounded -> SlotPlan.parity
+SlotPlan.corner -> SlotPlan.side
+SlotPlan.corner -> SlotPlan.together
+Proof term paths PASS: 43
+Local module replay PASS 11
+leanchecker --fresh SlotPlanAudit
+replaying SlotPlanAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,105 @@
+E8 spectra checked 223 d9d89af7129113e6c94bcb989713066a845ade7eff2696e07a1855014c83bfbe
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+HurwitzEntry 537791c08b5477a79a1c6ec58e6bca03c87b7dbdd38016aa539099cd93adeedb
+HurwitzSum 29b4db23737390575b125ea5ee92ceffd10c5e91147ffb156e911e071f3b9f8f
+HurwitzParity d48d71cd8e648312e351da660ecf75da2e91cf10ab7927cf3af49aef66df96cd
+HurwitzBudget d2a81ca17aa9effad4b289f51a78dc13b2fe12236226124cae25452a7763f8be
+HurwitzRow 64cc7270f552edaae7f395c0317b0d531bd1abc98aae0719df6adb4dec4f2939
+HurwitzData f0d7b4beaf8594d788e7e76609fe6e5a6aabc8963f518126d896e955750aa874
+HurwitzCase 69b594ffba5a5e2421900f918251d6208a24f623a86aab1502f756b727a4b8b6
+HurwitzDominant e5d52094ddaa02399f36c16bcadeb8e867ac59d5bd064c65113a7e2f782d317e
+HurwitzAudit e753cf244512f546b5a656aaca44fb498a11793e925498fd71379c20297f9384
+'Hurwitz.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hurwitz.lossless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hurwitz.local_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hurwitz.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hurwitz.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hurwitz.all_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hurwitz.even_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hurwitz.penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hurwitz.neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hurwitz.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hurwitz.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hurwitz.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hurwitz.good_of_check' depends on axioms: [propext]
+'Hurwitz.pass2' depends on axioms: [propext]
+'Hurwitz.pass18' depends on axioms: [propext]
+'Hurwitz.pass34' depends on axioms: [propext]
+'Hurwitz.pass50' depends on axioms: [propext]
+'Hurwitz.pass66' depends on axioms: [propext]
+'Hurwitz.pass82' depends on axioms: [propext]
+'Hurwitz.pass98' depends on axioms: [propext]
+'Hurwitz.pass114' depends on axioms: [propext]
+'Hurwitz.pass130' depends on axioms: [propext]
+'Hurwitz.pass146' depends on axioms: [propext]
+'Hurwitz.pass162' depends on axioms: [propext]
+'Hurwitz.pass178' depends on axioms: [propext]
+'Hurwitz.pass194' depends on axioms: [propext]
+'Hurwitz.pass210' depends on axioms: [propext]
+'Hurwitz.size' does not depend on any axioms
+'Hurwitz.table' depends on axioms: [propext]
+'Hurwitz.actual' depends on axioms: [propext, Quot.sound]
+'Hurwitz.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hurwitz.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hurwitz.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hurwitz.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hurwitz.no_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 35 declarations
+Clean build PASS (local files)
+Inspector 924fd2963f4f00ffa4c9ed1676dfd1902afe526a240a2a58a7d1910899687c06
+Hurwitz.full -> Hurwitz.sizes
+Hurwitz.full -> Hurwitz.period
+Hurwitz.full -> Hurwitz.period -> Hurwitz.sharp_bound
+Hurwitz.full -> Hurwitz.period -> Hurwitz.sharp_bound -> Hurwitz.budget
+Hurwitz.full -> Hurwitz.period -> Hurwitz.sharp_bound -> Hurwitz.budget -> Hurwitz.totals
+Hurwitz.full -> Hurwitz.period -> Hurwitz.sharp_bound -> Hurwitz.penalty
+Hurwitz.full -> Hurwitz.period -> Hurwitz.sharp_bound -> Hurwitz.penalty -> Hurwitz.even_sum
+Hurwitz.full -> Hurwitz.period -> Hurwitz.sharp_bound -> Hurwitz.penalty -> Hurwitz.even_sum -> Hurwitz.lossless
+Hurwitz.full -> Hurwitz.period -> Hurwitz.sharp_bound -> Hurwitz.penalty -> Hurwitz.bound
+Hurwitz.full -> Hurwitz.period -> Hurwitz.sharp_bound -> Hurwitz.penalty -> Hurwitz.bound -> Hurwitz.nonnegative
+Hurwitz.full -> Hurwitz.period -> Hurwitz.sharp_bound -> Hurwitz.penalty -> Hurwitz.all_zero
+Hurwitz.full -> Hurwitz.period -> Hurwitz.actual
+Hurwitz.full -> Hurwitz.period -> Hurwitz.actual -> Hurwitz.table
+Hurwitz.full -> Hurwitz.period -> Hurwitz.actual -> Hurwitz.good_of_check
+Hurwitz.no_sixteen -> Hurwitz.classify
+Hurwitz.no_sixteen -> Hurwitz.classify -> Hurwitz.actual
+Hurwitz.no_sixteen -> Hurwitz.classify -> Hurwitz.actual -> Hurwitz.table
+Hurwitz.no_sixteen -> Hurwitz.classify -> Hurwitz.forced
+Hurwitz.no_sixteen -> Hurwitz.classify -> Hurwitz.forced -> Hurwitz.all_zero
+Hurwitz.no_sixteen -> Hurwitz.classify -> Hurwitz.forced -> Hurwitz.neutral -> Hurwitz.local_zero
+Hurwitz.no_sixteen -> Hurwitz.classify -> Hurwitz.forced -> Hurwitz.neutral
+Hurwitz.no_sixteen -> Hurwitz.classify -> Hurwitz.forced -> Hurwitz.budget
+Hurwitz.no_sixteen -> Hurwitz.classify -> Hurwitz.forced -> Hurwitz.bound
+Hurwitz.no_sixteen -> Hurwitz.classify -> Hurwitz.forced -> Hurwitz.bound -> Hurwitz.nonnegative
+Hurwitz.period -> Hurwitz.actual
+Hurwitz.period -> Hurwitz.actual -> Hurwitz.table
+Hurwitz.period -> Hurwitz.sharp_bound
+Hurwitz.period -> Hurwitz.sharp_bound -> Hurwitz.budget
+Hurwitz.period -> Hurwitz.sharp_bound -> Hurwitz.penalty
+Hurwitz.period -> Hurwitz.sharp_bound -> Hurwitz.penalty -> Hurwitz.even_sum -> Hurwitz.lossless
+Hurwitz.classify -> Hurwitz.actual
+Hurwitz.classify -> Hurwitz.actual -> Hurwitz.table
+Hurwitz.classify -> Hurwitz.forced
+Hurwitz.classify -> Hurwitz.forced -> Hurwitz.neutral
+Hurwitz.classify -> Hurwitz.forced -> Hurwitz.all_zero
+Hurwitz.table -> Hurwitz.pass2
+Hurwitz.table -> Hurwitz.pass18
+Hurwitz.table -> Hurwitz.pass34
+Hurwitz.table -> Hurwitz.pass50
+Hurwitz.table -> Hurwitz.pass66
+Hurwitz.table -> Hurwitz.pass82
+Hurwitz.table -> Hurwitz.pass98
+Hurwitz.table -> Hurwitz.pass114
+Hurwitz.table -> Hurwitz.pass130
+Hurwitz.table -> Hurwitz.pass146
+Hurwitz.table -> Hurwitz.pass162
+Hurwitz.table -> Hurwitz.pass178
+Hurwitz.table -> Hurwitz.pass194
+Hurwitz.table -> Hurwitz.pass210
+Proof term paths PASS: 49
+Local module replay PASS 9
+leanchecker --fresh HurwitzAudit
+replaying HurwitzAudit with --fresh
+Kernel replay PASS

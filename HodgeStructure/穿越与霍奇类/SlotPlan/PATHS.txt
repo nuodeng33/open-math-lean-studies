@@ -1,0 +1,72 @@
+import SlotPlanJoint
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SlotPlan."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SlotPlan.complete ``SlotPlan.peak
+  proofChain env ``SlotPlan.complete ``SlotPlan.saturated
+  proofChain env ``SlotPlan.complete ``SlotPlan.realized
+  proofChain env ``SlotPlan.complete ``SlotPlan.fill
+  proofChain env ``SlotPlan.complete ``SlotPlan.reduce
+  proofChain env ``SlotPlan.complete ``SlotPlan.corner
+  proofChain env ``SlotPlan.complete ``SlotPlan.together
+  proofChain env ``SlotPlan.complete ``SlotPlan.side
+  proofChain env ``SlotPlan.exact_test ``SlotPlan.peak
+  proofChain env ``SlotPlan.exact_test ``SlotPlan.positive_max
+  proofChain env ``SlotPlan.exact_test ``SlotPlan.negative_max
+  proofChain env ``SlotPlan.exact_test ``SlotPlan.combine
+  proofChain env ``SlotPlan.exact_test ``SlotPlan.support_iff
+  proofChain env ``SlotPlan.exact_test ``SlotPlan.formula
+  proofChain env ``SlotPlan.exact_test ``SlotPlan.rounded
+  proofChain env ``SlotPlan.exact_test ``SlotPlan.shift
+  proofChain env ``SlotPlan.optimal ``SlotPlan.lower
+  proofChain env ``SlotPlan.optimal ``SlotPlan.row_cost
+  proofChain env ``SlotPlan.optimal ``SlotPlan.formula
+  proofChain env ``SlotPlan.optimal ``SlotPlan.realized
+  proofChain env ``SlotPlan.optimal ``SlotPlan.fill
+  proofChain env ``SlotPlan.optimal ``SlotPlan.minimum
+  proofChain env ``SlotPlan.optimal ``SlotPlan.residual_bound
+  proofChain env ``SlotPlan.closed ``SlotPlan.missing
+  proofChain env ``SlotPlan.closed ``SlotPlan.saturated
+  proofChain env ``SlotPlan.closed ``SlotPlan.match_level
+  proofChain env ``SlotPlan.closed ``SlotPlan.one_side
+  proofChain env ``SlotPlan.closed ``SlotPlan.single_side
+  proofChain env ``SlotPlan.improves ``SlotPlan.shift
+  proofChain env ``SlotPlan.improves ``SlotPlan.rates
+  proofChain env ``SlotPlan.improves ``SlotPlan.fill
+  proofChain env ``SlotPlan.improves ``SlotPlan.triangle
+  proofChain env ``SlotPlan.improves ``SlotPlan.local_triangle
+  proofChain env ``SlotPlan.minimum ``SlotPlan.sound
+  proofChain env ``SlotPlan.minimum ``SlotPlan.residual_bound
+  proofChain env ``SlotPlan.peak ``SlotPlan.positive_max
+  proofChain env ``SlotPlan.peak ``SlotPlan.negative_max
+  proofChain env ``SlotPlan.peak ``SlotPlan.combine
+  proofChain env ``SlotPlan.formula ``SlotPlan.rates
+  proofChain env ``SlotPlan.formula ``SlotPlan.shift
+  proofChain env ``SlotPlan.formula ``SlotPlan.parity
+  proofChain env ``SlotPlan.corner ``SlotPlan.side
+  proofChain env ``SlotPlan.corner ``SlotPlan.together

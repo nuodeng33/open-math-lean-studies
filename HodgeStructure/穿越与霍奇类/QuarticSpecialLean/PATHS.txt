@@ -1,0 +1,48 @@
+import QuarticSpecial.Parity
+import QuarticSpecial.Profiles
+import QuarticSpecial.Sharp
+import QuarticSpecial.Links
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["QuarticSpecial."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``QuarticSpecial.first_class ``QuarticSpecial.generated_iff
+  proofChain env ``QuarticSpecial.generated_iff ``QuarticSpecial.partial_invisible
+  proofChain env ``QuarticSpecial.generated_iff ``QuarticSpecial.add_same
+  proofChain env ``QuarticSpecial.generated_iff ``QuarticSpecial.lattice
+  proofChain env ``QuarticSpecial.available ``QuarticSpecial.sides
+  proofChain env ``QuarticSpecial.full_profile ``QuarticSpecial.match_active
+  proofChain env ``QuarticSpecial.profile_or_dual ``QuarticSpecial.full_profile
+  proofChain env ``QuarticSpecial.two_places ``QuarticSpecial.inert
+  proofChain env ``QuarticSpecial.equality ``QuarticSpecial.maximum
+  proofChain env ``QuarticSpecial.chord_center ``QuarticSpecial.chord
+  proofChain env ``QuarticSpecial.product_center ``QuarticSpecial.product
+  proofChain env ``QuarticSpecial.component_criterion ``QuarticSpecial.fold_root
+  proofChain env ``QuarticSpecial.component_criterion ``QuarticSpecial.read_root
+  proofChain env ``QuarticSpecial.read_root ``QuarticSpecial.dot_append
+  proofChain env ``QuarticSpecial.read_root ``QuarticSpecial.dot_root
+  proofChain env ``QuarticSpecial.fold_root ``QuarticSpecial.transport

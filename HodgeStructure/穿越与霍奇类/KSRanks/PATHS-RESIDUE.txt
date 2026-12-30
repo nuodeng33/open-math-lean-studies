@@ -1,0 +1,44 @@
+import KSFullResidueLift
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let tag := name.toString
+    if !(["KSKoszul.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSTranslate.","KSEquiv.","KSTransition.","KSNetwork.","KSProjection.","KSInvariant.","KSDown.","KSPatching.","KSDetection.","KSPin.","KSStem.","KSBlade.","KSJet.","KSLanding.","KSResidue.","KSMaterial.","KSActiveChart.","KSHeld.","KSActiveLabel.","KSPartial.","KSSingleTest.","KSPointMiss.","KSEraseSources.","KSPointUpper.","KSOnlyStalk.","KSPointPlan.","KSProductEnd.","KSLineMatrix.","KSStrip.","KSGlobalBlock.","KSJointCuts.","KSVisibleProduct.","KSContact.","KSPuncture.","KSPieceMaps.","KSFragment.","KSPartition.","KSOnePart.","KSAperture.","KSGeometricLocus.","KSEmptyChart.","KSVanish.","KSOffKoszul.","KSConeRows.","KSLiftBezout.","KSLocalMove.","KSBoxBlock.","KSMapBlock.","KSSumSwap.","KSBoxAt.","KSBoxLocal.","KSRealStalk.","KSActualProduct.","KSActiveEdges.","KSStrongProduct.","KSLiveScan.","KSActiveTest.","KSAnchorChart.","KSAnchor.","KSScanSplit.","KSScanRow.","KSFixedSide.","KSEvaluateProduct.","KSPairPoint.","KSContractSlot.","KSRawDescend.","KSRawGerm.","KSSlit.","KSFlex.","KSCrossGrid.","KSRectangular.","KSCocycleRows.","KSBoxMap.","KSProductOpen.","KSBalanced.","KSOctet.","KSTotalLaw.","KSExteriorLaw.","KSJoined.","KSWall.","KSRoof.","KSExtZero.","KSSquares.","KSComponent.","KSSegment.","KSIsolate.","KSPieces.","KSRealGrid.","KSPresent.","KSUntie.","KSPhysical.","KSMoved.","KSPorted.","KSRealign.","KSTurning.","KSIncidence.","KSPrecise.","KSLeading.","KSProbe.","KSConvey.","KSCarrier.","KSRealize.","KSBundle.","KSSurface.","KSNative.","KSStratum.","KSResolve.","KSRestrict.","KSLineage.","KSSite.","KSValuation.","KSConductor.","KSWorld.","KSOutcome.","KSDeflate.","KSEscape.","KSReduced.","KSLocus.","KSSpecialize.","KSLocale.","KSCrop.","KSVanishing.","KSRegular.","KSBands.","KSLifts.","KSLocals.","KSLaws.","KSSections.","KSFibre.","KSSheaf.","KSCovering.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => tag.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      let desc := n.toString
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSTranslate.","KSEquiv.","KSTransition.","KSNetwork.","KSProjection.","KSInvariant.","KSDown.","KSPatching.","KSDetection.","KSPin.","KSStem.","KSBlade.","KSJet.","KSLanding.","KSResidue.","KSMaterial.","KSActiveChart.","KSHeld.","KSActiveLabel.","KSPartial.","KSSingleTest.","KSPointMiss.","KSEraseSources.","KSPointUpper.","KSOnlyStalk.","KSPointPlan.","KSProductEnd.","KSLineMatrix.","KSStrip.","KSGlobalBlock.","KSJointCuts.","KSVisibleProduct.","KSContact.","KSPuncture.","KSPieceMaps.","KSFragment.","KSPartition.","KSOnePart.","KSAperture.","KSGeometricLocus.","KSEmptyChart.","KSVanish.","KSOffKoszul.","KSConeRows.","KSLiftBezout.","KSLocalMove.","KSBoxBlock.","KSMapBlock.","KSSumSwap.","KSBoxAt.","KSBoxLocal.","KSRealStalk.","KSActualProduct.","KSActiveEdges.","KSStrongProduct.","KSLiveScan.","KSActiveTest.","KSAnchorChart.","KSAnchor.","KSScanSplit.","KSScanRow.","KSFixedSide.","KSEvaluateProduct.","KSPairPoint.","KSContractSlot.","KSRawDescend.","KSRawGerm.","KSSlit.","KSFlex.","KSCrossGrid.","KSRectangular.","KSCocycleRows.","KSBoxMap.","KSProductOpen.","KSBalanced.","KSOctet.","KSTotalLaw.","KSExteriorLaw.","KSJoined.","KSWall.","KSRoof.","KSExtZero.","KSSquares.","KSComponent.","KSSegment.","KSIsolate.","KSPieces.","KSRealGrid.","KSPresent.","KSUntie.","KSPhysical.","KSMoved.","KSPorted.","KSRealign.","KSTurning.","KSIncidence.","KSPrecise.","KSLeading.","KSProbe.","KSConvey.","KSCarrier.","KSRealize.","KSBundle.","KSSurface.","KSNative.","KSStratum.","KSResolve.","KSRestrict.","KSLineage.","KSSite.","KSValuation.","KSConductor.","KSWorld.","KSOutcome.","KSDeflate.","KSEscape.","KSReduced.","KSLocus.","KSSpecialize.","KSLocale.","KSCrop.","KSVanishing.","KSRegular.","KSBands.","KSLifts.","KSLocals.","KSLaws.","KSSections.","KSFibre.","KSSheaf.","KSCovering.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => desc.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSResidue.equal ``KSBlade.erases
+  proofChain env ``KSResidue.equal ``KSPin.valSend
+  proofChain env ``KSResidue.equal ``KSJet.derivative
+  proofChain env ``KSResidue.surviving ``KSResidue.equal
+  proofChain env ``KSResidue.surviving ``KSPin.valConst
+  proofChain env ``KSResidue.lower ``KSResidue.descend
+  proofChain env ``KSResidue.lower ``KSResidue.surviving
+  proofChain env ``KSResidue.frame ``KSBlade.basis
+  proofChain env ``KSResidue.lift ``CochainComplex.IsKProjective.Qh_map_bijective
+  proofChain env ``KSResidue.reflect ``CochainComplex.IsKProjective.Qh_map_bijective
+  proofChain env ``KSResidue.reflect ``HomotopyCategory.homotopyOfEq
+  proofChain env ``KSResidue.retract ``KSResidue.lift
+  proofChain env ``KSResidue.retract ``KSResidue.reflect

@@ -1,0 +1,37 @@
+import HurwitzDominant
+
+#print axioms Hurwitz.nonnegative
+#print axioms Hurwitz.lossless
+#print axioms Hurwitz.local_zero
+#print axioms Hurwitz.totals
+#print axioms Hurwitz.bound
+#print axioms Hurwitz.all_zero
+#print axioms Hurwitz.even_sum
+#print axioms Hurwitz.penalty
+#print axioms Hurwitz.neutral
+#print axioms Hurwitz.budget
+#print axioms Hurwitz.sharp_bound
+#print axioms Hurwitz.forced
+#print axioms Hurwitz.good_of_check
+#print axioms Hurwitz.pass2
+#print axioms Hurwitz.pass18
+#print axioms Hurwitz.pass34
+#print axioms Hurwitz.pass50
+#print axioms Hurwitz.pass66
+#print axioms Hurwitz.pass82
+#print axioms Hurwitz.pass98
+#print axioms Hurwitz.pass114
+#print axioms Hurwitz.pass130
+#print axioms Hurwitz.pass146
+#print axioms Hurwitz.pass162
+#print axioms Hurwitz.pass178
+#print axioms Hurwitz.pass194
+#print axioms Hurwitz.pass210
+#print axioms Hurwitz.size
+#print axioms Hurwitz.table
+#print axioms Hurwitz.actual
+#print axioms Hurwitz.period
+#print axioms Hurwitz.classify
+#print axioms Hurwitz.sizes
+#print axioms Hurwitz.full
+#print axioms Hurwitz.no_sixteen
