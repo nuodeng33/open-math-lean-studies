@@ -1,0 +1,149 @@
+import KSFullPower
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSEnergy.Adapted.decomposition ``KSEnergy.Adapted.isometry
+  proofChain env ``KSEnergy.Adapted.decomposition ``KSEnergy.Adapted.pairing
+  proofChain env ``KSEnergy.Adapted.decomposition ``KSEnergy.difference
+  proofChain env ``KSEnergy.Adapted.decomposition ``KSClifford.conSquare
+  proofChain env ``KSEnergy.moveCriterion ``MeasureTheory.Measure.eq_of_ae_eq
+  proofChain env ``KSEnergy.moveCriterion ``MeasureTheory.integral_eq_zero_iff_of_nonneg
+  proofChain env ``KSEnergy.moveCriterion ``MeasureTheory.integral_finsetSum
+  proofChain env ``KSEnergy.moveCriterion ``KSEnergy.sharp
+  proofChain env ``KSEnergy.moveCriterion ``KSEnergy.defectZero
+  proofChain env ``KSEnergy.moveCriterion ``KSEnergy.Adapted.decomposition
+  proofChain env ``KSEnergy.moveCriterion ``KSEnergy.readCon
+  proofChain env ``KSFull.flux ``KSFull.overField
+  proofChain env ``KSFull.flux ``KSFull.transform4
+  proofChain env ``KSFull.flux ``KSFull.closedForm
+  proofChain env ``KSFull.flux ``KSClifford.System.conNormal
+  proofChain env ``KSFull.flux ``KSClifford.System.conNormalChi
+  proofChain env ``KSFull.flux ``KSClifford.System.zeroTraceAxis
+  proofChain env ``KSFull.flux ``KSClifford.System.formula
+  proofChain env ``KSFull.flux ``KSClifford.System.signal_axis
+  proofChain env ``KSFull.flux ``KSClifford.System.band_axis
+  proofChain env ``KSFull.bound ``KSFull.flux
+  proofChain env ``KSFull.bound ``KSEnergy.integratedLower
+  proofChain env ``KSFull.bound ``KSEnergy.lowerBound
+  proofChain env ``KSFull.calibration ``KSFull.flux
+  proofChain env ``KSFull.calibration ``KSEnergy.integratedSharp
+  proofChain env ``KSFull.calibration ``KSEnergy.totalEnergy
+  proofChain env ``KSFull.calibration ``KSEnergy.HasValue.zero
+  proofChain env ``KSFull.nonnegative ``KSFull.calibration
+  proofChain env ``KSFull.nonnegative ``KSEnergy.noLoss
+  proofChain env ``KSFull.nonnegative ``KSEnergy.vanishes
+  proofChain env ``KSFull.sameMetric ``KSEnergy.moveCriterion
+  proofChain env ``KSFull.sameMetric ``KSClifford.System.matched
+  proofChain env ``KSFull.sameMetric ``KSFull.chargeExact
+  proofChain env ``KSFull.sameMetric ``KSFull.overField
+  proofChain env ``KSClifford.System.orbitMetric ``KSClifford.System.metricEq
+  proofChain env ``KSClifford.System.orbitMetric ``KSClifford.System.orientedUnits
+  proofChain env ``KSClifford.System.orbitMetric ``KSClifford.System.normalized
+  proofChain env ``KSClifford.System.orbitMetric ``KSClifford.System.volumeEq
+  proofChain env ``KSClifford.System.orbitMetric ``KSClifford.System.triadSquared
+  proofChain env ``KSClifford.System.orbitMetric ``KSVolume.determinant
+  proofChain env ``KSClifford.System.orbitMetric ``KSVolume.anti
+  proofChain env ``KSFull.goodParameter ``KSFull.goodSmall
+  proofChain env ``KSFull.goodParameter ``KSFull.anchorFor
+  proofChain env ``KSFull.goodParameter ``KSFull.centerMetric
+  proofChain env ``KSFull.goodParameter ``KSFull.qCenter
+  proofChain env ``KSFull.goodParameter ``KSClifford.System.nearby
+  proofChain env ``KSFull.goodParameter ``KSEnergy.strictOpen
+  proofChain env ``KSFull.goodParameter ``KSEnergy.metricOne
+  proofChain env ``KSFull.goodParameter ``KSEnergy.faithfulOne
+  proofChain env ``KSElliptic.jointOpen ``KSElliptic.upperZero
+  proofChain env ``KSElliptic.jointOpen ``KSElliptic.solveBlock
+  proofChain env ``KSElliptic.jointOpen ``KSElliptic.triangular
+  proofChain env ``KSElliptic.jointOpen ``KSElliptic.LinearData.kernel
+  proofChain env ``KSElliptic.jointOpen ``KSElliptic.LinearData.bijective
+  proofChain env ``KSElliptic.jointOpen ``KSElliptic.compactAlternative
+  proofChain env ``KSElliptic.jointOpen ``KSElliptic.bijectiveInvertible
+  proofChain env ``KSElliptic.jointOpen ``IsCompactOperator.hasEigenvalue_or_mem_resolventSet
+  proofChain env ``KSElliptic.jointOpen ``HasStrictFDerivAt.eventually_apply_implicitFunctionOfProdDomain
+  proofChain env ``KSFull.Gauge.travel ``KSFull.sameMetric
+  proofChain env ``KSFull.Gauge.travel ``KSFull.Gauge.reset
+  proofChain env ``KSFull.Gauge.travel ``KSFull.Gauge.invariantType
+  proofChain env ``KSFull.Gauge.travel ``KSFull.Gauge.squareZero
+  proofChain env ``KSFull.Gauge.travel ``KSFull.antiPartZero
+  proofChain env ``KSFull.Gauge.travel ``KSFull.Gauge.contraction
+  proofChain env ``KSFull.Gauge.openPeriod ``KSFull.Gauge.verifyEnd
+  proofChain env ``KSFull.Gauge.openPeriod ``KSFull.Gauge.travel
+  proofChain env ``KSFull.Gauge.openPeriod ``KSFull.Gauge.origin
+  proofChain env ``KSFull.Gauge.openPeriod ``KSFull.Gauge.reset
+  proofChain env ``KSFull.Gauge.openPeriod ``KSFull.Gauge.design
+  proofChain env ``KSFull.Gauge.openPeriod ``KSFull.Gauge.smallChanges
+  proofChain env ``KSFull.Gauge.openPeriod ``KSElliptic.jointOpen
+  proofChain env ``KSFull.Gauge.openPeriod ``KSFull.calibration
+  proofChain env ``KSFull.Gauge.openPeriod ``KSClifford.System.orbitMetric
+  proofChain env ``KSFull.Gauge.openPeriod ``KSClifford.System.openTurns
+  proofChain env ``KSFull.Gauge.openPeriod ``KSFull.Gauge.nearValid
+  proofChain env ``KSClifford.System.eitherSign ``KSClifford.System.tangentInverse
+  proofChain env ``KSClifford.System.eitherSign ``KSClifford.System.tangentSymm
+  proofChain env ``KSClifford.System.eitherSign ``KSClifford.System.sandwich
+  proofChain env ``KSClifford.System.eitherSign ``KSClifford.System.nextTangent
+  proofChain env ``KSClifford.System.eitherSign ``KSClifford.System.sendTangent
+  proofChain env ``KSClifford.System.eitherSign ``KSEnergy.signedPositive
+  proofChain env ``KSClifford.System.eitherSign ``KSEnergy.congruence
+  proofChain env ``KSClifford.System.eitherSign ``KSEnergy.inversePositive
+  proofChain env ``KSFull.allPolar ``KSFull.transfer
+  proofChain env ``KSFull.allPolar ``KSFull.polarNeighborhood
+  proofChain env ``KSFull.allPolar ``KSClifford.System.eitherSign
+  proofChain env ``KSFull.allPolar ``KSFull.pulledPositive
+  proofChain env ``KSFull.allPolar ``KSEnergy.pullPolar
+  proofChain env ``KSFull.allPolar ``KSFull.rationalTransport
+  proofChain env ``KSFull.allPolar ``KSFull.centerDense
+  proofChain env ``KSFull.Gauge.universal ``KSFull.Gauge.marked
+  proofChain env ``KSFull.Gauge.universal ``KSFull.Gauge.startingSolution
+  proofChain env ``KSFull.Gauge.universal ``KSFull.centerRotation
+  proofChain env ``KSFull.Gauge.universal ``KSFull.axisForm
+  proofChain env ``KSFull.Gauge.universal ``KSFull.goodParameter
+  proofChain env ``KSFull.Gauge.universal ``KSFull.Gauge.openPeriod
+  proofChain env ``KSFull.Gauge.universal ``KSFull.Gauge.travel
+  proofChain env ``KSFull.Gauge.universal ``KSClifford.System.metricEq
+  proofChain env ``KSFull.Gauge.universal ``KSVolume.determinant
+  proofChain env ``KSFull.Gauge.universal ``KSClifford.System.volumeEq
+  proofChain env ``KSFull.Gauge.universal ``KSElliptic.jointOpen
+  proofChain env ``KSFull.Gauge.universal ``KSElliptic.upperZero
+  proofChain env ``KSFull.Gauge.universal ``KSElliptic.compactAlternative
+  proofChain env ``KSFull.Gauge.universal ``KSFull.Gauge.invariantType
+  proofChain env ``KSFull.Gauge.universal ``MeasureTheory.Measure.eq_of_ae_eq
+  proofChain env ``KSFull.Gauge.universal ``MeasureTheory.integral_finsetSum
+  proofChain env ``KSFull.Gauge.universal ``KSEnergy.moveCriterion
+  proofChain env ``KSFull.Gauge.universal ``KSEnergy.Adapted.decomposition
+  proofChain env ``KSFull.Gauge.universal ``KSFull.calibration
+  proofChain env ``KSFull.Gauge.universal ``KSFull.flux
+  proofChain env ``KSFull.Gauge.universal ``KSFull.overField
+  proofChain env ``KSFull.Gauge.universal ``KSFull.transform4
+  proofChain env ``KSFull.Gauge.universal ``KSFull.closedForm
+  proofChain env ``KSFull.Gauge.universal ``KSFull.rationalTransport
+  proofChain env ``KSFull.Gauge.universal ``KSClifford.System.eitherSign
+  proofChain env ``KSFull.Gauge.universal ``KSEnergy.pullPolar
+  proofChain env ``KSFull.Gauge.universal ``KSFull.rationalQuartic
+  proofChain env ``KSFull.Gauge.universal ``KSFull.rationalIntertwine
+  proofChain env ``KSFull.Gauge.universal ``KSClifford.System.denseFrames
+  proofChain env ``KSFull.Gauge.universal ``KSClifford.System.makeTurns

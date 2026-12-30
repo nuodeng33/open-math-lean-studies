@@ -1,0 +1,60 @@
+import NormRealize
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["NormTensor."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``NormTensor.realize ``NormTensor.grid_product
+  proofChain env ``NormTensor.realize ``NormTensor.repeat_first
+  proofChain env ``NormTensor.realize ``NormTensor.block_grid
+  proofChain env ``NormTensor.realize ``NormTensor.fibre_exact
+  proofChain env ``NormTensor.realize ``NormTensor.phase
+  proofChain env ``NormTensor.realize ``NormTensor.rect_size
+  proofChain env ``NormTensor.realize ``NormTensor.first_alternating
+  proofChain env ``NormTensor.realize ``NormTensor.edge_exact
+  proofChain env ``NormTensor.realize ``NormTensor.produce
+  proofChain env ``NormTensor.realize ``NormTensor.synth_injective
+  proofChain env ``NormTensor.realize ``NormTensor.synth_killed
+  proofChain env ``NormTensor.realize ``NormTensor.block_killed
+  proofChain env ``NormTensor.realize ``NormTensor.block_cancellation
+  proofChain env ``NormTensor.realize ``NormTensor.match_swap
+  proofChain env ``NormTensor.realize ``NormTensor.before_full
+  proofChain env ``NormTensor.realize ``NormTensor.col_surjective
+  proofChain env ``NormTensor.realize ``NormTensor.col_order
+  proofChain env ``NormTensor.realize ``NormTensor.lattice_lead
+  proofChain env ``NormTensor.realize ``NormTensor.paint_layer
+  proofChain env ``NormTensor.realize ``NormTensor.paint_lower
+  proofChain env ``NormTensor.realize ``NormTensor.earlier
+  proofChain env ``NormTensor.realize ``NormTensor.restrict_zero
+  proofChain env ``NormTensor.realize ``NormTensor.forced
+  proofChain env ``NormTensor.realize ``NormTensor.doubleCount
+  proofChain env ``NormTensor.realize ``NormTensor.toggle
+  proofChain env ``NormTensor.realize ``NormTensor.spread
+  proofChain env ``NormTensor.realize ``NormTensor.along
+  proofChain env ``NormTensor.realize ``NormTensor.comm_move
+  proofChain env ``NormTensor.realize ``NormTensor.comm_step
+  proofChain env ``NormTensor.first_sign ``NormTensor.unit_tableau
+  proofChain env ``NormTensor.multiple ``NormTensor.balanced

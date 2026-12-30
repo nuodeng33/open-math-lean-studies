@@ -1,0 +1,114 @@
+import RailTotal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["QuiverTransport."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``QuiverTransport.transport_law ``QuiverTransport.transport
+  proofChain env ``QuiverTransport.transport_law ``QuiverTransport.polytope
+  proofChain env ``QuiverTransport.transport_law ``QuiverTransport.recover_flag
+  proofChain env ``QuiverTransport.transport_law ``QuiverTransport.retain_min
+  proofChain env ``QuiverTransport.transport_law ``QuiverTransport.retain_max
+  proofChain env ``QuiverTransport.transport_law ``QuiverTransport.exists_smallest
+  proofChain env ``QuiverTransport.transport_law ``QuiverTransport.exists_largest
+  proofChain env ``QuiverTransport.transport_law ``QuiverTransport.expand_score
+  proofChain env ``QuiverTransport.transport_law ``QuiverTransport.recover
+  proofChain env ``QuiverTransport.transport_law ``QuiverTransport.grid_step
+  proofChain env ``QuiverTransport.transport_law ``QuiverTransport.exchange_rank
+  proofChain env ``QuiverTransport.transport_law ``QuiverTransport.measured_exchange
+  proofChain env ``QuiverTransport.transport_law ``QuiverTransport.unmix
+  proofChain env ``QuiverTransport.transport ``QuiverTransport.reflects_blend
+  proofChain env ``QuiverTransport.transport ``QuiverTransport.unmix
+  proofChain env ``QuiverTransport.polytope ``QuiverTransport.downward
+  proofChain env ``QuiverTransport.polytope ``QuiverTransport.upward
+  proofChain env ``QuiverTransport.polytope ``QuiverTransport.recover
+  proofChain env ``QuiverTransport.recover_flag ``QuiverTransport.nested
+  proofChain env ``QuiverTransport.recover_flag ``QuiverTransport.downward
+  proofChain env ``QuiverTransport.recover_flag ``QuiverTransport.recover
+  proofChain env ``QuiverTransport.recover_flag ``QuiverTransport.best_down
+  proofChain env ``QuiverTransport.retain_min ``QuiverTransport.last_bound
+  proofChain env ``QuiverTransport.retain_min ``QuiverTransport.best_up
+  proofChain env ``QuiverTransport.retain_max ``QuiverTransport.first_bound
+  proofChain env ``QuiverTransport.retain_max ``QuiverTransport.best_up
+  proofChain env ``QuiverTransport.unique ``QuiverTransport.first_bound
+  proofChain env ``QuiverTransport.unique ``QuiverTransport.last_bound
+  proofChain env ``QuiverTransport.unique ``QuiverTransport.best_up
+  proofChain env ``QuiverTransport.first_bound ``QuiverTransport.best_down
+  proofChain env ``QuiverTransport.first_bound ``QuiverTransport.sandwich
+  proofChain env ``QuiverTransport.last_bound ``QuiverTransport.best_down
+  proofChain env ``QuiverTransport.last_bound ``QuiverTransport.sandwich
+  proofChain env ``QuiverTransport.sandwich ``QuiverTransport.first_contains
+  proofChain env ``QuiverTransport.sandwich ``QuiverTransport.last_inside
+  proofChain env ``QuiverTransport.best_up ``QuiverTransport.bound
+  proofChain env ``QuiverTransport.best_up ``QuiverTransport.upward
+  proofChain env ``QuiverTransport.best_up ``QuiverTransport.expand_score
+  proofChain env ``QuiverTransport.bound ``QuiverTransport.recover_score
+  proofChain env ``QuiverTransport.bound ``QuiverTransport.downward
+  proofChain env ``QuiverTransport.recover_score ``QuiverTransport.recover
+  proofChain env ``QuiverTransport.recover ``QuiverTransport.count_formula
+  proofChain env ``QuiverTransport.count_formula ``QuiverTransport.integral
+  proofChain env ``QuiverTransport.count_formula ``QuiverTransport.countAt_bound
+  proofChain env ``QuiverTransport.count_formula ``QuiverTransport.countAt_top
+  proofChain env ``QuiverTransport.count_formula ``QuiverTransport.countAt_bot
+  proofChain env ``QuiverTransport.integral ``QuiverTransport.ends
+  proofChain env ``QuiverTransport.integral ``QuiverTransport.same_value
+  proofChain env ``QuiverTransport.ends ``QuiverTransport.grid_step
+  proofChain env ``QuiverTransport.downward ``QuiverTransport.descend_arrow
+  proofChain env ``QuiverTransport.downward ``QuiverTransport.measured_exchange
+  proofChain env ``QuiverTransport.downward ``QuiverTransport.chosen
+  proofChain env ``QuiverTransport.nested ``QuiverTransport.descending
+  proofChain env ``QuiverTransport.descending ``QuiverTransport.descend_arrow
+  proofChain env ``QuiverTransport.descending ``QuiverTransport.measured_id
+  proofChain env ``QuiverTransport.measured_exchange ``QuiverTransport.exchange_rank
+  proofChain env ``QuiverTransport.measured_exchange ``QuiverTransport.lift_map
+  proofChain env ``QuiverTransport.measured_exchange ``QuiverTransport.copies_inf
+  proofChain env ``QuiverTransport.descend_arrow ``QuiverTransport.ends
+  proofChain env ``QuiverTransport.descend_arrow ``QuiverTransport.line_exchange
+  proofChain env ``QuiverTransport.descend_arrow ``QuiverTransport.strict_width
+  proofChain env ``QuiverTransport.line_exchange ``QuiverTransport.exchange_rank
+  proofChain env ``QuiverTransport.exchange_rank ``QuiverTransport.image_kernel
+  proofChain env ``QuiverTransport.transported_square ``QuiverTransport.rigid_right
+  proofChain env ``QuiverTransport.transported_square ``QuiverTransport.best_up
+  proofChain env ``QuiverTransport.transported_square ``QuiverTransport.retain_max
+  proofChain env ``QuiverTransport.transported_square ``QuiverTransport.match_optimal
+  proofChain env ``QuiverTransport.transported_square ``QuiverTransport.conserve
+  proofChain env ``QuiverTransport.transported_square ``QuiverTransport.exchange_rank
+  proofChain env ``QuiverTransport.rigid_left ``QuiverTransport.match_optimal
+  proofChain env ``QuiverTransport.rigid_right ``QuiverTransport.match_optimal
+  proofChain env ``QuiverTransport.match_optimal ``QuiverTransport.inner_closed
+  proofChain env ``QuiverTransport.match_optimal ``QuiverTransport.outer_closed
+  proofChain env ``QuiverTransport.match_optimal ``QuiverTransport.conserve
+  proofChain env ``QuiverTransport.exists_largest ``QuiverTransport.exists_best
+  proofChain env ``QuiverTransport.exists_largest ``QuiverTransport.best_join
+  proofChain env ``QuiverTransport.exists_largest ``QuiverTransport.strict_score
+  proofChain env ``QuiverTransport.exists_smallest ``QuiverTransport.exists_best
+  proofChain env ``QuiverTransport.exists_smallest ``QuiverTransport.best_meet
+  proofChain env ``QuiverTransport.exists_smallest ``QuiverTransport.strict_score
+  proofChain env ``QuiverTransport.exists_best ``QuiverTransport.optimize
+  proofChain env ``QuiverTransport.best_meet ``QuiverTransport.add_score
+  proofChain env ``QuiverTransport.best_join ``QuiverTransport.add_score
+  proofChain env ``QuiverTransport.countAt_bound ``QuiverTransport.width_copies
+  proofChain env ``QuiverTransport.chosen ``QuiverTransport.select

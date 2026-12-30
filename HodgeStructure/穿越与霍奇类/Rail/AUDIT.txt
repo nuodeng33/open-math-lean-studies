@@ -1,0 +1,180 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+RailGrid c7602985459e071f23f72743ac24a71638b54b164ceef80e71ce2894fa1427dc
+RailCount f9df817b16e1706b9059feaab8453afc70c20ca246f9afbdad2fadaf6f70e663
+RailRank f17cb28def4ad45a50eeb782fdf270de95931ca9068c021ff2e2364f5952a662
+RailExchange b8e731a3613edb6fe63465eb2b4bef693a59b4391653ca78be6fb5d5603b4b37
+RailCopies eead4d01bf9e9e76b6f5c02628daf16ab2785781057ff4c641233f59180ddbbb
+RailBound 9a62f4253e72b8f3f12b33dde0b9b322e72e2dda01aa84af128929d443f3800d
+RailMatrix 4a680411418f40f61ff491ea52d4c54f7a32d5fb72aa296fe680614c294942c7
+RailEnds 917fcbb66745365e3e93eca9740c930ec4251504ef3334e15f3641b6f5c1e40c
+RailTransfer 1aaed35b637a70eda9feb254adbb5b59f66cd43314651409e4e425386a072270
+RailValue 170c5e96e18305f173c963d67bd7e2aa05954de4bba3d5e00241e8405a8c2497
+RailBest c0b2dae7a4f9a90b7eed5dac39f92b074f61cec451f1edaae432de4e5be427de
+RailLattice cca4f85ab19174f3217e4be450d02d84a5037e43c76e1b22bcc8486a1f6432ce
+RailExist c25544572cd96b9dd6449ef8f5051a74d91fa337a51faec3fcec68ef6685fab0
+RailBlock da85f3e99c29e0dd86134c44e90f9f90abb1cd849e62741ea62784961582a349
+RailRigidity 46d56cac21f3b84b8711eeca459cdadd36d5eda6f80c474811f3d337ff228b88
+RailPolytope 9bb03d18286ba7da51186b9d2d0a2319f3eeee012a6194cbfafe5f0dbd276e49
+RailTotal ba21e85b6f0ea79111e638f74884018fdf7740a21fe6f81e99f5eec25c473865
+RailAudit c26f51632e447fd208f9ab8368573db13fe183fa7988bd9789823f4009b8dcfc
+'QuiverTransport.grid_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.same_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.image_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.exchange_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.strict_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.line_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.descend_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.mem_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.copies_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.copies_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.width_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.countAt_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.countAt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.countAt_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.lift_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.measured_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.measured_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.unmix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.reflects_blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.count_top_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.first_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.last_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.descending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.count_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.upward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.expand_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.expand_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.recover_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.best_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.best_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.last_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.retain_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.retain_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.follows_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.follows_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.follows_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.add_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.best_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.best_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.strict_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.optimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.exists_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.exists_largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.exists_smallest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.inner_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.outer_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.conserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.match_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.rigid_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.rigid_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.transported_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.polytope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.recover_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuiverTransport.transport_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 66 declarations
+Clean build PASS (local files)
+Inspector 7d925c969c594860c8832f451178fa9ebe1254ccd6ad813e3e927ba233d3fb97
+QuiverTransport.transport_law -> QuiverTransport.transport
+QuiverTransport.transport_law -> QuiverTransport.polytope
+QuiverTransport.transport_law -> QuiverTransport.recover_flag
+QuiverTransport.transport_law -> QuiverTransport.retain_min
+QuiverTransport.transport_law -> QuiverTransport.retain_max
+QuiverTransport.transport_law -> QuiverTransport.exists_smallest
+QuiverTransport.transport_law -> QuiverTransport.exists_largest
+QuiverTransport.transport_law -> QuiverTransport.expand_score
+QuiverTransport.transport_law -> QuiverTransport.polytope -> QuiverTransport.recover
+QuiverTransport.transport_law -> QuiverTransport.polytope -> QuiverTransport.downward -> QuiverTransport.descend_arrow -> QuiverTransport.ends -> QuiverTransport.grid_step
+QuiverTransport.transport_law -> QuiverTransport.polytope -> QuiverTransport.downward -> QuiverTransport.measured_exchange -> QuiverTransport.exchange_rank
+QuiverTransport.transport_law -> QuiverTransport.polytope -> QuiverTransport.downward -> QuiverTransport.measured_exchange
+QuiverTransport.transport_law -> QuiverTransport.transport -> QuiverTransport.reflects_blend -> QuiverTransport.unmix
+QuiverTransport.transport -> QuiverTransport.reflects_blend
+QuiverTransport.transport -> QuiverTransport.reflects_blend -> QuiverTransport.unmix
+QuiverTransport.polytope -> QuiverTransport.downward
+QuiverTransport.polytope -> QuiverTransport.upward
+QuiverTransport.polytope -> QuiverTransport.recover
+QuiverTransport.recover_flag -> QuiverTransport.nested
+QuiverTransport.recover_flag -> QuiverTransport.downward
+QuiverTransport.recover_flag -> QuiverTransport.recover
+QuiverTransport.recover_flag -> QuiverTransport.best_down
+QuiverTransport.retain_min -> QuiverTransport.last_bound
+QuiverTransport.retain_min -> QuiverTransport.best_up
+QuiverTransport.retain_max -> QuiverTransport.first_bound
+QuiverTransport.retain_max -> QuiverTransport.best_up
+QuiverTransport.unique -> QuiverTransport.first_bound
+QuiverTransport.unique -> QuiverTransport.last_bound
+QuiverTransport.unique -> QuiverTransport.best_up
+QuiverTransport.first_bound -> QuiverTransport.best_down
+QuiverTransport.first_bound -> QuiverTransport.sandwich
+QuiverTransport.last_bound -> QuiverTransport.best_down
+QuiverTransport.last_bound -> QuiverTransport.sandwich
+QuiverTransport.sandwich -> QuiverTransport.first_contains
+QuiverTransport.sandwich -> QuiverTransport.last_inside
+QuiverTransport.best_up -> QuiverTransport.bound
+QuiverTransport.best_up -> QuiverTransport.upward
+QuiverTransport.best_up -> QuiverTransport.expand_score
+QuiverTransport.bound -> QuiverTransport.recover_score
+QuiverTransport.bound -> QuiverTransport.downward
+QuiverTransport.recover_score -> QuiverTransport.recover
+QuiverTransport.recover -> QuiverTransport.count_formula
+QuiverTransport.count_formula -> QuiverTransport.integral
+QuiverTransport.count_formula -> QuiverTransport.countAt_bound
+QuiverTransport.count_formula -> QuiverTransport.countAt_top
+QuiverTransport.count_formula -> QuiverTransport.countAt_bot
+QuiverTransport.integral -> QuiverTransport.ends
+QuiverTransport.integral -> QuiverTransport.same_value
+QuiverTransport.ends -> QuiverTransport.grid_step
+QuiverTransport.downward -> QuiverTransport.descend_arrow
+QuiverTransport.downward -> QuiverTransport.measured_exchange
+QuiverTransport.downward -> QuiverTransport.chosen
+QuiverTransport.nested -> QuiverTransport.descending
+QuiverTransport.descending -> QuiverTransport.descend_arrow
+QuiverTransport.descending -> QuiverTransport.measured_id
+QuiverTransport.measured_exchange -> QuiverTransport.exchange_rank
+QuiverTransport.measured_exchange -> QuiverTransport.lift_map
+QuiverTransport.measured_exchange -> QuiverTransport.copies_inf
+QuiverTransport.descend_arrow -> QuiverTransport.ends
+QuiverTransport.descend_arrow -> QuiverTransport.line_exchange
+QuiverTransport.descend_arrow -> QuiverTransport.strict_width
+QuiverTransport.line_exchange -> QuiverTransport.exchange_rank
+QuiverTransport.exchange_rank -> QuiverTransport.image_kernel
+QuiverTransport.transported_square -> QuiverTransport.rigid_right
+QuiverTransport.transported_square -> QuiverTransport.best_up
+QuiverTransport.transported_square -> QuiverTransport.retain_max
+QuiverTransport.transported_square -> QuiverTransport.rigid_right -> QuiverTransport.match_optimal
+QuiverTransport.transported_square -> QuiverTransport.rigid_right -> QuiverTransport.match_optimal -> QuiverTransport.conserve
+QuiverTransport.transported_square -> QuiverTransport.rigid_right -> QuiverTransport.match_optimal -> QuiverTransport.conserve -> QuiverTransport.exchange_rank
+QuiverTransport.rigid_left -> QuiverTransport.match_optimal
+QuiverTransport.rigid_right -> QuiverTransport.match_optimal
+QuiverTransport.match_optimal -> QuiverTransport.inner_closed
+QuiverTransport.match_optimal -> QuiverTransport.outer_closed
+QuiverTransport.match_optimal -> QuiverTransport.conserve
+QuiverTransport.exists_largest -> QuiverTransport.exists_best
+QuiverTransport.exists_largest -> QuiverTransport.best_join
+QuiverTransport.exists_largest -> QuiverTransport.strict_score
+QuiverTransport.exists_smallest -> QuiverTransport.exists_best
+QuiverTransport.exists_smallest -> QuiverTransport.best_meet
+QuiverTransport.exists_smallest -> QuiverTransport.strict_score
+QuiverTransport.exists_best -> QuiverTransport.optimize
+QuiverTransport.best_meet -> QuiverTransport.add_score
+QuiverTransport.best_join -> QuiverTransport.add_score
+QuiverTransport.countAt_bound -> QuiverTransport.width_copies
+QuiverTransport.chosen -> QuiverTransport.select
+Proof term paths PASS: 85
+Local module replay PASS 18
+leanchecker --fresh RailAudit
+replaying RailAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,200 @@
+import KSFinalHalfCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","KSFull.","KSClifford.","NineTable.","KSSpectrum."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.four_costs
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.four_background
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.four_iff
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.four_implies
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.sample_pair
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.says_first
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.says_others
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.rational_period
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.rational_vector
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.vecQ_axis
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.vecQ_blend
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.partner_eq
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.hyperbola_eq
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.repeated_threshold
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.plain_threshold
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.ordinary_threshold
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.uniform_lower
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.uniform_pair
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.steady
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.factor_similarity
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.compensation_error
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.compensation_background
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.split_anchor
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.full_apply
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.full_orthogonal
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.actual_adapted
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.actual_orth
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.rational_orth
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.rational_adjoint
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.signed_adjoint
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.chi_orthogonal
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.null_pair
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.north_t
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.south_t
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.north_sq
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.south_sq
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.polar_anti
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.null_metric
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.normal_axis
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.line_pos
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.trace_direction
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.null_projection
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.null_model
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.no_cross
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.null_vanish
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.plus_input
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.minus_input
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.input_of_axis
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.unmarked_preserves
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.input_mask
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.input_signal
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.multiplicity_adjoint
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.nonlinear_threshold
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.scaled_of_equivariant
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.transport_adj
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.transport_directions
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.D_directions
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.ordinary_original
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.ordinary_eq
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.exact_original
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.once_rational
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Actual.dual_exists
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Family.stable_pair
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Family.letters_equal
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Family.zero_blind
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Family.line_background
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Family.left_right
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Family.shared_axis
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Family.different
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Family.orthogonal_all
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Family.perpendicular_all
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Family.perpendicular
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Family.Adapted.word_similar
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Family.Adapted.invariant
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Family.Adapted.mask
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.midpoint_error
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.cost_pair
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.midpoint
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.nonneg
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.lower
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.frobenius_left
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.frobenius_right
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.frobenius_adj
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.scale_zero
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.Oblique.scaling_lower
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.Oblique.bessel
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.Oblique.cross_u
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.Oblique.cross_v
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.Oblique.pair_bound
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.Oblique.inevitable
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.Oblique.line_q
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.Oblique.half_upper
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.Energy.Oblique.exact
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.TwoPairs.recover
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.TwoPairs.resolve
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.TwoPairs.common_left
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.TwoPairs.common_right
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.TwoPairs.disjoint
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFinal.TwoPairs.two_frames
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFull.rawPacket
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFull.actualOmega
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFull.eightSplit
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFull.expandV
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFull.eV_anti
+  proofChain env ``KSFinal.Actual.joint_cost ``KSFull.eV_square
+  proofChain env ``KSFinal.Actual.probes_and_recovery ``KSFinal.Actual.minimum_four
+  proofChain env ``KSFinal.Actual.probes_and_recovery ``KSFinal.Actual.missing
+  proofChain env ``KSFinal.Actual.probes_and_recovery ``KSFinal.Actual.orthogonal_universal
+  proofChain env ``KSFinal.Actual.probes_and_recovery ``KSFinal.Actual.kernel_intertwines
+  proofChain env ``KSFinal.Actual.probes_and_recovery ``KSFinal.Actual.mixed_anti
+  proofChain env ``KSFinal.Actual.probes_and_recovery ``KSFinal.Actual.fixed_vec
+  proofChain env ``KSFinal.Actual.probes_and_recovery ``KSFinal.Actual.kernel_test
+  proofChain env ``KSFinal.Actual.probes_and_recovery ``KSFinal.Actual.four_normal
+  proofChain env ``KSFinal.Actual.probes_and_recovery ``KSFinal.Actual.blend_norm
+  proofChain env ``KSFinal.Actual.probes_and_recovery ``KSFinal.Actual.joint_cost
+  proofChain env ``KSFinal.Actual.probes_and_recovery ``KSFull.weightedInverse
+  proofChain env ``KSFinal.Actual.probes_and_recovery ``KSFull.antiFull
+  proofChain env ``KSFinal.Actual.probes_and_recovery ``KSFull.qprojV
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.unmarked_equivariant
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.plain_central
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.transport_read
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.transport_H
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.transport_response
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.response_sum
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.transported_pair
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.transport_atom
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.polarDiff
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.polarScale
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.transport_dual
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.transport_fixed
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.transport_trace
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.transport_mul
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.boost_inv
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.boost_comp
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.boost_adj
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.D_adj
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.D_crossing
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.D_central
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Actual.nonlinear_threshold
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Forms.observe_packet
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFinal.Family.response_raw
+  proofChain env ``KSFinal.Actual.full_barrier ``KSFull.rawPacket
+  proofChain env ``KSFinal.Actual.rational_metric ``KSFinal.Family.joint_half
+  proofChain env ``KSFinal.Actual.rational_metric ``KSFinal.Family.exact_half
+  proofChain env ``KSFinal.Actual.rational_metric ``KSFinal.Family.adapted_exists
+  proofChain env ``KSFinal.Actual.rational_metric ``KSFinal.Family.left_right_exists
+  proofChain env ``KSFinal.Actual.rational_metric ``KSFinal.Family.side_nz
+  proofChain env ``KSFinal.Actual.rational_metric ``KSFinal.Family.side_sq
+  proofChain env ``KSFinal.Actual.rational_metric ``KSFinal.Family.side_pair
+  proofChain env ``KSFinal.Actual.rational_metric ``KSFinal.Family.orthogonal_eight
+  proofChain env ``KSFinal.Actual.rational_metric ``KSFinal.Energy.threshold
+  proofChain env ``KSFinal.Actual.rational_metric ``KSFinal.Energy.upper
+  proofChain env ``KSFinal.Actual.rational_metric ``KSFinal.Energy.lower
+  proofChain env ``KSFinal.Actual.rational_metric ``KSFinal.Energy.simultaneous
+  proofChain env ``KSFinal.Actual.rational_metric ``KSFinal.Energy.balance_pair
+  proofChain env ``KSFinal.Actual.rational_metric ``KSFinal.Energy.balance_new
+  proofChain env ``KSFinal.Actual.half_or_one ``KSFinal.Actual.error_iff
+  proofChain env ``KSFinal.Actual.half_or_one ``KSFinal.Actual.frobenius_flip
+  proofChain env ``KSFinal.Actual.half_or_one ``KSFinal.Actual.frobenius_threshold
+  proofChain env ``KSFinal.Actual.half_or_one ``KSFinal.Energy.frobenius_sq
+  proofChain env ``KSFinal.Actual.half_or_one ``KSFinal.Actual.ordinary_original
+  proofChain env ``KSFinal.Actual.half_or_one ``KSFull.rawPacket
+  proofChain env ``KSFinal.Family.half_witness ``KSFinal.Energy.at_half
+  proofChain env ``KSFinal.Family.half_witness ``KSFinal.Energy.vanishes
+  proofChain env ``KSFinal.Family.half_witness ``KSFinal.Family.opposed
+  proofChain env ``KSFinal.Actual.uniform_lower ``KSFinal.Energy.at_half
+  proofChain env ``KSFinal.Actual.uniform_lower ``KSFinal.Family.stable_pair
+  proofChain env ``KSFinal.Actual.strict_improvement ``KSFinal.Actual.ordinary_threshold
+  proofChain env ``KSFinal.Actual.strict_improvement ``KSFinal.Actual.repeated_threshold
+  proofChain env ``KSFinal.Actual.scaled_of_unmarked ``KSFinal.Actual.no_cross
+  proofChain env ``KSFinal.Actual.plain_background ``KSFinal.Family.shared_Z
