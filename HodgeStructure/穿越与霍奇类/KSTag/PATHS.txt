@@ -1,0 +1,170 @@
+import KSFullTagCombine
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(info.isTheorem || name == ``KSTag.coded || name == ``KSTag.halves || name == ``KSTag.names || name == ``KSTag.atlas || name == ``KSTag.whole || name == ``KSSeed.labels || name == ``KSHeight.direction || name == ``KSOuter.Atlas.bundle || name == ``KSOuter.Atlas.smooth || name == ``KSOuter.Atlas.manifold || name == ``KSOuter.transformed || name == ``KSOuter.joint || name == ``KSOuter.rowSplit || name == ``KSOuter.Shape.reduceDual) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSHeight.","KSGrid.","KSTower.","KSTag.","NineTable."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSTag.halves ``KSTag.coded
+  proofChain env ``KSTag.halves ``KSTag.same
+  proofChain env ``KSTag.halves ``KSTag.even
+  proofChain env ``KSTag.halves ``KSTag.reduced
+  proofChain env ``KSTag.halves ``KSTag.onto
+  proofChain env ``KSTag.halves ``KSTag.double
+  proofChain env ``KSTag.names ``KSSeed.labels
+  proofChain env ``KSTag.names ``KSSeed.sameIndex
+  proofChain env ``KSTag.names ``KSSeed.allIndices
+  proofChain env ``KSTag.readBoth ``KSTag.middleEq
+  proofChain env ``KSTag.readBoth ``KSTag.centerEq
+  proofChain env ``KSTag.bothInjective ``KSTag.labelInjective
+  proofChain env ``KSTag.bothInjective ``KSTag.middleInj
+  proofChain env ``KSTag.bothInjective ``KSTag.readBoth
+  proofChain env ``KSTag.bothRange ``KSTag.middleAll
+  proofChain env ``KSTag.bothRange ``KSTag.labelRange
+  proofChain env ``KSTag.bothRange ``KSTag.readBoth
+  proofChain env ``KSTag.bothRange ``KSTag.labelKernel
+  proofChain env ``KSTag.drawn ``KSTag.firstFormula
+  proofChain env ``KSTag.drawn ``KSTag.secondFormula
+  proofChain env ``KSTag.drawn ``KSTag.covers
+  proofChain env ``KSTag.drawn ``KSTag.firstRow
+  proofChain env ``KSTag.drawn ``KSTag.secondRow
+  proofChain env ``KSTag.stampInj ``KSTag.bothInjective
+  proofChain env ``KSTag.sifts ``KSTag.bothRange
+  proofChain env ``KSTag.sifts ``KSTag.recovery
+  proofChain env ``KSTag.atLevel ``KSTag.sifts
+  proofChain env ``KSTag.atLevel ``KSTag.lowerTest
+  proofChain env ``KSTag.atLevel ``KSTag.drawn
+  proofChain env ``KSTag.atLevel ``KSSeed.lambdaOnCover
+  proofChain env ``KSTag.liftMembership ``KSTag.drawn
+  proofChain env ``KSTag.liftMembership ``KSTag.noDelta
+  proofChain env ``KSTag.liftMembership ``KSTag.recoverZero
+  proofChain env ``KSTag.liftMembership ``KSTag.twiceEqual
+  proofChain env ``KSTag.correction ``KSTag.sectionMap
+  proofChain env ``KSTag.correction ``KSTag.mapped
+  proofChain env ``KSTag.correction ``KSTag.subtract
+  proofChain env ``KSTag.correction ``KSTag.normalized
+  proofChain env ``KSTag.correction ``KSTag.sectionZero
+  proofChain env ``KSTag.correction ``KSTag.retract
+  proofChain env ``KSTag.onLeaf ``KSTag.correction
+  proofChain env ``KSTag.onLeaf ``KSTag.inView
+  proofChain env ``KSTag.onLeaf ``KSTag.liftMembership
+  proofChain env ``KSTag.onLeaf ``KSOuter.Atlas.onLeaf
+  proofChain env ``KSTag.isRegion ``KSTag.atOrigin
+  proofChain env ``KSTag.isRegion ``KSTag.sameRegion
+  proofChain env ``KSTag.isRegion ``KSTag.exactView
+  proofChain env ``KSTag.isRegion ``KSTag.onLeaf
+  proofChain env ``KSTag.isRegion ``KSOuter.Atlas.component
+  proofChain env ``KSTag.paired ``KSTag.pull
+  proofChain env ``KSTag.paired ``KSTag.readL
+  proofChain env ``KSTag.paired ``KSTag.readR
+  proofChain env ``KSTag.componentPair ``KSTag.ext
+  proofChain env ``KSTag.componentPair ``KSTag.asLeaf
+  proofChain env ``KSTag.componentPair ``KSTag.paired
+  proofChain env ``KSTag.exclusive ``KSTag.unique
+  proofChain env ``KSTag.exclusive ``KSTag.stampInj
+  proofChain env ``KSTag.exclusive ``KSTag.contains
+  proofChain env ``KSTag.allLevels ``KSTag.levels
+  proofChain env ``KSTag.allLevels ``KSTag.atLevel
+  proofChain env ``KSTag.atBase ``KSTag.allLevels
+  proofChain env ``KSTag.atBase ``KSTag.componentPair
+  proofChain env ``KSTag.atBase ``KSTag.sameRegion
+  proofChain env ``KSTag.atBase ``KSOuter.Atlas.component
+  proofChain env ``KSTag.baseSheet ``KSTag.atBase
+  proofChain env ``KSTag.baseSheet ``KSTag.baseEq
+  proofChain env ``KSTag.baseSheet ``KSTag.contains
+  proofChain env ``KSTag.atlas ``KSTag.indexInj
+  proofChain env ``KSTag.atlas ``KSTag.indexOnto
+  proofChain env ``KSTag.atlas ``KSTag.exclusive
+  proofChain env ``KSTag.atlas ``KSTag.exhausts
+  proofChain env ``KSTag.atlas ``KSTag.atBase
+  proofChain env ``KSTag.number ``KSTag.whole
+  proofChain env ``KSTag.number ``KSTag.atlas
+  proofChain env ``KSTag.number ``KSGrid.branchCount
+  proofChain env ``KSTag.branchSize ``KSTag.atlas
+  proofChain env ``KSTag.branchSize ``KSGrid.geometryCounts
+  proofChain env ``KSTag.uniqueTag ``KSTag.exhausts
+  proofChain env ``KSTag.uniqueTag ``KSTag.unique
+  proofChain env ``KSTag.nesting ``KSTag.singleNesting
+  proofChain env ``KSTag.nesting ``KSTag.leftIncidence
+  proofChain env ``KSTag.nesting ``KSTag.rightIncidence
+  proofChain env ``KSTag.nesting ``KSTag.toFirst
+  proofChain env ``KSTag.nesting ``KSTag.toSecond
+  proofChain env ``KSTag.nesting ``KSTag.readBoth
+  proofChain env ``KSTag.incident ``KSTag.shared
+  proofChain env ``KSTag.incident ``KSTag.nesting
+  proofChain env ``KSTag.incident ``KSTag.meeting
+  proofChain env ``KSTag.incident ``KSTag.unique
+  proofChain env ``KSTag.incident ``KSGrid.onto
+  proofChain env ``KSTag.actualClosed ``KSTag.indexOnto
+  proofChain env ``KSTag.actualClosed ``KSTag.incident
+  proofChain env ``KSTag.actualClosed ``KSTag.meeting
+  proofChain env ``KSTag.negative ``KSTag.transfer
+  proofChain env ``KSTag.negative ``KSTag.branchSize
+  proofChain env ``KSTag.negative ``KSTag.actualProper
+  proofChain env ``KSTag.negative ``KSTag.actualClosed
+  proofChain env ``KSTag.negative ``KSGrid.negative
+  proofChain env ``KSTag.negative ``KSGrid.weightedStrict
+  proofChain env ``KSTag.negative ``NineTable.strictFromMinors
+  proofChain env ``KSTag.integral ``KSGrid.allRanks
+  proofChain env ``KSTag.integral ``KSGrid.multiplicities
+  proofChain env ``KSTag.integral ``KSTag.atlas
+  proofChain env ``KSTag.identified ``KSTag.exclusive
+  proofChain env ``KSTag.identified ``KSTag.baseSheet
+  proofChain env ``KSTag.identified ``KSHeight.separate
+  proofChain env ``KSTag.identified ``KSHeight.Data.rayTest
+  proofChain env ``KSTag.identified ``KSHeight.positive
+  proofChain env ``KSTag.identified ``KSDegree.nonnegative
+  proofChain env ``KSTag.scalar ``KSTag.baseSheet
+  proofChain env ``KSTag.scalar ``KSOuter.Atlas.allComponents
+  proofChain env ``KSTag.scalar ``KSOuter.Atlas.trueLeaf
+  proofChain env ``KSTag.scalar ``KSSeed.Hom.scalar
+  proofChain env ``KSTag.scalar ``KSSeed.thetaMean
+  proofChain env ``KSTag.geometry ``KSTag.number
+  proofChain env ``KSTag.geometry ``KSTag.atlas
+  proofChain env ``KSTag.geometry ``KSTag.componentPair
+  proofChain env ``KSTag.geometry ``KSTag.retract
+  proofChain env ``KSTag.geometry ``KSTag.mapped
+  proofChain env ``KSTag.geometry ``KSTag.recoverZero
+  proofChain env ``KSTag.geometry ``KSTag.labelRange
+  proofChain env ``KSTag.geometry ``KSTag.middleAll
+  proofChain env ``KSTag.geometry ``KSTag.readBoth
+  proofChain env ``KSTag.geometry ``KSTag.stampInj
+  proofChain env ``KSTag.geometry ``KSTag.covers
+  proofChain env ``KSTag.geometry ``KSTag.firstRow
+  proofChain env ``KSTag.geometry ``KSTag.secondRow
+  proofChain env ``KSTag.geometry ``KSTag.lowerTest
+  proofChain env ``KSTag.geometry ``KSTag.sifts
+  proofChain env ``KSTag.geometry ``KSOuter.Atlas.component
+  proofChain env ``KSTag.geometry ``KSOuter.Atlas.nearby
+  proofChain env ``KSTag.geometry ``KSOuter.Atlas.fixedNearby
+  proofChain env ``KSTag.geometry ``KSTag.negative
+  proofChain env ``KSTag.geometry ``KSTag.incident
+  proofChain env ``KSTag.geometry ``KSTag.nesting
+  proofChain env ``KSTag.geometry ``KSTag.singleNesting
+  proofChain env ``KSTag.geometry ``KSTag.actualClosed
+  proofChain env ``KSTag.geometry ``KSGrid.negative
+  proofChain env ``KSTag.geometry ``KSGrid.allRanks
+  proofChain env ``KSTag.geometry ``NineTable.unscaledRank
+  proofChain env ``KSTag.geometry ``NineTable.strictFromMinors

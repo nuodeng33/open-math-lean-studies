@@ -1,0 +1,1328 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+NineEdges d34393a9edf00b7b0441aabb6ed469252abf9e8fc8640b92635ec0acd2f04423
+NineCuts a8e14364185815314ba89f0879fa162c182e4811358b0fc73ddb2170fbf87566
+NineData 95904f93c5c9cb7be42b006ecd7a2e8c87e1bb0f654e0b2eb3841d3b880a38e3
+NineMinor 63f7a0b57eb752cbb886ee38d2300e44d8ecdbf379d89d0f4607b18ae0cfb100
+NineCompute 667f89cd9cbacae975d683bb80ae03ddad5a9833e5a223ddf45bfdf56838b90e
+NineLift 36bda102c3db47e333f015f506cd32a781838164692c6b5ba0231838ebab295c
+NineProbe 6a4c2ae0f72582ae6d6e6202fe13451570aba217fbac1ab2663c356761369c7a
+NineSpin 82cfda8e47bcaafeac7b3532aaecec3330930fe76f60f55ba2bcd5aaf823b773
+NineMark 580bbd49ed471b047f18a2e4e1680704f2864d15c459c4621fc07a71dc6dfaf2
+KSFullRows e58b4d004ebda185ffb5e9afc68a6679ff3c663e99ce483a285b1b4528f67a13
+KSFullGauss d7ab54d4616084b5f44ca6edb6432d78a42a6233c3c6f5bbc7c9889765e68aee
+KSFullM0 7594bfe00e7f6c9d785ce075eac961a362eb839be095458dc4ef8be95cba325d
+KSFullM1 bc8279d1c66037f546f5426c560f60f16596a33dd2a74b96dc7160e3474bc853
+KSFullM2 dd37a985d866d3211f1a94e2279ed08c03f5f269d91adbf673b6edb2526172e4
+KSFullM3 1d73465c68a108ca1e75269933fb3e943a54b839865b6f231f87f8d5bf0599f9
+KSFullY0 77a5058d4ce0516e994285df5fd478e0f718916c7e4f792eccb15d5882a4f332
+KSFullY1 46458f9c4e431f9c2a62ad83d2c27a6bc7135d7ca242dd2f0d111030f03c0b64
+KSFullY2 16cd206812fc1ddc4f624f3feece06d880a2fc7ea1409c461f326f8093bda79c
+KSFullY3 48df9e387a437743e5bfcbb66da91d84a06c6b6f2cebb5355a17b1c32304c132
+KSFullX0 68a3a1bcfd3d8f39a7ba02e7e52331aa80abbb37ed683cb77f5b1526673170a4
+KSFullX1 95c3ae314cbedae52e96a70d23d8afe5032868fb427ab37f773997b88788f0c8
+KSFullX2 78b1a93e4064a54a16ba1a3de0564f3b35b6a15c28e77058ffa76647bc3a3a6b
+KSFullX3 a0af24050b7a9e82d8c639966c798815699e84d48c66da1ff9bc8b75bbce8a56
+KSFullMoment 29531472e65a5d0bb6e977ff62d110226730576626b62eaed5dc37cfd669583c
+KSFullPolar bfd4c10793b1601573114ed0669e7973a18a8887ff414c846ff9894aec7f6d28
+KSFullSix 6de6bb3f30c95ca81dea87f35e3160580c4b6c8425a957193ca4a4c93ba416c9
+KSFullCross 2d9f20a5d2f975e009fc838b2cec004c2309215b6438cecf6c7c4853ed6b006d
+KSFullInf a56bad744713ac3cf58e88af30cb617d0b5a7a82b8bf7a04e97fe9a50b9f1d76
+KSFullSigned ed314466c3fd6f1721a94db1a08c3446a5adfabbdb8fc3408da0f898b58ba8d2
+KSFullColumns fc54484c0ae82b27c13776671ee3732aaf2fb57194b24507d84d1e9d3100006b
+KSFullClosure 7de0efc9738db82b30bc0ca5713a90f99db12b7dd938ad800d7d8ae27c48cca2
+KSFullSpin 62201b9b17983a8639699698e3f7d5ed9a839b55f6d429c3fedfb368093b87a1
+KSFullBorder 10c37f49d1dbe1d7aa4217354874e22449fd26fdf1dc5caa73fa7222f362389f
+KSFullMinor 12dbe6fef15af867f8756222d18bfbacbdf218a6178ae712d83f086119b87c36
+KSFullSlot 5f525924aa7d6078597623c3c46829d44d4a0c2db8b6e013466fc88995633287
+KSFullSlots 0312cfe22a2e95ae4abf03092a5db99270ef2eed94cb5e73f88fe9ea68d89e0a
+KSFullOdd 23332221cbbfa94ac2885ee2517c104bf728a2c8fa4315ea3106c72be86ea889
+KSFullRead 11c07588faeb8414c78a6081b7173abfd76e271cb2e61596cf816303c3f1ac04
+KSFullTransform 57e7c118688446a3dd05778f7a7a27a24968c3e9ed468cce4b04eab3170ff1e2
+KSFullFilter ea38474466cf68c381a71daa503109544c8d2425c98af8c99cfcdab7af3ea0b4
+KSFullSeparation 503444a549cffa868527aea39e00ab6bbbe5085e2d5cf74dee00a9a33685ac50
+KSFullSystems 7a382ad8b9d87a1421ffe289a12ec7cba5d32f87024bbab7c9d0ffe5c2305ecb
+KSFullBand 89f9c6fbe159269277359b30212114b9d3d73e763f3d3e1bc40b04564320a7be
+KSFullObservable d5ad3910bf7cc7b9c6b9c5533810f1959308900eb207aece09e9201c987fc41f
+KSFullAxes 2e604e56199adeb09b0cd101afc756f334e4ab6c7429cf9bedbff95358ccfa42
+KSFullRational 4f262884997e89c181dc37068224ffde431286d28b0737b4c21559fb58918e9e
+KSFullDecode 507f631aa5dd3e28ee83780ae0cf6524a024b4e1e1e7c94795a12022f643c4b0
+KSFullFrame 1ce6fc678768d113379867ef7be6e8c406eac65342128577c65d650766284f7e
+KSFullSplit 7bf07d913375298b1910cf22bc9515a78eb640e4426bc57d63d3c1e6b49a737f
+KSFullAxisSpin aecbadbb62cf75a6485cfeb13f7fcad5f54ffb856ec97aab09e3a31fc32159c8
+KSFullCoreSpin 431d56e7932945d599d1e0466669b206f67b49cdf028a0ac5c498c17622cba89
+KSFullTyped 4705cddd289224220a629e35f986efcefa736e5358ed5d6ec2a79ab04fc95fe2
+KSFullHodge b06a339d3fe47ec1ac533f413a1e104462ced51c3e578bf033e8fca80e3a0126
+KSFullExtension 23863cc8b6c1616977114128c0dbd4774f6ffa4cb92cc1fa2b97e36ee8c7cfcc
+KSFullPeriodV 9cfd6789e0ed060c455c7a774a7969cc202647c2326cab5941154469b3f45b31
+KSFullReflection dc3e4af04fe3e0de6a492af6e8d32bf240acc0fd74a45226d5ad586c02ae73c7
+KSFullOrbit f638e03e107d778a2002cc1d2555eabea1687d122d06b9bad0999999ad6a5cbd
+KSFullDense 937909b35dffdc1e0f5ba9c43349a0a02223be7a67329c51e1fba44d2282291e
+KSFullCovariant a6b8d8be5a2568161d93ba69468789864233a9ba4e2b824cf7ec5a663055d20c
+KSFullConformal 64f1f9910a5e548d6cc3f70c02b570f1dc91abd3817ce20f8c7c8d56d727d418
+KSFullRationalMove b7098937eb175393b4d89ff13e404e8756e9f6f5f8596311e8529beaa3f07f2e
+KSFullReach e92d9fc9d354a44ee2ea6b5fd02af5ecca6294d9570f5ebc9c0b8cc049b35b00
+KSFullThreePlane f5e69a9f5c120f00f731638134512564393f065717b54c62722c6b03c26cbbf8
+KSFullNormals 743361149e2a7c95019767866ff04660657780989162b90fee9f6f735ffe71ca
+KSFullOriented 162b09d1301a190425e8d09e8e27f346e04b2011e10b78d232cfb2d752e4be87
+KSFullTurns 3a1699ffdd9d580949ce6f1c1bcc27eee486de67096615928adb3c77876e14e0
+KSFullAnchor 8b861b3ffeb0367732a7ed12ae79563b6363ec4106d51a0701c29be2468311a8
+KSFullEnergy 2589d6223dad0068ed27e77ad5a6885c5bb7e8c7889805dc8e6a5af9e0851de7
+KSFullDefect 451b7ecf58bc9739c7e9ca2ba9689da21eba6183bd47eb2521831b358c078284
+KSFullCharge 395867c0600552f3e086147f1146b98fac22e1c2c17a777911f598f5aeb910b8
+KSFullMetric 7be2b03a433f3218d03aa9123a07849d255e8013294813d66cb615c08ca93835
+KSFullIntegral 68f5deb144a458f0585c833355dfa4132c4661c1ea87d6d919da62a49a8eb339
+KSFullTransport 445d603812137ede5ca436f14fba4588c697a52927b369c2b3081a8078abff0b
+KSFullCalibrate 98b19fd001d15a79ad45662ee86e8964211f8b3e48f8ab62cf899aaa26bf9294
+KSFullVolume 1e365ae91907643ae65df35f3d08a2413a7658ae9934bbf54a459c8a53504711
+KSFullOrientMetric c36013cc2d926807078da616a246a29641d1b839f767bb78781e678bdb06a120
+KSFullUnit cfb9d93591257a73765681ec5fc6c798fe577e06e823a4392064e6219eb8a7a2
+KSFullPositive 577065776dcd4edc600b710d8beea8bb4c66d22cac8b068b278089502e5d459a
+KSFullMetricOpen bcce6dc221b7dd6341af5f3346177ddf2c3f9fb8ec7ab3144bc4b1827eef181a
+KSFullFredholm a6d65c4777a5bec0662a855dcbdcebc9a4fad69a67898b82532c4f5c19e94955
+KSFullTriangular 8b70c6f23ccd55a75b570f42dec75ff2a29ca662719c7c780973d0aa81232a3b
+KSFullGauge 7fa1dca4e2694557c2c0a915852ede71aaf5ecd5e06f8503d2cbab9fcbd63971
+KSFullStages a4a932240eee3136a4b41abfee6a98dd12e73b4507d830ffacdb7ea0230dce0b
+KSFullTravel ba3abcf1747bf2d37fba4c0b3404c8e39159e3868f23a80f633d7a52508c24b3
+KSFullOpen f083858c787c84dda357759b1ef5f29e6b4979cbf3dd605b1b932e505b3f82d9
+KSFullSandwich e1604d2c12833835161d51dee5e9bd96612e31ccbf061d614d92290ef08a733e
+KSFullPolarized c1834fbea34f0d8ae1d103cca3d46ca53199a958ed0a1120279f4e05a15fd006
+KSFullPullPolar 3b041ea333556d2249a1d05fa9f9a43cf727afed9343bbeac565a1f2041e7dbe
+KSFullMarked c1411464d4d2fbaf46b95c8d58c5b05264b1d2c5c527fce256e94cdeced51e7c
+KSFullPower 85b99899946d211fddcdf66aafb2ea562ad56c56fb2273ce73bc9b8102823328
+KSFullDenom 733567668170c4622e6dfedc49afd90f775f402f994e7e821e0aceaaafd397d0
+KSFullAdditive e65935ada8384be0b25f729cb3b7b39deaf62e7c1978a83699100383f0488299
+KSFullComplex 34b99250dc401ec8049313fa30ceef6d79449c609df7dfd70db2a52bc52c90cd
+KSFullLattice a5861b3c7e4d0a3037ddb79b235a73ca641f3e1ea09cd4cf5ea5a71673740fc5
+KSFullCharts b6d23022ccdf24b30552511283918a0bc4bf73690bf57821664decb9a0162174
+KSFullLie 7dc2c9554a71a19641ee3ccf835b2d391d75ca9fcd218232cc77167ffff63bb1
+KSFullMorph 14bcf49897655e08f2f67fd18706f96c57f725f4b5a4e41378d71d47804a219b
+KSFullIsogeny 404719f86b8cc3ccbce554eae1691eac8f224d04167fb137a5933eda45cdce0a
+KSFullRiemann 74a494dd535a25f9fe2ce653c8b7ce15d5e5b6657bd3e9103cfde13ccff61629
+KSFullThetaSquare d041451febb9004fb4245fee7df77164a9f6f539c9271f5278af9dec0d68b84f
+KSFullThetaObstruction 7fce60546bef88c1f346d77b649566f80a009c16e70f2fe00df462a806602770
+KSFullThetaSeed 698508492ab9ab8bd2c2dc81507bba723c83b36feeb90cd13daf1e44ef1f369e
+KSFullThetaPeriod be239e59dcc3bb056e44542407b43eba23e448b68b1492cb732056464f6f47ec
+KSFullThetaDeck eca8125a9a6cddc1ab21c960bf6b6b90b5d76152ccd3f13f88c4469b3fb4d006
+KSFullThetaTrace 83c1a7b3151bad23fdb09562fd12c71f92e9a3cf9f80875c63e6eefc427843e0
+KSFullThetaSimple 484095631f3091bd7a6e0a73ad3c52359ebe41842e9aaf4aec3a74797a3a3638
+KSFullThetaHom e423dd3a0afe6044ef6523c9f711e58190cc95259aa73b105011e0bb4703b0c9
+KSFullThetaIndex 1be1342c4d7ad6e875668afe72f9c0d42f80dfe727b69aec0b3c1e3baaceee12
+KSFullThetaCoordinates a6e8ea89b3aead765170543911cb0444d374c763419856093f493c7539c0ecb1
+KSFullThetaLink 6b95aaf662890009cbad3d3c681e7cb284d8962688165ec65a2dfd0f9aa92f63
+KSFullThetaAtlas ff75a2c6a0a88dad9fa4012db471a7e66ea54d48b2f79d189e31d37e03d7363c
+KSFullThetaBundle eb0a87f04bc5eee2dd4a5c5761ac50170f41f5c64a2a8a59fbdb961099f1620a
+KSFullThetaLift 7e8e35e12bcf20cc350da370ea37d55c46acf0a1b503c0836b90fcbf037c2c1b
+KSFullThetaGaussian 9fab2ba4cb878856b4f9a1e7884597dced582c8211057a1750bc0a155b90a91c
+KSFullThetaDouble 7e379c40efb7ffdf72f8454600e8cfdcddf6b4e0f722ece5c3de0bc864037769
+KSFullThetaTwist 13e86997640e31570ab85bb564229a76ca752dc0856b6346d50956f31cb5ca5a
+KSFullThetaTwistedBundle 8922e82e57a884fc265b7c3d6306781b7c9aec28bc23bc6f47d2535695a7ad62
+KSFullThetaDivisor eddfc59b2c27b083477fb3c63fb40bb13d572fe6287741a49eda51ba69328e08
+KSFullThetaIsogeny 020ce06627eb28867d35bacf10a32df5876c6d9a18c58fe50d5d99a6639bbcb0
+KSFullThetaDegree 4572ae24668abe8fbfc6b69c09fbc311cec464801c23a0633f7ffda5b71c9b33
+KSFullThetaMirror a94ace96bbb130d91730fe781b7c28f8719fe240f6cf2a98e45283cd469beb03
+KSFullThetaReverse b4abdcb48395b709bd7bff5487a43b642b7cbdbcfdd58f44cb8fd9de7bbcd9bf
+KSFullThetaOffset 9dd0e5defd15dc26ed575fe69d1c9cbf503c1787793a9ccb6351bf25df36f127
+KSFullThetaAction 92afe731febf0b726f975a4e691193f7cd491e2539e3b648d08f618c4795977f
+KSFullThetaChartHom e801e35e0010e2a18c92c78392f2899bfbb8e5e47d2478e0ea64c52734721832
+KSFullThetaSection 85cc94b6b6b69ba84e744898836efa8373e9d5642914f4021289550003a85133
+KSFullThetaEnd 19bfd1618963a0c90fbdf7deda4e30a91cb4c9d10dcd13562ca8a8b1a76953f1
+KSFullThetaAll 31f98d55e76a93aef5fd744680aee97c221ec81cf70cc60516bd1dec23af7347
+KSFullSigmaProduct 9580f09cdcc2f46b7b622dadf46b314ddaae903d6fa85eb9bee8a9c9c5753e95
+KSFullSigmaZeros 7a7fa76fd9d95b9b5b74db735eb383c1a340f45c5554704e85cdae8101a45032
+KSFullSigmaLift cc644d9bec987653248f8f047f1fb803984ece5949ef51e9e8855be15dc2d972
+KSFullSigmaRemove e4478bd0fe0d75ca88a4085bdc30104a892e14df717a83d613a69c27f6351ff2
+KSFullSigmaDegree fb0f489e6fb7c8f6eaf937b37f7e26596b67fa9a47c8b1b628b76bc38549c746
+KSFullSigmaPositive 03b919d1a139ab0792885c981de274eeb449e92108fe65f3176a1e3c68c782a5
+KSFullSigmaLine ae3eadb246b7765765bca8982c5eebe4c52de39e35ec29faa27af9fd152ded83
+KSFullSigmaBiadd 61a7f3047d13a6f272f81a7134f4503d0f53bad42755858d2cfdbefa23952645
+KSFullSigmaPair 64137818c7b29f83926fefa708a02b6c3c4c29fe8ea9a6827a899c260c027883
+KSFullSigmaScale ad2f6cd9dfb8650446c7297afa5846047e968ce9c841c8658a446aedcbdb7fee
+KSFullSigmaVector 8dc1001e56240b31ee934cd26b7f8d2a58deb57572aa9eda9ee216c435248e17
+KSFullSigmaReject 8eb0fb787c777cfb64024a5d27aa5180c75a908a2298518c6ff2621490759818
+KSFullSigmaTranslate be83fa6b19f013a7d86023b0242eba382a7df87488e9d7bcb82ee741bc7acca4
+KSFullSigmaOrbit d91da3d34e6e4cba6f498e809e64fc0c9a09aa70f21737b83812c73169bb1fef
+KSFullSigmaSlope e3ebcef91b31b6d190a99cab3865458e835073a59290c5dcefe43b51bda4f1be
+KSFullSigmaAdjoint d46ef25facd48132dcec0db1e0a96b6cb476c6f2622bf09ad8039e79362952b7
+KSFullSigmaTwist 4b9193a05b7ddf10afdc7dde27f13ed63e2841c5777aa2c788813e2ec8bda3ac
+KSFullSigmaSubgroup 93c691e8a497cc55303436a6a41eb04072601f477713998972755737a47f642b
+KSFullSigmaInvariant bc2f58e6b6509a6114b9497b2a9679c92d7cc04d290860e3115db20583259dba
+KSFullSigmaIntersection 6b834def0a3c28974d7d594a508a3235feb5993486fc7a12552a1af17525228a
+KSFullSigmaFull be9bb7259f26e9a00da816b36d97c328bafff4f059838a2df39181be7179c01f
+KSFullOuterDual 26b75322248e9db2fac695ec154c631ac03a735de5329d4773c541188b205959
+KSFullOuterTensor 060def2ed81bf3f38c2a052aa76f1373e1136febd01cff1dedd59c1ce4541f60
+KSFullOuterSlots 2f1698f2071b878621bac89fd911951dcd81e4138316d555a672184565c847f4
+KSFullOuterSlice 8c8c210542964cac176388c2998d30fc6aa96cbb3363c15365cf1102358a07a4
+KSFullOuterScalar 3dc58ff50ff023630dc84377427db0229fba1bfb95c07bd8e6757948271961ec
+KSFullOuterEnd 0c9158f617dcd2dec9aec9311a42eb0ae5c25001dd4d031fc4036ceaf5d7b64f
+KSFullOuterRows 5f9d8eccca859ad7e35a7a59a5f33e67eca04f4d2b8c8e9d390295ff50ad0a33
+KSFullOuterIndependent a6864d0affa0cda249f020247b4e82daa4d5b540ee8d73ed248561dfca52398c
+KSFullOuterAmbient 1635236d8c1fa660a23a98be47921560a89971f72fca43c7f698d408065168e6
+KSFullOuterSupport 6dbccdf339dce4c7044b580a09de08a468f1aef7dff842b3f0b7731d891c7869
+KSFullOuterAffine 0ff1722c95e9565ebdd2831cec9a7542850c8dd2c02db1b9eabe8cfedd1fa766
+KSFullOuterTable 50475c456bdcdafbafd921f3b1b52f29f4ae06b0902c1026b34116cf45b9284c
+KSFullOuterPairs 052c4a46ab71d5c1dd41594e77d6bdce4ad42564c6eb0c067291a215a8002d5e
+KSFullOuterChart 5abecb146fe06c342d737b0ce45dcde050e372324bc25e83be3b35f49eb2613e
+KSFullOuterPeriodic 030f038c0ac01a02a081459db339899d4d65e7135869321b22293273ea425878
+KSFullOuterBundle 1525b87c23caa672d3cca2e89af62806b1393e212075f2edcffc4f3ae644e0f2
+KSFullOuterLift 7c2f56f3e2bc261c47b18a9a49c328c591df3c57ed7e4a470abe9d3d862e5579
+KSFullOuterTrue 07ad037491c5ef9cccf580fee436def3cfb7f59298f0eb9658c069ce2d2991b0
+KSFullOuterLive 4ebcbc450e3a9727f9e1cb4eac6f913b98c3a3102036c2f9375c81954c1134ab
+KSFullOuterLeaf be790690ed1fbe0e9a6152a48942c9f6ee1078c35ca56769fc11f4a230c9f390
+KSFullOuterLevel b5507ea76453140aad7dc45d4e9adf46828050a5f1116ccdbc1c8bb7c6696221
+KSFullOuterConnected 7535fe14e006c21f73e4b689fb7d5a0ebc58b5075c3af58be47ec64ba81590bb
+KSFullOuterFinal 02943580dde08e8732f52bdc34cdc8556129d98b9d2fb2288dda87dda941ab31
+KSFullHeightLine b7345e703be64adb661b8d94d14363e6b4e5e4f294ea7f0f75e8ed6ce6b01e21
+KSFullHeightProduct 0194feb0bcc837b563ea114444aca559e7aeddb3f3569b5dd845d768de233748
+KSFullHeightTriangular 6aaabb9135922a7e677d02d333f5beeab6ea94d62a3f3781ce1f94cda18d5974
+KSFullHeightRows 8c74691d21c328273b8688bcd67754df7ced762d5fbb32de1e0fc1d7d284ed68
+KSFullHeightWeights d954f575fb2a43d978e1d73978d18056654d1c96b1bef254c36978c5df83a50d
+KSFullHeightColumn 8ba31142685e11a38e590b21c2d7a4d6a643394516e974d790f8d9e99eea6856
+KSFullHeightFilter 0484957996213edc1b9f47778d5b6afb89bfc9dbd39183cdcd36ea86e6deb57d
+KSFullHeightMarks cc233650dbf47650b092cc0b5f2e5b7ecf912161213bd9289ca195aa90b4f487
+KSFullHeightCarrier 5015d1c518e42db3fb39e465bc4f76e882560b6caf26048e366c345776693bd8
+KSFullHeightLinear e6a6000f3cb63bcea00cfe107326a4c1681491d205a159f55ac716f0ac287e66
+KSFullHeightMaps e0f6385a0a64212059c8a8888c17b54395e2bb26bffbb2daf09f1008b7bd5beb
+KSFullHeightHolomorphic 5d37f39846019d5f2888cbe416218025de8e2cd886a6d72aa6dedb4885f018d9
+KSFullHeightGeo 9303291bb90494d276e449edb798f901ea9a3f9778f174bb28631e0a63902650
+KSFullHeightAxis 2a29d4f3d90b805e2888e777cc611a719b482ff46e78b0a8f7d4362fe1e070db
+KSFullHeightIdentify a6b9812e62afd6099c1524f097092fe57efcc69b9333915a2d2aeee7936129ec
+KSFullHeightActual 103d4787d93a5f5a252cf72b0ae9b7fbf000bbf4f35689c7efadaff87fe0e157
+KSFullHeightCompare 54e22043fc4f9158a757de6018fdcef376488308943394fc5be5d7edc31f2c69
+KSFullHeightWitness fc5ff67aa890d8001a6fbe8a475ba9a6ee8b5e0b10adeb0205871660d071ce1b
+KSFullTwoDiff edb10ae4df9dad32acb4a25d6c599be9353207ab532e516d84537c48f553145f
+KSFullBlocks cb37650fc9a9a66fe60b4683653cefd2d75e7f9eadff2656aa7d0a3e354a25bf
+KSFullFiltered c90fa5416936d0e4680555ede1e2bf6212181ade3676dc77bbc85f80ff73fc0d
+KSFullIdempotents 0a85d76fa48fa0ec3d28228e87967e548f66c8029b3ddbf5ab2b8cf00ed8e4c1
+KSFullComposition 07fe2a9ac62e8a9c9a65392cbf21005ab56e86f9cef097a782bf766558990f46
+KSFullCorrect b772fd8966c5eb8c56c49ebf77d9dc03369597a67aba20580e985258e25eca1b
+KSFullFiniteMC 9794663a473e8bc60b40093b9f99f06244278bc2ff16000cb8dd22ddcd35517c
+KSFullGridSigns dd045c0dac5f52837f47c857d99e6964dda111ca7e2f18a8163983f20f9617df
+KSFullGridProducts c196c788ffe43b021a28c96261d3ee0b2f0c9e3c8b03679379d2ccfac1df1b6e
+KSFullIntegrate 8019df8fedeb6294de3b11eacaa0025eb9e8acc40080a490284f1997d5753d60
+KSFullGreen 9de58df743ce11d94b6846007f19a76819b745924a2fe4850f56efbb46e871ed
+KSFullLabels 510f46b6e76adf86a2a7de1aa4de5696f418fd38d1b4ed7b975fd803088c1fc5
+KSFullStrict 745ba1926efb2013a28c6d6afe1d26f2f8559997c04d27025ff5397722dc68b0
+KSFullBranches 863d461dbe2043c322e25f0e7f5352ae34c676634cf84668942d8306857c6ca7
+KSFullTower 74963e215315a31692fce168b19bef0ce753380e52ce4c5318f9b1aff0b1f1c9
+KSFullMultiplicity 8cc65091e488058a7c43d4d271d5ec6e885b0eba049a8e9bd707b2f012d3eeb9
+KSFullEuler b3e0e24597ade45adef683974f17e359107155fbc282bd32cb220a376d6d435b
+KSFullRank fbcf075ab8a04af857937dba774f54a0866dd25b507c1eb447e3b954b8326f2e
+KSFullTagTorsion ca14441f4248b00db9bfc4978e490b0b32e14032a22dc3080a40d5fc3e9e7aeb
+KSFullTagExtra 92c071e22e4dfca54ff588d537fb7acbc51c7f644abc84bcd6bda76fc9712ad2
+KSFullTagGroup 678e33f69552412e391de68cd68f8ace48877b643eeeb60be351088b528d57fa
+KSFullTagShapes e2c4da9ac5e10517c3d6227f7cc95ed849e0dc53a8c59e0f5c3131d1c39a9bfb
+KSFullTagLevel 71aba912aab7cfe55a0f8e404bcfad9ca9848a50b7526480bb193881970885fa
+KSFullTagCover b948388989cbf1a292729b3ba503abd1880a9f6d0747c78bf2010e3516929542
+KSFullTagState 5bf65cce3b57349eea69e2a4cad8fd43b489346974a72aba4f46ac8500b29323
+KSFullTagSplit dd9d7cc67813fcc73abf879370fd8dd5551f8687dce03b2b8443c03de2c29427
+KSFullTagLeaves 042df75aff991fb661f76ac26af04e0ac34fa5dd07ecdb279478536f15c6888d
+KSFullTagComponents e1ae7dced2beabeda1fea6e30af3260bab52782020ac22acdd958b7e2c046aff
+KSFullTagRelations 036b20868da8ac217f05aa26171f37a73b39bf500d1139e1c32c999d35daa6a8
+KSFullTagIncidence d8c756a9eb91b24625ac570c62878c8c1926da2a9b13ad31296cee3f22ab5ce9
+KSFullTagSlope 0ae0db31fee56dc237adf219e6cd73e18e06cea05527ac1632fe041d0752c0b2
+KSFullTagCombine c5bdd1bff66925fcaa28a2610b30eb86417b0e1cdbb1360d8474e8659fd94ddb
+KSFullLines 3dd8daeaf94d2efbc2ba01b683f3a9bf9c297a6d04f97959dfcda7b8978c86a9
+KSFullLocalArrows cad430cd5a6e267a9fbbab4159512b0c8b1e6d8c97da770d02e82db11907c383
+KSFullSixPaths eb183c7882e4f2c21e24b18b1c3f0b46dfce8e0692553dd115fa1e9a07657f84
+KSFullKoszul a6f721fb895ec08c5a106202f3d71753ce301f0bd86cd408ff9cfb4b6e7b0dd1
+KSFullKoszulPair 45a7c7fff8815c3f19bb32baf19eba14415207b00eaf6f762242b88bb595f8e6
+KSFullRegular 4abddd4502578056fe484ef2c2c5ed488c4398e17ff39c1d83004dd6fb652379
+KSFullResolve 9d2aec9f7743d1abac485727580005acc9d10260999241049638bd6363b2f8f6
+KSFullMiddle 47faf853f64b96953f5fcb7d0c17788a84fa2c63c5fc89038ea4adb696a4a421
+KSFullCoordinates bf54c95cbcc8d039544924be585ec6d9cedb6b4e9bea8a566bc9fb7bb1602483
+KSFullLocalProducts 853fd5e723afeefb77f5b24590f49027f803f7c8c23758851e18d376c4ba2ee3
+KSFullHom 45e8b78be05ec97ce0c3626e74927d62037ce69856d79253ac54ad5f42ff8399
+KSFullHomAction 4f9e8ca842b87020dba2a05a9e7451164bca15770c0bf2b562c35bf54d5736ae
+KSFullFree 7f5380fa34929e7aff21d8790184c2088fe12aeff175922860dedd635fff2388
+KSFullCoefficient 2e8f053ebd03786bf2178d11ca5032ae145e1294a054b1240fdc6b889f795545
+KSFullNormalChart 71d8885d0475eba50365629e5dba3e74ccd2a4e97544704d9263ec5721197238
+KSFullClosedArrows aef4c9438c272c1f960890076f183b4bb466e575a3de785a1fdaaab5f845ef28
+KSFullYoneda 79555dbec8ab3578f950fed148c4439a9adeb802438188efce0b5437ba0877c6
+KSFullInvolution deeb2445496a3be419db18207b32c66d0667d2b999cca4984d43d67a857f465f
+KSFullCrossing a00ccf952009448eee2935e3d192aa99337d2956d099a93b27de9bf0a27943ca
+KSFullResidue 0b78fbbf62473e3c8b478738ddb0d6914cee0e76e0621e98cfff901e63bd7e09
+KSFullDegree 871ed15d21e7d82ffe1fc9715d8aeea8763d17b65ed1f914e5c5f9d657069f58
+KSFullAtlas b085f68aa9a54aa0eba1a96c5cfcdccc7af9d329a617ea2dd71fbd8202ad1c32
+KSFullDescent 20de3979eddbe98204a4ef05a4097894c4c9c24eba78e13be76cb46531db6e70
+KSFullQuotient 48ff85a8130f8a233990b2e8e2c0b1a0db19188e8d8e8eb8829740d806aa48a6
+KSFullRestriction 0cdef85c87988b2f88f8c4cd9d62d36bc2b2de625e9f6137e3a25dc87fabf1e4
+KSFullEntry 312ebf9d1a78a395af13b72335fe77d00ecea3bfbe39fe785c646ba74124f0a7
+KSFullContact f5ee7acc961fa322c803faab7f171ce6a915adad184a0639e0d23d2cad289bda
+KSFullCover d76df9774fe3cad9f35c0b5640733e07d546d82ea85bbb314fbeeb3c97943419
+KSFullGlue e73f87788e2365442ad990fcf817a606e2149b231de0771e6a0e72705aba8e05
+KSFullLifting e60cf61de8222bfd5f4c0754049863bb1ded4e044d05e2abfb0ca26232e5f53d
+KSFullPairLift d8461e1427e9ceec76e75cc5a6b53f9642ac1b90817d14b03ca21299aab5ec1b
+KSFullWitnesses c259f1f23c490396a7cad3e416ad008ee0d8edd17d86a649244046b71f10a620
+KSFullNerve b39a8e99f6bc2e6abb1ed43e402e703fc136e794382841dfda3a6cc88f020949
+KSFullVertical 5ceba89a77047aca5887729f00c6661d2edfff2c2697d394a857da0b3aca3a23
+KSFullCech 56f9cd45cb4a5a82b5fc60486e19bd1165ba3a9f4486c13aafe85529dfbd9ee0
+KSFullRepeated 2001b6b87cbd67499671b18a4f9ad3552093c2252f5a8cc508be1f62f1e4ac05
+KSFullAffine a52ad93663ca93dd11700a2e9d3e5bc27640e1d1e880ca05c6846ca256d65e62
+KSFullLocalEndpoint fefd8066b69e29ac3bc71656e3d7bd2d9c817b21c684c3298e529a298af25090
+KSFullDualRow d34a4423165ce2dbaece8e0919a7affd60e30a5b1095ce8b90a4fa547461beb0
+KSFullDual 7b1b57063c410e51242088b7c130f7fbffbc984d54ebc95268ea56e880d502be
+KSFullOuter dae8cd2c4be1942f0fb1c7d4947fa9dfc4b4dbb8b896b143b06eb73fd56d5906
+KSFullChains e555549509d323a0ca2873ff6706e05bd627a88f873b50e17c0253a70a6c5d04
+KSFullNull 4a90442eb2c259624fb3fcafd74ccf6c6ed509e2ad9e7c43483354326bc6c724
+KSFullLegs f1d35c22123124557bdfb4775201913458c365a6f17356b78767a65e10aed4a9
+KSFullVeilCharge 2c52afa2cb4cbbf122c74d31f335a0e65dd55b64223b829ecd7610d79f558380
+KSFullVeilSlots 20b1500babd0a17b1f3b6c694cc61fd9ef7acc4825e0384bf009fbb2c7bce48a
+KSFullVeilBalance c9239282b38f5497433849a09311e69d6dcfeea6e4452a98c684c92ac1a660cb
+KSFullVeilWindow 1e0ed7a5cfa24a82a029d65b990dc785ecb2f297ceb87e4a2b8ae61352a69583
+KSFullVeilLinear 591f060f153335e62054af9291e760ae94275f8b149ec31e7f64598880fa9c3f
+KSFullVeilJoint 1de7b12b350c0ef90a8f2cf3853a527b57068e3ac208ad4f3033775bc62c5b9a
+KSFullVeilCharacter f2e15e25c891c711a9481a61c5ab44785f68c5dda5609980b6c7d7d33122ab14
+KSFullVeilAutomorphy 556fcc0e7997fc1bfab5290e8e323cc73203b48aff4f984365aa456cdb7e9d18
+KSFullVeilTensor 1fac5ff43fbe41251834454cabed9853705f2dd6a2e567cda78bf3b590aeeb69
+KSFullVeilQuotient 4d8fe8d6cd23e6b090e8099fb4564fa446c4af80cb2b1392848933845ed82481
+KSFullVeilCompare c61827194bbedc9a3a74d8bf9b8d569773be9414bb04263985edbbb83327d459
+KSFullVeilAssignments 20217098d4e18aed2dc2ddabcd161c4c211bf1c4966755bbe4d50f8d66e1769c
+KSFullGermRegular 1ff96fe557b537049f6a8a1f3f34619e7721cb9a80e575b44a8862b51f282ec9
+KSFullGermDense 023cdc3d7e6eda521bd18c2cc3bafdd44b8c276c785376441d5f42ade87075cf
+KSFullGermIntegral 30ae9b7046250c039e7b82ae6e5bd23d9ccfa2fefd7b710b489c6065e661e2b9
+KSFullGermDivision d34a4bbf68bdbecb4beff2c769414888f5be0cd6231a84cf28afcdb34fa19a2f
+KSFullGermRing a1840583cf68e1146347df3014198e0a9ce5c70bfccdb6544efea7e622d2576e
+KSFullGermPrincipal 8c873fc2c23c4812cad41ddc4edf0ba4b1724a9af3f9cab6cf12eae43f096b7a
+KSFullGermRestriction 1f93d4027779797e3b6c4bdbe942f8ab7a819940b1b249ad3c6041932b39a9c6
+KSFullGermClasses 0071d54503c84b54306d1640513aa9eb2bba75c30c311dc790b93eaad6a786bb
+KSFullGermLocal 4e687c2014b3bc85672b07e839f2b5c9ecfc1a7e1d02cdb55c8c6d15eb006996
+KSFullHolInversion f182e9c05bbec07c5a286911439bb8e2693bfff1237f4b3de959d51868b7f1ff
+KSFullHolCoordinate ae0b3905285a8f6506ec9577cda852fcf1b8758d83162ead43594a186266a5c2
+KSFullHolFibres ab8286bf9336a058bb3eaeb4e4eebe9252b37b2dab9612eaf57152ac5b670f38
+KSFullHolGerms 3608961021da0808745b198e8c44ae48efffa76dd968b06135d8c219074aff3f
+KSFullHolActual bfe4fcffec6a3b478f4438d37d3569462e3a7f9fe0ca15f85580cb85aea9616a
+KSFullCovBasis e8072cd1c1192686c55a558141ccf852aeef12974acc90b30bd8a587c4bb10ee
+KSFullCovTensor 0e5f25fb2756de39ad5a3ee6d96e7f5e98644bd3cc1c568fd560495cfd0309ee
+KSFullCovEnter f729faf606a860d656015463c6061f995bcd6ab462b9043689225f8480decb25
+KSFullCovLeave 93209e63a38a11d60c307b69b216cb6f75f0eda09d7ea67a038be3b34e3b5364
+KSFullCovComposite b50d5305adbcd7cb0e9a3580608302d01cc9c93135b72280752edb9b0a9d5da8
+KSFullCovTransition 39e71b957202e4dec70b19d77242a0aa7b37f8c4e160f33b7cdfd21d58b27a99
+KSFullCovOverlap fbba560d7879130061c2e64c9917b475e931ed2e6d65add04947ef66425957e2
+KSFullCovDescent ece19cb89ccafa0cf1538b35df81a9d12724782fafc8abaa9dc348c8440bdedf
+KSFullCovLocal 7fdc327cc30c1dc59669480f33fadb6a3baa07e84fc746e373f66b4049f16801
+KSFullCovAnalytic c60805b8d263f5b5f29a60035bd05e5e9c3983f02906df9fb8866361ba4bf17a
+KSFullCovCharts d41799f1db0caba00a37ad6b0d7974517505ddb8667cb9e4f43fa39e1961941f
+KSFullCovNatural 0b986dc3a0129de8c8308efc29dac54705169e13e6433cb017683b45b5433df4
+KSFullCovOutput 8fce0dc607edfee15cdd93058120e7a8e4d9f9a0fd67e065e1a066efc7d4e4c3
+KSFullPatchSplit eb5a231eb84fef7e93e7ba684a61b5dd09181f4dbad37ab498eaa1a50a1bbb6d
+KSFullPatchTransform 139765cf2672371f94b3064895eff0a92a36c6203f73e189df200fdfd5e4840d
+KSFullPatchAnalytic 49073f11e00cd3d7903ce382a28e8a6fdd4c8773df10bfd265ed3714de2c2973
+KSFullPatchAtlas 90ea48033723ff98f514c2dc3e4215ddc12cc39364016f94271f715b1b2419d7
+KSFullPatchHyperplanes 81eac01c81da767fe87b8249b644173a5d75e21ff1ceeb7e22c5e19a2bde7492
+KSFullPatchStraight 6ba8721bc687c4da8205e43a036e72c95fc01d540e85d02926a70736cb16ef68
+KSFullPatchResidue 6f58534a906335b57f76ded34a399e2486028de8350c3abed8012cbf9c04a064
+KSFullPatchParameters bf8bc70a5f07666e30a8c2a7d068bff64e8112a22445b6d4f7cadfb7da202cc5
+KSFullPatchRows 0196d73ededa46d0fef2aefa5176ff5ee853ae27f4ee35d0c2bdbe42e7cbc9d9
+KSFullPatchUniversal 103d5be194a8e83f4b7c3d9b4c61eddac887667cd2dae020c1d30909534ba096
+KSFullPatchGauges eb812727bb3338f5e82654f4cda2c2c53dd00c3760ad00fa755928aa06eebf5e
+KSFullPatchArrows 1903e94cf3dc4b411919435f19ceec3f0d3ef2ce14cdc5200481e25a5fc7fd6c
+KSFullPatchComplete 514ffcc845a400bd228ba30825292ed339b45cdfafc310266f7c794ba29dbe2d
+KSFullLiveDual 89eab1d25db01f6feed2b7c9169d0533307cee84d8eed5f2aefd2c87a10d7deb
+KSFullLiveMaps 82fa89b99d6d1a3347643ce4f293c56f831766d53a0498e2d274e7837374832f
+KSFullLiveSides 182973ddc9bc8bdda245a8ba6a886a91627837029ebb94bee03b5565e2d39377
+KSFullLiveMeeting 12d9fd3d0504ca0ce76d00752125c35db9b7b4679ccbdaf1fd68edfdaa701430
+KSFullLiveGraph 5abc17abdcfbdad26e7c44324882f745f0344361ed86a31bae17dd2b70df2844
+KSFullLiveNegative 5c2799b0e27682823b43628ff993730af7d9295c9f6751f7f783e06a7015a4c0
+KSFullLiveSupport cfdacbb6c55977f05dd0e0cc08b3efb0cf310deb5b728f61c6909caf446a85bf
+KSFullJointAudit f4bb61e96e04b0f00993dedfbc97c25dd69f1daf52924b8704df06f3bfd60ed3
+'KSVeil.phaseExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.phaseZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.phaseNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.phaseSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.phaseAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.onePhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.turnAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.turnSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.turnReverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.evaluate_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.evaluate_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.atRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.wrapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.stageEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.commonBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.onTangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.stageTranslate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.stageLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.exactShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.trivialFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.trivialSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.readLZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.readRZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.fullGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.leftEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.rightEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.zeroDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.fullEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.optical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.singleLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.singleZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.atJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.jointZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.singleCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.jointCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.lineTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.tensorAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.slotFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.allSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.chartEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.ambientFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.coincides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.sameCharts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.onGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.rayDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.singleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.uniqueType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.uniqueLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.originalRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.tensorRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSVeil.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.clipEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.clipAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.clipFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.varyLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.varyOften' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.nearEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.complexLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.smoothPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.derivativePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.smoothAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.smoothIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.exactAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.presents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.mk_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.mk_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.mk_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.mk_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.mk_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.mk_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.pull_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.regularPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.spectator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.allIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.localNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.localCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.fromSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.atTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.startPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.endPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.allEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.allLegs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.holomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGerm.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.changing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.liftAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.negativeCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.localFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.shiftIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.pointAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.pointEntries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.pointOrigin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.pointSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.sampleAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.twistIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.localOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSHol.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.Change.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.Change.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.Change.fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.Change.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.Change.split' depends on axioms: [propext, Quot.sound]
+'KSCov.Change.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.tensorSingle' depends on axioms: [propext, Quot.sound]
+'KSCov.linearExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.atMeeting' depends on axioms: [propext]
+'KSCov.inOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.inTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.inThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.inFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.enters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.outOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.outTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.outThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.outFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.arrowSelf' depends on axioms: [propext, Quot.sound]
+'KSCov.arrowComp' depends on axioms: [propext, Quot.sound]
+'KSCov.arrowFrame' depends on axioms: [propext, Quot.sound]
+'KSCov.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.preserves' depends on axioms: [propext, Quot.sound]
+'KSCov.codim' depends on axioms: [propext, Quot.sound]
+'KSCov.moveZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.classOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.actualClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.mixedClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.firstClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.finalClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.allLifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.Coeff.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.Coeff.mulRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.Coeff.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.Coeff.trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.changeLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.actualValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.pointCoords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.changeCoords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.actualGerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.given' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.Change.hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.Change.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.Change.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.nerve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.constrained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCov.inFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.tupleVec' depends on axioms: [propext]
+'KSPatch.vecTuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.splitGlue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.glueSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.first' depends on axioms: [propext]
+'KSPatch.second' depends on axioms: [propext]
+'KSPatch.onCrossing' depends on axioms: [propext]
+'KSPatch.unpackPackage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.packageUnpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.packageZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.glueZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.transformZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.oppositeZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.transformChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.codeBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.backCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.backZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.codeZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.complexSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.complexGlue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.complexArrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.complexUnpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.complexTransform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.complexInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.codeAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.reverseAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.centreProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.localCentre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.sectionCentre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.localAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.sectionAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.onDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.roundDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.roundChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.constrained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.liftNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.quotientNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.transformed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.displace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.firstCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.secondCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.nearZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.normalForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.zeroCoords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.firstIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.secondIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.allFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.bothIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.alternate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.atPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.tracksAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.physicalValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.keyExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.given' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.interpolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.underChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.pairHolds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.startHolds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.endHolds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.physicalMeeting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.exitArrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.arrivalArrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.everywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.zeroOnSheets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.atOrigin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.split' depends on axioms: [propext]
+'KSPatch.glue' depends on axioms: [propext]
+'KSPatch.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.sectionAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.firstSheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.secondSheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.sampleKeys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.zeroOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.ideals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPatch.holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.replicate' depends on axioms: [propext, Quot.sound]
+'KSLive.turned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.dualTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.dualClosed' depends on axioms: [propext, Quot.sound]
+'KSLive.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.inClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.pointClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.bothFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.bothLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.centreCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.projects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.assigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.visible' depends on axioms: [propext, Quot.sound]
+'KSLive.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.witnessed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.describes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.attributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLive.respects' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 388 declarations
+Clean build PASS (local files)
+PATHS-VEIL.txt
+Inspector d3a809886ba0af75fd2a2953cca7ab9d7fff322bc7056c6473118806e8cea077
+KSVeil.exchange -> KSVeil.onePhase
+KSVeil.second -> KSVeil.exchange
+KSVeil.second -> KSVeil.chart
+KSVeil.single -> KSVeil.second
+KSVeil.single -> KSVeil.first
+KSVeil.single -> KSVeil.phaseNeg
+KSVeil.wrapped -> KSVeil.atRow
+KSVeil.wrapped -> KSVeil.atRow -> KSVeil.evaluate_mul
+KSVeil.wrapped -> KSVeil.atRow -> KSVeil.spectral
+KSVeil.commonBoth -> KSVeil.stageEq
+KSVeil.commonBoth -> KSVeil.second -> KSVeil.chart
+KSVeil.commonBoth -> KSVeil.second -> KSVeil.exchange
+KSVeil.stageTranslate -> KSVeil.phaseSplit
+KSVeil.stageTranslate -> KSVeil.turnAdd
+KSVeil.stageTranslate -> KSVeil.turnSub
+KSVeil.stageLinear -> KSVeil.phaseAdd
+KSVeil.stageLinear -> KSVeil.turnSub
+KSVeil.price -> KSVeil.price._proof_1 -> KSVeil.stageLinear
+KSVeil.onTangent -> KSVeil.wrapped
+KSVeil.onTangent -> KSVeil.single
+KSVeil.exactShift -> KSVeil.onTangent
+KSVeil.exactShift -> KSVeil.stageTranslate
+KSVeil.separated -> KSVeil.leftEntry
+KSVeil.separated -> KSVeil.rightEntry
+KSVeil.separated -> KSVeil.turnReverse
+KSVeil.separated -> KSVeil.leftEntry -> KSTag.readL
+KSVeil.separated -> KSVeil.rightEntry -> KSTag.readR
+KSVeil.fullGrid -> KSVeil.readLZ
+KSVeil.fullGrid -> KSVeil.readRZ
+KSVeil.fullGrid -> KSVeil.readLZ -> KSOuter.onLattice
+KSVeil.fullEquality -> KSVeil.separated
+KSVeil.fullEquality -> KSVeil.fullGrid
+KSVeil.fullEquality -> KSTag.paired
+KSVeil.fullEquality -> KSVeil.exactShift
+KSVeil.optical -> KSVeil.fullEquality
+KSVeil.zeroDegree -> KSHeight.character
+KSVeil.singleLaw -> KSVeil.phaseExp
+KSVeil.singleLaw -> KSSeed.LatticeMap.cocycle
+KSVeil.singleLaw -> KSVeil.phaseExp -> KSDegree.expNormLog
+KSVeil.multiplier -> KSVeil.multiplier._proof_2 -> KSVeil.expanded
+KSVeil.multiplier -> KSVeil.multiplier._proof_3 -> KSVeil.atJoint
+KSVeil.multiplier -> KSVeil.multiplier._proof_2 -> KSVeil.jointZero
+KSVeil.multiplier -> KSVeil.multiplier._proof_4 -> KSVeil.jointCont
+KSVeil.multiplier -> KSVeil.multiplier._proof_4 -> KSVeil.jointCont -> KSVeil.singleCont
+KSVeil.multiplier -> KSVeil.multiplier._proof_3 -> KSVeil.atJoint -> KSVeil.singleLaw
+KSVeil.initial -> KSSeed.pullAct
+KSVeil.initial -> KSVeil.phaseExp
+KSVeil.lineTwist -> KSVeil.initial
+KSVeil.lineTwist -> KSVeil.invert
+KSVeil.lineTwist -> KSOuter.isDual
+KSVeil.allSlots -> KSVeil.slotFormula
+KSVeil.allSlots -> KSVeil.slotFormula -> KSVeil.lineTwist
+KSVeil.allSlots -> KSVeil.tensorAction
+KSVeil.chartEquality -> KSVeil.allSlots
+KSVeil.chartEquality -> KSVeil.optical
+KSVeil.ambientFormula -> KSVeil.allSlots
+KSVeil.sameCharts -> KSVeil.ambientFormula
+KSVeil.sameCharts -> KSVeil.chartEquality
+KSVeil.rayDegree -> KSVeil.coincides
+KSVeil.rayDegree -> KSVeil.zeroDegree
+KSVeil.rayDegree -> KSVeil.onGrid
+KSVeil.rayDegree -> KSHeight.along
+KSVeil.singleBound -> KSVeil.rayDegree
+KSVeil.singleBound -> KSHeight.Data.rayTest
+KSVeil.uniqueType -> KSVeil.singleBound
+KSVeil.uniqueType -> KSHeight.identify
+KSVeil.uniqueType -> KSHeight.identify -> KSHeight.separates
+KSVeil.uniqueType -> KSHeight.sameDirections
+KSVeil.uniqueLabel -> KSVeil.uniqueType
+KSVeil.uniqueLabel -> KSTag.baseSheet
+KSVeil.uniqueLabel -> KSTag.exclusive
+KSVeil.assignment -> KSVeil.ambientFormula
+KSVeil.scalar -> KSTag.scalar
+KSVeil.scalar -> KSTag.scalar -> KSOuter.Atlas.allComponents
+KSVeil.all -> KSVeil.assignment
+KSVeil.all -> KSVeil.sameCharts
+KSVeil.all -> KSVeil.zeroDegree
+KSVeil.all -> KSVeil.scalar
+KSVeil.all -> KSVeil.uniqueLabel
+KSVeil.all -> KSVeil.uniqueLabel -> KSVeil.uniqueType -> KSVeil.singleBound -> KSVeil.rayDegree
+KSVeil.all -> KSVeil.uniqueLabel -> KSVeil.uniqueType -> KSVeil.singleBound
+KSVeil.all -> KSVeil.assignment -> KSVeil.ambientFormula -> KSVeil.allSlots
+KSVeil.all -> KSVeil.assignment -> KSVeil.ambientFormula -> KSVeil.allSlots -> KSVeil.slotFormula -> KSVeil.lineTwist
+KSVeil.all -> KSVeil.multiplier -> KSVeil.multiplier._proof_3 -> KSVeil.atJoint -> KSVeil.singleLaw -> KSVeil.phaseExp
+KSVeil.all -> KSVeil.assignment -> KSVeil.ambientFormula -> KSVeil.allSlots -> KSVeil.slotFormula -> KSVeil.lineTwist -> KSVeil.invert
+KSVeil.all -> KSVeil.sameCharts -> KSVeil.chartEquality -> KSVeil.optical -> KSVeil.fullEquality -> KSVeil.exactShift
+KSVeil.all -> KSVeil.multiplier -> KSVeil.multiplier._proof_2 -> KSVeil.expanded -> KSVeil.separated
+KSVeil.all -> KSVeil.sameCharts -> KSVeil.chartEquality -> KSVeil.optical -> KSVeil.fullEquality -> KSVeil.fullGrid
+KSVeil.all -> KSVeil.sameCharts -> KSVeil.chartEquality -> KSVeil.optical -> KSVeil.fullEquality -> KSVeil.exactShift -> KSVeil.onTangent -> KSVeil.wrapped
+KSVeil.all -> KSVeil.sameCharts -> KSVeil.chartEquality -> KSVeil.optical -> KSVeil.fullEquality -> KSVeil.exactShift -> KSVeil.onTangent -> KSVeil.single
+KSVeil.all -> KSVeil.sameCharts -> KSVeil.chartEquality -> KSVeil.optical -> KSVeil.fullEquality -> KSVeil.exactShift -> KSVeil.onTangent -> KSVeil.single -> KSVeil.second
+KSVeil.all -> KSVeil.sameCharts -> KSVeil.chartEquality -> KSVeil.optical -> KSVeil.fullEquality -> KSVeil.exactShift -> KSVeil.onTangent -> KSVeil.single -> KSVeil.second -> KSVeil.exchange
+KSVeil.all -> KSVeil.sameCharts -> KSVeil.chartEquality -> KSVeil.optical -> KSVeil.fullEquality -> KSVeil.exactShift -> KSVeil.onTangent -> KSVeil.single -> KSVeil.phaseNeg
+KSVeil.all -> KSVeil.sameCharts -> KSVeil.chartEquality -> KSVeil.optical -> KSVeil.fullEquality -> KSVeil.exactShift -> KSVeil.onTangent
+KSVeil.all -> KSVeil.sameCharts -> KSVeil.chartEquality -> KSVeil.optical -> KSVeil.fullEquality -> KSVeil.exactShift -> KSVeil.onTangent -> KSVeil.stageEq -> KSVeil.atRow
+KSVeil.all -> KSVeil.sameCharts -> KSVeil.chartEquality -> KSVeil.optical -> KSVeil.fullEquality -> KSVeil.exactShift -> KSVeil.stageTranslate
+KSVeil.all -> KSVeil.scalar -> KSTag.scalar
+KSVeil.all -> KSVeil.uniqueLabel -> KSTag.baseSheet
+KSVeil.all -> KSVeil.sameCharts -> KSVeil.chartEquality -> KSVeil.optical -> KSVeil.fullEquality -> KSTag.paired
+KSVeil.all -> KSVeil.uniqueLabel -> KSVeil.uniqueType -> KSVeil.singleBound -> KSHeight.Data.rayTest
+KSVeil.all -> KSVeil.uniqueLabel -> KSVeil.uniqueType -> KSHeight.identify
+KSVeil.all -> KSVeil.uniqueLabel -> KSVeil.uniqueType -> KSVeil.singleBound -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.cap -> KSHeight.positive
+KSVeil.all -> KSVeil.uniqueLabel -> KSVeil.uniqueType -> KSHeight.identify -> KSHeight.separates
+KSVeil.all -> KSVeil.uniqueLabel -> KSVeil.uniqueType -> KSVeil.singleBound -> KSHeight.Data.rayTest -> KSHeight.Data.injectiveScore -> KSHeight.Data.cap -> KSHeight.positive -> KSDegree.nonnegative
+KSVeil.all -> KSVeil.scalar -> KSTag.scalar -> KSOuter.Atlas.allComponents -> KSOuter.Atlas.pairChart -> KSOuter.allPairs -> KSOuter.Shape.affineSimple -> KSOuter.Commutes.oneScalar -> KSOuter.Commutes.scalarPoint -> KSOuter.slice -> KSOuter.finiteSimple -> KSSeed.LatticeMap.simple -> KSSeed.Hom.scalar -> KSSeed.Hom.equalDiagonals -> KSSeed.nonzero -> KSSeed.thetaMean
+KSVeil.all -> KSVeil.assignment -> KSVeil.ambientFormula -> KSVeil.allSlots -> KSVeil.slotFormula -> KSVeil.lineTwist -> KSVeil.initial -> KSSeed.pullAct
+KSVeil.all -> KSVeil.assignment -> KSVeil.ambientFormula -> KSVeil.allSlots -> KSVeil.slotFormula -> KSVeil.lineTwist -> KSOuter.isDual
+Proof term paths PASS: 107
+PATHS-GERM.txt
+Inspector eba20403509172754f0c19087999ed57eed97513602cc99bab72ca0c65eef80f
+KSGerm.nearEqual -> KSGerm.varyLimit
+KSGerm.nearEqual -> KSGerm.varyOften
+KSGerm.extend -> KSGerm.nearEqual
+KSGerm.extend -> KSGerm.complexLinear
+KSGerm.regular -> KSGerm.extend
+KSGerm.derivative -> KSGerm.derivativePath
+KSGerm.derivative -> KSGerm.complexLinear
+KSGerm.exactAt -> KSGerm.derivative
+KSGerm.exactAt -> KSGerm.smoothAt
+KSGerm.exactAt -> KSGerm.start
+KSGerm.exactAt -> KSGerm.finish
+KSGerm.smoothIntegral -> KSGerm.small
+KSGerm.smoothIntegral -> KSGerm.smoothAt
+KSGerm.smoothIntegral -> KSGerm.small -> KSGerm.smoothPath
+KSGerm.divide -> KSGerm.regular
+KSGerm.divide -> KSGerm.comp
+KSGerm.divide -> KSGerm.sub
+KSGerm.divide -> KSGerm.smoothIntegral
+KSGerm.divide -> KSGerm.exactAt
+KSGerm.monic -> KSGerm.presents
+KSGerm.monic -> KSGerm.cancel
+KSGerm.monic -> KSGerm.cancel -> KSGerm.nearEqual
+KSGerm.quotient -> KSGerm.divide
+KSGerm.quotient -> KSGerm.presents
+KSGerm.regularPair -> KSGerm.cut
+KSGerm.regularPair -> KSGerm.monic
+KSGerm.regularPair -> KSGerm.cut -> KSGerm.quotient
+KSGerm.regularPair -> KSGerm.drop
+KSGerm.regularPair -> KSGerm.keep
+KSGerm.ker -> KSGerm.retract
+KSGerm.ker -> KSGerm.drop
+KSGerm.ker -> KSGerm.keep
+KSGerm.sequence -> KSGerm.regularPair
+KSGerm.sequence -> KSGerm.ker
+KSGerm.sequence -> KSGerm.second
+KSGerm.sequence -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide
+KSGerm.sequence -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide -> KSGerm.regular -> KSGerm.extend
+KSGerm.sequence -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide -> KSGerm.smoothIntegral
+KSGerm.sequence -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide -> KSGerm.exactAt
+KSGerm.actual -> KSGerm.sequence
+KSGerm.actual -> KSKoszul.fromCycle
+KSGerm.allIdeal -> KSGerm.vanishes
+KSGerm.allIdeal -> KSGerm.ker
+KSGerm.allIdeal -> KSGerm.retract
+KSGerm.allIdeal -> KSGerm.retract -> KSGerm.quotient
+KSGerm.allIdeal -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide
+KSGerm.allIdeal -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide -> KSGerm.regular -> KSGerm.extend
+KSGerm.allIdeal -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide -> KSGerm.exactAt
+KSGerm.classes -> KSGerm.sequence
+KSGerm.classes -> KSKoszul.sequenceFree
+KSGerm.classes -> KSKoszul.allClasses
+KSGerm.crossing -> KSLocal.Reflection.agree
+KSGerm.crossing -> KSLocal.Reflection.viaOutside
+KSGerm.fromSource -> KSLocal.Reflection.sourceEq
+KSGerm.fromSource -> KSLocal.Reflection.startOutside
+KSGerm.atTarget -> KSLocal.Reflection.targetEq
+KSGerm.atTarget -> KSLocal.Reflection.endOutside
+KSGerm.allEight -> KSGerm.crossing
+KSGerm.allEight -> KSGerm.atTarget
+KSGerm.allEight -> KSGerm.fromSource
+KSGerm.allEight -> KSLocal.Chart.transverseCoordinates
+KSGerm.allEight -> KSGerm.crossing -> KSLocal.Reflection.agree
+KSGerm.allEight -> KSGerm.fromSource -> KSLocal.Reflection.sourceEq
+KSGerm.allEight -> KSGerm.atTarget -> KSLocal.Reflection.targetEq
+KSGerm.allEight -> KSKoszul.repeatedPair
+KSGerm.allEight -> KSGerm.crossing -> KSGerm.support -> KSGerm.allIdeal
+KSGerm.allEight -> KSGerm.domain -> KSGerm.sequence -> KSGerm.retract -> KSGerm.quotient
+KSGerm.allEight -> KSGerm.domain -> KSGerm.sequence -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide
+KSGerm.allEight -> KSGerm.domain -> KSGerm.sequence -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide -> KSGerm.smoothIntegral
+KSGerm.allEight -> KSGerm.domain -> KSGerm.sequence -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide -> KSGerm.exactAt
+KSGerm.allLegs -> KSGerm.startPair
+KSGerm.allLegs -> KSGerm.endPair
+KSGerm.allLegs -> KSGerm.startPair -> KSLocal.Reflection.legsBefore
+KSGerm.allLegs -> KSGerm.endPair -> KSLocal.Reflection.legsAfter
+KSGerm.allLegs -> KSGerm.startPair -> KSGerm.support -> KSGerm.allIdeal
+KSGerm.allLegs -> KSGerm.startPair -> KSGerm.support -> KSGerm.allIdeal -> KSGerm.retract -> KSGerm.quotient
+KSGerm.allLegs -> KSGerm.startPair -> KSGerm.support -> KSGerm.allIdeal -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide
+KSGerm.allLegs -> KSGerm.startPair -> KSGerm.support -> KSGerm.allIdeal -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide -> KSGerm.exactAt
+Proof term paths PASS: 78
+PATHS-HOL.txt
+Inspector 2c27af6d2df553936e8b0a1bf0f912d6b0bff7abf2aeca9d302788dc1efe5d6e
+KSHol.reflect -> KSSeed.LatticeMap.reversePull
+KSHol.reflect -> KSSeed.LatticeMap.reverseTwice
+KSHol.reflect -> KSSeed.LatticeMap.pullPlus
+KSHol.reflect -> KSSeed.LatticeMap.pullZero
+KSHol.reflect -> KSSeed.LatticeMap.reversePull -> KSSeed.reverseStep
+KSHol.reflect -> KSSeed.LatticeMap.reverseTwice -> KSSeed.involutive
+KSHol.changing -> KSSeed.LatticeMap.reversePull
+KSHol.changing -> KSSeed.LatticeMap.pullPlus
+KSHol.replace -> KSHol.changing
+KSHol.liftAnalytic -> KSSeed.stepAnalytic
+KSHol.liftAnalytic -> KSSeed.LatticeMap.reverseAnalytic
+KSHol.charge -> KSSeed.offsetVal
+KSHol.charge -> KSSeed.canon
+KSHol.localFrame -> KSSeed.chartAnalytic
+KSHol.localFrame -> KSTorus.Mark.negAnalytic
+KSHol.localFrame -> KSSeed.chartNear
+KSHol.shiftIdentity -> KSHol.charge
+KSHol.shiftIdentity -> KSSeed.trans
+KSHol.twice -> KSHol.reflect
+KSHol.twice -> KSHol.negativeCharge
+KSHol.bijective -> KSHol.twice
+KSHol.bijective -> KSHol.square
+KSHol.near -> KSHol.localFrame
+KSHol.near -> KSHol.shiftIdentity
+KSHol.near -> KSHol.replace
+KSHol.regular -> KSHol.near
+KSHol.regular -> KSHol.liftAnalytic
+KSHol.pointAnalytic -> KSSeed.chartAnalytic
+KSHol.pointAnalytic -> KSHol.smooth
+KSHol.pointAnalytic -> KSHol.liftAnalytic
+KSHol.pointEntries -> KSGerm.chart
+KSHol.pointEntries -> KSHol.pointAnalytic
+KSHol.realized -> KSHol.near
+KSHol.realized -> KSHol.smooth
+KSHol.pointSquare -> KSHol.reflect
+KSHol.pointSquare -> KSHol.localFrame
+KSHol.actual -> KSHol.germ
+KSHol.actual -> KSHol.coherence
+KSHol.actual -> KSHol.germ -> KSHol.pointEntries
+KSHol.actual -> KSHol.coherence -> KSHol.pointSquare
+KSHol.actual -> KSHol.germ -> KSHol.pointEntries -> KSHol.pointAnalytic -> KSHol.liftAnalytic -> KSSeed.stepAnalytic -> KSSeed.thetaEntire
+KSHol.all -> KSGerm.allEight
+KSHol.all -> KSGerm.allEight -> KSGerm.crossing
+KSHol.all -> KSGerm.allEight -> KSGerm.fromSource
+KSHol.all -> KSGerm.allEight -> KSGerm.atTarget
+KSHol.all -> KSGerm.allEight -> KSLocal.Chart.transverseCoordinates
+KSHol.all -> KSGerm.allEight -> KSGerm.crossing -> KSLocal.Reflection.agree
+KSHol.all -> KSGerm.allEight -> KSGerm.fromSource -> KSLocal.Reflection.sourceEq
+KSHol.all -> KSGerm.allEight -> KSGerm.atTarget -> KSLocal.Reflection.targetEq
+KSHol.all -> KSGerm.allEight -> KSGerm.crossing -> KSGerm.support -> KSGerm.allIdeal
+KSHol.all -> KSGerm.allEight -> KSGerm.domain -> KSGerm.sequence -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide
+KSHol.all -> KSGerm.allEight -> KSGerm.domain -> KSGerm.sequence -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide -> KSGerm.exactAt
+KSHol.all -> KSGerm.allEight -> KSGerm.domain -> KSGerm.sequence -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide -> KSGerm.smoothIntegral
+KSHol.legs -> KSGerm.allLegs
+KSHol.legs -> KSGerm.allLegs -> KSGerm.startPair -> KSLocal.Reflection.legsBefore
+KSHol.legs -> KSGerm.allLegs -> KSGerm.endPair -> KSLocal.Reflection.legsAfter
+KSHol.legs -> KSGerm.allLegs -> KSGerm.startPair -> KSGerm.support -> KSGerm.allIdeal
+KSHol.legs -> KSGerm.allLegs -> KSGerm.startPair -> KSGerm.support -> KSGerm.allIdeal -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide
+Proof term paths PASS: 58
+PATHS-COV.txt
+Inspector 87c2a1bd2943af01511876f408c8290419cf647f348ba188acaa95275406e380
+KSCov.linearExt -> KSCov.tensorSingle
+KSCov.enters -> KSCov.inOne
+KSCov.enters -> KSCov.inTwo
+KSCov.enters -> KSCov.inThree
+KSCov.enters -> KSCov.inFour
+KSCov.enters -> KSCov.inTwo -> KSCov.Change.unit
+KSCov.enters -> KSCov.inOne -> KSCov.Change.separate
+KSCov.enters -> KSCov.inThree -> KSCov.Change.fusion
+KSCov.enters -> KSCov.inOne -> KSCov.reverse
+KSCov.leaves -> KSCov.linearExt
+KSCov.leaves -> KSCov.outOne
+KSCov.leaves -> KSCov.outTwo
+KSCov.leaves -> KSCov.outThree
+KSCov.leaves -> KSCov.outFour
+KSCov.leaves -> KSCov.outOne -> KSCov.Change.separate
+KSCov.leaves -> KSCov.outOne -> KSCov.Change.fusion
+KSCov.leaves -> KSCov.outOne -> KSLocal.capLeft
+KSCov.leaves -> KSCov.outTwo -> KSLocal.capRight
+KSCov.leaves -> KSCov.outFour -> KSCov.reverse
+KSCov.starts -> KSCov.Change.unit
+KSCov.starts -> KSCov.reverse
+KSCov.ends -> KSCov.Change.trace
+KSCov.via -> KSCov.atMeeting
+KSCov.via -> KSCov.enters
+KSCov.via -> KSCov.leaves
+KSCov.source -> KSCov.enters
+KSCov.source -> KSCov.starts
+KSCov.out -> KSCov.leaves
+KSCov.out -> KSCov.ends
+KSCov.moveZero -> KSCov.codim
+KSCov.moveZero -> KSCov.arrowFrame
+KSCov.faces -> KSCov.arrowComp
+KSCov.faces -> KSKoszul.dropDrop
+KSCov.nerve -> KSCov.faces
+KSCov.nerve -> KSCov.nerve._proof_1 -> KSCov.vertical
+KSCov.nerve -> KSCov.nerve._proof_2 -> KSCov.preserves
+KSCov.raw -> KSCov.arrowSelf
+KSCov.raw -> KSCov.moveZero
+KSCov.raw -> KSKoszul.Nerve.compatibility
+KSCov.classOf -> KSCov.raw
+KSCov.classOf -> KSCov.codim
+KSCov.classOf -> KSKoszul.Descent.sameClassExists
+KSCov.classOf -> KSKoszul.Descent.sameClassExists -> KSKoszul.Descent.extend
+KSCov.classOf -> KSKoszul.Descent.sameClassExists -> KSKoszul.Descent.nonzeroClasses -> KSKoszul.Descent.equalClasses -> KSKoszul.Descent.detect
+KSCov.mixedClass -> KSCov.classOf
+KSCov.mixedClass -> KSCov.via
+KSCov.mixedClass -> KSGerm.crossing
+KSCov.firstClass -> KSCov.classOf
+KSCov.firstClass -> KSCov.source
+KSCov.firstClass -> KSGerm.fromSource
+KSCov.finalClass -> KSCov.classOf
+KSCov.finalClass -> KSCov.out
+KSCov.finalClass -> KSGerm.atTarget
+KSCov.allLifts -> KSCov.mixedClass
+KSCov.allLifts -> KSCov.firstClass
+KSCov.allLifts -> KSCov.finalClass
+KSCov.allLifts -> KSLocal.Chart.transverseCoordinates
+KSCov.Coeff.entries -> KSGerm.chart
+KSCov.changeLaw -> KSCov.present
+KSCov.changeLaw -> KSCov.cocycle
+KSCov.changeLaw -> KSCov.Coeff.mulRead
+KSCov.changeLaw -> KSCov.Coeff.same
+KSCov.charts -> KSCov.charts._proof_1 -> KSCov.changeLaw
+KSCov.charts -> KSCov.charts._proof_1 -> KSCov.self
+KSCov.charts -> KSCov.charts._proof_1 -> KSCov.self -> KSCov.Coeff.trivial
+KSCov.reads -> KSCov.Coeff.mulRead
+KSCov.pointCoords -> KSCov.actualValue
+KSCov.pointCoords -> KSHol.realized
+KSCov.pointCoords -> KSHol.realized -> KSHol.near
+KSCov.changeCoords -> KSCov.cocycle
+KSCov.actualGerm -> KSCov.pointCoords
+KSCov.actualGerm -> KSCov.changeCoords
+KSCov.actualGerm -> KSCov.present
+KSCov.actualGerm -> KSCov.pointCoords -> KSHol.realized -> KSHol.near -> KSHol.localFrame
+KSCov.actualGerm -> KSCov.pointCoords -> KSHol.realized -> KSHol.near -> KSHol.replace
+KSCov.coherence -> KSCov.reads
+KSCov.coherence -> KSLocal.Reflection.coherence
+KSCov.outputs -> KSCov.given
+KSCov.outputs -> KSCov.given -> KSCov.reads
+KSCov.outputs -> KSCov.allLifts
+KSCov.verified -> KSCov.outputs
+KSCov.verified -> KSCov.actualGerm
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.classOf
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.classOf -> KSCov.raw
+KSCov.verified -> KSCov.realized -> KSCov.nerve -> KSCov.faces
+KSCov.verified -> KSCov.realized -> KSCov.nerve -> KSCov.nerve._proof_1 -> KSCov.vertical
+KSCov.verified -> KSCov.realized -> KSCov.nerve -> KSCov.nerve._proof_2 -> KSCov.preserves
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.firstClass
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.finalClass
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.via
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.firstClass -> KSCov.source
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.finalClass -> KSCov.out
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.via -> KSCov.enters
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.via -> KSCov.leaves
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.firstClass -> KSCov.source -> KSCov.starts
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.finalClass -> KSCov.out -> KSCov.ends
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.via -> KSCov.leaves -> KSCov.outOne -> KSCov.Change.separate
+KSCov.verified -> KSCov.outputs -> KSCov.replace -> KSCov.replace._proof_2 -> KSCov.Change.fusion
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.finalClass -> KSCov.out -> KSCov.ends -> KSCov.Change.trace
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.via -> KSCov.leaves -> KSCov.linearExt
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSGerm.crossing -> KSLocal.Reflection.agree -> KSLocal.Reflection.cross₁₂ -> KSLocal.capLeft
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSGerm.crossing -> KSLocal.Reflection.agree -> KSLocal.Reflection.cross₁₃ -> KSLocal.capRight
+KSCov.verified -> KSCov.actualGerm -> KSCov.pointCoords -> KSHol.realized -> KSHol.near
+KSCov.verified -> KSCov.actualGerm -> KSCov.pointCoords -> KSHol.realized -> KSHol.near -> KSHol.shiftIdentity
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSGerm.crossing
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.finalClass -> KSGerm.atTarget
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.firstClass -> KSGerm.fromSource
+KSCov.verified -> KSGerm.domain -> KSGerm.sequence -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide
+KSCov.verified -> KSGerm.domain -> KSGerm.sequence -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide -> KSGerm.smoothIntegral
+KSCov.verified -> KSGerm.domain -> KSGerm.sequence -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide -> KSGerm.exactAt
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.classOf -> KSKoszul.Descent.sameClassExists
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.classOf -> KSKoszul.Descent.sameClassExists -> KSKoszul.Descent.nonzeroClasses -> KSKoszul.Descent.equalClasses -> KSKoszul.Descent.detect
+KSCov.verified -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.classOf -> KSKoszul.Descent.sameClassExists -> KSKoszul.Descent.extend
+Proof term paths PASS: 114
+PATHS-PATCH.txt
+Inspector 697081447b529f5b0c247d5ca1dc47b8de6f251ba2081cda7a99dcd736ec1879
+KSPatch.splitGlue -> KSLocal.Chart.forwards
+KSPatch.splitGlue -> KSPatch.tupleVec
+KSPatch.splitGlue -> KSPatch.vecTuple
+KSPatch.glueSplit -> KSLocal.Chart.backwards
+KSPatch.glueSplit -> KSPatch.tupleVec
+KSPatch.glueSplit -> KSPatch.vecTuple
+KSPatch.companion -> KSOuter.rowsMultiply
+KSPatch.companion -> KSOuter.squareForward
+KSPatch.companion -> KSOuter.timesRows
+KSPatch.left -> KSPatch.companion
+KSPatch.left -> KSSeed.lambdaLeft
+KSPatch.right -> KSPatch.companion
+KSPatch.right -> KSSeed.lambdaRight
+KSPatch.codeBack -> KSPatch.splitGlue
+KSPatch.codeBack -> KSPatch.right
+KSPatch.codeBack -> KSPatch.unpackPackage
+KSPatch.backCode -> KSPatch.glueSplit
+KSPatch.backCode -> KSPatch.left
+KSPatch.backCode -> KSPatch.packageUnpack
+KSPatch.codeAnalytic -> KSPatch.complexUnpack
+KSPatch.codeAnalytic -> KSPatch.complexSplit
+KSPatch.codeAnalytic -> KSPatch.complexTransform
+KSPatch.reverseAnalytic -> KSPatch.complexArrange
+KSPatch.reverseAnalytic -> KSPatch.complexGlue
+KSPatch.reverseAnalytic -> KSPatch.complexInverse
+KSPatch.roundDomain -> KSPatch.onDomain
+KSPatch.roundDomain -> KSPatch.onDomain -> KSPatch.backCode
+KSPatch.roundDomain -> KSPatch.onDomain -> KSOuter.Atlas.returns
+KSPatch.roundChart -> KSPatch.backZero
+KSPatch.roundChart -> KSPatch.centreProj
+KSPatch.roundChart -> KSOuter.Atlas.affine
+KSPatch.roundChart -> KSPatch.codeBack
+KSPatch.chart -> KSPatch.localAnalytic
+KSPatch.chart -> KSPatch.sectionAnalytic
+KSPatch.chart -> KSPatch.roundDomain
+KSPatch.chart -> KSPatch.roundChart
+KSPatch.criterion -> KSPatch.criterion._simp_1_2 -> KSPatch.constrained
+KSPatch.criterion -> KSPatch.quotientNormal
+KSPatch.criterion -> KSPatch.transformed
+KSPatch.criterion -> KSPatch.transformed -> KSPatch.liftNormal
+KSPatch.criterion -> KSPatch.transformed -> KSPatch.last
+KSPatch.displace -> KSPatch.descends
+KSPatch.displace -> KSPatch.natural
+KSPatch.displace -> KSPatch.additive
+KSPatch.displace -> KSPatch.plus
+KSPatch.displace -> KSPatch.splitGlue
+KSPatch.displace -> KSPatch.descends -> KSPatch.transformChart -> KSSeed.linearLambda
+KSPatch.firstCut -> KSPatch.displace
+KSPatch.firstCut -> KSPatch.first
+KSPatch.secondCut -> KSPatch.displace
+KSPatch.secondCut -> KSPatch.second
+KSPatch.normalForm -> KSPatch.firstCut
+KSPatch.normalForm -> KSPatch.secondCut
+KSPatch.normalForm -> KSPatch.nearZero
+KSPatch.normalForm -> KSPatch.nearZero -> KSOuter.Atlas.fixedNearby
+KSPatch.normalForm -> KSPatch.criterion
+KSPatch.atom -> KSGerm.ker
+KSPatch.atom -> KSGerm.ker -> KSGerm.retract -> KSGerm.quotient
+KSPatch.atom -> KSGerm.ker -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide
+KSPatch.atom -> KSGerm.limit
+KSPatch.atom -> KSPatch.zeroCoords
+KSPatch.firstIdeal -> KSPatch.normalForm
+KSPatch.firstIdeal -> KSPatch.atom
+KSPatch.secondIdeal -> KSPatch.normalForm
+KSPatch.secondIdeal -> KSPatch.atom
+KSPatch.bothIdeal -> KSGerm.localNormal
+KSPatch.bothIdeal -> KSGerm.support
+KSPatch.bothIdeal -> KSGerm.support -> KSGerm.allIdeal
+KSPatch.bothIdeal -> KSPatch.normalForm
+KSPatch.bothIdeal -> KSPatch.allFour -> KSGerm.localCoordinates
+KSPatch.tangent -> KSPatch.sampled
+KSPatch.tangent -> KSPatch.displace
+KSPatch.tangent -> KSPatch.glueSplit
+KSPatch.tangent -> KSGerm.localCoordinates
+KSPatch.given -> KSPatch.keyExt
+KSPatch.given -> KSPatch.physicalValue
+KSPatch.given -> KSPatch.tangent
+KSPatch.interpolated -> KSPatch.direct
+KSPatch.interpolated -> KSPatch.alternate
+KSPatch.interpolated -> KSPatch.retained
+KSPatch.interpolated -> KSPatch.direct -> KSPatch.evaluate
+KSPatch.interpolated -> KSPatch.physicalValue
+KSPatch.underChange -> KSCov.actualGerm
+KSPatch.underChange -> KSCov.actualGerm -> KSCov.pointCoords
+KSPatch.underChange -> KSCov.actualGerm -> KSCov.pointCoords -> KSHol.realized
+KSPatch.valid -> KSPatch.pairHolds
+KSPatch.valid -> KSPatch.startHolds
+KSPatch.valid -> KSPatch.endHolds
+KSPatch.valid -> KSPatch.pairHolds -> KSPatch.given
+KSPatch.valid -> KSPatch.pairHolds -> KSCov.outputs
+KSPatch.valid -> KSPatch.pairHolds -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.via -> KSCov.enters
+KSPatch.valid -> KSPatch.pairHolds -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.via -> KSCov.leaves
+KSPatch.valid -> KSPatch.pairHolds -> KSCov.outputs -> KSCov.allLifts -> KSCov.firstClass -> KSCov.source -> KSCov.starts
+KSPatch.valid -> KSPatch.pairHolds -> KSCov.outputs -> KSCov.allLifts -> KSCov.finalClass -> KSCov.out -> KSCov.ends
+KSPatch.valid -> KSPatch.pairHolds -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.classOf -> KSCov.raw
+KSPatch.exitArrows -> KSPatch.physicalMeeting
+KSPatch.exitArrows -> KSGerm.startPair
+KSPatch.exitArrows -> KSGerm.startPair -> KSLocal.Reflection.legsBefore
+KSPatch.arrivalArrows -> KSPatch.physicalMeeting
+KSPatch.arrivalArrows -> KSGerm.endPair
+KSPatch.arrivalArrows -> KSGerm.endPair -> KSLocal.Reflection.legsAfter
+KSPatch.everywhere -> KSPatch.valid
+KSPatch.everywhere -> KSPatch.crossing
+KSPatch.everywhere -> KSPatch.crossing -> KSPatch.criterion
+KSPatch.atOrigin -> KSPatch.everywhere
+KSPatch.atOrigin -> KSPatch.zeroOnSheets
+KSPatch.all -> KSPatch.chart
+KSPatch.all -> KSPatch.chart -> KSPatch.localAnalytic -> KSPatch.codeAnalytic
+KSPatch.all -> KSPatch.physical -> KSPatch.tracksAnalytic -> KSPatch.reverseAnalytic
+KSPatch.all -> KSPatch.chart -> KSPatch.roundDomain -> KSPatch.onDomain -> KSPatch.backCode
+KSPatch.all -> KSPatch.chart -> KSPatch.roundChart -> KSPatch.codeBack
+KSPatch.all -> KSPatch.firstIdeal
+KSPatch.all -> KSPatch.secondIdeal
+KSPatch.all -> KSPatch.bothIdeal
+KSPatch.all -> KSPatch.firstIdeal -> KSPatch.normalForm
+KSPatch.all -> KSPatch.firstIdeal -> KSPatch.normalForm -> KSPatch.firstCut -> KSPatch.displace
+KSPatch.all -> KSPatch.crossing -> KSPatch.criterion
+KSPatch.all -> KSPatch.interpolated
+KSPatch.all -> KSPatch.physicalValue
+KSPatch.all -> KSPatch.interpolated -> KSPatch.direct -> KSPatch.evaluate
+KSPatch.all -> KSPatch.exitArrows -> KSPatch.physicalMeeting -> KSPatch.given
+KSPatch.all -> KSPatch.exitArrows -> KSPatch.physicalMeeting -> KSPatch.given -> KSPatch.tangent -> KSPatch.sampled
+KSPatch.all -> KSPatch.everywhere
+KSPatch.all -> KSPatch.everywhere -> KSPatch.valid
+KSPatch.all -> KSPatch.underChange
+KSPatch.all -> KSPatch.exitArrows
+KSPatch.all -> KSPatch.arrivalArrows
+KSPatch.all -> KSPatch.firstIdeal -> KSPatch.atom -> KSGerm.ker -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide
+KSPatch.all -> KSPatch.firstIdeal -> KSPatch.atom -> KSGerm.ker -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide -> KSGerm.exactAt
+KSPatch.all -> KSPatch.firstIdeal -> KSPatch.atom -> KSGerm.ker -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide -> KSGerm.regular -> KSGerm.extend
+KSPatch.all -> KSPatch.bothIdeal -> KSPatch.allFour -> KSGerm.localCoordinates
+KSPatch.all -> KSPatch.bothIdeal -> KSGerm.support -> KSGerm.allIdeal
+KSPatch.all -> KSPatch.exitArrows -> KSGerm.startPair
+KSPatch.all -> KSPatch.arrivalArrows -> KSGerm.endPair
+KSPatch.all -> KSPatch.underChange -> KSCov.actualGerm
+KSPatch.all -> KSPatch.everywhere -> KSPatch.valid -> KSPatch.pairHolds -> KSCov.outputs
+KSPatch.all -> KSPatch.everywhere -> KSPatch.valid -> KSPatch.pairHolds -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.classOf
+KSPatch.all -> KSPatch.everywhere -> KSPatch.valid -> KSPatch.pairHolds -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.via -> KSCov.enters
+KSPatch.all -> KSPatch.everywhere -> KSPatch.valid -> KSPatch.pairHolds -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.via -> KSCov.leaves
+KSPatch.all -> KSPatch.underChange -> KSCov.actualGerm -> KSCov.pointCoords -> KSHol.realized -> KSHol.near
+KSPatch.all -> KSPatch.chart -> KSPatch.roundChart -> KSPatch.codeBack -> KSPatch.splitGlue -> KSLocal.Chart.forwards
+KSPatch.all -> KSPatch.chart -> KSPatch.sectionCentre -> KSPatch.backZero -> KSPatch.glueZero -> KSPatch.glueSplit -> KSLocal.Chart.backwards
+KSPatch.all -> KSPatch.chart -> KSPatch.roundChart -> KSPatch.codeBack -> KSPatch.right -> KSPatch.companion -> KSOuter.squareForward
+KSPatch.all -> KSPatch.chart -> KSPatch.roundChart -> KSOuter.Atlas.affine
+KSPatch.all -> KSPatch.chart -> KSPatch.sectionCentre -> KSPatch.backZero -> KSPatch.oppositeZero -> KSPatch.left -> KSSeed.lambdaLeft
+KSPatch.all -> KSPatch.chart -> KSPatch.roundChart -> KSPatch.codeBack -> KSPatch.right -> KSSeed.lambdaRight
+Proof term paths PASS: 146
+PATHS-LIVE.txt
+Inspector cb4fdda9a19096c520dd3cce80a5a6d158434ca182b0fe739ca7550cb040f8de
+KSLive.dualTest -> KSLive.turned
+KSLive.reflects -> KSLive.replicate
+KSLive.reflects -> KSLive.dualClosed
+KSLive.reflects -> KSLive.dualTest
+KSLive.bothFirst -> KSLive.reflects
+KSLive.bothFirst -> KSLive.inClosed
+KSLive.bothFirst -> KSLocal.Reflection.startClosed
+KSLive.bothLast -> KSLive.reflects
+KSLive.bothLast -> KSLive.pointClosed
+KSLive.bothLast -> KSLocal.Reflection.endClosed
+KSLive.front -> KSTag.toFirst
+KSLive.front -> KSTag.toSecond
+KSLive.front -> KSTag.setUnion
+KSLive.back -> KSTag.toFirst
+KSLive.back -> KSTag.toSecond
+KSLive.back -> KSTag.setUnion
+KSLive.nested -> KSTag.toFirst
+KSLive.nested -> KSTag.toSecond
+KSLive.nested -> KSTag.baseSide
+KSLive.choices -> KSLive.nested
+KSLive.choices -> KSTag.exactView
+KSLive.centreCheck -> KSLive.front
+KSLive.centreCheck -> KSLive.back
+KSLive.centreCheck -> KSPatch.all
+KSLive.centreCheck -> KSLive.bothFirst
+KSLive.centreCheck -> KSLive.bothLast
+KSLive.along -> KSLive.choices
+KSLive.along -> KSLive.centreCheck
+KSLive.across -> KSLive.projects
+KSLive.across -> KSLive.along
+KSLive.across -> KSTag.indexOnto
+KSLive.across -> KSTag.incident
+KSLive.equivalent -> KSLive.across
+KSLive.negative -> KSLive.equivalent
+KSLive.negative -> KSTag.negative
+KSLive.negative -> KSTag.negative -> KSTag.actualClosed
+KSLive.negative -> KSTag.negative -> KSGrid.negative
+KSLive.negative -> KSTag.negative -> KSGrid.negative -> KSGrid.weightedStrict -> NineTable.strictFromMinors
+KSLive.assigned -> KSTag.indexOnto
+KSLive.assigned -> KSVeil.all
+KSLive.incidence -> KSLive.assigned
+KSLive.incidence -> KSLive.across
+KSLive.cut -> KSLive.assigned
+KSLive.cut -> KSLive.negative
+KSLive.all -> KSTag.number
+KSLive.all -> KSTag.integral
+KSLive.all -> KSLive.assigned
+KSLive.all -> KSLive.incidence
+KSLive.all -> KSLive.cut
+KSLive.all -> KSLive.cut -> KSLive.negative
+KSLive.all -> KSLive.cut -> KSLive.negative -> KSTag.negative
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSTag.incident
+KSLive.all -> KSLive.cut -> KSLive.negative -> KSTag.negative -> KSGrid.negative
+KSLive.all -> KSLive.cut -> KSLive.negative -> KSTag.negative -> KSGrid.negative -> KSGrid.weightedStrict -> NineTable.strictFromMinors
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.choices -> KSLive.nested
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSLive.front
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSLive.back
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSLive.bothFirst
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSLive.bothLast
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSLive.bothFirst -> KSLive.reflects
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSLive.bothFirst -> KSLive.reflects -> KSLive.replicate
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSLive.bothFirst -> KSLive.reflects -> KSLive.dualTest -> KSLive.turned
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSPatch.all
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSPatch.all -> KSPatch.firstIdeal
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSPatch.all -> KSPatch.secondIdeal
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSPatch.all -> KSPatch.bothIdeal
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSPatch.all -> KSPatch.firstIdeal -> KSPatch.normalForm
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSPatch.all -> KSPatch.exitArrows
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSPatch.all -> KSPatch.arrivalArrows
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSPatch.all -> KSPatch.firstIdeal -> KSPatch.atom -> KSGerm.ker -> KSGerm.retract -> KSGerm.quotient -> KSGerm.divide
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSPatch.all -> KSPatch.everywhere -> KSPatch.valid -> KSPatch.pairHolds -> KSCov.outputs -> KSCov.allLifts -> KSCov.mixedClass -> KSCov.classOf
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSPatch.all -> KSPatch.everywhere -> KSPatch.valid -> KSPatch.pairHolds -> KSCov.outputs
+KSLive.all -> KSLive.incidence -> KSLive.across -> KSLive.along -> KSLive.centreCheck -> KSPatch.all -> KSPatch.underChange -> KSCov.actualGerm
+KSLive.all -> KSLive.assigned -> KSVeil.all
+KSLive.all -> KSLive.assigned -> KSVeil.all -> KSVeil.assignment
+KSLive.all -> KSLive.assigned -> KSVeil.all -> KSVeil.uniqueLabel
+KSLive.all -> KSLive.assigned -> KSVeil.all -> KSVeil.scalar
+KSLive.all -> KSLive.assigned -> KSVeil.all -> KSVeil.sameCharts
+KSLive.all -> KSLive.assigned -> KSVeil.all -> KSVeil.uniqueLabel -> KSVeil.uniqueType -> KSVeil.singleBound -> KSHeight.Data.rayTest
+KSLive.all -> KSLive.assigned -> KSVeil.all -> KSVeil.scalar -> KSTag.scalar -> KSOuter.Atlas.allComponents
+Proof term paths PASS: 82
+Complete proof path audit PASS: 585
+Local import closure PASS: 326 modules
+leanchecker --fresh KSFullJointAudit
+replaying KSFullJointAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 5933

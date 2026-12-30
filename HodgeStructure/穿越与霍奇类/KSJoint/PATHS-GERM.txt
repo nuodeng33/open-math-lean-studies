@@ -1,0 +1,107 @@
+import KSFullGermLocal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(info.isTheorem || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSGerm.nearEqual ``KSGerm.varyLimit
+  proofChain env ``KSGerm.nearEqual ``KSGerm.varyOften
+  proofChain env ``KSGerm.extend ``KSGerm.nearEqual
+  proofChain env ``KSGerm.extend ``KSGerm.complexLinear
+  proofChain env ``KSGerm.regular ``KSGerm.extend
+  proofChain env ``KSGerm.derivative ``KSGerm.derivativePath
+  proofChain env ``KSGerm.derivative ``KSGerm.complexLinear
+  proofChain env ``KSGerm.exactAt ``KSGerm.derivative
+  proofChain env ``KSGerm.exactAt ``KSGerm.smoothAt
+  proofChain env ``KSGerm.exactAt ``KSGerm.start
+  proofChain env ``KSGerm.exactAt ``KSGerm.finish
+  proofChain env ``KSGerm.smoothIntegral ``KSGerm.small
+  proofChain env ``KSGerm.smoothIntegral ``KSGerm.smoothAt
+  proofChain env ``KSGerm.smoothIntegral ``KSGerm.smoothPath
+  proofChain env ``KSGerm.divide ``KSGerm.regular
+  proofChain env ``KSGerm.divide ``KSGerm.comp
+  proofChain env ``KSGerm.divide ``KSGerm.sub
+  proofChain env ``KSGerm.divide ``KSGerm.smoothIntegral
+  proofChain env ``KSGerm.divide ``KSGerm.exactAt
+  proofChain env ``KSGerm.monic ``KSGerm.presents
+  proofChain env ``KSGerm.monic ``KSGerm.cancel
+  proofChain env ``KSGerm.monic ``KSGerm.nearEqual
+  proofChain env ``KSGerm.quotient ``KSGerm.divide
+  proofChain env ``KSGerm.quotient ``KSGerm.presents
+  proofChain env ``KSGerm.regularPair ``KSGerm.cut
+  proofChain env ``KSGerm.regularPair ``KSGerm.monic
+  proofChain env ``KSGerm.regularPair ``KSGerm.quotient
+  proofChain env ``KSGerm.regularPair ``KSGerm.drop
+  proofChain env ``KSGerm.regularPair ``KSGerm.keep
+  proofChain env ``KSGerm.ker ``KSGerm.retract
+  proofChain env ``KSGerm.ker ``KSGerm.drop
+  proofChain env ``KSGerm.ker ``KSGerm.keep
+  proofChain env ``KSGerm.sequence ``KSGerm.regularPair
+  proofChain env ``KSGerm.sequence ``KSGerm.ker
+  proofChain env ``KSGerm.sequence ``KSGerm.second
+  proofChain env ``KSGerm.sequence ``KSGerm.divide
+  proofChain env ``KSGerm.sequence ``KSGerm.extend
+  proofChain env ``KSGerm.sequence ``KSGerm.smoothIntegral
+  proofChain env ``KSGerm.sequence ``KSGerm.exactAt
+  proofChain env ``KSGerm.actual ``KSGerm.sequence
+  proofChain env ``KSGerm.actual ``KSKoszul.fromCycle
+  proofChain env ``KSGerm.allIdeal ``KSGerm.vanishes
+  proofChain env ``KSGerm.allIdeal ``KSGerm.ker
+  proofChain env ``KSGerm.allIdeal ``KSGerm.retract
+  proofChain env ``KSGerm.allIdeal ``KSGerm.quotient
+  proofChain env ``KSGerm.allIdeal ``KSGerm.divide
+  proofChain env ``KSGerm.allIdeal ``KSGerm.extend
+  proofChain env ``KSGerm.allIdeal ``KSGerm.exactAt
+  proofChain env ``KSGerm.classes ``KSGerm.sequence
+  proofChain env ``KSGerm.classes ``KSKoszul.sequenceFree
+  proofChain env ``KSGerm.classes ``KSKoszul.allClasses
+  proofChain env ``KSGerm.crossing ``KSLocal.Reflection.agree
+  proofChain env ``KSGerm.crossing ``KSLocal.Reflection.viaOutside
+  proofChain env ``KSGerm.fromSource ``KSLocal.Reflection.sourceEq
+  proofChain env ``KSGerm.fromSource ``KSLocal.Reflection.startOutside
+  proofChain env ``KSGerm.atTarget ``KSLocal.Reflection.targetEq
+  proofChain env ``KSGerm.atTarget ``KSLocal.Reflection.endOutside
+  proofChain env ``KSGerm.allEight ``KSGerm.crossing
+  proofChain env ``KSGerm.allEight ``KSGerm.atTarget
+  proofChain env ``KSGerm.allEight ``KSGerm.fromSource
+  proofChain env ``KSGerm.allEight ``KSLocal.Chart.transverseCoordinates
+  proofChain env ``KSGerm.allEight ``KSLocal.Reflection.agree
+  proofChain env ``KSGerm.allEight ``KSLocal.Reflection.sourceEq
+  proofChain env ``KSGerm.allEight ``KSLocal.Reflection.targetEq
+  proofChain env ``KSGerm.allEight ``KSKoszul.repeatedPair
+  proofChain env ``KSGerm.allEight ``KSGerm.allIdeal
+  proofChain env ``KSGerm.allEight ``KSGerm.quotient
+  proofChain env ``KSGerm.allEight ``KSGerm.divide
+  proofChain env ``KSGerm.allEight ``KSGerm.smoothIntegral
+  proofChain env ``KSGerm.allEight ``KSGerm.exactAt
+  proofChain env ``KSGerm.allLegs ``KSGerm.startPair
+  proofChain env ``KSGerm.allLegs ``KSGerm.endPair
+  proofChain env ``KSGerm.allLegs ``KSLocal.Reflection.legsBefore
+  proofChain env ``KSGerm.allLegs ``KSLocal.Reflection.legsAfter
+  proofChain env ``KSGerm.allLegs ``KSGerm.allIdeal
+  proofChain env ``KSGerm.allLegs ``KSGerm.quotient
+  proofChain env ``KSGerm.allLegs ``KSGerm.divide
+  proofChain env ``KSGerm.allLegs ``KSGerm.exactAt

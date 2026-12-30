@@ -1,0 +1,111 @@
+import KSFullLiveSupport
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSLive.dualTest ``KSLive.turned
+  proofChain env ``KSLive.reflects ``KSLive.replicate
+  proofChain env ``KSLive.reflects ``KSLive.dualClosed
+  proofChain env ``KSLive.reflects ``KSLive.dualTest
+  proofChain env ``KSLive.bothFirst ``KSLive.reflects
+  proofChain env ``KSLive.bothFirst ``KSLive.inClosed
+  proofChain env ``KSLive.bothFirst ``KSLocal.Reflection.startClosed
+  proofChain env ``KSLive.bothLast ``KSLive.reflects
+  proofChain env ``KSLive.bothLast ``KSLive.pointClosed
+  proofChain env ``KSLive.bothLast ``KSLocal.Reflection.endClosed
+  proofChain env ``KSLive.front ``KSTag.toFirst
+  proofChain env ``KSLive.front ``KSTag.toSecond
+  proofChain env ``KSLive.front ``KSTag.setUnion
+  proofChain env ``KSLive.back ``KSTag.toFirst
+  proofChain env ``KSLive.back ``KSTag.toSecond
+  proofChain env ``KSLive.back ``KSTag.setUnion
+  proofChain env ``KSLive.nested ``KSTag.toFirst
+  proofChain env ``KSLive.nested ``KSTag.toSecond
+  proofChain env ``KSLive.nested ``KSTag.baseSide
+  proofChain env ``KSLive.choices ``KSLive.nested
+  proofChain env ``KSLive.choices ``KSTag.exactView
+  proofChain env ``KSLive.centreCheck ``KSLive.front
+  proofChain env ``KSLive.centreCheck ``KSLive.back
+  proofChain env ``KSLive.centreCheck ``KSPatch.all
+  proofChain env ``KSLive.centreCheck ``KSLive.bothFirst
+  proofChain env ``KSLive.centreCheck ``KSLive.bothLast
+  proofChain env ``KSLive.along ``KSLive.choices
+  proofChain env ``KSLive.along ``KSLive.centreCheck
+  proofChain env ``KSLive.across ``KSLive.projects
+  proofChain env ``KSLive.across ``KSLive.along
+  proofChain env ``KSLive.across ``KSTag.indexOnto
+  proofChain env ``KSLive.across ``KSTag.incident
+  proofChain env ``KSLive.equivalent ``KSLive.across
+  proofChain env ``KSLive.negative ``KSLive.equivalent
+  proofChain env ``KSLive.negative ``KSTag.negative
+  proofChain env ``KSLive.negative ``KSTag.actualClosed
+  proofChain env ``KSLive.negative ``KSGrid.negative
+  proofChain env ``KSLive.negative ``NineTable.strictFromMinors
+  proofChain env ``KSLive.assigned ``KSTag.indexOnto
+  proofChain env ``KSLive.assigned ``KSVeil.all
+  proofChain env ``KSLive.incidence ``KSLive.assigned
+  proofChain env ``KSLive.incidence ``KSLive.across
+  proofChain env ``KSLive.cut ``KSLive.assigned
+  proofChain env ``KSLive.cut ``KSLive.negative
+  proofChain env ``KSLive.all ``KSTag.number
+  proofChain env ``KSLive.all ``KSTag.integral
+  proofChain env ``KSLive.all ``KSLive.assigned
+  proofChain env ``KSLive.all ``KSLive.incidence
+  proofChain env ``KSLive.all ``KSLive.cut
+  proofChain env ``KSLive.all ``KSLive.negative
+  proofChain env ``KSLive.all ``KSTag.negative
+  proofChain env ``KSLive.all ``KSTag.incident
+  proofChain env ``KSLive.all ``KSGrid.negative
+  proofChain env ``KSLive.all ``NineTable.strictFromMinors
+  proofChain env ``KSLive.all ``KSLive.along
+  proofChain env ``KSLive.all ``KSLive.centreCheck
+  proofChain env ``KSLive.all ``KSLive.nested
+  proofChain env ``KSLive.all ``KSLive.front
+  proofChain env ``KSLive.all ``KSLive.back
+  proofChain env ``KSLive.all ``KSLive.bothFirst
+  proofChain env ``KSLive.all ``KSLive.bothLast
+  proofChain env ``KSLive.all ``KSLive.reflects
+  proofChain env ``KSLive.all ``KSLive.replicate
+  proofChain env ``KSLive.all ``KSLive.turned
+  proofChain env ``KSLive.all ``KSPatch.all
+  proofChain env ``KSLive.all ``KSPatch.firstIdeal
+  proofChain env ``KSLive.all ``KSPatch.secondIdeal
+  proofChain env ``KSLive.all ``KSPatch.bothIdeal
+  proofChain env ``KSLive.all ``KSPatch.normalForm
+  proofChain env ``KSLive.all ``KSPatch.exitArrows
+  proofChain env ``KSLive.all ``KSPatch.arrivalArrows
+  proofChain env ``KSLive.all ``KSGerm.divide
+  proofChain env ``KSLive.all ``KSCov.classOf
+  proofChain env ``KSLive.all ``KSCov.outputs
+  proofChain env ``KSLive.all ``KSCov.actualGerm
+  proofChain env ``KSLive.all ``KSVeil.all
+  proofChain env ``KSLive.all ``KSVeil.assignment
+  proofChain env ``KSLive.all ``KSVeil.uniqueLabel
+  proofChain env ``KSLive.all ``KSVeil.scalar
+  proofChain env ``KSLive.all ``KSVeil.sameCharts
+  proofChain env ``KSLive.all ``KSHeight.Data.rayTest
+  proofChain env ``KSLive.all ``KSOuter.Atlas.allComponents

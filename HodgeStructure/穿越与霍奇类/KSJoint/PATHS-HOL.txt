@@ -1,0 +1,87 @@
+import KSFullHolActual
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(info.isTheorem || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSHol.reflect ``KSSeed.LatticeMap.reversePull
+  proofChain env ``KSHol.reflect ``KSSeed.LatticeMap.reverseTwice
+  proofChain env ``KSHol.reflect ``KSSeed.LatticeMap.pullPlus
+  proofChain env ``KSHol.reflect ``KSSeed.LatticeMap.pullZero
+  proofChain env ``KSHol.reflect ``KSSeed.reverseStep
+  proofChain env ``KSHol.reflect ``KSSeed.involutive
+  proofChain env ``KSHol.changing ``KSSeed.LatticeMap.reversePull
+  proofChain env ``KSHol.changing ``KSSeed.LatticeMap.pullPlus
+  proofChain env ``KSHol.replace ``KSHol.changing
+  proofChain env ``KSHol.liftAnalytic ``KSSeed.stepAnalytic
+  proofChain env ``KSHol.liftAnalytic ``KSSeed.LatticeMap.reverseAnalytic
+  proofChain env ``KSHol.charge ``KSSeed.offsetVal
+  proofChain env ``KSHol.charge ``KSSeed.canon
+  proofChain env ``KSHol.localFrame ``KSSeed.chartAnalytic
+  proofChain env ``KSHol.localFrame ``KSTorus.Mark.negAnalytic
+  proofChain env ``KSHol.localFrame ``KSSeed.chartNear
+  proofChain env ``KSHol.shiftIdentity ``KSHol.charge
+  proofChain env ``KSHol.shiftIdentity ``KSSeed.trans
+  proofChain env ``KSHol.twice ``KSHol.reflect
+  proofChain env ``KSHol.twice ``KSHol.negativeCharge
+  proofChain env ``KSHol.bijective ``KSHol.twice
+  proofChain env ``KSHol.bijective ``KSHol.square
+  proofChain env ``KSHol.near ``KSHol.localFrame
+  proofChain env ``KSHol.near ``KSHol.shiftIdentity
+  proofChain env ``KSHol.near ``KSHol.replace
+  proofChain env ``KSHol.regular ``KSHol.near
+  proofChain env ``KSHol.regular ``KSHol.liftAnalytic
+  proofChain env ``KSHol.pointAnalytic ``KSSeed.chartAnalytic
+  proofChain env ``KSHol.pointAnalytic ``KSHol.smooth
+  proofChain env ``KSHol.pointAnalytic ``KSHol.liftAnalytic
+  proofChain env ``KSHol.pointEntries ``KSGerm.chart
+  proofChain env ``KSHol.pointEntries ``KSHol.pointAnalytic
+  proofChain env ``KSHol.realized ``KSHol.near
+  proofChain env ``KSHol.realized ``KSHol.smooth
+  proofChain env ``KSHol.pointSquare ``KSHol.reflect
+  proofChain env ``KSHol.pointSquare ``KSHol.localFrame
+  proofChain env ``KSHol.actual ``KSHol.germ
+  proofChain env ``KSHol.actual ``KSHol.coherence
+  proofChain env ``KSHol.actual ``KSHol.pointEntries
+  proofChain env ``KSHol.actual ``KSHol.pointSquare
+  proofChain env ``KSHol.actual ``KSSeed.thetaEntire
+  proofChain env ``KSHol.all ``KSGerm.allEight
+  proofChain env ``KSHol.all ``KSGerm.crossing
+  proofChain env ``KSHol.all ``KSGerm.fromSource
+  proofChain env ``KSHol.all ``KSGerm.atTarget
+  proofChain env ``KSHol.all ``KSLocal.Chart.transverseCoordinates
+  proofChain env ``KSHol.all ``KSLocal.Reflection.agree
+  proofChain env ``KSHol.all ``KSLocal.Reflection.sourceEq
+  proofChain env ``KSHol.all ``KSLocal.Reflection.targetEq
+  proofChain env ``KSHol.all ``KSGerm.allIdeal
+  proofChain env ``KSHol.all ``KSGerm.divide
+  proofChain env ``KSHol.all ``KSGerm.exactAt
+  proofChain env ``KSHol.all ``KSGerm.smoothIntegral
+  proofChain env ``KSHol.legs ``KSGerm.allLegs
+  proofChain env ``KSHol.legs ``KSLocal.Reflection.legsBefore
+  proofChain env ``KSHol.legs ``KSLocal.Reflection.legsAfter
+  proofChain env ``KSHol.legs ``KSGerm.allIdeal
+  proofChain env ``KSHol.legs ``KSGerm.divide

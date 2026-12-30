@@ -1,0 +1,107 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+RiverTrace 4b5081c154295e6c3d7945d59d468530bca7d9626e85d5d465d527c29ec424dc
+RiverSplit 2398040a294b49d9ff1014455bb2bab83bae04062ba41c65087873e54f334b31
+RiverFixed 2e9cccd725858442860aa4282fefb4589a6563c9bb7e3081bfa2dc0ad2bcd0d0
+RiverSkew f4346b85759c0aea6ba814ea4a4f89abeeda23bf8357f3588e332d334e70e406
+RiverTurn fe7f6c664d2baed532715d122b32514e5c5943a6e9c030753d97af73c3af903a
+RiverExact 906a3ed9119793263055113fb3d2c6b7ccb7df448c4067323ad9605fa538cab0
+RiverOrder 27e979b040616a957c62fe7eadce1a95effeee278560fa01cd1bf595846d40cc
+RiverProbe fa71a7d64ce7625c516a10697448f131f27950ae7b6cacf9ee375837452b2f7d
+RiverMain 56a5053fbe78b9386c8af188ee3082ea24297f36c5a942958f2012e15fe1f5ba
+RiverSign db67fd2b95d7617c3880f4e7d71ab5db2b932366a3efd6dcd43de9ca055c304a
+RiverMid 105afc65906de67d466c85a35e19ee6cc2f0759f0fdf4766a5d9f0e1d0ca2fc4
+RiverAudit 47fff8cc38f38aba5771f5f2f5edd2a9ba4a12e5ac58414d3bbe1c7a7473b2e2
+'FieldShape.pair_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.self_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.self_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.moved_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.cross_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.cross_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.invariant_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.rim_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.skew_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.rim_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.fixed_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.skew_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.skew_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.split_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.skew_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.odd_ann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.resolve_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.detect_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.converse_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.reversed_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.right_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.exact_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.reverse_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.test_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.test_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.push_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.concert_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.global_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.positive' depends on axioms: [propext]
+'FieldShape.no_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.no_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.no_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.reverse_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.signed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.flip_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.before_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldShape.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 39 declarations
+Clean build PASS (local files)
+Inspector b29c7eccbcb1096f357368e81c06fa351f4336e9f18189ebf4b1b750e367f079
+FieldShape.global_period -> FieldShape.test_source
+FieldShape.global_period -> FieldShape.test_target -> FieldShape.reverse_weight
+FieldShape.global_period -> FieldShape.test_target
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.invariant_split -> FieldShape.cross_left -> FieldShape.moved_skew
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.invariant_split -> FieldShape.cross_left
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.invariant_split -> FieldShape.cross_right
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.invariant_split -> FieldShape.self_left
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.invariant_split -> FieldShape.self_right
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.invariant_split -> FieldShape.self_right -> FieldShape.pair_trace
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.invariant_split -> FieldShape.square_zero
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.invariant_split
+FieldShape.global_period -> FieldShape.test_source -> FieldShape.rim_comm
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.rim_sym
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.skew_neg
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.skew_swap -> FieldShape.skew_left -> FieldShape.fixed_left
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.skew_swap -> FieldShape.skew_left
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.skew_swap -> FieldShape.skew_right
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.skew_swap -> FieldShape.split_zero
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.skew_swap
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.resolve_step -> FieldShape.odd_ann
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin -> FieldShape.resolve_step
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.detect_spin
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.converse_spin
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.silent -> FieldShape.reversed_powers
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.silent -> FieldShape.right_power
+FieldShape.global_period -> FieldShape.exact_circle -> FieldShape.silent
+FieldShape.global_period -> FieldShape.exact_circle
+FieldShape.global_period -> FieldShape.concert_iff -> FieldShape.push_all
+FieldShape.global_period -> FieldShape.concert_iff
+FieldShape.concert_iff -> FieldShape.test_source
+FieldShape.concert_iff -> FieldShape.test_target
+FieldShape.concert_iff -> FieldShape.push_all
+FieldShape.concert_iff -> FieldShape.detect_spin
+FieldShape.concert_iff -> FieldShape.detect_spin -> FieldShape.resolve_step
+FieldShape.concert_iff -> FieldShape.detect_spin -> FieldShape.resolve_step -> FieldShape.odd_ann
+FieldShape.concert_iff -> FieldShape.detect_spin -> FieldShape.skew_swap
+FieldShape.concert_iff -> FieldShape.detect_spin -> FieldShape.invariant_split
+FieldShape.window -> FieldShape.positive
+FieldShape.window -> FieldShape.signed_lower -> FieldShape.no_same -> FieldShape.no_eight
+FieldShape.window -> FieldShape.signed_lower -> FieldShape.no_same
+FieldShape.window -> FieldShape.signed_lower -> FieldShape.no_opposite
+FieldShape.window -> FieldShape.signed_lower -> FieldShape.reverse_patch
+FieldShape.window -> FieldShape.signed_lower
+FieldShape.window -> FieldShape.flip_test
+FieldShape.window -> FieldShape.before_test
+Proof term paths PASS: 45
+Local module replay PASS 12
+leanchecker --fresh RiverAudit
+replaying RiverAudit with --fresh
+Kernel replay PASS

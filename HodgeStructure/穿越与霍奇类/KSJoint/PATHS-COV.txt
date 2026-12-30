@@ -1,0 +1,143 @@
+import KSFullCovOutput
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(info.isTheorem || name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSCov.linearExt ``KSCov.tensorSingle
+  proofChain env ``KSCov.enters ``KSCov.inOne
+  proofChain env ``KSCov.enters ``KSCov.inTwo
+  proofChain env ``KSCov.enters ``KSCov.inThree
+  proofChain env ``KSCov.enters ``KSCov.inFour
+  proofChain env ``KSCov.enters ``KSCov.Change.unit
+  proofChain env ``KSCov.enters ``KSCov.Change.separate
+  proofChain env ``KSCov.enters ``KSCov.Change.fusion
+  proofChain env ``KSCov.enters ``KSCov.reverse
+  proofChain env ``KSCov.leaves ``KSCov.linearExt
+  proofChain env ``KSCov.leaves ``KSCov.outOne
+  proofChain env ``KSCov.leaves ``KSCov.outTwo
+  proofChain env ``KSCov.leaves ``KSCov.outThree
+  proofChain env ``KSCov.leaves ``KSCov.outFour
+  proofChain env ``KSCov.leaves ``KSCov.Change.separate
+  proofChain env ``KSCov.leaves ``KSCov.Change.fusion
+  proofChain env ``KSCov.leaves ``KSLocal.capLeft
+  proofChain env ``KSCov.leaves ``KSLocal.capRight
+  proofChain env ``KSCov.leaves ``KSCov.reverse
+  proofChain env ``KSCov.starts ``KSCov.Change.unit
+  proofChain env ``KSCov.starts ``KSCov.reverse
+  proofChain env ``KSCov.ends ``KSCov.Change.trace
+  proofChain env ``KSCov.via ``KSCov.atMeeting
+  proofChain env ``KSCov.via ``KSCov.enters
+  proofChain env ``KSCov.via ``KSCov.leaves
+  proofChain env ``KSCov.source ``KSCov.enters
+  proofChain env ``KSCov.source ``KSCov.starts
+  proofChain env ``KSCov.out ``KSCov.leaves
+  proofChain env ``KSCov.out ``KSCov.ends
+  proofChain env ``KSCov.moveZero ``KSCov.codim
+  proofChain env ``KSCov.moveZero ``KSCov.arrowFrame
+  proofChain env ``KSCov.faces ``KSCov.arrowComp
+  proofChain env ``KSCov.faces ``KSKoszul.dropDrop
+  proofChain env ``KSCov.nerve ``KSCov.faces
+  proofChain env ``KSCov.nerve ``KSCov.vertical
+  proofChain env ``KSCov.nerve ``KSCov.preserves
+  proofChain env ``KSCov.raw ``KSCov.arrowSelf
+  proofChain env ``KSCov.raw ``KSCov.moveZero
+  proofChain env ``KSCov.raw ``KSKoszul.Nerve.compatibility
+  proofChain env ``KSCov.classOf ``KSCov.raw
+  proofChain env ``KSCov.classOf ``KSCov.codim
+  proofChain env ``KSCov.classOf ``KSKoszul.Descent.sameClassExists
+  proofChain env ``KSCov.classOf ``KSKoszul.Descent.extend
+  proofChain env ``KSCov.classOf ``KSKoszul.Descent.detect
+  proofChain env ``KSCov.mixedClass ``KSCov.classOf
+  proofChain env ``KSCov.mixedClass ``KSCov.via
+  proofChain env ``KSCov.mixedClass ``KSGerm.crossing
+  proofChain env ``KSCov.firstClass ``KSCov.classOf
+  proofChain env ``KSCov.firstClass ``KSCov.source
+  proofChain env ``KSCov.firstClass ``KSGerm.fromSource
+  proofChain env ``KSCov.finalClass ``KSCov.classOf
+  proofChain env ``KSCov.finalClass ``KSCov.out
+  proofChain env ``KSCov.finalClass ``KSGerm.atTarget
+  proofChain env ``KSCov.allLifts ``KSCov.mixedClass
+  proofChain env ``KSCov.allLifts ``KSCov.firstClass
+  proofChain env ``KSCov.allLifts ``KSCov.finalClass
+  proofChain env ``KSCov.allLifts ``KSLocal.Chart.transverseCoordinates
+  proofChain env ``KSCov.Coeff.entries ``KSGerm.chart
+  proofChain env ``KSCov.changeLaw ``KSCov.present
+  proofChain env ``KSCov.changeLaw ``KSCov.cocycle
+  proofChain env ``KSCov.changeLaw ``KSCov.Coeff.mulRead
+  proofChain env ``KSCov.changeLaw ``KSCov.Coeff.same
+  proofChain env ``KSCov.charts ``KSCov.changeLaw
+  proofChain env ``KSCov.charts ``KSCov.self
+  proofChain env ``KSCov.charts ``KSCov.Coeff.trivial
+  proofChain env ``KSCov.reads ``KSCov.Coeff.mulRead
+  proofChain env ``KSCov.pointCoords ``KSCov.actualValue
+  proofChain env ``KSCov.pointCoords ``KSHol.realized
+  proofChain env ``KSCov.pointCoords ``KSHol.near
+  proofChain env ``KSCov.changeCoords ``KSCov.cocycle
+  proofChain env ``KSCov.actualGerm ``KSCov.pointCoords
+  proofChain env ``KSCov.actualGerm ``KSCov.changeCoords
+  proofChain env ``KSCov.actualGerm ``KSCov.present
+  proofChain env ``KSCov.actualGerm ``KSHol.localFrame
+  proofChain env ``KSCov.actualGerm ``KSHol.replace
+  proofChain env ``KSCov.coherence ``KSCov.reads
+  proofChain env ``KSCov.coherence ``KSLocal.Reflection.coherence
+  proofChain env ``KSCov.outputs ``KSCov.given
+  proofChain env ``KSCov.outputs ``KSCov.reads
+  proofChain env ``KSCov.outputs ``KSCov.allLifts
+  proofChain env ``KSCov.verified ``KSCov.outputs
+  proofChain env ``KSCov.verified ``KSCov.actualGerm
+  proofChain env ``KSCov.verified ``KSCov.classOf
+  proofChain env ``KSCov.verified ``KSCov.raw
+  proofChain env ``KSCov.verified ``KSCov.faces
+  proofChain env ``KSCov.verified ``KSCov.vertical
+  proofChain env ``KSCov.verified ``KSCov.preserves
+  proofChain env ``KSCov.verified ``KSCov.mixedClass
+  proofChain env ``KSCov.verified ``KSCov.firstClass
+  proofChain env ``KSCov.verified ``KSCov.finalClass
+  proofChain env ``KSCov.verified ``KSCov.via
+  proofChain env ``KSCov.verified ``KSCov.source
+  proofChain env ``KSCov.verified ``KSCov.out
+  proofChain env ``KSCov.verified ``KSCov.enters
+  proofChain env ``KSCov.verified ``KSCov.leaves
+  proofChain env ``KSCov.verified ``KSCov.starts
+  proofChain env ``KSCov.verified ``KSCov.ends
+  proofChain env ``KSCov.verified ``KSCov.Change.separate
+  proofChain env ``KSCov.verified ``KSCov.Change.fusion
+  proofChain env ``KSCov.verified ``KSCov.Change.trace
+  proofChain env ``KSCov.verified ``KSCov.linearExt
+  proofChain env ``KSCov.verified ``KSLocal.capLeft
+  proofChain env ``KSCov.verified ``KSLocal.capRight
+  proofChain env ``KSCov.verified ``KSHol.near
+  proofChain env ``KSCov.verified ``KSHol.shiftIdentity
+  proofChain env ``KSCov.verified ``KSGerm.crossing
+  proofChain env ``KSCov.verified ``KSGerm.atTarget
+  proofChain env ``KSCov.verified ``KSGerm.fromSource
+  proofChain env ``KSCov.verified ``KSGerm.divide
+  proofChain env ``KSCov.verified ``KSGerm.smoothIntegral
+  proofChain env ``KSCov.verified ``KSGerm.exactAt
+  proofChain env ``KSCov.verified ``KSKoszul.Descent.sameClassExists
+  proofChain env ``KSCov.verified ``KSKoszul.Descent.detect
+  proofChain env ``KSCov.verified ``KSKoszul.Descent.extend

@@ -1,0 +1,34 @@
+import DawnMain
+
+#print axioms LocalArity.diff_bound
+#print axioms LocalArity.tilt_bound
+#print axioms LocalArity.odd_alternation
+#print axioms LocalArity.tilt_zero
+#print axioms LocalArity.common_word
+#print axioms LocalArity.pulse_X
+#print axioms LocalArity.pulse_C
+#print axioms LocalArity.drum_pow
+#print axioms LocalArity.pulse_law
+#print axioms LocalArity.pulse_word
+#print axioms LocalArity.drum_step
+#print axioms LocalArity.drum_square
+#print axioms LocalArity.pulse_action
+#print axioms LocalArity.pulse_linear
+#print axioms LocalArity.pulse_eq
+#print axioms LocalArity.span_two
+#print axioms LocalArity.jet
+#print axioms LocalArity.square_word
+#print axioms LocalArity.read_moments
+#print axioms LocalArity.action_read
+#print axioms LocalArity.trio_eq
+#print axioms LocalArity.legal_trio
+#print axioms LocalArity.trio_test
+#print axioms LocalArity.trio_full
+#print axioms LocalArity.total_bound
+#print axioms LocalArity.no_early
+#print axioms LocalArity.cluster_short
+#print axioms LocalArity.cluster_data
+#print axioms LocalArity.spots_data
+#print axioms LocalArity.spots_ok
+#print axioms LocalArity.ninth_split
+#print axioms LocalArity.dawn

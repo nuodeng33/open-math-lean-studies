@@ -1,0 +1,136 @@
+import KSFullVeilAssignments
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(info.isTheorem || name == ``KSVeil.phase || name == ``KSVeil.charge || name == ``KSVeil.price || name == ``KSVeil.combined || name == ``KSVeil.exponent || name == ``KSVeil.extra || name == ``KSVeil.twist || name == ``KSVeil.multiplier || name == ``KSVeil.layer || name == ``KSVeil.full || name == ``KSVeil.originalRow || name == ``KSVeil.tensorRows || name == ``KSVeil.model || name == ``KSTag.coded || name == ``KSTag.halves || name == ``KSTag.names || name == ``KSTag.atlas || name == ``KSTag.whole || name == ``KSSeed.labels || name == ``KSHeight.direction || name == ``KSOuter.Atlas.bundle || name == ``KSOuter.Atlas.smooth || name == ``KSOuter.Atlas.manifold || name == ``KSOuter.transformed || name == ``KSOuter.joint || name == ``KSOuter.rowSplit || name == ``KSOuter.Shape.reduceDual) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSHeight.","KSGrid.","KSTower.","KSTag.","NineTable.","KSVeil."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSVeil.exchange ``KSVeil.onePhase
+  proofChain env ``KSVeil.second ``KSVeil.exchange
+  proofChain env ``KSVeil.second ``KSVeil.chart
+  proofChain env ``KSVeil.single ``KSVeil.second
+  proofChain env ``KSVeil.single ``KSVeil.first
+  proofChain env ``KSVeil.single ``KSVeil.phaseNeg
+  proofChain env ``KSVeil.wrapped ``KSVeil.atRow
+  proofChain env ``KSVeil.wrapped ``KSVeil.evaluate_mul
+  proofChain env ``KSVeil.wrapped ``KSVeil.spectral
+  proofChain env ``KSVeil.commonBoth ``KSVeil.stageEq
+  proofChain env ``KSVeil.commonBoth ``KSVeil.chart
+  proofChain env ``KSVeil.commonBoth ``KSVeil.exchange
+  proofChain env ``KSVeil.stageTranslate ``KSVeil.phaseSplit
+  proofChain env ``KSVeil.stageTranslate ``KSVeil.turnAdd
+  proofChain env ``KSVeil.stageTranslate ``KSVeil.turnSub
+  proofChain env ``KSVeil.stageLinear ``KSVeil.phaseAdd
+  proofChain env ``KSVeil.stageLinear ``KSVeil.turnSub
+  proofChain env ``KSVeil.price ``KSVeil.stageLinear
+  proofChain env ``KSVeil.onTangent ``KSVeil.wrapped
+  proofChain env ``KSVeil.onTangent ``KSVeil.single
+  proofChain env ``KSVeil.exactShift ``KSVeil.onTangent
+  proofChain env ``KSVeil.exactShift ``KSVeil.stageTranslate
+  proofChain env ``KSVeil.separated ``KSVeil.leftEntry
+  proofChain env ``KSVeil.separated ``KSVeil.rightEntry
+  proofChain env ``KSVeil.separated ``KSVeil.turnReverse
+  proofChain env ``KSVeil.separated ``KSTag.readL
+  proofChain env ``KSVeil.separated ``KSTag.readR
+  proofChain env ``KSVeil.fullGrid ``KSVeil.readLZ
+  proofChain env ``KSVeil.fullGrid ``KSVeil.readRZ
+  proofChain env ``KSVeil.fullGrid ``KSOuter.onLattice
+  proofChain env ``KSVeil.fullEquality ``KSVeil.separated
+  proofChain env ``KSVeil.fullEquality ``KSVeil.fullGrid
+  proofChain env ``KSVeil.fullEquality ``KSTag.paired
+  proofChain env ``KSVeil.fullEquality ``KSVeil.exactShift
+  proofChain env ``KSVeil.optical ``KSVeil.fullEquality
+  proofChain env ``KSVeil.zeroDegree ``KSHeight.character
+  proofChain env ``KSVeil.singleLaw ``KSVeil.phaseExp
+  proofChain env ``KSVeil.singleLaw ``KSSeed.LatticeMap.cocycle
+  proofChain env ``KSVeil.singleLaw ``KSDegree.expNormLog
+  proofChain env ``KSVeil.multiplier ``KSVeil.expanded
+  proofChain env ``KSVeil.multiplier ``KSVeil.atJoint
+  proofChain env ``KSVeil.multiplier ``KSVeil.jointZero
+  proofChain env ``KSVeil.multiplier ``KSVeil.jointCont
+  proofChain env ``KSVeil.multiplier ``KSVeil.singleCont
+  proofChain env ``KSVeil.multiplier ``KSVeil.singleLaw
+  proofChain env ``KSVeil.initial ``KSSeed.pullAct
+  proofChain env ``KSVeil.initial ``KSVeil.phaseExp
+  proofChain env ``KSVeil.lineTwist ``KSVeil.initial
+  proofChain env ``KSVeil.lineTwist ``KSVeil.invert
+  proofChain env ``KSVeil.lineTwist ``KSOuter.isDual
+  proofChain env ``KSVeil.allSlots ``KSVeil.slotFormula
+  proofChain env ``KSVeil.allSlots ``KSVeil.lineTwist
+  proofChain env ``KSVeil.allSlots ``KSVeil.tensorAction
+  proofChain env ``KSVeil.chartEquality ``KSVeil.allSlots
+  proofChain env ``KSVeil.chartEquality ``KSVeil.optical
+  proofChain env ``KSVeil.ambientFormula ``KSVeil.allSlots
+  proofChain env ``KSVeil.sameCharts ``KSVeil.ambientFormula
+  proofChain env ``KSVeil.sameCharts ``KSVeil.chartEquality
+  proofChain env ``KSVeil.rayDegree ``KSVeil.coincides
+  proofChain env ``KSVeil.rayDegree ``KSVeil.zeroDegree
+  proofChain env ``KSVeil.rayDegree ``KSVeil.onGrid
+  proofChain env ``KSVeil.rayDegree ``KSHeight.along
+  proofChain env ``KSVeil.singleBound ``KSVeil.rayDegree
+  proofChain env ``KSVeil.singleBound ``KSHeight.Data.rayTest
+  proofChain env ``KSVeil.uniqueType ``KSVeil.singleBound
+  proofChain env ``KSVeil.uniqueType ``KSHeight.identify
+  proofChain env ``KSVeil.uniqueType ``KSHeight.separates
+  proofChain env ``KSVeil.uniqueType ``KSHeight.sameDirections
+  proofChain env ``KSVeil.uniqueLabel ``KSVeil.uniqueType
+  proofChain env ``KSVeil.uniqueLabel ``KSTag.baseSheet
+  proofChain env ``KSVeil.uniqueLabel ``KSTag.exclusive
+  proofChain env ``KSVeil.assignment ``KSVeil.ambientFormula
+  proofChain env ``KSVeil.scalar ``KSTag.scalar
+  proofChain env ``KSVeil.scalar ``KSOuter.Atlas.allComponents
+  proofChain env ``KSVeil.all ``KSVeil.assignment
+  proofChain env ``KSVeil.all ``KSVeil.sameCharts
+  proofChain env ``KSVeil.all ``KSVeil.zeroDegree
+  proofChain env ``KSVeil.all ``KSVeil.scalar
+  proofChain env ``KSVeil.all ``KSVeil.uniqueLabel
+  proofChain env ``KSVeil.all ``KSVeil.rayDegree
+  proofChain env ``KSVeil.all ``KSVeil.singleBound
+  proofChain env ``KSVeil.all ``KSVeil.allSlots
+  proofChain env ``KSVeil.all ``KSVeil.lineTwist
+  proofChain env ``KSVeil.all ``KSVeil.phaseExp
+  proofChain env ``KSVeil.all ``KSVeil.invert
+  proofChain env ``KSVeil.all ``KSVeil.exactShift
+  proofChain env ``KSVeil.all ``KSVeil.separated
+  proofChain env ``KSVeil.all ``KSVeil.fullGrid
+  proofChain env ``KSVeil.all ``KSVeil.wrapped
+  proofChain env ``KSVeil.all ``KSVeil.single
+  proofChain env ``KSVeil.all ``KSVeil.second
+  proofChain env ``KSVeil.all ``KSVeil.exchange
+  proofChain env ``KSVeil.all ``KSVeil.phaseNeg
+  proofChain env ``KSVeil.all ``KSVeil.onTangent
+  proofChain env ``KSVeil.all ``KSVeil.atRow
+  proofChain env ``KSVeil.all ``KSVeil.stageTranslate
+  proofChain env ``KSVeil.all ``KSTag.scalar
+  proofChain env ``KSVeil.all ``KSTag.baseSheet
+  proofChain env ``KSVeil.all ``KSTag.paired
+  proofChain env ``KSVeil.all ``KSHeight.Data.rayTest
+  proofChain env ``KSVeil.all ``KSHeight.identify
+  proofChain env ``KSVeil.all ``KSHeight.positive
+  proofChain env ``KSVeil.all ``KSHeight.separates
+  proofChain env ``KSVeil.all ``KSDegree.nonnegative
+  proofChain env ``KSVeil.all ``KSSeed.thetaMean
+  proofChain env ``KSVeil.all ``KSSeed.pullAct
+  proofChain env ``KSVeil.all ``KSOuter.isDual

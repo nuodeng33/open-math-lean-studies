@@ -1,0 +1,79 @@
+import DawnMain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["LocalArity."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``LocalArity.dawn ``LocalArity.ninth_split
+  proofChain env ``LocalArity.dawn ``LocalArity.no_early
+  proofChain env ``LocalArity.dawn ``LocalArity.comparison
+  proofChain env ``LocalArity.dawn ``LocalArity.same_tests
+  proofChain env ``LocalArity.dawn ``LocalArity.two_orders
+  proofChain env ``LocalArity.dawn ``LocalArity.both_content
+  proofChain env ``LocalArity.dawn ``LocalArity.legal_trio
+  proofChain env ``LocalArity.dawn ``LocalArity.action_read
+  proofChain env ``LocalArity.dawn ``LocalArity.trio_eq
+  proofChain env ``LocalArity.dawn ``LocalArity.pulse_eq
+  proofChain env ``LocalArity.dawn ``LocalArity.common_word
+  proofChain env ``LocalArity.dawn ``LocalArity.tilt_zero
+  proofChain env ``LocalArity.dawn ``LocalArity.odd_alternation
+  proofChain env ``LocalArity.dawn ``LocalArity.tilt_bound
+  proofChain env ``LocalArity.dawn ``LocalArity.diff_bound
+  proofChain env ``LocalArity.dawn ``LocalArity.pulse_X
+  proofChain env ``LocalArity.dawn ``LocalArity.pulse_C
+  proofChain env ``LocalArity.dawn ``LocalArity.drum_pow
+  proofChain env ``LocalArity.dawn ``LocalArity.pulse_law
+  proofChain env ``LocalArity.dawn ``LocalArity.pulse_word
+  proofChain env ``LocalArity.dawn ``LocalArity.drum_step
+  proofChain env ``LocalArity.dawn ``LocalArity.drum_square
+  proofChain env ``LocalArity.dawn ``LocalArity.pulse_action
+  proofChain env ``LocalArity.dawn ``LocalArity.pulse_linear
+  proofChain env ``LocalArity.dawn ``LocalArity.span_two
+  proofChain env ``LocalArity.dawn ``LocalArity.jet
+  proofChain env ``LocalArity.dawn ``LocalArity.square_word
+  proofChain env ``LocalArity.dawn ``LocalArity.read_moments
+  proofChain env ``LocalArity.dawn ``LocalArity.trio_test
+  proofChain env ``LocalArity.dawn ``LocalArity.trio_full
+  proofChain env ``LocalArity.dawn ``LocalArity.total_bound
+  proofChain env ``LocalArity.dawn ``LocalArity.cluster_short
+  proofChain env ``LocalArity.dawn ``LocalArity.cluster_data
+  proofChain env ``LocalArity.dawn ``LocalArity.spots_data
+  proofChain env ``LocalArity.dawn ``LocalArity.spots_ok
+  proofChain env ``LocalArity.dawn ``LocalArity.exact_test
+  proofChain env ``LocalArity.ninth_split ``LocalArity.cluster_data
+  proofChain env ``LocalArity.ninth_split ``LocalArity.trio_full
+  proofChain env ``LocalArity.ninth_split ``LocalArity.pulse_eq
+  proofChain env ``LocalArity.ninth_split ``LocalArity.common_word
+  proofChain env ``LocalArity.ninth_split ``LocalArity.odd_alternation
+  proofChain env ``LocalArity.ninth_split ``LocalArity.read_moments
+  proofChain env ``LocalArity.ninth_split ``LocalArity.jet
+  proofChain env ``LocalArity.ninth_split ``LocalArity.both_test
+  proofChain env ``LocalArity.no_early ``LocalArity.trio_full
+  proofChain env ``LocalArity.no_early ``LocalArity.total_bound
+  proofChain env ``LocalArity.no_early ``LocalArity.read_moments
+  proofChain env ``LocalArity.no_early ``LocalArity.legal_trio
+  proofChain env ``LocalArity.no_early ``LocalArity.common_word
+  proofChain env ``LocalArity.no_early ``LocalArity.both_test

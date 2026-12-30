@@ -1,0 +1,74 @@
+import RiverMid
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FieldShape."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FieldShape.global_period ``FieldShape.test_source
+  proofChain env ``FieldShape.global_period ``FieldShape.reverse_weight
+  proofChain env ``FieldShape.global_period ``FieldShape.test_target
+  proofChain env ``FieldShape.global_period ``FieldShape.moved_skew
+  proofChain env ``FieldShape.global_period ``FieldShape.cross_left
+  proofChain env ``FieldShape.global_period ``FieldShape.cross_right
+  proofChain env ``FieldShape.global_period ``FieldShape.self_left
+  proofChain env ``FieldShape.global_period ``FieldShape.self_right
+  proofChain env ``FieldShape.global_period ``FieldShape.pair_trace
+  proofChain env ``FieldShape.global_period ``FieldShape.square_zero
+  proofChain env ``FieldShape.global_period ``FieldShape.invariant_split
+  proofChain env ``FieldShape.global_period ``FieldShape.rim_comm
+  proofChain env ``FieldShape.global_period ``FieldShape.rim_sym
+  proofChain env ``FieldShape.global_period ``FieldShape.skew_neg
+  proofChain env ``FieldShape.global_period ``FieldShape.fixed_left
+  proofChain env ``FieldShape.global_period ``FieldShape.skew_left
+  proofChain env ``FieldShape.global_period ``FieldShape.skew_right
+  proofChain env ``FieldShape.global_period ``FieldShape.split_zero
+  proofChain env ``FieldShape.global_period ``FieldShape.skew_swap
+  proofChain env ``FieldShape.global_period ``FieldShape.odd_ann
+  proofChain env ``FieldShape.global_period ``FieldShape.resolve_step
+  proofChain env ``FieldShape.global_period ``FieldShape.detect_spin
+  proofChain env ``FieldShape.global_period ``FieldShape.converse_spin
+  proofChain env ``FieldShape.global_period ``FieldShape.reversed_powers
+  proofChain env ``FieldShape.global_period ``FieldShape.right_power
+  proofChain env ``FieldShape.global_period ``FieldShape.silent
+  proofChain env ``FieldShape.global_period ``FieldShape.exact_circle
+  proofChain env ``FieldShape.global_period ``FieldShape.push_all
+  proofChain env ``FieldShape.global_period ``FieldShape.concert_iff
+  proofChain env ``FieldShape.concert_iff ``FieldShape.test_source
+  proofChain env ``FieldShape.concert_iff ``FieldShape.test_target
+  proofChain env ``FieldShape.concert_iff ``FieldShape.push_all
+  proofChain env ``FieldShape.concert_iff ``FieldShape.detect_spin
+  proofChain env ``FieldShape.concert_iff ``FieldShape.resolve_step
+  proofChain env ``FieldShape.concert_iff ``FieldShape.odd_ann
+  proofChain env ``FieldShape.concert_iff ``FieldShape.skew_swap
+  proofChain env ``FieldShape.concert_iff ``FieldShape.invariant_split
+  proofChain env ``FieldShape.window ``FieldShape.positive
+  proofChain env ``FieldShape.window ``FieldShape.no_eight
+  proofChain env ``FieldShape.window ``FieldShape.no_same
+  proofChain env ``FieldShape.window ``FieldShape.no_opposite
+  proofChain env ``FieldShape.window ``FieldShape.reverse_patch
+  proofChain env ``FieldShape.window ``FieldShape.signed_lower
+  proofChain env ``FieldShape.window ``FieldShape.flip_test
+  proofChain env ``FieldShape.window ``FieldShape.before_test

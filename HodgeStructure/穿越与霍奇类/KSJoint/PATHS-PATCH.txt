@@ -1,0 +1,175 @@
+import KSFullPatchComplete
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(info.isTheorem || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSPatch.splitGlue ``KSLocal.Chart.forwards
+  proofChain env ``KSPatch.splitGlue ``KSPatch.tupleVec
+  proofChain env ``KSPatch.splitGlue ``KSPatch.vecTuple
+  proofChain env ``KSPatch.glueSplit ``KSLocal.Chart.backwards
+  proofChain env ``KSPatch.glueSplit ``KSPatch.tupleVec
+  proofChain env ``KSPatch.glueSplit ``KSPatch.vecTuple
+  proofChain env ``KSPatch.companion ``KSOuter.rowsMultiply
+  proofChain env ``KSPatch.companion ``KSOuter.squareForward
+  proofChain env ``KSPatch.companion ``KSOuter.timesRows
+  proofChain env ``KSPatch.left ``KSPatch.companion
+  proofChain env ``KSPatch.left ``KSSeed.lambdaLeft
+  proofChain env ``KSPatch.right ``KSPatch.companion
+  proofChain env ``KSPatch.right ``KSSeed.lambdaRight
+  proofChain env ``KSPatch.codeBack ``KSPatch.splitGlue
+  proofChain env ``KSPatch.codeBack ``KSPatch.right
+  proofChain env ``KSPatch.codeBack ``KSPatch.unpackPackage
+  proofChain env ``KSPatch.backCode ``KSPatch.glueSplit
+  proofChain env ``KSPatch.backCode ``KSPatch.left
+  proofChain env ``KSPatch.backCode ``KSPatch.packageUnpack
+  proofChain env ``KSPatch.codeAnalytic ``KSPatch.complexUnpack
+  proofChain env ``KSPatch.codeAnalytic ``KSPatch.complexSplit
+  proofChain env ``KSPatch.codeAnalytic ``KSPatch.complexTransform
+  proofChain env ``KSPatch.reverseAnalytic ``KSPatch.complexArrange
+  proofChain env ``KSPatch.reverseAnalytic ``KSPatch.complexGlue
+  proofChain env ``KSPatch.reverseAnalytic ``KSPatch.complexInverse
+  proofChain env ``KSPatch.roundDomain ``KSPatch.onDomain
+  proofChain env ``KSPatch.roundDomain ``KSPatch.backCode
+  proofChain env ``KSPatch.roundDomain ``KSOuter.Atlas.returns
+  proofChain env ``KSPatch.roundChart ``KSPatch.backZero
+  proofChain env ``KSPatch.roundChart ``KSPatch.centreProj
+  proofChain env ``KSPatch.roundChart ``KSOuter.Atlas.affine
+  proofChain env ``KSPatch.roundChart ``KSPatch.codeBack
+  proofChain env ``KSPatch.chart ``KSPatch.localAnalytic
+  proofChain env ``KSPatch.chart ``KSPatch.sectionAnalytic
+  proofChain env ``KSPatch.chart ``KSPatch.roundDomain
+  proofChain env ``KSPatch.chart ``KSPatch.roundChart
+  proofChain env ``KSPatch.criterion ``KSPatch.constrained
+  proofChain env ``KSPatch.criterion ``KSPatch.quotientNormal
+  proofChain env ``KSPatch.criterion ``KSPatch.transformed
+  proofChain env ``KSPatch.criterion ``KSPatch.liftNormal
+  proofChain env ``KSPatch.criterion ``KSPatch.last
+  proofChain env ``KSPatch.displace ``KSPatch.descends
+  proofChain env ``KSPatch.displace ``KSPatch.natural
+  proofChain env ``KSPatch.displace ``KSPatch.additive
+  proofChain env ``KSPatch.displace ``KSPatch.plus
+  proofChain env ``KSPatch.displace ``KSPatch.splitGlue
+  proofChain env ``KSPatch.displace ``KSSeed.linearLambda
+  proofChain env ``KSPatch.firstCut ``KSPatch.displace
+  proofChain env ``KSPatch.firstCut ``KSPatch.first
+  proofChain env ``KSPatch.secondCut ``KSPatch.displace
+  proofChain env ``KSPatch.secondCut ``KSPatch.second
+  proofChain env ``KSPatch.normalForm ``KSPatch.firstCut
+  proofChain env ``KSPatch.normalForm ``KSPatch.secondCut
+  proofChain env ``KSPatch.normalForm ``KSPatch.nearZero
+  proofChain env ``KSPatch.normalForm ``KSOuter.Atlas.fixedNearby
+  proofChain env ``KSPatch.normalForm ``KSPatch.criterion
+  proofChain env ``KSPatch.atom ``KSGerm.ker
+  proofChain env ``KSPatch.atom ``KSGerm.quotient
+  proofChain env ``KSPatch.atom ``KSGerm.divide
+  proofChain env ``KSPatch.atom ``KSGerm.limit
+  proofChain env ``KSPatch.atom ``KSPatch.zeroCoords
+  proofChain env ``KSPatch.firstIdeal ``KSPatch.normalForm
+  proofChain env ``KSPatch.firstIdeal ``KSPatch.atom
+  proofChain env ``KSPatch.secondIdeal ``KSPatch.normalForm
+  proofChain env ``KSPatch.secondIdeal ``KSPatch.atom
+  proofChain env ``KSPatch.bothIdeal ``KSGerm.localNormal
+  proofChain env ``KSPatch.bothIdeal ``KSGerm.support
+  proofChain env ``KSPatch.bothIdeal ``KSGerm.allIdeal
+  proofChain env ``KSPatch.bothIdeal ``KSPatch.normalForm
+  proofChain env ``KSPatch.bothIdeal ``KSGerm.localCoordinates
+  proofChain env ``KSPatch.tangent ``KSPatch.sampled
+  proofChain env ``KSPatch.tangent ``KSPatch.displace
+  proofChain env ``KSPatch.tangent ``KSPatch.glueSplit
+  proofChain env ``KSPatch.tangent ``KSGerm.localCoordinates
+  proofChain env ``KSPatch.given ``KSPatch.keyExt
+  proofChain env ``KSPatch.given ``KSPatch.physicalValue
+  proofChain env ``KSPatch.given ``KSPatch.tangent
+  proofChain env ``KSPatch.interpolated ``KSPatch.direct
+  proofChain env ``KSPatch.interpolated ``KSPatch.alternate
+  proofChain env ``KSPatch.interpolated ``KSPatch.retained
+  proofChain env ``KSPatch.interpolated ``KSPatch.evaluate
+  proofChain env ``KSPatch.interpolated ``KSPatch.physicalValue
+  proofChain env ``KSPatch.underChange ``KSCov.actualGerm
+  proofChain env ``KSPatch.underChange ``KSCov.pointCoords
+  proofChain env ``KSPatch.underChange ``KSHol.realized
+  proofChain env ``KSPatch.valid ``KSPatch.pairHolds
+  proofChain env ``KSPatch.valid ``KSPatch.startHolds
+  proofChain env ``KSPatch.valid ``KSPatch.endHolds
+  proofChain env ``KSPatch.valid ``KSPatch.given
+  proofChain env ``KSPatch.valid ``KSCov.outputs
+  proofChain env ``KSPatch.valid ``KSCov.enters
+  proofChain env ``KSPatch.valid ``KSCov.leaves
+  proofChain env ``KSPatch.valid ``KSCov.starts
+  proofChain env ``KSPatch.valid ``KSCov.ends
+  proofChain env ``KSPatch.valid ``KSCov.raw
+  proofChain env ``KSPatch.exitArrows ``KSPatch.physicalMeeting
+  proofChain env ``KSPatch.exitArrows ``KSGerm.startPair
+  proofChain env ``KSPatch.exitArrows ``KSLocal.Reflection.legsBefore
+  proofChain env ``KSPatch.arrivalArrows ``KSPatch.physicalMeeting
+  proofChain env ``KSPatch.arrivalArrows ``KSGerm.endPair
+  proofChain env ``KSPatch.arrivalArrows ``KSLocal.Reflection.legsAfter
+  proofChain env ``KSPatch.everywhere ``KSPatch.valid
+  proofChain env ``KSPatch.everywhere ``KSPatch.crossing
+  proofChain env ``KSPatch.everywhere ``KSPatch.criterion
+  proofChain env ``KSPatch.atOrigin ``KSPatch.everywhere
+  proofChain env ``KSPatch.atOrigin ``KSPatch.zeroOnSheets
+  proofChain env ``KSPatch.all ``KSPatch.chart
+  proofChain env ``KSPatch.all ``KSPatch.codeAnalytic
+  proofChain env ``KSPatch.all ``KSPatch.reverseAnalytic
+  proofChain env ``KSPatch.all ``KSPatch.backCode
+  proofChain env ``KSPatch.all ``KSPatch.codeBack
+  proofChain env ``KSPatch.all ``KSPatch.firstIdeal
+  proofChain env ``KSPatch.all ``KSPatch.secondIdeal
+  proofChain env ``KSPatch.all ``KSPatch.bothIdeal
+  proofChain env ``KSPatch.all ``KSPatch.normalForm
+  proofChain env ``KSPatch.all ``KSPatch.displace
+  proofChain env ``KSPatch.all ``KSPatch.criterion
+  proofChain env ``KSPatch.all ``KSPatch.interpolated
+  proofChain env ``KSPatch.all ``KSPatch.physicalValue
+  proofChain env ``KSPatch.all ``KSPatch.evaluate
+  proofChain env ``KSPatch.all ``KSPatch.given
+  proofChain env ``KSPatch.all ``KSPatch.sampled
+  proofChain env ``KSPatch.all ``KSPatch.everywhere
+  proofChain env ``KSPatch.all ``KSPatch.valid
+  proofChain env ``KSPatch.all ``KSPatch.underChange
+  proofChain env ``KSPatch.all ``KSPatch.exitArrows
+  proofChain env ``KSPatch.all ``KSPatch.arrivalArrows
+  proofChain env ``KSPatch.all ``KSGerm.divide
+  proofChain env ``KSPatch.all ``KSGerm.exactAt
+  proofChain env ``KSPatch.all ``KSGerm.extend
+  proofChain env ``KSPatch.all ``KSGerm.localCoordinates
+  proofChain env ``KSPatch.all ``KSGerm.allIdeal
+  proofChain env ``KSPatch.all ``KSGerm.startPair
+  proofChain env ``KSPatch.all ``KSGerm.endPair
+  proofChain env ``KSPatch.all ``KSCov.actualGerm
+  proofChain env ``KSPatch.all ``KSCov.outputs
+  proofChain env ``KSPatch.all ``KSCov.classOf
+  proofChain env ``KSPatch.all ``KSCov.enters
+  proofChain env ``KSPatch.all ``KSCov.leaves
+  proofChain env ``KSPatch.all ``KSHol.near
+  proofChain env ``KSPatch.all ``KSLocal.Chart.forwards
+  proofChain env ``KSPatch.all ``KSLocal.Chart.backwards
+  proofChain env ``KSPatch.all ``KSOuter.squareForward
+  proofChain env ``KSPatch.all ``KSOuter.Atlas.affine
+  proofChain env ``KSPatch.all ``KSSeed.lambdaLeft
+  proofChain env ``KSPatch.all ``KSSeed.lambdaRight
