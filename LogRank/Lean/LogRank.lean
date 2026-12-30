@@ -142,3 +142,6 @@ public import LogRank.GlideAlternative
 public import LogRank.OracleAlternative
 public import LogRank.PledgeAlternative
 public import LogRank.PrecisionLeading
+public import LogRank.QuadraticScaleLeading
+public import LogRank.ThinRunLeading
+public import LogRank.ArcRunLeading

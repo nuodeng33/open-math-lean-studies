@@ -36,6 +36,49 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### A separate quadratic correction at each projection
+
+[ArcRun.leading](Lean/LogRank/ArcRunLeading.lean) and its coefficient comparison give, for every sufficiently large $r$ and all finite Boolean tables of ordinary real 0/1 rank at most $r$,
+$$
+ \ln(D+1)\le \frac{24376}{\sqrt{42892000}}\sqrt{J\ln J},
+ \qquad J=2+\ln(r+1),\qquad \frac{24376}{\sqrt{42892000}}<3.722.
+$$
+The order is still $\exp(O(\sqrt{J\ln J}))$ for communication. The proof does not establish the polylogarithmic conjecture or claim an optimal coefficient.
+
+* The [inverse](Lean/LogRank/ArcInverse.lean) works with short word length $d=2k$, slot scale $L\ge4$ satisfying $L^2\ge2^{256}d$, and input damping $dL$. The previous proof took $L=d$. For large $d$, the new damping is of order $d^{3/2}$. [Recovery](Lean/LogRank/ArcRecovery.lean) supplies this inverse to the [two-cutoff construction](Lean/LogRank/ArcCap.lean) and retains the exact target on all input rows.
+* Let $D_0$ be the positive diagonal word weight, $E$ its two-slot shuffle, and $M$ the weighted concatenation. At the [sharp spectral cutoff](Lean/LogRank/ArcBandFilter.lean) $G$, use $B_G=GM(G\otimes G)$ and the [modified slot](Lean/LogRank/ArcBase.lean) $K_G=D_0-\tfrac12 E B_G^\top$. [The change of coordinates](Lean/LogRank/ArcReadCompare.lean) is controlled in both directions. A [shared position](Lean/LogRank/ArcGateIdentity.lean) with two uncorrected first-order inputs now has zero coefficient when both are inside the cutoff.
+* The corrections at nested cutoffs need not agree. [Taylor expansion](Lean/LogRank/ArcTaylorLift.lean) at the larger cutoff costs two extra marks per order. Their multiplier factors through $P\otimes P-G\otimes G$ for $G\le P$. At least one mark therefore lies in $P-G$, where the [fourth-moment estimate](Lean/LogRank/ArcMark.lean) allows a factor $\sqrt{d/m}$ in a test of $m$ marked positions. [Transport](Lean/LogRank/ArcTransport.lean) sums these terms at a fixed cost per original mark. [Joint tests](Lean/LogRank/ArcCouple.lean), [increments](Lean/LogRank/ArcRange.lean) and the [peak estimate](Lean/LogRank/ArcPeak.lean) then control the original square.
+* In [one step](Lean/LogRank/ArcRunFit.lean) the scale after the observation is $c^{501}$ with $c^{1000p}=B$. The [squared radius](Lean/LogRank/ArcRunEnergy.lean) is bounded by $B^{390}(c^{3009})^t$. The [schedule](Lean/LogRank/ArcRunSchedule.lean) spends $\lfloor 2563p/120\rfloor$ stages at each precision from 6 to 252, then fills out $7955p$ stages at 253, followed by 3760 stages at precision one. The [protocol](Lean/LogRank/ArcRunDiscrete.lean) covers $r+1\le B^{21448850p}$ with cost at most $B^{24376}$. The audit traces the new proof through the actual recovery, rectangle and protocol and excludes the preceding inverse and final bounds.
+
+
+### Separating word length and total letter weight
+
+[ThinRun.leading](Lean/LogRank/ThinRunLeading.lean) gives, for all sufficiently large ordinary real rank bounds $r$ and all finite Boolean tables of bit rank at most $r$,
+$$
+  \ln(D+1)\le \frac{32760}{\sqrt{58360000}}\sqrt{J\ln J},
+  \qquad J=2+\ln(r+1),\qquad \frac{32760}{\sqrt{58360000}}<4.289 .
+$$
+The estimate has the same asymptotic order as the preceding bound. Neither a proof of the conjecture nor a claim of optimality is intended.
+
+* [Recovery with two cutoffs](Lean/LogRank/TraceCapRecovery.lean) retains length at most $2k$ and total letter weight at most $W$ in the short moment. The compressed projection only needs the [columns inside the weight threshold](Lean/LogRank/TraceCapColumns.lean). The [residual identity](Lean/LogRank/TraceCapResidual.lean) charges the union of the omitted tails once. Under the stated per-letter scaling, the output coefficients have weight at most $2W$ and recover the same values at **every** original point.
+* Starting a stage with weight bound $G$, [use](Lean/LogRank/WeightTollScale.lean) $W=32768G$ and an extra multiplier $B^{w/(4G)}$ on a letter of weight $w$. In a word of weight greater than $W$ their product exceeds $B^{8192}$. The [weighted row energy](Lean/LogRank/WeightTollShift.lean) charges $B^{w/G}$ in amplitude. The charge at $65536G$ together with the multiplier fits inside the charge at $2G$. [During selection](Lean/LogRank/WeightTollPass.lean), fresh letters cost a factor at most $B$ in amplitude and the existing coordinates keep their previous weights.
+* In [one step](Lean/LogRank/ThinRunStep.lean) the permitted total weight grows by a fixed factor of 65536, independent of $k$. For up to $7989p$ steps [the active alphabet](Lean/LogRank/ThinRunLetters.lean) has log base two at most $B^6$. The [schedule](Lean/LogRank/ThinRunSchedule.lean) uses $16p$ stages at each precision from 10 through 339, $2708p$ at 340 and 3760 at 1. [The protocol](Lean/LogRank/ThinRunDiscrete.lean) costs at most $B^{32760}$ for $r+1\le B^{29185712p}$ under the scale hypotheses. [Rounding](Lean/LogRank/ThinRunRound.lean) uses 29180000 in place of 29185712.
+
+
+### Quadratic damping in the recovery step
+
+[QuadraticScale.leading](Lean/LogRank/QuadraticScaleLeading.lean) proves that for every sufficiently large $r$ and every finite Boolean table with ordinary real 0/1 rank at most $r$,
+$$
+    \ln(D+1) \le \frac{41799}{\sqrt{68660000}} \sqrt{J\ln J},
+    \qquad J=2+\ln(r+1),\qquad \frac{41799}{\sqrt{68660000}}<5.045 .
+$$
+This improves the coefficient in the preceding estimate on this branch. The growth order is unchanged. The proof does not give a polylogarithmic bound or claim priority.
+
+* Give a word of length $i$ the diagonal weight $w_i=(i+1)^2/4^i$. The [weighted merge](Lean/LogRank/SobolevMerge.lean) has squared operator norm at most eight at **every** cutoff. For each split into lengths $i,j$ its nonzero entry is $w_{i+j}/(w_i w_j)$, at most one and at most $2((i+1)^{-2}+(j+1)^{-2})$. Prefix and suffix lengths [each index the splits injectively](Lean/LogRank/SobolevSplits.lean).
+* [Filter the conjugated moment matrix](Lean/LogRank/SobolevKernel.lean) and return each probe to the original word coordinates. [Shared slots](Lean/LogRank/SobolevTerm.lean) then cost a constant per slot in the change estimate. The inverse weight $4^d$ occurs in the global measurement scale. At short length $d=2k$, [the inverse](Lean/LogRank/SobolevInverse.lean) uses input damping $d^2$ and a factor $d$ per occupied slot. The [interpolation](Lean/LogRank/SobolevInterpolation.lean) uses $16^{255}\le 252^{128}$. [Graded recovery](Lean/LogRank/LinearRecovery.lean) preserves every required evaluation.
+* At precision $a$ the [integer price](Lean/LogRank/QuadraticScaleFitBudget.lean) drops by $\max(4,8a-18)$. The [schedule](Lean/LogRank/QuadraticScaleSchedule.lean) takes $16p$ stages at each level from 89 to 433, $1662p$ stages at 434 and 3760 stages at 1. The [discrete theorem](Lean/LogRank/QuadraticScaleDiscrete.lean) bounds $D$ by $B^{41799}$ under its scale hypotheses and $r+1\le B^{34333896p}$. The [rounding step](Lean/LogRank/QuadraticScaleRound.lean) replaces 34333896 by 34330000 before passing to arbitrary large ranks.
+
+
 ### Raising the required fraction of matches
 
 [Precision.leading and Precision.coefficient](Lean/LogRank/PrecisionLeading.lean) prove for every sufficiently large rank bound $r$ and every finite Boolean table of ordinary real 0/1 rank at most $r$ that
