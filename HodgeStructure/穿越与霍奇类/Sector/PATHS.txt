@@ -1,0 +1,83 @@
+import SectorBridge
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Sector.","Profiles.","StructureCompetition."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Sector.joint ``Sector.exactCost
+  proofChain env ``Sector.joint ``Sector.screen
+  proofChain env ``Sector.joint ``Sector.resources
+  proofChain env ``Sector.joint ``Sector.cap
+  proofChain env ``Sector.joint ``Sector.all_sum
+  proofChain env ``Sector.joint ``Sector.agenda
+  proofChain env ``Sector.joint ``Sector.inject
+  proofChain env ``Sector.joint ``Sector.miss
+  proofChain env ``Sector.joint ``Sector.excludes
+  proofChain env ``Sector.joint ``Sector.forced
+  proofChain env ``Sector.joint ``Sector.unique
+  proofChain env ``Sector.joint ``Sector.unit_mem
+  proofChain env ``Sector.joint ``Sector.tables
+  proofChain env ``Sector.joint ``Sector.tab8_0
+  proofChain env ``Sector.joint ``Sector.tab8_1
+  proofChain env ``Sector.joint ``Sector.tab8_2
+  proofChain env ``Sector.joint ``Sector.tab8_3
+  proofChain env ``Sector.joint ``Sector.tab8_4
+  proofChain env ``Sector.joint ``Sector.tab8_5
+  proofChain env ``Sector.joint ``Sector.tab8_6
+  proofChain env ``Sector.joint ``Sector.tab8_7
+  proofChain env ``Sector.joint ``Sector.tab9_0
+  proofChain env ``Sector.joint ``Sector.tab9_1
+  proofChain env ``Sector.joint ``Sector.tab9_2
+  proofChain env ``Sector.joint ``Sector.tab9_3
+  proofChain env ``Sector.joint ``Sector.tab9_4
+  proofChain env ``Sector.joint ``Sector.tab9_5
+  proofChain env ``Sector.joint ``Sector.tab9_6
+  proofChain env ``Sector.joint ``Sector.tab9_7
+  proofChain env ``Sector.joint ``Sector.tab9_8
+  proofChain env ``Sector.joint ``Profiles.intrinsic
+  proofChain env ``Sector.joint ``Profiles.binary
+  proofChain env ``Sector.joint ``Profiles.simultaneous
+  proofChain env ``Sector.joint ``Profiles.denied
+  proofChain env ``Sector.joint ``Profiles.hit
+  proofChain env ``Sector.joint ``Profiles.cell_miss
+  proofChain env ``Sector.joint ``Profiles.cell_hit
+  proofChain env ``Sector.joint ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``Sector.joint ``StructureCompetition.W_M_le_W_R_comp
+  proofChain env ``Sector.joint ``StructureCompetition.subset_stableCore_of_isOpenMap
+  proofChain env ``Sector.joint ``StructureCompetition.universal_attains
+  proofChain env ``Sector.joint ``StructureCompetition.W_M_le_W_M_comp
+  proofChain env ``Sector.agenda ``Sector.inject
+  proofChain env ``Sector.agenda ``Sector.excludes
+  proofChain env ``Sector.agenda ``Sector.forced
+  proofChain env ``Sector.agenda ``Sector.unique
+  proofChain env ``Sector.agenda ``Sector.tables
+  proofChain env ``Sector.resources ``Sector.agenda
+  proofChain env ``Sector.resources ``Sector.cap
+  proofChain env ``Sector.resources ``Sector.all_sum
+  proofChain env ``Sector.miss ``Sector.excludes
+  proofChain env ``Sector.miss ``Sector.forced
+  proofChain env ``Sector.miss ``Sector.unique
+  proofChain env ``Sector.miss ``Sector.tables
