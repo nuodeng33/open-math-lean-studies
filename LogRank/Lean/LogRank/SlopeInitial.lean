@@ -1,0 +1,59 @@
+module
+
+public import LogRank.SlopeIteration
+
+/-! Start the varying precision plan on the entire clipped table. -/
+
+@[expose] public section
+set_option autoImplicit false
+noncomputable section
+namespace LogRank.Slope
+
+open Finset Real
+open scoped Classical
+open Matrix LogRankConjecture Jet Moment Rounds Compression Grade Blend Refine
+variable {X Y Z V I : Type} {a b d j k m n p q r s t u v B C G K : ℕ} {f : X → Y → Bool} {c : ℝ}
+set_option exponentiation.threshold 66000
+
+theorem initial (h : Settings p s B k c) (hr : r+1 ≤ B^(34627200*p)) :
+    2*√((r:ℝ)+1) ≤ (B:ℝ)^(15050+17313600*p) := by
+  have hp := h.toParameters.lo
+  have hb : (2:ℝ)^2 ≤ B := by exact_mod_cast (show 4 ≤ B by have := h.toParameters.small;omega)
+  apply le_of_pow_le_pow_left₀ (by decide : 2 ≠ 0) (by positivity)
+  rw [mul_pow,sq_sqrt (by positivity),← pow_mul]
+  have hx : (r:ℝ)+1 ≤ (B:ℝ)^(34627200*p) := by exact_mod_cast hr
+  have ht := mul_le_mul hb hx (by positivity) (by positivity)
+  rw [← pow_succ'] at ht
+  exact ht.trans (pow_le_pow_right₀ (b_one hp) (by omega))
+
+variable [Fintype X] [Fintype Y] [Nonempty Y]
+
+theorem start (h : Settings p s B k c) (hf : (commMatrix f).rank ≤ r)
+    (hr : r+1 ≤ B^(34627200*p)) (hp : Price (Paths.signed f) (2*√((r:ℝ)+1))) :
+    ∃ (d : ℕ) (z : X → Fin d → ℝ),
+      Ready f z (fun _ => 1) (fun _ => univ) B c 0 (15050+17313600*p) k k := by
+  obtain ⟨d,l,w,hd,hl,hw,ht⟩ := hp.short
+  have hb := h.toParameters.lo
+  have hk := h.order
+  have hs := (Paths.signed_rank f).trans ((Nat.add_le_add_right hf 1).trans hr)
+  have hc : 34627200*p+1 ≤ charge B 0 := by
+    rw [charge,pow_zero,mul_one]
+    exact le_trans (by have := h.cap;omega) (Nat.le_self_pow (by decide : 3 ≠ 0) B)
+  refine ⟨d,l,hk,fun _ => ⟨le_rfl,hk⟩,?_,fun _ => univ_nonempty,?_,?_⟩
+  · have hW := width_start (k := charge B 0 - 1) l hb
+      (by rw [Fintype.card_fin,hd];exact hs.trans (Nat.pow_le_pow_right (by omega) (by omega)))
+    rw [Nat.sub_add_cancel (by omega)] at hW
+    exact hW
+  · intro x
+    rw [energy,pow_zero,mul_one]
+    exact (hl x).trans (one_le_pow₀ (b_one hb))
+  intro x y _
+  apply fits_start
+  apply Represents.extend (k := 1) hk
+  refine ⟨place (letter (Fin d)) (w y),place_out _ _ (no_letter (Fin d)),?_,?_⟩
+  · rw [en_place]
+    exact (hw y).trans (pow_le_pow_left₀ (by positivity) (initial h hr) _)
+  intro i
+  rw [read_letters,sub_dotProduct,ht,ht]
+
+end LogRank.Slope

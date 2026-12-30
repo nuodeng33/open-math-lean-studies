@@ -120,3 +120,4 @@ public import LogRank.AsymFree
 public import LogRank.AsymUniform
 public import LogRank.RefineLeading
 public import LogRank.RolloverLeading
+public import LogRank.SlopeLeading

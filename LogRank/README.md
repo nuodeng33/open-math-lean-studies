@@ -36,6 +36,20 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Varying the precision in the unrestricted rank bound
+
+For every sufficiently large $r$, **all** finite Boolean tables of ordinary real 0/1 rank at most $r$ satisfy
+$$
+   \ln(D+1)\le\frac{63000}{\sqrt{69254400}}\sqrt{J\ln J},
+   \qquad J=2+\ln(r+1).
+$$
+Here $D$ is minimum worst-case binary protocol depth. [Slope.leading and Slope.coefficient](Lean/LogRank/SlopeLeading.lean) give the bound and the comparison $63000/\sqrt{69254400}<7.571$. The coefficient improves on the earlier estimates **in this project**. The threshold is extremely large. The order remains the subpolynomial order of [Luo's approach](https://hexagonmath.org/pdf/2612.02635v1), and the polylogarithmic conjecture remains unresolved.
+
+1. [Mark two copies](Lean/LogRank/DoubleMark.lean) of the same derivative positions in the energy estimate. This retains a squared falling factorial. [Geometric weights](Lean/LogRank/DoubleMarkStrong.lean) up to 128 per stage and [interpolation](Lean/LogRank/DoubleMarkStrongPrice.lean) give a stronger inverse estimate. With the original measurement tolerance $\varepsilon=\delta^4$, [the exact graded recovery](Lean/LogRank/DoubleStrongRecovery.lean) bounds the **square of the squared coefficient norm** by $2^{256k}(d+1)\delta^7$. It also changes the row scale by $(2k)^2$. [Slope.energy](Lean/LogRank/SlopeEnergy.lean) charges that change on each use.
+2. Let $B=s^p$, $s\ge\max(2^{96},5000p)$. The [settings](Lean/LogRank/SlopeParams.lean) are available for every sufficiently large $p$, with $k=8000000p$ and $c^{1000}=s$. In stage $t$ the sampling base is $B^a$. The [refit](Lean/LogRank/SlopeFit.lean) with $\delta=B^{-(4a-1)}$ reduces the price exponent by $7a-3$. The [plan](Lean/LogRank/SlopeSchedule.lean) respects $96ap\le6720p+6t$ so that the probes fit within the growing radius. Use $16p$ stages each at $a=70,\ldots,469$, then $1600p$ at 470, then 3760 at 1. The total decrease is $17313600p+15040$. [The iteration](Lean/LogRank/SlopeIteration.lean) ends at exponent 10 without a common-column assumption.
+3. If $r+1\le B^{34627200p}$, the [initial allowance](Lean/LogRank/SlopeInitial.lean) is sufficient. [Common rectangle extraction](Lean/LogRank/SlopeCut.lean) followed by [the actual protocol](Lean/LogRank/SlopeDiscrete.lean) gives $D\le B^{63000}$. This is the integer input to [Rollover.convert](Lean/LogRank/RolloverLeading.lean). The audit checks that the proof uses the new graded inverse, the full sampling and extraction chain and the two-sender protocol. It excludes the weaker recovery and earlier final bounds as dependencies.
+
+
 ### Extracting one common rectangle from row-dependent marks
 
 Let $r$ bound ordinary real 0/1 rank, $D$ denote deterministic binary communication depth and put $J=2+\ln(r+1)$, $U=1+\ln(J/(1+\ln J))$. The following estimates include all finite Boolean tables, with no promises on neighborhoods or strategies.
