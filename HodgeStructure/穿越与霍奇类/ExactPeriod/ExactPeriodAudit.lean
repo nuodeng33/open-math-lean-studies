@@ -1,0 +1,37 @@
+import PeriodModel
+
+#print axioms Period.power_value
+#print axioms Period.value_le
+#print axioms Period.factor
+#print axioms Period.product_value
+#print axioms Period.profile
+#print axioms Period.low
+#print axioms Period.divisibility
+#print axioms Period.slope
+#print axioms Period.first_read
+#print axioms Period.denominator
+#print axioms Period.any_marks
+#print axioms Period.enough
+#print axioms Period.make_row
+#print axioms Period.power_bound
+#print axioms Period.added_bound
+#print axioms Period.sharp
+#print axioms Period.linear
+#print axioms Period.refine_once
+#print axioms Period.flexible
+#print axioms Period.unit_pair
+#print axioms Period.pair_from
+#print axioms Period.lower
+#print axioms Period.upper
+#print axioms Period.seed
+#print axioms Period.attains
+#print axioms Period.test_power
+#print axioms Period.all_readings
+#print axioms Period.classify
+#print axioms Period.point
+#print axioms Period.minimum
+#print axioms Period.primary
+#print axioms Period.same_row
+#print axioms Period.five_split
+#print axioms Period.five_cost
+#print axioms Period.five_min

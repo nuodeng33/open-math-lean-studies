@@ -1,0 +1,82 @@
+import KSFinalAnySourceCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.AnySource.Tests.quiet_iff ``KSFinal.AnySource.Tests.large_zero
+  proofChain env ``KSFinal.AnySource.Tests.quiet_iff ``KSFinal.AnySource.Tests.small_step
+  proofChain env ``KSFinal.AnySource.Tests.coroot_values ``KSFinal.AnySource.Tests.small_step
+  proofChain env ``KSFinal.AnySource.Tests.coroot_values ``KSFinal.UniversalSource.decomposition
+  proofChain env ``KSFinal.AnySource.letter_iff ``KSFinal.AnySource.Tests.quiet_iff
+  proofChain env ``KSFinal.AnySource.pairs ``KSFinal.UniversalSource.complete_paired
+  proofChain env ``KSFinal.AnySource.letters_finite ``KSFinal.UniversalSource.full_finite
+  proofChain env ``KSFinal.AnySource.no_multiple ``KSFinal.AnySource.remains
+  proofChain env ``KSFinal.AnySource.admitted ``KSFinal.AnySource.letter_iff
+  proofChain env ``KSFinal.AnySource.read ``KSFinal.AnySource.letter_iff
+  proofChain env ``KSFinal.AnySource.read ``KSFinal.AnySource.Tests.large_zero
+  proofChain env ``KSFinal.AnySource.realizes ``KSFinal.AnySource.admitted
+  proofChain env ``KSFinal.AnySource.realizes ``KSFinal.AnySource.read
+  proofChain env ``KSFinal.AnySource.Tests.pair_eq ``KSFinal.AnySource.Tests.modpos
+  proofChain env ``KSFinal.AnySource.Tests.all_exact ``KSFinal.AnySource.Tests.delta_sum
+  proofChain env ``KSFinal.AnySource.Tests.all_exact ``KSFinal.AnySource.letter_iff
+  proofChain env ``KSFinal.AnySource.Tests.integral_add ``KSFinal.AnySource.Tests.pair_eq
+  proofChain env ``KSFinal.AnySource.Tests.integral_add ``KSFinal.AnySource.Tests.delta_sum
+  proofChain env ``KSFinal.AnySource.Tests.one_of_pos ``KSFinal.AnySource.Tests.small_step
+  proofChain env ``KSFinal.AnySource.Tests.one_of_pos ``KSFinal.AnySource.Tests.pair_eq
+  proofChain env ``KSFinal.AnySource.Frame.rotate_letter ``KSFinal.AnySource.Frame.rotate
+  proofChain env ``KSFinal.AnySource.Frame.rotate_letter ``KSFinal.UniversalSource.decomposition
+  proofChain env ``KSFinal.AnySource.Frame.move ``KSFinal.AnySource.Frame.line
+  proofChain env ``KSFinal.AnySource.Frame.move ``KSFinal.AnySource.Tests.pair_eq
+  proofChain env ``KSFinal.AnySource.Frame.move ``KSFinal.AnySource.letter_iff
+  proofChain env ``KSFinal.AnySource.Frame.path ``KSFinal.HodgeWidth.Chamber.word_iff
+  proofChain env ``KSFinal.AnySource.Frame.path ``KSFinal.HodgeWidth.Chamber.end_step
+  proofChain env ``KSFinal.AnySource.Frame.path ``KSFinal.AnySource.realizes
+  proofChain env ``KSFinal.AnySource.Frame.path ``KSFinal.AnySource.letters_finite
+  proofChain env ``KSFinal.AnySource.span_iff ``KSFinal.HodgeWidth.clear_span
+  proofChain env ``KSFinal.AnySource.span_iff ``KSFinal.HodgeWidth.Word.known
+  proofChain env ``KSFinal.AnySource.divides ``KSFinal.AnySource.span_iff
+  proofChain env ``KSFinal.AnySource.divides ``KSFinal.HodgeWidth.Reach.times
+  proofChain env ``KSFinal.AnySource.divides ``KSFinal.HodgeWidth.Reach.neg
+  proofChain env ``KSFinal.AnySource.common_denominator ``KSFinal.AnySource.span_iff
+  proofChain env ``KSFinal.AnySource.common_denominator ``KSFinal.HodgeWidth.Reach.plus
+  proofChain env ``KSFinal.AnySource.feasible ``KSFinal.AnySource.realizes
+  proofChain env ``KSFinal.AnySource.forbidden ``KSFinal.AnySource.no_multiple
+  proofChain env ``KSFinal.AnySource.forbidden ``KSFinal.AnySource.feasible
+  proofChain env ``KSFinal.AnySource.multiples ``KSFinal.AnySource.divides
+  proofChain env ``KSFinal.AnySource.multiples ``KSFinal.AnySource.feasible
+  proofChain env ``KSFinal.AnySource.universal_multiplier ``KSFinal.AnySource.common_denominator
+  proofChain env ``KSFinal.AnySource.universal_multiplier ``KSFinal.AnySource.feasible
+  proofChain env ``KSFinal.AnySource.ray ``KSFinal.AnySource.multiples
+  proofChain env ``KSFinal.AnySource.ray ``KSFinal.HodgeWidth.eventual_linear
+  proofChain env ``KSFinal.AnySource.ray ``KSFinal.HodgeWidth.ray_minimum
+  proofChain env ``KSFinal.AnySource.ray ``KSFinal.HodgeWidth.period_stabilizes
+  proofChain env ``KSFinal.AnySource.ray ``KSFinal.AnySource.realizes
+  proofChain env ``KSFinal.AnySource.ray ``KSFinal.AnySource.span_iff
+  proofChain env ``KSFinal.AnySource.finite_demands ``KSFinal.UniversalSource.test_finite
+  proofChain env ``KSFinal.AnySource.finite_demands ``KSFinal.UniversalSource.test_exact
+  proofChain env ``KSFinal.AnySource.finite_demands ``KSFinal.UniversalSource.atoms_suffice
+  proofChain env ``KSFinal.AnySource.finite_demands ``KSFinal.AnySource.realizes

@@ -1,0 +1,55 @@
+import ExactChain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Transit."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Transit.Exact.from_chain ``Transit.Exact.mixed
+  proofChain env ``Transit.Exact.from_chain ``Transit.Exact.normal
+  proofChain env ``Transit.Exact.from_chain ``Transit.Exact.prime_chart
+  proofChain env ``Transit.Exact.from_chain ``Transit.Exact.safe_add
+  proofChain env ``Transit.Exact.from_chain ``Transit.Exact.glue
+  proofChain env ``Transit.Exact.from_chain ``Transit.Exact.one_chart
+  proofChain env ``Transit.Exact.from_chain ``Transit.Exact.move_frame
+  proofChain env ``Transit.Exact.from_chain ``Transit.Exact.move_to_unit
+  proofChain env ``Transit.Exact.from_chain ``Transit.Exact.companion_pair
+  proofChain env ``Transit.Exact.from_chain ``Transit.Exact.adjust_read
+  proofChain env ``Transit.Exact.from_chain ``Transit.Exact.unit_pair
+  proofChain env ``Transit.Exact.from_chain ``Transit.Exact.exact_aim
+  proofChain env ``Transit.Exact.from_chain ``Transit.Exact.lift_value
+  proofChain env ``Transit.Exact.from_chain ``Transit.Exact.realize_slot
+  proofChain env ``Transit.Exact.from_chain ``Transit.Exact.slot_of_realized
+  proofChain env ``Transit.Exact.from_chain ``Transit.Exact.criterion
+  proofChain env ``Transit.Exact.from_chain ``Transit.pull
+  proofChain env ``Transit.Exact.from_chain ``Transit.back
+  proofChain env ``Transit.Exact.from_chain ``Transit.one_column
+  proofChain env ``Transit.Exact.from_chain ``Transit.simultaneous
+  proofChain env ``Transit.Exact.from_chain ``Transit.plane_of_slot
+  proofChain env ``Transit.Exact.from_chain ``Transit.slot_of_plane
+  proofChain env ``Transit.Exact.from_chain ``Transit.two_congruences
+  proofChain env ``Transit.Exact.from_chain ``Transit.mod_coprime
+  proofChain env ``Transit.Exact.from_chain ``Transit.preserve
+  proofChain env ``Transit.Exact.from_chain ``Transit.pencil

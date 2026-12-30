@@ -1,0 +1,106 @@
+import KSFullTranslateCompose
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let tag := name.toString
+    if !(["KSKoszul.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSTranslate.","KSEquiv.","KSTransition.","KSNetwork.","KSProjection.","KSInvariant.","KSDown.","KSPatching.","KSDetection.","KSRegular.","KSBands.","KSLifts.","KSLocals.","KSLaws.","KSSections.","KSFibre.","KSSheaf.","KSCovering.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => tag.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      let desc := n.toString
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSTranslate.","KSEquiv.","KSTransition.","KSNetwork.","KSProjection.","KSInvariant.","KSDown.","KSPatching.","KSDetection.","KSRegular.","KSBands.","KSLifts.","KSLocals.","KSLaws.","KSSections.","KSFibre.","KSSheaf.","KSCovering.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => desc.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSTranslate.mapIn ``KSLane.startAt
+  proofChain env ``KSTranslate.mapOut ``KSLane.endValue
+  proofChain env ``KSTranslate.directAction ``KSTranslate.mapIn
+  proofChain env ``KSTranslate.cartesianAction ``KSTranslate.ext
+  proofChain env ``KSTranslate.cartesianAction ``KSTranslate.mapOut
+  proofChain env ``KSTranslate.directChain ``KSTranslate.mapIn
+  proofChain env ``KSTranslate.cartesianChain ``KSTranslate.ext
+  proofChain env ``KSTranslate.cartesianChain ``KSTranslate.mapOut
+  proofChain env ``KSTranslate.directValid ``KSTranslate.directAction
+  proofChain env ``KSTranslate.directValid ``KSTranslate.directChain
+  proofChain env ``KSTranslate.directValid ``KSRegular.start
+  proofChain env ``KSTranslate.directValid ``KSLevel.start
+  proofChain env ``KSTranslate.cartesianValid ``KSTranslate.cartesianAction
+  proofChain env ``KSTranslate.cartesianValid ``KSTranslate.cartesianChain
+  proofChain env ``KSTranslate.cartesianValid ``KSRegular.finish
+  proofChain env ``KSTranslate.cartesianValid ``KSLevel.finish
+  proofChain env ``KSTranslate.barAction ``KSAction.slideZero
+  proofChain env ``KSTranslate.barAction ``KSAction.slideTwice
+  proofChain env ``KSTranslate.bar ``KSTranslate.barAction
+  proofChain env ``KSTranslate.bar ``KSWeighted.slides
+  proofChain env ``KSTranslate.bar ``KSRegular.start
+  proofChain env ``KSTranslate.hold ``KSBlock.residual
+  proofChain env ``KSTranslate.hold ``KSCob.shiftValue
+  proofChain env ``KSTranslate.resets ``KSPlane.transport
+  proofChain env ``KSTranslate.resets ``KSPlane.sectorReset
+  proofChain env ``KSTranslate.resets ``KSPlane.resetSector
+  proofChain env ``KSTranslate.verticalAction ``KSTranslate.bar
+  proofChain env ``KSTranslate.verticalAction ``KSLevel.identity
+  proofChain env ``KSTranslate.verticalLabels ``KSTranslate.resets
+  proofChain env ``KSTranslate.verticalLabels ``KSAction.chain
+  proofChain env ``KSTranslate.verticalLabels ``KSFrame.onTwo
+  proofChain env ``KSTranslate.whole ``KSTranslate.fibreLaw
+  proofChain env ``KSTranslate.whole ``KSTranslate.fibreDegree
+  proofChain env ``KSTranslate.singles ``KSTranslate.boxLaw
+  proofChain env ``KSTranslate.singles ``KSTranslate.boxDegree
+  proofChain env ``KSTranslate.rowLabels ``KSTranslate.hold
+  proofChain env ``KSTranslate.rowLabels ``KSTranslate.commutes
+  proofChain env ``KSTranslate.rowLabels ``KSAction.chain
+  proofChain env ``KSTranslate.sourceValid ``KSTranslate.directValid
+  proofChain env ``KSTranslate.sourceValid ``KSTranslate.verticalAction
+  proofChain env ``KSTranslate.sourceValid ``KSTranslate.verticalLabels
+  proofChain env ``KSTranslate.targetValid ``KSTranslate.cartesianValid
+  proofChain env ``KSTranslate.targetValid ``KSTranslate.verticalAction
+  proofChain env ``KSTranslate.targetValid ``KSTranslate.verticalLabels
+  proofChain env ``KSTranslate.incomingValid ``KSTranslate.directValid
+  proofChain env ``KSTranslate.incomingValid ``KSTranslate.bar
+  proofChain env ``KSTranslate.incomingValid ``KSTranslate.singles
+  proofChain env ``KSTranslate.incomingValid ``KSTranslate.rowLabels
+  proofChain env ``KSTranslate.outgoingValid ``KSTranslate.cartesianValid
+  proofChain env ``KSTranslate.outgoingValid ``KSTranslate.bar
+  proofChain env ``KSTranslate.outgoingValid ``KSTranslate.singles
+  proofChain env ``KSTranslate.outgoingValid ``KSTranslate.rowLabels
+  proofChain env ``KSTranslate.middleValid ``KSTranslate.bar
+  proofChain env ``KSTranslate.middleValid ``KSTranslate.whole
+  proofChain env ``KSTranslate.middleValid ``KSAction.chain
+  proofChain env ``KSTranslate.middleValid ``KSFrame.onPlain
+  proofChain env ``KSTranslate.finite ``KSRegular.FiniteAt.pre
+  proofChain env ``KSTranslate.finite ``KSSingle.moveRegular
+  proofChain env ``KSTranslate.several ``KSRegular.FiniteAt.pre
+  proofChain env ``KSTranslate.several ``KSSingle.moveRegular
+  proofChain env ``KSTranslate.round ``KSRecode.atlas
+  proofChain env ``KSTranslate.round ``KSSingle.self
+  proofChain env ``KSTranslate.baseAction ``KSSingle.transferAction
+  proofChain env ``KSTranslate.baseRegular ``KSTranslate.round
+  proofChain env ``KSTranslate.baseValid ``KSTranslate.baseAction
+  proofChain env ``KSTranslate.baseValid ``KSTranslate.baseRegular
+  proofChain env ``KSTranslate.baseValid ``KSSingle.transferAction
+  proofChain env ``KSTranslate.identical ``KSSingle.self
+  proofChain env ``KSTranslate.identical ``KSRecode.same
+  proofChain env ``KSTranslate.iterated ``KSRecode.cycle
+  proofChain env ``KSTranslate.iterated ``KSRecode.atlas
+  proofChain env ``KSTranslate.transport ``KSSingle.transferAction
+  proofChain env ``KSTranslate.returnAt ``KSTranslate.iterated
+  proofChain env ``KSTranslate.returnAt ``KSTranslate.transport
+  proofChain env ``KSTranslate.returnAt ``KSTranslate.transferAt

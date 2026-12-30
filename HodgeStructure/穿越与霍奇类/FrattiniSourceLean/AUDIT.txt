@@ -1,0 +1,30 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PairedSections.Mark 41d93a5c837ba81744e3a3f7d5496748d2620f0448443c7defbe0806275511f8
+PairedSections.Weigh 51c2e6d36cf2d0b4b90ec0ad881d0cb15385984672e8aa1f7cebb6c24bf76544
+PairedSections.Audit 835412a5cc0d6b9fd5cf35de3a86e670195a51d4bab0086d6b5ec0d3a5c072dc
+'PairedSections.clean' does not depend on any axioms
+'PairedSections.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedSections.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedSections.gauge_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedSections.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedSections.steps' does not depend on any axioms
+'PairedSections.ord' does not depend on any axioms
+'PairedSections.rows' does not depend on any axioms
+'PairedSections.deltas' does not depend on any axioms
+'PairedSections.entry_ok' does not depend on any axioms
+'PairedSections.rows_prime' does not depend on any axioms
+'PairedSections.natMul' does not depend on any axioms
+'PairedSections.measure' does not depend on any axioms
+'PairedSections.all_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 14 declarations
+Clean build PASS (local files)
+Inspector f83d4463966029cd171578dafbca94327af473d8d107dbf07e46245b44fa793e
+PairedSections.gauge_basis -> PairedSections.independent
+PairedSections.gauge_basis -> PairedSections.normalize
+PairedSections.all_primes -> PairedSections.weighted
+Proof term paths PASS: 3
+Local module replay PASS 3
+leanchecker --fresh PairedSections.Audit
+replaying PairedSections.Audit with --fresh
+Kernel replay PASS

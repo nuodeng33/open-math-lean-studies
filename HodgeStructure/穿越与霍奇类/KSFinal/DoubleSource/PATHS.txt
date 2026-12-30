@@ -1,0 +1,73 @@
+import KSFinalDoubleSourceCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.DoubleSource.central_all ``KSFinal.DoubleSource.central_fit
+  proofChain env ``KSFinal.DoubleSource.remove_center ``KSFinal.DoubleSource.central_all
+  proofChain env ``KSFinal.DoubleSource.remove_center ``KSFinal.HodgeWidth.Word.fits
+  proofChain env ``KSFinal.DoubleSource.exactness ``KSFinal.DoubleSource.remove_center
+  proofChain env ``KSFinal.DoubleSource.kill ``KSFinal.DoubleSource.small_image
+  proofChain env ``KSFinal.DoubleSource.kill ``KSFinal.DoubleSource.cyclic_image
+  proofChain env ``KSFinal.DoubleSource.twice ``KSFinal.DoubleSource.kill
+  proofChain env ``KSFinal.DoubleSource.twice ``KSFinal.DoubleSource.exactness
+  proofChain env ``KSFinal.DoubleSource.twice ``KSFinal.DoubleSource.pure_twice
+  proofChain env ``KSFinal.DoubleSource.every_or_even ``KSFinal.DoubleSource.twice
+  proofChain env ``KSFinal.DoubleSource.every_or_even ``KSFinal.AnySource.divides
+  proofChain env ``KSFinal.DoubleSource.every_or_even ``KSFinal.AnySource.span_iff
+  proofChain env ``KSFinal.DoubleSource.alternatives ``KSFinal.DoubleSource.every_or_even
+  proofChain env ``KSFinal.DoubleSource.alternatives ``KSFinal.DoubleSource.rich
+  proofChain env ``KSFinal.DoubleSource.alternatives ``KSFinal.AnySource.pairs
+  proofChain env ``KSFinal.DoubleSource.alternatives ``KSFinal.AnySource.signs
+  proofChain env ``KSFinal.DoubleSource.alternatives ``KSFinal.AnySource.feasible
+  proofChain env ``KSFinal.DoubleSource.alternatives ``KSFinal.AnySource.span_iff
+  proofChain env ``KSFinal.DoubleSource.alternatives ``KSFinal.AnySource.realizes
+  proofChain env ``KSFinal.DoubleSource.alternatives ``KSFinal.HodgeWidth.clear_span
+  proofChain env ``KSFinal.DoubleSource.alternatives ``KSFinal.DoubleSource.small_image
+  proofChain env ``KSFinal.DoubleSource.alternatives ``KSFinal.DoubleSource.cyclic_image
+  proofChain env ``KSFinal.DoubleSource.Six.four ``KSFinal.DoubleSource.Six.marked
+  proofChain env ``KSFinal.DoubleSource.Six.four ``KSFinal.DoubleSource.Six.square
+  proofChain env ``KSFinal.DoubleSource.Six.four ``KSFinal.DoubleSource.Six.unit_mul
+  proofChain env ``KSFinal.DoubleSource.Six.integral ``KSFinal.DoubleSource.Six.four
+  proofChain env ``KSFinal.DoubleSource.Six.inactive ``KSFinal.DoubleSource.Six.integral
+  proofChain env ``KSFinal.DoubleSource.Six.double ``KSFinal.DoubleSource.Six.axis_row
+  proofChain env ``KSFinal.DoubleSource.Six.even_entries ``KSFinal.DoubleSource.Six.integral
+  proofChain env ``KSFinal.DoubleSource.Six.lower ``KSFinal.DoubleSource.Six.width
+  proofChain env ``KSFinal.DoubleSource.Six.lower ``KSFinal.DoubleSource.Six.even_entries
+  proofChain env ``KSFinal.DoubleSource.Six.achieve ``KSFinal.DoubleSource.Six.double
+  proofChain env ``KSFinal.DoubleSource.Six.achieve ``KSFinal.HodgeWidth.Word.repeat
+  proofChain env ``KSFinal.DoubleSource.Six.spectrum ``KSFinal.DoubleSource.Six.lower
+  proofChain env ``KSFinal.DoubleSource.Six.spectrum ``KSFinal.DoubleSource.Six.achieve
+  proofChain env ``KSFinal.DoubleSource.Six.spectrum ``KSFinal.DoubleSource.Six.four
+  proofChain env ``KSFinal.DoubleSource.Six.spectrum ``KSFinal.DoubleSource.Six.axis_row
+  proofChain env ``KSFinal.DoubleSource.Six.empty ``KSFinal.DoubleSource.Six.inactive
+  proofChain env ``KSFinal.DoubleSource.Six.one_block ``KSFinal.DoubleSource.Six.doubled
+  proofChain env ``KSFinal.DoubleSource.Six.one_block ``KSFinal.DoubleSource.Six.opposite
+  proofChain env ``KSFinal.DoubleSource.Six.two_blocks ``KSFinal.DoubleSource.Six.one_block
+  proofChain env ``KSFinal.DoubleSource.Six.two_blocks ``KSFinal.DoubleSource.Six.inactive
+  proofChain env ``KSFinal.DoubleSource.Six.two_blocks ``KSFinal.DoubleSource.Six.four
+  proofChain env ``KSFinal.DoubleSource.Six.two_blocks ``KSFinal.DoubleSource.Six.opposite

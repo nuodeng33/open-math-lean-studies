@@ -1,0 +1,92 @@
+import PeriodModel
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Period."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Period.minimum ``Period.all_readings
+  proofChain env ``Period.minimum ``Period.point
+  proofChain env ``Period.minimum ``Period.test_power
+  proofChain env ``Period.minimum ``Period.classify
+  proofChain env ``Period.minimum ``Period.attains
+  proofChain env ``Period.minimum ``Period.seed
+  proofChain env ``Period.minimum ``Period.make_row
+  proofChain env ``Period.minimum ``Period.enough
+  proofChain env ``Period.minimum ``Period.flexible
+  proofChain env ``Period.minimum ``Period.refine_once
+  proofChain env ``Period.minimum ``Period.linear
+  proofChain env ``Period.minimum ``Period.upper
+  proofChain env ``Period.minimum ``Period.unit_pair
+  proofChain env ``Period.minimum ``Period.lower
+  proofChain env ``Period.minimum ``Period.pair_from
+  proofChain env ``Period.minimum ``Period.any_marks
+  proofChain env ``Period.minimum ``Period.first_read
+  proofChain env ``Period.minimum ``Period.slope
+  proofChain env ``Period.minimum ``Period.divisibility
+  proofChain env ``Period.minimum ``Period.product_value
+  proofChain env ``Period.minimum ``Period.value_le
+  proofChain env ``Period.minimum ``Period.sharp
+  proofChain env ``Period.minimum ``Period.power_bound
+  proofChain env ``Period.minimum ``Period.added_bound
+  proofChain env ``Period.minimum ``Period.power_value
+  proofChain env ``Period.minimum ``Period.low
+  proofChain env ``Period.minimum ``Period.factor
+  proofChain env ``Period.minimum ``Period.profile
+  proofChain env ``Period.same_row ``Period.primary
+  proofChain env ``Period.same_row ``Period.seed
+  proofChain env ``Period.same_row ``Period.make_row
+  proofChain env ``Period.same_row ``Period.enough
+  proofChain env ``Period.same_row ``Period.flexible
+  proofChain env ``Period.same_row ``Period.linear
+  proofChain env ``Period.same_row ``Period.refine_once
+  proofChain env ``Period.same_row ``Period.upper
+  proofChain env ``Period.same_row ``Period.unit_pair
+  proofChain env ``Period.same_row ``Period.sharp
+  proofChain env ``Period.same_row ``Period.added_bound
+  proofChain env ``Period.same_row ``Period.power_bound
+  proofChain env ``Period.same_row ``Period.power_value
+  proofChain env ``Period.same_row ``Period.lower
+  proofChain env ``Period.same_row ``Period.pair_from
+  proofChain env ``Period.same_row ``Period.any_marks
+  proofChain env ``Period.same_row ``Period.first_read
+  proofChain env ``Period.same_row ``Period.slope
+  proofChain env ``Period.same_row ``Period.value_le
+  proofChain env ``Period.same_row ``Period.product_value
+  proofChain env ``Period.same_row ``Period.divisibility
+  proofChain env ``Period.same_row ``Period.denominator
+  proofChain env ``Period.five_min ``Period.minimum
+  proofChain env ``Period.five_min ``Period.point
+  proofChain env ``Period.five_min ``Period.test_power
+  proofChain env ``Period.five_min ``Period.classify
+  proofChain env ``Period.five_min ``Period.attains
+  proofChain env ``Period.five_min ``Period.lower
+  proofChain env ``Period.five_min ``Period.upper
+  proofChain env ``Period.five_min ``Period.seed
+  proofChain env ``Period.five_min ``Period.five_cost
+  proofChain env ``Period.five_min ``Period.five_split
+  proofChain env ``Period.five_min ``Period.flexible
+  proofChain env ``Period.five_min ``Period.enough
+  proofChain env ``Period.five_min ``Period.sharp

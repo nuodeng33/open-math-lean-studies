@@ -1,0 +1,123 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PeriodValue e3df9c988c9d2e7da2e7d4aac811851660718b68f2bb1132603696950ffbe7e6
+PeriodSlope d1eae5486d0fb8805acdfa787e914720859163f2ac2020aeb37d7450c857a97c
+PeriodConstraint 501199fb918aae577eef479ce0dbc2787233418ea246b39dc930a107410d1dce
+PeriodCharges 766d7f49c90305e6cc6d7d8dd4bd46210af1e36b5166c7d4a2f4e609e0b14c46
+PeriodExact 8bb3d0e92decbdad30d2a89d1e5c5df16be5d89826f596f2682a9c708fb5c367
+PeriodSheet 7b99b3174d64056604de52225d4f566518180bb089121c84859733b11d377ec1
+PeriodAdjust 30af2c4b1f76d586b3641608efc47d7a7b7ee83a1298702df145e52b4665bf54
+PeriodReading dcac6124b78de5a6104eb4ee5213cc78e8a998b69c61344be7ce32c0a7d56bfb
+PeriodChoice 7a2c7802c7631b36cf2b308f458a271a22d9fd95843912da528a7b7d08019ce8
+PeriodIdeal b0263f3f5ce5fc946c361503e22d8d731e8c60c3e33e8f8d7a43bc9681533466
+PeriodMinimum fd12ccbb7b7871a5e5f6b625c7483a4ed348456a907532bfe54435dd888e68fd
+PeriodSimultaneous 7cd42e1780e7aca982d43681a51d94874b69fb1ab17d43eb655db335b7cacd13
+PeriodModel 23bcc1b2815fca0f929d1690abbab2de9af1fe2e69cd572bea9de3e0b2271141
+ExactPeriodAudit def35d02222631bf9aa8e39b12f6cbe962e6d87f00f2bfc4b196076f6a4135b7
+'Period.power_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.value_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.product_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.first_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.any_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.make_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.added_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.refine_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.flexible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.unit_pair' depends on axioms: [propext, Quot.sound]
+'Period.pair_from' depends on axioms: [propext]
+'Period.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.test_power' depends on axioms: [propext]
+'Period.all_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.primary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.same_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.five_split' depends on axioms: [propext, Quot.sound]
+'Period.five_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.five_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 35 declarations
+Clean build PASS (local files)
+Inspector fc81304b71eecd7841591c65b8ae4266579a808584166a1d426b8136b519c1d1
+Period.minimum -> Period.all_readings
+Period.minimum -> Period.point
+Period.minimum -> Period.all_readings -> Period.test_power
+Period.minimum -> Period.classify
+Period.minimum -> Period.classify -> Period.attains
+Period.minimum -> Period.classify -> Period.attains -> Period.seed
+Period.minimum -> Period.classify -> Period.attains -> Period.seed -> Period.make_row
+Period.minimum -> Period.classify -> Period.attains -> Period.seed -> Period.make_row -> Period.enough
+Period.minimum -> Period.classify -> Period.attains -> Period.seed -> Period.flexible
+Period.minimum -> Period.classify -> Period.attains -> Period.seed -> Period.flexible -> Period.refine_once
+Period.minimum -> Period.classify -> Period.attains -> Period.seed -> Period.flexible -> Period.linear
+Period.minimum -> Period.classify -> Period.attains -> Period.upper
+Period.minimum -> Period.classify -> Period.attains -> Period.upper -> Period.unit_pair
+Period.minimum -> Period.all_readings -> Period.lower
+Period.minimum -> Period.all_readings -> Period.lower -> Period.pair_from
+Period.minimum -> Period.all_readings -> Period.lower -> Period.any_marks
+Period.minimum -> Period.all_readings -> Period.lower -> Period.any_marks -> Period.first_read
+Period.minimum -> Period.all_readings -> Period.lower -> Period.any_marks -> Period.first_read -> Period.slope
+Period.minimum -> Period.all_readings -> Period.lower -> Period.any_marks -> Period.first_read -> Period.slope -> Period.divisibility
+Period.minimum -> Period.all_readings -> Period.lower -> Period.any_marks -> Period.first_read -> Period.slope -> Period.product_value
+Period.minimum -> Period.classify -> Period.attains -> Period.sharp -> Period.power_bound -> Period.value_le
+Period.minimum -> Period.classify -> Period.attains -> Period.sharp
+Period.minimum -> Period.classify -> Period.attains -> Period.sharp -> Period.power_bound
+Period.minimum -> Period.classify -> Period.attains -> Period.sharp -> Period.added_bound
+Period.minimum -> Period.classify -> Period.attains -> Period.sharp -> Period.power_bound -> Period.power_value
+Period.minimum -> Period.all_readings -> Period.lower -> Period.any_marks -> Period.first_read -> Period.low
+Period.minimum -> Period.all_readings -> Period.lower -> Period.any_marks -> Period.first_read -> Period.factor
+Period.minimum -> Period.profile
+Period.same_row -> Period.primary
+Period.same_row -> Period.primary -> Period.seed
+Period.same_row -> Period.primary -> Period.seed -> Period.make_row
+Period.same_row -> Period.primary -> Period.seed -> Period.make_row -> Period.enough
+Period.same_row -> Period.primary -> Period.seed -> Period.flexible
+Period.same_row -> Period.primary -> Period.seed -> Period.flexible -> Period.linear
+Period.same_row -> Period.primary -> Period.seed -> Period.flexible -> Period.refine_once
+Period.same_row -> Period.primary -> Period.upper
+Period.same_row -> Period.primary -> Period.unit_pair
+Period.same_row -> Period.primary -> Period.sharp
+Period.same_row -> Period.primary -> Period.sharp -> Period.added_bound
+Period.same_row -> Period.primary -> Period.sharp -> Period.power_bound
+Period.same_row -> Period.primary -> Period.sharp -> Period.power_bound -> Period.power_value
+Period.same_row -> Period.primary -> Period.lower
+Period.same_row -> Period.primary -> Period.lower -> Period.pair_from
+Period.same_row -> Period.primary -> Period.lower -> Period.any_marks
+Period.same_row -> Period.primary -> Period.lower -> Period.any_marks -> Period.first_read
+Period.same_row -> Period.denominator -> Period.slope
+Period.same_row -> Period.denominator -> Period.slope -> Period.value_le
+Period.same_row -> Period.denominator -> Period.slope -> Period.product_value
+Period.same_row -> Period.denominator -> Period.slope -> Period.divisibility
+Period.same_row -> Period.denominator
+Period.five_min -> Period.minimum
+Period.five_min -> Period.minimum -> Period.point
+Period.five_min -> Period.minimum -> Period.all_readings -> Period.test_power
+Period.five_min -> Period.minimum -> Period.classify
+Period.five_min -> Period.minimum -> Period.classify -> Period.attains
+Period.five_min -> Period.minimum -> Period.all_readings -> Period.lower
+Period.five_min -> Period.minimum -> Period.classify -> Period.attains -> Period.upper
+Period.five_min -> Period.minimum -> Period.classify -> Period.attains -> Period.seed
+Period.five_min -> Period.five_cost
+Period.five_min -> Period.five_split
+Period.five_min -> Period.minimum -> Period.classify -> Period.attains -> Period.seed -> Period.flexible
+Period.five_min -> Period.minimum -> Period.classify -> Period.attains -> Period.seed -> Period.make_row -> Period.enough
+Period.five_min -> Period.minimum -> Period.classify -> Period.attains -> Period.sharp
+Proof term paths PASS: 63
+Local module replay PASS 14
+leanchecker --fresh ExactPeriodAudit
+replaying ExactPeriodAudit with --fresh
+Kernel replay PASS

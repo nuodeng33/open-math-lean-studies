@@ -1,0 +1,74 @@
+import KSFullBandsStable
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let tag := name.toString
+    if !(["KSKoszul.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSRegular.","KSBands.","KSLifts.","KSLocals.","KSLaws.","KSSections.","KSFibre.","KSSheaf.","KSCovering.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => tag.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      let desc := n.toString
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSRegular.","KSBands.","KSLifts.","KSLocals.","KSLaws.","KSSections.","KSFibre.","KSSheaf.","KSCovering.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => desc.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSBands.Stable.grade ``KSCap.gradeSucc
+  proofChain env ``KSBands.Stable.coefficient ``KSRegular.applied
+  proofChain env ``KSBands.Stable.coefficient ``KSBands.Stable.grade
+  proofChain env ``KSBands.cap ``KSCap.evaluate
+  proofChain env ``KSBands.cap ``KSBands.Stable.coefficient
+  proofChain env ``KSBands.cap ``KSRegular.bars
+  proofChain env ``KSBands.cap ``KSRegular.FiniteAt.integer
+  proofChain env ``KSBands.row ``KSSeries.evaluated
+  proofChain env ``KSBands.row ``KSRegular.sum
+  proofChain env ``KSBands.row ``KSBands.cap
+  proofChain env ``KSBands.equivalent ``KSRegular.extension
+  proofChain env ``KSBands.equivalent ``KSBands.row
+  proofChain env ``KSBands.equivalent ``KSBar.reconstruct
+  proofChain env ``KSBands.shifted ``KSRegular.tuple
+  proofChain env ``KSBands.shifted ``KSRegular.ofReg
+  proofChain env ``KSBands.shifted ``KSDeck.pre
+  proofChain env ``KSBands.shifted ``KSInflate.regular
+  proofChain env ``KSBands.shifted ``KSPlane.shiftAnalytic
+  proofChain env ``KSBands.chosen ``KSRecode.complete
+  proofChain env ``KSBands.chosen ``KSRegular.tuple
+  proofChain env ``KSBands.chosen ``KSRegular.evaluate
+  proofChain env ``KSBands.leg ``KSBands.equivalent
+  proofChain env ``KSBands.leg ``KSBands.chosen
+  proofChain env ``KSBands.adjoinScale ``KSKoszul.parityScale
+  proofChain env ``KSBands.dropScale ``KSBands.removeScale
+  proofChain env ``KSBands.joinScale ``KSBands.adjoinScale
+  proofChain env ``KSBands.middleScale ``KSKoszul.parityScale
+  proofChain env ``KSBands.entered ``KSBands.fromScale
+  proofChain env ``KSBands.received ``KSBands.intoScale
+  proofChain env ``KSBands.removed ``KSSplice.dropValue
+  proofChain env ``KSBands.removed ``KSBands.dropScale
+  proofChain env ``KSBands.removed ``KSBands.certify
+  proofChain env ``KSBands.removed ``KSBands.pairParity
+  proofChain env ``KSBands.inserted ``KSSplice.joinValue
+  proofChain env ``KSBands.inserted ``KSBands.joinScale
+  proofChain env ``KSBands.inserted ``KSBands.certify
+  proofChain env ``KSBands.first ``KSBands.sourceScale
+  proofChain env ``KSBands.first ``KSBands.pairParity
+  proofChain env ``KSBands.last ``KSBands.targetScale
+  proofChain env ``KSBands.through ``KSSplice.crossValue
+  proofChain env ``KSBands.through ``KSBands.chooseScale
+  proofChain env ``KSBands.through ``KSBands.middleScale
+  proofChain env ``KSBands.through ``KSBands.certify

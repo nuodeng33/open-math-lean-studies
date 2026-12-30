@@ -1,0 +1,66 @@
+import KSFullRegularBox
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let tag := name.toString
+    if !(["KSKoszul.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSRegular.","KSBands.","KSLifts.","KSLocals.","KSLaws.","KSSections.","KSFibre.","KSSheaf.","KSCovering.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => tag.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      let desc := n.toString
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSRegular.","KSBands.","KSLifts.","KSLocals.","KSLaws.","KSSections.","KSFibre.","KSSheaf.","KSCovering.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => desc.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSRegular.scalar ``KSRegular.ofNice
+  proofChain env ``KSRegular.FiniteAt.neg ``KSRegular.scalar
+  proofChain env ``KSRegular.FiniteAt.sub ``KSRegular.FiniteAt.neg
+  proofChain env ``KSRegular.FiniteAt.integer ``KSRegular.scalar
+  proofChain env ``KSRegular.ofReg ``KSRegular.sum
+  proofChain env ``KSRegular.ofReg ``KSRegular.ofNice
+  proofChain env ``KSRegular.FiniteAt.pre ``KSRegular.germ.pre
+  proofChain env ``KSRegular.FiniteAt.linear ``KSRegular.FiniteAt.apply
+  proofChain env ``KSRegular.scalarIff ``KSRegular.scalar
+  proofChain env ``KSRegular.scalarIff ``KSRegular.germ.mul
+  proofChain env ``KSRegular.scalarIff ``KSRegular.germ.congr
+  proofChain env ``KSRegular.components ``KSRegular.FiniteAt.bounded
+  proofChain env ``KSRegular.components ``KSRegular.FiniteAt.linear
+  proofChain env ``KSRegular.components ``KSRegular.sum
+  proofChain env ``KSRegular.test ``KSRegular.FiniteAt.apply
+  proofChain env ``KSRegular.fixed ``KSRegular.test
+  proofChain env ``KSRegular.pre ``KSRegular.test
+  proofChain env ``KSRegular.pre ``KSRegular.Morph.constant
+  proofChain env ``KSRegular.pre ``KSRegular.FiniteAt.pre
+  proofChain env ``KSRegular.extension ``KSRegular.test
+  proofChain env ``KSRegular.extension ``KSRegular.sum
+  proofChain env ``KSRegular.combine ``KSRegular.test
+  proofChain env ``KSRegular.combine ``KSRegular.sum
+  proofChain env ``KSRegular.out ``KSRegular.extension
+  proofChain env ``KSRegular.out ``KSLane.outAt
+  proofChain env ``KSRegular.start ``KSRegular.out
+  proofChain env ``KSRegular.start ``KSRegular.Morph.comp
+  proofChain env ``KSRegular.start ``KSRegular.fixed
+  proofChain env ``KSRegular.matrix ``KSRegular.into
+  proofChain env ``KSRegular.matrix ``KSRegular.out
+  proofChain env ``KSRegular.tuple ``KSRegular.sum
+  proofChain env ``KSRegular.tuple ``KSRegular.FiniteAt.linear
+  proofChain env ``KSRegular.evaluate ``KSRegular.FiniteAt.linear
+  proofChain env ``KSRegular.applied ``KSRegular.fixed
+  proofChain env ``KSRegular.bars ``KSRegular.FiniteAt.linear

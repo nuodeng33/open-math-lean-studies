@@ -1,0 +1,81 @@
+import KSFullVisibleReverse
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let tag := name.toString
+    if !(["KSKoszul.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => tag.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      let desc := n.toString
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => desc.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSVisible.start ``KSPlane.one
+  proofChain env ``KSVisible.start ``KSReadout.sourceTest
+  proofChain env ``KSVisible.start ``KSHit.incoming
+  proofChain env ``KSVisible.start ``KSHit.spanTwo
+  proofChain env ``KSVisible.start ``KSHit.nonzero
+  proofChain env ``KSVisible.finish ``KSPlane.one
+  proofChain env ``KSVisible.finish ``KSReadout.targetTest
+  proofChain env ``KSVisible.finish ``KSHit.outgoing
+  proofChain env ``KSVisible.finish ``KSHit.whole
+  proofChain env ``KSVisible.finish ``KSHit.nonzero
+  proofChain env ``KSVisible.post ``KSHit.changeChart
+  proofChain env ``KSVisible.post ``KSPorts.full
+  proofChain env ``KSVisible.post ``KSPorts.same
+  proofChain env ``KSVisible.post ``KSWeighted.recodes
+  proofChain env ``KSVisible.post ``KSVisible.finish
+  proofChain env ``KSVisible.middle ``KSPlane.one
+  proofChain env ``KSVisible.middle ``KSReadout.middleTest
+  proofChain env ``KSVisible.middle ``KSHit.nonzero
+  proofChain env ``KSVisible.middle ``KSHit.spanOne
+  proofChain env ``KSVisible.middle ``KSHit.between
+  proofChain env ``KSVisible.middle ``KSBlock.normal
+  proofChain env ``KSVisible.middle ``KSBlock.all
+  proofChain env ``KSVisible.transported ``KSVisible.middle
+  proofChain env ``KSVisible.transported ``KSHit.changeChart
+  proofChain env ``KSVisible.transported ``KSRidge.inChart
+  proofChain env ``KSVisible.transported ``KSRidge.outChart
+  proofChain env ``KSVisible.transported ``KSChannel.summed
+  proofChain env ``KSVisible.factors ``KSHit.factors
+  proofChain env ``KSVisible.forward ``KSReadout.forward
+  proofChain env ``KSVisible.forward ``KSSpine.opening
+  proofChain env ``KSVisible.forward ``KSSpine.diagonal
+  proofChain env ``KSVisible.forward ``KSSpine.closing
+  proofChain env ``KSVisible.forward ``KSVisible.start
+  proofChain env ``KSVisible.forward ``KSVisible.post
+  proofChain env ``KSVisible.forward ``KSVisible.transported
+  proofChain env ``KSVisible.backward ``KSReadout.backward
+  proofChain env ``KSVisible.backward ``KSSpine.openingDual
+  proofChain env ``KSVisible.backward ``KSSpine.diagonalDual
+  proofChain env ``KSVisible.backward ``KSSpine.closingDual
+  proofChain env ``KSVisible.backward ``KSVisible.start
+  proofChain env ``KSVisible.backward ``KSVisible.post
+  proofChain env ``KSVisible.backward ``KSVisible.transported
+  proofChain env ``KSVisible.direct ``KSVisible.factors
+  proofChain env ``KSVisible.direct ``KSVisible.forward
+  proofChain env ``KSVisible.direct ``KSSpine.direct
+  proofChain env ``KSVisible.direct ``KSChannel.forward
+  proofChain env ``KSVisible.reverse ``KSVisible.factors
+  proofChain env ``KSVisible.reverse ``KSVisible.backward
+  proofChain env ``KSVisible.reverse ``KSSpine.reverse
+  proofChain env ``KSVisible.reverse ``KSChannel.backward

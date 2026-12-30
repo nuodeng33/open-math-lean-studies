@@ -1,0 +1,137 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M850 -DwarningAsError=true
+TransitQuadratic 6dea26d6c7adfaff40bca09bce5fc0df3a78770d69660f54ee77515d70069452
+TransitPlane aaaf8b62579e799fe87714e6cde163f6812bebe557c4628d3c9abfaa684861ce
+TransitAffine f746349c91ecb27b5032603a2fdfe311aaebff7f8cda05ad442db1af531368df
+TransitThree a7400bcdfcb50487f5726e83466c9a3653f78b2ceca040a1820f143b3cbb799a
+TransitReturn f14264ddf78b5c18107dbd524a1a9794850e536251838f6133d1e11a601e28ea
+TransitCone 02bbfaa667e3c97d16f182fc1a4ec95f73b8aab76b1ba6b92aa9f7b64583bd63
+TransitRead 09c4e15792ae6a823c58e4114741624848b8538eff636f5db922234553650223
+TransitInteger c519658d164efcd816de0b6ee09ff420517e0ec425eaa4cc0d9e591c4684e756
+TransitRaise f3d7605dbadd5dc8a04c61f7dff8fffd5fd870f5e18aaa67bb6b0a93afe16c11
+TransitJoin 9f79a7c369fee054e07221b4fdfa23d44af725b6255e2609b23be81edb2496a6
+TransitCombine 22260606788592b1ec5e32e9437faca7ea73b60d7e27750ee610d020c7456e78
+TransitPrime fe7621411e33f7253d1c0264a0b95c3a253ffdf354804b73b098930da849371c
+TransitTangent 5cef3fb141e1cce03aab714b85aac31b1c618de4edd9ffb1cc114bd8166e9ba7
+TransitFinite 9d137c7ce32558cf0b19b87217c8c32ffe20950f77d551526785d7dc12370592
+TransitModulo 13acac2c33119fe72ab2961484334f0af7d93e68c11996e3fd31aa70f7b81e5e
+TransitWhole 4c5784cb674664c3c9491ac4a6cbba0085ffa0b0564515df414e0253277dd828
+TransitIntegral a4d01feb1083c2d607f9abaec0b31c603768f5fe1274477d56017bfab408d709
+TransitCriterion 01614befc430e4c715ed23b8f15651ea8204f5471caf1b925f360c4507ff2224
+TransitTransport e10382f14ee44753373c572c19dc0b59f51f1f35bb9a658dd7d106f7e6aaa002
+TransitPractical 299eeb88b39a9d2ec4752e2d03baeab170ca0288102b044a9a68ec166b78b589
+TransitCollapse 83c99be60ffd90edf9ecab576fec0c041fd9232ec3d1e1746aea14ce7b21d5c3
+ExactPlane 342c588f432ec27c649db466e0551a62e7ecb9122d443cbfd1798d62b6636e5b
+ExactProbe 8d08f972d5230a49ea0508d00591a164020b145d88c8ecb4c2130485f5e17fb1
+ExactPatch 51b4472ec2fc92e34af9d9863cb30cbc7d73b5ee2b8d54ef6e6149e895892284
+ExactMirror e7d4ef10628910a5a56948e35b213cbb4f13b2e2af380bbdfa67761c82d41848
+ExactIso a8bc470aab5f5ccf3a07f8d5c5f0e17e80a2533b1e38205b6993513047b2d38a
+ExactGoal 6fcdf6ed5ee08b488dfa85f82ad7d8c0f648131364450995f3d43a5efa3cc59d
+ExactChain 2c735b8a123a48106ea260376b9ceaa9903a654667c1c18cd08b1ca57a4ebae0
+ExactAudit b280303fb37bc5e3c10a593b4e62e9caed5e42c3553f08e4dafc5ca5d71eb261
+'Transit.b_add' does not depend on any axioms
+'Transit.b_mul' does not depend on any axioms
+'Transit.diagonal' depends on axioms: [propext]
+'Transit.pencil' does not depend on any axioms
+'Transit.adjust' depends on axioms: [propext, Quot.sound]
+'Transit.plane_iff' depends on axioms: [propext, Quot.sound]
+'Transit.paired_translate' depends on axioms: [propext, Quot.sound]
+'Transit.at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.at_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.affine_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.find_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.to_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.smooth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.no_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.collapse_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.collapse_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.read_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.write_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.exact_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.slot_dvd' depends on axioms: [propext]
+'Transit.square_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.prime_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.preserve_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.two_congruences' depends on axioms: [propext]
+'Transit.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.one' depends on axioms: [propext]
+'Transit.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.mod_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.residue_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.mul_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.slide_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.scale_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.scale_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.affine_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.vec_add' depends on axioms: [propext]
+'Transit.vec_smul' depends on axioms: [propext, Quot.sound]
+'Transit.plane_of_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.slot_of_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.read_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.integral_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.all_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.back' does not depend on any axioms
+'Transit.pull' does not depend on any axioms
+'Transit.tune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.tune_slot' depends on axioms: [propext]
+'Transit.chain_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.collapse_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.Exact.mixed' depends on axioms: [propext]
+'Transit.Exact.normal' depends on axioms: [propext, Quot.sound]
+'Transit.Exact.prime_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.Exact.safe_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.Exact.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.Exact.one_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.Exact.move_frame' depends on axioms: [propext, Quot.sound]
+'Transit.Exact.move_to_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.Exact.companion_pair' depends on axioms: [propext, Quot.sound]
+'Transit.Exact.adjust_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.Exact.unit_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.Exact.exact_aim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.Exact.lift_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.Exact.realize_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.Exact.slot_of_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.Exact.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transit.Exact.from_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 71 declarations
+Clean build PASS (local files)
+Inspector 8205e454c8b91c53e1352706fc44a8a60060e0df126562dda055594761bc9ed6
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.realize_slot -> Transit.Exact.lift_value -> Transit.Exact.unit_pair -> Transit.Exact.move_to_unit -> Transit.Exact.one_chart -> Transit.Exact.prime_chart -> Transit.Exact.mixed
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.realize_slot -> Transit.Exact.lift_value -> Transit.Exact.unit_pair -> Transit.Exact.move_to_unit -> Transit.Exact.one_chart -> Transit.Exact.prime_chart -> Transit.Exact.normal
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.realize_slot -> Transit.Exact.lift_value -> Transit.Exact.unit_pair -> Transit.Exact.move_to_unit -> Transit.Exact.one_chart -> Transit.Exact.prime_chart
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.realize_slot -> Transit.Exact.lift_value -> Transit.Exact.unit_pair -> Transit.Exact.move_to_unit -> Transit.Exact.one_chart -> Transit.Exact.glue -> Transit.Exact.safe_add
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.realize_slot -> Transit.Exact.lift_value -> Transit.Exact.unit_pair -> Transit.Exact.move_to_unit -> Transit.Exact.one_chart -> Transit.Exact.glue
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.realize_slot -> Transit.Exact.lift_value -> Transit.Exact.unit_pair -> Transit.Exact.move_to_unit -> Transit.Exact.one_chart
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.realize_slot -> Transit.Exact.lift_value -> Transit.Exact.unit_pair -> Transit.Exact.move_to_unit -> Transit.Exact.move_frame
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.realize_slot -> Transit.Exact.lift_value -> Transit.Exact.unit_pair -> Transit.Exact.move_to_unit
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.realize_slot -> Transit.Exact.lift_value -> Transit.Exact.unit_pair -> Transit.Exact.adjust_read -> Transit.Exact.companion_pair
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.realize_slot -> Transit.Exact.lift_value -> Transit.Exact.unit_pair -> Transit.Exact.adjust_read
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.realize_slot -> Transit.Exact.lift_value -> Transit.Exact.unit_pair
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.realize_slot -> Transit.Exact.lift_value -> Transit.Exact.exact_aim
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.realize_slot -> Transit.Exact.lift_value
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.realize_slot
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.slot_of_realized
+Transit.Exact.from_chain -> Transit.Exact.criterion
+Transit.Exact.from_chain -> Transit.pull
+Transit.Exact.from_chain -> Transit.pull -> Transit.back
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.one_column
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.one_column -> Transit.simultaneous
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.one_column -> Transit.plane_of_slot
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.one_column -> Transit.read_all -> Transit.slot_of_plane
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.one_column -> Transit.simultaneous -> Transit.patch -> Transit.two_congruences
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.one_column -> Transit.read_all -> Transit.slot_of_plane -> Transit.homogeneous -> Transit.affine_mod -> Transit.mul_back -> Transit.mod_coprime
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.realize_slot -> Transit.preserve
+Transit.Exact.from_chain -> Transit.Exact.criterion -> Transit.Exact.realize_slot -> Transit.preserve -> Transit.pencil
+Proof term paths PASS: 26
+Local module replay PASS 29
+leanchecker --fresh ExactAudit
+replaying ExactAudit with --fresh
+Kernel replay PASS
