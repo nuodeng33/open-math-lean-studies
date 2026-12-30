@@ -1,0 +1,62 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+WordOperator 3ba7e5244c91316e27c93a2e8b1e2a92f0eeed4dda7205b0d571406db96c8310
+WordGuard 294d3c922f11fa752230fc0d49486ffff1c9d8b59c82620d5c5029f7fa831cc5
+WordUnique a4b58dcd290da22eed232c89005930c347e7df914649249c8a7529a72f0fb3a7
+WordGroup 8fbbec81acb5c6114551d88e3bb6778e36234f185ee8f7120ad5d160b18ceb31
+WordLabels 7b9c7d98b921589a15a5dfee80ab221060b4772dd73fff71f7a9b70c408b5604
+WordAudit 8ab5504350b4be513b3eed0cc57db94b598d77ab1a316e5cf201c33e40f1354c
+'WordOperator.step' does not depend on any axioms
+'WordOperator.retreat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.liftStep' does not depend on any axioms
+'WordOperator.step_sub' depends on axioms: [propext, Quot.sound]
+'WordOperator.step_smul' depends on axioms: [propext, Quot.sound]
+'WordOperator.lift_sub' depends on axioms: [propext, Quot.sound]
+'WordOperator.lift_smul' depends on axioms: [propext, Quot.sound]
+'WordOperator.lift_zero' depends on axioms: [propext, Quot.sound]
+'WordOperator.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.block_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.block_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.Guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.last_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.ray_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.ray_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.score_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.Label' does not depend on any axioms
+'WordOperator.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordOperator.fixed_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 30 declarations
+Clean build PASS (local files)
+Inspector 3ddc30ba7679148d9b80f059ad8380687b0a5a03c550bc8c90d2cd87c9cdcff2
+WordOperator.fixed_three -> WordOperator.weighted
+WordOperator.fixed_three -> WordOperator.weighted -> WordOperator.direct
+WordOperator.fixed_three -> WordOperator.weighted -> WordOperator.direct -> WordOperator.diagonal
+WordOperator.fixed_three -> WordOperator.weighted -> WordOperator.direct -> WordOperator.diagonal -> WordOperator.unique
+WordOperator.fixed_three -> WordOperator.weighted -> WordOperator.direct -> WordOperator.diagonal -> WordOperator.unique -> WordOperator.last_vanish
+WordOperator.fixed_three -> WordOperator.weighted -> WordOperator.direct -> WordOperator.diagonal -> WordOperator.unique -> WordOperator.last_vanish -> WordOperator.descend
+WordOperator.fixed_three -> WordOperator.weighted -> WordOperator.direct -> WordOperator.diagonal -> WordOperator.unique -> WordOperator.last_vanish -> WordOperator.guarded
+WordOperator.fixed_three -> WordOperator.weighted -> WordOperator.direct -> WordOperator.diagonal -> WordOperator.unique -> WordOperator.last_vanish -> WordOperator.descend -> WordOperator.retreat
+WordOperator.fixed_three -> WordOperator.weighted -> WordOperator.direct -> WordOperator.diagonal -> WordOperator.unique -> WordOperator.block_succ
+WordOperator.fixed_three -> WordOperator.weighted -> WordOperator.direct -> WordOperator.diagonal -> WordOperator.unique -> WordOperator.lift_zero
+WordOperator.fixed_three -> WordOperator.weighted -> WordOperator.direct -> WordOperator.score_coeff
+WordOperator.fixed_three -> WordOperator.weighted -> WordOperator.direct -> WordOperator.score_coeff -> WordOperator.ray_pow
+WordOperator.fixed_three -> WordOperator.weighted -> WordOperator.direct -> WordOperator.score_coeff -> WordOperator.ray_pow -> WordOperator.ray_step
+WordOperator.fixed_three -> WordOperator.weighted -> WordOperator.direct -> WordOperator.diagonal -> WordOperator.unique -> WordOperator.lift_zero -> WordOperator.lift_smul
+WordOperator.fixed_three -> WordOperator.weighted -> WordOperator.direct -> WordOperator.diagonal -> WordOperator.lift_sub
+Proof term paths PASS: 15
+Local module replay PASS 6
+leanchecker --fresh WordAudit
+replaying WordAudit with --fresh
+Kernel replay PASS

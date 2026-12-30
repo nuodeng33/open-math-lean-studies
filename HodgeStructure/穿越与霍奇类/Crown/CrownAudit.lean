@@ -1,0 +1,29 @@
+import CrownCritical
+
+#print axioms LocalArity.fill_orders
+#print axioms LocalArity.two_few
+#print axioms LocalArity.all_orders
+#print axioms LocalArity.attain
+#print axioms LocalArity.norm_sum
+#print axioms LocalArity.join_prime
+#print axioms LocalArity.join_stair
+#print axioms LocalArity.away_nonzero
+#print axioms LocalArity.away_member
+#print axioms LocalArity.sector
+#print axioms LocalArity.fewer
+#print axioms LocalArity.delete_one
+#print axioms LocalArity.certify_at
+#print axioms LocalArity.certify
+#print axioms LocalArity.exact_multiplier
+#print axioms LocalArity.in_peaks
+#print axioms LocalArity.separate_primes
+#print axioms LocalArity.tune
+#print axioms LocalArity.perturb
+#print axioms LocalArity.individual
+#print axioms LocalArity.all_at_once
+#print axioms LocalArity.all_residues
+#print axioms LocalArity.common_iff
+#print axioms LocalArity.adjust
+#print axioms LocalArity.ideal_exact
+#print axioms LocalArity.read_all
+#print axioms LocalArity.critical

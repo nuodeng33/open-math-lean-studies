@@ -1,0 +1,152 @@
+import KSFinalDyadicCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.observed_iff
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.sum_layers
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.scan_layer
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.double_norm
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.scan_fold
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.scan_exact
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.scan_reduce
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.scan_zero
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.detect
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.shift_at
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.sum_periodic
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.faithful
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.positive
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.negative
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.anti
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.coprime
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.irred
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.wave_lt
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.wave_ne
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.fold
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Weight.carry
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Fermat.five_power
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.Fermat.norm_pull
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.weight_mod
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.quotient
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.all_layers
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.plus
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.jet
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.jet_zero
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.proper_read
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.sync
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.translated
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.three_tree
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.vanish_split
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.erase_score_zero
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``KSFinal.Dyadic.transfer
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``CycleRead.cancel_small
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``CycleRead.choose_bound
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``CycleRead.eval_bound
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``CycleRead.expose
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``CycleRead.factor
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``CycleRead.neighboring
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``CycleRead.erase_score
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``CycleRead.low_coeff
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``CycleRead.other_coeff
+  proofChain env ``KSFinal.Dyadic.Weight.complete ``CycleRead.read_centre
+  proofChain env ``KSFinal.Dyadic.minus ``KSFinal.Dyadic.screen_iff
+  proofChain env ``KSFinal.Dyadic.minus ``KSFinal.Dyadic.jet
+  proofChain env ``KSFinal.Dyadic.minus ``KSFinal.Dyadic.jet_zero
+  proofChain env ``KSFinal.Dyadic.all_layers ``KSFinal.Dyadic.weight_eval
+  proofChain env ``KSFinal.Dyadic.all_layers ``KSFinal.Dyadic.digit_formula
+  proofChain env ``KSFinal.Dyadic.all_layers ``KSFinal.Dyadic.top_weight
+  proofChain env ``KSFinal.Dyadic.all_layers ``KSFinal.Dyadic.available_le
+  proofChain env ``KSFinal.Dyadic.top_missing ``KSFinal.Dyadic.block_visible
+  proofChain env ``KSFinal.Dyadic.top_missing ``KSFinal.Dyadic.block_val
+  proofChain env ``KSFinal.Dyadic.top_missing ``KSFinal.Dyadic.all_layers
+  proofChain env ``KSFinal.Dyadic.self_dual_free ``KSFinal.Dyadic.lift_independent
+  proofChain env ``KSFinal.Dyadic.self_dual_free ``KSFinal.Dyadic.same_value
+  proofChain env ``KSFinal.Dyadic.self_dual_free ``KSFinal.Dyadic.gather_dvd
+  proofChain env ``KSFinal.Dyadic.self_dual_free ``KSFinal.Dyadic.weight_mod
+  proofChain env ``KSFinal.Dyadic.self_dual_free ``KSFinal.Dyadic.same_legal
+  proofChain env ``KSFinal.Dyadic.Eight.four ``KSFinal.Dyadic.Eight.first_shared
+  proofChain env ``KSFinal.Dyadic.Eight.four ``KSFinal.Dyadic.Eight.signs
+  proofChain env ``KSFinal.Dyadic.Eight.four ``KSFinal.Dyadic.Eight.no_lower
+  proofChain env ``KSFinal.Dyadic.Eight.four ``KSFinal.Dyadic.Eight.omitted_degree
+  proofChain env ``KSFinal.Dyadic.Eight.four ``KSFinal.Dyadic.Eight.each_odd
+  proofChain env ``KSFinal.Dyadic.Eight.four ``KSFinal.Dyadic.Eight.exact_eight
+  proofChain env ``KSFinal.Dyadic.Eight.four ``KSFinal.Dyadic.Eight.erase_two
+  proofChain env ``KSFinal.Dyadic.Eight.four ``KSFinal.Dyadic.Eight.missing_even
+  proofChain env ``KSFinal.Dyadic.Eight.four ``KSFinal.Dyadic.Eight.parity
+  proofChain env ``KSFinal.Dyadic.Eight.four ``KSFinal.Dyadic.Eight.conditions
+  proofChain env ``KSFinal.Dyadic.Eight.four ``KSFinal.Dyadic.Eight.input
+  proofChain env ``KSFinal.Dyadic.Eight.four ``KSFinal.Dyadic.Eight.character
+  proofChain env ``KSFinal.Dyadic.Eight.primitive ``KSFinal.Dyadic.Eight.input
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.made_signs
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.pair_read
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.quartet
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.half_rem
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.entry_not_zero
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.two_order
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.twin_entry
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.parent_entry
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.five_power
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.half_sum
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.rem
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.zero_of_conjugates
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.total_bound
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.one_bound
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.read_word
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.angle
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.angle_pos
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.signed_remainder
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.even_tuple
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.bit_vanish
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.bit_total
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.bit_entry
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.exact_makes
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.makes_zero
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.val_cell
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.val_split
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.norm_split
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.val_pair
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.normalize
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.normalize_node
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.pull
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.flat_makes
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.partner
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.coeff_count
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Fermat.bit_count
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Weight.scan_layer
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Weight.scan_exact
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Weight.detect
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Weight.faithful
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Weight.fold
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Weight.carry
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Weight.coprime
+  proofChain env ``KSFinal.Dyadic.Fermat.criterion ``KSFinal.Dyadic.Weight.irred
+  proofChain env ``KSFinal.Dyadic.Fermat.exact_index ``KSFinal.Dyadic.Fermat.covers
+  proofChain env ``KSFinal.Dyadic.Fermat.exact_index ``KSFinal.Dyadic.Fermat.size_labels
+  proofChain env ``KSFinal.Dyadic.Fermat.exact_index ``KSFinal.Dyadic.Fermat.odd_expansion
+  proofChain env ``KSFinal.Dyadic.Fermat.exact_index ``KSFinal.Dyadic.Fermat.lower_entry
+  proofChain env ``KSFinal.Dyadic.Fermat.exact_index ``KSFinal.Dyadic.Fermat.five_power
+  proofChain env ``KSFinal.Dyadic.Fermat.lone_half ``KSFinal.Dyadic.Fermat.makes_zero

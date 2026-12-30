@@ -1,0 +1,71 @@
+import SpokeNear
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["LocalArity."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``LocalArity.approach ``LocalArity.parameters
+  proofChain env ``LocalArity.approach ``LocalArity.growth
+  proofChain env ``LocalArity.approach ``LocalArity.top_choose
+  proofChain env ``LocalArity.approach ``LocalArity.exact_prime
+  proofChain env ``LocalArity.approach ``LocalArity.table_law
+  proofChain env ``LocalArity.approach ``LocalArity.shear_content
+  proofChain env ``LocalArity.approach ``LocalArity.box_order
+  proofChain env ``LocalArity.approach ``LocalArity.scalar_order
+  proofChain env ``LocalArity.approach ``LocalArity.int_gcd
+  proofChain env ``LocalArity.approach ``LocalArity.exact_order
+  proofChain env ``LocalArity.approach ``LocalArity.border
+  proofChain env ``LocalArity.approach ``LocalArity.corner
+  proofChain env ``LocalArity.approach ``LocalArity.box_low
+  proofChain env ``LocalArity.approach ``LocalArity.grid
+  proofChain env ``LocalArity.approach ``LocalArity.count_bound
+  proofChain env ``LocalArity.approach ``LocalArity.expand_pair
+  proofChain env ``LocalArity.approach ``LocalArity.axis_sum
+  proofChain env ``LocalArity.approach ``LocalArity.stair_plane
+  proofChain env ``LocalArity.approach ``LocalArity.independent
+  proofChain env ``LocalArity.approach ``LocalArity.no_scalar
+  proofChain env ``LocalArity.approach ``LocalArity.shear_pair
+  proofChain env ``LocalArity.approach ``LocalArity.shear_prime
+  proofChain env ``LocalArity.approach ``LocalArity.shear_nonzero
+  proofChain env ``LocalArity.approach ``LocalArity.rel_content
+  proofChain env ``LocalArity.approach ``LocalArity.graded
+  proofChain env ``LocalArity.approach ``LocalArity.remove_last
+  proofChain env ``LocalArity.approach ``LocalArity.step
+  proofChain env ``LocalArity.approach ``LocalArity.sign_depth
+  proofChain env ``LocalArity.approach ``LocalArity.prime_int
+  proofChain env ``LocalArity.approach ``LocalArity.does_not_divide
+  proofChain env ``LocalArity.approach ``LocalArity.exact_test
+  proofChain env ``LocalArity.approach ``LocalArity.generator
+  proofChain env ``LocalArity.order_twenty_seven ``LocalArity.box_order
+  proofChain env ``LocalArity.order_twenty_seven ``LocalArity.table_law
+  proofChain env ``LocalArity.order_twenty_seven ``LocalArity.shear_content
+  proofChain env ``LocalArity.order_twenty_seven ``LocalArity.rel_content
+  proofChain env ``LocalArity.order_twenty_seven ``LocalArity.corner
+  proofChain env ``LocalArity.order_twenty_seven ``LocalArity.grid
+  proofChain env ``LocalArity.order_twenty_seven ``LocalArity.exact_test
+  proofChain env ``LocalArity.doubled_weights ``LocalArity.grid
+  proofChain env ``LocalArity.doubled_weights ``LocalArity.rel_content
+  proofChain env ``LocalArity.doubled_weights ``LocalArity.sign_depth

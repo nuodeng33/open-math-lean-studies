@@ -1,0 +1,31 @@
+import SpokeNear
+
+#print axioms LocalArity.remove_last
+#print axioms LocalArity.graded
+#print axioms LocalArity.rel_content
+#print axioms LocalArity.expand_pair
+#print axioms LocalArity.count_bound
+#print axioms LocalArity.grid
+#print axioms LocalArity.corner
+#print axioms LocalArity.border
+#print axioms LocalArity.axis_sum
+#print axioms LocalArity.stair_plane
+#print axioms LocalArity.independent
+#print axioms LocalArity.no_scalar
+#print axioms LocalArity.box_low
+#print axioms LocalArity.exact_order
+#print axioms LocalArity.doubled_weights
+#print axioms LocalArity.int_gcd
+#print axioms LocalArity.scalar_order
+#print axioms LocalArity.box_order
+#print axioms LocalArity.shear_pair
+#print axioms LocalArity.shear_prime
+#print axioms LocalArity.shear_nonzero
+#print axioms LocalArity.shear_content
+#print axioms LocalArity.table_law
+#print axioms LocalArity.order_twenty_seven
+#print axioms LocalArity.top_choose
+#print axioms LocalArity.growth
+#print axioms LocalArity.parameters
+#print axioms LocalArity.exact_prime
+#print axioms LocalArity.approach

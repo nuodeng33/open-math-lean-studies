@@ -1,0 +1,32 @@
+import WordLabels
+
+#print axioms WordOperator.step
+#print axioms WordOperator.retreat
+#print axioms WordOperator.liftStep
+#print axioms WordOperator.step_sub
+#print axioms WordOperator.step_smul
+#print axioms WordOperator.lift_sub
+#print axioms WordOperator.lift_smul
+#print axioms WordOperator.lift_zero
+#print axioms WordOperator.block
+#print axioms WordOperator.block_zero
+#print axioms WordOperator.block_succ
+#print axioms WordOperator.Guard
+#print axioms WordOperator.descend
+#print axioms WordOperator.guarded
+#print axioms WordOperator.last_vanish
+#print axioms WordOperator.unique
+#print axioms WordOperator.diagonal
+#print axioms WordOperator.single
+#print axioms WordOperator.ray
+#print axioms WordOperator.score
+#print axioms WordOperator.ray_step
+#print axioms WordOperator.ray_pow
+#print axioms WordOperator.score_coeff
+#print axioms WordOperator.direct
+#print axioms WordOperator.three
+#print axioms WordOperator.Label
+#print axioms WordOperator.weights
+#print axioms WordOperator.relation
+#print axioms WordOperator.weighted
+#print axioms WordOperator.fixed_three

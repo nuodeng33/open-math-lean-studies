@@ -1,0 +1,44 @@
+import WordLabels
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["WordOperator."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``WordOperator.fixed_three ``WordOperator.weighted
+  proofChain env ``WordOperator.fixed_three ``WordOperator.direct
+  proofChain env ``WordOperator.fixed_three ``WordOperator.diagonal
+  proofChain env ``WordOperator.fixed_three ``WordOperator.unique
+  proofChain env ``WordOperator.fixed_three ``WordOperator.last_vanish
+  proofChain env ``WordOperator.fixed_three ``WordOperator.descend
+  proofChain env ``WordOperator.fixed_three ``WordOperator.guarded
+  proofChain env ``WordOperator.fixed_three ``WordOperator.retreat
+  proofChain env ``WordOperator.fixed_three ``WordOperator.block_succ
+  proofChain env ``WordOperator.fixed_three ``WordOperator.lift_zero
+  proofChain env ``WordOperator.fixed_three ``WordOperator.score_coeff
+  proofChain env ``WordOperator.fixed_three ``WordOperator.ray_pow
+  proofChain env ``WordOperator.fixed_three ``WordOperator.ray_step
+  proofChain env ``WordOperator.fixed_three ``WordOperator.lift_smul
+  proofChain env ``WordOperator.fixed_three ``WordOperator.lift_sub

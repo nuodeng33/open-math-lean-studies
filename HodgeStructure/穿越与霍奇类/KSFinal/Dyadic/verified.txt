@@ -1,0 +1,398 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ChordOrder 81cd1e3b013ffa2d4bf8f85a8a81cea8a38b57d602b98789be4786d90719fd66
+ChordDigit 1f8c98079354a4e0948b7ae228a32a19e1e640d6a18750b5e8d684ea919d66cc
+ChordCentre 0a9166618705696fe0968d8c1335720cabf09779dd171e9bca58c86ef88c9c7d
+ChordShift f28f516937f844253d7ae430037fe889f90e0b49e0e31f61581ed2c2ef3c04b4
+ChordWord 500e3517faaf6ab90fc46e9f5b7ccca2f38e94320a0c14887fa0c6bb476ff78d
+ChordErase d4240905a7bbfada05d562e994639e41ca8c098e445231679a8edccfc0c4e553
+ChordRead 5e08140ed93bdb9f1fac84328a2126faa1f98428e4b6513025be8e06ba24d9a2
+KSFinalDyTaylor 6874955f9f6232e71a6478524bbfb3085bdcf98ff285e75d2e2ff685afaf3c2f
+KSFinalDyErase d96d78cdb400c1d66acc28a849a0acba1a0b81c4afc5b979c252f83ef52f85ae
+KSFinalDyTree 1be6d83bb8bebc2bf6797af34924ad995efdc46fb769b0d533ca25978d321567
+KSFinalDyThree 83fb83adcf6b9af42d716f19cc33ceb9cd256e78d76d838907e66eebf36897a2
+KSFinalDyUniversal 12f3e7f36add56d0362c7edf862675f6b9b43c32d188ac9dff6e7ff9e48278d0
+KSFinalDyLevels b3a4656eb2192369692d92ea6541fed3350c78bd0caba320de9122cef783eae9
+KSFinalDyEndpoint 788fecbaba41ab0924e9a1a002be7bab1948ff4adeeb8a64327535fd2d127d3b
+KSFinalDyBranches 85b1affda3d7b3468e35b99a89ff6fabbf6438b57488a63fc6d98bfbae6d2977
+KSFinalDyEight 91d89c026486d4bf5c3e17567e880e0e5f682b658c48d23f3f663487b2a923c1
+KSFinalDyFirst 54429d6d3ccce9001e1e229e0355216f4a98add1658420ec9735c5ee9d3c7292
+KSFinalDyFour c4bec8b576d2eb1c6abae5c0581f3dff5401759cc9c004ff0d9427325a54c621
+KSFinalDyAlphabet 4090ed5b28f3ba26e2f6afed0404411ec98fa58bda2f6a3f25b5581ed2fcfb13
+KSFinalDyAssembly 769f4d7127266db0e5447215ac854ab5409b6b469b1689cbdcf180646721c278
+KSFinalDyNormal ee6a8d9d49ee9a61bd87abecdc7d7458f4bb44787597adeb21e500a427f9a013
+KSFinalDyFlat 044ecbb5f0601efe115b53a795ca286dcd41320306e02f2b19e746f915005294
+KSFinalDySelf e9d9ee1e5a8d82cd90bddaa0937145ad511ea18d1b399049ff74accdd73be938
+KSFinalDyShift 93ba87b6eb5ea4831ea343aedc6ca2804b10fa0d3e44d96863c03f6eb292bd03
+KSFinalDyQuartet 687a58ed592c34d99538f3510c5e7d18822dfe022979e6c03c96e2cc9578e0fb
+KSFinalDyRadix bf03114af253e7d13c6a1052f992526e10465738eb98622087580d4f75777fd9
+KSFinalDyAnti feed045a4078623e4e20d60bccdd2e5bac5592d15d75a90682bd8bec18853eb4
+KSFinalDyFold 7dcf1285fc9ad441a7114ee441b81597bd04cd052d38b5f3f26aacc414cde724
+KSFinalDyInject f19631ccaf046fb768931fb55828a14ddc26a188cd8c9245a703189db6b8d2e3
+KSFinalDyCyclic 7dcf33ec44f0c1656fde82055da212e2c250bb1bbadcc5700c81b7ee85f0cafc
+KSFinalDyScan 0ad64e7bd7e019f857faa76b5ea91dc232af448c007dacd12f9d35f612ee3f81
+KSFinalDySpectrum 3af28ed4907a3eb67b4cc0a56e2510529a5cb98309801dfeb462177e02545f7a
+KSFinalDyEnumeration 8bf2aa99872b13e06dd0f333ee5d12d16e60d0b7782b80e5bfeeb125e4a5e6ed
+KSFinalDyAngle a87cb35c93e17fcdd9df25f14e7a3526947fc9e89ceab7408ee7af4cf9861559
+KSFinalDyBound fa458312746e280ea78893b8dc9c132cbbe626c812808453e950622b448cff26
+KSFinalDyHodge 80470db1d14350beb124adbe6704ff8b261acfbccc612219c8e8f3584482a06a
+KSFinalDyadicCheck b1d319ec0569557bda14d838f6eee02ed4089998597f43e78d421ad15b20844e
+'KSFinal.Dyadic.jet_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.center' does not depend on any axioms
+'KSFinal.Dyadic.jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.centre_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.familyScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.sync' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.forward_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.transport_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.erase_score_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.erase_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.vanish_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.gather' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.gather_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.screenAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.proper_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.available_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.family_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.legal_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.flat_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.plant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.graft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.plant_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.charge_plant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.gather_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.gather_graft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.three_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.screen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Level' does not depend on any axioms
+'KSFinal.Dyadic.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.upper' does not depend on any axioms
+'KSFinal.Dyadic.top_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.weight_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.weight_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.digit_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.gather_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.same_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.same_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.admitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.subdata' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.divides' depends on axioms: [propext]
+'KSFinal.Dyadic.all_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.three_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.lift_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.block_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.block_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.top_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.self_dual_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.Table' does not depend on any axioms
+'KSFinal.Dyadic.Eight.branches' depends on axioms: [propext]
+'KSFinal.Dyadic.Eight.residue' depends on axioms: [propext]
+'KSFinal.Dyadic.Eight.weight8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.U' depends on axioms: [propext]
+'KSFinal.Dyadic.Eight.V' depends on axioms: [propext]
+'KSFinal.Dyadic.Eight.valid' depends on axioms: [propext]
+'KSFinal.Dyadic.Eight.conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.missing' depends on axioms: [propext]
+'KSFinal.Dyadic.Eight.generated' depends on axioms: [propext, Quot.sound]
+'KSFinal.Dyadic.Eight.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.missing_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.readZero' depends on axioms: [propext, Quot.sound]
+'KSFinal.Dyadic.Eight.all_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.block01' depends on axioms: [propext]
+'KSFinal.Dyadic.Eight.coordinates' depends on axioms: [propext]
+'KSFinal.Dyadic.Eight.erase_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.exact_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.bounded' does not depend on any axioms
+'KSFinal.Dyadic.Eight.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.each_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.omitted_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.no_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.first_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.column' depends on axioms: [propext]
+'KSFinal.Dyadic.Eight.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Eight.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.Letter' does not depend on any axioms
+'KSFinal.Dyadic.Fermat.live' depends on axioms: [propext]
+'KSFinal.Dyadic.Fermat.opposite' does not depend on any axioms
+'KSFinal.Dyadic.Fermat.involutive' depends on axioms: [propext]
+'KSFinal.Dyadic.Fermat.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.normal_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.norm_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.norm_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.norm_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.chargeP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.chargeB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.Ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.two_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.opp_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.Word' does not depend on any axioms
+'KSFinal.Dyadic.Fermat.atom' depends on axioms: [Quot.sound]
+'KSFinal.Dyadic.Fermat.pair' depends on axioms: [Quot.sound]
+'KSFinal.Dyadic.Fermat.split' depends on axioms: [propext, Quot.sound]
+'KSFinal.Dyadic.Fermat.cell' depends on axioms: [propext, Quot.sound]
+'KSFinal.Dyadic.Fermat.val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.val_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.val_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.val_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.val_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.val_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.Makes' depends on axioms: [propext, Quot.sound]
+'KSFinal.Dyadic.Fermat.makes_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.atTop' does not depend on any axioms
+'KSFinal.Dyadic.Fermat.Flat' depends on axioms: [propext]
+'KSFinal.Dyadic.Fermat.Normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.Normalize.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.Normalize.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.Normalize.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.normalize_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.val_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.bit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.coeff_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.flat_makes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.exact_makes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.multiplier' does not depend on any axioms
+'KSFinal.Dyadic.Fermat.entry' depends on axioms: [propext]
+'KSFinal.Dyadic.Fermat.total' depends on axioms: [propext, Quot.sound]
+'KSFinal.Dyadic.Fermat.bit_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.bit_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.bit_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.even_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.lone_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.five_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.odd_unit' depends on axioms: [propext, Quot.sound]
+'KSFinal.Dyadic.Fermat.two_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.entry_not_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.parent_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.twin_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.rem' depends on axioms: [propext]
+'KSFinal.Dyadic.Fermat.half_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.residues' depends on axioms: [propext, Quot.sound]
+'KSFinal.Dyadic.Fermat.quartet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.odd_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.lower_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.wave_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.wave_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.irred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.eval_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.total_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.total_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.total_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.shift_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.sum_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.monomial_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.shift_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.scan_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.scan_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.scan_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.scan_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.scan_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.double_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.scan_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.atLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.rawScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.sum_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.observed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Weight.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.Labels' depends on axioms: [propext]
+'KSFinal.Dyadic.Fermat.token' depends on axioms: [propext]
+'KSFinal.Dyadic.Fermat.tokens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.size_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.exact_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.signed_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.half_rem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.five_odd' depends on axioms: [propext]
+'KSFinal.Dyadic.Fermat.angle_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.one_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.read_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.zero_of_conjugates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.pair_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.allSigns' depends on axioms: [propext, Quot.sound]
+'KSFinal.Dyadic.Fermat.residues_add' depends on axioms: [propext, Quot.sound]
+'KSFinal.Dyadic.Fermat.pair_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.made_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.Dyadic.Fermat.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 228 declarations
+Clean build PASS (local files)
+Inspector b477241a7fab6e41f2d00b83dc9649de6dae449753f1f08668785768d79afdb6
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.sum_layers
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_layer
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_layer -> KSFinal.Dyadic.Weight.double_norm
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_layer -> KSFinal.Dyadic.Weight.scan_fold
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_exact
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.scan_reduce
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.scan_zero
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect -> KSFinal.Dyadic.Weight.shift_at
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect -> KSFinal.Dyadic.Weight.sum_periodic
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect -> KSFinal.Dyadic.Weight.faithful
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect -> KSFinal.Dyadic.Weight.faithful -> KSFinal.Dyadic.Weight.positive
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect -> KSFinal.Dyadic.Weight.faithful -> KSFinal.Dyadic.Weight.negative
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect -> KSFinal.Dyadic.Weight.faithful -> KSFinal.Dyadic.Weight.negative -> KSFinal.Dyadic.Weight.anti
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect -> KSFinal.Dyadic.Weight.faithful -> KSFinal.Dyadic.Weight.negative -> KSFinal.Dyadic.Weight.anti -> KSFinal.Dyadic.Weight.coprime
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect -> KSFinal.Dyadic.Weight.faithful -> KSFinal.Dyadic.Weight.negative -> KSFinal.Dyadic.Weight.anti -> KSFinal.Dyadic.Weight.coprime -> KSFinal.Dyadic.Weight.irred
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect -> KSFinal.Dyadic.Weight.faithful -> KSFinal.Dyadic.Weight.negative -> KSFinal.Dyadic.Weight.anti -> KSFinal.Dyadic.Weight.coprime -> KSFinal.Dyadic.Weight.wave_lt
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect -> KSFinal.Dyadic.Weight.faithful -> KSFinal.Dyadic.Weight.negative -> KSFinal.Dyadic.Weight.anti -> KSFinal.Dyadic.Weight.coprime -> KSFinal.Dyadic.Weight.wave_ne
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_layer -> KSFinal.Dyadic.Weight.scan_fold -> KSFinal.Dyadic.Weight.fold
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_layer -> KSFinal.Dyadic.Weight.scan_fold -> KSFinal.Dyadic.Weight.fold -> KSFinal.Dyadic.Weight.carry
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect -> KSFinal.Dyadic.Weight.repeated -> KSFinal.Dyadic.Fermat.five_power
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_layer -> KSFinal.Dyadic.Weight.double_norm -> KSFinal.Dyadic.Fermat.norm_pull
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.Weight.observed_iff -> KSFinal.Dyadic.Weight.scan_layer -> KSFinal.Dyadic.Weight.double_norm -> KSFinal.Dyadic.Fermat.norm_pull -> KSFinal.Dyadic.weight_mod
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.jet
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.jet -> KSFinal.Dyadic.jet_zero
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.screen_iff -> KSFinal.Dyadic.available_le -> KSFinal.Dyadic.proper_read
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.screen_iff -> KSFinal.Dyadic.available_le -> KSFinal.Dyadic.proper_read -> KSFinal.Dyadic.sync
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.screen_iff -> KSFinal.Dyadic.available_le -> KSFinal.Dyadic.proper_read -> KSFinal.Dyadic.sync -> KSFinal.Dyadic.translated
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.screen_iff -> KSFinal.Dyadic.three_tree
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.screen_iff -> KSFinal.Dyadic.three_tree -> KSFinal.Dyadic.vanish_split
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.screen_iff -> KSFinal.Dyadic.three_tree -> KSFinal.Dyadic.vanish_split -> KSFinal.Dyadic.erase_score_zero
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.screen_iff -> KSFinal.Dyadic.three_tree -> KSFinal.Dyadic.vanish_split -> KSFinal.Dyadic.erase_score_zero -> KSFinal.Dyadic.transport_zero -> KSFinal.Dyadic.transfer
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.jet -> CycleRead.choose_bound -> CycleRead.cancel_small
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.jet -> CycleRead.choose_bound
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.jet -> CycleRead.eval_bound
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.screen_iff -> KSFinal.Dyadic.available_le -> KSFinal.Dyadic.proper_read -> KSFinal.Dyadic.sync -> CycleRead.expose
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.screen_iff -> KSFinal.Dyadic.available_le -> KSFinal.Dyadic.proper_read -> KSFinal.Dyadic.sync -> CycleRead.factor
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.screen_iff -> KSFinal.Dyadic.three_tree -> KSFinal.Dyadic.vanish_split -> CycleRead.neighboring
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.screen_iff -> KSFinal.Dyadic.three_tree -> KSFinal.Dyadic.vanish_split -> KSFinal.Dyadic.erase_score_zero -> CycleRead.erase_score
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.screen_iff -> KSFinal.Dyadic.available_le -> KSFinal.Dyadic.proper_read -> KSFinal.Dyadic.sync -> CycleRead.expose -> CycleRead.low_coeff
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.screen_iff -> KSFinal.Dyadic.available_le -> KSFinal.Dyadic.proper_read -> KSFinal.Dyadic.sync -> CycleRead.expose -> CycleRead.other_coeff
+KSFinal.Dyadic.Weight.complete -> KSFinal.Dyadic.quotient -> KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.screen_iff -> KSFinal.Dyadic.three_tree -> KSFinal.Dyadic.vanish_split -> CycleRead.read_centre
+KSFinal.Dyadic.minus -> KSFinal.Dyadic.screen_iff
+KSFinal.Dyadic.minus -> KSFinal.Dyadic.jet
+KSFinal.Dyadic.minus -> KSFinal.Dyadic.jet -> KSFinal.Dyadic.jet_zero
+KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.digit_formula -> KSFinal.Dyadic.weight_eval
+KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.digit_formula
+KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.top_weight
+KSFinal.Dyadic.all_layers -> KSFinal.Dyadic.plus -> KSFinal.Dyadic.screen_iff -> KSFinal.Dyadic.available_le
+KSFinal.Dyadic.top_missing -> KSFinal.Dyadic.block_visible
+KSFinal.Dyadic.top_missing -> KSFinal.Dyadic.block_visible -> KSFinal.Dyadic.block_val
+KSFinal.Dyadic.top_missing -> KSFinal.Dyadic.block_visible -> KSFinal.Dyadic.all_layers
+KSFinal.Dyadic.self_dual_free -> KSFinal.Dyadic.lift_independent
+KSFinal.Dyadic.self_dual_free -> KSFinal.Dyadic.lift_independent -> KSFinal.Dyadic.same_value
+KSFinal.Dyadic.self_dual_free -> KSFinal.Dyadic.lift_independent -> KSFinal.Dyadic.same_legal -> KSFinal.Dyadic.gather_dvd
+KSFinal.Dyadic.self_dual_free -> KSFinal.Dyadic.lift_independent -> KSFinal.Dyadic.same_legal -> KSFinal.Dyadic.gather_dvd -> KSFinal.Dyadic.weight_mod
+KSFinal.Dyadic.self_dual_free -> KSFinal.Dyadic.lift_independent -> KSFinal.Dyadic.same_legal
+KSFinal.Dyadic.Eight.four -> KSFinal.Dyadic.Eight.first_shared
+KSFinal.Dyadic.Eight.four -> KSFinal.Dyadic.Eight.first_shared -> KSFinal.Dyadic.Eight.signs
+KSFinal.Dyadic.Eight.four -> KSFinal.Dyadic.Eight.no_lower
+KSFinal.Dyadic.Eight.four -> KSFinal.Dyadic.Eight.no_lower -> KSFinal.Dyadic.Eight.omitted_degree
+KSFinal.Dyadic.Eight.four -> KSFinal.Dyadic.Eight.each_odd
+KSFinal.Dyadic.Eight.four -> KSFinal.Dyadic.Eight.each_odd -> KSFinal.Dyadic.Eight.exact_eight
+KSFinal.Dyadic.Eight.four -> KSFinal.Dyadic.Eight.each_odd -> KSFinal.Dyadic.Eight.exact_eight -> KSFinal.Dyadic.Eight.erase_two
+KSFinal.Dyadic.Eight.four -> KSFinal.Dyadic.Eight.each_odd -> KSFinal.Dyadic.Eight.exact_eight -> KSFinal.Dyadic.Eight.all_even -> KSFinal.Dyadic.Eight.missing_even
+KSFinal.Dyadic.Eight.four -> KSFinal.Dyadic.Eight.each_odd -> KSFinal.Dyadic.Eight.parity
+KSFinal.Dyadic.Eight.four -> KSFinal.Dyadic.Eight.first_shared -> KSFinal.Dyadic.Eight.conditions
+KSFinal.Dyadic.Eight.four -> KSFinal.Dyadic.Eight.first_shared -> KSFinal.Dyadic.Eight.conditions -> KSFinal.Dyadic.Eight.input
+KSFinal.Dyadic.Eight.four -> KSFinal.Dyadic.Eight.character
+KSFinal.Dyadic.Eight.primitive -> KSFinal.Dyadic.Eight.input
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.made_signs
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.made_signs -> KSFinal.Dyadic.Fermat.pair_signs -> KSFinal.Dyadic.Fermat.pair_read
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.made_signs -> KSFinal.Dyadic.Fermat.quartet
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates -> KSFinal.Dyadic.Fermat.read_word -> KSFinal.Dyadic.Fermat.angle -> KSFinal.Dyadic.Fermat.half_rem
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates -> KSFinal.Dyadic.Fermat.read_word -> KSFinal.Dyadic.Fermat.angle -> KSFinal.Dyadic.Fermat.entry_not_zero
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.made_signs -> KSFinal.Dyadic.Fermat.quartet -> KSFinal.Dyadic.Fermat.two_order
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.made_signs -> KSFinal.Dyadic.Fermat.quartet -> KSFinal.Dyadic.Fermat.twin_entry
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.made_signs -> KSFinal.Dyadic.Fermat.quartet -> KSFinal.Dyadic.Fermat.parent_entry
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.made_signs -> KSFinal.Dyadic.Fermat.quartet -> KSFinal.Dyadic.Fermat.twin_entry -> KSFinal.Dyadic.Fermat.five_power
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.made_signs -> KSFinal.Dyadic.Fermat.quartet -> KSFinal.Dyadic.Fermat.half_sum
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.made_signs -> KSFinal.Dyadic.Fermat.quartet -> KSFinal.Dyadic.Fermat.half_sum -> KSFinal.Dyadic.Fermat.rem
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates -> KSFinal.Dyadic.Fermat.total_bound
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates -> KSFinal.Dyadic.Fermat.total_bound -> KSFinal.Dyadic.Fermat.one_bound
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates -> KSFinal.Dyadic.Fermat.read_word
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates -> KSFinal.Dyadic.Fermat.read_word -> KSFinal.Dyadic.Fermat.angle
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates -> KSFinal.Dyadic.Fermat.read_word -> KSFinal.Dyadic.Fermat.angle -> KSFinal.Dyadic.Fermat.angle_pos
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates -> KSFinal.Dyadic.Fermat.read_word -> KSFinal.Dyadic.Fermat.angle -> KSFinal.Dyadic.Fermat.signed_remainder
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple -> KSFinal.Dyadic.Fermat.bit_vanish
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple -> KSFinal.Dyadic.Fermat.bit_vanish -> KSFinal.Dyadic.Fermat.bit_total
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple -> KSFinal.Dyadic.Fermat.bit_vanish -> KSFinal.Dyadic.Fermat.bit_total -> KSFinal.Dyadic.Fermat.bit_entry
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple -> KSFinal.Dyadic.Fermat.exact_makes
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple -> KSFinal.Dyadic.Fermat.exact_makes -> KSFinal.Dyadic.Fermat.makes_zero
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple -> KSFinal.Dyadic.Fermat.exact_makes -> KSFinal.Dyadic.Fermat.makes_zero -> KSFinal.Dyadic.Fermat.val_cell
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple -> KSFinal.Dyadic.Fermat.exact_makes -> KSFinal.Dyadic.Fermat.makes_zero -> KSFinal.Dyadic.Fermat.val_cell -> KSFinal.Dyadic.Fermat.val_split
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple -> KSFinal.Dyadic.Fermat.exact_makes -> KSFinal.Dyadic.Fermat.makes_zero -> KSFinal.Dyadic.Fermat.val_cell -> KSFinal.Dyadic.Fermat.val_split -> KSFinal.Dyadic.Fermat.norm_split
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple -> KSFinal.Dyadic.Fermat.exact_makes -> KSFinal.Dyadic.Fermat.makes_zero -> KSFinal.Dyadic.Fermat.val_pair
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple -> KSFinal.Dyadic.Fermat.exact_makes -> KSFinal.Dyadic.Fermat.normalize
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple -> KSFinal.Dyadic.Fermat.exact_makes -> KSFinal.Dyadic.Fermat.normalize -> KSFinal.Dyadic.Fermat.normalize_node
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple -> KSFinal.Dyadic.Fermat.exact_makes -> KSFinal.Dyadic.Fermat.normalize -> KSFinal.Dyadic.Fermat.normalize_node -> KSFinal.Dyadic.Fermat.pull
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple -> KSFinal.Dyadic.Fermat.exact_makes -> KSFinal.Dyadic.Fermat.flat_makes
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple -> KSFinal.Dyadic.Fermat.exact_makes -> KSFinal.Dyadic.Fermat.flat_makes -> KSFinal.Dyadic.Fermat.partner
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple -> KSFinal.Dyadic.Fermat.exact_makes -> KSFinal.Dyadic.Fermat.flat_makes -> KSFinal.Dyadic.Fermat.partner -> KSFinal.Dyadic.Fermat.coeff_count
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.even_tuple -> KSFinal.Dyadic.Fermat.exact_makes -> KSFinal.Dyadic.Fermat.flat_makes -> KSFinal.Dyadic.Fermat.partner -> KSFinal.Dyadic.Fermat.bit_count
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates -> KSFinal.Dyadic.Fermat.read_word -> KSFinal.Dyadic.Fermat.angle -> KSFinal.Dyadic.Weight.scan_layer
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates -> KSFinal.Dyadic.Weight.scan_exact
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect -> KSFinal.Dyadic.Weight.faithful
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect -> KSFinal.Dyadic.Weight.faithful -> KSFinal.Dyadic.Weight.negative -> KSFinal.Dyadic.Weight.fold
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect -> KSFinal.Dyadic.Weight.faithful -> KSFinal.Dyadic.Weight.negative -> KSFinal.Dyadic.Weight.fold -> KSFinal.Dyadic.Weight.carry
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect -> KSFinal.Dyadic.Weight.faithful -> KSFinal.Dyadic.Weight.negative -> KSFinal.Dyadic.Weight.anti -> KSFinal.Dyadic.Weight.coprime
+KSFinal.Dyadic.Fermat.criterion -> KSFinal.Dyadic.Fermat.zero_of_conjugates -> KSFinal.Dyadic.Weight.scan_exact -> KSFinal.Dyadic.Weight.detect -> KSFinal.Dyadic.Weight.faithful -> KSFinal.Dyadic.Weight.negative -> KSFinal.Dyadic.Weight.anti -> KSFinal.Dyadic.Weight.coprime -> KSFinal.Dyadic.Weight.irred
+KSFinal.Dyadic.Fermat.exact_index -> KSFinal.Dyadic.Fermat.covers
+KSFinal.Dyadic.Fermat.exact_index -> KSFinal.Dyadic.Fermat.size_labels
+KSFinal.Dyadic.Fermat.exact_index -> KSFinal.Dyadic.Fermat.covers -> KSFinal.Dyadic.Fermat.odd_expansion
+KSFinal.Dyadic.Fermat.exact_index -> KSFinal.Dyadic.Fermat.covers -> KSFinal.Dyadic.Fermat.lower_entry
+KSFinal.Dyadic.Fermat.exact_index -> KSFinal.Dyadic.Fermat.covers -> KSFinal.Dyadic.Fermat.odd_expansion -> KSFinal.Dyadic.Fermat.five_power
+KSFinal.Dyadic.Fermat.lone_half -> KSFinal.Dyadic.Fermat.makes_zero
+Proof term paths PASS: 123
+leanchecker --fresh KSFinalDyadicCheck
+replaying KSFinalDyadicCheck with --fresh
+Kernel replay PASS
