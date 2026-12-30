@@ -1,0 +1,43 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+RectCapBound 65ea5cfe9d6b38ecc1637542f4985b4883a3176f46df34bfd515b3a52c5595e7
+RectCapExact 28a5a856ad0d60e04655df4bb947890c500cc8a80fd8ede44d7a4e9ebc703b7a
+RectCapAudit 7fb217a7676a81d46d7a4adb71b1b2746213641f3f289eef36185837207ef1a0
+'RectCap.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectCap.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectCap.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectCap.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectCap.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectCap.exactTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectCap.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectCap.lowest_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectCap.lowest_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectCap.integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectCap.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 11 declarations
+Clean build PASS (local files)
+Inspector 273d652c10c851ddd05095b67b668fe96dc8a1efbdb1f2b5b5d335479fd83542
+RectCap.lowest_ten -> RectCap.exactTest
+RectCap.lowest_ten -> RectCap.exactTest -> RectCap.single
+RectCap.lowest_ten -> RectCap.exactTest -> RectCap.pack
+RectCap.lowest_ten -> RectCap.exactTest -> RectCap.single -> RectCap.boxes
+RectCap.lowest_ten -> RectCap.exactTest -> RectCap.pack -> RectCap.cut
+RectCap.lowest_six -> RectCap.lowest_six._simp_1_1 -> RectCap.six
+RectCap.lowest_six -> RectCap.lowest_six._simp_1_1 -> RectCap.six -> RectCap.exactTest
+RectCap.lowest_six -> RectCap.lowest_six._simp_1_1 -> RectCap.six -> RectCap.exactTest -> RectCap.single
+RectCap.lowest_six -> RectCap.lowest_six._simp_1_1 -> RectCap.six -> RectCap.exactTest -> RectCap.pack
+RectCap.lowest_six -> RectCap.lowest_six._simp_1_1 -> RectCap.six -> RectCap.exactTest -> RectCap.single -> RectCap.boxes
+RectCap.lowest_six -> RectCap.lowest_six._simp_1_1 -> RectCap.six -> RectCap.exactTest -> RectCap.pack -> RectCap.cut
+RectCap.limit -> RectCap.cut
+RectCap.integer_gap -> RectCap.exactTest
+RectCap.integer_gap -> RectCap.exactTest -> RectCap.pack
+RectCap.integer_gap -> RectCap.exactTest -> RectCap.single
+RectCap.exactTest -> RectCap.single
+RectCap.exactTest -> RectCap.pack
+RectCap.exactTest -> RectCap.pack -> RectCap.cut
+Proof term paths PASS: 18
+Local module replay PASS 3
+leanchecker --fresh RectCapAudit
+replaying RectCapAudit with --fresh
+Kernel replay PASS
