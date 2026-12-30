@@ -1,0 +1,82 @@
+import KSFinalHodgeWidthCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.of_exact
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.inside
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.good_convex
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.Word.in_P
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.average_step
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.clear_point
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.clear_span
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.Denom.add
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.Denom.scale
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.Reach.intTimes
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.fit_from_box
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.of_equality
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.peel
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.peel_fit
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.in_Q
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.face_witness
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.signs_good
+  proofChain env ``KSFinal.HodgeWidth.criterion ``KSFinal.HodgeWidth.Word.known
+  proofChain env ``KSFinal.HodgeWidth.Chamber.criterion_path ``KSFinal.HodgeWidth.Chamber.path_exists
+  proofChain env ``KSFinal.HodgeWidth.Chamber.criterion_path ``KSFinal.HodgeWidth.exact_at_minimum
+  proofChain env ``KSFinal.HodgeWidth.Chamber.criterion_path ``KSFinal.HodgeWidth.Chamber.conjugate
+  proofChain env ``KSFinal.HodgeWidth.Chamber.criterion_path ``KSFinal.HodgeWidth.finite_endpoints
+  proofChain env ``KSFinal.HodgeWidth.Chamber.criterion_path ``KSFinal.HodgeWidth.Chamber.word_iff
+  proofChain env ``KSFinal.HodgeWidth.Chamber.criterion_path ``KSFinal.HodgeWidth.Chamber.end_step
+  proofChain env ``KSFinal.HodgeWidth.Chamber.criterion_path ``KSFinal.HodgeWidth.Chamber.shift_bound
+  proofChain env ``KSFinal.HodgeWidth.Chamber.criterion_path ``KSFinal.HodgeWidth.Chamber.reflected
+  proofChain env ``KSFinal.HodgeWidth.Chamber.criterion_path ``KSFinal.HodgeWidth.Chamber.reflect_add
+  proofChain env ``KSFinal.HodgeWidth.Chamber.criterion_path ``KSFinal.HodgeWidth.of_equality
+  proofChain env ``KSFinal.HodgeWidth.Chamber.criterion_path ``KSFinal.HodgeWidth.peel
+  proofChain env ``KSFinal.HodgeWidth.Chamber.criterion_path ``KSFinal.HodgeWidth.clear_span
+  proofChain env ``KSFinal.HodgeWidth.Chamber.criterion_path ``KSFinal.HodgeWidth.pad
+  proofChain env ``KSFinal.HodgeWidth.gap_grows ``KSFinal.HodgeWidth.persistent_gap
+  proofChain env ``KSFinal.HodgeWidth.gap_grows ``KSFinal.HodgeWidth.ray_minimum
+  proofChain env ``KSFinal.HodgeWidth.gap_grows ``KSFinal.HodgeWidth.finite_atoms
+  proofChain env ``KSFinal.HodgeWidth.gap_grows ``KSFinal.HodgeWidth.slope_on_words
+  proofChain env ``KSFinal.HodgeWidth.gap_grows ``KSFinal.HodgeWidth.peel_atom
+  proofChain env ``KSFinal.HodgeWidth.gap_grows ``KSFinal.HodgeWidth.Word.counts
+  proofChain env ``KSFinal.HodgeWidth.gap_grows ``KSFinal.HodgeWidth.subtract_counts
+  proofChain env ``KSFinal.HodgeWidth.gap_grows ``KSFinal.HodgeWidth.words_from_counts
+  proofChain env ``KSFinal.HodgeWidth.gap_grows ``KSFinal.HodgeWidth.pad
+  proofChain env ``KSFinal.HodgeWidth.gap_grows ``KSFinal.HodgeWidth.Word.in_P
+  proofChain env ``KSFinal.HodgeWidth.gap_grows ``KSFinal.HodgeWidth.average_scale
+  proofChain env ``KSFinal.HodgeWidth.gap_grows ``KSFinal.HodgeWidth.Fits.scale
+  proofChain env ``KSFinal.HodgeWidth.eventual_linear ``KSFinal.HodgeWidth.minimum_costs
+  proofChain env ``KSFinal.HodgeWidth.eventual_linear ``KSFinal.HodgeWidth.period_stabilizes
+  proofChain env ``KSFinal.HodgeWidth.eventual_linear ``KSFinal.HodgeWidth.ray_minimum
+  proofChain env ``KSFinal.HodgeWidth.eventual_linear ``KSFinal.HodgeWidth.Word.counts
+  proofChain env ``KSFinal.HodgeWidth.cube_path ``KSFinal.HodgeWidth.Chamber.word_iff
+  proofChain env ``KSFinal.HodgeWidth.cube_path ``KSFinal.HodgeWidth.Chamber.shift_bound
+  proofChain env ``KSFinal.HodgeWidth.cube_path ``KSFinal.HodgeWidth.cube_all
+  proofChain env ``KSFinal.HodgeWidth.cube_path ``KSFinal.HodgeWidth.cube_finite
+  proofChain env ``KSFinal.HodgeWidth.cube_equal ``KSFinal.HodgeWidth.cube_all
+  proofChain env ``KSFinal.HodgeWidth.cube_equal ``KSFinal.HodgeWidth.of_exact

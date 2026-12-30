@@ -1,0 +1,67 @@
+import KSFinalRealTreeCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.RealTree.anchored_exact ``KSFinal.RealTree.cancel_row
+  proofChain env ``KSFinal.RealTree.star_generation ``KSFinal.RealTree.anchored_exact
+  proofChain env ``KSFinal.RealTree.star_generation ``KSFinal.RealTree.cancel_row
+  proofChain env ``KSFinal.RealTree.star_generation ``KSFinal.RealTree.rect_degenerate
+  proofChain env ``KSFinal.RealTree.forest_generation ``KSFinal.RealTree.paired_exact
+  proofChain env ``KSFinal.RealTree.forest_generation ``KSFinal.RealTree.forest_symm
+  proofChain env ``KSFinal.RealTree.forest_generation ``KSFinal.RealTree.defect_eq_zero
+  proofChain env ``KSFinal.RealTree.forest_generation ``KSFinal.RealTree.defect_sum
+  proofChain env ``KSFinal.RealTree.forest_generation ``KSFinal.RealTree.defect_self
+  proofChain env ``KSFinal.RealTree.forest_generation ``KSFinal.RealTree.defect_symm
+  proofChain env ``KSFinal.RealTree.forest_generation ``KSFinal.RealTree.paired_row
+  proofChain env ``KSFinal.RealTree.forest_generation ``KSFinal.RealTree.rect_balanced
+  proofChain env ``KSFinal.RealTree.forest_generation ``KSFinal.RealTree.side_sum
+  proofChain env ``KSFinal.RealTree.forest_generation ``KSFinal.RealTree.recover_diagonal
+  proofChain env ``KSFinal.RealTree.forest_generation ``KSFinal.RealTree.paired_entry
+  proofChain env ``KSFinal.RealTree.forest_generation ``KSFinal.RealTree.paired_term
+  proofChain env ``KSFinal.RealTree.forest_generation ``KSFinal.RealTree.diff_sites
+  proofChain env ``KSFinal.RealTree.complete_grid ``KSFinal.RealTree.pack_one
+  proofChain env ``KSFinal.RealTree.complete_grid ``KSFinal.RealTree.token_total
+  proofChain env ``KSFinal.RealTree.complete_grid ``KSFinal.RealTree.Packing.lower
+  proofChain env ``KSFinal.RealTree.signed_grid ``KSFinal.RealTree.signed_packet
+  proofChain env ``KSFinal.RealTree.signed_grid ``KSFinal.RealTree.complete_grid
+  proofChain env ``KSFinal.RealTree.signed_grid ``KSFinal.RealTree.pack_one
+  proofChain env ``KSFinal.RealTree.signed_grid ``KSFinal.RealTree.token_total
+  proofChain env ``KSFinal.RealTree.best_shift ``KSFinal.RealTree.signed_bound
+  proofChain env ``KSFinal.RealTree.best_shift ``KSFinal.RealTree.signed_best
+  proofChain env ``KSFinal.RealTree.star_recover ``KSFinal.RealTree.middle_to_rectangle
+  proofChain env ``KSFinal.RealTree.star_recover ``KSFinal.RealPairs.recover_switch
+  proofChain env ``KSFinal.RealTree.star_recover ``KSFinal.RealPairs.switch_coeff
+  proofChain env ``KSFinal.RealTree.star_recover ``KSFinal.RealPairs.reversed_grid
+  proofChain env ``KSFinal.RealTree.star_recover ``KSFinal.RealPairs.reversed_alt
+  proofChain env ``KSFinal.RealTree.triangle_coefficient ``KSFinal.RealTree.through_eq
+  proofChain env ``KSFinal.RealTree.addMiddle_injective ``KSFinal.RealTree.retract
+  proofChain env ``KSFinal.RealTree.d_two ``KSFinal.RealPairs.trace_family
+  proofChain env ``KSFinal.RealTree.d_five ``KSFinal.RealPairs.trace_family
+  proofChain env ``KSFinal.RealTree.no_proper ``KSFinal.RealTree.path_constant
+  proofChain env ``KSFinal.RealTree.no_proper ``KSFinal.RealTree.neg_self
+  proofChain env ``KSFinal.RealTree.length_exact ``KSFinal.RealTree.length_lower

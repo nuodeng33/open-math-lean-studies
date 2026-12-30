@@ -1,0 +1,64 @@
+import KSFinalUniversalSourceCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.UniversalSource.shortest_path ``KSFinal.UniversalSource.source_path
+  proofChain env ``KSFinal.UniversalSource.shortest_path ``KSFinal.UniversalSource.lift_word
+  proofChain env ``KSFinal.UniversalSource.shortest_path ``KSFinal.UniversalSource.source_iff
+  proofChain env ``KSFinal.UniversalSource.shortest_path ``KSFinal.UniversalSource.read_word
+  proofChain env ``KSFinal.UniversalSource.shortest_path ``KSFinal.UniversalSource.contained
+  proofChain env ``KSFinal.UniversalSource.shortest_path ``KSFinal.UniversalSource.full_reads
+  proofChain env ``KSFinal.UniversalSource.shortest_path ``KSFinal.HodgeWidth.Chamber.word_iff
+  proofChain env ``KSFinal.UniversalSource.shortest_path ``KSFinal.HodgeWidth.Chamber.shift_bound
+  proofChain env ``KSFinal.UniversalSource.shortest_path ``KSFinal.HodgeWidth.Chamber.end_step
+  proofChain env ``KSFinal.UniversalSource.shortest_path ``KSFinal.HodgeWidth.Chamber.reflected
+  proofChain env ``KSFinal.UniversalSource.all_or_linear ``KSFinal.HodgeWidth.gap_grows
+  proofChain env ``KSFinal.UniversalSource.all_or_linear ``KSFinal.HodgeWidth.ray_minimum
+  proofChain env ``KSFinal.UniversalSource.all_or_linear ``KSFinal.HodgeWidth.finite_atoms
+  proofChain env ``KSFinal.UniversalSource.all_or_linear ``KSFinal.HodgeWidth.peel_atom
+  proofChain env ``KSFinal.UniversalSource.all_or_linear ``KSFinal.HodgeWidth.persistent_gap
+  proofChain env ``KSFinal.UniversalSource.all_or_linear ``KSFinal.HodgeWidth.of_equality
+  proofChain env ``KSFinal.UniversalSource.all_or_linear ``KSFinal.HodgeWidth.peel_fit
+  proofChain env ``KSFinal.UniversalSource.all_or_linear ``KSFinal.HodgeWidth.good_convex
+  proofChain env ``KSFinal.UniversalSource.all_or_linear ``KSFinal.HodgeWidth.face_witness
+  proofChain env ``KSFinal.UniversalSource.all_or_linear ``KSFinal.UniversalSource.idempotent
+  proofChain env ``KSFinal.UniversalSource.all_or_linear ``KSFinal.UniversalSource.space_fixed
+  proofChain env ``KSFinal.UniversalSource.all_or_linear ``KSFinal.UniversalSource.complete_paired
+  proofChain env ``KSFinal.UniversalSource.all_or_linear ``KSFinal.UniversalSource.read_word
+  proofChain env ``KSFinal.UniversalSource.finite_test ``KSFinal.UniversalSource.test_exact
+  proofChain env ``KSFinal.UniversalSource.finite_test ``KSFinal.UniversalSource.test_finite
+  proofChain env ``KSFinal.UniversalSource.finite_test ``KSFinal.UniversalSource.atoms_suffice
+  proofChain env ``KSFinal.UniversalSource.finite_test ``KSFinal.UniversalSource.find_test
+  proofChain env ``KSFinal.UniversalSource.finite_test ``KSFinal.UniversalSource.slack_fits
+  proofChain env ``KSFinal.UniversalSource.finite_test ``KSFinal.UniversalSource.slack_inj
+  proofChain env ``KSFinal.UniversalSource.finite_test ``KSFinal.UniversalSource.zero_only
+  proofChain env ``KSFinal.UniversalSource.finite_test ``KSFinal.HodgeWidth.Reach.neg
+  proofChain env ``KSFinal.UniversalSource.test_missing ``KSFinal.UniversalSource.test_exact
+  proofChain env ``KSFinal.UniversalSource.test_missing ``KSFinal.UniversalSource.atoms_suffice
+  proofChain env ``KSFinal.UniversalSource.all_coroots ``KSFinal.UniversalSource.decomposition
+  proofChain env ``KSFinal.UniversalSource.all_coroots ``KSFinal.UniversalSource.integral_coroot

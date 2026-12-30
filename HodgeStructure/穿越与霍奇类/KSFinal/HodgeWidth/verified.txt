@@ -1,0 +1,167 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+KSFinalHwWords 65af8da02c9c3db3d540e68205237884b1a89e963b4726823f595f7209b14a60
+KSFinalHwFace 8adbd8ba4f87f9b897db4530ffb747e83d0c02cc26f25aa43b0a8dc1996920ec
+KSFinalHwPeel 4dc2f4e748cf2dd8182f7a45987584756c32f6bb3430c5adb308aa103c1f8ac7
+KSFinalHwClear 4941fca8c6d437c8a7cfb72591e7fc82d0adf9ee6074599b271ed9bca1fa57f7
+KSFinalHwCriterion 58c7b03574a1904fef8f8a6f07ac9cdc8238e9c3140505db9c7fe0ed31161b85
+KSFinalHwChamber 232890f31a231b56c81466f9afd02ae19b22e5d0f2445aaa2109284805ddca9c
+KSFinalHwPaths ac206b66df9cf86865672ddda374dcdd0a5ef5e574b06853c0d0c2e5c3bf6b79
+KSFinalHwCount b2983e365fb890c6175aec659bfe3459c9a080be05cf8f8b4ae8dca04f9a0c18
+KSFinalHwRay e9666ca1105f20cb1003c1f8ad9d880c758bef06ec37aa95dff9342c86149e34
+KSFinalHwGap dc55e0bd79dfab267a79f1b16dd76d36abc1012ac8b8426ab7b2ca6e65c159f6
+KSFinalHwWeyl 05a98228fbd5a8b753a5b66a0f398b4ba1b5c71346e92740d3c6dabd64067a48
+KSFinalHwPeriod 0bee1326ba75f36ef3f69daeaa2004f1fa14ab634cdf5b5a60410a2ff29d1b85
+KSFinalHwCube 6db5199fb317f94d9bf6f084ea3350d4cd3d6cab55d41426ebbb1d63e2d7cf50
+KSFinalHodgeWidthCheck 05956955b0144451c7c2730ac244f2fbd1e756a4ff657e35d1549116ea511baa
+'KSFinal.HodgeWidth.Vec' does not depend on any axioms
+'KSFinal.HodgeWidth.RatVec' does not depend on any axioms
+'KSFinal.HodgeWidth.Signs' does not depend on any axioms
+'KSFinal.HodgeWidth.Paired' does not depend on any axioms
+'KSFinal.HodgeWidth.Word' depends on axioms: [propext]
+'KSFinal.HodgeWidth.Reach' depends on axioms: [propext]
+'KSFinal.HodgeWidth.Fits' does not depend on any axioms
+'KSFinal.HodgeWidth.Exact' depends on axioms: [propext]
+'KSFinal.HodgeWidth.single' depends on axioms: [propext, Quot.sound]
+'KSFinal.HodgeWidth.Word.plus' depends on axioms: [propext, Quot.sound]
+'KSFinal.HodgeWidth.Word.opposite' depends on axioms: [propext, Quot.sound]
+'KSFinal.HodgeWidth.Word.repeat' depends on axioms: [propext, Quot.sound]
+'KSFinal.HodgeWidth.Reach.plus' depends on axioms: [propext, Quot.sound]
+'KSFinal.HodgeWidth.Reach.times' depends on axioms: [propext, Quot.sound]
+'KSFinal.HodgeWidth.Reach.neg' depends on axioms: [propext, Quot.sound]
+'KSFinal.HodgeWidth.Reach.intTimes' depends on axioms: [propext, Quot.sound]
+'KSFinal.HodgeWidth.Word.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Known' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.OnFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.known_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.signs_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.good_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.face_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Word.known' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.in_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.peel_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.of_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Denom.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Denom.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.clear_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.fit_from_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.clear_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.average_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Word.in_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.of_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.average_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Fits.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.persistent_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Chamber' depends on axioms: [propext, Quot.sound]
+'KSFinal.HodgeWidth.Chamber.dominant' depends on axioms: [propext, Quot.sound]
+'KSFinal.HodgeWidth.Chamber.reflect' depends on axioms: [propext, Quot.sound]
+'KSFinal.HodgeWidth.Chamber.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Chamber.reflect_add' depends on axioms: [propext, Quot.sound]
+'KSFinal.HodgeWidth.Chamber.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Chamber.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Chamber.Path' depends on axioms: [propext, Quot.sound]
+'KSFinal.HodgeWidth.Chamber.end_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Chamber.word_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Chamber.path_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.resultant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.count_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.resultant_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Word.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.words_from_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.subtract_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.finite_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.peel_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.slope_on_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.ray_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.exact_at_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.gap_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.finite_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Chamber.Compatible' depends on axioms: [propext, Quot.sound]
+'KSFinal.HodgeWidth.Chamber.Same' depends on axioms: [propext]
+'KSFinal.HodgeWidth.Chamber.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.Chamber.criterion_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.period_stabilizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.minimum_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.eventual_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.cube' does not depend on any axioms
+'KSFinal.HodgeWidth.cube_signs' does not depend on any axioms
+'KSFinal.HodgeWidth.cube_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.cube_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.cube_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.cube_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.HodgeWidth.cube_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 90 declarations
+Clean build PASS (local files)
+Inspector 0defbae02a97ae2839c1b3e02a18291bd0935dd2599a2bba19dd9e9e0ae2a5a9
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_exact
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_exact -> KSFinal.HodgeWidth.inside
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_exact -> KSFinal.HodgeWidth.inside -> KSFinal.HodgeWidth.good_convex
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_exact -> KSFinal.HodgeWidth.Word.in_P
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_exact -> KSFinal.HodgeWidth.Word.in_P -> KSFinal.HodgeWidth.average_step
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_exact -> KSFinal.HodgeWidth.clear_point
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_exact -> KSFinal.HodgeWidth.clear_point -> KSFinal.HodgeWidth.clear_span
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_exact -> KSFinal.HodgeWidth.clear_point -> KSFinal.HodgeWidth.clear_span -> KSFinal.HodgeWidth.Denom.add
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_exact -> KSFinal.HodgeWidth.clear_point -> KSFinal.HodgeWidth.clear_span -> KSFinal.HodgeWidth.Denom.scale
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_exact -> KSFinal.HodgeWidth.clear_point -> KSFinal.HodgeWidth.clear_span -> KSFinal.HodgeWidth.Denom.scale -> KSFinal.HodgeWidth.Reach.intTimes
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_exact -> KSFinal.HodgeWidth.clear_point -> KSFinal.HodgeWidth.fit_from_box
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_equality
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_equality -> KSFinal.HodgeWidth.peel
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_equality -> KSFinal.HodgeWidth.peel -> KSFinal.HodgeWidth.peel_fit
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_equality -> KSFinal.HodgeWidth.peel -> KSFinal.HodgeWidth.in_Q
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_equality -> KSFinal.HodgeWidth.peel -> KSFinal.HodgeWidth.face_witness
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_exact -> KSFinal.HodgeWidth.inside -> KSFinal.HodgeWidth.signs_good
+KSFinal.HodgeWidth.criterion -> KSFinal.HodgeWidth.of_equality -> KSFinal.HodgeWidth.peel -> KSFinal.HodgeWidth.in_Q -> KSFinal.HodgeWidth.Word.known
+KSFinal.HodgeWidth.Chamber.criterion_path -> KSFinal.HodgeWidth.Chamber.path_exists
+KSFinal.HodgeWidth.Chamber.criterion_path -> KSFinal.HodgeWidth.exact_at_minimum
+KSFinal.HodgeWidth.Chamber.criterion_path -> KSFinal.HodgeWidth.Chamber.conjugate
+KSFinal.HodgeWidth.Chamber.criterion_path -> KSFinal.HodgeWidth.Chamber.conjugate -> KSFinal.HodgeWidth.finite_endpoints
+KSFinal.HodgeWidth.Chamber.criterion_path -> KSFinal.HodgeWidth.Chamber.word_iff
+KSFinal.HodgeWidth.Chamber.criterion_path -> KSFinal.HodgeWidth.Chamber.word_iff -> KSFinal.HodgeWidth.Chamber.end_step
+KSFinal.HodgeWidth.Chamber.criterion_path -> KSFinal.HodgeWidth.Chamber.word_iff -> KSFinal.HodgeWidth.Chamber.end_step -> KSFinal.HodgeWidth.Chamber.shift_bound
+KSFinal.HodgeWidth.Chamber.criterion_path -> KSFinal.HodgeWidth.Chamber.conjugate -> KSFinal.HodgeWidth.Chamber.reflected
+KSFinal.HodgeWidth.Chamber.criterion_path -> KSFinal.HodgeWidth.Chamber.conjugate -> KSFinal.HodgeWidth.Chamber.reflected -> KSFinal.HodgeWidth.Chamber.reflect_add
+KSFinal.HodgeWidth.Chamber.criterion_path -> KSFinal.HodgeWidth.Chamber.path_exists -> KSFinal.HodgeWidth.of_equality
+KSFinal.HodgeWidth.Chamber.criterion_path -> KSFinal.HodgeWidth.Chamber.path_exists -> KSFinal.HodgeWidth.of_equality -> KSFinal.HodgeWidth.peel
+KSFinal.HodgeWidth.Chamber.criterion_path -> KSFinal.HodgeWidth.exact_at_minimum -> KSFinal.HodgeWidth.of_exact -> KSFinal.HodgeWidth.clear_point -> KSFinal.HodgeWidth.clear_span
+KSFinal.HodgeWidth.Chamber.criterion_path -> KSFinal.HodgeWidth.exact_at_minimum -> KSFinal.HodgeWidth.pad
+KSFinal.HodgeWidth.gap_grows -> KSFinal.HodgeWidth.persistent_gap
+KSFinal.HodgeWidth.gap_grows -> KSFinal.HodgeWidth.ray_minimum
+KSFinal.HodgeWidth.gap_grows -> KSFinal.HodgeWidth.ray_minimum -> KSFinal.HodgeWidth.finite_atoms
+KSFinal.HodgeWidth.gap_grows -> KSFinal.HodgeWidth.ray_minimum -> KSFinal.HodgeWidth.slope_on_words
+KSFinal.HodgeWidth.gap_grows -> KSFinal.HodgeWidth.ray_minimum -> KSFinal.HodgeWidth.peel_atom
+KSFinal.HodgeWidth.gap_grows -> KSFinal.HodgeWidth.ray_minimum -> KSFinal.HodgeWidth.peel_atom -> KSFinal.HodgeWidth.Word.counts
+KSFinal.HodgeWidth.gap_grows -> KSFinal.HodgeWidth.ray_minimum -> KSFinal.HodgeWidth.peel_atom -> KSFinal.HodgeWidth.subtract_counts
+KSFinal.HodgeWidth.gap_grows -> KSFinal.HodgeWidth.ray_minimum -> KSFinal.HodgeWidth.words_from_counts
+KSFinal.HodgeWidth.gap_grows -> KSFinal.HodgeWidth.pad
+KSFinal.HodgeWidth.gap_grows -> KSFinal.HodgeWidth.persistent_gap -> KSFinal.HodgeWidth.Word.in_P
+KSFinal.HodgeWidth.gap_grows -> KSFinal.HodgeWidth.persistent_gap -> KSFinal.HodgeWidth.average_scale
+KSFinal.HodgeWidth.gap_grows -> KSFinal.HodgeWidth.Fits.scale
+KSFinal.HodgeWidth.eventual_linear -> KSFinal.HodgeWidth.minimum_costs
+KSFinal.HodgeWidth.eventual_linear -> KSFinal.HodgeWidth.period_stabilizes
+KSFinal.HodgeWidth.eventual_linear -> KSFinal.HodgeWidth.ray_minimum
+KSFinal.HodgeWidth.eventual_linear -> KSFinal.HodgeWidth.ray_minimum -> KSFinal.HodgeWidth.peel_atom -> KSFinal.HodgeWidth.Word.counts
+KSFinal.HodgeWidth.cube_path -> KSFinal.HodgeWidth.Chamber.word_iff
+KSFinal.HodgeWidth.cube_path -> KSFinal.HodgeWidth.Chamber.word_iff -> KSFinal.HodgeWidth.Chamber.end_step -> KSFinal.HodgeWidth.Chamber.shift_bound
+KSFinal.HodgeWidth.cube_path -> KSFinal.HodgeWidth.cube_all
+KSFinal.HodgeWidth.cube_path -> KSFinal.HodgeWidth.cube_finite
+KSFinal.HodgeWidth.cube_equal -> KSFinal.HodgeWidth.cube_all
+KSFinal.HodgeWidth.cube_equal -> KSFinal.HodgeWidth.of_exact
+Proof term paths PASS: 53
+leanchecker --fresh KSFinalHodgeWidthCheck
+replaying KSFinalHodgeWidthCheck with --fresh
+Kernel replay PASS

@@ -1,0 +1,55 @@
+import MarkedTwist.Local
+import MarkedTwist.Rays
+import MarkedTwist.Labels
+import MarkedTwist.Sign
+import MarkedTwist.Example
+import MarkedTwist.Divided
+import MarkedTwist.Subdivide
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["MarkedTwist."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``MarkedTwist.every_prime ``MarkedTwist.witness
+  proofChain env ``MarkedTwist.every_prime ``MarkedTwist.finite_check
+  proofChain env ``MarkedTwist.every_prime ``MarkedTwist.iso_ok
+  proofChain env ``MarkedTwist.every_prime ``MarkedTwist.prime_ok
+  proofChain env ``MarkedTwist.four_signs ``MarkedTwist.four_equal
+  proofChain env ``MarkedTwist.no_pure_flip ``MarkedTwist.displacement
+  proofChain env ``MarkedTwist.rank_two ``MarkedTwist.twice
+  proofChain env ``MarkedTwist.rank_two ``MarkedTwist.one_shift
+  proofChain env ``MarkedTwist.vandermonde ``MarkedTwist.vanish_pow
+  proofChain env ``MarkedTwist.vandermonde ``MarkedTwist.next_value
+  proofChain env ``MarkedTwist.vandermonde ``MarkedTwist.constant_zero
+  proofChain env ``MarkedTwist.vandermonde ``MarkedTwist.constantAux
+  proofChain env ``MarkedTwist.vandermonde ``MarkedTwist.const_shift
+  proofChain env ``MarkedTwist.vandermonde ``MarkedTwist.remove
+  proofChain env ``MarkedTwist.vandermonde ``MarkedTwist.mix
+  proofChain env ``MarkedTwist.vandermonde ``MarkedTwist.mixSum
+  proofChain env ``MarkedTwist.vandermonde ``MarkedTwist.agree
+  proofChain env ``MarkedTwist.vandermonde ``MarkedTwist.swap
+  proofChain env ``MarkedTwist.split_model ``MarkedTwist.decrease
+  proofChain env ``MarkedTwist.no_infinite_splits ``MarkedTwist.stop_bound

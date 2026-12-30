@@ -1,0 +1,94 @@
+import TransitDirect
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Transit."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Transit.compress ``Transit.tune
+  proofChain env ``Transit.compress ``Transit.simultaneous
+  proofChain env ``Transit.compress ``Transit.preserve
+  proofChain env ``Transit.compress ``Transit.slot_dvd
+  proofChain env ``Transit.compress ``Transit.square_step
+  proofChain env ``Transit.compress ``Transit.prime_step
+  proofChain env ``Transit.compress ``Transit.preserve_both
+  proofChain env ``Transit.compress ``Transit.two_congruences
+  proofChain env ``Transit.compress ``Transit.patch
+  proofChain env ``Transit.compress ``Transit.one
+  proofChain env ``Transit.compress ``Transit.chain_at
+  proofChain env ``Transit.compress ``Transit.read_all
+  proofChain env ``Transit.compress ``Transit.slot_of_plane
+  proofChain env ``Transit.compress ``Transit.homogeneous
+  proofChain env ``Transit.compress ``Transit.slide_exists
+  proofChain env ``Transit.compress ``Transit.slide
+  proofChain env ``Transit.compress ``Transit.affine_mod
+  proofChain env ``Transit.compress ``Transit.scale_q
+  proofChain env ``Transit.compress ``Transit.scale_b
+  proofChain env ``Transit.compress ``Transit.residue_slot
+  proofChain env ``Transit.compress ``Transit.mul_back
+  proofChain env ``Transit.compress ``Transit.mod_coprime
+  proofChain env ``Transit.compress ``Transit.pull
+  proofChain env ``Transit.compress ``Transit.back
+  proofChain env ``Transit.compress ``Transit.diagonal
+  proofChain env ``Transit.compress ``Transit.b_add
+  proofChain env ``Transit.compress ``Transit.b_mul
+  proofChain env ``Transit.compress ``Transit.pencil
+  proofChain env ``Transit.collapse_test ``Transit.compress
+  proofChain env ``Transit.collapse_test ``Transit.plane_of_slot
+  proofChain env ``Transit.collapse_test ``Transit.tune_slot
+  proofChain env ``Transit.collapse_test ``Transit.plane_iff
+  proofChain env ``Transit.collapse_test ``Transit.adjust
+  proofChain env ``Transit.integral_test ``Transit.plane_of_slot
+  proofChain env ``Transit.integral_test ``Transit.slot_of_plane
+  proofChain env ``Transit.integral_test ``Transit.simultaneous
+  proofChain env ``Transit.integral_test ``Transit.square_step
+  proofChain env ``Transit.integral_test ``Transit.patch
+  proofChain env ``Transit.integral_test ``Transit.homogeneous
+  proofChain env ``Transit.obstruction ``Transit.all_vanish
+  proofChain env ``Transit.obstruction ``Transit.chain_at
+  proofChain env ``Transit.obstruction ``Transit.pull
+  proofChain env ``Transit.obstruction ``Transit.back
+  proofChain env ``Transit.obstruction ``Transit.read_all
+  proofChain env ``Transit.obstruction ``Transit.slot_of_plane
+  proofChain env ``Transit.obstruction ``Transit.homogeneous
+  proofChain env ``Transit.universal ``Transit.plane_of_slot
+  proofChain env ``Transit.universal ``Transit.tune_slot
+  proofChain env ``Transit.universal ``Transit.direct_tuned
+  proofChain env ``Transit.universal ``Transit.every_value
+  proofChain env ``Transit.universal ``Transit.paired_translate
+  proofChain env ``Transit.universal ``Transit.pencil
+  proofChain env ``Transit.universal ``Transit.diagonal
+  proofChain env ``Transit.exact_local ``Transit.read_plane
+  proofChain env ``Transit.exact_local ``Transit.to_chart
+  proofChain env ``Transit.exact_local ``Transit.write_plane
+  proofChain env ``Transit.exact_local ``Transit.affine_change
+  proofChain env ``Transit.exact_local ``Transit.radial
+  proofChain env ``Transit.exact_local ``Transit.find_column
+  proofChain env ``Transit.exact_local ``Transit.at_origin
+  proofChain env ``Transit.exact_local ``Transit.paired_translate
+  proofChain env ``Transit.exact_local ``Transit.adjust
+  proofChain env ``Transit.no_root ``Transit.to_chart
+  proofChain env ``Transit.no_root ``Transit.find_column
+  proofChain env ``Transit.no_root ``Transit.radial
