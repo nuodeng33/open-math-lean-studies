@@ -36,6 +36,23 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Extracting one common rectangle from row-dependent marks
+
+Let $r$ bound ordinary real 0/1 rank, $D$ denote deterministic binary communication depth and put $J=2+\ln(r+1)$, $U=1+\ln(J/(1+\ln J))$. The following estimates include all finite Boolean tables, with no promises on neighborhoods or strategies.
+
+* [Rollover.uniform](Lean/LogRank/RolloverProtocol.lean) gives $\ln(D+1)\le762\sqrt{JU}$ for every rank bound.
+* [Rollover.corrected](Lean/LogRank/RolloverProtocol.lean) gives $\ln(D+1)\le(4800/\sqrt{382})\sqrt{J(U+128)}$. [Rollover.leading](Lean/LogRank/RolloverLeading.lean) permits replacing $U+128$ by $\ln J$ for all sufficiently large $r$. The coefficient is about 245.59. The order of growth of the bound on $D$ is unchanged.
+* [Ribbon.discrete](Lean/LogRank/RibbonDiscrete.lean) proves the integer bound. For $k\ge4$, $s\ge\max(2^{96},5000k)$, $B=s^k$ and $r+1\le B^{191k}$ one has $D\le B^{4800}$.
+
+**Common rectangle.** Suppose $16\le H\le L$, $r+1\le 2^H$, both sides are nonempty, and each row has its own set of at least a $2^{-q}$ fraction of the columns. For row vectors of squared norm at most $E$ in at most $2^L$ coordinates, require [a certificate](Lean/LogRank/LocalMaskCost.lean) for each marked cell only. In the centered features of that row, the certificate reads 1 on the row and 0 on every row of opposite color in that column. Its squared coefficient norm is at most $1+u$, with $u$ a positive integer. Put $d=2^{33}H^2u(E+1)$. Then [Beacon.masked](Lean/LogRank/BeaconMasked.lean) gives a single monochromatic rectangle with base-two logarithmic losses at most
+$$
+  40H(4+d(L+2)+q)+1 \quad\text{and}\quad 40H(q+2).
+$$
+The charge for sparsity adds to the feature cost. The argument keeps a common set of columns through [successive updates](Lean/LogRank/BeaconChain.lean), with [a weighted selection](Lean/LogRank/TandemAsym.lean) and [exact preimages](Lean/LogRank/ParcelStep.lean). No assumption that the initial sets intersect is needed.
+
+**From rank alone.** In the [graded contraction step](Lean/LogRank/SharpCrossGrade.lean) a list of rank at most $r'\le N^e$ with $2^{8192(e+3)}\le N$ costs at most $1+N^8\ln(r'+1)$ in log retention, with amplitude $2N^3$ and support width $2(r'+1)N^6$. The [iteration](Lean/LogRank/RibbonIteration.lean) uses $N=B^{272}$ and $3k$ stages, saving $B^{32}$ in norm allowance at each stage. Before the final rescaling the squared row norm is at most $B^{4001}$. The [terminal extraction](Lean/LogRank/RibbonCut.lean) and [return to the original inputs](Lean/LogRank/RibbonBlocks.lean) give losses $B^{4791}+1$ and $B^{2265}+1$ on every restriction. The protocol proof charges both senders on one tree. The audit traces the new estimates through these steps and checks that they do not use the previous communication bounds or the monograph's cover theorem.
+
+
 ### Smaller constants for unrestricted deterministic communication
 
 Let $J=2+\ln(r+1)$ and $U=1+\ln(J/(1+\ln J))$. All logarithms in this paragraph are natural. Each bound below holds on **every** finite Boolean table of ordinary real 0/1 rank at most $r$, including zero rank and empty input types. $D$ counts the total depth of a correct binary protocol, with the [original minimum](Lean/LogRank/Protocol.lean) taken over both choices of sender at every step.

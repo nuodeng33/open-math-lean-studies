@@ -721,6 +721,14 @@ open Lean
 #print axioms LogRank.Refine.discrete
 #print axioms LogRank.Refine.corrected
 
+#print axioms LogRank.Rollover.uniform
+#print axioms LogRank.Rollover.leading
+#print axioms LogRank.Rollover.corrected
+#print axioms LogRank.Ribbon.discrete
+#print axioms LogRank.Beacon.masked
+#print axioms LogRank.Jet.SharpCross.crossed_contraction_supported
+#print axioms LogRank.Ribbon.passes_of_power
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -7404,10 +7412,143 @@ private def checkList25 : List (Name × List Name) := [
     ``LogRank.Refine.All.ratio,
     ``LogRank.Refine.All.drift,
     ``LogRank.Refine.parameters_sharp,
-    ``LogRank.Refine.discrete])]
+    ``LogRank.Refine.discrete]),
+  (``LogRank.Rollover.uniform, [
+    ``LogRank.Rollover.compare_aux,
+    ``LogRank.Rollover.corrected,
+    ``LogRank.Rollover.small,
+    ``LogRank.Rollover.params,
+    ``LogRank.Ribbon.discrete,
+    ``LogRank.Ribbon.blocks,
+    ``LogRank.Ribbon.after_clip,
+    ``LogRank.Ribbon.iterate,
+    ``LogRank.Ribbon.step,
+    ``LogRank.Refine.refit,
+    ``LogRank.Ribbon.start,
+    ``LogRank.Ribbon.passes_of_power,
+    ``LogRank.Ribbon.terminal,
+    ``LogRank.Asym.Blocks.protocol,
+    ``LogRank.Asym.Blocks.bits,
+    ``LogRank.Grade.recover,
+    ``LogRank.Grade.SharpCross.advance,
+    ``LogRank.Jet.SharpCross.crossed_contraction_supported,
+    ``LogRank.Jet.SharpCross.crossed_contraction_rank,
+    ``LogRank.Ribbon.inject,
+    ``LogRank.Ribbon.charges,
+    ``LogRank.Beacon.masked,
+    ``LogRank.Beacon.one,
+    ``LogRank.Beacon.run,
+    ``LogRank.Beacon.finish,
+    ``LogRank.Beacon.chain,
+    ``LogRank.Parcel.step_exists,
+    ``LogRank.Ferry.large_branch_four,
+    ``LogRank.Tandem.choose_asym,
+    ``LogRank.Torch.start,
+    ``LogRank.Mantle.endpoint,
+    ``LogRank.Mantle.uniform,
+    ``LogRank.Angle.transport]),
+  (``LogRank.Rollover.leading, [
+    ``LogRank.Rollover.convert,
+    ``LogRank.Rollover.params,
+    ``LogRank.Rollover.price,
+    ``LogRank.Rollover.drift_limit,
+    ``LogRank.Ribbon.discrete,
+    ``LogRank.Ribbon.blocks,
+    ``LogRank.Ribbon.after_clip,
+    ``LogRank.Ribbon.iterate,
+    ``LogRank.Ribbon.step,
+    ``LogRank.Refine.refit,
+    ``LogRank.Ribbon.start,
+    ``LogRank.Ribbon.passes_of_power,
+    ``LogRank.Ribbon.terminal,
+    ``LogRank.Asym.Blocks.protocol,
+    ``LogRank.Asym.Blocks.bits,
+    ``LogRank.Grade.recover,
+    ``LogRank.Grade.SharpCross.advance,
+    ``LogRank.Jet.SharpCross.crossed_contraction_supported,
+    ``LogRank.Jet.SharpCross.crossed_contraction_rank,
+    ``LogRank.Ribbon.inject,
+    ``LogRank.Ribbon.charges,
+    ``LogRank.Beacon.masked,
+    ``LogRank.Beacon.one,
+    ``LogRank.Beacon.run,
+    ``LogRank.Beacon.finish,
+    ``LogRank.Beacon.chain,
+    ``LogRank.Parcel.step_exists,
+    ``LogRank.Ferry.large_branch_four,
+    ``LogRank.Tandem.choose_asym,
+    ``LogRank.Torch.start,
+    ``LogRank.Mantle.endpoint,
+    ``LogRank.Mantle.uniform,
+    ``LogRank.Angle.transport]),
+  (``LogRank.Rollover.corrected, [
+    ``LogRank.Rollover.small,
+    ``LogRank.Rollover.params,
+    ``LogRank.Rollover.price,
+    ``LogRank.Ribbon.discrete]),
+  (``LogRank.Ribbon.discrete, [
+    ``LogRank.Ribbon.blocks,
+    ``LogRank.Ribbon.after_clip,
+    ``LogRank.Ribbon.iterate,
+    ``LogRank.Ribbon.step,
+    ``LogRank.Refine.refit,
+    ``LogRank.Ribbon.start,
+    ``LogRank.Ribbon.passes_of_power,
+    ``LogRank.Ribbon.terminal,
+    ``LogRank.Asym.Blocks.protocol,
+    ``LogRank.Asym.Blocks.bits,
+    ``LogRank.Grade.recover,
+    ``LogRank.Grade.SharpCross.advance,
+    ``LogRank.Jet.SharpCross.crossed_contraction_supported,
+    ``LogRank.Jet.SharpCross.crossed_contraction_rank,
+    ``LogRank.Ribbon.inject,
+    ``LogRank.Ribbon.charges,
+    ``LogRank.Beacon.masked,
+    ``LogRank.Beacon.one,
+    ``LogRank.Beacon.run,
+    ``LogRank.Beacon.finish,
+    ``LogRank.Beacon.chain,
+    ``LogRank.Parcel.step_exists,
+    ``LogRank.Ferry.large_branch_four,
+    ``LogRank.Tandem.choose_asym,
+    ``LogRank.Torch.start,
+    ``LogRank.Mantle.endpoint,
+    ``LogRank.Mantle.uniform,
+    ``LogRank.Angle.transport])]
+
+private def checkList26 : List (Name × List Name) := [
+  (``LogRank.Beacon.masked, [
+    ``LogRank.Beacon.one,
+    ``LogRank.Beacon.run,
+    ``LogRank.Beacon.finish,
+    ``LogRank.Beacon.chain,
+    ``LogRank.Beacon.move,
+    ``LogRank.Beacon.move_cost,
+    ``LogRank.Parcel.step_exists,
+    ``LogRank.Parcel.color,
+    ``LogRank.Ferry.large_branch_four,
+    ``LogRank.Tandem.choose_asym,
+    ``LogRank.Tandem.choose_pair,
+    ``LogRank.Tandem.choose_price,
+    ``LogRank.Tandem.run,
+    ``LogRank.Torch.start,
+    ``LogRank.Torch.repeat_gain,
+    ``LogRank.Mantle.endpoint,
+    ``LogRank.Mantle.uniform,
+    ``LogRank.Angle.transport]),
+  (``LogRank.Jet.SharpCross.crossed_contraction_supported, [
+    ``LogRank.Jet.SharpCross.crossed_contraction_cut,
+    ``LogRank.Jet.SharpCross.crossed_contraction_rank,
+    ``LogRank.Jet.SharpCross.impossible,
+    ``LogRank.Jet.SharpCross.detector_stage]),
+  (``LogRank.Ribbon.passes_of_power, [
+    ``LogRank.Ribbon.select_ready,
+    ``LogRank.Grade.SharpCross.advance,
+    ``LogRank.Jet.SharpCross.crossed_contraction_supported,
+    ``LogRank.Ribbon.clean_next])]
 
 private def expected : List (Name × List Name) :=
-  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25].flatten
+  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26].flatten
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
@@ -7437,6 +7578,22 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
       ``LogRank.Refine.corrected].contains root then
     for prior in [``LogRank.Rounds.subpolynomial, ``LogRank.Grade.uniform, ``LogRank.Tuned.uniform,
         ``LogRank.StatePick.uniform, ``LogRank.Turns.general, ``LogRank.Turns.slice,
+        ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Rollover.uniform,
+      ``LogRank.Rollover.leading,
+      ``LogRank.Rollover.corrected,
+      ``LogRank.Ribbon.discrete,
+      ``LogRank.Beacon.masked,
+      ``LogRank.Jet.SharpCross.crossed_contraction_supported,
+      ``LogRank.Ribbon.passes_of_power].contains root then
+    for prior in [``LogRank.Rounds.subpolynomial, ``LogRank.Grade.uniform, ``LogRank.Tuned.uniform,
+        ``LogRank.StatePick.uniform, ``LogRank.Turns.general, ``LogRank.Turns.slice,
+        ``LogRank.Refine.discrete, ``LogRank.Refine.corrected, ``LogRank.Refine.uniform,
+        ``LogRank.StatePick.conflict, ``LogRank.StatePick.choose_set,
+        ``LogRank.Jet.crossed_contraction_rank,
         ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
       if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
       logInfo m!"EXCLUDES {root} -> {prior}"
