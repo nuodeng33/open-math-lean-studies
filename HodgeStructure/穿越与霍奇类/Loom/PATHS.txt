@@ -1,0 +1,92 @@
+import LoomTogether
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Sections."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Sections.loss_families ``Sections.same_totals
+  proofChain env ``Sections.loss_families ``Sections.all_weights
+  proofChain env ``Sections.loss_families ``Sections.common_rank3
+  proofChain env ``Sections.loss_families ``Sections.rank_bound
+  proofChain env ``Sections.loss_families ``Sections.rank_exact
+  proofChain env ``Sections.loss_families ``Sections.chosen
+  proofChain env ``Sections.loss_families ``Sections.compare
+  proofChain env ``Sections.loss_families ``Sections.omitted
+  proofChain env ``Sections.loss_families ``Sections.threshold
+  proofChain env ``Sections.loss_families ``Sections.missed
+  proofChain env ``Sections.loss_families ``Sections.deficit
+  proofChain env ``Sections.loss_families ``Sections.measured
+  proofChain env ``Sections.loss_families ``Sections.interior
+  proofChain env ``Sections.loss_families ``Sections.lower_bound
+  proofChain env ``Sections.loss_families ``Sections.copy_bound
+  proofChain env ``Sections.loss_families ``Sections.copy_step
+  proofChain env ``Sections.loss_families ``Sections.mix_law
+  proofChain env ``Sections.loss_families ``Sections.head_cost
+  proofChain env ``Sections.loss_families ``Sections.tail_cost
+  proofChain env ``Sections.loss_families ``Sections.opposite
+  proofChain env ``Sections.loss_families ``Sections.lost_first
+  proofChain env ``Sections.loss_families ``Sections.lost_last
+  proofChain env ``Sections.loss_families ``Sections.prod_cost
+  proofChain env ``Sections.loss_families ``Sections.same_size
+  proofChain env ``Sections.loss_families ``Sections.change_two
+  proofChain env ``Sections.loss_families ``Sections.line_rule
+  proofChain env ``Sections.loss_families ``Sections.rule_sum
+  proofChain env ``Sections.loss_families ``Sections.one_each
+  proofChain env ``Sections.loss_families ``Sections.small_side
+  proofChain env ``Sections.loss_families ``Sections.aligned
+  proofChain env ``Sections.loss_families ``Sections.nondeg
+  proofChain env ``Sections.loss_families ``Sections.debt_le
+  proofChain env ``Sections.loss_families ``Sections.observe
+  proofChain env ``Sections.loss_families ``Sections.extract_cap
+  proofChain env ``Sections.loss_families ``Sections.quota
+  proofChain env ``Sections.gap12 ``Sections.measured
+  proofChain env ``Sections.gap12 ``Sections.common_rank3
+  proofChain env ``Sections.gap12 ``Sections.threshold
+  proofChain env ``Sections.gap12 ``Sections.lower_bound
+  proofChain env ``Sections.gap12 ``Sections.copy_bound
+  proofChain env ``Sections.same_totals ``Sections.all_weights
+  proofChain env ``Sections.same_totals ``Sections.rank_bound
+  proofChain env ``Sections.same_totals ``Sections.rank_exact
+  proofChain env ``Sections.same_totals ``Sections.choose_inside
+  proofChain env ``Sections.same_totals ``Sections.stock_pair
+  proofChain env ``Sections.omitted ``Sections.threshold
+  proofChain env ``Sections.omitted ``Sections.debt_le
+  proofChain env ``Sections.omitted ``Sections.measured
+  proofChain env ``Sections.omitted ``Sections.copy_bound
+  proofChain env ``Sections.omitted ``Sections.lower_bound
+  proofChain env ``Sections.mix_law ``Sections.head_cost
+  proofChain env ``Sections.mix_law ``Sections.tail_cost
+  proofChain env ``Sections.mix_law ``Sections.opposite
+  proofChain env ``Sections.mix_law ``Sections.prod_cost
+  proofChain env ``Sections.mix_law ``Sections.map_rank
+  proofChain env ``Sections.measured ``Sections.observe
+  proofChain env ``Sections.measured ``Sections.quota
+  proofChain env ``Sections.measured ``Sections.stock_value
+  proofChain env ``Sections.measured ``Sections.copy_bound
+  proofChain env ``Sections.measured ``Sections.lower_bound
+  proofChain env ``Sections.measured ``Sections.rule_sum
+  proofChain env ``Sections.measured ``Sections.line_rule
+  proofChain env ``Sections.measured ``Sections.small_side

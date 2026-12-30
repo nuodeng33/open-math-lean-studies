@@ -1,0 +1,73 @@
+import FourWidth.Height
+import FourWidth.Gluing
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FourWidth."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FourWidth.angular_bound ``FourWidth.angle_data
+  proofChain env ``FourWidth.angular_bound ``FourWidth.raise_ratio
+  proofChain env ``FourWidth.angular_bound ``FourWidth.four_bound
+  proofChain env ``FourWidth.angular_bound ``FourWidth.long_drop
+  proofChain env ``FourWidth.angular_bound ``FourWidth.thinning
+  proofChain env ``FourWidth.angular_bound ``FourWidth.eliminate
+  proofChain env ``FourWidth.angular_bound ``FourWidth.same_tip
+  proofChain env ``FourWidth.angular_bound ``FourWidth.twice_iff
+  proofChain env ``FourWidth.angular_bound ``FourWidth.seen_iff
+  proofChain env ``FourWidth.angular_bound ``FourWidth.difference
+  proofChain env ``FourWidth.angular_bound ``FourWidth.local_difference
+  proofChain env ``FourWidth.angular_bound ``FourWidth.only_one
+  proofChain env ``FourWidth.angular_bound ``FourWidth.at_sub
+  proofChain env ``FourWidth.angular_bound ``FourWidth.four
+  proofChain env ``FourWidth.angular_bound ``FourWidth.eval_single
+  proofChain env ``FourWidth.angular_bound ``FourWidth.eval_smul
+  proofChain env ``FourWidth.angular_bound ``FourWidth.eval_sub
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.three_separate
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.three_zero
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.through_span
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.quad_card
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.triple_card
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.commons
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.between
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.extreme
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.backward
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.forward
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.flat
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.power_strict
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.annihilator
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.supply
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.eval_total
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.coordinate
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.dual_anchor
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.first_mul
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.last_mul
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.kill_power
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.kill
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.onto
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.disjoint
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.look_all
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.look_pin
+  proofChain env ``FourWidth.arbitrary_rank ``FourWidth.pin_at

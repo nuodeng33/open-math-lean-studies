@@ -1,0 +1,86 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+OrbitSigns.Boundary 4777bd8b707cc55dccb2aab8640d5c7b71dc6962c1ccf5c57f49674ebda9c073
+OrbitSigns.Weight dd16565201184b247b3a2b67198edd4334f05c388a4f225337cd4f03dc468fdc
+OrbitSigns.Sharp 11e6a22c42cea7f920940211d5a85066a93ff5e5c245ce2f763e6907c42be12f
+OrbitSigns.Correction e82c2ad31a0bf382464574afc1ecd6f96678012c48523dab76856c0d58dcadac
+OrbitSigns.Matching 8bdbf7fd51d2ee828b2d0402b40ff0c09b99e5750f5dd38ad392f011590835d0
+OrbitSigns.Audit a62e82c013e5e59f5fe7190d1dba5bf4b078affc58a7e9d09abf942c8a41c345
+'OrbitSigns.Bit' does not depend on any axioms
+'OrbitSigns.split_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.Test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.Closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.test_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.dual_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.loss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.shift_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.loss_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.choose_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.zero_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.Achieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.achieve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.signed_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.EvenFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.free_achieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.short_achieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.bad_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.Extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.smallest_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.closed_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.Repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.errorBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.repair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.repair_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.penalty_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.repair_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.Best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.best_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.best_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.Pad' does not depend on any axioms
+'OrbitSigns.pad_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.pad_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.extreme_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.extreme_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.joint_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSigns.three_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 47 declarations
+Clean build PASS (local files)
+Inspector fd72658d96d1c9dc84cd125b81350ca20bdd249a16d163240f7fca24f7b9c402
+OrbitSigns.three_supply -> OrbitSigns.three
+OrbitSigns.three_supply -> OrbitSigns.three -> OrbitSigns.closed_even
+OrbitSigns.three_supply -> OrbitSigns.supply -> OrbitSigns.free_achieve
+OrbitSigns.three_supply -> OrbitSigns.supply -> OrbitSigns.signed_criterion -> OrbitSigns.test_iff
+OrbitSigns.three_supply -> OrbitSigns.supply -> OrbitSigns.signed_criterion -> OrbitSigns.test_iff -> OrbitSigns.dual_subset
+OrbitSigns.three_supply -> OrbitSigns.supply -> OrbitSigns.joint_criterion -> OrbitSigns.pad_iff -> OrbitSigns.pad_self
+OrbitSigns.joint_criterion -> OrbitSigns.extreme_full -> OrbitSigns.signed_criterion
+OrbitSigns.joint_criterion -> OrbitSigns.extreme_le -> OrbitSigns.score_bound -> OrbitSigns.choose_direction -> OrbitSigns.shift_profile
+OrbitSigns.joint_criterion -> OrbitSigns.extreme_full -> OrbitSigns.signed_criterion -> OrbitSigns.achieve_iff -> OrbitSigns.zero_loss
+OrbitSigns.joint_criterion -> OrbitSigns.extreme_le
+OrbitSigns.best_level -> OrbitSigns.choose_direction
+OrbitSigns.best_level -> OrbitSigns.repair_error
+OrbitSigns.best_level -> OrbitSigns.penalty_error
+OrbitSigns.best_level -> OrbitSigns.repair_witness
+OrbitSigns.best_level -> OrbitSigns.repair_error -> OrbitSigns.repair_iff -> OrbitSigns.test_iff
+OrbitSigns.best_exists -> OrbitSigns.repair_error -> OrbitSigns.repair_iff -> OrbitSigns.test_iff -> OrbitSigns.dual_subset
+OrbitSigns.free_iff -> OrbitSigns.smallest_gap
+OrbitSigns.free_iff -> OrbitSigns.free_achieve -> OrbitSigns.signed_criterion -> OrbitSigns.achieve_iff
+OrbitSigns.free_iff -> OrbitSigns.smallest_gap -> OrbitSigns.bad_strict
+OrbitSigns.short_achieve -> OrbitSigns.free_achieve -> OrbitSigns.signed_criterion -> OrbitSigns.test_iff -> OrbitSigns.test_sum
+OrbitSigns.short_achieve -> OrbitSigns.free_achieve -> OrbitSigns.signed_criterion -> OrbitSigns.test_iff -> OrbitSigns.dual_subset
+OrbitSigns.short_achieve -> OrbitSigns.free_achieve -> OrbitSigns.signed_criterion -> OrbitSigns.achieve_iff -> OrbitSigns.score_bound
+Proof term paths PASS: 22
+Local module replay PASS 6
+leanchecker --fresh OrbitSigns.Audit
+replaying OrbitSigns.Audit with --fresh
+Kernel replay PASS

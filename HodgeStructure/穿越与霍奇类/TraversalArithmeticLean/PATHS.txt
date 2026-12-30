@@ -1,0 +1,71 @@
+import TraversalArithmetic.Binary
+import TraversalArithmetic.Examples
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["TraversalArithmetic."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.odd_power_end
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.fill_nonunits
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.sum_lifts
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.jump_perm
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.signal_minor
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.repeated_units
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.unit_step
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.residue_filter
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.difference
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.minor_operator
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.border
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.modulus_divides
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.no_lift
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.unique_even_or_odd
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.smallest_gain
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.hadamard
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.reject_le
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.even_minor
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.many_twos
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.equal_mod_two
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.odd_weighted_zero
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.recover_common
+  proofChain env ``TraversalArithmetic.unsigned_odd ``TraversalArithmetic.mask_read
+  proofChain env ``TraversalArithmetic.unsigned_binary ``TraversalArithmetic.recover_common
+  proofChain env ``TraversalArithmetic.unsigned_binary ``TraversalArithmetic.common_from_zero
+  proofChain env ``TraversalArithmetic.unsigned_binary ``TraversalArithmetic.half_apart
+  proofChain env ``TraversalArithmetic.unsigned_binary ``TraversalArithmetic.floor_identity
+  proofChain env ``TraversalArithmetic.unsigned_binary ``TraversalArithmetic.residue_independent_fin
+  proofChain env ``TraversalArithmetic.unsigned_binary ``TraversalArithmetic.shifted_independent
+  proofChain env ``TraversalArithmetic.unsigned_binary ``TraversalArithmetic.halve
+  proofChain env ``TraversalArithmetic.unsigned_binary ``TraversalArithmetic.five_step
+  proofChain env ``TraversalArithmetic.unsigned_binary ``TraversalArithmetic.read_bound
+  proofChain env ``TraversalArithmetic.signed_columns ``TraversalArithmetic.odd_rep
+  proofChain env ``TraversalArithmetic.signed_columns ``TraversalArithmetic.five_step
+  proofChain env ``TraversalArithmetic.signed_columns ``TraversalArithmetic.shifts_distinct
+  proofChain env ``TraversalArithmetic.signed_columns ``TraversalArithmetic.represents
+  proofChain env ``TraversalArithmetic.signed_columns ``TraversalArithmetic.quotients
+  proofChain env ``TraversalArithmetic.odd_sparse ``TraversalArithmetic.general_bound
+  proofChain env ``TraversalArithmetic.odd_sparse ``TraversalArithmetic.hadamard
+  proofChain env ``TraversalArithmetic.odd_sparse ``TraversalArithmetic.partner
+  proofChain env ``TraversalArithmetic.odd_sparse ``TraversalArithmetic.no_lift

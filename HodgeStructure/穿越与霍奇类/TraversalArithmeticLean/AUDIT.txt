@@ -1,0 +1,244 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TraversalArithmetic.Dyadic b1c5f57800b62b2efd826d0f19f1c0ac1e6870be2af5b7fad4909582d574f29e
+TraversalArithmetic.Residues 524f60354f2a2ba3194ce9ebd4dc0f8f1f722257200b9c8329fa033b3bb4ca37
+TraversalArithmetic.Unpaired b4ea89b235e8c3a1b09aad7690056155e8a671b4e702cc1ba8dd1252cad85de9
+TraversalArithmetic.Additive 46d09bf406586db941d19b8c4c0724229417ca056e88f26a5c8d6a35bdabfe08
+TraversalArithmetic.Units cb776f6889874efff54b1b1aa246c0ca3cea86deb23c74f007d3f9cae55fdf37
+TraversalArithmetic.Minor de5273214e42ae340fe73d462f6fc2b4b7b2730bb2492e211538753d54000d4b
+TraversalArithmetic.Incidence 4f47b3a403df701b4a5dc3dcc97a4605c4d445ffe35908e62017e8bcce3435c4
+TraversalArithmetic.Gram 97a4bcbd85c10efa5f1ed599fd2da0a6ae3d09b5df398f46700ef7394aca77aa
+TraversalArithmetic.Bounds b6aa939175aba29ea3561dc1da0e5fdd6bd11f3aa944666e4d248640a70f1147
+TraversalArithmetic.Odd d9ac8e40cabda73dd30b0bb1afe665c29790f60a8540d5c9519f6f50722a744f
+TraversalArithmetic.Reduction 65b1599c109a07ed27a811905f8dc5b98cb1a95de4454bf6b194b04c1e2f0727
+TraversalArithmetic.Weight 9ea242da739d0a36feca589bf3724a3828af3c56198fd1f043144cf1d34d9f7a
+TraversalArithmetic.Height 45dc2abf9554db6c2a5f8b158bb393d05d861b3bee61b258bc7e79e982ccff3d
+TraversalArithmetic.Half 665f7a456164cd0c34c08449d855abcdd4c615ea0a2cd0a0f6a3761eb74194bd
+TraversalArithmetic.Binary 26b20aa14e9f69ebc7b1b5ed68609818535f4b603212b16051324ed60d0ab5d8
+TraversalArithmetic.Examples 0c5960883c5256dc146f45f25cba8f72abdcf2d4cdde7eb10ffb5c43563cddaf
+TraversalArithmetic.Audit 459a7cbe625b183b35338a47bc5f9f1385797414b1dbccdb2549509f90389f22
+'TraversalArithmetic.Bit' does not depend on any axioms
+'TraversalArithmetic.bit_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.bit_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.bit_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.Independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.halve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.shifted_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.five_step' depends on axioms: [propext]
+'TraversalArithmetic.five_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.FloorBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.floor_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.powers_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.Modulus' depends on axioms: [propext]
+'TraversalArithmetic.modulus_eq' depends on axioms: [propext]
+'TraversalArithmetic.modulus_pos' depends on axioms: [propext]
+'TraversalArithmetic.Column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.column_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.column_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.shifts_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.five_mod_four' depends on axioms: [propext]
+'TraversalArithmetic.five_modulus_mod_four' depends on axioms: [propext]
+'TraversalArithmetic.index' depends on axioms: [propext]
+'TraversalArithmetic.index_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.column_equal_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.quotients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.column_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.odd_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.column_injective_unsigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.column_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.signed_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.residue_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.full_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.toggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.toggle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.toggle_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.Apart' depends on axioms: [propext]
+'TraversalArithmetic.toggle_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.smallest_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.next_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.unique_even_or_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.power_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.supportHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.missing_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.bit_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.bit_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.residue_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.Repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.Digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.residue_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.unit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.inverseLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.repeated_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.inverse_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.leftPick' depends on axioms: [Quot.sound]
+'TraversalArithmetic.rightPick' depends on axioms: [Quot.sound]
+'TraversalArithmetic.left_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.right_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.square_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.minorExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.choose_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.minor_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.row_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.rows_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.no_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.root_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.modulus_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.signal_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.norm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.norm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.reject_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.reject_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.op_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.op_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.op_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.gram_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.gram_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.op_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.gram_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.gram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.Short' does not depend on any axioms
+'TraversalArithmetic.EvenRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.bigRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.sharp_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.big_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.equal_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.many_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.even_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.extra' does not depend on any axioms
+'TraversalArithmetic.many_twos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.small_numbers' depends on axioms: [propext]
+'TraversalArithmetic.eight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.general_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.rows_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.short_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.even_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.odd_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.odd_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.digitJump' does not depend on any axioms
+'TraversalArithmetic.jump_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.lift_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.sum_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.digitNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.bit_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.reduce_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.reduce_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.fill_nonunits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.pow_odd' depends on axioms: [propext]
+'TraversalArithmetic.odd_power_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.normSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.bit_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.even4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.norm_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.read_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.norm_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.weighted_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.odd_weighted_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.add_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.save_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.read_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.read_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.recover_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.OddMask' does not depend on any axioms
+'TraversalArithmetic.bit_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.mask_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.odd_mask_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.odd_mask_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.oddSignal' does not depend on any axioms
+'TraversalArithmetic.odd_signal_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.odd_signal_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.odd_signal_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.Input' does not depend on any axioms
+'TraversalArithmetic.odd_signal_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.unsigned_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.common_from_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.baseOdd' depends on axioms: [propext]
+'TraversalArithmetic.base_lt' depends on axioms: [propext]
+'TraversalArithmetic.base_four' depends on axioms: [propext]
+'TraversalArithmetic.halfSize' depends on axioms: [propext]
+'TraversalArithmetic.halfSize_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.size_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.halfWave' depends on axioms: [propext]
+'TraversalArithmetic.half_residue' depends on axioms: [propext]
+'TraversalArithmetic.half_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.half_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.half_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.residue_independent_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.quotientWave' depends on axioms: [propext]
+'TraversalArithmetic.orbit_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.floor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.floor_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.even_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.unsigned_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraversalArithmetic.Quad' does not depend on any axioms
+'TraversalArithmetic.tableValue' does not depend on any axioms
+'TraversalArithmetic.Collision' depends on axioms: [propext]
+'TraversalArithmetic.boundary29' depends on axioms: [propext, Quot.sound]
+'TraversalArithmetic.ramified_examples' depends on axioms: [propext, Quot.sound]
+Axiom audit PASS: 174 declarations
+Clean build PASS (local files)
+Inspector 083234f0e2df40bc6054aff3fb40cb3873ed61c858c7ff6a68f6c5aabe5ea900
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.fill_nonunits
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.fill_nonunits -> TraversalArithmetic.reduce_level -> TraversalArithmetic.reduce_digit -> TraversalArithmetic.sum_lifts
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.fill_nonunits -> TraversalArithmetic.reduce_level -> TraversalArithmetic.reduce_digit -> TraversalArithmetic.sum_lifts -> TraversalArithmetic.jump_perm
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.odd_sparse -> TraversalArithmetic.signal_minor
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.odd_sparse -> TraversalArithmetic.signal_minor -> TraversalArithmetic.repeated_units
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.odd_sparse -> TraversalArithmetic.signal_minor -> TraversalArithmetic.repeated_units -> TraversalArithmetic.unit_step
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.odd_sparse -> TraversalArithmetic.signal_minor -> TraversalArithmetic.repeated_units -> TraversalArithmetic.partner -> TraversalArithmetic.residue_filter
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.odd_sparse -> TraversalArithmetic.signal_minor -> TraversalArithmetic.repeated_units -> TraversalArithmetic.partner -> TraversalArithmetic.residue_filter -> TraversalArithmetic.difference
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.odd_sparse -> TraversalArithmetic.signal_minor -> TraversalArithmetic.minor_operator
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.odd_sparse -> TraversalArithmetic.signal_minor -> TraversalArithmetic.minor_operator -> TraversalArithmetic.border
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.odd_sparse -> TraversalArithmetic.signal_minor -> TraversalArithmetic.modulus_divides
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.odd_sparse -> TraversalArithmetic.signal_minor -> TraversalArithmetic.modulus_divides -> TraversalArithmetic.no_lift
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.odd_sparse -> TraversalArithmetic.signal_minor -> TraversalArithmetic.modulus_divides -> TraversalArithmetic.no_lift -> TraversalArithmetic.unique_even_or_odd
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.odd_sparse -> TraversalArithmetic.signal_minor -> TraversalArithmetic.modulus_divides -> TraversalArithmetic.no_lift -> TraversalArithmetic.unique_even_or_odd -> TraversalArithmetic.smallest_gain
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.odd_sparse -> TraversalArithmetic.general_bound -> TraversalArithmetic.hadamard
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.odd_sparse -> TraversalArithmetic.general_bound -> TraversalArithmetic.hadamard -> TraversalArithmetic.gram_bound -> TraversalArithmetic.gram_step -> TraversalArithmetic.reject_le
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.odd_eight -> TraversalArithmetic.even_minor
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.odd_eight -> TraversalArithmetic.eight_bound -> TraversalArithmetic.many_twos
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_power_end -> TraversalArithmetic.odd_eight -> TraversalArithmetic.eight_bound -> TraversalArithmetic.many_twos -> TraversalArithmetic.many_big -> TraversalArithmetic.equal_mod_two
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_weighted_zero
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.recover_common
+TraversalArithmetic.unsigned_odd -> TraversalArithmetic.odd_signal_constant -> TraversalArithmetic.mask_read
+TraversalArithmetic.unsigned_binary -> TraversalArithmetic.recover_common
+TraversalArithmetic.unsigned_binary -> TraversalArithmetic.common_from_zero
+TraversalArithmetic.unsigned_binary -> TraversalArithmetic.half_apart
+TraversalArithmetic.unsigned_binary -> TraversalArithmetic.even_coefficients -> TraversalArithmetic.floor_read -> TraversalArithmetic.floor_identity
+TraversalArithmetic.unsigned_binary -> TraversalArithmetic.even_coefficients -> TraversalArithmetic.residue_independent_fin
+TraversalArithmetic.unsigned_binary -> TraversalArithmetic.half_apart -> TraversalArithmetic.index_injective -> TraversalArithmetic.shifts_distinct -> TraversalArithmetic.powers_of_five -> TraversalArithmetic.shifted_independent
+TraversalArithmetic.unsigned_binary -> TraversalArithmetic.half_apart -> TraversalArithmetic.index_injective -> TraversalArithmetic.shifts_distinct -> TraversalArithmetic.powers_of_five -> TraversalArithmetic.shifted_independent -> TraversalArithmetic.halve
+TraversalArithmetic.unsigned_binary -> TraversalArithmetic.half_apart -> TraversalArithmetic.index_injective -> TraversalArithmetic.shifts_distinct -> TraversalArithmetic.powers_of_five -> TraversalArithmetic.floor_flip -> TraversalArithmetic.five_step
+TraversalArithmetic.unsigned_binary -> TraversalArithmetic.recover_common -> TraversalArithmetic.weighted_zero -> TraversalArithmetic.read_bound
+TraversalArithmetic.signed_columns -> TraversalArithmetic.column_injective_unsigned -> TraversalArithmetic.odd_rep
+TraversalArithmetic.signed_columns -> TraversalArithmetic.column_injective_unsigned -> TraversalArithmetic.column_equal_canonical -> TraversalArithmetic.shifts_distinct -> TraversalArithmetic.powers_of_five -> TraversalArithmetic.floor_flip -> TraversalArithmetic.five_step
+TraversalArithmetic.signed_columns -> TraversalArithmetic.column_injective_unsigned -> TraversalArithmetic.column_equal_canonical -> TraversalArithmetic.shifts_distinct
+TraversalArithmetic.signed_columns -> TraversalArithmetic.column_injective_unsigned -> TraversalArithmetic.column_equal_canonical -> TraversalArithmetic.represents
+TraversalArithmetic.signed_columns -> TraversalArithmetic.column_injective_unsigned -> TraversalArithmetic.odd_rep -> TraversalArithmetic.column_neg -> TraversalArithmetic.quotients
+TraversalArithmetic.odd_sparse -> TraversalArithmetic.general_bound
+TraversalArithmetic.odd_sparse -> TraversalArithmetic.general_bound -> TraversalArithmetic.hadamard
+TraversalArithmetic.odd_sparse -> TraversalArithmetic.signal_minor -> TraversalArithmetic.repeated_units -> TraversalArithmetic.partner
+TraversalArithmetic.odd_sparse -> TraversalArithmetic.signal_minor -> TraversalArithmetic.modulus_divides -> TraversalArithmetic.no_lift
+Proof term paths PASS: 41
+Local module replay PASS 17
+leanchecker --fresh TraversalArithmetic.Audit
+replaying TraversalArithmetic.Audit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3628
