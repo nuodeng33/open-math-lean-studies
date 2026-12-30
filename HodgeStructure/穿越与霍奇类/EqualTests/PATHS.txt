@@ -1,0 +1,82 @@
+import TwinMain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["LocalArity."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``LocalArity.comparison ``LocalArity.same_tests
+  proofChain env ``LocalArity.comparison ``LocalArity.ground
+  proofChain env ``LocalArity.comparison ``LocalArity.input_neg
+  proofChain env ``LocalArity.comparison ``LocalArity.power_inputs
+  proofChain env ``LocalArity.comparison ``LocalArity.map_pair
+  proofChain env ``LocalArity.comparison ``LocalArity.tested
+  proofChain env ``LocalArity.comparison ``LocalArity.comparable
+  proofChain env ``LocalArity.comparison ``LocalArity.both_images
+  proofChain env ``LocalArity.comparison ``LocalArity.both_content
+  proofChain env ``LocalArity.comparison ``LocalArity.same_size
+  proofChain env ``LocalArity.comparison ``LocalArity.layer_base
+  proofChain env ``LocalArity.comparison ``LocalArity.two_sizes
+  proofChain env ``LocalArity.comparison ``LocalArity.layers_card
+  proofChain env ``LocalArity.comparison ``LocalArity.layer_size
+  proofChain env ``LocalArity.comparison ``LocalArity.lift_value
+  proofChain env ``LocalArity.comparison ``LocalArity.quotient_step
+  proofChain env ``LocalArity.comparison ``LocalArity.mod_card
+  proofChain env ``LocalArity.comparison ``LocalArity.both_orders
+  proofChain env ``LocalArity.comparison ``LocalArity.two_orders
+  proofChain env ``LocalArity.comparison ``LocalArity.edge_absent
+  proofChain env ``LocalArity.comparison ``LocalArity.even_absent
+  proofChain env ``LocalArity.comparison ``LocalArity.bent_absent
+  proofChain env ``LocalArity.comparison ``LocalArity.raw_rel
+  proofChain env ``LocalArity.comparison ``LocalArity.raw_small
+  proofChain env ``LocalArity.comparison ``LocalArity.rel_diff
+  proofChain env ``LocalArity.comparison ``LocalArity.pair_diff
+  proofChain env ``LocalArity.comparison ``LocalArity.both_test
+  proofChain env ``LocalArity.comparison ``LocalArity.input_grid
+  proofChain env ``LocalArity.comparison ``LocalArity.bent_grid
+  proofChain env ``LocalArity.comparison ``LocalArity.bent_le
+  proofChain env ``LocalArity.comparison ``LocalArity.bend_step
+  proofChain env ``LocalArity.comparison ``LocalArity.power_part
+  proofChain env ``LocalArity.comparison ``LocalArity.counter
+  proofChain env ``LocalArity.comparison ``LocalArity.corner
+  proofChain env ``LocalArity.comparison ``LocalArity.scalar_order
+  proofChain env ``LocalArity.comparison ``LocalArity.rel_content
+  proofChain env ``LocalArity.comparison ``LocalArity.shear_nonzero
+  proofChain env ``LocalArity.comparison ``LocalArity.defect
+  proofChain env ``LocalArity.comparison ``LocalArity.exact_test
+  proofChain env ``LocalArity.comparison ``LocalArity.generator
+  proofChain env ``LocalArity.many_pairs ``LocalArity.comparison
+  proofChain env ``LocalArity.many_pairs ``LocalArity.exact_prime
+  proofChain env ``LocalArity.many_pairs ``LocalArity.same_tests
+  proofChain env ``LocalArity.many_pairs ``LocalArity.same_size
+  proofChain env ``LocalArity.many_pairs ``LocalArity.both_orders
+  proofChain env ``LocalArity.many_pairs ``LocalArity.counter
+  proofChain env ``LocalArity.both_163 ``LocalArity.comparison
+  proofChain env ``LocalArity.both_163 ``LocalArity.same_tests
+  proofChain env ``LocalArity.both_163 ``LocalArity.same_size
+  proofChain env ``LocalArity.both_163 ``LocalArity.both_orders
+  proofChain env ``LocalArity.both_163 ``LocalArity.counter
+  proofChain env ``LocalArity.both_163 ``LocalArity.mod_card
+  proofChain env ``LocalArity.both_163 ``LocalArity.comparable
