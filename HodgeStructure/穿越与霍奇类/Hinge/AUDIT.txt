@@ -1,0 +1,53 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+HingeData b0c056d2f40d7e957d51440c9af161b85f2109257d6644bc143147f6af039b6c
+HingeSupply 57d239db18d135b0ce06358c1656c48e0a94c6439cc841c8e3be714dd6ea16e5
+HingeCharacters 3ee460a0411a8f44a9ca3623f23a532a5a9d17124502c1ee1e7c6ac867b8be9d
+HingePlace 00e2627b86a9be156522d20a46c612c995cc5ee543e8396e9c2092210d695893
+HingeSharp c6f48e63b938555cf7ca67fbf5f9f4807742af84d5533d720de1bcfbabc9bde1
+HingeAudit ecf3f87aa1600c20a5d12b3437e6eb559913d75670e9a9a91738c9d6c4ea82d2
+'Hinge.checks' depends on axioms: [propext, Classical.choice]
+'Hinge.gap' depends on axioms: [propext, Classical.choice]
+'Hinge.counts' does not depend on any axioms
+'Hinge.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hinge.unlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hinge.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hinge.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hinge.distinct' depends on axioms: [propext]
+'Hinge.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hinge.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hinge.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hinge.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hinge.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hinge.exactBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hinge.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hinge.splitGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 16 declarations
+Clean build PASS (local files)
+Inspector d48a4cbb7eac2ce8d440700e3200b6f440f30759eea8ee8c8626a579917444e9
+Hinge.fill -> Hinge.unlock
+Hinge.fill -> Hinge.one
+Hinge.fill -> Hinge.unlock -> Hinge.unpack
+Hinge.fill -> Hinge.unlock -> Hinge.checks
+Hinge.one -> Hinge.checks
+Hinge.one -> Hinge.unpack
+Hinge.unlock -> Hinge.checks
+Hinge.unlock -> Hinge.unpack
+Hinge.pairs -> Hinge.split
+Hinge.pairs -> Hinge.split -> Hinge.distinct
+Hinge.exactBudget -> Hinge.valid
+Hinge.exactBudget -> Hinge.valid -> Hinge.fit
+Hinge.exactBudget -> Hinge.valid -> Hinge.fit -> Hinge.room
+Hinge.attain -> Hinge.valid
+Hinge.attain -> Hinge.valid -> Hinge.fit
+Hinge.attain -> Hinge.valid -> Hinge.fit -> Hinge.room
+Hinge.splitGap -> Hinge.exactBudget
+Hinge.splitGap -> Hinge.exactBudget -> Hinge.valid
+Hinge.splitGap -> Hinge.exactBudget -> Hinge.valid -> Hinge.fit
+Hinge.splitGap -> Hinge.exactBudget -> Hinge.valid -> Hinge.fit -> Hinge.room
+Proof term paths PASS: 20
+Local module replay PASS 6
+leanchecker --fresh HingeAudit
+replaying HingeAudit with --fresh
+Kernel replay PASS
