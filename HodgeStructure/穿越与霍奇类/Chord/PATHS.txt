@@ -1,0 +1,69 @@
+import ChordPrime
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``CycleRead.arbitrary ``CycleRead.primes
+  proofChain env ``CycleRead.arbitrary ``CycleRead.classify
+  proofChain env ``CycleRead.arbitrary ``CycleRead.three
+  proofChain env ``CycleRead.arbitrary ``CycleRead.exact_screen
+  proofChain env ``CycleRead.arbitrary ``CycleRead.cancel_small
+  proofChain env ``CycleRead.arbitrary ``CycleRead.read_centre
+  proofChain env ``CycleRead.arbitrary ``CycleRead.neighboring
+  proofChain env ``CycleRead.classify ``CycleRead.distinguish
+  proofChain env ``CycleRead.classify ``CycleRead.every_residue
+  proofChain env ``CycleRead.classify ``CycleRead.cosets
+  proofChain env ``CycleRead.classify ``CycleRead.three
+  proofChain env ``CycleRead.distinguish ``CycleRead.constant_ok
+  proofChain env ``CycleRead.distinguish ``CycleRead.exact_screen
+  proofChain env ``CycleRead.every_residue ``CycleRead.constant_ok
+  proofChain env ``CycleRead.cosets ``CycleRead.subtract
+  proofChain env ``CycleRead.cosets ``CycleRead.exact_screen
+  proofChain env ``CycleRead.exact_screen ``CycleRead.all_small
+  proofChain env ``CycleRead.exact_screen ``CycleRead.three
+  proofChain env ``CycleRead.all_small ``CycleRead.small_read
+  proofChain env ``CycleRead.small_read ``CycleRead.synchronized
+  proofChain env ``CycleRead.synchronized ``CycleRead.all_digits
+  proofChain env ``CycleRead.three ``CycleRead.decomposition
+  proofChain env ``CycleRead.three ``CycleRead.subtract
+  proofChain env ``CycleRead.decomposition ``CycleRead.read_centre
+  proofChain env ``CycleRead.decomposition ``CycleRead.erase_ok
+  proofChain env ``CycleRead.decomposition ``CycleRead.neighboring
+  proofChain env ``CycleRead.erase_ok ``CycleRead.erase_score
+  proofChain env ``CycleRead.all_digits ``CycleRead.moved
+  proofChain env ``CycleRead.all_digits ``CycleRead.factor
+  proofChain env ``CycleRead.all_digits ``CycleRead.expose
+  proofChain env ``CycleRead.all_digits ``CycleRead.shifted
+  proofChain env ``CycleRead.all_digits ``CycleRead.read_centre
+  proofChain env ``CycleRead.expose ``CycleRead.other_coeff
+  proofChain env ``CycleRead.expose ``CycleRead.low_coeff
+  proofChain env ``CycleRead.shifted ``CycleRead.centre_pow
+  proofChain env ``CycleRead.shifted ``CycleRead.choose_bound
+  proofChain env ``CycleRead.centre_pow ``CycleRead.translate
+  proofChain env ``CycleRead.centre_pow ``CycleRead.eval_bound
+  proofChain env ``CycleRead.translate ``CycleRead.choose_bound
+  proofChain env ``CycleRead.choose_bound ``CycleRead.cancel_small

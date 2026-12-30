@@ -1,0 +1,92 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+HeptRead c634eec98aad6f0d293c2d112cc0562d296a6a23bc6b11c4d1a7f9dd747dceed
+HeptSplit d172664085cadfb0e80d105c036f1c884386dea78672707d8778faba878689b5
+HeptCompose e0d7159f041cc467fdcdde37e5cde9525574d4d706fc4dc46ed1e136911a2670
+HeptReduce e76337ac0c092151435ac304e33bddbe5802b4e4f6508946dd7f3f2b7632fdcc
+HeptOne f120756d4fdf058ef87c80ee74de020e066c257a1947e2ba80017af67e10b164
+HeptBranch 2dcc9b46f111a48af48bba59530f559cd12c036454c2696b89498d1033051f37
+HeptAll 7849e77dee454f740dec52c2f2ad3076d5f08d9504d25ab97c02636e995dfb7c
+HeptAudit 546eebfdcfd9b3bb7a0e2edb20c884f5337b64c316a002eadf71820c60f631e4
+'Heptad.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.remove_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.cutA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.cutB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.split_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.compose_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.compose_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.compose_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.triple_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.zero3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.no_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.minus_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.sub_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.one_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.packets' depends on axioms: [propext]
+'Heptad.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.reduce_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.read_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.genuine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heptad.heptad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 30 declarations
+Clean build PASS (local files)
+Inspector 8bb2d201d73b6369cb9adcf6795344b5f2578218d590332da227c5ab4c3e4dea
+Heptad.remove_last -> Heptad.total
+Heptad.diagonal -> Heptad.total
+Heptad.read -> Heptad.remove_last
+Heptad.read -> Heptad.ordinary
+Heptad.read -> Heptad.tangent
+Heptad.split_last -> Heptad.first
+Heptad.split_last -> Heptad.plus
+Heptad.split_last -> Heptad.cutA
+Heptad.split_last -> Heptad.cutB
+Heptad.split_last -> Heptad.linear
+Heptad.compose_exact -> Heptad.minus
+Heptad.compose_exact -> Heptad.plus
+Heptad.compose_exact -> Heptad.split_last
+Heptad.compose_exact -> Heptad.compose_read
+Heptad.compose_exact -> Heptad.compose_ok
+Heptad.compose_read -> Heptad.read
+Heptad.compose_ok -> Heptad.plus
+Heptad.triple_cost -> Heptad.compose_exact
+Heptad.triple_cost -> Heptad.diagonal
+Heptad.readings -> Heptad.residue
+Heptad.readings -> Heptad.zero3
+Heptad.no_short -> Heptad.readings
+Heptad.one_copy -> Heptad.no_short
+Heptad.one_copy -> Heptad.minus_short
+Heptad.one_copy -> Heptad.sub_triple
+Heptad.one_copy -> Heptad.remove_last
+Heptad.one_copy -> Heptad.diagonal
+Heptad.read_one -> Heptad.reduce_signal
+Heptad.read_one -> Heptad.one_copy
+Heptad.read_one -> Heptad.reduce_signal -> Heptad.actual
+Heptad.read_one -> Heptad.one_copy -> Heptad.no_short -> Heptad.readings -> Heptad.zero3
+Heptad.reduce_signal -> Heptad.actual
+Heptad.genuine -> Heptad.compose_exact
+Heptad.genuine -> Heptad.reduce_signal
+Heptad.heptad -> Heptad.packets
+Heptad.heptad -> Heptad.genuine
+Heptad.heptad -> Heptad.triple_cost
+Heptad.heptad -> Heptad.genuine -> Heptad.compose_exact -> Heptad.compose_read -> Heptad.read
+Heptad.heptad -> Heptad.genuine -> Heptad.compose_exact -> Heptad.compose_read -> Heptad.read -> Heptad.tangent
+Heptad.heptad -> Heptad.genuine -> Heptad.compose_exact -> Heptad.compose_read -> Heptad.read -> Heptad.ordinary
+Heptad.heptad -> Heptad.genuine -> Heptad.compose_exact -> Heptad.split_last
+Heptad.heptad -> Heptad.genuine -> Heptad.compose_exact -> Heptad.split_last -> Heptad.cutB
+Heptad.heptad -> Heptad.reduce_signal -> Heptad.actual
+Proof term paths PASS: 43
+Local module replay PASS 8
+leanchecker --fresh HeptAudit
+replaying HeptAudit with --fresh
+Kernel replay PASS

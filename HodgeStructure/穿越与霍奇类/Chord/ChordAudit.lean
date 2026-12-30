@@ -1,0 +1,32 @@
+import ChordPrime
+
+#print axioms CycleRead.cancel_small
+#print axioms CycleRead.choose_bound
+#print axioms CycleRead.translate
+#print axioms CycleRead.factor
+#print axioms CycleRead.low_coeff
+#print axioms CycleRead.other_coeff
+#print axioms CycleRead.expose
+#print axioms CycleRead.eval_bound
+#print axioms CycleRead.centre_pow
+#print axioms CycleRead.shifted
+#print axioms CycleRead.read_centre
+#print axioms CycleRead.moved
+#print axioms CycleRead.all_digits
+#print axioms CycleRead.neighboring
+#print axioms CycleRead.constant_ok
+#print axioms CycleRead.synchronized
+#print axioms CycleRead.small_read
+#print axioms CycleRead.subtract
+#print axioms CycleRead.erase_score
+#print axioms CycleRead.erase_ok
+#print axioms CycleRead.decomposition
+#print axioms CycleRead.three
+#print axioms CycleRead.all_small
+#print axioms CycleRead.exact_screen
+#print axioms CycleRead.cosets
+#print axioms CycleRead.every_residue
+#print axioms CycleRead.distinguish
+#print axioms CycleRead.classify
+#print axioms CycleRead.primes
+#print axioms CycleRead.arbitrary

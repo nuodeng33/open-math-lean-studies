@@ -1,0 +1,32 @@
+import HeptAll
+
+#print axioms Heptad.total
+#print axioms Heptad.diagonal
+#print axioms Heptad.remove_last
+#print axioms Heptad.ordinary
+#print axioms Heptad.tangent
+#print axioms Heptad.read
+#print axioms Heptad.first
+#print axioms Heptad.plus
+#print axioms Heptad.minus
+#print axioms Heptad.cutA
+#print axioms Heptad.cutB
+#print axioms Heptad.linear
+#print axioms Heptad.split_last
+#print axioms Heptad.compose_ok
+#print axioms Heptad.compose_read
+#print axioms Heptad.compose_exact
+#print axioms Heptad.triple_cost
+#print axioms Heptad.zero3
+#print axioms Heptad.residue
+#print axioms Heptad.readings
+#print axioms Heptad.no_short
+#print axioms Heptad.minus_short
+#print axioms Heptad.sub_triple
+#print axioms Heptad.one_copy
+#print axioms Heptad.packets
+#print axioms Heptad.actual
+#print axioms Heptad.reduce_signal
+#print axioms Heptad.read_one
+#print axioms Heptad.genuine
+#print axioms Heptad.heptad

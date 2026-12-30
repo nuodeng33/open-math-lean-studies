@@ -1,0 +1,91 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ChordOrder 81cd1e3b013ffa2d4bf8f85a8a81cea8a38b57d602b98789be4786d90719fd66
+ChordDigit 1f8c98079354a4e0948b7ae228a32a19e1e640d6a18750b5e8d684ea919d66cc
+ChordCentre 0a9166618705696fe0968d8c1335720cabf09779dd171e9bca58c86ef88c9c7d
+ChordShift f28f516937f844253d7ae430037fe889f90e0b49e0e31f61581ed2c2ef3c04b4
+ChordWord 500e3517faaf6ab90fc46e9f5b7ccca2f38e94320a0c14887fa0c6bb476ff78d
+ChordErase d4240905a7bbfada05d562e994639e41ca8c098e445231679a8edccfc0c4e553
+ChordRead 5e08140ed93bdb9f1fac84328a2126faa1f98428e4b6513025be8e06ba24d9a2
+ChordCost 67a3f3c0c9fb0e4cd8758e62f5211aba3c875968da0759ce05e67988aa0ad51a
+ChordPrime dad74d12e8520b9c4eab6b284a577aab610e7aa411b6bac065619ee7f48afc4e
+ChordAudit 7e261af6fe6e97d0229cd7f2df35c0c5497ed75d8a8aa985ae6891c6b2fc9710
+'CycleRead.cancel_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.choose_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.low_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.other_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.expose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.eval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.centre_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.read_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.all_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.neighboring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.constant_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.synchronized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.small_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.subtract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.erase_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.erase_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.all_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.exact_screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.every_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleRead.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 30 declarations
+Clean build PASS (local files)
+Inspector 40682fb33788509fa812f17b94ac06c4da660f715fd7f5c24da0882f4c9219c0
+CycleRead.arbitrary -> CycleRead.primes
+CycleRead.arbitrary -> CycleRead.classify
+CycleRead.arbitrary -> CycleRead.classify -> CycleRead.three
+CycleRead.arbitrary -> CycleRead.classify -> CycleRead.distinguish -> CycleRead.exact_screen
+CycleRead.arbitrary -> CycleRead.classify -> CycleRead.distinguish -> CycleRead.exact_screen -> CycleRead.all_small -> CycleRead.small_read -> CycleRead.synchronized -> CycleRead.all_digits -> CycleRead.shifted -> CycleRead.choose_bound -> CycleRead.cancel_small
+CycleRead.arbitrary -> CycleRead.classify -> CycleRead.three -> CycleRead.decomposition -> CycleRead.read_centre
+CycleRead.arbitrary -> CycleRead.classify -> CycleRead.three -> CycleRead.decomposition -> CycleRead.neighboring
+CycleRead.classify -> CycleRead.distinguish
+CycleRead.classify -> CycleRead.every_residue
+CycleRead.classify -> CycleRead.cosets
+CycleRead.classify -> CycleRead.three
+CycleRead.distinguish -> CycleRead.constant_ok
+CycleRead.distinguish -> CycleRead.exact_screen
+CycleRead.every_residue -> CycleRead.constant_ok
+CycleRead.cosets -> CycleRead.subtract
+CycleRead.cosets -> CycleRead.exact_screen
+CycleRead.exact_screen -> CycleRead.all_small
+CycleRead.exact_screen -> CycleRead.three
+CycleRead.all_small -> CycleRead.small_read
+CycleRead.small_read -> CycleRead.synchronized
+CycleRead.synchronized -> CycleRead.all_digits
+CycleRead.three -> CycleRead.decomposition
+CycleRead.three -> CycleRead.subtract
+CycleRead.decomposition -> CycleRead.read_centre
+CycleRead.decomposition -> CycleRead.erase_ok
+CycleRead.decomposition -> CycleRead.neighboring
+CycleRead.erase_ok -> CycleRead.erase_score
+CycleRead.all_digits -> CycleRead.moved
+CycleRead.all_digits -> CycleRead.factor
+CycleRead.all_digits -> CycleRead.expose
+CycleRead.all_digits -> CycleRead.shifted
+CycleRead.all_digits -> CycleRead.read_centre
+CycleRead.expose -> CycleRead.other_coeff
+CycleRead.expose -> CycleRead.low_coeff
+CycleRead.shifted -> CycleRead.centre_pow
+CycleRead.shifted -> CycleRead.choose_bound
+CycleRead.centre_pow -> CycleRead.translate
+CycleRead.centre_pow -> CycleRead.eval_bound
+CycleRead.translate -> CycleRead.choose_bound
+CycleRead.choose_bound -> CycleRead.cancel_small
+Proof term paths PASS: 40
+Local module replay PASS 10
+leanchecker --fresh ChordAudit
+replaying ChordAudit with --fresh
+Kernel replay PASS

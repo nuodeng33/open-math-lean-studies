@@ -1,0 +1,72 @@
+import HeptAll
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Heptad."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Heptad.remove_last ``Heptad.total
+  proofChain env ``Heptad.diagonal ``Heptad.total
+  proofChain env ``Heptad.read ``Heptad.remove_last
+  proofChain env ``Heptad.read ``Heptad.ordinary
+  proofChain env ``Heptad.read ``Heptad.tangent
+  proofChain env ``Heptad.split_last ``Heptad.first
+  proofChain env ``Heptad.split_last ``Heptad.plus
+  proofChain env ``Heptad.split_last ``Heptad.cutA
+  proofChain env ``Heptad.split_last ``Heptad.cutB
+  proofChain env ``Heptad.split_last ``Heptad.linear
+  proofChain env ``Heptad.compose_exact ``Heptad.minus
+  proofChain env ``Heptad.compose_exact ``Heptad.plus
+  proofChain env ``Heptad.compose_exact ``Heptad.split_last
+  proofChain env ``Heptad.compose_exact ``Heptad.compose_read
+  proofChain env ``Heptad.compose_exact ``Heptad.compose_ok
+  proofChain env ``Heptad.compose_read ``Heptad.read
+  proofChain env ``Heptad.compose_ok ``Heptad.plus
+  proofChain env ``Heptad.triple_cost ``Heptad.compose_exact
+  proofChain env ``Heptad.triple_cost ``Heptad.diagonal
+  proofChain env ``Heptad.readings ``Heptad.residue
+  proofChain env ``Heptad.readings ``Heptad.zero3
+  proofChain env ``Heptad.no_short ``Heptad.readings
+  proofChain env ``Heptad.one_copy ``Heptad.no_short
+  proofChain env ``Heptad.one_copy ``Heptad.minus_short
+  proofChain env ``Heptad.one_copy ``Heptad.sub_triple
+  proofChain env ``Heptad.one_copy ``Heptad.remove_last
+  proofChain env ``Heptad.one_copy ``Heptad.diagonal
+  proofChain env ``Heptad.read_one ``Heptad.reduce_signal
+  proofChain env ``Heptad.read_one ``Heptad.one_copy
+  proofChain env ``Heptad.read_one ``Heptad.actual
+  proofChain env ``Heptad.read_one ``Heptad.zero3
+  proofChain env ``Heptad.reduce_signal ``Heptad.actual
+  proofChain env ``Heptad.genuine ``Heptad.compose_exact
+  proofChain env ``Heptad.genuine ``Heptad.reduce_signal
+  proofChain env ``Heptad.heptad ``Heptad.packets
+  proofChain env ``Heptad.heptad ``Heptad.genuine
+  proofChain env ``Heptad.heptad ``Heptad.triple_cost
+  proofChain env ``Heptad.heptad ``Heptad.read
+  proofChain env ``Heptad.heptad ``Heptad.tangent
+  proofChain env ``Heptad.heptad ``Heptad.ordinary
+  proofChain env ``Heptad.heptad ``Heptad.split_last
+  proofChain env ``Heptad.heptad ``Heptad.cutB
+  proofChain env ``Heptad.heptad ``Heptad.actual
