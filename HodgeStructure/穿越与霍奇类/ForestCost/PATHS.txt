@@ -1,0 +1,64 @@
+import ForestCostRing
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ForestCost."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ForestCost.gap ``ForestCost.tally
+  proofChain env ``ForestCost.gap ``ForestCost.path
+  proofChain env ``ForestCost.gap ``ForestCost.flips
+  proofChain env ``ForestCost.gap ``ForestCost.one_bad
+  proofChain env ``ForestCost.gap ``ForestCost.local_cost
+  proofChain env ``ForestCost.gap ``ForestCost.local_read
+  proofChain env ``ForestCost.threshold ``ForestCost.both
+  proofChain env ``ForestCost.threshold ``ForestCost.weak
+  proofChain env ``ForestCost.threshold ``ForestCost.explicit
+  proofChain env ``ForestCost.threshold ``ForestCost.active
+  proofChain env ``ForestCost.threshold ``ForestCost.cap
+  proofChain env ``ForestCost.threshold ``ForestCost.attain
+  proofChain env ``ForestCost.threshold ``ForestCost.observation
+  proofChain env ``ForestCost.threshold ``ForestCost.respond
+  proofChain env ``ForestCost.threshold ``ForestCost.bound
+  proofChain env ``ForestCost.both ``ForestCost.weak
+  proofChain env ``ForestCost.both ``ForestCost.explicit
+  proofChain env ``ForestCost.both ``ForestCost.built
+  proofChain env ``ForestCost.both ``ForestCost.valid
+  proofChain env ``ForestCost.both ``ForestCost.attain
+  proofChain env ``ForestCost.both ``ForestCost.distribute
+  proofChain env ``ForestCost.compare ``ForestCost.saddle
+  proofChain env ``ForestCost.compare ``ForestCost.built
+  proofChain env ``ForestCost.compare ``ForestCost.min_at
+  proofChain env ``ForestCost.compare ``ForestCost.max_at
+  proofChain env ``ForestCost.compare ``ForestCost.active
+  proofChain env ``ForestCost.compare ``ForestCost.cap
+  proofChain env ``ForestCost.compare ``ForestCost.observation
+  proofChain env ``ForestCost.compare ``ForestCost.respond
+  proofChain env ``ForestCost.attain ``ForestCost.distribute
+  proofChain env ``ForestCost.attain ``ForestCost.respond
+  proofChain env ``ForestCost.observation ``ForestCost.distribute
+  proofChain env ``ForestCost.observation ``ForestCost.bound
+  proofChain env ``ForestCost.one_bad ``ForestCost.path
+  proofChain env ``ForestCost.one_bad ``ForestCost.flips

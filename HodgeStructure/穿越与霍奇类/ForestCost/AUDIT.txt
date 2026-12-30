@@ -1,0 +1,77 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ForestCostEdge 3b7bd64fb52508f178ab920625a010c9a139c5f5a056719f76af2f336e0598a5
+ForestCostTree 560c62afc690965fe6a0fd24ec53e16e303009b4df70181d85a453a08f9c36f1
+ForestCostBoth f349e2a80ff106991a6a9e2cfdf87a460b5cc88cdcd1f53048f8130a6c61a549
+ForestCostFull 44e348f86a5b671258def0def37e3166d02e9c54340d1208f31daf7f39873995
+ForestCostCircuit 354ea008c154e0c7ebfb1db88313b64e3156caf1448cea6fc2a31f59ec6f7348
+ForestCostRing a0b7d03e02cf0bc8037b63bef52b14c1c2ee7eceb704ba99fea98b867a121c47
+ForestCostAudit bc6a3e2ef554cd93374454060d26dd23d4c70f721ca17da464fd36b712b326a9
+'ForestCost.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.respond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.built' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.max_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.min_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.saddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.local_cost' does not depend on any axioms
+'ForestCost.local_read' does not depend on any axioms
+'ForestCost.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.flips' does not depend on any axioms
+'ForestCost.one_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCost.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 24 declarations
+Clean build PASS (local files)
+Inspector 09a44ab05ea855735a2500bc2592f22fc057f065bc3509e7395a651651f9f06f
+ForestCost.gap -> ForestCost.tally
+ForestCost.gap -> ForestCost.path
+ForestCost.gap -> ForestCost.flips
+ForestCost.gap -> ForestCost.one_bad
+ForestCost.gap -> ForestCost.tally -> ForestCost.local_cost
+ForestCost.gap -> ForestCost.tally -> ForestCost.local_read
+ForestCost.threshold -> ForestCost.both
+ForestCost.threshold -> ForestCost.weak
+ForestCost.threshold -> ForestCost.both -> ForestCost.explicit
+ForestCost.threshold -> ForestCost.both -> ForestCost.explicit -> ForestCost.active
+ForestCost.threshold -> ForestCost.weak -> ForestCost.cap
+ForestCost.threshold -> ForestCost.both -> ForestCost.explicit -> ForestCost.active -> ForestCost.attain
+ForestCost.threshold -> ForestCost.weak -> ForestCost.cap -> ForestCost.observation
+ForestCost.threshold -> ForestCost.both -> ForestCost.explicit -> ForestCost.active -> ForestCost.attain -> ForestCost.respond
+ForestCost.threshold -> ForestCost.weak -> ForestCost.cap -> ForestCost.observation -> ForestCost.bound
+ForestCost.both -> ForestCost.weak
+ForestCost.both -> ForestCost.explicit
+ForestCost.both -> ForestCost.explicit -> ForestCost.built
+ForestCost.both -> ForestCost.explicit -> ForestCost.built -> ForestCost.valid
+ForestCost.both -> ForestCost.explicit -> ForestCost.active -> ForestCost.attain
+ForestCost.both -> ForestCost.explicit -> ForestCost.active -> ForestCost.attain -> ForestCost.distribute
+ForestCost.compare -> ForestCost.saddle
+ForestCost.compare -> ForestCost.saddle -> ForestCost.built
+ForestCost.compare -> ForestCost.saddle -> ForestCost.min_at
+ForestCost.compare -> ForestCost.saddle -> ForestCost.max_at
+ForestCost.compare -> ForestCost.saddle -> ForestCost.active
+ForestCost.compare -> ForestCost.cap
+ForestCost.compare -> ForestCost.cap -> ForestCost.observation
+ForestCost.compare -> ForestCost.saddle -> ForestCost.active -> ForestCost.attain -> ForestCost.respond
+ForestCost.attain -> ForestCost.distribute
+ForestCost.attain -> ForestCost.respond
+ForestCost.observation -> ForestCost.distribute
+ForestCost.observation -> ForestCost.bound
+ForestCost.one_bad -> ForestCost.path
+ForestCost.one_bad -> ForestCost.flips
+Proof term paths PASS: 35
+Local module replay PASS 7
+leanchecker --fresh ForestCostAudit
+replaying ForestCostAudit with --fresh
+Kernel replay PASS
