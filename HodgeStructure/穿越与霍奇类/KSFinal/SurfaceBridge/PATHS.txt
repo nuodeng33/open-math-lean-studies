@@ -1,0 +1,123 @@
+import KSFinalSurfaceBridgeCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead.","SupportChoice.","StructureCompetition.","SpectralMenu."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.dyadic_data
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.assemble
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.rest_packet
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.fee_read
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.dyadic_intrinsic
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.Data.gap_one
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.Data.pair
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.Data.zero
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.Data.half
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.Data.sharing
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.Data.fit
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.mix_hit
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.basis_read
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.quote_mix
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.Data.robust
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.Data.closed
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.Data.local_minimum
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.Data.ok_iff
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.Data.cover
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.Data.required_count
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.Data.capacity
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.Data.required
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.Data.deficit
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.gap_sum
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.threshold_zero
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.threshold_half
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.bucket_le
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.point
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.allowed
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.SurfaceBridge.restore
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.Surface.family_exists
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.Surface.tile_exists
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.Surface.fuse
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.Surface.Family.compact
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.Surface.Family.price
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.Surface.Family.upper
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.Surface.Family.lower
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.Surface.skip_hit
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.Surface.skip_test
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.Surface.Build.lower
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.Surface.Test.quartet
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.Surface.quartet_support
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.CellCost.peak
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.CellCost.canonical
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.Dyadic.Fermat.criterion
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``KSFinal.Dyadic.Weight.faithful
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``SpectralMenu.axes_components
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``SpectralMenu.axes_gap
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``SpectralMenu.axes_score
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``SupportChoice.minimum
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``SupportChoice.open_constant
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``SupportChoice.realize
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``SupportChoice.robust_score
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``SupportChoice.stable_score
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.SurfaceBridge.full_transfer ``StructureCompetition.W_le_of_domination
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_sharing ``KSFinal.SurfaceBridge.Data.half
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_sharing ``KSFinal.SurfaceBridge.Data.fit
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_sharing ``KSFinal.SurfaceBridge.Data.capacity
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_sharing ``KSFinal.Surface.skip_hit
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_sharing ``KSFinal.Surface.Family.compact
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_sharing ``KSFinal.Surface.Test.quartet
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_intrinsic ``KSFinal.SurfaceBridge.Data.cover
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_intrinsic ``KSFinal.SurfaceBridge.Data.closed
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_intrinsic ``KSFinal.SurfaceBridge.Data.required_count
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_intrinsic ``KSFinal.SurfaceBridge.Data.fit
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_intrinsic ``KSFinal.SurfaceBridge.Data.capacity
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_intrinsic ``KSFinal.Surface.fuse
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_intrinsic ``KSFinal.Surface.Family.compact
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_intrinsic ``KSFinal.Surface.Test.quartet
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_intrinsic ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_intrinsic ``SupportChoice.minimum
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_intrinsic ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.SurfaceBridge.dyadic_intrinsic ``StructureCompetition.W_le_of_domination
+  proofChain env ``KSFinal.SurfaceBridge.Data.robust ``SpectralMenu.axes_components
+  proofChain env ``KSFinal.SurfaceBridge.Data.robust ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.SurfaceBridge.Data.robust ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.SurfaceBridge.Data.robust ``KSFinal.SurfaceBridge.Data.cover
+  proofChain env ``KSFinal.SurfaceBridge.Data.robust ``KSFinal.SurfaceBridge.Data.closed
+  proofChain env ``KSFinal.SurfaceBridge.Data.robust ``SupportChoice.minimum
+  proofChain env ``KSFinal.SurfaceBridge.Data.half ``KSFinal.SurfaceBridge.Data.sharing
+  proofChain env ``KSFinal.SurfaceBridge.Data.half ``KSFinal.SurfaceBridge.Data.fit
+  proofChain env ``KSFinal.SurfaceBridge.Data.half ``KSFinal.SurfaceBridge.mix_hit
+  proofChain env ``KSFinal.SurfaceBridge.Data.half ``KSFinal.SurfaceBridge.Data.capacity
+  proofChain env ``KSFinal.SurfaceBridge.Data.half ``KSFinal.SurfaceBridge.Data.required
+  proofChain env ``KSFinal.SurfaceBridge.Data.gap_one ``SpectralMenu.axes_gap
+  proofChain env ``KSFinal.SurfaceBridge.Data.gap_one ``KSFinal.SurfaceBridge.Data.cover
+  proofChain env ``KSFinal.SurfaceBridge.Data.gap_one ``KSFinal.SurfaceBridge.Data.fit
+  proofChain env ``KSFinal.SurfaceBridge.Data.pair ``KSFinal.SurfaceBridge.Data.closed
+  proofChain env ``KSFinal.SurfaceBridge.Data.pair ``KSFinal.SurfaceBridge.Data.cover
+  proofChain env ``KSFinal.SurfaceBridge.Data.pair ``KSFinal.SurfaceBridge.threshold_half
+  proofChain env ``KSFinal.SurfaceBridge.Data.pair ``SupportChoice.minimum
+  proofChain env ``KSFinal.SurfaceBridge.Data.pair ``StructureCompetition.theorem1_simultaneous_minimum

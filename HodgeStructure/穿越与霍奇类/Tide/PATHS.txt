@@ -1,0 +1,92 @@
+import TideMain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ShortLevel."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ShortLevel.shortest ``ShortLevel.in_block
+  proofChain env ``ShortLevel.shortest ``ShortLevel.attained
+  proofChain env ``ShortLevel.shortest ``ShortLevel.budget_probe
+  proofChain env ``ShortLevel.shortest ``ShortLevel.spot_atom
+  proofChain env ``ShortLevel.shortest ``ShortLevel.spot_whole
+  proofChain env ``ShortLevel.shortest ``ShortLevel.full_inputs
+  proofChain env ``ShortLevel.shortest ``ShortLevel.plain
+  proofChain env ``ShortLevel.shortest ``ShortLevel.only
+  proofChain env ``ShortLevel.shortest ``ShortLevel.classify
+  proofChain env ``ShortLevel.shortest ``ShortLevel.small_solution
+  proofChain env ``ShortLevel.shortest ``ShortLevel.center
+  proofChain env ``ShortLevel.shortest ``ShortLevel.wm_bij
+  proofChain env ``ShortLevel.shortest ``ShortLevel.lap_act
+  proofChain env ``ShortLevel.shortest ``ShortLevel.cost_win
+  proofChain env ``ShortLevel.shortest ``ShortLevel.diffs
+  proofChain env ``ShortLevel.shortest ``ShortLevel.integral_sub
+  proofChain env ``ShortLevel.shortest ``ShortLevel.recover_lap
+  proofChain env ``ShortLevel.shortest ``ShortLevel.cutoff
+  proofChain env ``ShortLevel.shortest ``ShortLevel.pressure_short
+  proofChain env ``ShortLevel.shortest ``ShortLevel.pressure_bound
+  proofChain env ``ShortLevel.shortest ``ShortLevel.size_lap
+  proofChain env ``ShortLevel.shortest ``ShortLevel.size_wave
+  proofChain env ``ShortLevel.shortest ``ShortLevel.wave_cost
+  proofChain env ``ShortLevel.shortest ``ShortLevel.second_wave
+  proofChain env ``ShortLevel.shortest ``ShortLevel.weight_bound
+  proofChain env ``ShortLevel.shortest ``ShortLevel.recover_whole
+  proofChain env ``ShortLevel.shortest ``ShortLevel.one_integer
+  proofChain env ``ShortLevel.shortest ``ShortLevel.lift_gaps
+  proofChain env ``ShortLevel.shortest ``ShortLevel.scaled_gap
+  proofChain env ``ShortLevel.shortest ``ShortLevel.wave_gap
+  proofChain env ``ShortLevel.shortest ``ShortLevel.fill_line
+  proofChain env ``ShortLevel.shortest ``ShortLevel.even_gaps
+  proofChain env ``ShortLevel.shortest ``ShortLevel.gap_whole
+  proofChain env ``ShortLevel.shortest ``ShortLevel.whole_size
+  proofChain env ``ShortLevel.shortest ``ShortLevel.atomic_energy
+  proofChain env ``ShortLevel.shortest ``ShortLevel.energy_limit
+  proofChain env ``ShortLevel.shortest ``ShortLevel.dot_cost
+  proofChain env ``ShortLevel.shortest ``ShortLevel.squeeze
+  proofChain env ``ShortLevel.shortest ``ShortLevel.lower_pressure
+  proofChain env ``ShortLevel.shortest ``ShortLevel.lower_lap
+  proofChain env ``ShortLevel.shortest ``ShortLevel.lower_turn
+  proofChain env ``ShortLevel.shortest ``ShortLevel.dot_weight
+  proofChain env ``ShortLevel.shortest ``ShortLevel.dot_wave
+  proofChain env ``ShortLevel.shortest ``ShortLevel.dot_shift
+  proofChain env ``ShortLevel.shortest ``ShortLevel.mass_weight
+  proofChain env ``ShortLevel.shortest ``ShortLevel.weight_five
+  proofChain env ``ShortLevel.shortest ``ShortLevel.mass_pressure
+  proofChain env ``ShortLevel.shortest ``ShortLevel.pressure_five
+  proofChain env ``ShortLevel.shortest ``ShortLevel.five_cost
+  proofChain env ``ShortLevel.shortest ``ShortLevel.distinct_five
+  proofChain env ``ShortLevel.shortest ``ShortLevel.small_distinct
+  proofChain env ``ShortLevel.shortest ``ShortLevel.append_spot
+  proofChain env ``ShortLevel.shortest ``ShortLevel.lift_one
+  proofChain env ``ShortLevel.shortest ``ShortLevel.others_zero
+  proofChain env ``ShortLevel.shortest ``ShortLevel.length_zero
+  proofChain env ``ShortLevel.shortest ``ShortLevel.exclusive_cost
+  proofChain env ``ShortLevel.short_81 ``ShortLevel.shortest
+  proofChain env ``ShortLevel.short_81 ``ShortLevel.cutoff
+  proofChain env ``ShortLevel.short_81 ``ShortLevel.recover_whole
+  proofChain env ``ShortLevel.short_81 ``ShortLevel.atomic_energy
+  proofChain env ``ShortLevel.short_81 ``ShortLevel.mass_pressure
+  proofChain env ``ShortLevel.short_81 ``ShortLevel.mass_weight
+  proofChain env ``ShortLevel.short_81 ``ShortLevel.in_block

@@ -1,0 +1,142 @@
+import KSFinalHellyCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.additivity
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.shared_iff
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.glue
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.partial_solution
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.can_pick
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.lift_test
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.lift_marked
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.default_value
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.pin_one
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.give_parent
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.give_child
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Pin.choose
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Pin.parent
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Marked.upgrade
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Marked.no_reverse
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Marked.safe
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Marked.left
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Marked.agree
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Forces.satisfy
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Forces.weaken
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Forces.pair
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Fits.restrict
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.force_one
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.cap_one
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.cap_join
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.linked
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.batch_iff
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.build_all
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.tight_all
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.optimal
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.add_goal
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.optimal_locked
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.locked
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.face_lock
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.shape
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Locked.change
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Locked.both
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Surface.simultaneous
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Surface.Build.lower
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Surface.quartet_support
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Surface.solve
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.CellCost.peak
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.CellCost.gate_flux
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Dyadic.Fermat.criterion
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.sharp
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.team_exists
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.piece_exists
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.road_link
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.road_up
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.road_down
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.adjacent_quad
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Team.individual
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Team.short
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Team.price_full
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Team.price
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Team.compact
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.Team.price_one
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.domino_exists
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.piece_sum
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.shade_valid
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.shade_piece
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.shade_spot
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.index_step
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Helly.path_index
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Surface.fuse
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Surface.Build.batch_one
+  proofChain env ``KSFinal.Helly.exact_helly ``KSFinal.Surface.same_signal
+  proofChain env ``KSFinal.Helly.small_failure ``KSFinal.Helly.additivity
+  proofChain env ``KSFinal.Helly.small_failure ``KSFinal.Helly.batch_iff
+  proofChain env ``KSFinal.Helly.small_failure ``KSFinal.Helly.build_all
+  proofChain env ``KSFinal.Helly.small_failure ``KSFinal.Helly.glue
+  proofChain env ``KSFinal.Helly.small_failure ``KSFinal.Surface.solve
+  proofChain env ``KSFinal.Helly.small_failure ``KSFinal.Helly.locked
+  proofChain env ``KSFinal.Helly.small_failure ``KSFinal.Surface.quartet_support
+  proofChain env ``KSFinal.Helly.glue ``KSFinal.Helly.Marked.upgrade
+  proofChain env ``KSFinal.Helly.glue ``KSFinal.Helly.Marked.no_reverse
+  proofChain env ``KSFinal.Helly.glue ``KSFinal.Helly.Marked.agree
+  proofChain env ``KSFinal.Helly.glue ``KSFinal.Helly.Marked.left
+  proofChain env ``KSFinal.Helly.glue ``KSFinal.Helly.Pin.choose
+  proofChain env ``KSFinal.Helly.glue ``KSFinal.Helly.Pin.parent
+  proofChain env ``KSFinal.Helly.glue ``KSFinal.Helly.lift_marked
+  proofChain env ``KSFinal.Helly.glue ``KSFinal.Helly.lift_test
+  proofChain env ``KSFinal.Helly.glue ``KSFinal.Helly.can_pick
+  proofChain env ``KSFinal.Helly.glue ``KSFinal.Helly.blank
+  proofChain env ``KSFinal.Helly.glue ``KSFinal.Helly.default_value
+  proofChain env ``KSFinal.Helly.glue ``KSFinal.Helly.cap_join
+  proofChain env ``KSFinal.Helly.glue ``KSFinal.Helly.linked
+  proofChain env ``KSFinal.Helly.pair_optimum ``KSFinal.Helly.optimal
+  proofChain env ``KSFinal.Helly.pair_optimum ``KSFinal.Helly.add_goal
+  proofChain env ``KSFinal.Helly.pair_optimum ``KSFinal.Surface.Build.lower
+  proofChain env ``KSFinal.Helly.pair_optimum ``KSFinal.Surface.simultaneous
+  proofChain env ``KSFinal.Helly.sharp ``KSFinal.Helly.Team.price_full
+  proofChain env ``KSFinal.Helly.sharp ``KSFinal.Helly.Team.short
+  proofChain env ``KSFinal.Helly.sharp ``KSFinal.Helly.Team.individual
+  proofChain env ``KSFinal.Helly.sharp ``KSFinal.Helly.Team.compact
+  proofChain env ``KSFinal.Helly.sharp ``KSFinal.Helly.team_exists
+  proofChain env ``KSFinal.Helly.sharp ``KSFinal.Helly.piece_exists
+  proofChain env ``KSFinal.Helly.sharp ``KSFinal.Helly.adjacent_quad
+  proofChain env ``KSFinal.Helly.sharp ``KSFinal.Surface.fuse
+  proofChain env ``KSFinal.Helly.sharp ``KSFinal.Surface.same_signal
+  proofChain env ``KSFinal.Helly.sharp ``KSFinal.Surface.Build.lower
+  proofChain env ``KSFinal.Helly.sharp ``KSFinal.Surface.quartet_support
+  proofChain env ``KSFinal.Helly.sharp ``KSFinal.Surface.Test.quartet
+  proofChain env ``KSFinal.Helly.sharp ``KSFinal.Helly.shade_valid
+  proofChain env ``KSFinal.Helly.sharp ``KSFinal.Helly.shade_piece
+  proofChain env ``KSFinal.Helly.single_level ``KSFinal.Helly.upper
+  proofChain env ``KSFinal.Helly.single_level ``KSFinal.Helly.small_unit
+  proofChain env ``KSFinal.Helly.single_level ``KSFinal.Surface.simple
+  proofChain env ``KSFinal.Helly.single_level ``KSFinal.Surface.pad_build
+  proofChain env ``KSFinal.Helly.single_level ``KSFinal.CellCost.opposite_gates
+  proofChain env ``KSFinal.Helly.empty_level ``KSFinal.Helly.no_paid
+  proofChain env ``KSFinal.Helly.empty_level ``KSFinal.Helly.optimal
+  proofChain env ``KSFinal.Helly.empty_level ``KSFinal.Surface.simultaneous

@@ -1,0 +1,109 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+KSFinalAdCone 9fcd4b21a90806229e81d2e6dadbfc6bf43979071dbd334b99da4b62e87a3c3a
+KSFinalAdRay 5c6fb49bbab6c10e858705c8285927e8faf1686603a36d4139e06be454043c9a
+KSFinalAdLimit 2b5d15255d8df30c6d0db84ee233e7ca061012c96a39df3c0e05e67f34c9343e
+KSFinalAdBound 00e9c751d12451df38809445c2ef9aede96388a22fc8fd257b6691ecd8c249c0
+KSFinalAdExistence 41abe31cb220c1364fdcaa9e7d277ac91bc5f99994e51a624bbd5ecdb1eae6f9
+KSFinalAdLoss c77af1fc9970e1abb30204d01948ec80ab671ad4630e514f6b4105c30e8967d9
+KSFinalAdOptimum 05938c992a93d3d85e787663a44f26dd9a207a21d3018b418e00f4fb76dadde5
+KSFinalAdditiveCheck 1e4d8c4be9807bfe992944a8de61cfa29b60cb75c7d91f2ffa3f77ab8e89297a
+'KSFinal.AdditiveCost.Valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.Filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.Valid.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.Valid.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.ray_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.ray_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.ray_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.choose_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.filled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.height_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.height_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.height_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.height_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.height_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.height_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.additive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.System' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.requests' depends on axioms: [propext, Quot.sound]
+'KSFinal.AdditiveCost.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.requests_add' depends on axioms: [propext, Quot.sound]
+'KSFinal.AdditiveCost.returns_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.System.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.System.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.System.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.affordable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.rates_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.rates_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSFinal.AdditiveCost.auto_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 44 declarations
+Clean build PASS (local files)
+Inspector 5c250aac87f2813bdba3a3a3308434edf4fdbb58440d572b4858e3aebda2e668
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.rates_bound
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.rates_nonempty
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.shifted
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.affordable
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.shifted -> KSFinal.AdditiveCost.returns_add
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.affordable -> KSFinal.AdditiveCost.requests_add
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.System.cover
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.System.free
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.System.join
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.maximal
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_upper
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_zero
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_pair
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_neg
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_zero -> KSFinal.AdditiveCost.height_le
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_upper -> KSFinal.AdditiveCost.filled_bound
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_neg -> KSFinal.AdditiveCost.oriented
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_neg -> KSFinal.AdditiveCost.oriented -> KSFinal.AdditiveCost.choose_side
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_neg -> KSFinal.AdditiveCost.oriented -> KSFinal.AdditiveCost.choose_side -> KSFinal.AdditiveCost.rejected
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_neg -> KSFinal.AdditiveCost.oriented -> KSFinal.AdditiveCost.choose_side -> KSFinal.AdditiveCost.rejected -> KSFinal.AdditiveCost.ray_plus
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_neg -> KSFinal.AdditiveCost.oriented -> KSFinal.AdditiveCost.ray_contains
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_neg -> KSFinal.AdditiveCost.oriented -> KSFinal.AdditiveCost.ray_point
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_neg -> KSFinal.AdditiveCost.oriented -> KSFinal.AdditiveCost.choose_side -> KSFinal.AdditiveCost.Valid.scale
+KSFinal.AdditiveCost.auto_optimum -> KSFinal.AdditiveCost.optimum -> KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_upper -> KSFinal.AdditiveCost.filled_bound -> KSFinal.AdditiveCost.Valid.pair
+KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.maximal
+KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_neg
+KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add
+KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_neg -> KSFinal.AdditiveCost.oriented
+KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_neg -> KSFinal.AdditiveCost.oriented -> KSFinal.AdditiveCost.choose_side -> KSFinal.AdditiveCost.rejected
+KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_neg -> KSFinal.AdditiveCost.oriented -> KSFinal.AdditiveCost.choose_side -> KSFinal.AdditiveCost.Valid.scale
+KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.System.join
+KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.System.cover
+KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.affordable
+KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate
+KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.shifted
+KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff
+KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_neg -> KSFinal.AdditiveCost.oriented
+KSFinal.AdditiveCost.loss -> KSFinal.AdditiveCost.certificate -> KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_neg -> KSFinal.AdditiveCost.oriented -> KSFinal.AdditiveCost.choose_side -> KSFinal.AdditiveCost.Valid.scale
+KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.maximal
+KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_neg -> KSFinal.AdditiveCost.oriented -> KSFinal.AdditiveCost.choose_side
+KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add -> KSFinal.AdditiveCost.height_neg -> KSFinal.AdditiveCost.oriented -> KSFinal.AdditiveCost.choose_side -> KSFinal.AdditiveCost.rejected
+KSFinal.AdditiveCost.additive_iff -> KSFinal.AdditiveCost.height_add
+Proof term paths PASS: 47
+leanchecker --fresh KSFinalAdditiveCheck
+replaying KSFinalAdditiveCheck with --fresh
+Kernel replay PASS

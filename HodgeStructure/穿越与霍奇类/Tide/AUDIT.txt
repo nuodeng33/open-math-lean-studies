@@ -1,0 +1,166 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TideSum 3824c35efb404520dafc80691a4b66ea7e861e9ab6e64839ff82f2e9682773da
+TideWave 346967b7524b884e28f2e1305ef5af27698647a5d7d25a91ec25530ac7294050
+TideWhole 8a849cee1de1f7e0f1baaf069a45fc0725cb5a601c52dfa490a105d8e7f195d5
+TideLift d80713f79783a4ce33f2f7c40642610b294c7e3d278130bf5d8b2fde57feda5f
+TideEnergy 571ae37ecde3227dbee3ba6844b45d74f541647cdef0b9fee71c6ac78c9c43e5
+TideAtom 6058ec3698dd105d5bde50ec2b267b722aec2d82598dd71b024fbff42e373783
+TideSpots e1fee6a81d04280aaf79de6126f81e30d58a3a3b0fd03a68a7663073dcb7b118
+TideFive a85d3f8fd42f52275dcd7f7cd3647cf4812b8a21ad9b2d1849bc3326ba347639
+TideMass 81c93847fca4ee8fe5d84c624f8d507510cc84def5b626494b0e044d0e8443b4
+TideLinear 1f066e8fbc20a53dbb22b6da674c04445916f845fe4695ed8e6527b850504ffe
+TideRelation 9a0879c0350159f497067a61aff1aebd78bc847a1c40bb32b9f8090b0e52b406
+TideBuild 69fe590af9f62ad68b375af8d995316ffbd11784e248c406fda59e08ba57f0cc
+TideFirst 8db1336941eae01751d7a613a525323992811c9817eb0330b9f5d9f0794f520c
+TidePile 8f7c6a5c32116542443b89e143c64299320b9082ca36cea931d907b6b3f90209
+TideMain 36d50a17715f0bbff86f2df456455546c50f0264984befb9f749041662e65c6a
+TideAudit 7881345fa5bfb8ac0b137752c8c5dcf475f5cc7281a99b21e25a7400ba5faf90
+'ShortLevel.size_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.size_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.size_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.size_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.size_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.size_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.size_lap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.second_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.wave_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.pressure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.pressure_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.whole_nul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.whole_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.whole_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.whole_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.whole_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.gap_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.even_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.wave_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.scaled_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.one_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.lift_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.fill_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.recover_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.energy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.dot_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.dot_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.dot_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.lower_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.lower_lap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.lower_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.dot_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.energy_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.atomic_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.spot_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.spot_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.small_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.distinct_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.append_spot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.five_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.shift_spot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.scale_spot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.spot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.spot_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.pressure_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.weight_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.mass_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.mass_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.wm_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.lap_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.size_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.wm_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.integral_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.recover_lap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.diffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.cost_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.spot_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.full_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.budget_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.small_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.length_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.length_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.lift_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.others_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.exclusive_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.in_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLevel.short_81' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 76 declarations
+Clean build PASS (local files)
+Inspector 62dc8136ac7897669a987ad03fa72de739127ac8eef3fa5a8873afe50ae1d449
+ShortLevel.shortest -> ShortLevel.in_block
+ShortLevel.shortest -> ShortLevel.in_block -> ShortLevel.attained
+ShortLevel.shortest -> ShortLevel.exclusive_cost -> ShortLevel.budget_probe
+ShortLevel.shortest -> ShortLevel.exclusive_cost -> ShortLevel.budget_probe -> ShortLevel.spot_atom
+ShortLevel.shortest -> ShortLevel.exclusive_cost -> ShortLevel.budget_probe -> ShortLevel.spot_whole
+ShortLevel.shortest -> ShortLevel.exclusive_cost -> ShortLevel.budget_probe -> ShortLevel.full_inputs
+ShortLevel.shortest -> ShortLevel.exclusive_cost -> ShortLevel.budget_probe -> ShortLevel.plain
+ShortLevel.shortest -> ShortLevel.only
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.center
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.center -> ShortLevel.wm_bij
+ShortLevel.shortest -> ShortLevel.exclusive_cost -> ShortLevel.budget_probe -> ShortLevel.plain -> ShortLevel.lap_act
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cost_win
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cost_win -> ShortLevel.diffs
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.integral_sub
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.recover_lap
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.pressure_short
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.pressure_short -> ShortLevel.pressure_bound
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.pressure_short -> ShortLevel.pressure_bound -> ShortLevel.size_lap
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.center -> ShortLevel.wm_bij -> ShortLevel.weight_bound -> ShortLevel.wave_cost -> ShortLevel.size_wave
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.center -> ShortLevel.wm_bij -> ShortLevel.weight_bound -> ShortLevel.wave_cost
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.center -> ShortLevel.wm_bij -> ShortLevel.weight_bound -> ShortLevel.wave_cost -> ShortLevel.second_wave
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.center -> ShortLevel.wm_bij -> ShortLevel.weight_bound
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.recover_whole
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.recover_whole -> ShortLevel.one_integer
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.recover_whole -> ShortLevel.lift_gaps
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.recover_whole -> ShortLevel.lift_gaps -> ShortLevel.scaled_gap
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.recover_whole -> ShortLevel.lift_gaps -> ShortLevel.scaled_gap -> ShortLevel.wave_gap
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.recover_whole -> ShortLevel.fill_line
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.recover_whole -> ShortLevel.lift_gaps -> ShortLevel.even_gaps
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.recover_whole -> ShortLevel.lift_gaps -> ShortLevel.even_gaps -> ShortLevel.gap_whole
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.atomic_energy -> ShortLevel.whole_size
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.atomic_energy
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.energy_limit
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.energy_limit -> ShortLevel.dot_cost
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.energy_limit -> ShortLevel.squeeze
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.energy_limit -> ShortLevel.lower_pressure
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.energy_limit -> ShortLevel.lower_pressure -> ShortLevel.lower_lap
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.energy_limit -> ShortLevel.lower_pressure -> ShortLevel.lower_lap -> ShortLevel.lower_turn
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.energy_limit -> ShortLevel.lower_pressure -> ShortLevel.dot_weight
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.energy_limit -> ShortLevel.lower_pressure -> ShortLevel.dot_weight -> ShortLevel.dot_wave
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.energy_limit -> ShortLevel.lower_pressure -> ShortLevel.dot_weight -> ShortLevel.dot_wave -> ShortLevel.dot_shift
+ShortLevel.shortest -> ShortLevel.exclusive_cost -> ShortLevel.budget_probe -> ShortLevel.mass_weight
+ShortLevel.shortest -> ShortLevel.exclusive_cost -> ShortLevel.budget_probe -> ShortLevel.mass_weight -> ShortLevel.weight_five
+ShortLevel.shortest -> ShortLevel.exclusive_cost -> ShortLevel.budget_probe -> ShortLevel.mass_pressure
+ShortLevel.shortest -> ShortLevel.exclusive_cost -> ShortLevel.budget_probe -> ShortLevel.mass_pressure -> ShortLevel.pressure_five
+ShortLevel.shortest -> ShortLevel.exclusive_cost -> ShortLevel.budget_probe -> ShortLevel.mass_weight -> ShortLevel.five_cost
+ShortLevel.shortest -> ShortLevel.exclusive_cost -> ShortLevel.budget_probe -> ShortLevel.mass_weight -> ShortLevel.five_cost -> ShortLevel.distinct_five
+ShortLevel.shortest -> ShortLevel.exclusive_cost -> ShortLevel.budget_probe -> ShortLevel.mass_weight -> ShortLevel.five_cost -> ShortLevel.distinct_five -> ShortLevel.small_distinct
+ShortLevel.shortest -> ShortLevel.exclusive_cost -> ShortLevel.budget_probe -> ShortLevel.mass_weight -> ShortLevel.five_cost -> ShortLevel.append_spot
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.lift_one
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.others_zero
+ShortLevel.shortest -> ShortLevel.only -> ShortLevel.others_zero -> ShortLevel.length_zero
+ShortLevel.shortest -> ShortLevel.exclusive_cost
+ShortLevel.short_81 -> ShortLevel.shortest
+ShortLevel.short_81 -> ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff
+ShortLevel.short_81 -> ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.recover_whole
+ShortLevel.short_81 -> ShortLevel.shortest -> ShortLevel.only -> ShortLevel.classify -> ShortLevel.small_solution -> ShortLevel.cutoff -> ShortLevel.atomic_energy
+ShortLevel.short_81 -> ShortLevel.shortest -> ShortLevel.exclusive_cost -> ShortLevel.budget_probe -> ShortLevel.mass_pressure
+ShortLevel.short_81 -> ShortLevel.shortest -> ShortLevel.exclusive_cost -> ShortLevel.budget_probe -> ShortLevel.mass_weight
+ShortLevel.short_81 -> ShortLevel.shortest -> ShortLevel.in_block
+Proof term paths PASS: 63
+Local module replay PASS 16
+leanchecker --fresh TideAudit
+replaying TideAudit with --fresh
+Kernel replay PASS

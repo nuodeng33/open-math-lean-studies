@@ -1,0 +1,129 @@
+import KSFinalCellCostCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.all_runs
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.canonical
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.plan_of_makes
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.trim_plan
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.trim_pad
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.trim_gate
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.plan_single
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Plan.add
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Plan.cancel
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Compatible.pad
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Run.plan
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Plan.canonical
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Plan.inflate
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Plan.balance
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.output_flux
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.gate_flux
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.parent_cost
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.children
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.output_add
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.output_pad
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.opposite_gates
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Pad.total
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Pad.scale
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Compatible.trans
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Compatible.flip
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Compatible.same
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.free_charge
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.opp_cost
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Plan.run
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.run_output
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.sum_delta
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Run.total
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Run.scale
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Pad.run
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Pad.remove
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.CellCost.Run.makes
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.Dyadic.Fermat.criterion
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.Dyadic.Fermat.quartet
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.Dyadic.Fermat.bit_vanish
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.Dyadic.Fermat.exact_makes
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.Dyadic.Fermat.zero_of_conjugates
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.Dyadic.Weight.scan_exact
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.Dyadic.Weight.faithful
+  proofChain env ``KSFinal.CellCost.exact_runs ``KSFinal.Dyadic.Weight.irred
+  proofChain env ``KSFinal.CellCost.unsigned ``KSFinal.CellCost.exact_runs
+  proofChain env ``KSFinal.CellCost.unsigned ``KSFinal.CellCost.profile_sum
+  proofChain env ``KSFinal.CellCost.unsigned ``KSFinal.CellCost.Run.excess
+  proofChain env ``KSFinal.CellCost.unsigned ``KSFinal.CellCost.Plan.data
+  proofChain env ``KSFinal.CellCost.unsigned ``KSFinal.Dyadic.Fermat.criterion
+  proofChain env ``KSFinal.CellCost.budget ``KSFinal.CellCost.Run.bound
+  proofChain env ``KSFinal.CellCost.budget ``KSFinal.CellCost.Run.excess
+  proofChain env ``KSFinal.CellCost.budget ``KSFinal.CellCost.canonical
+  proofChain env ``KSFinal.CellCost.budget ``KSFinal.CellCost.profile_sum
+  proofChain env ``KSFinal.CellCost.budget ``KSFinal.Dyadic.Fermat.criterion
+  proofChain env ``KSFinal.CellCost.Run.tight ``KSFinal.CellCost.Plan.data
+  proofChain env ``KSFinal.CellCost.Run.tight ``KSFinal.CellCost.Plan.balance
+  proofChain env ``KSFinal.CellCost.Run.tight ``KSFinal.CellCost.profile_sum
+  proofChain env ``KSFinal.CellCost.weighted ``KSFinal.CellCost.optimum
+  proofChain env ``KSFinal.CellCost.weighted ``KSFinal.CellCost.bill_mono
+  proofChain env ``KSFinal.CellCost.weighted ``KSFinal.CellCost.Run.dominates
+  proofChain env ``KSFinal.CellCost.weighted ``KSFinal.CellCost.Plan.data
+  proofChain env ``KSFinal.CellCost.weighted ``KSFinal.CellCost.canonical
+  proofChain env ``KSFinal.CellCost.weighted ``KSFinal.Dyadic.Fermat.criterion
+  proofChain env ``KSFinal.CellCost.every_gate ``KSFinal.CellCost.crown_makes
+  proofChain env ``KSFinal.CellCost.every_gate ``KSFinal.CellCost.crown_flux
+  proofChain env ``KSFinal.CellCost.every_gate ``KSFinal.CellCost.crown_live
+  proofChain env ``KSFinal.CellCost.every_gate ``KSFinal.CellCost.leaf_val
+  proofChain env ``KSFinal.CellCost.every_gate ``KSFinal.CellCost.leaf_flux
+  proofChain env ``KSFinal.CellCost.every_gate ``KSFinal.CellCost.Plan.balance
+  proofChain env ``KSFinal.CellCost.every_gate ``KSFinal.CellCost.canonical
+  proofChain env ``KSFinal.CellCost.every_gate ``KSFinal.Dyadic.Fermat.exact_makes
+  proofChain env ``KSFinal.CellCost.every_gate ``KSFinal.Dyadic.Fermat.made_signs
+  proofChain env ``KSFinal.CellCost.crown_cost ``KSFinal.CellCost.cost_profile
+  proofChain env ``KSFinal.CellCost.crown_cost ``KSFinal.CellCost.number
+  proofChain env ``KSFinal.CellCost.crown_cost ``KSFinal.CellCost.crown_profile
+  proofChain env ``KSFinal.CellCost.crown_cost ``KSFinal.CellCost.cost_sum
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.number
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.peak
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.storage
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.start_each
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.growth
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.step
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.prior_add
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.same_layer
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.telescope
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.predecessor
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.start_eq
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.last_width
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.leaf
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.due_le
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.due_atom
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.edge_atom
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.edge_add
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.due_add
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.reserve_mono
+  proofChain env ``KSFinal.CellCost.lower_card ``KSFinal.CellCost.cost_sum
+  proofChain env ``KSFinal.CellCost.four_bound ``KSFinal.CellCost.ceiling
+  proofChain env ``KSFinal.CellCost.four_bound ``KSFinal.CellCost.nonzero
+  proofChain env ``KSFinal.CellCost.four_bound ``KSFinal.CellCost.peak
+  proofChain env ``KSFinal.CellCost.four_bound ``KSFinal.CellCost.cost_sum

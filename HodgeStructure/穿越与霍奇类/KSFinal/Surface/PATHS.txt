@@ -1,0 +1,154 @@
+import KSFinalSurfaceCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.family_exists
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.tile_exists
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.bar
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.fuse
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.simple
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Family.price
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Family.proper
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Family.full
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Family.upper
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Family.lower
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Family.direct
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Family.compact
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Family.one
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Family.dropout
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Family.read
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.skip_hit
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.skip_rod
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.skip_test
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.twin_exists
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.tile_sum
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.next_axis
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.axis_level
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Up.sibling
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.signal_add
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.unit_read
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.unit_score
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Build.repeat_one
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Build.batch_one
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Build.batch
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Build.nsmul
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Build.lower
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Build.live_all
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Build.makes
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.transfer
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.same_signal
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.pad_remove
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.pad_build
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Test.quartet
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.quartet_support
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.paired
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.sum_gain
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.gain_eq
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.absent
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.parent
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Up.input
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Up.asym
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.Up.strict
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.signal_pair
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.four_makes
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Surface.residue_total
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.CellCost.canonical
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.CellCost.four_bound
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.CellCost.peak
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.CellCost.telescope
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.CellCost.gate_flux
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.CellCost.children
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.CellCost.step
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.CellCost.Run.plan
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.CellCost.Plan.canonical
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.CellCost.Plan.run
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Dyadic.Fermat.criterion
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Dyadic.Fermat.zero_of_conjugates
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Dyadic.Weight.scan_exact
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Dyadic.Weight.faithful
+  proofChain env ``KSFinal.Surface.all_orders ``KSFinal.Dyadic.Fermat.quartet
+  proofChain env ``KSFinal.Surface.Family.same_multiplicity ``KSFinal.Surface.Family.price
+  proofChain env ``KSFinal.Surface.Family.same_multiplicity ``KSFinal.Surface.Family.dropout
+  proofChain env ``KSFinal.Surface.Family.same_multiplicity ``KSFinal.Surface.Family.compact
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.simultaneous
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.solve
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.origin
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.deepest
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.reduce_mass
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.split_one
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.split_two
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.simple
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.fuse
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.can_extend
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.can_pair
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.reduce_align
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.reduce_sign
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.paint_test
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.paint_improves
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.paint_aligned
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.score_reduce
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.unit_score
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.aligned_nonneg
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.sign_zero
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.Up.unique
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.color_square
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.color_fit
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.color_inj
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.same_key
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.score_add
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.Build.lower
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Surface.same_signal
+  proofChain env ``KSFinal.Surface.minmax ``KSFinal.Dyadic.Fermat.criterion
+  proofChain env ``KSFinal.Surface.decision ``KSFinal.Surface.simultaneous
+  proofChain env ``KSFinal.Surface.decision ``KSFinal.Surface.Build.lower
+  proofChain env ``KSFinal.Surface.decision ``KSFinal.Dyadic.Fermat.criterion
+  proofChain env ``KSFinal.Surface.independent_formula ``KSFinal.Surface.active_independent
+  proofChain env ``KSFinal.Surface.independent_formula ``KSFinal.Surface.mask_active
+  proofChain env ``KSFinal.Surface.independent_formula ``KSFinal.Surface.independent_test
+  proofChain env ``KSFinal.Surface.independent_formula ``KSFinal.Surface.mask_weight
+  proofChain env ``KSFinal.Surface.independent_formula ``KSFinal.Surface.solve
+  proofChain env ``KSFinal.Surface.independent_formula ``KSFinal.Surface.Build.lower
+  proofChain env ``KSFinal.Surface.independent_formula ``KSFinal.Surface.simultaneous
+  proofChain env ``KSFinal.Surface.independent_formula ``KSFinal.Surface.amplitude_abs
+  proofChain env ``KSFinal.Surface.independent_formula ``KSFinal.Surface.range_amplitude
+  proofChain env ``KSFinal.Surface.between ``KSFinal.Surface.test_ceiling
+  proofChain env ``KSFinal.Surface.between ``KSFinal.Surface.half_bound
+  proofChain env ``KSFinal.Surface.between ``KSFinal.Surface.score_halves
+  proofChain env ``KSFinal.Surface.between ``KSFinal.Surface.half_test
+  proofChain env ``KSFinal.Surface.between ``KSFinal.Surface.simultaneous
+  proofChain env ``KSFinal.Surface.between ``KSFinal.Surface.Build.lower
+  proofChain env ``KSFinal.Surface.Family.upper ``KSFinal.Surface.Family.compact
+  proofChain env ``KSFinal.Surface.Family.upper ``KSFinal.Surface.Family.direct
+  proofChain env ``KSFinal.Surface.Family.upper ``KSFinal.Surface.tile_sum
+  proofChain env ``KSFinal.Surface.Family.upper ``KSFinal.Surface.Build.batch
+  proofChain env ``KSFinal.Surface.Family.upper ``KSFinal.Surface.same_signal
+  proofChain env ``KSFinal.Surface.Family.lower ``KSFinal.Surface.skip_test
+  proofChain env ``KSFinal.Surface.Family.lower ``KSFinal.Surface.skip_hit
+  proofChain env ``KSFinal.Surface.Family.lower ``KSFinal.Surface.Build.lower
+  proofChain env ``KSFinal.Surface.Family.lower ``KSFinal.Surface.Test.quartet
+  proofChain env ``KSFinal.Surface.Family.lower ``KSFinal.CellCost.four_bound

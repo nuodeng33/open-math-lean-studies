@@ -1,0 +1,107 @@
+import KSFinalRoundingCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead.","SupportChoice.","StructureCompetition.","SpectralMenu."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Rounding.one_cover
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Rounding.covers_same
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Rounding.substitute
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Rounding.legalize
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Rounding.precise
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Rounding.threshold_bound
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Rounding.integer_cert
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Rounding.bound
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Rounding.tariff_value
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Rounding.threshold_single
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Rounding.average_read
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Rounding.exposed
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Helly.additivity
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Helly.shared_iff
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Helly.glue
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Helly.partial_solution
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Helly.pin_one
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Helly.optimal_locked
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Helly.locked
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Helly.shape
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Helly.team_exists
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Helly.Team.individual
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Helly.Team.compact
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Helly.road_link
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Helly.piece_sum
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Helly.shade_valid
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Helly.shade_piece
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Surface.Build.lower
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Surface.paired
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Surface.simultaneous
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.CellCost.peak
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.Dyadic.Fermat.criterion
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.SurfaceBridge.quote_mix
+  proofChain env ``KSFinal.Rounding.critical ``KSFinal.SurfaceBridge.allowed
+  proofChain env ``KSFinal.Rounding.coexist ``KSFinal.Rounding.threshold_single
+  proofChain env ``KSFinal.Rounding.coexist ``KSFinal.Rounding.shorter_data
+  proofChain env ``KSFinal.Rounding.coexist ``KSFinal.Rounding.exposed
+  proofChain env ``KSFinal.Rounding.coexist ``KSFinal.Rounding.average_read
+  proofChain env ``KSFinal.Rounding.coexist ``KSFinal.Helly.team_exists
+  proofChain env ``KSFinal.Rounding.coexist ``KSFinal.Helly.Team.compact
+  proofChain env ``KSFinal.Rounding.coexist ``KSFinal.Helly.Team.price
+  proofChain env ``KSFinal.Rounding.coexist ``KSFinal.SurfaceBridge.Data.sharing
+  proofChain env ``KSFinal.Rounding.coexist ``KSFinal.SurfaceBridge.Data.fit
+  proofChain env ``KSFinal.Rounding.coexist ``KSFinal.SurfaceBridge.Data.capacity
+  proofChain env ``KSFinal.Rounding.coexist ``KSFinal.SurfaceBridge.Data.robust
+  proofChain env ``KSFinal.Rounding.coexist ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.Rounding.coexist ``SupportChoice.minimum
+  proofChain env ``KSFinal.Rounding.coexist ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.Rounding.coexist ``StructureCompetition.W_le_of_domination
+  proofChain env ``KSFinal.Rounding.stable ``KSFinal.Rounding.covers_same
+  proofChain env ``KSFinal.Rounding.stable ``KSFinal.Rounding.substitute
+  proofChain env ``KSFinal.Rounding.stable ``KSFinal.Rounding.legalize
+  proofChain env ``KSFinal.Rounding.stable ``KSFinal.Rounding.precise
+  proofChain env ``KSFinal.Rounding.stable ``KSFinal.Rounding.threshold_bound
+  proofChain env ``KSFinal.Rounding.stable ``KSFinal.Rounding.integer_cert
+  proofChain env ``KSFinal.Rounding.stable ``KSFinal.Rounding.bound
+  proofChain env ``KSFinal.Rounding.stable ``KSFinal.Rounding.incidence
+  proofChain env ``KSFinal.Rounding.stable ``KSFinal.Helly.additivity
+  proofChain env ``KSFinal.Rounding.stable ``KSFinal.Helly.glue
+  proofChain env ``KSFinal.Rounding.stable ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.Rounding.stable ``SupportChoice.minimum
+  proofChain env ``KSFinal.Rounding.stable ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.Rounding.stable ``StructureCompetition.W_le_of_domination
+  proofChain env ``KSFinal.Rounding.all_prices ``KSFinal.Rounding.integer_cert
+  proofChain env ``KSFinal.Rounding.all_prices ``KSFinal.Rounding.bound
+  proofChain env ``KSFinal.Rounding.all_prices ``KSFinal.Rounding.tariff_value
+  proofChain env ``KSFinal.Rounding.all_prices ``KSFinal.Helly.batch_iff
+  proofChain env ``KSFinal.Rounding.all_prices ``KSFinal.Surface.simultaneous
+  proofChain env ``KSFinal.Rounding.approx_iff ``KSFinal.Rounding.all_prices
+  proofChain env ``KSFinal.Rounding.approx_iff ``KSFinal.Rounding.threshold_bound
+  proofChain env ``KSFinal.Rounding.approx_iff ``KSFinal.Helly.glue
+  proofChain env ``KSFinal.Rounding.approx_iff ``KSFinal.Surface.simultaneous
+  proofChain env ``KSFinal.Rounding.shorter_data ``KSFinal.Rounding.exposed
+  proofChain env ``KSFinal.Rounding.shorter_data ``KSFinal.Helly.Team.compact
+  proofChain env ``KSFinal.Rounding.shorter_data ``KSFinal.Helly.Team.price
+  proofChain env ``KSFinal.Rounding.threshold_single ``KSFinal.Rounding.bound
+  proofChain env ``KSFinal.Rounding.threshold_single ``KSFinal.Rounding.exposed
+  proofChain env ``KSFinal.Rounding.threshold_single ``KSFinal.Helly.Team.compact
