@@ -1,0 +1,52 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PrimeDebitTypes 68a44d78725d1b6d2efc13bce2cfe251fcdd4708266eb08eaf2a37e0c0fa7c62
+PrimeDebitWeights 5867894f60de582304da9a773f20d476a7dae2540e6c80678fdfe06201d79850
+PrimeDebitIsolated f455a3fde892665a6e9422862e3ade8b33564f573066236370ad8eaa10264e5b
+PrimeDebitModel 0aaba3cbb2d94799873fa3db5177c0963babc6aa298aaf11305badb992e6706b
+PrimeDebitAudit 5d3d53f62d8d1b7df25239be91b1843cc8e738f2de14fc1fca1ee7d942700c9f
+'PrimeDebit.all' does not depend on any axioms
+'PrimeDebit.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeDebit.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeDebit.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeDebit.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeDebit.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeDebit.another' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeDebit.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeDebit.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeDebit.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeDebit.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeDebit.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeDebit.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 13 declarations
+Clean build PASS (local files)
+Inspector 85afb10c9670112f9c8cdcf26359f52f052adba7c25e281383bf0387f7f98d54
+PrimeDebit.isolated -> PrimeDebit.small
+PrimeDebit.isolated -> PrimeDebit.triangle
+PrimeDebit.isolated -> PrimeDebit.supply
+PrimeDebit.isolated -> PrimeDebit.supply -> PrimeDebit.margin
+PrimeDebit.isolated -> PrimeDebit.supply -> PrimeDebit.margin -> PrimeDebit.single
+PrimeDebit.isolated -> PrimeDebit.supply -> PrimeDebit.result
+PrimeDebit.isolated -> PrimeDebit.supply -> PrimeDebit.another
+PrimeDebit.isolated -> PrimeDebit.supply -> PrimeDebit.listed
+PrimeDebit.isolated -> PrimeDebit.supply -> PrimeDebit.another -> PrimeDebit.impossible
+PrimeDebit.isolated -> PrimeDebit.supply -> PrimeDebit.another -> PrimeDebit.impossible -> PrimeDebit.factor
+PrimeDebit.isolated -> PrimeDebit.supply -> PrimeDebit.listed -> PrimeDebit.table
+PrimeDebit.isolated -> PrimeDebit.supply -> PrimeDebit.result -> PrimeDebit.all
+PrimeDebit.supply -> PrimeDebit.another
+PrimeDebit.supply -> PrimeDebit.another -> PrimeDebit.impossible
+PrimeDebit.supply -> PrimeDebit.another -> PrimeDebit.impossible -> PrimeDebit.factor
+PrimeDebit.supply -> PrimeDebit.result
+PrimeDebit.supply -> PrimeDebit.listed
+PrimeDebit.supply -> PrimeDebit.listed -> PrimeDebit.table
+PrimeDebit.supply -> PrimeDebit.result -> PrimeDebit.all
+PrimeDebit.supply -> PrimeDebit.margin
+PrimeDebit.supply -> PrimeDebit.margin -> PrimeDebit.single
+PrimeDebit.another -> PrimeDebit.impossible
+PrimeDebit.another -> PrimeDebit.impossible -> PrimeDebit.factor
+Proof term paths PASS: 23
+Local module replay PASS 5
+leanchecker --fresh PrimeDebitAudit
+replaying PrimeDebitAudit with --fresh
+Kernel replay PASS

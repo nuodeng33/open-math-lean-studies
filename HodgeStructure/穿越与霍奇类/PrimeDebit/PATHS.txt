@@ -1,0 +1,52 @@
+import PrimeDebitModel
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PrimeDebit."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PrimeDebit.isolated ``PrimeDebit.small
+  proofChain env ``PrimeDebit.isolated ``PrimeDebit.triangle
+  proofChain env ``PrimeDebit.isolated ``PrimeDebit.supply
+  proofChain env ``PrimeDebit.isolated ``PrimeDebit.margin
+  proofChain env ``PrimeDebit.isolated ``PrimeDebit.single
+  proofChain env ``PrimeDebit.isolated ``PrimeDebit.result
+  proofChain env ``PrimeDebit.isolated ``PrimeDebit.another
+  proofChain env ``PrimeDebit.isolated ``PrimeDebit.listed
+  proofChain env ``PrimeDebit.isolated ``PrimeDebit.impossible
+  proofChain env ``PrimeDebit.isolated ``PrimeDebit.factor
+  proofChain env ``PrimeDebit.isolated ``PrimeDebit.table
+  proofChain env ``PrimeDebit.isolated ``PrimeDebit.all
+  proofChain env ``PrimeDebit.supply ``PrimeDebit.another
+  proofChain env ``PrimeDebit.supply ``PrimeDebit.impossible
+  proofChain env ``PrimeDebit.supply ``PrimeDebit.factor
+  proofChain env ``PrimeDebit.supply ``PrimeDebit.result
+  proofChain env ``PrimeDebit.supply ``PrimeDebit.listed
+  proofChain env ``PrimeDebit.supply ``PrimeDebit.table
+  proofChain env ``PrimeDebit.supply ``PrimeDebit.all
+  proofChain env ``PrimeDebit.supply ``PrimeDebit.margin
+  proofChain env ``PrimeDebit.supply ``PrimeDebit.single
+  proofChain env ``PrimeDebit.another ``PrimeDebit.impossible
+  proofChain env ``PrimeDebit.another ``PrimeDebit.factor
