@@ -1,0 +1,159 @@
+import KSFullEndpoint
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["NineTable.","KSFull.","KSSpectrum.","KSClifford.","KSFinal."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``NineTable.weakCut ``NineTable.incidence
+  proofChain env ``NineTable.zeroCut ``NineTable.incidence
+  proofChain env ``NineTable.zeroCut ``NineTable.connect
+  proofChain env ``NineTable.strictCut ``NineTable.weakCut
+  proofChain env ``NineTable.strictCut ``NineTable.zeroCut
+  proofChain env ``NineTable.strictCut ``NineTable.connect
+  proofChain env ``NineTable.strictCut ``NineTable.netFormula
+  proofChain env ``NineTable.allCuts ``NineTable.balance
+  proofChain env ``NineTable.allCuts ``NineTable.posL
+  proofChain env ``NineTable.allCuts ``NineTable.posR
+  proofChain env ``NineTable.allCuts ``NineTable.strictCut
+  proofChain env ``NineTable.allGood ``NineTable.row0
+  proofChain env ``NineTable.allGood ``NineTable.row1
+  proofChain env ``NineTable.allGood ``NineTable.row2
+  proofChain env ``NineTable.allGood ``NineTable.row3
+  proofChain env ``NineTable.allGood ``NineTable.row4
+  proofChain env ``NineTable.allGood ``NineTable.row5
+  proofChain env ``NineTable.allGood ``NineTable.row6
+  proofChain env ``NineTable.allGood ``NineTable.row7
+  proofChain env ``NineTable.both ``NineTable.allGood
+  proofChain env ``NineTable.normBound ``NineTable.both
+  proofChain env ``NineTable.masses ``NineTable.both
+  proofChain env ``NineTable.readings ``NineTable.both
+  proofChain env ``NineTable.strictFromMinors ``NineTable.allCuts
+  proofChain env ``NineTable.strictFromMinors ``NineTable.readings
+  proofChain env ``NineTable.strictFromMinors ``NineTable.balance
+  proofChain env ``NineTable.strictFromMinors ``NineTable.strictCut
+  proofChain env ``NineTable.strictFromMinors ``NineTable.incidence
+  proofChain env ``NineTable.strictFromMinors ``NineTable.connect
+  proofChain env ``NineTable.strictFromMinors ``NineTable.both
+  proofChain env ``NineTable.strictFromMinors ``NineTable.allGood
+  proofChain env ``NineTable.notZero ``NineTable.normBound
+  proofChain env ``NineTable.notZero ``NineTable.quadraticReal
+  proofChain env ``NineTable.unitMass ``NineTable.massTotal
+  proofChain env ``NineTable.unitProbe ``NineTable.probeTotal
+  proofChain env ``NineTable.unscaledRank ``NineTable.massTotal
+  proofChain env ``NineTable.nonzeroProbe ``NineTable.excludes
+  proofChain env ``NineTable.nonzeroProbe ``NineTable.blocked
+  proofChain env ``NineTable.nonzeroProbe ``NineTable.fourMoves
+  proofChain env ``NineTable.nonzeroProbe ``NineTable.unitProbe
+  proofChain env ``NineTable.nonzeroProbe ``NineTable.probeTotal
+  proofChain env ``KSFull.rawPacket ``KSFull.packet
+  proofChain env ``KSFull.rawPacket ``KSFull.f0
+  proofChain env ``KSFull.rawPacket ``KSFull.f2
+  proofChain env ``KSFull.rawPacket ``KSFull.f4
+  proofChain env ``KSFull.rawPacket ``KSFull.assemble2
+  proofChain env ``KSFull.rawPacket ``KSFull.assemble4
+  proofChain env ``KSFull.rawPacket ``KSFull.schur
+  proofChain env ``KSFull.rawPacket ``KSFull.coeff3
+  proofChain env ``KSFull.rawPacket ``KSFull.coeff5
+  proofChain env ``KSFull.rawPacket ``KSFull.measuredMix
+  proofChain env ``KSFull.rawPacket ``KSFull.momentY
+  proofChain env ``KSFull.rawPacket ``KSFull.momentX
+  proofChain env ``KSFull.rawPacket ``KSFull.crossQ
+  proofChain env ``KSFull.rawPacket ``KSFull.meanZero
+  proofChain env ``KSFull.rawPacket ``KSFull.blockX0
+  proofChain env ``KSFull.rawPacket ``KSFull.blockX1
+  proofChain env ``KSFull.rawPacket ``KSFull.blockX2
+  proofChain env ``KSFull.rawPacket ``KSFull.blockX3
+  proofChain env ``KSFull.rawPacket ``KSFull.blockY0
+  proofChain env ``KSFull.rawPacket ``KSFull.blockY1
+  proofChain env ``KSFull.rawPacket ``KSFull.blockY2
+  proofChain env ``KSFull.rawPacket ``KSFull.blockY3
+  proofChain env ``KSFull.rawPacket ``KSFull.block0
+  proofChain env ``KSFull.rawPacket ``KSFull.blockM1
+  proofChain env ``KSFull.rawPacket ``KSFull.blockM2
+  proofChain env ``KSFull.rawPacket ``KSFull.blockM3
+  proofChain env ``KSFull.rawPacket ``KSFull.massCheck
+  proofChain env ``KSFull.rawPacket ``KSFull.decompose
+  proofChain env ``KSFull.rawPacket ``KSFull.axesSix
+  proofChain env ``KSFull.rawPacket ``KSFull.invariant
+  proofChain env ``KSFull.rawPacket ``KSFull.omegaInvariant
+  proofChain env ``KSFull.rawPacket ``KSFull.twistEntry
+  proofChain env ``KSFull.rawPacket ``KSFull.oldProbe
+  proofChain env ``KSFull.rawPacket ``NineTable.nonzeroProbe
+  proofChain env ``KSFull.rawPacket ``NineTable.unitProbe
+  proofChain env ``KSFull.rawPacket ``KSFull.chiMat
+  proofChain env ``KSFull.rawPacket ``KSFull.legMat
+  proofChain env ``KSFull.rawPacket ``KSFull.headMat
+  proofChain env ``KSFull.rawPacket ``KSFull.legMove
+  proofChain env ``KSFull.rawPacket ``KSFull.lastMove
+  proofChain env ``KSFull.rawPacket ``KSFull.headMove
+  proofChain env ``KSFull.periodPacket ``KSFull.arbitraryPlane
+  proofChain env ``KSFull.periodPacket ``KSFull.isometryV
+  proofChain env ``KSFull.periodPacket ``KSFull.perpNormal
+  proofChain env ``KSFull.periodPacket ``KSFull.overField
+  proofChain env ``KSFull.periodPacket ``KSClifford.System.complex
+  proofChain env ``KSFull.periodPacket ``KSClifford.System.pureOmega
+  proofChain env ``KSFull.periodPacket ``KSClifford.System.weightedLink
+  proofChain env ``KSFull.periodPacket ``KSClifford.System.dLetter
+  proofChain env ``KSFull.periodPacket ``KSClifford.System.purePlane
+  proofChain env ``KSFull.periodPacket ``KSClifford.System.pureChi
+  proofChain env ``KSFull.periodPacket ``KSClifford.read₄_square
+  proofChain env ``KSFull.periodPacket ``KSClifford.read₂_weight
+  proofChain env ``KSFull.periodPacket ``KSFull.fibreOmega
+  proofChain env ``KSFull.periodPacket ``KSFull.measuredOmega
+  proofChain env ``KSFull.periodPacket ``KSFull.rawPacket
+  proofChain env ``KSFull.periodPacket ``KSFull.eightProjection
+  proofChain env ``KSFull.periodPacket ``KSFull.eightRange
+  proofChain env ``KSFull.periodPacket ``KSFull.centralPeriod
+  proofChain env ``KSFull.periodPacket ``KSFull.expandV
+  proofChain env ``KSFull.spectralCoordinates ``KSFinal.Family.thirty_two
+  proofChain env ``KSFull.spectralCoordinates ``KSFinal.Family.matrix_recovery
+  proofChain env ``KSFull.spectralCoordinates ``KSFinal.Family.trace_recovery
+  proofChain env ``KSFull.spectralCoordinates ``KSFinal.Family.dual_tests
+  proofChain env ``KSFull.spectralCoordinates ``KSFull.centralVec
+  proofChain env ``KSFull.spectralCoordinates ``KSFull.normalPeriod
+  proofChain env ``KSFull.spectralCoordinates ``KSFull.eightSplit
+  proofChain env ``KSFull.spectralCoordinates ``KSFull.decode
+  proofChain env ``KSFull.spectralCoordinates ``KSFull.actualOmega
+  proofChain env ``KSFull.spectralCoordinates ``KSFull.rawPacket
+  proofChain env ``KSFull.spectralCoordinates ``KSClifford.System.projection
+  proofChain env ``KSFull.spectralCoordinates ``KSClifford.System.identity_unscaled
+  proofChain env ``KSFull.spectralCoordinates ``KSClifford.System.formula
+  proofChain env ``KSFull.spectralCoordinates ``KSClifford.conSquare
+  proofChain env ``KSFull.spectralCoordinates ``KSClifford.System.trace_axes
+  proofChain env ``KSFull.spectralCoordinates ``KSClifford.System.signal_sq
+  proofChain env ``KSFull.spectralCoordinates ``KSSpectrum.isolate
+  proofChain env ``KSFull.spectralCoordinates ``KSSpectrum.separated
+  proofChain env ``KSFull.spectralCoordinates ``KSSpectrum.vanish
+  proofChain env ``KSFull.spectralCoordinates ``KSSpectrum.splitAll
+  proofChain env ``KSFull.spectralCoordinates ``KSSpectrum.spectrum
+  proofChain env ``KSFull.eV_square ``KSFull.antiFull
+  proofChain env ``KSFull.eV_anti ``KSFull.antiAxis
+  proofChain env ``KSFull.eV_anti ``KSFull.eAnti
+  proofChain env ``KSFull.qtrace ``KSFull.eTrace
+  proofChain env ``KSFull.centerE ``NineTable.unitCheck
+  proofChain env ``KSFull.centerE ``KSFull.eSquare
+  proofChain env ``KSFull.centerE ``KSFull.eAnti
+  proofChain env ``KSFull.qCenter ``KSFull.generator

@@ -1,0 +1,107 @@
+import KSFinalCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.intertwine_period ``KSFinal.period_transport
+  proofChain env ``KSFinal.intertwine_period ``KSFinal.similarity_pair
+  proofChain env ``KSFinal.intertwine_period ``KSFinal.scaleEven_pair
+  proofChain env ``KSFinal.intertwine_period ``KSFinal.subEven_pair
+  proofChain env ``KSFinal.similarity_injective ``KSFinal.subEven_injective
+  proofChain env ``KSFinal.similarity_injective ``KSFinal.injective_map
+  proofChain env ``KSFinal.observe_formula ``KSFinal.normalized_formula
+  proofChain env ``KSFinal.observe_formula ``KSFinal.alternating_formula
+  proofChain env ``KSFinal.observe_formula ``KSFinal.alternate_word
+  proofChain env ``KSFinal.observe_formula ``KSFinal.word_orthogonal
+  proofChain env ``KSFinal.observe_formula ``KSFinal.word_exterior
+  proofChain env ``KSFinal.observe_formula ``KSFinal.contract_zero
+  proofChain env ``KSFinal.all_fixed_iff ``KSFinal.fixed_iff_commutes
+  proofChain env ``KSFinal.all_fixed_iff ``KSFinal.observe_injective
+  proofChain env ``KSFinal.all_fixed_iff ``KSFinal.observe_transport
+  proofChain env ``KSFinal.all_fixed_iff ``KSFinal.alt_spinAction
+  proofChain env ``KSFinal.all_fixed_iff ``KSFinal.map_spinAction
+  proofChain env ``KSFinal.all_fixed_iff ``KSFinal.exterior_natural
+  proofChain env ``KSFinal.split_observe ``KSFinal.Frame.retract_observe
+  proofChain env ``KSFinal.split_observe ``KSFinal.Frame.piece_observe
+  proofChain env ``KSFinal.split_observe ``KSFinal.Frame.coeff_observe
+  proofChain env ``KSFinal.split_observe ``KSFinal.Frame.coeff_unique
+  proofChain env ``KSFinal.split_observe ``KSFinal.Frame.separate
+  proofChain env ``KSFinal.split_observe ``KSFinal.separate_all
+  proofChain env ``KSFinal.split_observe ``KSFinal.separate_one
+  proofChain env ``KSFinal.split_observe ``KSFinal.switchRight_observe
+  proofChain env ``KSFinal.split_observe ``KSFinal.Frame.retract_transport
+  proofChain env ``KSFinal.split_observe ``KSFinal.Frame.piece_transport
+  proofChain env ``KSFinal.split_observe ``KSFinal.project_natural
+  proofChain env ``KSFinal.split_observe ``KSFinal.Frame.tail_sign
+  proofChain env ``KSFinal.split_observe ``KSFinal.Frame.tail_unit
+  proofChain env ``KSFinal.split_observe ``KSFinal.observe_conj
+  proofChain env ``KSFinal.Frame.assemble_bijective ``KSFinal.Frame.assemble_injective
+  proofChain env ``KSFinal.Frame.assemble_bijective ``KSFinal.rank_coefficients
+  proofChain env ``KSFinal.Frame.assemble_bijective ``KSFinal.rank_even
+  proofChain env ``KSFinal.Frame.assemble_bijective ``KSFinal.swapParity_injective
+  proofChain env ``KSFinal.Frame.split_end ``KSFinal.Frame.encode_decode
+  proofChain env ``KSFinal.Frame.split_end ``KSFinal.Frame.reconstruct
+  proofChain env ``KSFinal.Frame.split_end ``KSFinal.Frame.encode_transport
+  proofChain env ``KSFinal.Frame.split_end ``KSFinal.Frame.decode_transport
+  proofChain env ``KSFinal.Frame.split_end ``KSFinal.Frame.coeff_transport
+  proofChain env ``KSFinal.Frame.transfer ``KSFinal.Frame.fixed_tensor_iff
+  proofChain env ``KSFinal.Frame.transfer ``KSFinal.Frame.take_transport
+  proofChain env ``KSFinal.Frame.transfer ``KSFinal.Frame.join_transport
+  proofChain env ``KSFinal.Frame.transfer ``KSFinal.Frame.recover
+  proofChain env ``KSFinal.Frame.transfer ``KSFinal.Frame.all_blocks
+  proofChain env ``KSFinal.Frame.transfer ``KSFinal.Frame.sum_up_down
+  proofChain env ``KSFinal.Frame.transfer ``KSFinal.Frame.up_down
+  proofChain env ``KSFinal.Frame.transfer ``KSFinal.wedge_factorial
+  proofChain env ``KSFinal.Frame.transfer ``KSFinal.Frame.up_transport
+  proofChain env ``KSFinal.Frame.transfer ``KSFinal.Frame.down_transport
+  proofChain env ``KSFinal.Frame.transfer ``KSFinal.Frame.decode_transport
+  proofChain env ``KSFinal.Frame.transfer ``KSFinal.Frame.encode_transport
+  proofChain env ``KSFinal.Frame.transfer ``KSFinal.resolve_tensor
+  proofChain env ``KSFinal.Family.thirty_two ``KSFinal.Family.matrix_recovery
+  proofChain env ``KSFinal.Family.thirty_two ``KSFinal.Family.trace_recovery
+  proofChain env ``KSFinal.Family.thirty_two ``KSFinal.Family.dual_tests
+  proofChain env ``KSFinal.Family.thirty_two ``KSFinal.Family.centralTrace_bijective
+  proofChain env ``KSFinal.Family.thirty_two ``KSFinal.Family.trace_coefficient
+  proofChain env ``KSFinal.Family.thirty_two ``KSFinal.Family.central_nondegenerate
+  proofChain env ``KSFinal.Family.thirty_two ``KSFinal.Family.trace_nonempty
+  proofChain env ``KSFinal.Family.thirty_two ``KSFinal.Family.trace_cross
+  proofChain env ``KSFinal.Family.thirty_two ``KSFinal.Family.rank_eight
+  proofChain env ``KSFinal.Family.thirty_two ``KSFinal.Family.rank_central
+  proofChain env ``KSFinal.Family.thirty_two ``KSFinal.Family.inverse_word
+  proofChain env ``KSFinal.Family.thirty_two ``KSFinal.Family.factor_val
+  proofChain env ``KSFinal.Family.thirty_two ``KSFinal.Family.letters_square
+  proofChain env ``KSFinal.Family.thirty_two ``KSFinal.Family.resolve
+  proofChain env ``KSFinal.Family.synthesize_injective ``KSFinal.signs_independent
+  proofChain env ``KSFinal.Family.synthesize_injective ``KSFinal.Family.translate_sign
+  proofChain env ``KSFinal.Family.synthesize_injective ``KSFinal.Family.word_sign
+  proofChain env ``KSFinal.Family.synthesize_injective ``KSFinal.Family.letters_sign
+  proofChain env ``KSFinal.Family.synthesize_injective ``KSFinal.Family.τ_letter
+  proofChain env ``KSFinal.Family.synthesize_surjective ``KSFinal.signs_span
+  proofChain env ``KSFinal.Family.synthesize_surjective ``KSFinal.Family.τ_commute
+  proofChain env ``KSFinal.Family.synthesize_surjective ``KSFinal.Family.τ_involution
+  proofChain env ``KSFinal.Family.synthesize_surjective ``KSFinal.Family.strip
+  proofChain env ``KSFinal.Family.synthesize_surjective ``KSFinal.Family.label_involutive

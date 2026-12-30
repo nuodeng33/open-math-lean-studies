@@ -1,0 +1,84 @@
+import LedgerBranch
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ParallelTrace.", "FiniteHodge."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ParallelTrace.separated ``ParallelTrace.boundedPart
+  proofChain env ``ParallelTrace.separated ``ParallelTrace.index_lt
+  proofChain env ``ParallelTrace.separated ``ParallelTrace.index_inj
+  proofChain env ``ParallelTrace.readAll ``ParallelTrace.lowerDigit
+  proofChain env ``ParallelTrace.readAll ``ParallelTrace.limitDigit
+  proofChain env ``ParallelTrace.readAll ``ParallelTrace.boundedPart
+  proofChain env ``ParallelTrace.oneCell ``ParallelTrace.off_unique
+  proofChain env ``ParallelTrace.oneCell ``ParallelTrace.separated
+  proofChain env ``ParallelTrace.onTrace ``ParallelTrace.axis_iff
+  proofChain env ``ParallelTrace.onTrace ``ParallelTrace.separated
+  proofChain env ``ParallelTrace.allTests ``ParallelTrace.massBound
+  proofChain env ``ParallelTrace.allTests ``ParallelTrace.readAll
+  proofChain env ``ParallelTrace.pull ``ParallelTrace.readSector
+  proofChain env ``ParallelTrace.pull ``ParallelTrace.diagCost
+  proofChain env ``ParallelTrace.pull ``ParallelTrace.diagonal
+  proofChain env ``ParallelTrace.pull ``ParallelTrace.oneCell
+  proofChain env ``ParallelTrace.pull ``ParallelTrace.onTrace
+  proofChain env ``ParallelTrace.pull ``ParallelTrace.readAll
+  proofChain env ``ParallelTrace.put ``ParallelTrace.sameCost
+  proofChain env ``ParallelTrace.put ``ParallelTrace.sameSector
+  proofChain env ``ParallelTrace.put ``ParallelTrace.sameCharge
+  proofChain env ``ParallelTrace.commonList ``ParallelTrace.indistinguishable
+  proofChain env ``ParallelTrace.commonList ``ParallelTrace.pull
+  proofChain env ``ParallelTrace.commonList ``ParallelTrace.put
+  proofChain env ``ParallelTrace.commonList ``ParallelTrace.scaleCharge
+  proofChain env ``ParallelTrace.commonList ``ParallelTrace.rowScale
+  proofChain env ``ParallelTrace.noSolo ``ParallelTrace.solo
+  proofChain env ``ParallelTrace.noSolo ``ParallelTrace.oneExists
+  proofChain env ``ParallelTrace.shortPrice ``FiniteHodge.signedKernel
+  proofChain env ``ParallelTrace.shortPrice ``FiniteHodge.exactShort
+  proofChain env ``ParallelTrace.shortPrice ``FiniteHodge.exactPrice
+  proofChain env ``ParallelTrace.baseCalendar ``ParallelTrace.shortPrice
+  proofChain env ``ParallelTrace.baseCalendar ``FiniteHodge.precise
+  proofChain env ``ParallelTrace.schedule ``ParallelTrace.shortPrice
+  proofChain env ``ParallelTrace.schedule ``FiniteHodge.labelled
+  proofChain env ``ParallelTrace.schedule ``FiniteHodge.represent
+  proofChain env ``ParallelTrace.schedule ``FiniteHodge.precise
+  proofChain env ``ParallelTrace.schedule ``FiniteHodge.signedKernel
+  proofChain env ``ParallelTrace.schedule ``FiniteHodge.shortKernel
+  proofChain env ``ParallelTrace.uniformInside ``ParallelTrace.schedule
+  proofChain env ``ParallelTrace.uniformInside ``ParallelTrace.commonList
+  proofChain env ``ParallelTrace.uniformInside ``ParallelTrace.pull
+  proofChain env ``ParallelTrace.uniformInside ``ParallelTrace.put
+  proofChain env ``ParallelTrace.uniformInside ``ParallelTrace.noSolo
+  proofChain env ``ParallelTrace.uniformInside ``FiniteHodge.monotoneTarget
+  proofChain env ``ParallelTrace.allPrices ``ParallelTrace.uniformInside
+  proofChain env ``ParallelTrace.allPrices ``ParallelTrace.sameGenus
+  proofChain env ``ParallelTrace.allPrices ``ParallelTrace.costUnits
+  proofChain env ``ParallelTrace.allPrices ``ParallelTrace.indistinguishable
+  proofChain env ``ParallelTrace.allPrices ``ParallelTrace.noSolo
+  proofChain env ``ParallelTrace.allPrices ``ParallelTrace.separated
+  proofChain env ``ParallelTrace.allPrices ``FiniteHodge.witnessUses
+  proofChain env ``ParallelTrace.allPrices ``FiniteHodge.fullPrice
+  proofChain env ``ParallelTrace.allPrices ``FiniteHodge.labelled
+  proofChain env ``ParallelTrace.allPrices ``FiniteHodge.shortKernel
