@@ -1,0 +1,96 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+BranchMoment.Moment 3b92e783d235e0d87cb964ca9dab2aa833050d133318fc6b079dcb05c1683c91
+BranchMoment.Recover d859656015c7a02b3d770836359ef70f3a619e90d373a5810eecebcc2d538970
+BranchMoment.Sums cd5cfbe85de98008b0e8b9d2483c0b19015d3ea29c83eea3a504bf32b988774a
+BranchMoment.Table d48990d88dfc7c045cb56bec55fbf23645601c472f64b090e5b97d829be27436
+BranchMoment.Digits 5065737ec516a99801f7d5bb712d3c1ac739609bbf62ee7ba42daa8d6743e727
+BranchMoment.Three c1893b63054521e3fd1a65004f0a27c227523286a55082437b6f98bcd78c1cce
+BranchMoment.Audit 40ca6cdb512b5701a8e5df71be3f5b5656e0c926517e699b6adbcb985b87ccad
+'BranchMoment.form' does not depend on any axioms
+'BranchMoment.first' does not depend on any axioms
+'BranchMoment.second' does not depend on any axioms
+'BranchMoment.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.axis_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.axis_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.axis_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.form_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.disc' does not depend on any axioms
+'BranchMoment.trace_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.commute_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.cm_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.sameLabels' does not depend on any axioms
+'BranchMoment.sign_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.total' does not depend on any axioms
+'BranchMoment.lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.three' does not depend on any axioms
+'BranchMoment.combo' does not depend on any axioms
+'BranchMoment.known' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.count' does not depend on any axioms
+'BranchMoment.pair_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.pair_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.doubled' does not depend on any axioms
+'BranchMoment.trace_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.pairWitness' does not depend on any axioms
+'BranchMoment.pair_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.logTable' does not depend on any axioms
+'BranchMoment.log_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.reading' does not depend on any axioms
+'BranchMoment.from_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.keyed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.read' does not depend on any axioms
+'BranchMoment.short' does not depend on any axioms
+'BranchMoment.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.active_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.all_embeddings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.points' does not depend on any axioms
+'BranchMoment.checkOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.diffSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.casesThree' does not depend on any axioms
+'BranchMoment.checkedThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.low_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.low_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchMoment.j_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 53 declarations
+Clean build PASS (local files)
+Inspector 2714f0a9276d34285692b842c00b43146b65483f716db20bb73755dc6618e2cc
+BranchMoment.keyed -> BranchMoment.from_reading
+BranchMoment.keyed -> BranchMoment.cm_obstruction
+BranchMoment.keyed -> BranchMoment.from_reading -> BranchMoment.trace_coeff
+BranchMoment.keyed -> BranchMoment.from_reading -> BranchMoment.trace_coeff -> BranchMoment.known
+BranchMoment.keyed -> BranchMoment.from_reading -> BranchMoment.trace_coeff -> BranchMoment.pair_matrix
+BranchMoment.keyed -> BranchMoment.from_reading -> BranchMoment.trace_coeff -> BranchMoment.pair_matrix -> BranchMoment.pair_row
+BranchMoment.keyed -> BranchMoment.from_reading -> BranchMoment.trace_coeff -> BranchMoment.known -> BranchMoment.quad
+BranchMoment.keyed -> BranchMoment.from_reading -> BranchMoment.trace_coeff -> BranchMoment.known -> BranchMoment.lin
+BranchMoment.keyed -> BranchMoment.from_reading -> BranchMoment.log_eval -> BranchMoment.pair_eval
+BranchMoment.keyed -> BranchMoment.from_reading -> BranchMoment.log_eval -> BranchMoment.pair_eval -> BranchMoment.invert
+BranchMoment.keyed -> BranchMoment.from_reading -> BranchMoment.log_eval -> BranchMoment.pair_eval -> BranchMoment.rescale
+BranchMoment.keyed -> BranchMoment.from_reading -> BranchMoment.log_eval
+BranchMoment.keyed -> BranchMoment.cm_obstruction -> BranchMoment.commute_det
+BranchMoment.keyed -> BranchMoment.cm_obstruction -> BranchMoment.form_det
+BranchMoment.keyed -> BranchMoment.moments
+BranchMoment.recover -> BranchMoment.axis_x
+BranchMoment.recover -> BranchMoment.axis_y
+BranchMoment.recover -> BranchMoment.axis_sum
+BranchMoment.recover -> BranchMoment.sign_pair
+BranchMoment.kernel -> BranchMoment.radical
+BranchMoment.all_embeddings -> BranchMoment.active_digit -> BranchMoment.leading
+BranchMoment.all_embeddings -> BranchMoment.active_digit -> BranchMoment.bounded
+BranchMoment.all_embeddings -> BranchMoment.active_digit
+BranchMoment.all_embeddings -> BranchMoment.gap -> BranchMoment.far
+BranchMoment.all_embeddings -> BranchMoment.gap
+BranchMoment.low_cases -> BranchMoment.low_checked
+Proof term paths PASS: 26
+Local module replay PASS 7
+leanchecker --fresh BranchMoment.Audit
+replaying BranchMoment.Audit with --fresh
+Kernel replay PASS

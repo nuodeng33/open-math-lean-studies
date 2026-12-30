@@ -1,0 +1,66 @@
+import KSFinalRealPairsCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.RealPairs.budget_exact ``KSFinal.RealPairs.simultaneous
+  proofChain env ``KSFinal.RealPairs.budget_exact ``KSFinal.RealPairs.Uses.lower
+  proofChain env ``KSFinal.RealPairs.budget_exact ``KSFinal.RealPairs.separate_le
+  proofChain env ``KSFinal.RealPairs.budget_exact ``KSFinal.RealPairs.separate_total
+  proofChain env ``KSFinal.RealPairs.budget_exact ``KSFinal.RealPairs.cut
+  proofChain env ``KSFinal.RealPairs.budget_exact ``KSFinal.RealPairs.imbalance
+  proofChain env ``KSFinal.RealPairs.budget_exact ``KSFinal.RealPairs.level_le
+  proofChain env ``KSFinal.RealPairs.budget_exact ``KSFinal.RealPairs.local_solution
+  proofChain env ``KSFinal.RealPairs.budget_exact ``KSFinal.RealPairs.local_sum
+  proofChain env ``KSFinal.RealPairs.budget_exact ``KSFinal.RealPairs.stacked
+  proofChain env ``KSFinal.RealPairs.budget_exact ``KSFinal.RealPairs.spike_add
+  proofChain env ``KSFinal.RealPairs.budget_exact ``KSFinal.RealPairs.local_bound
+  proofChain env ``KSFinal.RealPairs.budget_exact ``KSFinal.RealPairs.Uses
+  proofChain env ``KSFinal.RealPairs.budget_exact ``KSFinal.RealPairs.total_add
+  proofChain env ``KSFinal.RealPairs.crossing_minimum ``KSFinal.RealPairs.simultaneous
+  proofChain env ``KSFinal.RealPairs.crossing_minimum ``KSFinal.RealPairs.Uses.lower
+  proofChain env ``KSFinal.RealPairs.crossing_minimum ``KSFinal.RealPairs.cut
+  proofChain env ``KSFinal.RealPairs.crossing_minimum ``KSFinal.RealPairs.local_solution
+  proofChain env ``KSFinal.RealPairs.crossing_minimum ``KSFinal.RealPairs.level_le
+  proofChain env ``KSFinal.RealPairs.strict_example ``KSFinal.RealPairs.Uses.lower
+  proofChain env ``KSFinal.RealPairs.recover_twice ``KSFinal.RealPairs.recover_sum
+  proofChain env ``KSFinal.RealPairs.recover_twice ``KSFinal.RealPairs.recover_switch
+  proofChain env ``KSFinal.RealPairs.recover_twice ``KSFinal.RealPairs.switch_coeff
+  proofChain env ``KSFinal.RealPairs.recover_twice ``KSFinal.RealPairs.reversed_grid
+  proofChain env ``KSFinal.RealPairs.recover_twice ``KSFinal.RealPairs.reversed_cell
+  proofChain env ``KSFinal.RealPairs.recover_twice ``KSFinal.RealPairs.reversed_alt
+  proofChain env ``KSFinal.RealPairs.bridge_injective ``KSFinal.RealPairs.bridge_split
+  proofChain env ``KSFinal.RealPairs.bridge_injective ``KSFinal.RealPairs.bridge_closed
+  proofChain env ``KSFinal.RealPairs.bridge_injective ``KSFinal.RealPairs.recover_sum
+  proofChain env ``KSFinal.RealPairs.bridge_injective ``KSFinal.RealPairs.recover_switch
+  proofChain env ``KSFinal.RealPairs.bridge_injective ``KSFinal.RealPairs.switch_coeff
+  proofChain env ``KSFinal.RealPairs.bridge_injective ``KSFinal.RealPairs.reversed_grid
+  proofChain env ``KSFinal.RealPairs.bridge_injective ``KSFinal.RealPairs.reversed_cell
+  proofChain env ``KSFinal.RealPairs.bridge_injective ``KSFinal.RealPairs.reversed_alt
+  proofChain env ``KSFinal.RealPairs.forced_rectangle ``KSFinal.RealPairs.forced_pair
+  proofChain env ``KSFinal.RealPairs.forced_rectangle ``KSFinal.RealPairs.forced_one
+  proofChain env ``KSFinal.RealPairs.forced_rectangle ``KSFinal.RealPairs.single_bound

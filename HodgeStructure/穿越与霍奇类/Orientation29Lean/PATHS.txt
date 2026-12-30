@@ -1,0 +1,70 @@
+import CubicBits.Constants
+import CubicBits.Artin
+import CubicBits.Kummer
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["CubicBits."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``CubicBits.artin_restore ``CubicBits.restore
+  proofChain env ``CubicBits.artin_restore ``CubicBits.read_sign
+  proofChain env ``CubicBits.artin_restore ``CubicBits.approved
+  proofChain env ``CubicBits.artin_restore ``CubicBits.checked
+  proofChain env ``CubicBits.artin_restore ``CubicBits.last_of_sum
+  proofChain env ``CubicBits.artin_restore ``CubicBits.faithful
+  proofChain env ``CubicBits.artin_restore ``CubicBits.extra_lt
+  proofChain env ``CubicBits.artin_restore ``CubicBits.approved_bits
+  proofChain env ``CubicBits.artin_restore ``CubicBits.bits_checked
+  proofChain env ``CubicBits.two_miss ``CubicBits.collision_all
+  proofChain env ``CubicBits.two_miss ``CubicBits.sampled
+  proofChain env ``CubicBits.two_miss ``CubicBits.test_space
+  proofChain env ``CubicBits.two_miss ``CubicBits.from_invariant
+  proofChain env ``CubicBits.three_suffice ``CubicBits.bits_checked
+  proofChain env ``CubicBits.three_suffice ``CubicBits.checked
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.all_rows
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.individual
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.trace_checked
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.normalized
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.sorted_perm
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.placed
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.list_full
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.tested1
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.tested2
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.tested3
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.tested4
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.tested5
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.tested6
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.tested7
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.tested8
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.tested9
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.domain1
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.domain2
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.domain3
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.domain4
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.domain5
+  proofChain env ``CubicBits.all_comparisons ``CubicBits.domain6
+  proofChain env ``CubicBits.all_digits ``CubicBits.slotReduction
+  proofChain env ``CubicBits.all_digits ``CubicBits.per_slot

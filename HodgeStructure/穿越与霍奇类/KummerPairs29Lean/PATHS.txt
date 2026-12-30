@@ -1,0 +1,58 @@
+import BranchMoment.Table
+import BranchMoment.Recover
+import BranchMoment.Digits
+import BranchMoment.Three
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["BranchMoment."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``BranchMoment.keyed ``BranchMoment.from_reading
+  proofChain env ``BranchMoment.keyed ``BranchMoment.cm_obstruction
+  proofChain env ``BranchMoment.keyed ``BranchMoment.trace_coeff
+  proofChain env ``BranchMoment.keyed ``BranchMoment.known
+  proofChain env ``BranchMoment.keyed ``BranchMoment.pair_matrix
+  proofChain env ``BranchMoment.keyed ``BranchMoment.pair_row
+  proofChain env ``BranchMoment.keyed ``BranchMoment.quad
+  proofChain env ``BranchMoment.keyed ``BranchMoment.lin
+  proofChain env ``BranchMoment.keyed ``BranchMoment.pair_eval
+  proofChain env ``BranchMoment.keyed ``BranchMoment.invert
+  proofChain env ``BranchMoment.keyed ``BranchMoment.rescale
+  proofChain env ``BranchMoment.keyed ``BranchMoment.log_eval
+  proofChain env ``BranchMoment.keyed ``BranchMoment.commute_det
+  proofChain env ``BranchMoment.keyed ``BranchMoment.form_det
+  proofChain env ``BranchMoment.keyed ``BranchMoment.moments
+  proofChain env ``BranchMoment.recover ``BranchMoment.axis_x
+  proofChain env ``BranchMoment.recover ``BranchMoment.axis_y
+  proofChain env ``BranchMoment.recover ``BranchMoment.axis_sum
+  proofChain env ``BranchMoment.recover ``BranchMoment.sign_pair
+  proofChain env ``BranchMoment.kernel ``BranchMoment.radical
+  proofChain env ``BranchMoment.all_embeddings ``BranchMoment.leading
+  proofChain env ``BranchMoment.all_embeddings ``BranchMoment.bounded
+  proofChain env ``BranchMoment.all_embeddings ``BranchMoment.active_digit
+  proofChain env ``BranchMoment.all_embeddings ``BranchMoment.far
+  proofChain env ``BranchMoment.all_embeddings ``BranchMoment.gap
+  proofChain env ``BranchMoment.low_cases ``BranchMoment.low_checked
