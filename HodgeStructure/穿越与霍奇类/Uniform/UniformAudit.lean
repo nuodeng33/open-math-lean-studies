@@ -1,0 +1,29 @@
+import UniformMain
+
+#print axioms StableFill.count_eq
+#print axioms StableFill.adjust
+#print axioms StableFill.adjust_all
+#print axioms StableFill.flip_free
+#print axioms StableFill.cancel
+#print axioms StableFill.copies
+#print axioms StableFill.slot_eq
+#print axioms StableFill.paired_rank
+#print axioms StableFill.common_flip
+#print axioms StableFill.common_rank
+#print axioms StableFill.common_difference
+#print axioms StableFill.each_full
+#print axioms StableFill.common_cost
+#print axioms StableFill.enough
+#print axioms StableFill.success
+#print axioms StableFill.cover
+#print axioms StableFill.exact_window
+#print axioms StableFill.single_bound
+#print axioms StableFill.batch
+#print axioms StableFill.stop_small
+#print axioms StableFill.split
+#print axioms StableFill.tail_seen
+#print axioms StableFill.observed
+#print axioms StableFill.bounded_iff
+#print axioms StableFill.grow_test
+#print axioms StableFill.expanse
+#print axioms StableFill.full

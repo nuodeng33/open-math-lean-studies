@@ -1,0 +1,76 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CarryRank c95456e9f1d059714bcd0c21e6b3c744c02967dce897ff25aebddd609f443396
+CarryLoss f24ee70a6490e99f8879b59d2332541dfeb968db1029d27b7d397ab6835b697b
+CarryPair 5e94f21a45b9024f0af02744907e76283b7c04cc46dd62b011e23e4cda1c1692
+CarryCentral ae1f003464c79f91d8a4b88f313c924a9087f1c544e1b3e523a5c8746017722e
+CarrySplit 2e4d8cab00ed7d74084f85d0e36a302a67d9ec7a3f9c595e769ad21f4cf885a2
+CarryRetract 2a87c482557b401a1f1b577efd89c1ae2cd452f43e789cb1ae07ef583014f55b
+CarryExact 09b9e99ea12977b63425a854aae54ddd64dbea4b681c44379e2024b10ab133c8
+CarryJoint 5a0fbcda3c7c811e450a67c2c58c96337f1840c3f94f4d8545f8f21c9abf07fc
+BeamDim a89e87499299ce746c4bb2b844b524ebbaef862e32ae3f7bbf9adfdde23b7252
+BeamLoss 5025b0d75b621e2d16205522fc4ceadb00cf8825a42f1b9fc097beda77134d31
+BeamCut d23548f73f69eecec694d3515b231ffcc416f31afb3fcfcc3c1fe2136315a394
+BeamRow b8420b38877ec28bb6c49873b0f936b4cbc55ccb985c4ae897bc97b66b8c8edb
+BeamBound dab8c4bae9619a3afb0655bb396080b3599df1cd72295c79c385cbbf560b421e
+BeamBox af294ed11accad675f52f54ad7c2d2b14d76bc77ccd8a55e7fd879aaf50a079f
+BeamSharp 10d87dc1c72ad70a1247103a65f734ea503630af7b30586af80e50b033235774
+BeamAudit 517eb572e442d1997ff851f42ad63083896e11b339f1c6609f5b0c6cbf208861
+'Sections.inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.lose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.front_rest' depends on axioms: [propext, Quot.sound]
+'Sections.opposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.tail_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.box_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.box_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.box_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.exact_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 15 declarations
+Clean build PASS (local files)
+Inspector af30b0de97886a86da54e62c992500fa2a194b7b4b889cb5172b00d865e2e7c3
+Sections.exact_pair -> Sections.vectors
+Sections.exact_pair -> Sections.vectors -> Sections.opposed
+Sections.exact_pair -> Sections.vectors -> Sections.tail_zero
+Sections.exact_pair -> Sections.vectors -> Sections.cut
+Sections.exact_pair -> Sections.vectors -> Sections.cut -> Sections.leave
+Sections.exact_pair -> Sections.vectors -> Sections.cut -> Sections.lose
+Sections.exact_pair -> Sections.vectors -> Sections.cut -> Sections.leave -> Sections.separate
+Sections.exact_pair -> Sections.vectors -> Sections.cut -> Sections.lose -> Sections.total
+Sections.exact_pair -> Sections.box_zero
+Sections.exact_pair -> Sections.box_bound
+Sections.exact_pair -> Sections.box_bound -> Sections.box_size
+Sections.exact_pair -> Sections.box_bound -> Sections.multiple
+Sections.exact_pair -> Sections.vectors -> Sections.cut -> Sections.leave -> Sections.separate -> Sections.map_rank
+Sections.exact_pair -> Sections.box_bound -> Sections.inc
+Sections.vectors -> Sections.opposed
+Sections.vectors -> Sections.tail_zero
+Sections.vectors -> Sections.front_rest
+Sections.vectors -> Sections.cut
+Sections.vectors -> Sections.cut -> Sections.leave
+Sections.vectors -> Sections.cut -> Sections.lose
+Sections.vectors -> Sections.cut -> Sections.leave -> Sections.separate
+Sections.vectors -> Sections.cut -> Sections.lose -> Sections.total
+Sections.vectors -> Sections.cut -> Sections.leave -> Sections.separate -> Sections.map_rank
+Sections.vectors -> Sections.cut -> Sections.lose -> Sections.inc
+Sections.box_bound -> Sections.box_size
+Sections.box_bound -> Sections.multiple
+Sections.box_bound -> Sections.inc
+Sections.cut -> Sections.leave
+Sections.cut -> Sections.lose
+Sections.cut -> Sections.leave -> Sections.separate
+Sections.cut -> Sections.leave -> Sections.separate -> Sections.map_rank
+Sections.cut -> Sections.lose -> Sections.inc
+Sections.lose -> Sections.separate
+Sections.lose -> Sections.separate -> Sections.map_rank
+Sections.lose -> Sections.inc
+Proof term paths PASS: 35
+leanchecker --fresh BeamAudit
+replaying BeamAudit with --fresh
+Kernel replay PASS

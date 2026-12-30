@@ -1,0 +1,64 @@
+import BeamSharp
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Sections."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Sections.exact_pair ``Sections.vectors
+  proofChain env ``Sections.exact_pair ``Sections.opposed
+  proofChain env ``Sections.exact_pair ``Sections.tail_zero
+  proofChain env ``Sections.exact_pair ``Sections.cut
+  proofChain env ``Sections.exact_pair ``Sections.leave
+  proofChain env ``Sections.exact_pair ``Sections.lose
+  proofChain env ``Sections.exact_pair ``Sections.separate
+  proofChain env ``Sections.exact_pair ``Sections.total
+  proofChain env ``Sections.exact_pair ``Sections.box_zero
+  proofChain env ``Sections.exact_pair ``Sections.box_bound
+  proofChain env ``Sections.exact_pair ``Sections.box_size
+  proofChain env ``Sections.exact_pair ``Sections.multiple
+  proofChain env ``Sections.exact_pair ``Sections.map_rank
+  proofChain env ``Sections.exact_pair ``Sections.inc
+  proofChain env ``Sections.vectors ``Sections.opposed
+  proofChain env ``Sections.vectors ``Sections.tail_zero
+  proofChain env ``Sections.vectors ``Sections.front_rest
+  proofChain env ``Sections.vectors ``Sections.cut
+  proofChain env ``Sections.vectors ``Sections.leave
+  proofChain env ``Sections.vectors ``Sections.lose
+  proofChain env ``Sections.vectors ``Sections.separate
+  proofChain env ``Sections.vectors ``Sections.total
+  proofChain env ``Sections.vectors ``Sections.map_rank
+  proofChain env ``Sections.vectors ``Sections.inc
+  proofChain env ``Sections.box_bound ``Sections.box_size
+  proofChain env ``Sections.box_bound ``Sections.multiple
+  proofChain env ``Sections.box_bound ``Sections.inc
+  proofChain env ``Sections.cut ``Sections.leave
+  proofChain env ``Sections.cut ``Sections.lose
+  proofChain env ``Sections.cut ``Sections.separate
+  proofChain env ``Sections.cut ``Sections.map_rank
+  proofChain env ``Sections.cut ``Sections.inc
+  proofChain env ``Sections.lose ``Sections.separate
+  proofChain env ``Sections.lose ``Sections.map_rank
+  proofChain env ``Sections.lose ``Sections.inc

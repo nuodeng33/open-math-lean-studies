@@ -1,0 +1,63 @@
+import UniformMain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["StableFill."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``StableFill.full ``StableFill.expanse
+  proofChain env ``StableFill.full ``StableFill.batch
+  proofChain env ``StableFill.full ``StableFill.single_bound
+  proofChain env ``StableFill.full ``StableFill.enough
+  proofChain env ``StableFill.full ``StableFill.common_difference
+  proofChain env ``StableFill.full ``StableFill.common_rank
+  proofChain env ``StableFill.full ``StableFill.paired_rank
+  proofChain env ``StableFill.full ``StableFill.common_flip
+  proofChain env ``StableFill.full ``StableFill.common_cost
+  proofChain env ``StableFill.full ``StableFill.slot_eq
+  proofChain env ``StableFill.full ``StableFill.each_full
+  proofChain env ``StableFill.full ``StableFill.copies
+  proofChain env ``StableFill.full ``StableFill.cancel
+  proofChain env ``StableFill.full ``StableFill.adjust_all
+  proofChain env ``StableFill.full ``StableFill.adjust
+  proofChain env ``StableFill.full ``StableFill.count_eq
+  proofChain env ``StableFill.batch ``StableFill.common_difference
+  proofChain env ``StableFill.batch ``StableFill.common_rank
+  proofChain env ``StableFill.batch ``StableFill.common_flip
+  proofChain env ``StableFill.batch ``StableFill.paired_rank
+  proofChain env ``StableFill.batch ``StableFill.cancel
+  proofChain env ``StableFill.batch ``StableFill.copies
+  proofChain env ``StableFill.batch ``StableFill.common_cost
+  proofChain env ``StableFill.batch ``StableFill.count_eq
+  proofChain env ``StableFill.exact_window ``StableFill.cover
+  proofChain env ``StableFill.exact_window ``StableFill.success
+  proofChain env ``StableFill.exact_window ``StableFill.count_eq
+  proofChain env ``StableFill.observed ``StableFill.tail_seen
+  proofChain env ``StableFill.observed ``StableFill.stop_small
+  proofChain env ``StableFill.bounded_iff ``StableFill.split
+  proofChain env ``StableFill.bounded_iff ``StableFill.stop_small
+  proofChain env ``StableFill.grow_test ``StableFill.bounded_iff
+  proofChain env ``StableFill.grow_test ``StableFill.split
+  proofChain env ``StableFill.grow_test ``StableFill.stop_small

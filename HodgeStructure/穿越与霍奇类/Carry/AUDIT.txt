@@ -1,0 +1,75 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CarryRank c95456e9f1d059714bcd0c21e6b3c744c02967dce897ff25aebddd609f443396
+CarryLoss f24ee70a6490e99f8879b59d2332541dfeb968db1029d27b7d397ab6835b697b
+CarryPair 5e94f21a45b9024f0af02744907e76283b7c04cc46dd62b011e23e4cda1c1692
+CarryCentral ae1f003464c79f91d8a4b88f313c924a9087f1c544e1b3e523a5c8746017722e
+CarrySplit 2e4d8cab00ed7d74084f85d0e36a302a67d9ec7a3f9c595e769ad21f4cf885a2
+CarryRetract 2a87c482557b401a1f1b577efd89c1ae2cd452f43e789cb1ae07ef583014f55b
+CarryExact 09b9e99ea12977b63425a854aae54ddd64dbea4b681c44379e2024b10ab133c8
+CarryJoint 5a0fbcda3c7c811e450a67c2c58c96337f1840c3f94f4d8545f8f21c9abf07fc
+CarryAudit 8a8b811851afe3fdaab33509d75c37ed47bc0afce306f13a35d87a137229908a
+'Sections.map_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.onto_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.map_into' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.pull_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.mutual_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.both_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.first_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.dual_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sections.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 19 declarations
+Clean build PASS (local files)
+Inspector a9834bb0dfbc61b3ff45eeb49079f9f598c3139f9ed8bb5f6ab14634053374a5
+Sections.joint -> Sections.joint._simp_1_1 -> Sections.joint_iff
+Sections.joint -> Sections.joint._simp_1_1 -> Sections.joint_iff -> Sections.good_iff
+Sections.joint -> Sections.exact_count
+Sections.joint -> Sections.exact_count -> Sections.realize
+Sections.joint -> Sections.exact_count -> Sections.realize -> Sections.sections
+Sections.joint -> Sections.exact_count -> Sections.realize -> Sections.sections -> Sections.first_section
+Sections.joint -> Sections.exact_count -> Sections.realize -> Sections.sections -> Sections.dual_full
+Sections.joint -> Sections.exact_count -> Sections.limit
+Sections.joint -> Sections.common
+Sections.joint -> Sections.common -> Sections.one_side
+Sections.joint -> Sections.common -> Sections.one_side -> Sections.bound
+Sections.joint -> Sections.common -> Sections.one_side -> Sections.bound -> Sections.lost
+Sections.joint -> Sections.common -> Sections.one_side -> Sections.bound -> Sections.lost -> Sections.onto_rank
+Sections.joint -> Sections.common -> Sections.one_side -> Sections.bound -> Sections.map_rank
+Sections.joint -> Sections.common -> Sections.one_side -> Sections.bound -> Sections.map_into
+Sections.joint -> Sections.common -> Sections.one_side -> Sections.pull_loss
+Sections.joint -> Sections.common -> Sections.both_losses
+Sections.joint -> Sections.common -> Sections.both_losses -> Sections.mutual_rank
+Sections.exact_count -> Sections.realize
+Sections.exact_count -> Sections.realize -> Sections.sections
+Sections.exact_count -> Sections.realize -> Sections.sections -> Sections.first_section
+Sections.exact_count -> Sections.realize -> Sections.sections -> Sections.dual_full
+Sections.exact_count -> Sections.limit
+Sections.common -> Sections.one_side
+Sections.common -> Sections.one_side -> Sections.bound
+Sections.common -> Sections.one_side -> Sections.bound -> Sections.lost
+Sections.common -> Sections.one_side -> Sections.bound -> Sections.lost -> Sections.onto_rank
+Sections.common -> Sections.one_side -> Sections.bound -> Sections.map_rank
+Sections.common -> Sections.one_side -> Sections.bound -> Sections.map_into
+Sections.common -> Sections.one_side -> Sections.pull_loss
+Sections.common -> Sections.both_losses
+Sections.common -> Sections.both_losses -> Sections.mutual_rank
+Sections.bound -> Sections.lost
+Sections.bound -> Sections.lost -> Sections.onto_rank
+Sections.bound -> Sections.map_rank
+Sections.bound -> Sections.map_into
+Proof term paths PASS: 36
+Local module replay PASS 9
+leanchecker --fresh CarryAudit
+replaying CarryAudit with --fresh
+Kernel replay PASS

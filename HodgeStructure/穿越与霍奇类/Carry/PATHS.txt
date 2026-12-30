@@ -1,0 +1,65 @@
+import CarryJoint
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Sections."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Sections.joint ``Sections.joint_iff
+  proofChain env ``Sections.joint ``Sections.good_iff
+  proofChain env ``Sections.joint ``Sections.exact_count
+  proofChain env ``Sections.joint ``Sections.realize
+  proofChain env ``Sections.joint ``Sections.sections
+  proofChain env ``Sections.joint ``Sections.first_section
+  proofChain env ``Sections.joint ``Sections.dual_full
+  proofChain env ``Sections.joint ``Sections.limit
+  proofChain env ``Sections.joint ``Sections.common
+  proofChain env ``Sections.joint ``Sections.one_side
+  proofChain env ``Sections.joint ``Sections.bound
+  proofChain env ``Sections.joint ``Sections.lost
+  proofChain env ``Sections.joint ``Sections.onto_rank
+  proofChain env ``Sections.joint ``Sections.map_rank
+  proofChain env ``Sections.joint ``Sections.map_into
+  proofChain env ``Sections.joint ``Sections.pull_loss
+  proofChain env ``Sections.joint ``Sections.both_losses
+  proofChain env ``Sections.joint ``Sections.mutual_rank
+  proofChain env ``Sections.exact_count ``Sections.realize
+  proofChain env ``Sections.exact_count ``Sections.sections
+  proofChain env ``Sections.exact_count ``Sections.first_section
+  proofChain env ``Sections.exact_count ``Sections.dual_full
+  proofChain env ``Sections.exact_count ``Sections.limit
+  proofChain env ``Sections.common ``Sections.one_side
+  proofChain env ``Sections.common ``Sections.bound
+  proofChain env ``Sections.common ``Sections.lost
+  proofChain env ``Sections.common ``Sections.onto_rank
+  proofChain env ``Sections.common ``Sections.map_rank
+  proofChain env ``Sections.common ``Sections.map_into
+  proofChain env ``Sections.common ``Sections.pull_loss
+  proofChain env ``Sections.common ``Sections.both_losses
+  proofChain env ``Sections.common ``Sections.mutual_rank
+  proofChain env ``Sections.bound ``Sections.lost
+  proofChain env ``Sections.bound ``Sections.onto_rank
+  proofChain env ``Sections.bound ``Sections.map_rank
+  proofChain env ``Sections.bound ``Sections.map_into

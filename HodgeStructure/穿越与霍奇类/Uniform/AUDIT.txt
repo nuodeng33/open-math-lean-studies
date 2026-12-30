@@ -1,0 +1,82 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+UniformCounts b0bfef1c4cda72ff5304a2e9a53bc57ea5539b916a583b6f379fa2359648b557
+UniformShape 3a95fc9822a5e4cc7afb798d8a7468c72f329651db6e927e457ce7e1abe3bc0c
+UniformFrame ee831e5b41d7c83e84b6519286852e66f261b3254bbff2e53779565dc50704e5
+UniformBox 004e32503242d5e873863e63c4a077c244a0e14c0d3ff3ab0f56ce768067a0cb
+UniformBatch da5c734c8c519dd358c6e7bd34e5c5b8d9ca73a61af36e115c9b374f69e31388
+UniformDepth b373738c88b3a5281680af68cedd2eac1fbe5fb1058d51bb050749d3adff9b6c
+UniformSeen 4c341cca13b7de8524d353d0ae3ec03f99901bccc94833f359c7ae024169be1f
+UniformPrice f61ee26c6a1c29c4f32d5cc2c8227adcc01b40120ff6ece4aed004e2c06cdae6
+UniformMain ec275d75d6d44f40f5ae75c1550c326decddfdfe74cfcd212596b6b2d35151d4
+UniformAudit c4a318bcf6c31a3c0c488adc31827314259f876e57b669f795acd5be9f482a7e
+'StableFill.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.adjust_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.flip_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.slot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.paired_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.common_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.common_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.common_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.each_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.common_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.exact_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.single_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.stop_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.tail_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.grow_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.expanse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableFill.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 27 declarations
+Clean build PASS (local files)
+Inspector 85e4de284e1d9e55b740740471915a79abfb8e26ad74131b8984fb000ce56635
+StableFill.full -> StableFill.expanse
+StableFill.full -> StableFill.batch
+StableFill.full -> StableFill.batch -> StableFill.single_bound
+StableFill.full -> StableFill.batch -> StableFill.single_bound -> StableFill.enough
+StableFill.full -> StableFill.batch -> StableFill.common_difference
+StableFill.full -> StableFill.batch -> StableFill.common_rank
+StableFill.full -> StableFill.batch -> StableFill.common_rank -> StableFill.paired_rank
+StableFill.full -> StableFill.batch -> StableFill.common_flip
+StableFill.full -> StableFill.batch -> StableFill.common_cost
+StableFill.full -> StableFill.batch -> StableFill.common_cost -> StableFill.slot_eq
+StableFill.full -> StableFill.batch -> StableFill.each_full
+StableFill.full -> StableFill.batch -> StableFill.copies
+StableFill.full -> StableFill.batch -> StableFill.common_difference -> StableFill.cancel
+StableFill.full -> StableFill.batch -> StableFill.common_difference -> StableFill.cancel -> StableFill.adjust_all
+StableFill.full -> StableFill.batch -> StableFill.common_difference -> StableFill.cancel -> StableFill.adjust_all -> StableFill.adjust
+StableFill.full -> StableFill.batch -> StableFill.each_full -> StableFill.count_eq
+StableFill.batch -> StableFill.common_difference
+StableFill.batch -> StableFill.common_rank
+StableFill.batch -> StableFill.common_flip
+StableFill.batch -> StableFill.common_rank -> StableFill.paired_rank
+StableFill.batch -> StableFill.common_difference -> StableFill.cancel
+StableFill.batch -> StableFill.copies
+StableFill.batch -> StableFill.common_cost
+StableFill.batch -> StableFill.each_full -> StableFill.count_eq
+StableFill.exact_window -> StableFill.exact_window._simp_1_1 -> StableFill.cover
+StableFill.exact_window -> StableFill.exact_window._simp_1_1 -> StableFill.cover -> StableFill.success
+StableFill.exact_window -> StableFill.exact_window._simp_1_1 -> StableFill.cover -> StableFill.count_eq
+StableFill.observed -> StableFill.tail_seen
+StableFill.observed -> StableFill.stop_small
+StableFill.bounded_iff -> StableFill.split
+StableFill.bounded_iff -> StableFill.split -> StableFill.stop_small
+StableFill.grow_test -> StableFill.bounded_iff
+StableFill.grow_test -> StableFill.bounded_iff -> StableFill.split
+StableFill.grow_test -> StableFill.bounded_iff -> StableFill.split -> StableFill.stop_small
+Proof term paths PASS: 34
+Local module replay PASS 10
+leanchecker --fresh UniformAudit
+replaying UniformAudit with --fresh
+Kernel replay PASS
