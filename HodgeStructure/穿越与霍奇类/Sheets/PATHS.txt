@@ -1,0 +1,102 @@
+import SheetsSharp
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["IntegralSheets."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``IntegralSheets.partial_matrix ``IntegralSheets.partial_section
+  proofChain env ``IntegralSheets.project ``IntegralSheets.partial_matrix
+  proofChain env ``IntegralSheets.project ``IntegralSheets.lift_matrix
+  proofChain env ``IntegralSheets.step ``IntegralSheets.quotient
+  proofChain env ``IntegralSheets.step ``IntegralSheets.project
+  proofChain env ``IntegralSheets.columns_prod ``IntegralSheets.linearly
+  proofChain env ``IntegralSheets.half_mem ``IntegralSheets.two_columns
+  proofChain env ``IntegralSheets.half_mem ``IntegralSheets.blend_eq
+  proofChain env ``IntegralSheets.regroup ``IntegralSheets.half_mem
+  proofChain env ``IntegralSheets.regroup ``IntegralSheets.full_sum
+  proofChain env ``IntegralSheets.descend ``IntegralSheets.regroup
+  proofChain env ``IntegralSheets.descend ``IntegralSheets.step
+  proofChain env ``IntegralSheets.descend ``IntegralSheets.pass
+  proofChain env ``IntegralSheets.descend ``IntegralSheets.columns_prod
+  proofChain env ``IntegralSheets.generate ``IntegralSheets.descend
+  proofChain env ``IntegralSheets.fill ``IntegralSheets.generate
+  proofChain env ``IntegralSheets.fill ``IntegralSheets.inside
+  proofChain env ``IntegralSheets.fill ``IntegralSheets.receives
+  proofChain env ``IntegralSheets.change_frame ``IntegralSheets.sandwich_square
+  proofChain env ``IntegralSheets.divisible ``IntegralSheets.cancel_frame
+  proofChain env ``IntegralSheets.divisible ``IntegralSheets.coefficient
+  proofChain env ``IntegralSheets.turn ``IntegralSheets.square_scale
+  proofChain env ``IntegralSheets.turn ``IntegralSheets.sandwich_square
+  proofChain env ``IntegralSheets.turn ``IntegralSheets.remove_int
+  proofChain env ``IntegralSheets.turn ``IntegralSheets.receives
+  proofChain env ``IntegralSheets.transfer ``IntegralSheets.change_frame
+  proofChain env ``IntegralSheets.transfer ``IntegralSheets.divisible
+  proofChain env ``IntegralSheets.transfer ``IntegralSheets.initial
+  proofChain env ``IntegralSheets.transfer ``IntegralSheets.turn
+  proofChain env ``IntegralSheets.transfer ``IntegralSheets.test_columns
+  proofChain env ``IntegralSheets.transfer ``IntegralSheets.remove_factor
+  proofChain env ``IntegralSheets.transfer ``IntegralSheets.generate
+  proofChain env ``IntegralSheets.exact_level ``IntegralSheets.make_frame
+  proofChain env ``IntegralSheets.exact_level ``IntegralSheets.transfer
+  proofChain env ``IntegralSheets.exact_level ``IntegralSheets.cap
+  proofChain env ``IntegralSheets.exact_level ``IntegralSheets.inside
+  proofChain env ``IntegralSheets.shared ``IntegralSheets.covers
+  proofChain env ``IntegralSheets.shared ``IntegralSheets.separate
+  proofChain env ``IntegralSheets.shared ``IntegralSheets.live
+  proofChain env ``IntegralSheets.shared ``IntegralSheets.primary
+  proofChain env ``IntegralSheets.budget ``IntegralSheets.shared
+  proofChain env ``IntegralSheets.budget ``IntegralSheets.membership
+  proofChain env ``IntegralSheets.budget ``IntegralSheets.primary
+  proofChain env ``IntegralSheets.budget ``IntegralSheets.exact_level
+  proofChain env ``IntegralSheets.budget ``IntegralSheets.transfer
+  proofChain env ``IntegralSheets.budget ``IntegralSheets.descend
+  proofChain env ``IntegralSheets.budget ``IntegralSheets.partial_section
+  proofChain env ``IntegralSheets.separate ``IntegralSheets.combine
+  proofChain env ``IntegralSheets.separate ``IntegralSheets.cut
+  proofChain env ``IntegralSheets.separate ``IntegralSheets.bounded
+  proofChain env ``IntegralSheets.all_classes ``IntegralSheets.membership
+  proofChain env ``IntegralSheets.all_classes ``IntegralSheets.fill
+  proofChain env ``IntegralSheets.all_classes ``IntegralSheets.budget
+  proofChain env ``IntegralSheets.minimal ``IntegralSheets.make_frame
+  proofChain env ``IntegralSheets.minimal ``IntegralSheets.factor_on_frame
+  proofChain env ``IntegralSheets.minimal ``IntegralSheets.indivisible
+  proofChain env ``IntegralSheets.minimal ``IntegralSheets.divides
+  proofChain env ``IntegralSheets.sharp ``IntegralSheets.minimal
+  proofChain env ``IntegralSheets.sharp ``IntegralSheets.multiple
+  proofChain env ``IntegralSheets.sharp ``IntegralSheets.cap
+  proofChain env ``IntegralSheets.universal_limit ``IntegralSheets.sharp
+  proofChain env ``IntegralSheets.universal_limit ``IntegralSheets.fill
+  proofChain env ``IntegralSheets.universal_limit ``IntegralSheets.membership
+  proofChain env ``IntegralSheets.universal_limit ``IntegralSheets.shared
+  proofChain env ``IntegralSheets.universal_limit ``IntegralSheets.partial_section
+  proofChain env ``IntegralSheets.universal_limit ``IntegralSheets.two_columns
+  proofChain env ``IntegralSheets.factor_on_frame ``IntegralSheets.cancel_both
+  proofChain env ``IntegralSheets.factor_on_frame ``IntegralSheets.square_scale
+  proofChain env ``IntegralSheets.factor_on_frame ``IntegralSheets.change_frame
+  proofChain env ``IntegralSheets.primary ``IntegralSheets.can_see
+  proofChain env ``IntegralSheets.primary ``IntegralSheets.single_divides
+  proofChain env ``IntegralSheets.membership ``IntegralSheets.exact_level
+  proofChain env ``IntegralSheets.membership ``IntegralSheets.multiple

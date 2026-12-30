@@ -1,0 +1,60 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+EichlerPlane fbce176fa8f60ba8be08adee7d0c79381625f145d57fe389ae7c68f46f498c15
+EichlerLabels e0fb5b0c6e17f4281f2cd5338257ab05c8dccbe87b8ee0490bf53ea9c976edfe
+EichlerSeparate 6b0cd71ab7b8a91015f014a4489fba0a35347b6ffae3561f3ad3434dbd4e4ccb
+EichlerSlot a62169ddc7b9ff6b204618238bdefa0173cdb08a6cb47bbd877984967bf0a3f4
+EichlerAudit 28359b8ea558d9e08ee5e743d1383cca636f93e8fdfaef36d6cee504f4b8e057
+'EichlerPlane.Space' does not depend on any axioms
+'EichlerPlane.form' does not depend on any axioms
+'EichlerPlane.shift' depends on axioms: [propext, Quot.sound]
+'EichlerPlane.linear' depends on axioms: [propext, Quot.sound]
+'EichlerPlane.Polar' depends on axioms: [propext, Quot.sound]
+'EichlerPlane.preserve' depends on axioms: [propext, Quot.sound]
+'EichlerPlane.inverse' depends on axioms: [propext, Quot.sound]
+'EichlerPlane.iso' depends on axioms: [propext, Quot.sound]
+'EichlerPlane.isometry' depends on axioms: [propext, Quot.sound]
+'EichlerPlane.marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EichlerPlane.Dual' depends on axioms: [propext, Quot.sound]
+'EichlerPlane.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EichlerPlane.compensated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EichlerPlane.all_but' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EichlerPlane.any_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EichlerPlane.insertZero' depends on axioms: [propext, Quot.sound]
+'EichlerPlane.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EichlerPlane.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EichlerPlane.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EichlerPlane.signed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EichlerPlane.no_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EichlerPlane.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EichlerPlane.extend' depends on axioms: [propext, Quot.sound]
+'EichlerPlane.lift' depends on axioms: [propext, Quot.sound]
+'EichlerPlane.lift_form' depends on axioms: [propext, Quot.sound]
+'EichlerPlane.lift_fiber' depends on axioms: [propext, Quot.sound]
+'EichlerPlane.lift_mark' depends on axioms: [propext, Quot.sound]
+'EichlerPlane.lift_complement' depends on axioms: [propext, Quot.sound]
+'EichlerPlane.slot' depends on axioms: [propext, Quot.sound]
+Axiom audit PASS: 29 declarations
+Clean build PASS (local files)
+Inspector ae5c45e8189baff95972d47a7665b79a9690aa35453954571ab8e575dfcb2904
+EichlerPlane.contrast -> EichlerPlane.any_word -> EichlerPlane.all_but -> EichlerPlane.isometry -> EichlerPlane.preserve
+EichlerPlane.contrast -> EichlerPlane.any_word -> EichlerPlane.all_but -> EichlerPlane.iso -> EichlerPlane.iso._proof_2 -> EichlerPlane.inverse
+EichlerPlane.contrast -> EichlerPlane.any_word -> EichlerPlane.all_but -> EichlerPlane.isometry
+EichlerPlane.contrast -> EichlerPlane.any_word -> EichlerPlane.all_but -> EichlerPlane.fixed
+EichlerPlane.contrast -> EichlerPlane.any_word -> EichlerPlane.all_but -> EichlerPlane.compensated
+EichlerPlane.contrast -> EichlerPlane.any_word -> EichlerPlane.all_but
+EichlerPlane.contrast -> EichlerPlane.any_word
+EichlerPlane.contrast -> EichlerPlane.quadratic -> EichlerPlane.total_eq
+EichlerPlane.contrast -> EichlerPlane.quadratic
+EichlerPlane.contrast -> EichlerPlane.no_global -> EichlerPlane.signed_sum
+EichlerPlane.contrast -> EichlerPlane.no_global
+EichlerPlane.slot -> EichlerPlane.lift_form
+EichlerPlane.slot -> EichlerPlane.lift_fiber
+EichlerPlane.slot -> EichlerPlane.lift_mark
+EichlerPlane.slot -> EichlerPlane.lift_complement
+Proof term paths PASS: 15
+Local module replay PASS 5
+leanchecker --fresh EichlerAudit
+replaying EichlerAudit with --fresh
+Kernel replay PASS

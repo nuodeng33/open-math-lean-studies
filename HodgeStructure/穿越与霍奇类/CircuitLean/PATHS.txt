@@ -1,0 +1,99 @@
+import CircuitProper
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["CircuitLabels."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.emitted
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.forced
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.unique
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.pair_label
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.pair_symm
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.pair_hit
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.hit_pair
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.some_hit
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.hit_value
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.miss_value
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.isolate
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.plain
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.centre
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.singleton_of_not_away
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.pair_shape
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.only_pairs
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.common_row
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.common_slope
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.residual_pair
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.blind
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.invisible_value
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.one_relation
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.independent
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.replace_one
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.linear
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.multiple
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.supported_linear
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.supported_mod
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.normalize
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.away_divides
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.joint_divides
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.prime_case
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.divide_coeff
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.remove_prime
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.saturates
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.ordinary_mem
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.actual
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.no_relation
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.exact_order
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.cyclic
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.full_result
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.observed
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.multiple_zero
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.separate
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.read_table
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.from_atoms
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.good_of_off
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.free_prime
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.free_cancel
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.free_saturated
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.comparison
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.directed_sym
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.nonzero_term
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.nonzero_edge
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.nonzero_hit
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.factorize
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.rearrange
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.edge_expand
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.product_table
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.convert_tests
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.as_marked
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.complete
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.pair_inj
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.sum_half
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.sum_two
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.half_sub
+  proofChain env ``CircuitLabels.joint_result ``CircuitLabels.accounted
+  proofChain env ``CircuitLabels.proper_unique ``CircuitLabels.compensate
+  proofChain env ``CircuitLabels.proper_unique ``CircuitLabels.no_external
+  proofChain env ``CircuitLabels.proper_unique ``CircuitLabels.proper_reads

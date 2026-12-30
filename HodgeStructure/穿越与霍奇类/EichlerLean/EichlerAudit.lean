@@ -1,0 +1,31 @@
+import EichlerSlot
+
+#print axioms EichlerPlane.Space
+#print axioms EichlerPlane.form
+#print axioms EichlerPlane.shift
+#print axioms EichlerPlane.linear
+#print axioms EichlerPlane.Polar
+#print axioms EichlerPlane.preserve
+#print axioms EichlerPlane.inverse
+#print axioms EichlerPlane.iso
+#print axioms EichlerPlane.isometry
+#print axioms EichlerPlane.marks
+#print axioms EichlerPlane.Dual
+#print axioms EichlerPlane.fixed
+#print axioms EichlerPlane.compensated
+#print axioms EichlerPlane.all_but
+#print axioms EichlerPlane.any_word
+#print axioms EichlerPlane.insertZero
+#print axioms EichlerPlane.total
+#print axioms EichlerPlane.total_eq
+#print axioms EichlerPlane.quadratic
+#print axioms EichlerPlane.signed_sum
+#print axioms EichlerPlane.no_global
+#print axioms EichlerPlane.contrast
+#print axioms EichlerPlane.extend
+#print axioms EichlerPlane.lift
+#print axioms EichlerPlane.lift_form
+#print axioms EichlerPlane.lift_fiber
+#print axioms EichlerPlane.lift_mark
+#print axioms EichlerPlane.lift_complement
+#print axioms EichlerPlane.slot

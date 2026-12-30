@@ -5,7 +5,7 @@ open KSFull KSClifford KSTorus Finset
 open scoped Matrix Matrix.Norms.Operator ContDiff
 noncomputable section
 
-variable {N : Type*} [Fintype N] 
+variable {N : Type*} [Fintype N]
 
 def bracket {R : Type*} [Ring R] (x y : R) : R := x*y-y*x
 

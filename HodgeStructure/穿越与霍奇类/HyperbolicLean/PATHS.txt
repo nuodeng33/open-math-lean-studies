@@ -1,0 +1,61 @@
+import HyperAll
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["HyperModel."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``HyperModel.positions ``HyperModel.verified2
+  proofChain env ``HyperModel.positions ``HyperModel.verified3
+  proofChain env ``HyperModel.positions ``HyperModel.verified4
+  proofChain env ``HyperModel.positions ``HyperModel.verified5
+  proofChain env ``HyperModel.positions ``HyperModel.verified6
+  proofChain env ``HyperModel.positions ``HyperModel.verified7
+  proofChain env ``HyperModel.positions ``HyperModel.verified8
+  proofChain env ``HyperModel.positions ``HyperModel.verified9
+  proofChain env ``HyperModel.positions ``HyperModel.verified10
+  proofChain env ``HyperModel.positions ``HyperModel.verified11
+  proofChain env ``HyperModel.positions ``HyperModel.verified12
+  proofChain env ``HyperModel.positions ``HyperModel.verified13
+  proofChain env ``HyperModel.positions ``HyperModel.verified14
+  proofChain env ``HyperModel.positions ``HyperModel.verified15
+  proofChain env ``HyperModel.positions ``HyperModel.verified16
+  proofChain env ``HyperModel.positions ``HyperModel.verified17
+  proofChain env ``HyperModel.positions ``HyperModel.verified18
+  proofChain env ``HyperModel.positions ``HyperModel.read_lin
+  proofChain env ``HyperModel.positions ``HyperModel.recovered
+  proofChain env ``HyperModel.positions ``HyperModel.read_dvd
+  proofChain env ``HyperModel.positions ``HyperModel.lin_inj
+  proofChain env ``HyperModel.positions ``HyperModel.collect
+  proofChain env ``HyperModel.positions ``HyperModel.vanish18
+  proofChain env ``HyperModel.positions ``HyperModel.vanish19
+  proofChain env ``HyperModel.positions ``HyperModel.criterion
+  proofChain env ``HyperModel.positions ``HyperModel.quad_last
+  proofChain env ``HyperModel.positions ``HyperModel.quad_evaluate
+  proofChain env ``HyperModel.positions ``HyperModel.closed
+  proofChain env ``HyperModel.positions ``HyperModel.free
+  proofChain env ``HyperModel.positions ``HyperModel.proper
+  proofChain env ``HyperModel.positions ``HyperModel.full
+  proofChain env ``HyperModel.positions ``HyperModel.witnesses

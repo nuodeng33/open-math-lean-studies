@@ -1,0 +1,206 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CircuitLabels 043b202ac9c3f16818f2537db34ad672d947fb5ab8cb9ede95590dd8ca87a577
+CircuitProbe 108a5cabb88b989e2786748568fc994bf543a8bf83202ea60b13f5c95c9caac0
+CircuitSingleton 029498d2289f6c4a0f04cff2a687b0d17b76557a7a16bb6f8209f5aff7f27fdc
+CircuitKernel 45a8b062d98813ca515dddca2b850a456043ab05953e4914710b345a8680cac2
+CircuitLattice 5f8d9d5d0edb7548b3d3e3287740a6cac098ad8183dcc4ea07fb6fd352232ee5
+CircuitPrime a6e137fb36edfd6f34f07f6ad91f2e1e655fc4eb894dd87e255c8b20f83547cd
+CircuitSaturate 36f8f0ea2297a83ae204c6b1f5e97e011cd9934a2d429cdcfd509b4b066465db
+CircuitIndex 6eceae54d1069cb5a458d9e7c953a834c7e74f35e47dc057ea14e7cba4f6e982
+CircuitObserve c7f8d405e691d71a91208ce01d47911596974b749b64338832fd4e0e2533f68f
+CircuitCompare dbd6cd7a25f0844472c6bf0a29df814737c6184c56e2e305ca49f6537908e526
+CircuitFactors 9fa84030401e9d9c288e70b7a94cf99babf9037fc33825f62cafe842e56c6778
+CircuitExpand ecd67456db5e80992eb0eb8b92bcfccef1fce5c09125a6fd51bcdf2342cd3c3d
+CircuitBlock 0a2d9c4324ae24149e5434d6508da61d006da3117f5d939302d62a4cbc922b2c
+CircuitJoint 497af45fe05a8a2f285dc0ce176ce94006829429b65857d2c3d0bc2d34691075
+CircuitProper a2eed44401c9c125213208d81373a81d8f20daaa3c8aed0b84ad1e7935f5dca4
+CircuitAudit 08e4c08559ce5185359cb3e376a4bd8b8d4fef5b15db4b7bef0a4a6282ab05d4
+'CircuitLabels.Row' depends on axioms: [propext, Quot.sound]
+'CircuitLabels.Valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.emitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.pair_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.pair_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.pair_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.hit_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.some_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Isolates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.hit_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.miss_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.singleton_of_not_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.pair_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.only_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.common_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.common_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.residual_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.invisible_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.one_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.replace_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Coeff' depends on axioms: [propext, Quot.sound]
+'CircuitLabels.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.supported_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.supported_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.away_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.joint_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.prime_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.divide_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.remove_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.saturates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.ordinary_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.no_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.full_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.multiple_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.read_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.from_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.FreeLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.good_of_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.free_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.free_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.free_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.directed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.directed_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.localTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.nonzero_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.nonzero_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.nonzero_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.factorize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.rearrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.edge_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.product_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.TensorTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.convert_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.JointTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.as_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.pair_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.sum_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.sum_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.half_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.accounted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.joint_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.Restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.compensate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.no_external' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.proper_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitLabels.proper_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 109 declarations
+Clean build PASS (local files)
+Inspector 20ec7b7d0e518b899dde8fa199a9fbf6c684dbb0eaf681c6e3fc7ec275a635ec
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.free_saturated -> CircuitLabels.free_cancel -> CircuitLabels.free_prime -> CircuitLabels.independent -> CircuitLabels.plain -> CircuitLabels.isolate -> CircuitLabels.miss_value -> CircuitLabels.emitted
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.free_saturated -> CircuitLabels.free_cancel -> CircuitLabels.free_prime -> CircuitLabels.independent -> CircuitLabels.plain -> CircuitLabels.isolate -> CircuitLabels.miss_value -> CircuitLabels.unique -> CircuitLabels.forced
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.free_saturated -> CircuitLabels.free_cancel -> CircuitLabels.free_prime -> CircuitLabels.independent -> CircuitLabels.plain -> CircuitLabels.isolate -> CircuitLabels.miss_value -> CircuitLabels.unique
+CircuitLabels.joint_result -> CircuitLabels.accounted -> CircuitLabels.pair_hit -> CircuitLabels.pair_label
+CircuitLabels.joint_result -> CircuitLabels.accounted -> CircuitLabels.sum_half -> CircuitLabels.pair_symm
+CircuitLabels.joint_result -> CircuitLabels.accounted -> CircuitLabels.pair_hit
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates -> CircuitLabels.remove_prime -> CircuitLabels.prime_case -> CircuitLabels.joint_divides -> CircuitLabels.replace_one -> CircuitLabels.one_relation -> CircuitLabels.invisible_value -> CircuitLabels.hit_pair
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.free_saturated -> CircuitLabels.free_cancel -> CircuitLabels.free_prime -> CircuitLabels.independent -> CircuitLabels.some_hit
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.free_saturated -> CircuitLabels.free_cancel -> CircuitLabels.free_prime -> CircuitLabels.independent -> CircuitLabels.plain -> CircuitLabels.isolate -> CircuitLabels.hit_value
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.free_saturated -> CircuitLabels.free_cancel -> CircuitLabels.free_prime -> CircuitLabels.independent -> CircuitLabels.plain -> CircuitLabels.isolate -> CircuitLabels.miss_value
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.free_saturated -> CircuitLabels.free_cancel -> CircuitLabels.free_prime -> CircuitLabels.independent -> CircuitLabels.plain -> CircuitLabels.isolate
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.free_saturated -> CircuitLabels.free_cancel -> CircuitLabels.free_prime -> CircuitLabels.independent -> CircuitLabels.plain
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates -> CircuitLabels.remove_prime -> CircuitLabels.prime_case -> CircuitLabels.joint_divides -> CircuitLabels.replace_one -> CircuitLabels.one_relation -> CircuitLabels.invisible_value -> CircuitLabels.centre
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates -> CircuitLabels.remove_prime -> CircuitLabels.prime_case -> CircuitLabels.joint_divides -> CircuitLabels.replace_one -> CircuitLabels.one_relation -> CircuitLabels.invisible_value -> CircuitLabels.singleton_of_not_away
+CircuitLabels.joint_result -> CircuitLabels.accounted -> CircuitLabels.sum_half -> CircuitLabels.pair_inj -> CircuitLabels.pair_shape
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates -> CircuitLabels.remove_prime -> CircuitLabels.prime_case -> CircuitLabels.joint_divides -> CircuitLabels.replace_one -> CircuitLabels.one_relation -> CircuitLabels.blind -> CircuitLabels.only_pairs
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates -> CircuitLabels.remove_prime -> CircuitLabels.prime_case -> CircuitLabels.joint_divides -> CircuitLabels.replace_one -> CircuitLabels.one_relation -> CircuitLabels.invisible_value -> CircuitLabels.common_slope -> CircuitLabels.common_row
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates -> CircuitLabels.remove_prime -> CircuitLabels.prime_case -> CircuitLabels.joint_divides -> CircuitLabels.replace_one -> CircuitLabels.one_relation -> CircuitLabels.invisible_value -> CircuitLabels.common_slope
+CircuitLabels.joint_result -> CircuitLabels.accounted -> CircuitLabels.residual_pair
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates -> CircuitLabels.remove_prime -> CircuitLabels.prime_case -> CircuitLabels.joint_divides -> CircuitLabels.replace_one -> CircuitLabels.one_relation -> CircuitLabels.blind
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates -> CircuitLabels.remove_prime -> CircuitLabels.prime_case -> CircuitLabels.joint_divides -> CircuitLabels.replace_one -> CircuitLabels.one_relation -> CircuitLabels.invisible_value
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates -> CircuitLabels.remove_prime -> CircuitLabels.prime_case -> CircuitLabels.joint_divides -> CircuitLabels.replace_one -> CircuitLabels.one_relation
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.free_saturated -> CircuitLabels.free_cancel -> CircuitLabels.free_prime -> CircuitLabels.independent
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates -> CircuitLabels.remove_prime -> CircuitLabels.prime_case -> CircuitLabels.joint_divides -> CircuitLabels.replace_one
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.exact_order -> CircuitLabels.linear
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.free_saturated -> CircuitLabels.free_cancel -> CircuitLabels.multiple
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.exact_order -> CircuitLabels.supported_linear
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.good_of_off -> CircuitLabels.separate -> CircuitLabels.supported_mod
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates -> CircuitLabels.normalize
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates -> CircuitLabels.remove_prime -> CircuitLabels.prime_case -> CircuitLabels.away_divides
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates -> CircuitLabels.remove_prime -> CircuitLabels.prime_case -> CircuitLabels.joint_divides
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates -> CircuitLabels.remove_prime -> CircuitLabels.prime_case
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates -> CircuitLabels.remove_prime -> CircuitLabels.divide_coeff
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates -> CircuitLabels.remove_prime
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.saturates
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.ordinary_mem
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.actual
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.exact_order -> CircuitLabels.no_relation
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic -> CircuitLabels.exact_order
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result -> CircuitLabels.cyclic
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.full_result
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.from_atoms -> CircuitLabels.observed
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.from_atoms -> CircuitLabels.multiple_zero
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.good_of_off -> CircuitLabels.separate
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.from_atoms -> CircuitLabels.read_table
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.from_atoms
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.good_of_off
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.free_saturated -> CircuitLabels.free_cancel -> CircuitLabels.free_prime
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.free_saturated -> CircuitLabels.free_cancel
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison -> CircuitLabels.free_saturated
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.comparison
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.convert_tests -> CircuitLabels.product_table -> CircuitLabels.nonzero_hit -> CircuitLabels.nonzero_edge -> CircuitLabels.directed_sym
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.convert_tests -> CircuitLabels.product_table -> CircuitLabels.nonzero_hit -> CircuitLabels.nonzero_term
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.convert_tests -> CircuitLabels.product_table -> CircuitLabels.nonzero_hit -> CircuitLabels.nonzero_edge
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.convert_tests -> CircuitLabels.product_table -> CircuitLabels.nonzero_hit
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.convert_tests -> CircuitLabels.product_table -> CircuitLabels.edge_expand -> CircuitLabels.factorize
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.convert_tests -> CircuitLabels.product_table -> CircuitLabels.edge_expand -> CircuitLabels.rearrange
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.convert_tests -> CircuitLabels.product_table -> CircuitLabels.edge_expand
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.convert_tests -> CircuitLabels.product_table
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.convert_tests
+CircuitLabels.joint_result -> CircuitLabels.complete -> CircuitLabels.as_marked
+CircuitLabels.joint_result -> CircuitLabels.complete
+CircuitLabels.joint_result -> CircuitLabels.accounted -> CircuitLabels.sum_half -> CircuitLabels.pair_inj
+CircuitLabels.joint_result -> CircuitLabels.accounted -> CircuitLabels.sum_half
+CircuitLabels.joint_result -> CircuitLabels.accounted -> CircuitLabels.sum_two
+CircuitLabels.joint_result -> CircuitLabels.accounted -> CircuitLabels.half_sub
+CircuitLabels.joint_result -> CircuitLabels.accounted
+CircuitLabels.proper_unique -> CircuitLabels.proper_reads -> CircuitLabels.compensate
+CircuitLabels.proper_unique -> CircuitLabels.proper_reads -> CircuitLabels.no_external
+CircuitLabels.proper_unique -> CircuitLabels.proper_reads
+Proof term paths PASS: 70
+Local module replay PASS 16
+leanchecker --fresh CircuitAudit
+replaying CircuitAudit with --fresh
+Kernel replay PASS

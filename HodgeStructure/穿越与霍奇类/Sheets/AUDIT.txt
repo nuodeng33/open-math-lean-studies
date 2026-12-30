@@ -1,0 +1,160 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SheetsSection dee9c276b047534aa36a8cbcd7e9b1ecaac9f460ca107f74fbc2ff457daafb96
+SheetsColumns 48d82eee2d46d85797e774a7bdd05491cad4775be2a29d2053c29fc52667bb61
+SheetsPair 1d93e0500e51aa54602c0a2af927408f90d4fa725c7b85c25d74a98b5d275b22
+SheetsReduction a1b080683512f9ea1488a5f0bef72717f1cd4c4e5f284cddd289ae02a3064afc
+SheetsDescent 63e077ba4946daa9c37dcae90910bfc0f919e781dd886049db15b9fc74244d55
+SheetsSpan 9f750a584fce3ad18476c390ed957be0575a9475c46c4fc0a8473ca90e623759
+SheetsFrame e17c7dec52a0bd99b95bbdb0c000a26647627880d6cdd3bd53e023bff7412585
+SheetsFactors 410dc599f4f44a8b7ffcd8b0c7e1f12df75397dff6809059625e8135cb55a418
+SheetsScalar d5ad93f4801f4113ecfd782093363c7f913a522dde69682e72e1b35af8352bf2
+SheetsLevel 54ff3077695a03d19b60826827aa0c71cbbe348db7ed0f9c43a0f40f078ef4ed
+SheetsOrder 95857f6d246b3aab5779d2b0bb363a708a60830fe70d22a50d9d7b5175ff024d
+SheetsCoprime cd8cc53ac717ceeb83ff05334054ebcc98f26a1acc5d421fd96afa9b7cfb4ea5
+SheetsBudget 77b1b7c7d7ce7c4adf57f31a81637e4627392f8b313458078c647f3670a208f5
+SheetsPeriod b1fcbdac52b0e9e96951d3330fd6a03f9a3cd77cd878b6f80e5943eb98eb1116
+SheetsProbe 7bdc5302bd3207be791b0950a2b24f2c81c0afec151264a4a539697371a6f469
+SheetsSharp fce47030e77faaade04cdada9f0644ce858def530197a0780d9bd996f90fc42a
+SheetsAudit 7fb9d073244739fe2fc7ee7686c886b1f47dc7a3e6bf0ad827578b394a96781e
+'IntegralSheets.partial_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.partial_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.lift_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.blend_eq' depends on axioms: [propext, Quot.sound]
+'IntegralSheets.two_columns' depends on axioms: [propext, Quot.sound]
+'IntegralSheets.linearly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.columns_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.half_mem' depends on axioms: [propext, Quot.sound]
+'IntegralSheets.full_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.pass' depends on axioms: [propext, Quot.sound]
+'IntegralSheets.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.on_plane' depends on axioms: [propext, Quot.sound]
+'IntegralSheets.inside' depends on axioms: [propext, Quot.sound]
+'IntegralSheets.receives' depends on axioms: [propext, Quot.sound]
+'IntegralSheets.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.low' depends on axioms: [propext, Quot.sound]
+'IntegralSheets.using_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.make_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.cancel_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.sandwich_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.change_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.test_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.remove_int' depends on axioms: [propext, Quot.sound]
+'IntegralSheets.remove_factor' depends on axioms: [propext, Quot.sound]
+'IntegralSheets.square_scale' depends on axioms: [propext, Quot.sound]
+'IntegralSheets.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.cap' depends on axioms: [propext, Quot.sound]
+'IntegralSheets.exact_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.single_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.can_see' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.primary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.bounded' depends on axioms: [propext, Quot.sound]
+'IntegralSheets.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.all_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.exact_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.indivisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.cancel_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.factor_on_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralSheets.universal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 59 declarations
+Clean build PASS (local files)
+Inspector 8ff3cc45bfb0c651116f4970ff861095ce09f2033722c6dd770155541df85030
+IntegralSheets.partial_matrix -> IntegralSheets.partial_section
+IntegralSheets.project -> IntegralSheets.partial_matrix
+IntegralSheets.project -> IntegralSheets.lift_matrix
+IntegralSheets.step -> IntegralSheets.quotient
+IntegralSheets.step -> IntegralSheets.project
+IntegralSheets.columns_prod -> IntegralSheets.linearly
+IntegralSheets.half_mem -> IntegralSheets.two_columns
+IntegralSheets.half_mem -> IntegralSheets.blend_eq
+IntegralSheets.regroup -> IntegralSheets.half_mem
+IntegralSheets.regroup -> IntegralSheets.full_sum
+IntegralSheets.descend -> IntegralSheets.regroup
+IntegralSheets.descend -> IntegralSheets.step
+IntegralSheets.descend -> IntegralSheets.pass
+IntegralSheets.descend -> IntegralSheets.columns_prod
+IntegralSheets.generate -> IntegralSheets.descend
+IntegralSheets.fill -> IntegralSheets.generate
+IntegralSheets.fill -> IntegralSheets.inside
+IntegralSheets.fill -> IntegralSheets.receives
+IntegralSheets.change_frame -> IntegralSheets.sandwich_square
+IntegralSheets.divisible -> IntegralSheets.cancel_frame
+IntegralSheets.divisible -> IntegralSheets.coefficient
+IntegralSheets.turn -> IntegralSheets.square_scale
+IntegralSheets.turn -> IntegralSheets.sandwich_square
+IntegralSheets.turn -> IntegralSheets.remove_int
+IntegralSheets.turn -> IntegralSheets.receives
+IntegralSheets.transfer -> IntegralSheets.change_frame
+IntegralSheets.transfer -> IntegralSheets.divisible
+IntegralSheets.transfer -> IntegralSheets.initial
+IntegralSheets.transfer -> IntegralSheets.turn
+IntegralSheets.transfer -> IntegralSheets.test_columns
+IntegralSheets.transfer -> IntegralSheets.remove_factor
+IntegralSheets.transfer -> IntegralSheets.generate
+IntegralSheets.exact_level -> IntegralSheets.make_frame
+IntegralSheets.exact_level -> IntegralSheets.transfer
+IntegralSheets.exact_level -> IntegralSheets.cap
+IntegralSheets.exact_level -> IntegralSheets.inside
+IntegralSheets.shared -> IntegralSheets.covers
+IntegralSheets.shared -> IntegralSheets.separate
+IntegralSheets.shared -> IntegralSheets.live
+IntegralSheets.shared -> IntegralSheets.primary
+IntegralSheets.budget -> IntegralSheets.shared
+IntegralSheets.budget -> IntegralSheets.membership
+IntegralSheets.budget -> IntegralSheets.primary
+IntegralSheets.budget -> IntegralSheets.membership -> IntegralSheets.exact_level
+IntegralSheets.budget -> IntegralSheets.membership -> IntegralSheets.exact_level -> IntegralSheets.transfer
+IntegralSheets.budget -> IntegralSheets.membership -> IntegralSheets.exact_level -> IntegralSheets.transfer -> IntegralSheets.generate -> IntegralSheets.descend
+IntegralSheets.budget -> IntegralSheets.membership -> IntegralSheets.exact_level -> IntegralSheets.transfer -> IntegralSheets.generate -> IntegralSheets.descend -> IntegralSheets.step -> IntegralSheets.project -> IntegralSheets.partial_matrix -> IntegralSheets.partial_section
+IntegralSheets.separate -> IntegralSheets.combine
+IntegralSheets.separate -> IntegralSheets.cut
+IntegralSheets.separate -> IntegralSheets.bounded
+IntegralSheets.all_classes -> IntegralSheets.membership
+IntegralSheets.all_classes -> IntegralSheets.fill
+IntegralSheets.all_classes -> IntegralSheets.budget
+IntegralSheets.minimal -> IntegralSheets.make_frame
+IntegralSheets.minimal -> IntegralSheets.factor_on_frame
+IntegralSheets.minimal -> IntegralSheets.indivisible
+IntegralSheets.minimal -> IntegralSheets.divides
+IntegralSheets.sharp -> IntegralSheets.minimal
+IntegralSheets.sharp -> IntegralSheets.multiple
+IntegralSheets.sharp -> IntegralSheets.cap
+IntegralSheets.universal_limit -> IntegralSheets.sharp
+IntegralSheets.universal_limit -> IntegralSheets.fill
+IntegralSheets.universal_limit -> IntegralSheets.membership
+IntegralSheets.universal_limit -> IntegralSheets.shared
+IntegralSheets.universal_limit -> IntegralSheets.fill -> IntegralSheets.generate -> IntegralSheets.descend -> IntegralSheets.step -> IntegralSheets.project -> IntegralSheets.partial_matrix -> IntegralSheets.partial_section
+IntegralSheets.universal_limit -> IntegralSheets.fill -> IntegralSheets.generate -> IntegralSheets.descend -> IntegralSheets.regroup -> IntegralSheets.half_mem -> IntegralSheets.two_columns
+IntegralSheets.factor_on_frame -> IntegralSheets.cancel_both
+IntegralSheets.factor_on_frame -> IntegralSheets.square_scale
+IntegralSheets.factor_on_frame -> IntegralSheets.change_frame
+IntegralSheets.primary -> IntegralSheets.can_see
+IntegralSheets.primary -> IntegralSheets.single_divides
+IntegralSheets.membership -> IntegralSheets.exact_level
+IntegralSheets.membership -> IntegralSheets.multiple
+Proof term paths PASS: 73
+Local module replay PASS 17
+leanchecker --fresh SheetsAudit
+replaying SheetsAudit with --fresh
+Kernel replay PASS
