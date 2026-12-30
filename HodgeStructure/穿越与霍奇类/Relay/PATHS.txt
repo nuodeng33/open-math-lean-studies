@@ -1,0 +1,69 @@
+import RelayOpposite
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Relay."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Relay.silent ``Relay.single
+  proofChain env ``Relay.silent ``Relay.recover
+  proofChain env ``Relay.silent ``Relay.preserve
+  proofChain env ``Relay.silent ``Relay.same
+  proofChain env ``Relay.silent ``Relay.zero_iff
+  proofChain env ``Relay.silent ``Relay.seen
+  proofChain env ``Relay.silent ``Relay.common
+  proofChain env ``Relay.silent ``Relay.normal
+  proofChain env ``Relay.silent ``Relay.full_rank
+  proofChain env ``Relay.silent ``Relay.no_kernel
+  proofChain env ``Relay.silent ``Relay.advance
+  proofChain env ``Relay.silent ``Relay.times
+  proofChain env ``Relay.silent ``Relay.has_one
+  proofChain env ``Relay.silent ``Relay.pure_power
+  proofChain env ``Relay.silent ``Relay.swap
+  proofChain env ``Relay.single ``Relay.recover
+  proofChain env ``Relay.single ``Relay.preserve
+  proofChain env ``Relay.single ``Relay.same
+  proofChain env ``Relay.single ``Relay.zero_iff
+  proofChain env ``Relay.single ``Relay.seen
+  proofChain env ``Relay.single ``Relay.common
+  proofChain env ``Relay.single ``Relay.full_rank
+  proofChain env ``Relay.single ``Relay.advance
+  proofChain env ``Relay.single ``Relay.no_kernel
+  proofChain env ``Relay.twice ``Relay.introduced
+  proofChain env ``Relay.twice ``Relay.reversible
+  proofChain env ``Relay.twice ``Relay.no_kernel
+  proofChain env ``Relay.twice ``Relay.stable
+  proofChain env ``Relay.recover ``Relay.preserve
+  proofChain env ``Relay.recover ``Relay.swap
+  proofChain env ``Relay.recover ``Relay.same
+  proofChain env ``Relay.recover ``Relay.common
+  proofChain env ``Relay.recover ``Relay.full_rank
+  proofChain env ``Relay.recover ``Relay.normal
+  proofChain env ``Relay.preserve ``Relay.same
+  proofChain env ``Relay.preserve ``Relay.zero_iff
+  proofChain env ``Relay.preserve ``Relay.normal
+  proofChain env ``Relay.preserve ``Relay.common
+  proofChain env ``Relay.preserve ``Relay.has_one
+  proofChain env ``Relay.preserve ``Relay.full_rank

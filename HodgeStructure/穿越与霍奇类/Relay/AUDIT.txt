@@ -1,0 +1,80 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+RelayNorm bd80ba94e0fdc50ed62dce26b77089517d547bdd79c446ecc5fcacd412563a52
+RelayStable 167f75318b405f4f7678bdc1a5c38c38d53fe703e0f47525c006b944bd6eff0e
+RelayAgain b9f3000b49b3a92965e7c5061d4c94d28c4fcdca8f86b589731afaef6b83560f
+RelayPowers 8e981edd5ff2b9fda18b377a316f566f319c338e7e49c685cf41e0bfa3f4f123
+RelayUniform 77b3c2f4e8007c855f75f98768500dd899abf838cfef4546ce46e4b0160055bb
+RelayProject ed0b812d4da29be7edb96144fc1bd823d220b853b63b41d6f6bc764a0a5d96dc
+RelayRead 4775f63ec42615f62e415635931d72e799b083b1ac5dab186236bf9ebf544fc1
+RelayOpposite 5400b2056f6bc6afc903ca84d0f1477b0c3adbd3da658b83572084ffa7dbf255
+RelayAudit 2c979ed3e4b3b519a48ab51c96aec4806d770e21a413b381387b0ac3f37d4c56
+'Relay.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.introduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.no_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.reversible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.pure_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.has_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 20 declarations
+Clean build PASS (local files)
+Inspector fcde93aea654bbfb221ddeae76cd0ef8c667ae7627b577597081d6a39fb20fbc
+Relay.silent -> Relay.single
+Relay.silent -> Relay.single -> Relay.recover
+Relay.silent -> Relay.single -> Relay.recover -> Relay.preserve
+Relay.silent -> Relay.single -> Relay.recover -> Relay.preserve -> Relay.same
+Relay.silent -> Relay.single -> Relay.recover -> Relay.preserve -> Relay.same -> Relay.zero_iff
+Relay.silent -> Relay.single -> Relay.recover -> Relay.preserve -> Relay.same -> Relay.zero_iff -> Relay.seen
+Relay.silent -> Relay.single -> Relay.recover -> Relay.preserve -> Relay.common
+Relay.silent -> Relay.single -> Relay.recover -> Relay.preserve -> Relay.normal
+Relay.silent -> Relay.single -> Relay.recover -> Relay.preserve -> Relay.common -> Relay.full_rank
+Relay.silent -> Relay.single -> Relay.recover -> Relay.preserve -> Relay.common -> Relay.full_rank -> Relay.no_kernel
+Relay.silent -> Relay.single -> Relay.recover -> Relay.preserve -> Relay.common -> Relay.advance
+Relay.silent -> Relay.single -> Relay.recover -> Relay.preserve -> Relay.common -> Relay.advance -> Relay.times
+Relay.silent -> Relay.single -> Relay.recover -> Relay.preserve -> Relay.common -> Relay.has_one
+Relay.silent -> Relay.single -> Relay.recover -> Relay.preserve -> Relay.common -> Relay.has_one -> Relay.pure_power
+Relay.silent -> Relay.single -> Relay.recover -> Relay.swap
+Relay.single -> Relay.recover
+Relay.single -> Relay.recover -> Relay.preserve
+Relay.single -> Relay.recover -> Relay.preserve -> Relay.same
+Relay.single -> Relay.recover -> Relay.preserve -> Relay.same -> Relay.zero_iff
+Relay.single -> Relay.recover -> Relay.preserve -> Relay.same -> Relay.zero_iff -> Relay.seen
+Relay.single -> Relay.recover -> Relay.preserve -> Relay.common
+Relay.single -> Relay.recover -> Relay.preserve -> Relay.common -> Relay.full_rank
+Relay.single -> Relay.recover -> Relay.preserve -> Relay.common -> Relay.advance
+Relay.single -> Relay.recover -> Relay.preserve -> Relay.common -> Relay.full_rank -> Relay.no_kernel
+Relay.twice -> Relay.introduced
+Relay.twice -> Relay.reversible
+Relay.twice -> Relay.reversible -> Relay.no_kernel
+Relay.twice -> Relay.stable
+Relay.recover -> Relay.preserve
+Relay.recover -> Relay.swap
+Relay.recover -> Relay.preserve -> Relay.same
+Relay.recover -> Relay.preserve -> Relay.common
+Relay.recover -> Relay.preserve -> Relay.common -> Relay.full_rank
+Relay.recover -> Relay.preserve -> Relay.normal
+Relay.preserve -> Relay.same
+Relay.preserve -> Relay.same -> Relay.zero_iff
+Relay.preserve -> Relay.normal
+Relay.preserve -> Relay.common
+Relay.preserve -> Relay.common -> Relay.has_one
+Relay.preserve -> Relay.common -> Relay.full_rank
+Proof term paths PASS: 40
+Local module replay PASS 9
+leanchecker --fresh RelayAudit
+replaying RelayAudit with --fresh
+Kernel replay PASS

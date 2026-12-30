@@ -1,0 +1,99 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M1100 -DwarningAsError=true
+HalfModel 5654395ea4f3a07affc75dd2af46c43c6bf1387d605590e4e71d64730ac21b8d
+HalfGenerate f4f9b253cfef51a2a794b77ea06ef90a4e8e0e948adab2bc185ca2696b924292
+HalfRadical 47c05db829dcf2c4918186ad864e61edd45d600a8813394f353f0ad4707d3a87
+HalfGap 3ecc0f23ef1925b981f2f02d30a9e10c87a05bc6f55d8c060c33c2f332815946
+HalfIndex ab0eb58451020679e4646f98e9765a0e2f27b53de70f9fca97069b01973bad51
+HalfExamples c93e8a58b1d2163b76efd4192f92ceb08f0a99edcfce7e7f401f10bbfd7f17f6
+HalfAudit 34cb17e579b45d7886d16e422b5d89911598ff9454f3f9c88bdbbfd667ef2877
+'HalfSquare.Form' depends on axioms: [propext, Quot.sound]
+'HalfSquare.Form.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.Form.zero' depends on axioms: [propext, Quot.sound]
+'HalfSquare.Ext' does not depend on any axioms
+'HalfSquare.square' depends on axioms: [propext, Quot.sound]
+'HalfSquare.pairing' depends on axioms: [propext, Quot.sound]
+'HalfSquare.marked' depends on axioms: [propext, Quot.sound]
+'HalfSquare.reading' depends on axioms: [propext, Quot.sound]
+'HalfSquare.Supports' depends on axioms: [propext, Quot.sound]
+'HalfSquare.flag' does not depend on any axioms
+'HalfSquare.edge' depends on axioms: [propext, Quot.sound]
+'HalfSquare.make_flag' depends on axioms: [propext, Quot.sound]
+'HalfSquare.make_edge' depends on axioms: [propext, Quot.sound]
+'HalfSquare.read_edge' depends on axioms: [propext, Quot.sound]
+'HalfSquare.Supports.value' depends on axioms: [propext, Quot.sound]
+'HalfSquare.Data' depends on axioms: [propext, Quot.sound]
+'HalfSquare.Data.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.multiple_mem' depends on axioms: [propext]
+'HalfSquare.Supports.plane' depends on axioms: [propext, Quot.sound]
+'HalfSquare.multiplier' depends on axioms: [propext]
+'HalfSquare.multiplier_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.Supports.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.Supports.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.Supports.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.binary' depends on axioms: [propext]
+'HalfSquare.Pattern' depends on axioms: [propext, Quot.sound]
+'HalfSquare.binary_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.Pattern.qdiv' depends on axioms: [propext, Quot.sound]
+'HalfSquare.Pattern.bdiv' depends on axioms: [propext, Quot.sound]
+'HalfSquare.Pattern.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.Pattern.first_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.Pattern.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.Point' depends on axioms: [propext, Quot.sound]
+'HalfSquare.Coverage' depends on axioms: [propext, Quot.sound]
+'HalfSquare.Pattern.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.even_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.odd_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.integral_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.integral_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.twice' depends on axioms: [propext]
+'HalfSquare.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.read_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.Supports.explicit_pair' depends on axioms: [propext, Quot.sound]
+'HalfSquare.Inclusion' depends on axioms: [propext, Quot.sound]
+'HalfSquare.Data.extend' depends on axioms: [propext, Quot.sound]
+'HalfSquare.Data.enlarged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfSquare.Data.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 49 declarations
+Clean build PASS (local files)
+Inspector e75a0c601ee4c13bead44680cacfa8503d08e9f987df43e1d82b4b00627cf9e8
+HalfSquare.Data.strong -> HalfSquare.Data.enlarged -> HalfSquare.Form.zero
+HalfSquare.Data.strong -> HalfSquare.Data.enlarged -> HalfSquare.make_flag
+HalfSquare.Data.strong -> HalfSquare.Data.enlarged -> HalfSquare.Supports.half -> HalfSquare.Supports.plane -> HalfSquare.Supports.value -> HalfSquare.make_edge
+HalfSquare.Data.strong -> HalfSquare.Data.enlarged -> HalfSquare.Supports.half -> HalfSquare.Supports.plane -> HalfSquare.Supports.value -> HalfSquare.read_edge
+HalfSquare.Data.strong -> HalfSquare.Data.enlarged -> HalfSquare.Supports.half -> HalfSquare.Supports.plane -> HalfSquare.Supports.value
+HalfSquare.Data.strong -> HalfSquare.Data.enlarged -> HalfSquare.Supports.half -> HalfSquare.Data.pick
+HalfSquare.Data.strong -> HalfSquare.Supports.unit -> HalfSquare.multiple_mem
+HalfSquare.Data.strong -> HalfSquare.Data.enlarged -> HalfSquare.Supports.half -> HalfSquare.Supports.plane
+HalfSquare.Data.strong -> HalfSquare.Data.enlarged -> HalfSquare.Supports.half -> HalfSquare.multiplier_odd
+HalfSquare.Data.strong -> HalfSquare.Data.enlarged -> HalfSquare.Supports.half -> HalfSquare.Supports.third
+HalfSquare.Data.strong -> HalfSquare.Data.enlarged -> HalfSquare.Supports.half
+HalfSquare.Data.strong -> HalfSquare.Supports.unit
+HalfSquare.Data.strong -> HalfSquare.Pattern.charged -> HalfSquare.Pattern.radical -> HalfSquare.binary_even
+HalfSquare.Data.strong -> HalfSquare.Pattern.charged -> HalfSquare.Pattern.qdiv
+HalfSquare.Data.strong -> HalfSquare.Data.enlarged -> HalfSquare.Pattern.barrier -> HalfSquare.Pattern.first_div -> HalfSquare.Pattern.bdiv
+HalfSquare.Data.strong -> HalfSquare.Pattern.charged -> HalfSquare.Pattern.radical
+HalfSquare.Data.strong -> HalfSquare.Data.enlarged -> HalfSquare.Pattern.barrier -> HalfSquare.Pattern.first_div
+HalfSquare.Data.strong -> HalfSquare.Data.enlarged -> HalfSquare.Pattern.barrier
+HalfSquare.Data.strong -> HalfSquare.Pattern.charged
+HalfSquare.Data.strong -> HalfSquare.Data.enlarged -> HalfSquare.Data.extend
+HalfSquare.Data.strong -> HalfSquare.Data.enlarged
+HalfSquare.indices -> HalfSquare.integral_pairing -> HalfSquare.even_pair
+HalfSquare.indices -> HalfSquare.integral_top -> HalfSquare.odd_sq
+HalfSquare.indices -> HalfSquare.integral_pairing
+HalfSquare.indices -> HalfSquare.integral_top
+HalfSquare.sharp -> HalfSquare.read_mod -> HalfSquare.translate
+HalfSquare.sharp -> HalfSquare.read_mod
+HalfSquare.Supports.explicit_pair -> HalfSquare.Supports.value -> HalfSquare.make_flag
+HalfSquare.Supports.explicit_pair -> HalfSquare.Supports.value -> HalfSquare.make_edge
+HalfSquare.Supports.explicit_pair -> HalfSquare.Supports.value -> HalfSquare.read_edge
+HalfSquare.Supports.explicit_pair -> HalfSquare.Supports.value
+HalfSquare.Supports.explicit_pair -> HalfSquare.multiple_mem
+Proof term paths PASS: 32
+Local module replay PASS 7
+leanchecker --fresh HalfAudit
+replaying HalfAudit with --fresh
+Kernel replay PASS

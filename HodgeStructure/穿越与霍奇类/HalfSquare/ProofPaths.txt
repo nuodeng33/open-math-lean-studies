@@ -1,0 +1,61 @@
+import HalfExamples
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["HalfSquare."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.Form.zero
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.make_flag
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.make_edge
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.read_edge
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.Supports.value
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.Data.pick
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.multiple_mem
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.Supports.plane
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.multiplier_odd
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.Supports.third
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.Supports.half
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.Supports.unit
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.binary_even
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.Pattern.qdiv
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.Pattern.bdiv
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.Pattern.radical
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.Pattern.first_div
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.Pattern.barrier
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.Pattern.charged
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.Data.extend
+  proofChain env ``HalfSquare.Data.strong ``HalfSquare.Data.enlarged
+  proofChain env ``HalfSquare.indices ``HalfSquare.even_pair
+  proofChain env ``HalfSquare.indices ``HalfSquare.odd_sq
+  proofChain env ``HalfSquare.indices ``HalfSquare.integral_pairing
+  proofChain env ``HalfSquare.indices ``HalfSquare.integral_top
+  proofChain env ``HalfSquare.sharp ``HalfSquare.translate
+  proofChain env ``HalfSquare.sharp ``HalfSquare.read_mod
+  proofChain env ``HalfSquare.Supports.explicit_pair ``HalfSquare.make_flag
+  proofChain env ``HalfSquare.Supports.explicit_pair ``HalfSquare.make_edge
+  proofChain env ``HalfSquare.Supports.explicit_pair ``HalfSquare.read_edge
+  proofChain env ``HalfSquare.Supports.explicit_pair ``HalfSquare.Supports.value
+  proofChain env ``HalfSquare.Supports.explicit_pair ``HalfSquare.multiple_mem

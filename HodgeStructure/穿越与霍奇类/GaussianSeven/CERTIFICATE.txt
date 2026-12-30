@@ -1,0 +1,68 @@
+python -B inputs.py ../ap-67.zip
+Published archive and normalized data agree
+E8 order 1393459200 classes 224 all inner products and weights verified
+D6 order 46080 classes 65 all inner products and weights verified
+D4 order 384 classes 26 all inner products and weights verified
+Table SHA-256 d9d89af7129113e6c94bcb989713066a845ade7eff2696e07a1855014c83bfbe
+
+python -B witness.py
+Explicit product-one witness verified, 13 real reflections
+All E8 first traces and imaginary involution verified
+Flat (3, 2) orbit 60 C classes []
+Flat (2, 6) orbit 320 C classes []
+Flat (2, 12) orbit 30 C classes [7]
+Flat (2, 4) orbit 360 C classes []
+Flat (1, 30) orbit 60 C classes [24]
+Flat (1, 12) orbit 480 C classes []
+Flat (1, 8) orbit 960 C classes []
+166 proper row spectra verified on all powers
+
+python -B exact.py
+E8 labelled stack degree 15047416597130444800 Hodge volume 3246598277913991/131072
+D6 labelled stack degree 1295579904353280 Hodge volume 4930428179020773/16384
+D4 labelled stack degree 417941422080 Hodge volume 4145901784242933/4096
+Zero invariant stack degree 15047092723922138880
+Zero invariant Hodge volume 144325306125/64
+
+python -B modular.py
+E8 root B 54636 root C 54636
+E8 #67 control 47885 expected 47885
+E8 #66 control 13236
+D6 root B 4277 root C 4277
+D6 #67 control 19686 expected 19686
+D4 root B 22726 root C 22726
+D4 #67 control 22496 expected 22496
+corrected 6963 #67 corrected 55058
+
+python -B more.py --mod
+B 5 C 28 R 11 signature 5 2 degree 210615229440 volume 352275/512
+two roots and rational volume agree mod 65537: 63793
+B 5 C 66 R 11 signature 5 2 degree 589746769920000 volume 12329625/512
+two roots and rational volume agree mod 65537: 4497
+B 66 C 90 R 7 signature 6 1 degree 147420 volume 2135/98304
+two roots and rational volume agree mod 65537: 42268
+B 66 C 66 R 8 signature 7 1 degree 2189493180 volume 181475/2304
+two roots and rational volume agree mod 65537: 44595
+B 9 C 66 R 9 signature 8 1 degree 4378986360 volume 2956975/131072
+two roots and rational volume agree mod 65537: 61632
+B 9 C 9 R 10 signature 9 1 degree 8757972720 volume 2956975/393216
+two roots and rational volume agree mod 65537: 20544
+
+python -B gamma.py
+Copies 1 coefficients by increasing elliptic power [6, 1]
+Copies 2 coefficients by increasing elliptic power [302, 116, 1]
+Copies 3 coefficients by increasing elliptic power [45142, 29511, 786, 1]
+Copies 4 coefficients by increasing elliptic power [13612172, 13281824, 715592, 3424, 1]
+degree six obstruction at 819: -12635439320439
+
+python -B roots.py
+5 [(2, 240)]
+26 [(1, 252), (2, 114)]
+28 [(4, 120)]
+170 [(2, 24), (4, 108)]
+9 [(12, 40)]
+66 [(4, 3), (12, 39)]
+Classes 5 170 reflections 13 genus 556
+Classes 5 28 reflections 11 genus 448
+Classes 9 66 reflections 9 genus 473
+Classes 9 9 reflections 10 genus 531

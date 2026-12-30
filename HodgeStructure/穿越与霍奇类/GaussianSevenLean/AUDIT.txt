@@ -1,0 +1,74 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+GaussianSeven.Signature 6cf46cec858f2b16fc85f99c9f9810fbb7cae90567d7e8d5ef91c4f90239df05
+GaussianSeven.Correction d72401524bd8f49141b50b8931bc98d2fedc72e70c26ebe2e900e28fb52fcbf4
+GaussianSeven.Mobius ebfc34cc35f737eb03aa9445fe2227e3d954fd35efdd9dc26722a8b09c6aca47
+GaussianSeven.Widths 0599e0b098c95653ab41e05873b460b1bb130d74cb05205518d7f49d3e71b757
+GaussianSeven.Blocks 73df5ad477a4f1fc674e03a5b78d67939dee82c9be5e4a4126b11393a95c5b1f
+GaussianSeven.Audit 9db003eb84072e2fc35c8bbc79ebdc27a87f07a632d980c2e98fdb46dcb69569
+'GaussianSeven.Spectrum' does not depend on any axioms
+'GaussianSeven.move' does not depend on any axioms
+'GaussianSeven.age4' does not depend on any axioms
+'GaussianSeven.dual4' does not depend on any axioms
+'GaussianSeven.weight32' does not depend on any axioms
+'GaussianSeven.realR' does not depend on any axioms
+'GaussianSeven.involB' does not depend on any axioms
+'GaussianSeven.quartC' does not depend on any axioms
+'GaussianSeven.ages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.direct_weights' does not depend on any axioms
+'GaussianSeven.total' does not depend on any axioms
+'GaussianSeven.age_table' does not depend on any axioms
+'GaussianSeven.signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.mobius_one' does not depend on any axioms
+'GaussianSeven.mobius_two' does not depend on any axioms
+'GaussianSeven.mobius_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.projected' does not depend on any axioms
+'GaussianSeven.projection' does not depend on any axioms
+'GaussianSeven.projected_degree' does not depend on any axioms
+'GaussianSeven.residue' does not depend on any axioms
+'GaussianSeven.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.level_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.Fixed' does not depend on any axioms
+'GaussianSeven.lines' does not depend on any axioms
+'GaussianSeven.planes' depends on axioms: [propext, Classical.choice]
+'GaussianSeven.keep' depends on axioms: [propext, Classical.choice]
+'GaussianSeven.stat' does not depend on any axioms
+'GaussianSeven.full' does not depend on any axioms
+'GaussianSeven.one_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.width' does not depend on any axioms
+'GaussianSeven.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.level_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.support_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.signed_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.center_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.block_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.cubic' does not depend on any axioms
+'GaussianSeven.seventh' does not depend on any axioms
+'GaussianSeven.comparison' does not depend on any axioms
+'GaussianSeven.degree_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianSeven.second_ungraded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 47 declarations
+Clean build PASS (local files)
+Inspector 85da3125bf470d85831fb3c940aba8d0cc59ca1530d6768c6ba064fc8d92b948
+GaussianSeven.capacity -> GaussianSeven.signature
+GaussianSeven.signature -> GaussianSeven.age_table
+GaussianSeven.exact_value -> GaussianSeven.projection
+GaussianSeven.exact_value -> GaussianSeven.residue
+GaussianSeven.positive -> GaussianSeven.cancellation
+GaussianSeven.cancellation -> GaussianSeven.weighted
+GaussianSeven.weighted -> GaussianSeven.one_atom
+GaussianSeven.support_cost -> GaussianSeven.level_bound
+GaussianSeven.level_bound -> GaussianSeven.extremes
+GaussianSeven.total_eq -> GaussianSeven.block_eq
+GaussianSeven.degree_obstruction -> GaussianSeven.comparison
+Proof term paths PASS: 11
+Local module replay PASS 6
+leanchecker --fresh GaussianSeven.Audit
+replaying GaussianSeven.Audit with --fresh
+Kernel replay PASS
