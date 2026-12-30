@@ -1,0 +1,164 @@
+import KSFullRatProper
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSGram.qPieces ``KSGram.qCore
+  proofChain env ``KSGram.qPieces ``KSGram.qResidual
+  proofChain env ``KSGram.qPieces ``KSGram.qD
+  proofChain env ``KSGram.qPieces ``KSGram.qAtom
+  proofChain env ``KSGram.qPieces ``KSGram.QLine.conj
+  proofChain env ``KSGram.qPieces ``KSGram.QLine.mul
+  proofChain env ``KSGram.qPieces ``KSGram.QRay.conjugateSum
+  proofChain env ``KSGram.qShifted ``KSGram.qPieces
+  proofChain env ``KSGram.qShifted ``KSGram.qBridge
+  proofChain env ``KSGram.qShifted ``KSGram.QLine.real
+  proofChain env ``KSGram.qShifted ``KSGram.QLine.imag
+  proofChain env ``KSGram.rescale ``KSGram.QLine.actual
+  proofChain env ``KSGram.rescale ``KSTorus.integralClear
+  proofChain env ``KSGram.rescale ``KSGram.qScale
+  proofChain env ``KSGram.Ortho.overIntegral ``KSGram.byRescaling
+  proofChain env ``KSGram.Ortho.overIntegral ``KSGram.qPieces
+  proofChain env ``KSGram.Ortho.overIntegral ``KSGram.Ortho.unrestricted
+  proofChain env ``KSGram.Ortho.overIntegral ``KSGram.Ortho.decomposition
+  proofChain env ``KSGram.Triple.fixedIntegral ``KSGram.byRescaling
+  proofChain env ``KSGram.Triple.fixedIntegral ``KSGram.qShifted
+  proofChain env ``KSGram.Triple.fixedIntegral ``KSGram.Triple.commonShifted
+  proofChain env ``KSGram.Triple.fixedIntegral ``KSGram.Triple.shiftCost
+  proofChain env ``KSGram.transitionAnalytic ``KSGram.transportAnalytic
+  proofChain env ``KSGram.transitionAnalytic ``KSGram.factorAnalytic
+  proofChain env ``KSGram.transitionAnalytic ``KSGram.exponentAnalytic
+  proofChain env ``KSGram.transitionAnalytic ``KSGram.helixAnalytic
+  proofChain env ``KSGram.transitionAnalytic ``KSGram.analyticOverlap
+  proofChain env ``KSGram.transitionAnalytic ``KSGram.shiftLocal
+  proofChain env ``KSGram.transitionAnalytic ``KSGram.chartAnalytic
+  proofChain env ``KSGram.transitionAnalytic ``KSGram.localTransition
+  proofChain env ``KSGram.transitionAnalytic ``KSTorus.Mark.transition
+  proofChain env ``KSGram.transitive ``KSGram.factorLaw
+  proofChain env ``KSGram.transitive ``KSGram.exponentDelta
+  proofChain env ``KSGram.transitive ``KSGram.helixSwap
+  proofChain env ``KSGram.transitive ``KSGram.selfAdjoint
+  proofChain env ``KSGram.transitive ``KSGram.cupPair
+  proofChain env ``KSGram.transitive ``KSGram.upperDiff
+  proofChain env ``KSGram.transitive ``KSGram.shiftPlus
+  proofChain env ``KSGram.transitive ``KSGram.shiftChart
+  proofChain env ``KSGram.transitive ``KSGram.deckInjective
+  proofChain env ``KSGram.noPeriodChange ``KSGram.continuousLog
+  proofChain env ``KSGram.noPeriodChange ``KSGram.uniqueDifference
+  proofChain env ``KSGram.noPeriodChange ``KSGram.alternatingDelta
+  proofChain env ``KSGram.noPeriodChange ``KSGram.cupOnUnit
+  proofChain env ``KSGram.noPeriodChange ``KSGram.exponentAnalytic
+  proofChain env ``KSGram.noPeriodChange ``KSGram.omegaNZ
+  proofChain env ``KSGram.lineNontrivial ``KSGram.noPeriodChange
+  proofChain env ``KSGram.lineNontrivial ``KSGram.contLifted
+  proofChain env ``KSGram.lineNontrivial ``KSGram.liftedAct
+  proofChain env ``KSGram.lineNontrivial ``KSGram.localLifted
+  proofChain env ``KSGram.lineNontrivial ``KSGram.localCont
+  proofChain env ``KSGram.lineNontrivial ``KSGram.offsetShift
+  proofChain env ``KSGram.lineNontrivial ``KSGram.offsetLocal
+  proofChain env ``KSGram.lineNontrivial ``KSGram.factorLaw
+  proofChain env ``KSGram.descent ``KSGram.vector
+  proofChain env ``KSGram.descent ``KSGram.rankOneFiber
+  proofChain env ``KSGram.descent ``KSGram.transitionFormula
+  proofChain env ``KSGram.descent ``KSGram.tripleOverlap
+  proofChain env ``KSGram.descent ``KSGram.lineNontrivial
+  proofChain env ``KSGram.descent ``KSGram.recovers
+  proofChain env ``KSGram.descent ``KSGram.atPoint.type
+  proofChain env ``KSGram.descent ``KSGram.tensorIntegral
+  proofChain env ``KSGram.recovers ``KSGram.periodEntry
+  proofChain env ``KSGram.recovers ``KSGram.alternatingDelta
+  proofChain env ``KSGram.recovers ``KSGram.exponentDelta
+  proofChain env ``KSGram.recovers ``KSGram.helixSwap
+  proofChain env ``KSGram.recovers ``KSGram.selfAdjoint
+  proofChain env ``KSGram.recovers ``KSGram.cupOnUnit
+  proofChain env ``KSGram.specialDOne ``KSGram.Triple.lines
+  proofChain env ``KSGram.specialDOne ``KSGram.bySquares.toLines
+  proofChain env ``KSGram.specialDOne ``KSGram.Triple.fixedIntegral
+  proofChain env ``KSGram.specialDOne ``KSTorus.allPeriods
+  proofChain env ``KSGram.specialCenter ``KSGram.Ortho.lines
+  proofChain env ``KSGram.specialCenter ``KSGram.qLine
+  proofChain env ``KSGram.specialCenter ``KSGram.qBasis
+  proofChain env ``KSGram.specialCenter ``KSGram.chosen
+  proofChain env ``KSGram.specialCenter ``KSGram.Ortho.overIntegral
+  proofChain env ``KSGram.connected ``KSGram.descent
+  proofChain env ``KSGram.connected ``KSGram.hNormPositive
+  proofChain env ``KSGram.connected ``KSGram.normRespects
+  proofChain env ``KSGram.connected ``KSGram.normIncrement
+  proofChain env ``KSGram.connected ``KSGram.chernMetric
+  proofChain env ``KSGram.connected ``KSGram.hermSide
+  proofChain env ``KSGram.connected ``KSGram.typeConnection
+  proofChain env ``KSGram.connected ``KSGram.connectionDeck
+  proofChain env ``KSGram.connected ``KSGram.descentDerivative
+  proofChain env ``KSGram.connected ``KSGram.logDerivative
+  proofChain env ``KSGram.connected ``KSGram.matchPeriod
+  proofChain env ``KSGram.connected ``KSGram.normalize
+  proofChain env ``KSGram.connected ``KSGram.curvatureEntry
+  proofChain env ``KSGram.connected ``KSGram.curvature
+  proofChain env ``KSGram.connected ``KSGram.recovers
+  proofChain env ``KSGram.realizedIff ``KSGram.bundleProductIff
+  proofChain env ``KSGram.realizedIff ``KSGram.tangentToTensor
+  proofChain env ``KSGram.realizedIff ``KSGram.tensorToTangent
+  proofChain env ``KSGram.realizedIff ``KSGram.wedgeValue
+  proofChain env ``KSGram.realizedIff ``KSGram.curvatureOnTorus
+  proofChain env ``KSGram.realizedIff ``KSGram.fromAnyChart
+  proofChain env ``KSGram.realizedIff ``KSGram.curvature
+  proofChain env ``KSGram.realizedIff ``KSGram.connected
+  proofChain env ``KSGram.realizedIff ``KSGram.lineNontrivial
+  proofChain env ``KSGram.realizedIff ``KSGram.vector
+  proofChain env ``KSGram.positiveSlices ``KSTorus.independent
+  proofChain env ``KSGram.positiveSlices ``KSGram.Ortho.overIntegral
+  proofChain env ``KSGram.positiveSlices ``KSGram.over.atPoint
+  proofChain env ``KSGram.positiveSlices ``KSGram.realizedIff
+  proofChain env ``KSGram.positiveSlices ``KSGram.tensorToTangent
+  proofChain env ``KSGram.positiveSlices ``KSGram.qPieces
+  proofChain env ``KSGram.positiveSlices ``KSGram.Ortho.decomposition
+  proofChain env ``KSGram.positiveSlices ``KSGram.shiftChart
+  proofChain env ``KSGram.positiveSlices ``KSGram.curvature
+  proofChain env ``KSGram.signedSlices ``KSTorus.independent
+  proofChain env ``KSGram.signedSlices ``KSGram.Triple.fixedIntegral
+  proofChain env ``KSGram.signedSlices ``KSGram.fixed.atPoint
+  proofChain env ``KSGram.signedSlices ``KSGram.realizedIff
+  proofChain env ``KSGram.signedSlices ``KSGram.tensorToTangent
+  proofChain env ``KSGram.signedSlices ``KSGram.qShifted
+  proofChain env ``KSGram.signedSlices ``KSGram.Triple.shiftCost
+  proofChain env ``KSGram.signedSlices ``KSGram.curvature
+  proofChain env ``KSGram.fullAnchor ``KSGram.Ortho.sharedLines
+  proofChain env ``KSGram.fullAnchor ``KSGram.Ortho.sharedIntegral
+  proofChain env ``KSGram.fullAnchor ``KSGram.qLine
+  proofChain env ``KSGram.fullAnchor ``KSGram.qBasis
+  proofChain env ``KSGram.fullAnchor ``KSGram.chosen
+  proofChain env ``KSGram.fullAnchor ``KSGram.connected
+  proofChain env ``KSGram.fullAnchor ``KSGram.tensorToTangent
+  proofChain env ``KSGram.fullAnchor ``KSGram.sharedPrimitive
+  proofChain env ``KSGram.fullAnchor ``KSGram.lineNontrivial
+  proofChain env ``KSGram.fullAnchor ``KSGram.curvature
+  proofChain env ``KSGram.fullAnchor ``KSGram.covariance
+  proofChain env ``KSGram.fullAnchor ``KSFull.axisFrame
+  proofChain env ``KSGram.fullAnchor ``KSFull.axisForm
+  proofChain env ``KSGram.fullAnchor ``KSFull.chargeExact
+  proofChain env ``KSGram.fullAnchor ``KSFull.flux
+  proofChain env ``KSGram.fullAnchor ``KSFull.closedForm

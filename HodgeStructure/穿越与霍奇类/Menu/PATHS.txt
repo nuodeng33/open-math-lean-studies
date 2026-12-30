@@ -1,0 +1,70 @@
+import MenuCurve
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["TestCost.", "SharedLift.", "TiltChoice.", "StructureCompetition."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``TestCost.all_budgets ``TestCost.tradeoff
+  proofChain env ``TestCost.all_budgets ``TestCost.exact_eight
+  proofChain env ``TestCost.all_budgets ``TestCost.min_size
+  proofChain env ``TestCost.all_budgets ``TestCost.atom_bound
+  proofChain env ``TestCost.all_budgets ``TestCost.face_bound
+  proofChain env ``TestCost.all_budgets ``TestCost.all_tests
+  proofChain env ``TestCost.all_budgets ``TestCost.ceiling
+  proofChain env ``TestCost.all_budgets ``TestCost.edge
+  proofChain env ``TestCost.all_budgets ``TestCost.lower8
+  proofChain env ``TestCost.all_budgets ``TestCost.unimodular
+  proofChain env ``TestCost.all_budgets ``TestCost.eight_choices
+  proofChain env ``TestCost.all_budgets ``TestCost.obstruction
+  proofChain env ``TestCost.all_budgets ``TestCost.certificate8
+  proofChain env ``TestCost.tradeoff ``TestCost.face_bound
+  proofChain env ``TestCost.tradeoff ``TestCost.ceiling
+  proofChain env ``TestCost.tradeoff ``TestCost.edge
+  proofChain env ``TestCost.edge ``TestCost.sub_sum
+  proofChain env ``TestCost.edge ``TestCost.live_col
+  proofChain env ``TestCost.sub_sum ``TestCost.full_sum
+  proofChain env ``TestCost.face_bound ``TestCost.atom_bound
+  proofChain env ``TestCost.atom_bound ``TestCost.obstruction
+  proofChain env ``TestCost.ceiling ``TestCost.all_tests
+  proofChain env ``TestCost.ceiling ``TestCost.unit_dual
+  proofChain env ``TestCost.ceiling ``TestCost.real_norm8
+  proofChain env ``TestCost.all_tests ``TestCost.dual_swap
+  proofChain env ``TestCost.all_tests ``TestCost.lower8
+  proofChain env ``TestCost.all_tests ``TestCost.real_norm8
+  proofChain env ``TestCost.all_tests ``TestCost.full_sum
+  proofChain env ``TestCost.unit_dual ``TestCost.returns
+  proofChain env ``TestCost.returns ``TestCost.unimodular
+  proofChain env ``TestCost.real_norm8 ``TestCost.move_vec
+  proofChain env ``TestCost.full_sum ``TestCost.certificate8
+  proofChain env ``TestCost.full_sum ``TestCost.transfer2
+  proofChain env ``TestCost.transfer2 ``TestCost.half_col
+  proofChain env ``TestCost.half_col ``TestCost.half_z
+  proofChain env ``TestCost.live_col ``TestCost.half_col
+  proofChain env ``TestCost.live_col ``TestCost.nonzero_col
+  proofChain env ``TestCost.exact_eight ``TestCost.min_size
+  proofChain env ``TestCost.exact_eight ``TestCost.table8
+  proofChain env ``TestCost.exact_eight ``TestCost.nonzero_col
+  proofChain env ``TestCost.min_size ``TestCost.unimodular

@@ -1,0 +1,152 @@
+import KSFullCSEnd
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(info.isTheorem || name == ``KSChern.ChartFamily.actual) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSChern.bianchi ``KSChern.ddField
+  proofChain env ``KSChern.bianchi ``KSChern.ddCommute
+  proofChain env ``KSChern.bianchi ``KSChern.ddMul
+  proofChain env ``KSChern.derivation ``KSChern.dTriangle
+  proofChain env ``KSChern.derivation ``KSChern.bianchiPair
+  proofChain env ``KSChern.derivation ``KSChern.bianchi
+  proofChain env ``KSChern.derivation ``KSChern.ddPairCov
+  proofChain env ``KSChern.derivation ``KSChern.invariant
+  proofChain env ``KSChern.derivation ``KSChern.ddPair
+  proofChain env ``KSChern.derivation ``KSChern.ddLinear
+  proofChain env ``KSChern.simpsonEdges ``KSChern.derivation
+  proofChain env ``KSChern.simpsonEdges ``KSChern.crossIdentity
+  proofChain env ``KSChern.simpsonEdges ``KSChern.along
+  proofChain env ``KSChern.simpsonEdges ``KSChern.simpson
+  proofChain env ``KSChern.simpsonEdges ``KSChern.ddScale
+  proofChain env ``KSChern.simpsonEdges ``KSChern.pairSwap
+  proofChain env ``KSChern.exactChange ``KSChern.simpsonEdges
+  proofChain env ``KSChern.exactChange ``KSChern.derivative
+  proofChain env ``KSChern.exactChange ``KSChern.smooth.triForm
+  proofChain env ``KSChern.exactChange ``KSChern.byValues
+  proofChain env ``KSChern.exactChange ``KSChern.recordInj
+  proofChain env ``KSChern.comparisonField ``KSChern.ddCommute
+  proofChain env ``KSChern.comparisonField ``KSChern.differentiated
+  proofChain env ``KSChern.comparisonField ``KSChern.ddMul
+  proofChain env ``KSChern.Descends.covariance ``KSChern.comparisonField
+  proofChain env ``KSChern.Descends.covariance ``KSChern.shiftedField
+  proofChain env ``KSChern.Descends.covariance ``KSChern.shiftedSmooth
+  proofChain env ``KSChern.Descends.covariance ``KSChern.ddTranslate
+  proofChain env ``KSChern.fullRead ``KSClifford.read₄_sum
+  proofChain env ``KSChern.fullRead ``KSClifford.read₄_square
+  proofChain env ``KSChern.fullRead ``KSChern.pairComponents
+  proofChain env ``KSChern.fullRead ``KSChern.fieldSkew
+  proofChain env ``KSChern.fullRead ``KSChern.ddSkew
+  proofChain env ``KSChern.fullRead ``KSChern.componentRead
+  proofChain env ``KSChern.fullRead ``KSChern.coordinates
+  proofChain env ``KSChern.periodicPrimitive ``KSChern.periodicThree
+  proofChain env ``KSChern.periodicPrimitive ``KSChern.Descends.mid
+  proofChain env ``KSChern.periodicPrimitive ``KSChern.midpointDeck
+  proofChain env ``KSChern.periodicPrimitive ``KSChern.differenceDeck
+  proofChain env ``KSChern.periodicPrimitive ``KSChern.Descends.covariance
+  proofChain env ``KSChern.periodicPrimitive ``KSChern.conjugatePair
+  proofChain env ``KSChern.transgression ``KSChern.exactChange
+  proofChain env ``KSChern.transgression ``KSChern.smoothPrimitive
+  proofChain env ``KSChern.transgression ``KSChern.periodicPrimitive
+  proofChain env ``KSChern.transgression ``KSChern.Descends.projection
+  proofChain env ``KSChern.transgression ``KSChern.Descends.periodicFour
+  proofChain env ``KSChern.transgression ``KSChern.Descends.invariance
+  proofChain env ``KSChern.transgression ``KSChern.fullRead
+  proofChain env ``KSChern.transgression ``KSChern.bianchi
+  proofChain env ``KSChern.transgression ``KSChern.ddCommute
+  proofChain env ``KSChern.energyTransfer ``KSChern.recordedChange
+  proofChain env ``KSChern.energyTransfer ``KSChern.transfer
+  proofChain env ``KSChern.energyTransfer ``KSChern.transgression
+  proofChain env ``KSChern.energyTransfer ``KSTorus.changeConnection
+  proofChain env ``KSChern.energyTransfer ``KSTorus.coefficients
+  proofChain env ``KSChern.energyTransfer ``KSFull.calibration
+  proofChain env ``KSChern.energyTransfer ``KSFull.chargeExact
+  proofChain env ``KSChern.antiCommutator ``KSChern.realCommutator
+  proofChain env ``KSChern.antiCommutator ``KSChern.twiceI
+  proofChain env ``KSChern.antiCommutator ``KSChern.nablaWeight
+  proofChain env ``KSChern.antiCommutator ``KSChern.derivWeight
+  proofChain env ``KSChern.antiCommutator ``KSChern.derivMul
+  proofChain env ``KSChern.antiCommutator ``KSChern.ddCommute
+  proofChain env ``KSChern.actualSymbol ``KSChern.readBar
+  proofChain env ``KSChern.actualSymbol ``KSChern.barSquare
+  proofChain env ``KSChern.actualSymbol ``KSChern.antiCommutator
+  proofChain env ``KSChern.actualSymbol ``KSChern.readParts
+  proofChain env ``KSChern.actualSymbol ``KSChern.fieldSkew
+  proofChain env ``KSChern.actualSymbol ``KSChern.firstRead
+  proofChain env ``KSChern.actualSymbol ``KSChern.secondRead
+  proofChain env ``KSChern.actualSymbol ``KSChern.readLeft
+  proofChain env ``KSChern.actualSymbol ``KSChern.readRight
+  proofChain env ``KSChern.actualSymbol ``KSChern.readTurn
+  proofChain env ``KSChern.actualSymbol ``KSChern.componentRead
+  proofChain env ``KSChern.actualSymbol ``KSChern.coordinates
+  proofChain env ``KSChern.barZero ``KSChern.detectsBar
+  proofChain env ``KSChern.barZero ``KSChern.symbolAt
+  proofChain env ``KSChern.barZero ``KSChern.reconstruct
+  proofChain env ``KSChern.barZero ``KSChern.componentsSeparate
+  proofChain env ``KSChern.barZero ``KSChern.mixedDeck
+  proofChain env ``KSChern.barZero ``KSChern.Descends.covariance
+  proofChain env ``KSChern.vanishing ``KSChern.barZero
+  proofChain env ``KSChern.vanishing ``KSChern.actualSymbol
+  proofChain env ``KSChern.vanishing ``KSFull.antiPartZero
+  proofChain env ``KSChern.barConjugate ``KSChern.operatorCovariance
+  proofChain env ``KSChern.barConjugate ``KSChern.intertwine
+  proofChain env ``KSChern.barConjugate ``KSChern.leibniz
+  proofChain env ``KSChern.barConjugate ``KSChern.unitGauge
+  proofChain env ``KSChern.normHomologous ``KSChern.transgression
+  proofChain env ``KSChern.normHomologous ``KSChern.normRead
+  proofChain env ``KSChern.normHomologous ``KSChern.normQ
+  proofChain env ``KSChern.ChartFamily.connectionTerms ``KSChern.normHomologous
+  proofChain env ``KSChern.ChartFamily.connectionTerms ``KSChern.transgression
+  proofChain env ``KSChern.ChartFamily.connectionTerms ``KSChern.normalizedZero
+  proofChain env ``KSChern.ChartFamily.connectionTerms ``KSChern.barZero
+  proofChain env ``KSChern.ChartFamily.connectionTerms ``KSChern.normalizedSymbol
+  proofChain env ``KSChern.ChartFamily.connectionTerms ``KSChern.actualSymbol
+  proofChain env ``KSChern.ChartFamily.connectionTerms ``KSChern.barConjugate
+  proofChain env ``KSChern.ChartFamily.connectionTerms ``KSChern.antiCommutator
+  proofChain env ``KSChern.ChartFamily.connectionTerms ``KSChern.comparisonField
+  proofChain env ``KSChern.ChartFamily.connectionTerms ``KSChern.exactChange
+  proofChain env ``KSChern.ChartFamily.connectionTerms ``KSChern.bianchi
+  proofChain env ``KSChern.ChartFamily.connectionTerms ``KSChern.along
+  proofChain env ``KSChern.ChartFamily.connectionTerms ``KSChern.periodicThree
+  proofChain env ``KSChern.ChartFamily.full ``KSTorus.ConnectionFamily.transferAll
+  proofChain env ``KSChern.ChartFamily.full ``KSTorus.ConnectionFamily.initialToAll
+  proofChain env ``KSChern.ChartFamily.full ``KSTorus.ConnectionFamily.fromMarked
+  proofChain env ``KSChern.ChartFamily.full ``KSTorus.moveBack
+  proofChain env ``KSChern.ChartFamily.full ``KSFull.Gauge.marked
+  proofChain env ``KSChern.ChartFamily.full ``KSFull.Gauge.openPeriod
+  proofChain env ``KSChern.ChartFamily.full ``KSFull.Gauge.smallChanges
+  proofChain env ``KSChern.ChartFamily.full ``KSElliptic.jointOpen
+  proofChain env ``KSChern.ChartFamily.full ``KSTorus.realize
+  proofChain env ``KSChern.ChartFamily.full ``KSChern.ChartFamily.actual
+  proofChain env ``KSChern.ChartFamily.full ``KSChern.normHomologous
+  proofChain env ``KSChern.ChartFamily.full ``KSChern.transgression
+  proofChain env ``KSChern.ChartFamily.full ``KSChern.exactChange
+  proofChain env ``KSChern.ChartFamily.full ``KSChern.bianchi
+  proofChain env ``KSChern.ChartFamily.full ``KSChern.normalizedSymbol
+  proofChain env ``KSChern.ChartFamily.full ``KSChern.antiCommutator
+  proofChain env ``KSChern.ChartFamily.full ``KSChern.barZero
+  proofChain env ``KSChern.ChartFamily.full ``KSChern.barConjugate
+  proofChain env ``KSChern.ChartFamily.full ``KSChern.normContinuous

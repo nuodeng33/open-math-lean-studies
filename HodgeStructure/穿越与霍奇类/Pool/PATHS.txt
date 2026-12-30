@@ -1,0 +1,120 @@
+import PoolGap
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["TestCost.", "SharedLift.", "TiltChoice.", "StructureCompetition."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``TestCost.universal ``TestCost.exact_pool
+  proofChain env ``TestCost.universal ``TestCost.matrix_mix
+  proofChain env ``TestCost.universal ``TestCost.joint_value
+  proofChain env ``TestCost.universal ``TestCost.joint_price
+  proofChain env ``TestCost.universal ``SharedLift.descendWeights
+  proofChain env ``TestCost.universal ``SharedLift.finiteRetraction
+  proofChain env ``TestCost.universal ``TestCost.same_support
+  proofChain env ``TestCost.universal ``TestCost.strict_point
+  proofChain env ``TestCost.universal ``TestCost.lift_section
+  proofChain env ``TestCost.universal ``TestCost.single_hull
+  proofChain env ``TestCost.universal ``TestCost.finite_menu
+  proofChain env ``TestCost.universal ``TestCost.positive_test
+  proofChain env ``TestCost.exact_pool ``SharedLift.descendWeights
+  proofChain env ``TestCost.exact_pool ``TestCost.same_support
+  proofChain env ``TestCost.same_support ``TestCost.split_coordinates
+  proofChain env ``TestCost.same_support ``TestCost.lift_section
+  proofChain env ``TestCost.same_support ``TestCost.project_atoms
+  proofChain env ``TestCost.same_support ``TestCost.integral_hull
+  proofChain env ``TestCost.project_atoms ``TestCost.respects
+  proofChain env ``TestCost.project_atoms ``TestCost.transported
+  proofChain env ``TestCost.project_atoms ``TestCost.move_vec
+  proofChain env ``TestCost.project_atoms ``TestCost.converted
+  proofChain env ``TestCost.integral_hull ``TestCost.single_hull
+  proofChain env ``TestCost.integral_hull ``TestCost.full_hull
+  proofChain env ``TestCost.full_hull ``TestCost.onto_atoms
+  proofChain env ``TestCost.full_hull ``TestCost.halve
+  proofChain env ``TestCost.full_hull ``TestCost.all_prices
+  proofChain env ``TestCost.full_hull ``TestCost.finite_menu
+  proofChain env ``TestCost.full_hull ``TestCost.included
+  proofChain env ``TestCost.onto_atoms ``TestCost.halve
+  proofChain env ``TestCost.all_prices ``TestCost.better
+  proofChain env ``TestCost.all_prices ``TestCost.included
+  proofChain env ``TestCost.better ``TestCost.gain
+  proofChain env ``TestCost.better ``TestCost.represents
+  proofChain env ``TestCost.better ``TestCost.positive_test
+  proofChain env ``TestCost.better ``TestCost.on_single
+  proofChain env ``TestCost.better ``TestCost.root_matrix
+  proofChain env ``TestCost.gain ``TestCost.root_matrix
+  proofChain env ``TestCost.gain ``TestCost.orthogonalize
+  proofChain env ``TestCost.gain ``TestCost.value_pos
+  proofChain env ``TestCost.gain ``TestCost.exact_cost
+  proofChain env ``TestCost.gain ``TestCost.strict_point
+  proofChain env ``TestCost.strict_point ``TestCost.flip
+  proofChain env ``TestCost.strict_point ``TestCost.more_volume
+  proofChain env ``TestCost.strict_point ``TestCost.convex_region
+  proofChain env ``TestCost.convex_region ``TestCost.mix_sq
+  proofChain env ``TestCost.more_volume ``TestCost.box_in
+  proofChain env ``TestCost.more_volume ``TestCost.still_open
+  proofChain env ``TestCost.more_volume ``TestCost.isOpen_region
+  proofChain env ``TestCost.positive_test ``TestCost.symmetric_test
+  proofChain env ``TestCost.positive_test ``TestCost.bounded_price
+  proofChain env ``TestCost.positive_test ``TestCost.real_price
+  proofChain env ``TestCost.positive_test ``TestCost.on_single
+  proofChain env ``TestCost.real_price ``TestCost.common_denom
+  proofChain env ``TestCost.real_price ``TestCost.scaled_cost
+  proofChain env ``TestCost.bounded_price ``TestCost.scaled_cost
+  proofChain env ``TestCost.on_single ``TestCost.represents
+  proofChain env ``TestCost.joint_value ``TestCost.matrix_mix
+  proofChain env ``TestCost.joint_price ``TestCost.matrix_mix
+  proofChain env ``TestCost.joint_gap ``TestCost.sharp_ratio
+  proofChain env ``TestCost.joint_gap ``TestCost.upper_pair
+  proofChain env ``TestCost.joint_gap ``TestCost.nonzero_col
+  proofChain env ``TestCost.joint_gap ``TestCost.certificate8
+  proofChain env ``TestCost.joint_gap ``TestCost.obstruction
+  proofChain env ``TestCost.joint_gap ``TestCost.eight_choices
+  proofChain env ``TestCost.joint_gap ``TestCost.unimodular
+  proofChain env ``TestCost.joint_gap ``TestCost.is_even
+  proofChain env ``TestCost.sharp_ratio ``TestCost.upper_pair
+  proofChain env ``TestCost.sharp_ratio ``TestCost.obstruction
+  proofChain env ``TestCost.upper_pair ``TestCost.positive8
+  proofChain env ``TestCost.upper_pair ``TestCost.one_step8
+  proofChain env ``TestCost.one_step8 ``TestCost.g_axis
+  proofChain env ``TestCost.one_step8 ``TestCost.g_symmetric
+  proofChain env ``TestCost.one_step8 ``TestCost.at_axis8
+  proofChain env ``TestCost.one_step8 ``TiltChoice.polarize
+  proofChain env ``TestCost.positive8 ``TestCost.certificate8
+  proofChain env ``TestCost.certificate8 ``TestCost.joint_value
+  proofChain env ``TestCost.certificate8 ``TestCost.table8
+  proofChain env ``TestCost.table8 ``TestCost.eight_choices
+  proofChain env ``TestCost.obstruction ``TestCost.lower8
+  proofChain env ``TestCost.obstruction ``TestCost.move_vec
+  proofChain env ``TestCost.obstruction ``TestCost.unimodular
+  proofChain env ``TestCost.lower8 ``TestCost.even_norm
+  proofChain env ``TestCost.lower8 ``TestCost.formula8
+  proofChain env ``TestCost.lower8 ``TestCost.unimodular
+  proofChain env ``TestCost.even_norm ``TestCost.is_even
+  proofChain env ``TestCost.formula8 ``TestCost.eight_choices
+  proofChain env ``TestCost.single_price ``TestCost.positive8
+  proofChain env ``TestCost.single_price ``TestCost.g_symmetric
+  proofChain env ``TestCost.single_price ``TestCost.witness
+  proofChain env ``TestCost.single_price ``TestCost.unimodular

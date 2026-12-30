@@ -1,0 +1,33 @@
+import FuseShortcut
+
+#print axioms ExactEdges.edge_decomposition
+#print axioms ExactEdges.residual
+#print axioms ExactEdges.residual_zero
+#print axioms ExactEdges.scaled
+#print axioms ExactEdges.nonpositive
+#print axioms ExactEdges.exact_edges
+#print axioms ExactEdges.square_split
+#print axioms ExactEdges.neg_test
+#print axioms ExactEdges.all_proportions
+#print axioms ExactEdges.common_loss
+#print axioms ExactEdges.parallelogram
+#print axioms ExactEdges.globalize
+#print axioms ExactEdges.one_square
+#print axioms ExactEdges.has_edge
+#print axioms ExactEdges.at_point
+#print axioms ExactEdges.every_edge
+#print axioms ExactEdges.required_shape
+#print axioms ExactEdges.check_all
+#print axioms ExactEdges.zero_price
+#print axioms ExactEdges.any_pair
+#print axioms ExactEdges.bound_lift
+#print axioms ExactEdges.safe_path
+#print axioms ExactEdges.weighted_gap
+#print axioms ExactEdges.path_equal
+#print axioms ExactEdges.find_crossing
+#print axioms ExactEdges.no_better
+#print axioms ExactEdges.both_signs
+#print axioms ExactEdges.nearby_positive
+#print axioms ExactEdges.persistent
+#print axioms ExactEdges.through
+#print axioms ExactEdges.long_path

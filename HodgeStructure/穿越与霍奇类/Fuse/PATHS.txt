@@ -1,0 +1,83 @@
+import FuseShortcut
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ExactEdges.", "JointSlope."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ExactEdges.required_shape ``ExactEdges.one_square
+  proofChain env ``ExactEdges.required_shape ``ExactEdges.every_edge
+  proofChain env ``ExactEdges.required_shape ``ExactEdges.has_edge
+  proofChain env ``ExactEdges.required_shape ``JointSlope.signs
+  proofChain env ``ExactEdges.required_shape ``JointSlope.exposed
+  proofChain env ``ExactEdges.required_shape ``JointSlope.levels
+  proofChain env ``ExactEdges.required_shape ``ExactEdges.parallelogram
+  proofChain env ``ExactEdges.required_shape ``ExactEdges.edge_decomposition
+  proofChain env ``ExactEdges.every_edge ``ExactEdges.globalize
+  proofChain env ``ExactEdges.every_edge ``ExactEdges.at_point
+  proofChain env ``ExactEdges.globalize ``ExactEdges.parallelogram
+  proofChain env ``ExactEdges.at_point ``ExactEdges.common_loss
+  proofChain env ``ExactEdges.has_edge ``JointSlope.negative
+  proofChain env ``ExactEdges.has_edge ``JointSlope.source
+  proofChain env ``ExactEdges.common_loss ``ExactEdges.exact_edges
+  proofChain env ``ExactEdges.exact_edges ``JointSlope.exposed
+  proofChain env ``ExactEdges.exact_edges ``JointSlope.below
+  proofChain env ``ExactEdges.exact_edges ``JointSlope.signs
+  proofChain env ``ExactEdges.exact_edges ``ExactEdges.residual_zero
+  proofChain env ``ExactEdges.exact_edges ``ExactEdges.nonpositive
+  proofChain env ``ExactEdges.nonpositive ``ExactEdges.scaled
+  proofChain env ``ExactEdges.nonpositive ``ExactEdges.residual
+  proofChain env ``ExactEdges.residual_zero ``ExactEdges.edge_decomposition
+  proofChain env ``ExactEdges.residual ``ExactEdges.edge_decomposition
+  proofChain env ``ExactEdges.any_pair ``ExactEdges.check_all
+  proofChain env ``ExactEdges.any_pair ``ExactEdges.exact_edges
+  proofChain env ``ExactEdges.any_pair ``ExactEdges.zero_price
+  proofChain env ``ExactEdges.any_pair ``ExactEdges.neg_test
+  proofChain env ``ExactEdges.zero_price ``ExactEdges.square_split
+  proofChain env ``ExactEdges.check_all ``ExactEdges.all_proportions
+  proofChain env ``ExactEdges.all_proportions ``ExactEdges.neg_test
+  proofChain env ``ExactEdges.all_proportions ``ExactEdges.square_split
+  proofChain env ``ExactEdges.neg_test ``ExactEdges.square_split
+  proofChain env ``ExactEdges.long_path ``ExactEdges.find_crossing
+  proofChain env ``ExactEdges.long_path ``ExactEdges.through
+  proofChain env ``ExactEdges.long_path ``ExactEdges.one_square
+  proofChain env ``ExactEdges.long_path ``ExactEdges.persistent
+  proofChain env ``ExactEdges.long_path ``ExactEdges.weighted_gap
+  proofChain env ``ExactEdges.long_path ``JointSlope.rigid
+  proofChain env ``ExactEdges.long_path ``JointSlope.productBond
+  proofChain env ``ExactEdges.through ``ExactEdges.globalize
+  proofChain env ``ExactEdges.through ``ExactEdges.path_equal
+  proofChain env ``ExactEdges.through ``ExactEdges.persistent
+  proofChain env ``ExactEdges.persistent ``ExactEdges.nearby_positive
+  proofChain env ``ExactEdges.persistent ``ExactEdges.both_signs
+  proofChain env ``ExactEdges.path_equal ``ExactEdges.weighted_gap
+  proofChain env ``ExactEdges.no_better ``ExactEdges.path_equal
+  proofChain env ``ExactEdges.no_better ``ExactEdges.find_crossing
+  proofChain env ``ExactEdges.weighted_gap ``ExactEdges.bound_lift
+  proofChain env ``ExactEdges.weighted_gap ``ExactEdges.safe_path
+  proofChain env ``ExactEdges.weighted_gap ``JointSlope.rigid
+  proofChain env ``ExactEdges.weighted_gap ``JointSlope.nonpos
+  proofChain env ``ExactEdges.safe_path ``JointSlope.productBond
+  proofChain env ``ExactEdges.safe_path ``JointSlope.polarity

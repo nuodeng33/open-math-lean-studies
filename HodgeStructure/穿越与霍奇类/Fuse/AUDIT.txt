@@ -1,0 +1,117 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+BalanceCut 7804d53b4c7cbb1084b871b7665f2323f6f9e08175d53462504eb9b49381c5ae
+BalancePotential f6294c93904c51dcc5ab755b47df21923130a4edd0ff4da37ae231716d6c8d04
+BalanceDual 9b317e9877dd0c9bf13161d9482e9d33121408a867f68f192be16033980b2fce
+BalanceEdge 645674acc265aecd0c986413f6a4df877d09b1a334874edc174dbec01996b891
+BalancePositive e60e7978773ba12b2731c00dff089b735130c0c9e8328f0479c8e7b516b2e229
+BalanceJoin 7b045075256128937ee9fa1ba792c11b37c422e84a411a05f8fbc83f277d3a11
+BalanceHull a6ee2138e757b1d799fa3556c523f07fee369035c8d70838afc69146f0b8d318
+BalanceStretch 617a60bd220b782aeabfc804b5356e2e0dcaf03954395d1daf53293cf426737f
+BalanceSigns c2b81efeb5bf1b8c5a827a9f255597f47f60db2105e9c15442637e9e6592130c
+FuseEdge c2332da398de32315be41638a4d4a90df848fd5109e0469de129549af593f434
+FuseGlobal 03f7773b353dc8c52f67073df0fbe08c1186f48fef863647294626b82e3c9e9b
+FusePrice 58a2f64ad8c67653b2154e5b9e2e1f95ecaeace2c32beaaddd64c776226bdd46
+FuseCommon 091608ff9f364e0916237f4747e7924e0fcb6b5f09f531d8e12b19dafb40d8fb
+FuseLocal a6310528737ab9d01d5e7b26293419427bb3b4750e17073e7e50dc30995b8678
+FuseWindow c4bcd0418d75a4916331dbe5ada4933e07892d669786ce7becbc87b8ba7bde81
+FuseFamily c3957a5447b44a7213ecb0094ae6efd87c4c81f17fb38e927b2c959d7aa0f60c
+FuseReach 49048573b6583114b84567bdb5b5f3816a64f13db8ce4297a165c9d6ab5f7036
+FusePotential 30cd5fde34bec646f12d00aebfe5b285df08af2a39ec4ba1c7ec78265ba8817a
+FuseAcross ee3382f0a22755592d0d77fb3e9d1ecf8b26a9e9f5947dd80facaad9c5f80020
+FuseAlong db89781014a8b42f10db68ea79c85179d7ea688080e028c9ebe94ec25e6f2e6d
+FuseShortcut dc8e687fbbcc7f465764a9aa3dbe9399461c3334e634ab789a1a05c54b7009cf
+FuseAudit ba5164f71a7886562bcb474951cbe707a45171f28e3d532ee54c9eea5c813676
+'ExactEdges.edge_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.residual_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.nonpositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.exact_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.square_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.neg_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.all_proportions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.common_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.parallelogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.globalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.one_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.has_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.at_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.every_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.required_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.check_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.zero_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.any_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.bound_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.safe_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.weighted_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.path_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.find_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.no_better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.both_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.nearby_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactEdges.long_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 31 declarations
+Clean build PASS (local files)
+Inspector f9406ae4251b0d520b74d6b7fb8bb7046abc12d3fc617ef97bbddc62698db8ae
+ExactEdges.required_shape -> ExactEdges.one_square
+ExactEdges.required_shape -> ExactEdges.every_edge
+ExactEdges.required_shape -> ExactEdges.has_edge
+ExactEdges.required_shape -> JointSlope.signs
+ExactEdges.required_shape -> ExactEdges.every_edge -> ExactEdges.at_point -> ExactEdges.common_loss -> ExactEdges.exact_edges -> JointSlope.exposed
+ExactEdges.required_shape -> ExactEdges.every_edge -> ExactEdges.at_point -> ExactEdges.common_loss -> ExactEdges.exact_edges -> JointSlope.exposed -> JointSlope.rigid -> JointSlope.lower -> JointSlope.levels
+ExactEdges.required_shape -> ExactEdges.every_edge -> ExactEdges.globalize -> ExactEdges.parallelogram
+ExactEdges.required_shape -> ExactEdges.every_edge -> ExactEdges.at_point -> ExactEdges.common_loss -> ExactEdges.exact_edges -> ExactEdges.residual_zero -> ExactEdges.edge_decomposition
+ExactEdges.every_edge -> ExactEdges.globalize
+ExactEdges.every_edge -> ExactEdges.at_point
+ExactEdges.globalize -> ExactEdges.parallelogram
+ExactEdges.at_point -> ExactEdges.common_loss
+ExactEdges.has_edge -> JointSlope.negative
+ExactEdges.has_edge -> JointSlope.source
+ExactEdges.common_loss -> ExactEdges.exact_edges
+ExactEdges.exact_edges -> JointSlope.exposed
+ExactEdges.exact_edges -> JointSlope.below
+ExactEdges.exact_edges -> JointSlope.signs
+ExactEdges.exact_edges -> ExactEdges.residual_zero
+ExactEdges.exact_edges -> ExactEdges.nonpositive
+ExactEdges.nonpositive -> ExactEdges.scaled
+ExactEdges.nonpositive -> ExactEdges.residual
+ExactEdges.residual_zero -> ExactEdges.edge_decomposition
+ExactEdges.residual -> ExactEdges.edge_decomposition
+ExactEdges.any_pair -> ExactEdges.check_all
+ExactEdges.any_pair -> ExactEdges.exact_edges
+ExactEdges.any_pair -> ExactEdges.zero_price
+ExactEdges.any_pair -> ExactEdges.check_all -> ExactEdges.all_proportions -> ExactEdges.neg_test
+ExactEdges.zero_price -> ExactEdges.square_split
+ExactEdges.check_all -> ExactEdges.all_proportions
+ExactEdges.all_proportions -> ExactEdges.neg_test
+ExactEdges.all_proportions -> ExactEdges.square_split
+ExactEdges.neg_test -> ExactEdges.square_split
+ExactEdges.long_path -> ExactEdges.find_crossing
+ExactEdges.long_path -> ExactEdges.through
+ExactEdges.long_path -> ExactEdges.one_square
+ExactEdges.long_path -> ExactEdges.through -> ExactEdges.persistent
+ExactEdges.long_path -> ExactEdges.through -> ExactEdges.path_equal -> ExactEdges.weighted_gap
+ExactEdges.long_path -> ExactEdges.through -> ExactEdges.path_equal -> ExactEdges.weighted_gap -> JointSlope.rigid
+ExactEdges.long_path -> ExactEdges.through -> ExactEdges.path_equal -> ExactEdges.weighted_gap -> ExactEdges.safe_path -> JointSlope.productBond
+ExactEdges.through -> ExactEdges.globalize
+ExactEdges.through -> ExactEdges.path_equal
+ExactEdges.through -> ExactEdges.persistent
+ExactEdges.persistent -> ExactEdges.nearby_positive
+ExactEdges.persistent -> ExactEdges.both_signs
+ExactEdges.path_equal -> ExactEdges.weighted_gap
+ExactEdges.no_better -> ExactEdges.path_equal
+ExactEdges.no_better -> ExactEdges.find_crossing
+ExactEdges.weighted_gap -> ExactEdges.bound_lift
+ExactEdges.weighted_gap -> ExactEdges.safe_path
+ExactEdges.weighted_gap -> JointSlope.rigid
+ExactEdges.weighted_gap -> JointSlope.nonpos
+ExactEdges.safe_path -> JointSlope.productBond
+ExactEdges.safe_path -> JointSlope.polarity
+Proof term paths PASS: 54
+leanchecker --fresh FuseAudit
+replaying FuseAudit with --fresh
+Kernel replay PASS
