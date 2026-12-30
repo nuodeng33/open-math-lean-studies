@@ -36,6 +36,251 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Certificates only on actual columns
+
+With the same parameters $H,a,M,k$ as in the next section, [Pledge.alternative](Lean/LogRank/PledgeAlternative.lean) retains the bound $D\le(3a+1)H^2+3$ or the same limits of $M+2r$ Boolean targets and $(M+2r)r^{-a}$ actual row mass. Again the labels are chosen before the basis and targets afterwards. The hypothesis on an individual recovery in the second case is now **local on the actual inputs**.
+
+* Except on a fraction at most $r^{-2m-8k-8}$ of the columns, each column has a choice of at most $k$ basis positions and one label. On all remaining columns with those same answers, that label agrees with the target. No selection rule, consistency between choices of label indices, or specification on missing binary words is required.
+* Alternatively allow each certificate its **own** error set, and allow a set of columns with no certificate. Each of these sets separately may occupy up to a fraction $r^{-2m-10k-9}$ of the full column domain. [Padding the observations](Lean/LogRank/PledgeCode.lean) and [choosing one certificate per padded pattern](Lean/LogRank/PledgeUnion.lean) give the first guarantee.
+
+[Every word on up to $2k$ positions](Lean/LogRank/PledgeMatching.lean) occurs outside the common exception set. Otherwise even two distinct slopes would agree on the missing word. Link two certificates when they admit cube extensions which differ only at one specified bit. [Connectivity](Lean/LogRank/PledgeBridge.lean) follows by induction on the number of common positions with opposite fixed answers. Realize a word that resolves one conflict, using at most the union of the two position sets. [Label differences across links](Lean/LogRank/PledgeAgrees.lean) are fixed by the slope test, even on different columns with frequent joint values. [One nonzero difference](Lean/LogRank/PledgeLabels.lean) forces a literal, and otherwise connectivity gives a common label. [Affine support separation](Lean/LogRank/PledgeCorrect.lean) and [counting](Lean/LogRank/PledgeEstimate.lean) finish the proof. The audit checks this route independently of the total selection argument.
+
+
+### Short certificates for choosing arbitrary auxiliary labels
+
+Write $H=1+\lfloor\log_2 R\rfloor$ (one at zero) and $a=8H(6m+24k+15)$ for nonnegative integers $m,k$. For any finite Boolean table of ordinary real bit rank at most $R$, [Oracle.alternative](Lean/LogRank/OracleAlternative.lean) gives
+$$ D\le (3a+1)H^2+3 $$
+or one actual subtable of rank $a\le r\le R$ with the following property **in both orientations**.
+
+Choose $M\le r^m$ arbitrary Boolean functions on the columns, called labels. A single basis of actual rows can then be chosen. Let $b(y)$ denote the $r$ answers on column $y$. A rule on the full binary cube selects a label, and the final answer is that label evaluated at $y$. Require that at every cube point **some** set of at most $k$ coordinates fixes the selection. [Adaptive binary query trees](Lean/LogRank/OracleQuery.lean) of depth at most $k$ satisfy this condition. Each target can use its own rule and error positions.
+
+Even allowing a fraction $r^{-2m-8k-8}$ of wrong answers, the total number of distinct Boolean targets in the span of the rows and $1$ that such rules recover is **at most $M+2r$**. The [fraction of actual row indices](Lean/LogRank/OracleVolume.lean) covered is at most $(M+2r)r^{-a}$. Each recovered target is a basis row, its complement, or a member of a [fixed list](Lean/LogRank/OracleList.lean) of at most one target per auxiliary label. If the labels themselves are in the affine row space, those candidates are labels themselves.
+
+**Why the number of possible trees drops out.** Two real affine descriptions of the same target, each valid on a different large set, cannot have different slopes in a well-chosen additional bit. Otherwise that bit belongs to a [sum of two low-dimensional spaces and the constants](Lean/LogRank/LatchConflict.lean). Even with different error positions, [pruning a basis](Lean/LogRank/LatchErrors.lean) suffices to [control each dimension](Lean/LogRank/LatchKernel.lean). [Tail word counts](Lean/LogRank/LatchWords.lean) and [conditioning on the other probes](Lean/LogRank/LatchHead.lean) yield [one basis](Lean/LogRank/LatchBasis.lean) that [prevents these conflicts](Lean/LogRank/LatchExtend.lean).
+
+For every coordinate, compare any two edges of the full cube parallel to that coordinate. The four endpoints need at most $4k$ other probes in total. Outside [rare joint label values](Lean/LogRank/OraclePairs.lean), [the two differences must agree](Lean/LogRank/OracleDifference.lean), even at different columns. [A nonzero difference forces a literal](Lean/LogRank/OracleCube.lean). If all differences vanish, a single fixed label suffices on the remaining columns. The affine support bound [corrects](Lean/LogRank/OracleDecision.lean) the exceptional columns in the literal case.
+
+The choice of the basis can depend on the menu. This does not bound unrestricted protocols by the number of basis queries.
+
+
+### Strict quarter accuracy with arbitrary real observations
+
+[Braid's exact test](Lean/LogRank/BraidRules.lean) concerns scores in the affine row span. A separate estimate, [Glide.alternative](Lean/LogRank/GlideAlternative.lean), allows **any** specified real score spaces and a real approximation error. For ordinary bit rank at most $R$, $H=1+\lfloor\log_2 R\rfloor$ (one at zero) and $k\ge0$, either
+$$ D\le (193+138k)H^2+3 $$
+or one subtable of rank $64+46k\le r\le R$ has the following property in both orientations.
+
+Choose up to $r^k$ spaces $W$ of real functions on the column domain $Y$, each of dimension at most $k+1$ and containing $1$. Each space fixes a [list](Lean/LogRank/GlideList.lean) of at most $r^{20(k+1)}$ Boolean functions. A single basis of actual rows can now be chosen for all spaces. Let $b(y)$ record any $k$ different basis rows in any order. Suppose a Boolean target $g$ in the span of $1$ and all rows satisfies
+$$ |g(y)-v(y)-c(b(y))|\le\delta < 1/4 $$
+except on a fraction strictly below $1/[8(r+1)^2(2r+2)^k]$, with $v\in W$ and $c$ preserving parallelograms on the binary cube. In particular [any real linear combination](Lean/LogRank/GlideGate.lean) of these bits is allowed.
+
+* If the range of $c$ has diameter at most $1/2$, then $g$ belongs to the preassigned list for $W$.
+* Otherwise $g$ is **exactly one selected row or its complement** on all columns.
+
+[Pairs of strict halfspaces](Lean/LogRank/GlideWindows.lean) control the [three open intervals where rounding fails](Lean/LogRank/GlideIntervals.lean) on each counterfactual word. To test a parallelogram, use [six simultaneous words](Lean/LogRank/GlideSix.lean), two setting the rounding rule and four for the test itself. The sum of the four absolute errors is strictly below one. [Rounding](Lean/LogRank/GlidePin.lean) preserves an integer equality and [the cube law](Lean/LogRank/CubeDictator.lean) forces a literal. [Support separation](Lean/LogRank/GlideCorrect.lean) corrects the remaining exceptional columns. No endpoint claim at $1/4$ is needed. This leaves the general communication bound unchanged.
+
+
+### Boolean affine programs on every word
+
+Let $R$ bound the ordinary real bit rank, let $k\ge0$ and put $H=1+\lfloor\log_2 R\rfloor$ (one at zero). [Braid.alternative](Lean/LogRank/BraidAlternative.lean) gives
+$$ D\le (321+230k)H^2+3 $$
+or one actual subtable of rank $64+46k\le r\le R$ with [the following property](Lean/LogRank/BraidRules.lean) in **both** orientations.
+
+Choose up to $r^k$ linear spaces $W$ of real functions on the columns $Y$, each containing $1$, of dimension at most $k+1$ and contained in the span of $1$ and the rows. There is **one basis of actual rows** such that for any $k$ distinct basis positions in any order, with response word $b(y)$, and any one of the spaces, all of the following hold. Put
+$$ \eta = \frac{1}{8(r+1)^2[2(r+1)]^k}. $$
+
+* If $u,v\in W$ and $uv$ is nonzero somewhere, then for every word $b$ at least $\eta |Y|$ columns have $b(y)=b$ and $u(y)v(y)\ne0$.
+* Select an arbitrary $p_b\in W$ for each word. The actual output at $y$ is $p_{b(y)}(y)$. Distinct programs [disagree on at least a fraction](Lean/LogRank/BraidRead.lean) $\eta$ of the indices. If the actual output is outside $\{0,1\}$ on **fewer** than $\eta |Y|$ indices, then $p_b(y)\in\{0,1\}$ for **every** $b,y$, including all pairs never read together.
+* In particular if $p_b(y)=v(y)+c(b)$ with $v\in W$, then under this error bound [one summand is constant](Lean/LogRank/BraidBoolean.lean). For $c(b)=\sum_j a_j b_j$ with any nonzero coefficient the [only possibilities](Lean/LogRank/BraidAxis.lean) are a single coefficient $+1$ with $v=0$, or a single coefficient $-1$ with $v=1$. All other coefficients vanish.
+
+[Selection](Lean/LogRank/BraidSelect.lean) uses degree two. [Quadratic support](Lean/LogRank/BraidProduct.lean) gives mass at least $1/(r+1)^2$ for a nonzero product. Choose a [large sign quadrant](Lean/LogRank/BraidSplit.lean) and preserve its two directions by [one-sided approximations](Lean/LogRank/BraidGap.lean). This yields [at most $r^{40k+40}$ test sets per space](Lean/LogRank/BraidLibrary.lean). Counting [word failures](Lean/LogRank/BraidOrders.lean) and then selecting [a single basis](Lean/LogRank/BraidBasis.lean) finishes the proof. The final Boolean test applies the product statement to $p_b(p_b-1)$. The exceptional case is a restriction on high communication, whose impossibility in general remains open.
+
+
+### A full basis, all sublists and disjoint representations
+
+For $k\ge1$ and $H=1+\lfloor\log_2 R\rfloor$ (one at zero), [SpanList.alternative](Lean/LogRank/SpanListRealize.lean) applies to every finite Boolean matrix of real bit rank at most $R$. It gives either
+$$ D\le (6+41k)H^2+3 $$
+or one subtable on actual indices, of rank $5+41k\le r\le R$, satisfying the following in **each orientation**.
+
+1. Specify up to $r^k$ maps of the columns to $\mathbb R^{k-1}$. For each map form the intersection of the convex hulls after deleting fewer than $|Y|/r$ indices. Each such intersection is nonempty.
+2. A single [basis of actual rows](Lean/LogRank/SpanListMenu.lean) works for all these maps. Select any ordered $k$ distinct members, any word in $\{0,1\}^k$, any of the maps and any point in its intersection.
+3. There are at least $r^{30k}$ pairwise disjoint subsets of the columns giving that word. Each has at most $k$ indices, and its images [represent the point](Lean/LogRank/SpanListSimplex.lean) as a positive convex combination of affinely independent images.
+
+The basis may depend on the family of maps. The subsets may depend on all the subsequent choices. Disjointness within a collection concerns the input indices.
+
+[Rank stability](Lean/LogRank/SpanListStep.lean) leaves at least a rank reciprocal of the indices at every step of a basis construction. Build a [branching family](Lean/LogRank/SpanListFamily.lean) of bases. If two choice sequences differ, some changed position also changes its output. This [bounds the number of preimages](Lean/LogRank/SpanListDraw.lean) of every fixed ordered sublist after fixing the other choices. Thus [one basis](Lean/LogRank/SpanListAvoid.lean) avoids all the exceptional tuples supplied by [Bracket.multiple](Lean/LogRank/BracketThick.lean) for the specified maps. Finally, [successive deletions](Lean/LogRank/SpanListPack.lean) and [the index count](Lean/LogRank/SpanListSupply.lean) give the stated multiplicity. The general upper bound on $D$ is unchanged.
+
+
+### All binary words over a common convex region
+
+Fix $k\ge1$. For any finite Boolean table of ordinary real bit rank at most $R$, put $H=1+\lfloor\log_2 R\rfloor$ with $H=1$ at zero. [Bracket.alternative](Lean/LogRank/BracketWide.lean) gives either
+$$D\le(5+40k)H^2+3$$
+or a single actual subtable of bit rank $4+40k\le r\le R$ with the following property in **both** orientations.
+
+Choose any map from its columns to a real space of dimension less than $k$, and integers $k\le s\le r$, $0\le t\le k$. Let $C_s$ be the intersection of the convex hulls obtained after deleting fewer than $|Y|/s$ column indices. It is nonempty. Of all ordered $t$-tuples of rows, counted with replacement, at most a fraction $r^{-2k}$ fail the following test.
+
+* For **every** word in $\{0,1\}^t$, take the columns giving precisely that word. Their images contain $C_s$ in their convex hull, even after deleting any number of column indices strictly less than
+$$\frac{|Y|}{2s[2(64r+1)]^t}.$$
+The deletion may depend on the tuple, the word and the point of the region. The exceptional tuples may depend on the column map.
+
+[Bracket.multiple](Lean/LogRank/BracketThick.lean) charges the dimension and the word length additively in the exponent of the selected rank. The key is [a single family of inner subsets of all large halfspaces](Lean/LogRank/BracketUniversal.lean). A [ray subtraction](Lean/LogRank/BracketCover.lean) records a vanishing coordinate at each step. [Paired blocks](Lean/LogRank/FlipsSwap.lean) and a [trace count](Lean/LogRank/BracketProfiles.lean) remove the ambient cardinality from the cost of hitting all errors. Every inner subset then participates in the same [word count](Lean/LogRank/BracketRun.lean). This gives a constraint on the high-depth case. It does not exclude that case.
+
+
+### Row differences, real fibers and the two convex hulls
+
+For an arbitrary table of ordinary real bit rank at most $R$, put $H=1+\lfloor\log_2 R\rfloor$, with $H=1$ at zero. For each integer $k\ge1$, [Echo.alternative](Lean/LogRank/EchoGeometry.lean) gives either
+$$D\le(5+8k)H^2+3$$
+or a single subtable on actual inputs, of bit rank $2\le r\le R$, with at most $2^R$ indices on each side, satisfying **all** the following properties in **both orientations**. Let $X,Y$ be its index sets, $p_x\in\{0,1\}^Y$ its rows and $V$ their real linear span. Indices are counted with multiplicity.
+
+* [Translation](Lean/LogRank/EchoShift.lean). For every nonzero $v\in\mathbb R^Y$, at most $r^{-3-8k}$ of the rows satisfy $p_x+v=p_j$ for some $j$.
+* [Real fibers](Lean/LogRank/EchoFiber.lean). Choose any subspace $W\subseteq\mathbb R^Y$ of dimension at most $k$. Outside at most a fraction $r^{-k}$ of the rows,
+$$ (p_x+W)\cap V\cap[0,1]^Y=\{p_x\}. $$
+The allowed perturbation within $W$ may depend on the row and can be arbitrarily small.
+* [Convex hulls](Lean/LogRank/EchoBoth.lean). Map the columns by any $u:Y\to\mathbb R^{k-1}$. Intersect the convex hulls of the images remaining after deletion of fewer than $|Y|/k$ indices. This region is [nonempty](Lean/LogRank/EchoCentre.lean). Outside a fraction at most $r^{-k}$ of the rows, **the entire region** is contained in the hull of the images of each bit separately, even after removing any $|Y|/(4k(r+1))$ or fewer columns. The exceptional rows may depend on $u$. The deletions can depend on the point, the row and the bit.
+
+[Selection](Lean/LogRank/EchoSelect.lean) uses the actual protocol cost and the normalized rank inequalities at exponent $4+8k$. A nonzero linear support [occupies at least a rank reciprocal](Lean/LogRank/EchoSupport.lean). A translation forces all its starting rows to agree on that support. For arbitrary directions, the sign of a linear score [has few sample patterns](Lean/LogRank/EchoTags.lean). [Sampling the disagreements](Lean/LogRank/EchoClose.lean) followed by [exact rank cleanup](Lean/LogRank/EchoNoisy.lean) bounds even the set of rows admitting a nearly pure large halfspace. [Separation](Lean/LogRank/EchoCaps.lean) turns this into the robust hull assertion. These restrictions on hard tables leave open whether such tables can occur for superpolylogarithmic $k$.
+
+
+### Continuous real readouts and the monograph's menu error
+
+Let $f$ be a Boolean table with nonempty finite sides, ordinary real bit rank $r$ and $N$ distinct rows. The targets are exactly those rows in the sup norm. A [device](Lean/LogRank/ReadoutModel.lean) fixes positive output width $m$, input width $n$, $m+n\le b$, and real $m\times n$ matrices $L_y$ of operator norm at most $\sqrt a$. A row may choose any unit output vector $u$ and input vector $z$ in the unit ball with $\|L_yz\|\le1$ on every column. The device attains the real profile
+$$
+                     g(y)=(1-\langle u,L_yz\rangle)/2 .
+$$
+This full collection of real devices is generally infinite. We use the minimax error $W_j$ and the intrinsic advantage $\Gamma=W_1-W_\infty$ from [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336). Neither the devices nor their attainable sets need to be discretized.
+
+**Quantitative competition.** For $a\ge16$, $b\ge2$ and positive integer $j$, let $t=W_j$, $g=\max(0,\ln N-\ln j)$ and $\beta=(1/2-t)^2(\ln a)/a$. Then $W_\infty=0$, $0\le t\le1/2$ and [Readout.capacity](Lean/LogRank/ReadoutLimit.lean) gives
+$$
+ \beta g^2\le 4r\ln(b+1),\qquad
+ \beta g\le r\theta\beta+2\ln(1/\theta)\ln(b+1)
+                  \quad(0<\theta\le1).
+$$
+[Readout.competition and Readout.protocol](Lean/LogRank/ReadoutIntrinsic.lean) convert the first inequality into a strict lower bound on $\Gamma$ and the second into an ordinary deterministic protocol when $t<1/2$. Its depth is at most $n_0+1$ whenever
+$$
+      n_0\ln 2\ge\ln j+1+2\ln(r+1)\ln(b+1)/\beta.
+$$
+
+[Readout.cube_competition](Lean/LogRank/ReadoutCube.lean) gives the example at each rank satisfying the displayed conditions. On the $r$ coordinate queries with a constant column, for $2k\le r$ and
+$$
+        1024a\ln(b+1)<r\ln a
+$$
+one has **$W_{2^k}>1/4$ and $\Gamma>1/4$**, while the table itself has $D\le\lceil\log_2(r+1)\rceil+1$. Thus the competition is intrinsic to these continuous readouts. General interaction can evade it. Conversely [Readout.upper_one](Lean/LogRank/ReadoutUpper.lean) gives $W_1=0$ on every table of bit rank at most $r$ for $ad\ge r+1$, $a\ge1$, $b\ge 2(3a)^d$ with integer $d$. With $2^k$ strategies and $k\le r$ it suffices that $ad\ge r-k+2$ at that same width, by [fixing basis columns](Lean/LogRank/ReadoutResidual.lean).
+
+**Proof path.** A strict error bound produces a finite catalogue. [Readout.finite_cover](Lean/LogRank/ReadoutCatalog.lean) uses the monograph's closed-neighborhood covering theorem on that catalogue. A [large set of distinct rows](Lean/LogRank/ReadoutPick.lean) then shares a single device with positive margin. Each query to a separating basis has two branches. The [robust entropy bound](Lean/LogRank/PhotonRobust.lean) charges $\beta p(1-p)$ for a split in proportions $p,1-p$. [Two](Lean/LogRank/PhotonSeparator.lean) [sums](Lean/LogRank/PhotonCharge.lean) along that tree give the two inequalities. Taking a limit handles the actual infimum over all devices. The proof audit checks the dependence of both the intrinsic separation and protocol on the monograph's theorem.
+
+For exact linear readout there are also two direct bounds. With widths $n,m$ and squared price $a\ge1$, [Photon.count_read](Lean/LogRank/PhotonProtocol.lean) gives $4\ln N/(1+\sqrt a)^2\le\ln(m+n+1)$. [Photon.Branch.width](Lean/LogRank/PhotonShatter.lean) gives $k\ln a\le4a\ln(m+n+1)$ if a full binary tree of depth $k$ queries columns, each column chosen after the earlier answers, and every path has a witnessing row. The [variable test bound](Lean/LogRank/PhotonAdaptive.lean) allows the two branches to use different recognition probabilities.
+
+
+### Quadratic products, two subspaces and an actual protocol
+
+Assume both sides are nonempty. Let $s$ be the ordinary real rank of the sign table $(-1)^f$. Write $h_X(j)$ for the dimension of the span of products of exactly $j$ sign columns and $h_Y(j)$ for the same quantity after transposition. Set
+$$
+ m_X=1+\binom{s}{2}-h_X(2),
+ \qquad e_X=h_X(2)-s,\qquad e_Y=h_Y(2)-s .
+$$
+
+* [Rigid.clique_protocol](Lean/LogRank/RigidClique.lean) proves
+  $$D(f)\le\lceil\log_2 s\rceil+\lfloor\sqrt{2m_X}\rfloor+2.$$
+  The number of distinct Boolean columns is at most $2(1+(s-1)2^{\lfloor\sqrt{2m_X}\rfloor})$. [Quadratic duality](Lean/LogRank/RigidCliqueDual.lean) bounds the second layer of the opposite side by $m_X$. All members of its lower family are cliques in a graph with at most that many edges. [Peeling a low-degree vertex](Lean/LogRank/RigidGraph.lean) counts those cliques. [Two successive product spaces](Lean/LogRank/RigidCliqueRows.lean) distinguish a row from its opposite.
+* [Layers.Split.reduction](Lean/LogRank/RigidSplit.lean) also separates at most $2s$ Boolean column types from a residual table of sign-table rank at most $2m_X$ and bit rank at most $2m_X+1$. Any protocol on the residual table can be used after one branch bit. In a basis of actual columns, let $t$ be the sign-table rank of those columns with at least $k$ nonzero coefficients. [Layers.Split.active_rank](Lean/LogRank/RigidSplitSupport.lean) gives $(k-1)t\le k m_X$.
+* The [two increments](Lean/LogRank/RigidDichotomy.lean) obey $e_X+e_Y\le\binom{s-1}{2}$. Choose integers $L,N\ge0$ with $\binom{L}{2}+\binom{N}{2}+1\ge\binom{s-1}{2}$. One of the following alternatives holds **for all** $d\ge1$. The original table has the [common representation](Lean/LogRank/RigidCommon.lean) at price $c_L(d)$, or its transpose has one at price $c_N(d)$. Here $c$ is the binomial volume ratio defined below. The first widths are bounded by $B_L(d+1)+\max(s-L-1,0)$ and $B_L(d)+\max(s-L-1,0)$, and the other alternative uses $N$. A [link count](Lean/LogRank/RigidLink.lean) bounds later growth even when the first dimension exceeds the selected parameter. The increment condition [survives row restrictions](Lean/LogRank/RigidRestrict.lean), which lets the proof cover the whole table.
+
+These bounds allow both quadratic increments to be large. They give no polylogarithmic upper bound in that regime.
+
+
+### Width without a degree restriction, and rigidity at the worst first price
+
+For the simultaneous linear readouts below, put $a\ge1$ for the squared norm allowance, $r$ for the rank bound on the ordinary real bit table, and $m$ for output width. [Shell.trade](Lean/LogRank/ShellTrade.lean) compares two bounds **without** any degree or polynomial restriction on the input or output vectors.
+
+* If $d$ is an integer and $ad\ge r+1$, every table with a nonempty column set has such a readout with **both** widths at most $(3a)^d$. The proof uses the [volume estimate](Lean/LogRank/ShellUpper.lean) and [all-row construction](Lean/LogRank/LayersAll.lean).
+* If $k\ge1$ is an integer and $80ka\le r$, the coordinate table with the extra zero column has bit rank exactly $r$ and **every** readout satisfies $m\ge (200a)^k$. This lower bound already holds for the rank of the output list, even if the input width is completely unrestricted. More generally, [shattering $r$ columns](Lean/LogRank/ShellTrade.lean) forces output rank at least $(5r/(2k))^k$ on the selected rows.
+
+Consequently, for $1\le a\le r/80$, the logarithm of the worst required output width has order $(r/a)\ln(2a)$, by rounding the two exponents in opposite directions. This concerns a simultaneous representation, even for tables with short interactive protocols.
+
+**Robust version.** On the $r$ coordinate queries suppose the mean square Euclidean error for each individual query is at most $\varepsilon^2$, averaged over the uniform cube. Inputs are in the unit ball and outputs are unit vectors. For $0\le\varepsilon\le1/2$, $a>0$, $1\le k\le r/2$, the rank lower bound $(5r/(2k))^k$ holds when $80ka\le(1-\varepsilon)^2 r$. For all $0\le\varepsilon<1$ it suffices that $80ka\le(1-\varepsilon)^3 r$. [Shell.noise_limit and Shell.noise_all](Lean/LogRank/ShellAccess.lean) use a [trace overlap](Lean/LogRank/ShellNoise.lean) and [positive Fourier coefficients](Lean/LogRank/ShellWeight.lean) whose sum is bounded by the output rank. The [even moment argument](Lean/LogRank/ShellMoment.lean) uses a [polynomial recurrence](Lean/LogRank/ShellPolynomial.lean) and its [Walsh expansion](Lean/LogRank/ShellKraw.lean).
+
+**Which tables have the worst first price?** At an interior level $1\le d<r$, if no nonempty support is possible below $c_r(d)$ in the degree-constrained model below, the original table has at most $r+1$ distinct Boolean columns. [Layers.extremal_protocol](Lean/LogRank/LayersExtremal.lean) gives a correct protocol of depth at most $\lceil\log_2(r+1)\rceil+1$. Equality of the growth ratio forces [a full second layer](Lean/LogRank/RigidPriceGrowth.lean), so that [the square identities](Lean/LogRank/RigidPriceColumn.lean) leave only basis columns up to sign. The [bit rank bound](Lean/LogRank/RigidPriceBit.lean) excludes opposite pairs. [Layers.hard_discount](Lean/LogRank/LayersExtremal.lean) gives a strict improvement at each interior level for any table requiring greater depth. It does not give a uniform size for that improvement.
+
+
+### The exact price for the first support and a width bound for every row
+
+Write $V_j$ for the real span of all entrywise products of exactly $j$ sign columns, including repetitions, with $V_0$ spanned by the ones vector. Put $B_r(j)=\sum_{i=0}^j\binom ri$ and $c_r(j)=B_r(j+1)/B_r(j)$. Assume the column set is nonempty. Both results use ordinary real rank of the bit table, bounded by $r$.
+
+**Exact threshold.** Ask for positive semidefinite matrices $E,O$ on the rows with columns in $V_{d+1},V_d$, respectively. Require $E\succeq D_y O D_y$ for every column sign diagonal $D_y$, $E_{ii}\le aO_{ii}$ for every row, and $O_{ii}>0$ on at least one row. [Layers.threshold](Lean/LogRank/LayersExact.lean) proves, for every $r,d\ge0$, that this is possible for every such table with a nonempty row set if and only if
+$$
+                    a\ge c_r(d).
+$$
+The [example of rank exactly $r$](Lean/LogRank/LayersSharpCube.lean) has the $r$ coordinate queries on the full binary cube and one constant zero bit column. [Layers.cube_trace](Lean/LogRank/LayersSharp.lean) proves a stronger trace inequality for that table by [Walsh translation](Lean/LogRank/LayersSharpFourier.lean) and a [weighted edge count](Lean/LogRank/LayersShadow.lean). The example has a short interactive protocol.
+
+**All rows.** [Layers.full_read](Lean/LogRank/LayersAll.lean) constructs a single common linear representation for every row with squared price $c_r(d)$. Input and output widths are at most $\dim V_{d+1}$ and $\dim V_d$, hence at most $B_r(d+1)$ and $B_r(d)$. The inputs lie in the unit ball and the outputs are unit vectors. After removing a support and rescaling each row, the final coordinates need not remain in the stated polynomial spaces. The first assertion only claims optimality under its explicit space conditions.
+
+1. [One lower family](Lean/LogRank/LayersBasis.lean) of subsets of $r$ indices gives the dimensions at all degrees by cumulative counts. [Counting incidences](Lean/LogRank/LayersCounts.lean) gives $\dim V_{d+1}\le c_r(d)\dim V_d$.
+2. More generally let $U,V$ be any two subspaces with $U\ne0$ and $D_yU\subseteq V$ for every $y$. [Layers.support](Lean/LogRank/LayersSupport.lean) gives a nonempty support at price $\dim V/\dim U$. For **each** positive choice of row weights, [orthogonal projection](Lean/LogRank/LayersProjection.lean) makes the weighted traces exactly the two dimensions. Normalize the total trace, use [compactness](Lean/LogRank/LayersBox.lean) and [separate from the negative orthant](Lean/LogRank/LayersMinimax.lean) to make the inequality simultaneous on every row.
+3. [Remove the positive support](Lean/LogRank/LayersGlue.lean) and repeat. The [two rank drops](Lean/LogRank/LayersDrop.lean) pay for both contributions in the direct sum. This proves the stated full-table bounds without a multiplicative charge for the number of pieces.
+
+A separate [weighted basis lemma](Lean/LogRank/HaloDesign.lean) provides isotropic coordinates with every squared row length bounded by dimension, including rows of zero weight.
+
+
+### Common linear maps for all column signs
+
+For a Boolean table $f$ put $S_{iy}=(-1)^{f(i,y)}$. In [the model used here](Lean/LogRank/HaloRead.lean), a unit vector $u_i$ and an input $z_i$ of length at most one are fixed by the row. Each column has one real linear map $L_y$, of squared operator norm at most $a$, with $L_y z_i=S_{iy}u_i$ for **every** row. The widths are the input and output dimensions. This model imposes a simultaneous readout condition which an interactive protocol need not satisfy.
+
+[Halo.amplify](Lean/LogRank/HaloAmplification.lean) applies to every table of ordinary real bit rank at most $r$ with a nonempty column type. For integer $d\ge1$ the inputs can be unit vectors, with price
+$$
+ a=\frac{(r+2)^d+r^d}{(r+2)^d-r^d}\le 1+r/d.
+$$
+The two widths are bounded by the dimensions of the spaces of products of $d$ and $d-1$ sign columns, respectively, with repetitions. For length $j$ the [square-free bound](Lean/LogRank/HaloDegree.lean) is $\sum_{i\le j,\ i\equiv j\bmod 2}\binom{r+1}{i}$. Each output coordinate is itself in the length $d-1$ space.
+
+* The [initial kernel](Lean/LogRank/HaloSeed.lean) uses actual sign columns. For positive semidefinite kernels $E,O$, require $E-D_y O D_y\succeq0$ for each diagonal sign matrix $D_y$. The [product rule](Lean/LogRank/HaloFusion.lean) combines two pairs by the even and odd sums of entrywise products. Each residual becomes the exact entrywise product of the two old residuals. The [diagonal charges](Lean/LogRank/HaloRatio.lean) give the price, and [Gram factorization](Lean/LogRank/HaloFrame.lean) and [linear lifting](Lean/LogRank/HaloMap.lean) give actual maps on the full coordinate spaces.
+* For $r$ independent bit queries on the full cube and unit input and output vectors of widths $n,m$, [Halo.cube_rms](Lean/LogRank/HaloCube.lean) gives $r(1-e)^2\le 2a\ln(2\min(n,m))$ for mean square vector error at most $e^2$ on each coordinate under uniform input, $0\le e\le1$, $a>0$. The proof also gives the [binary entropy cost for each coordinate](Lean/LogRank/HaloCubeEntropy.lean) by comparing [all even moments](Lean/LogRank/HaloCubeMean.lean). At exact unit price, $2^r\le 2\min(n,m)$. With exact readout and output Walsh degree at most $j$, [Halo.walsh_lower](Lean/LogRank/HaloWalsh.lean) gives $r-j\le a(j+1)$ even for inputs in the unit ball.
+
+The coordinate query itself has a short protocol by sending the index. These obstructions concern the representation.
+
+
+### Entropy growth on the actual spectrum of a hard XOR restriction
+
+Let $G=\mathbb F_2^n$, let $f:G\to\{0,1\}$, and use the communication table $f(x+y)$. Write $r$ for any upper bound on its ordinary real 0/1 rank, $D(f)$ for deterministic binary communication depth, and $h=1+\lfloor\log_2 r\rfloor$ with $h=1$ at zero. For every integer $k\ge0$ put
+$$
+ b=(4(k+1)^2 4^k h+1)h .
+$$
+
+[Prism.rich](Lean/LogRank/PrismResult.lean) gives an affine restriction $g(x)=f(s+Ax)$ with $|\ker A|\le 2^b$ and $D(g)\ge D(f)-2b$. Its **actual** Fourier support $T$ in the zero-one encoding has size $t\le r$, exactly [the real rank](Lean/LogRank/PrismSpectrum.lean) of the new table. If nonempty, it satisfies both conclusions below, in nats.
+
+* For $X$ uniform on $T$ and **every** independent $Y$ on $G$,
+  $$(k+1)H(X\mid X+Y)\le 6172\big(\ln(2t)+H(Y)\big).$$
+* For **every** nonempty $U\subseteq T$ and nonempty $B\subseteq G$,
+  $$(k+1)|U|\ln\frac{|U||B|}{|U+B|}\le 6172\,t\ln(2t|B|).$$
+
+[Prism.hard](Lean/LogRank/PrismResult.lean) also allows a first law supported on $T$ with each atom at most $1/u$ for $u>0$. The first inequality then has an extra factor $t/u$ on the right. In all these statements both laws can be specified after the entire branch has been chosen.
+
+**All shifts.** [Prism.tree](Lean/LogRank/PrismTree.lean) bounds every path of an adaptive restriction tree by $b$ parity bits per player. At each stage [choose the map](Lean/LogRank/PrismStage.lean) before the shift. On every shift either the rank drops below half or [pointwise domination](Lean/LogRank/PrismWeight.lean) and concavity give the conclusion. This uses [containment](Lean/LogRank/PrismImage.lean) of the new spectrum, allowing cancellations. Each party can [send a coset](Lean/LogRank/PrismCoset.lean). Following a worst branch and [composing the maps](Lean/LogRank/PrismTrace.lean) gives the single affine restriction above. Zero rank and singleton groups are included.
+
+Taking $k$ of order $\ln h$ costs only a polynomial in $h$ and forces the normalized entropy loss to tend to zero for growing rank bounds. This does not yet bound the depth on the expanding leaves or treat partial XOR tables with arbitrary private domains.
+
+
+### Entropy of an additive observation and the Walsh case of the crossed test
+
+All entropies here are in nats. Put $C_k=4(k+1)^2 4^k$ for a nonnegative integer $k$.
+
+**Uniform choice of quotient.** For any law of $X$ on a finite binary vector space, [Fork.dispersion](Lean/LogRank/ForkUniform.lean) constructs one idempotent linear map $P$ with
+$$
+  \ln|\ker P|\le C_k H(X),\qquad
+  H(PX\mid PX+Y)\le\frac{3086}{k+1}\big(H(X)+H(Y)\big).
+$$
+The same map works for every law of the independent summand $Y$, chosen **after** $P$. Neither law has to be uniform. The proof is finite, including zero masses. In the code the conditional entropy is written as the sum of the two marginal entropies minus the entropy of the sum.
+
+* [Fork.Source.split](Lean/LogRank/ForkGap.lean) conserves conditional entropy between a sum and its first summand given the sum. For $d=2h-h_+$, the two child costs add to $2d$ plus an averaged conditional mutual information. [Fork.Source.low](Lean/LogRank/ForkCycle.lean) bounds the second child's cost above a common baseline using that information, [a conditional BSG estimate](Lean/LogRank/SpreadBSG.lean) and [the entropic inverse theorem](Lean/LogRank/SpreadInverse.lean).
+* [Fork.propagate](Lean/LogRank/ForkRate.lean) sends the coefficient $u$ to $3084u/(3084+u)$. A [finite-dimensional entropy minimum](Lean/LogRank/ForkMinimum.lean) controls the dyadic sums. The [second minimization](Lean/LogRank/ForkTransfer.lean) can depend on the new law. Only the first noise is converted to [a linear projection](Lean/LogRank/ForkQuotient.lean).
+
+**Ordinary matrix ranks.** On the full binary cube write $u_g(x)=\sqrt{p_x}(-1)^{x\cdot g}$. Let $r$ bound the [real rank of the orbit](Lean/LogRank/ForkLeft.lean) with rows $u_g$. [Fork.ranked](Lean/LogRank/ForkRanked.lean) chooses a linear image of logarithmic loss at most $C_k\ln r$. Average uniformly on this image. For any subsequent real $Q,c,f$ with
+$$
+ Q^\top c_g=u_g\otimes f_g,\qquad
+ \mathbb E_g\|Q(u_g\otimes v)\|^2\le a\|v\|^2\quad\text{for every fixed }v,
+$$
+the mean squared norm of $f_g$ is at most $a\,(rt)^{3086/(k+1)}\mathbb E_g\|c_g\|^2$ for $t\ge1$ bounding the [real rank of the translate matrix](Lean/LogRank/ForkTranslate.lean) with entries $f(x+y)_l$ on the full cube. Rank zero gives zero output. The calculation uses [frequency merging](Lean/LogRank/ForkMerge.lean), [Parseval](Lean/LogRank/ForkFourier.lean) and a [sum over collision probabilities](Lean/LogRank/ForkCollision.lean).
+
+These ranks are attached to a specific family of tests. An arbitrary low-rank Boolean communication table need not provide the full Walsh orbit. The result does not lower the unrestricted communication bound below.
+
+
 ### Varying the precision in the unrestricted rank bound
 
 For every sufficiently large $r$, **all** finite Boolean tables of ordinary real 0/1 rank at most $r$ satisfy

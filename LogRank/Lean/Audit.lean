@@ -737,6 +737,89 @@ open Lean
 #print axioms LogRank.Grade.DoubleMark.recover_base
 #print axioms LogRank.Slope.Plan.schedule
 
+#print axioms LogRank.Fork.ranked
+#print axioms LogRank.Fork.dispersion
+#print axioms LogRank.Fork.Source.walk
+#print axioms LogRank.Fork.matched
+#print axioms LogRank.Fork.cross
+#print axioms LogRank.Fork.Source.low
+
+#print axioms LogRank.Prism.rich
+#print axioms LogRank.Prism.tree
+#print axioms LogRank.Prism.stage
+#print axioms LogRank.Prism.Tree.cost
+#print axioms LogRank.Prism.hard
+
+#print axioms LogRank.Halo.amplify
+#print axioms LogRank.Halo.Joint.power_read
+#print axioms LogRank.Halo.defects
+#print axioms LogRank.Halo.cube_log
+#print axioms LogRank.Halo.cube_harmonic
+#print axioms LogRank.Halo.cube_unit
+#print axioms LogRank.Halo.cube_strong
+#print axioms LogRank.Halo.walsh_lower
+#print axioms LogRank.Halo.cube_rms
+
+#print axioms LogRank.Layers.full_read
+#print axioms LogRank.Layers.threshold
+#print axioms LogRank.Layers.saturates
+#print axioms LogRank.Layers.cube_trace
+#print axioms LogRank.Layers.support
+#print axioms LogRank.Halo.design
+
+#print axioms LogRank.Shell.trade
+#print axioms LogRank.Shell.floor_of_grams
+#print axioms LogRank.Shell.noise_all
+#print axioms LogRank.Shell.shattered
+#print axioms LogRank.Layers.extremal_protocol
+#print axioms LogRank.Layers.hard_discount
+
+#print axioms LogRank.Rigid.dichotomy
+#print axioms LogRank.Rigid.either_side
+#print axioms LogRank.Rigid.clique_protocol
+#print axioms LogRank.Layers.Split.bound
+#print axioms LogRank.Rigid.full_of_inc
+
+#print axioms LogRank.Readout.cube_competition
+#print axioms LogRank.Readout.protocol
+#print axioms LogRank.Readout.upper
+#print axioms LogRank.Photon.Branch.width
+#print axioms LogRank.Photon.easy
+#print axioms LogRank.Photon.project_step
+#print axioms LogRank.Photon.measured
+#print axioms LogRank.Photon.error_charge
+
+#print axioms LogRank.Echo.alternative
+#print axioms LogRank.Echo.both
+#print axioms LogRank.Echo.projection
+#print axioms LogRank.Echo.shift
+
+#print axioms LogRank.Bracket.alternative
+#print axioms LogRank.Bracket.multiple
+#print axioms LogRank.Bracket.finite
+#print axioms LogRank.Bracket.universal
+
+#print axioms LogRank.SpanList.alternative
+#print axioms LogRank.SpanList.bases
+#print axioms LogRank.SpanList.simultaneously
+
+#print axioms LogRank.Braid.alternative
+#print axioms LogRank.Braid.basis
+#print axioms LogRank.Braid.tests
+
+#print axioms LogRank.Glide.alternative
+#print axioms LogRank.Glide.large
+#print axioms LogRank.Glide.choose
+
+#print axioms LogRank.Oracle.alternative
+#print axioms LogRank.Oracle.menu
+#print axioms LogRank.Latch.basis
+#print axioms LogRank.Oracle.tree
+
+#print axioms LogRank.Pledge.alternative
+#print axioms LogRank.Pledge.actual
+#print axioms LogRank.Pledge.independent
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -7730,10 +7813,794 @@ private def checkList26 : List (Name × List Name) := [
     ``LogRank.Square.Fast.DoubleMark.doubled_bound]),
   (``LogRank.Slope.Plan.schedule, [
     ``LogRank.Slope.Plan.block,
-    ``LogRank.Slope.Plan.ramp])]
+    ``LogRank.Slope.Plan.ramp]),
+  (``LogRank.Fork.ranked, [
+    ``LogRank.Fork.cross,
+    ``LogRank.Fork.walsh_adj,
+    ``LogRank.Fork.test,
+    ``LogRank.Fork.merge,
+    ``LogRank.Fork.parseval,
+    ``LogRank.Fork.pull,
+    ``LogRank.Fork.restricted_test,
+    ``LogRank.Fork.uniform_test,
+    ``LogRank.Fork.matched,
+    ``LogRank.Fork.collision_test,
+    ``LogRank.Fork.collision,
+    ``LogRank.Fork.translate_rank,
+    ``LogRank.Fork.translate_rank_linear,
+    ``LogRank.Fork.orbit_rank,
+    ``LogRank.Fork.rank_entropy,
+    ``LogRank.Fork.retained,
+    ``LogRank.Fork.dispersion,
+    ``LogRank.Fork.uniform,
+    ``LogRank.Fork.first,
+    ``LogRank.Fork.second,
+    ``LogRank.Fork.transfer,
+    ``LogRank.Fork.regular_shared,
+    ``LogRank.Fork.projected,
+    ``LogRank.Fork.project,
+    ``LogRank.Fork.prepare_all,
+    ``LogRank.Fork.prepare,
+    ``LogRank.Fork.entry,
+    ``LogRank.Fork.minimize,
+    ``LogRank.Fork.Source.walk,
+    ``LogRank.Fork.Source.low,
+    ``LogRank.Fork.Source.split,
+    ``LogRank.Fork.Source.bsg_cost,
+    ``LogRank.Fork.Source.h_down,
+    ``LogRank.Fork.Source.avg_down,
+    ``LogRank.Fork.Source.avg_up,
+    ``LogRank.Fork.Source.d_up,
+    ``LogRank.Fork.propagate,
+    ``LogRank.Fork.inverse_bound_sharp,
+    ``LogRank.Fork.loss_mix,
+    ``LogRank.Spread.inverse,
+    ``LogRank.Spread.bsg,
+    ``LogRank.Spread.fibers,
+    ``LogRank.Spread.sum_drop]),
+  (``LogRank.Fork.dispersion, [
+    ``LogRank.Fork.uniform,
+    ``LogRank.Fork.first,
+    ``LogRank.Fork.second,
+    ``LogRank.Fork.transfer,
+    ``LogRank.Fork.regular_shared,
+    ``LogRank.Fork.projected,
+    ``LogRank.Fork.project,
+    ``LogRank.Fork.prepare_all,
+    ``LogRank.Fork.prepare,
+    ``LogRank.Fork.entry,
+    ``LogRank.Fork.minimize,
+    ``LogRank.Fork.Source.walk,
+    ``LogRank.Fork.Source.low,
+    ``LogRank.Fork.Source.split,
+    ``LogRank.Fork.Source.bsg_cost,
+    ``LogRank.Fork.Source.h_down,
+    ``LogRank.Fork.Source.avg_down,
+    ``LogRank.Fork.Source.avg_up,
+    ``LogRank.Fork.Source.d_up,
+    ``LogRank.Fork.propagate,
+    ``LogRank.Fork.inverse_bound_sharp,
+    ``LogRank.Fork.loss_mix,
+    ``LogRank.Spread.inverse,
+    ``LogRank.Spread.bsg,
+    ``LogRank.Spread.fibers,
+    ``LogRank.Spread.sum_drop]),
+  (``LogRank.Fork.Source.walk, [
+    ``LogRank.Fork.Source.low,
+    ``LogRank.Fork.Source.split,
+    ``LogRank.Fork.Source.bsg_cost,
+    ``LogRank.Fork.Source.h_down,
+    ``LogRank.Fork.Source.avg_down,
+    ``LogRank.Fork.Source.avg_up,
+    ``LogRank.Fork.Source.d_up,
+    ``LogRank.Fork.propagate,
+    ``LogRank.Fork.inverse_bound_sharp,
+    ``LogRank.Fork.loss_mix,
+    ``LogRank.Spread.inverse,
+    ``LogRank.Spread.bsg,
+    ``LogRank.Spread.fibers,
+    ``LogRank.Spread.sum_drop]),
+  (``LogRank.Fork.matched, [
+    ``LogRank.Fork.collision_test,
+    ``LogRank.Fork.collision]),
+  (``LogRank.Fork.cross, [
+    ``LogRank.Fork.walsh_adj,
+    ``LogRank.Fork.test,
+    ``LogRank.Fork.merge,
+    ``LogRank.Fork.restricted_test,
+    ``LogRank.Fork.dispersion]),
+  (``LogRank.Fork.Source.low, [
+    ``LogRank.Fork.Source.d_up,
+    ``LogRank.Fork.inverse_bound_sharp,
+    ``LogRank.Fork.Source.bsg_cost]),
+  (``LogRank.Prism.rich, [
+    ``LogRank.Prism.hard,
+    ``LogRank.Prism.Expands.sumset,
+    ``LogRank.Prism.Expands.uniform,
+    ``LogRank.Prism.Tree.cost,
+    ``LogRank.Prism.worst_shift,
+    ``LogRank.Prism.kernel_comp,
+    ``LogRank.Prism.tree_bound,
+    ``LogRank.Prism.stage,
+    ``LogRank.Prism.rank_restrict,
+    ``LogRank.Prism.spec_image,
+    ``LogRank.Prism.spec_rank,
+    ``LogRank.Prism.covered,
+    ``LogRank.Prism.loss_dom,
+    ``LogRank.Fork.loss_mix,
+    ``LogRank.Fork.dispersion,
+    ``LogRank.Fork.walsh_adj,
+    ``LogRank.Fork.translate_rank,
+    ``LogRank.Spread.inverse,
+    ``LogRank.Spread.bsg]),
+  (``LogRank.Prism.tree, [
+    ``LogRank.Prism.tree_bound,
+    ``LogRank.Prism.spec_rank,
+    ``LogRank.Prism.stage,
+    ``LogRank.Prism.expands_of_image,
+    ``LogRank.Prism.spec_image,
+    ``LogRank.Prism.drops,
+    ``LogRank.Fork.dispersion,
+    ``LogRank.Fork.walsh_adj,
+    ``LogRank.Fork.loss_mix,
+    ``LogRank.Spread.inverse]),
+  (``LogRank.Prism.stage, [
+    ``LogRank.Prism.covered,
+    ``LogRank.Prism.loss_dom,
+    ``LogRank.Prism.height_cost,
+    ``LogRank.Prism.spec_image,
+    ``LogRank.Fork.dispersion,
+    ``LogRank.Fork.walsh_adj,
+    ``LogRank.Spread.inverse]),
+  (``LogRank.Prism.Tree.cost, [
+    ``LogRank.Prism.worst_shift,
+    ``LogRank.Prism.kernel_comp]),
+  (``LogRank.Prism.hard, [
+    ``LogRank.Prism.Tree.cost,
+    ``LogRank.Prism.tree_bound,
+    ``LogRank.Prism.rank_restrict,
+    ``LogRank.Prism.stage]),
+  (``LogRank.Halo.amplify, [
+    ``LogRank.Halo.seed,
+    ``LogRank.Halo.col_rank,
+    ``LogRank.Halo.start,
+    ``LogRank.RankDesign.optimal,
+    ``LogRank.Halo.Joint.normalize,
+    ``LogRank.Halo.frame,
+    ``LogRank.Halo.lifting,
+    ``LogRank.Halo.adjust,
+    ``LogRank.Halo.Joint.shells_joint,
+    ``LogRank.Halo.Joint.fuse,
+    ``LogRank.Halo.exact_product,
+    ``LogRank.Halo.diagonals,
+    ``LogRank.Halo.price_nat,
+    ``LogRank.Halo.price_upper,
+    ``LogRank.Halo.price_closed,
+    ``LogRank.Halo.inherit_col,
+    ``LogRank.Halo.shells_width,
+    ``LogRank.Halo.degree_width]),
+  (``LogRank.Halo.Joint.power_read, [
+    ``LogRank.Halo.Joint.normalize,
+    ``LogRank.Halo.Joint.shells_joint,
+    ``LogRank.Halo.fuse_width,
+    ``LogRank.Halo.capacity,
+    ``LogRank.Halo.width,
+    ``LogRank.Halo.price_upper]),
+  (``LogRank.Halo.defects, [
+    ``LogRank.Halo.exact_product]),
+  (``LogRank.Halo.cube_log, [
+    ``LogRank.Halo.cube_rms,
+    ``LogRank.Halo.cube_noisy,
+    ``LogRank.Halo.cube_energy,
+    ``LogRank.Halo.cube_variational,
+    ``LogRank.Halo.trace_compare]),
+  (``LogRank.Halo.cube_harmonic, [
+    ``LogRank.Halo.cube_noisy,
+    ``LogRank.Halo.cube_entropy,
+    ``LogRank.Halo.cube_cosh,
+    ``LogRank.Halo.cube_mean_compare]),
+  (``LogRank.Halo.cube_unit, [
+    ``LogRank.Halo.cube_harmonic,
+    ``LogRank.Halo.cube_dual]),
+  (``LogRank.Halo.cube_strong, [
+    ``LogRank.Halo.cube_weighted,
+    ``LogRank.Halo.pairCost_le,
+    ``LogRank.Halo.scalar_moment,
+    ``LogRank.Halo.cube_mean]),
+  (``LogRank.Halo.walsh_lower, [
+    ``LogRank.Fork.parseval,
+    ``LogRank.Fork.walshChar_mult]),
+  (``LogRank.Halo.cube_rms, [
+    ``LogRank.Halo.cube_noisy,
+    ``LogRank.Halo.cube_entropy,
+    ``LogRank.Halo.cube_energy]),
+  (``LogRank.Layers.full_read, [
+    ``LogRank.Layers.peel,
+    ``LogRank.Layers.stitch,
+    ``LogRank.Layers.drop_degree,
+    ``LogRank.Layers.degree_le_volume,
+    ``LogRank.Layers.at_rate,
+    ``LogRank.Layers.growth,
+    ``LogRank.Layers.staircase,
+    ``LogRank.Layers.degree_ratio,
+    ``LogRank.Layers.mass_step,
+    ``LogRank.Layers.support,
+    ``LogRank.Layers.weighted,
+    ``LogRank.Layers.projection,
+    ``LogRank.Layers.minimax,
+    ``LogRank.Layers.compact_feasible,
+    ``LogRank.Halo.Joint.raw,
+    ``LogRank.Halo.adjust,
+    ``LogRank.Halo.lifting]),
+  (``LogRank.Layers.threshold, [
+    ``LogRank.Layers.at_rate,
+    ``LogRank.Layers.degree_ratio,
+    ``LogRank.Layers.staircase,
+    ``LogRank.Layers.mass_step,
+    ``LogRank.Layers.support,
+    ``LogRank.Layers.weighted,
+    ``LogRank.Layers.projection,
+    ``LogRank.Layers.minimax,
+    ``LogRank.Layers.compact_feasible,
+    ``LogRank.Layers.cube_rank,
+    ``LogRank.Layers.cube_lower,
+    ``LogRank.Layers.cube_trace,
+    ``LogRank.Layers.weighted_shadow,
+    ``LogRank.Layers.cube_support,
+    ``LogRank.Fork.parseval])]
+
+private def checkList27 : List (Name × List Name) := [
+  (``LogRank.Layers.saturates, [
+    ``LogRank.Layers.threshold,
+    ``LogRank.Layers.cube_rank,
+    ``LogRank.Layers.cube_lower]),
+  (``LogRank.Layers.cube_trace, [
+    ``LogRank.Layers.weighted_shadow,
+    ``LogRank.Layers.cube_support,
+    ``LogRank.Layers.cube_shift,
+    ``LogRank.Layers.Shadow.up_edges,
+    ``LogRank.Fork.parseval,
+    ``LogRank.Halo.Joint.raw]),
+  (``LogRank.Layers.support, [
+    ``LogRank.Layers.select,
+    ``LogRank.Layers.witness,
+    ``LogRank.Layers.weighted,
+    ``LogRank.Layers.projection,
+    ``LogRank.Layers.minimax,
+    ``LogRank.Layers.compact_feasible,
+    ``LogRank.Layers.convex_feasible]),
+  (``LogRank.Halo.design, [
+    ``LogRank.Halo.design_nonneg,
+    ``LogRank.Halo.design_weights,
+    ``LogRank.RankDesign.leverage,
+    ``LogRank.Angle.root_exists]),
+  (``LogRank.Shell.trade, [
+    ``LogRank.Shell.compress,
+    ``LogRank.Shell.rate_bound,
+    ``LogRank.Shell.volume_bound,
+    ``LogRank.Layers.full_read,
+    ``LogRank.Layers.peel,
+    ``LogRank.Layers.support,
+    ``LogRank.Layers.minimax,
+    ``LogRank.Shell.cube_width,
+    ``LogRank.Shell.shattered,
+    ``LogRank.Shell.noise_limit,
+    ``LogRank.Shell.trace_limit,
+    ``LogRank.Shell.mass_floor,
+    ``LogRank.Shell.moment,
+    ``LogRank.Shell.poly_bound_strong,
+    ``LogRank.Shell.poly_layers,
+    ``LogRank.Shell.pairWeight_mass,
+    ``LogRank.Shell.pairWeight_fourier,
+    ``LogRank.Shell.noise_trace,
+    ``LogRank.Shell.affinity_noise,
+    ``LogRank.Shell.sqrt_order]),
+  (``LogRank.Shell.floor_of_grams, [
+    ``LogRank.Shell.weight_bounds,
+    ``LogRank.Shell.pairWeight_second,
+    ``LogRank.Shell.pairWeight_mass,
+    ``LogRank.Shell.sqrt_order,
+    ``LogRank.Shell.mass_floor,
+    ``LogRank.Shell.jensen,
+    ``LogRank.Shell.poly_bound_strong,
+    ``LogRank.Shell.poly_layers]),
+  (``LogRank.Shell.noise_all, [
+    ``LogRank.Shell.noise_trace_full,
+    ``LogRank.Shell.affinity_noise,
+    ``LogRank.Shell.trace_limit,
+    ``LogRank.Shell.mass_floor,
+    ``LogRank.Shell.moment,
+    ``LogRank.Shell.poly_layers,
+    ``LogRank.Shell.poly_bound_strong]),
+  (``LogRank.Shell.shattered, [
+    ``LogRank.Shell.noise_limit,
+    ``LogRank.Shell.pairWeight_affinity,
+    ``LogRank.Shell.pairWeight_fourier,
+    ``LogRank.Shell.pairWeight_mass,
+    ``LogRank.Shell.sharpen,
+    ``LogRank.Shell.jensen,
+    ``LogRank.Shell.avg_poly]),
+  (``LogRank.Layers.extremal_protocol, [
+    ``LogRank.Layers.support,
+    ``LogRank.Layers.degree_ratio,
+    ``LogRank.Layers.rigid_columns,
+    ``LogRank.Layers.rigid_protocol,
+    ``LogRank.Layers.rigid_growth,
+    ``LogRank.Layers.rigid_code,
+    ``LogRank.Layers.opposite_rank,
+    ``LogRank.Layers.pair_dual]),
+  (``LogRank.Layers.hard_discount, [
+    ``LogRank.Layers.extremal_protocol,
+    ``LogRank.Layers.minimax,
+    ``LogRank.Layers.rigid_protocol]),
+  (``LogRank.Rigid.dichotomy, [
+    ``LogRank.Rigid.full_of_inc,
+    ``LogRank.Rigid.common,
+    ``LogRank.Rigid.smaller_rate,
+    ``LogRank.Rigid.link_from_two,
+    ``LogRank.Rigid.inc_restrict,
+    ``LogRank.Layers.stitch,
+    ``LogRank.Layers.support,
+    ``LogRank.Layers.minimax,
+    ``LogRank.Rigid.clique_protocol,
+    ``LogRank.Rigid.deficient,
+    ``LogRank.Rigid.quadratic_sum,
+    ``LogRank.Rigid.clique_bound,
+    ``LogRank.Rigid.low_vertex]),
+  (``LogRank.Rigid.either_side, [
+    ``LogRank.Rigid.side_sum,
+    ``LogRank.Rigid.quadratic_sum,
+    ``LogRank.Rigid.full_of_inc,
+    ``LogRank.Rigid.inc_restrict,
+    ``LogRank.Rigid.link_from_two,
+    ``LogRank.Rigid.width_bound,
+    ``LogRank.Halo.Joint.raw]),
+  (``LogRank.Rigid.clique_protocol, [
+    ``LogRank.Rigid.clique_columns,
+    ``LogRank.Rigid.opposite_staircase,
+    ``LogRank.Rigid.row_layers,
+    ``LogRank.Rigid.transpose_width,
+    ``LogRank.Rigid.quadratic_sum,
+    ``LogRank.Rigid.clique_bound]),
+  (``LogRank.Layers.Split.bound, [
+    ``LogRank.Layers.Split.reduction,
+    ``LogRank.Layers.Split.combine,
+    ``LogRank.Layers.Split.split_columns,
+    ``LogRank.Layers.Split.active_rank,
+    ``LogRank.Layers.Split.large_rank,
+    ``LogRank.Layers.Split.parallel_count,
+    ``LogRank.Layers.Split.kernel_dim]),
+  (``LogRank.Rigid.full_of_inc, [
+    ``LogRank.Rigid.width_bound,
+    ``LogRank.Rigid.common,
+    ``LogRank.Rigid.inc_restrict,
+    ``LogRank.Rigid.smaller_curve,
+    ``LogRank.Rigid.link_rate,
+    ``LogRank.Rigid.cumstep,
+    ``LogRank.Layers.minimax,
+    ``LogRank.Layers.projection,
+    ``LogRank.Layers.stitch,
+    ``LogRank.Halo.adjust]),
+  (``LogRank.Readout.cube_competition, [
+    ``LogRank.Readout.competition,
+    ``LogRank.Readout.square_estimate,
+    ``LogRank.Readout.adaptive,
+    ``LogRank.Readout.capacity,
+    ``LogRank.Readout.lower,
+    ``LogRank.Readout.pick,
+    ``LogRank.Readout.finite_cover,
+    ``LogRank.Readout.restrict_catalogue,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``LogRank.Readout.margin,
+    ``LogRank.Readout.charge,
+    ``LogRank.Readout.bill,
+    ``LogRank.Photon.robust_charge,
+    ``LogRank.Photon.robust_mean,
+    ``LogRank.Photon.robust_scalar,
+    ``LogRank.Photon.row_budget,
+    ``LogRank.Photon.binary_merge,
+    ``LogRank.Photon.binary_entropy,
+    ``LogRank.Photon.scalar,
+    ``LogRank.Photon.variational,
+    ``LogRank.Photon.entropy_cap,
+    ``LogRank.Layers.cube_rank,
+    ``LogRank.Readout.cube_distinct,
+    ``LogRank.Readout.cube_easy]),
+  (``LogRank.Readout.protocol, [
+    ``LogRank.Readout.compression,
+    ``LogRank.Readout.capacity,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``LogRank.Readout.realizations,
+    ``LogRank.Photon.linear_cost,
+    ``LogRank.Photon.binary_linear_sharp,
+    ``LogRank.Photon.robust_charge,
+    ``LogRank.Photon.robust_mix,
+    ``LogRank.Photon.variational,
+    ``LogRank.Photon.scalar,
+    ``LogRank.row_separator,
+    ``LogRank.computes_row_count]),
+  (``LogRank.Readout.upper, [
+    ``LogRank.Readout.residual,
+    ``LogRank.Readout.exact_menu,
+    ``LogRank.Readout.build,
+    ``LogRank.Readout.profile_mem,
+    ``LogRank.Shell.compress,
+    ``LogRank.Layers.full_read,
+    ``LogRank.Layers.support,
+    ``LogRank.Layers.minimax,
+    ``StructureCompetition.W_le_menuErr]),
+  (``LogRank.Photon.Branch.width, [
+    ``LogRank.Photon.Branch.earn,
+    ``LogRank.Photon.filter_charge,
+    ``LogRank.Photon.filtered_mix,
+    ``LogRank.Photon.Observation.gain,
+    ``LogRank.Photon.Observation.dpi,
+    ``LogRank.Photon.qubit_gain,
+    ``LogRank.Photon.variational_max,
+    ``LogRank.Photon.Earn.bound,
+    ``LogRank.Photon.signal_budget]),
+  (``LogRank.Photon.easy, [
+    ``LogRank.Photon.linear_protocol,
+    ``LogRank.Photon.all_tests,
+    ``LogRank.Photon.decode,
+    ``LogRank.Photon.Tests.tree,
+    ``LogRank.Photon.Tests.charge,
+    ``LogRank.Photon.two,
+    ``LogRank.Photon.two_test,
+    ``LogRank.Photon.scalar,
+    ``LogRank.Photon.variational]),
+  (``LogRank.Photon.project_step, [
+    ``LogRank.Photon.independent,
+    ``LogRank.Photon.flex,
+    ``LogRank.Photon.flex_relative,
+    ``LogRank.Photon.flex_test,
+    ``LogRank.Photon.variational,
+    ``LogRank.Photon.scalar]),
+  (``LogRank.Photon.measured, [
+    ``LogRank.Photon.project_test,
+    ``LogRank.Photon.scalar,
+    ``LogRank.Photon.cross_log,
+    ``LogRank.Photon.variational]),
+  (``LogRank.Photon.error_charge, [
+    ``LogRank.Photon.robust_choice,
+    ``LogRank.Photon.robust_scalar,
+    ``LogRank.Photon.robust_mix,
+    ``LogRank.Photon.robust_mean,
+    ``LogRank.Photon.variational]),
+  (``LogRank.Echo.alternative, [
+    ``LogRank.Echo.small,
+    ``LogRank.Echo.choose_stable,
+    ``LogRank.Erasure.Each.cost,
+    ``LogRank.stable_sides,
+    ``LogRank.Echo.geometry,
+    ``LogRank.Echo.shift,
+    ``LogRank.Echo.prescribed,
+    ``LogRank.Echo.projection,
+    ``LogRank.Echo.cone,
+    ``LogRank.Echo.positive,
+    ``LogRank.Echo.predict,
+    ``LogRank.Echo.sample,
+    ``LogRank.Echo.both,
+    ``LogRank.Echo.centre,
+    ``LogRank.Echo.inside,
+    ``LogRank.Echo.cap,
+    ``LogRank.Echo.frequent_le,
+    ``LogRank.Echo.noisy,
+    ``LogRank.Echo.close,
+    ``LogRank.Echo.count,
+    ``LogRank.Echo.hit,
+    ``LogRank.Erasure.threshold_small,
+    ``LogRank.Asym.clean]),
+  (``LogRank.Echo.both, [
+    ``LogRank.Echo.centre,
+    ``LogRank.Echo.cap,
+    ``LogRank.Echo.score_rank,
+    ``LogRank.Echo.frequent_le,
+    ``LogRank.Echo.noisy,
+    ``LogRank.Echo.close,
+    ``LogRank.Echo.hit,
+    ``LogRank.Asym.clean]),
+  (``LogRank.Echo.projection, [
+    ``LogRank.Echo.isolated,
+    ``LogRank.Echo.cone,
+    ``LogRank.Echo.positive,
+    ``LogRank.Echo.predict,
+    ``LogRank.Echo.sample,
+    ``LogRank.Echo.covered,
+    ``LogRank.Echo.count,
+    ``LogRank.Echo.support,
+    ``LogRank.Exposes.decrease]),
+  (``LogRank.Echo.shift, [
+    ``LogRank.Echo.prescribed,
+    ``LogRank.Echo.support,
+    ``LogRank.Echo.patch,
+    ``LogRank.Exposes.decrease]),
+  (``LogRank.Bracket.alternative, [
+    ``LogRank.Bracket.wide,
+    ``LogRank.Bracket.multiple,
+    ``LogRank.Bracket.cost_paid,
+    ``LogRank.Bracket.universal,
+    ``LogRank.Bracket.from_cover,
+    ``LogRank.Bracket.common,
+    ``LogRank.Bracket.single,
+    ``LogRank.Bracket.sparse,
+    ``LogRank.Asym.clean,
+    ``LogRank.Bracket.gap_count,
+    ``LogRank.Bracket.cover,
+    ``LogRank.Bracket.pivot,
+    ``LogRank.Bracket.assemble,
+    ``LogRank.Bracket.trace_bound,
+    ``LogRank.Echo.count,
+    ``LogRank.Flips.net,
+    ``LogRank.Flips.sample,
+    ``LogRank.Flips.dense,
+    ``LogRank.Flips.inject,
+    ``LogRank.Echo.small,
+    ``LogRank.Echo.centre,
+    ``LogRank.Echo.cap]),
+  (``LogRank.Bracket.multiple, [
+    ``LogRank.Bracket.universal,
+    ``LogRank.Bracket.from_cover,
+    ``LogRank.Bracket.sparse,
+    ``LogRank.Bracket.total,
+    ``LogRank.Flips.net,
+    ``LogRank.Flips.record,
+    ``LogRank.Flips.sample,
+    ``LogRank.Flips.inject,
+    ``LogRank.Bracket.gap_count]),
+  (``LogRank.Bracket.finite, [
+    ``LogRank.Bracket.inner,
+    ``LogRank.Bracket.from_cover,
+    ``LogRank.Bracket.single,
+    ``LogRank.Bracket.pool_limit,
+    ``LogRank.Echo.hit]),
+  (``LogRank.Bracket.universal, [
+    ``LogRank.Bracket.cover,
+    ``LogRank.Bracket.drop,
+    ``LogRank.Bracket.gap_count,
+    ``LogRank.Flips.dense,
+    ``LogRank.Flips.sample,
+    ``LogRank.Bracket.economical]),
+  (``LogRank.SpanList.alternative, [
+    ``LogRank.Echo.small,
+    ``LogRank.Echo.choose_stable,
+    ``LogRank.SpanList.exhibits_of_stable,
+    ``LogRank.SpanList.bases,
+    ``LogRank.SpanList.pack,
+    ``LogRank.SpanList.simplex,
+    ``LogRank.SpanList.supply,
+    ``LogRank.SpanList.capacity,
+    ``LogRank.SpanList.simultaneously,
+    ``LogRank.SpanList.block,
+    ``LogRank.SpanList.full,
+    ``LogRank.SpanList.family,
+    ``LogRank.SpanList.outside,
+    ``LogRank.SpanList.avoid,
+    ``LogRank.SpanList.trace,
+    ``LogRank.Bracket.multiple,
+    ``LogRank.Bracket.cover,
+    ``LogRank.Flips.inject,
+    ``LogRank.Echo.centre,
+    ``LogRank.Echo.cap])]
+
+private def checkList28 : List (Name × List Name) := [
+  (``LogRank.SpanList.bases, [
+    ``LogRank.SpanList.simultaneously,
+    ``LogRank.SpanList.avoid,
+    ``LogRank.SpanList.family,
+    ``LogRank.SpanList.outside,
+    ``LogRank.Bracket.multiple,
+    ``LogRank.Bracket.economical,
+    ``LogRank.Bracket.pivot,
+    ``LogRank.Flips.inject]),
+  (``LogRank.SpanList.simultaneously, [
+    ``LogRank.SpanList.trace,
+    ``LogRank.SpanList.family,
+    ``LogRank.SpanList.full,
+    ``LogRank.SpanList.enough,
+    ``LogRank.SpanList.outside,
+    ``LogRank.Greedy.rrank_insert]),
+  (``LogRank.Braid.alternative, [
+    ``LogRank.Braid.select,
+    ``LogRank.stable_sides,
+    ``LogRank.Braid.rules,
+    ``LogRank.Braid.basis,
+    ``LogRank.Braid.library,
+    ``LogRank.Braid.multiply,
+    ``LogRank.Braid.content,
+    ``LogRank.Stable.exposed_swap,
+    ``LogRank.Braid.quadrant,
+    ``LogRank.Braid.sampling,
+    ``LogRank.Braid.insertions,
+    ``LogRank.Braid.inside_pair,
+    ``LogRank.Braid.retain,
+    ``LogRank.Braid.all_words,
+    ``LogRank.Braid.safeguards,
+    ``LogRank.Braid.tests,
+    ``LogRank.Braid.axis,
+    ``LogRank.Braid.distance,
+    ``LogRank.Braid.transfer,
+    ``LogRank.Braid.additive,
+    ``LogRank.Braid.binary,
+    ``LogRank.Braid.dichotomy,
+    ``LogRank.SpanList.simultaneously,
+    ``LogRank.SpanList.outside,
+    ``LogRank.Bracket.single,
+    ``LogRank.Bracket.total,
+    ``LogRank.Bracket.pivot,
+    ``LogRank.Flips.inject]),
+  (``LogRank.Braid.basis, [
+    ``LogRank.Braid.library,
+    ``LogRank.Braid.amount_le,
+    ``LogRank.Braid.bill_le,
+    ``LogRank.Braid.sampling,
+    ``LogRank.Braid.all_words,
+    ``LogRank.Braid.safeguards,
+    ``LogRank.SpanList.simultaneously,
+    ``LogRank.SpanList.family,
+    ``LogRank.Bracket.single,
+    ``LogRank.Bracket.economical,
+    ``LogRank.Bracket.pivot,
+    ``LogRank.Flips.inject]),
+  (``LogRank.Braid.tests, [
+    ``LogRank.Braid.axis,
+    ``LogRank.Braid.pair_word,
+    ``LogRank.Braid.distance,
+    ``LogRank.Braid.detect,
+    ``LogRank.Braid.transfer,
+    ``LogRank.Braid.binary,
+    ``LogRank.Braid.dichotomy,
+    ``LogRank.Braid.additive]),
+  (``LogRank.Glide.alternative, [
+    ``LogRank.Braid.select,
+    ``LogRank.stable_sides,
+    ``LogRank.Glide.from_stable,
+    ``LogRank.Glide.choose,
+    ``LogRank.Glide.small,
+    ``LogRank.Glide.large,
+    ``LogRank.Glide.law,
+    ``LogRank.Glide.relation,
+    ``LogRank.Glide.decode,
+    ``LogRank.Literals.local_pin,
+    ``LogRank.Literals.small_quad,
+    ``LogRank.Glide.projection,
+    ``LogRank.Glide.counterfactual,
+    ``LogRank.Glide.rare,
+    ``LogRank.Glide.sparse_trim,
+    ``LogRank.Glide.correct,
+    ``LogRank.Glide.unique,
+    ``LogRank.Glide.count,
+    ``LogRank.Glide.covered,
+    ``LogRank.Braid.content,
+    ``LogRank.Braid.all_words,
+    ``LogRank.Braid.sampling,
+    ``LogRank.Braid.retain,
+    ``LogRank.Bracket.single,
+    ``LogRank.SpanList.simultaneously]),
+  (``LogRank.Glide.large, [
+    ``LogRank.Glide.correct,
+    ``LogRank.Glide.projection,
+    ``LogRank.Glide.law,
+    ``LogRank.Literals.local_pin,
+    ``LogRank.Glide.predictable,
+    ``LogRank.Glide.realize,
+    ``LogRank.Glide.rare,
+    ``LogRank.Glide.counterfactual,
+    ``LogRank.Braid.content]),
+  (``LogRank.Glide.choose, [
+    ``LogRank.Braid.amount_le,
+    ``LogRank.Braid.bill_le,
+    ``LogRank.Braid.sampling,
+    ``LogRank.Braid.all_words,
+    ``LogRank.Bracket.pivot,
+    ``LogRank.Flips.inject,
+    ``LogRank.SpanList.family]),
+  (``LogRank.Oracle.alternative, [
+    ``LogRank.Braid.select,
+    ``LogRank.stable_sides,
+    ``LogRank.Oracle.extract,
+    ``LogRank.Oracle.menu,
+    ``LogRank.Oracle.volume,
+    ``LogRank.Oracle.listed,
+    ``LogRank.Oracle.atom,
+    ``LogRank.Oracle.covers,
+    ``LogRank.Oracle.tests,
+    ``LogRank.Oracle.list_bound,
+    ``LogRank.Oracle.found,
+    ``LogRank.Oracle.pole_count,
+    ``LogRank.Oracle.collapse,
+    ``LogRank.Oracle.fixed,
+    ``LogRank.Oracle.model,
+    ``LogRank.Oracle.pair,
+    ``LogRank.Oracle.classify,
+    ``LogRank.Oracle.unchanged,
+    ``LogRank.Oracle.pin,
+    ``LogRank.Latch.slopes,
+    ``LogRank.Latch.extend,
+    ``LogRank.Latch.same,
+    ``LogRank.Latch.member,
+    ``LogRank.Latch.basis,
+    ``LogRank.Latch.escape,
+    ``LogRank.Latch.prune,
+    ``LogRank.Latch.conditional,
+    ``LogRank.Latch.tiny,
+    ``LogRank.Latch.retains,
+    ``LogRank.Latch.tail,
+    ``LogRank.Latch.guard,
+    ``LogRank.Bracket.single,
+    ``LogRank.SpanList.simultaneously,
+    ``LogRank.Glide.correct]),
+  (``LogRank.Oracle.menu, [
+    ``LogRank.Oracle.covers,
+    ``LogRank.Oracle.classify,
+    ``LogRank.Oracle.fixed,
+    ``LogRank.Oracle.model,
+    ``LogRank.Latch.guard,
+    ``LogRank.Latch.conditional,
+    ``LogRank.Latch.tail,
+    ``LogRank.Latch.escape]),
+  (``LogRank.Latch.basis, [
+    ``LogRank.Latch.escape,
+    ``LogRank.Latch.retains,
+    ``LogRank.Latch.tiny,
+    ``LogRank.Latch.prune,
+    ``LogRank.Latch.guard,
+    ``LogRank.Latch.conditional,
+    ``LogRank.Latch.tail,
+    ``LogRank.Bracket.single,
+    ``LogRank.SpanList.simultaneously,
+    ``LogRank.SpanList.outside]),
+  (``LogRank.Oracle.tree, [
+    ``LogRank.Oracle.Queries.short]),
+  (``LogRank.Pledge.alternative, [
+    ``LogRank.Braid.select,
+    ``LogRank.stable_sides,
+    ``LogRank.Pledge.extract,
+    ``LogRank.Pledge.select,
+    ``LogRank.Pledge.estimate,
+    ``LogRank.Pledge.independent,
+    ``LogRank.Pledge.merge,
+    ``LogRank.Pledge.pad,
+    ``LogRank.Pledge.mass,
+    ``LogRank.Pledge.restrict,
+    ``LogRank.Pledge.actual,
+    ``LogRank.Pledge.hits,
+    ``LogRank.Pledge.matched,
+    ``LogRank.Pledge.strip,
+    ``LogRank.Pledge.classification,
+    ``LogRank.Pledge.Chart.connected,
+    ``LogRank.Pledge.Chart.sides,
+    ``LogRank.Pledge.Chart.link,
+    ``LogRank.Pledge.Chart.bridge,
+    ``LogRank.Latch.basis,
+    ``LogRank.Latch.retains,
+    ``LogRank.Latch.tiny,
+    ``LogRank.Latch.slopes,
+    ``LogRank.Latch.escape,
+    ``LogRank.Latch.same,
+    ``LogRank.Latch.prune,
+    ``LogRank.Glide.unique,
+    ``LogRank.Oracle.list_bound,
+    ``LogRank.Oracle.listed,
+    ``LogRank.Oracle.atom,
+    ``LogRank.Bracket.single,
+    ``LogRank.SpanList.simultaneously]),
+  (``LogRank.Pledge.actual, [
+    ``LogRank.Pledge.hits,
+    ``LogRank.Pledge.matched,
+    ``LogRank.Pledge.strip,
+    ``LogRank.Pledge.agrees_on,
+    ``LogRank.Pledge.classification,
+    ``LogRank.Pledge.Chart.bridge,
+    ``LogRank.Pledge.Chart.sides,
+    ``LogRank.Latch.slopes]),
+  (``LogRank.Pledge.independent, [
+    ``LogRank.Pledge.merge,
+    ``LogRank.Pledge.number,
+    ``LogRank.Pledge.pad])]
 
 private def expected : List (Name × List Name) :=
-  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26].flatten
+  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26, checkList27, checkList28].flatten
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
@@ -7805,6 +8672,101 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
       ``LogRank.Grade.DoubleMark.recover,
       ``LogRank.Square.Fast.DoubleMark.inverse,
       ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Fork.ranked, ``LogRank.Fork.dispersion, ``LogRank.Fork.cross].contains root then
+    for prior in [``LogRank.Rounds.subpolynomial, ``LogRank.Grade.uniform, ``LogRank.Tuned.uniform,
+        ``LogRank.Slope.leading, ``LogRank.Beacon.masked,
+        ``LogRank.Jet.SharpCross.crossed_contraction_supported,
+        ``LogRank.Jet.crossed_contraction_rank, ``LogRank.StatePick.uniform,
+        ``LogRank.Spread.protocol_bound, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Prism.rich, ``LogRank.Prism.tree, ``LogRank.Prism.stage].contains root then
+    for prior in [``LogRank.Fork.ranked, ``LogRank.Fork.cross, ``LogRank.Rounds.subpolynomial,
+        ``LogRank.Grade.uniform, ``LogRank.Tuned.uniform,
+        ``LogRank.Slope.leading, ``LogRank.Beacon.masked,
+        ``LogRank.Jet.SharpCross.crossed_contraction_supported,
+        ``LogRank.Jet.crossed_contraction_rank, ``LogRank.StatePick.uniform,
+        ``LogRank.Spread.protocol_bound, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Halo.amplify, ``LogRank.Halo.cube_rms, ``LogRank.Halo.walsh_lower].contains root then
+    for prior in [``LogRank.Prism.rich, ``LogRank.Fork.ranked, ``LogRank.Fork.dispersion,
+        ``LogRank.Slope.leading, ``LogRank.Beacon.masked,
+        ``LogRank.Weave.whole, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Layers.full_read, ``LogRank.Layers.threshold, ``LogRank.Layers.cube_trace].contains root then
+    for prior in [``LogRank.Halo.amplify, ``LogRank.Halo.cube_log, ``LogRank.Halo.walsh_lower,
+        ``LogRank.Prism.rich, ``LogRank.Fork.dispersion, ``LogRank.Slope.leading,
+        ``LogRank.Beacon.masked, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Shell.trade, ``LogRank.Shell.noise_all, ``LogRank.Layers.extremal_protocol].contains root then
+    for prior in [``LogRank.Halo.amplify, ``LogRank.Halo.cube_rms, ``LogRank.Halo.walsh_lower,
+        ``LogRank.Prism.rich, ``LogRank.Slope.leading, ``LogRank.Beacon.masked,
+        ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Rigid.dichotomy, ``LogRank.Rigid.either_side, ``LogRank.Layers.Split.bound].contains root then
+    for prior in [``LogRank.Layers.full_read, ``LogRank.Layers.rigid_protocol, ``LogRank.Halo.amplify, ``LogRank.Shell.trade,
+        ``LogRank.Slope.leading, ``LogRank.Beacon.masked, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Readout.cube_competition, ``LogRank.Readout.protocol, ``LogRank.Photon.Branch.width, ``LogRank.Photon.easy].contains root then
+    for prior in [``LogRank.Shell.trade, ``LogRank.Shell.shattered, ``LogRank.Halo.cube_rms, ``LogRank.Halo.walsh_lower,
+        ``LogRank.Layers.threshold, ``LogRank.Layers.full_read, ``LogRank.Rigid.dichotomy,
+        ``LogRank.Slope.leading, ``LogRank.Beacon.masked, ``LogRank.Mail.book_value] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Echo.alternative, ``LogRank.Echo.both, ``LogRank.Echo.projection, ``LogRank.Echo.shift].contains root then
+    for prior in [``LogRank.Slope.leading, ``LogRank.Beacon.masked, ``LogRank.Readout.cube_competition, ``LogRank.Readout.protocol,
+        ``LogRank.Photon.easy, ``LogRank.Rigid.clique_protocol, ``LogRank.Prism.rich] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Bracket.alternative, ``LogRank.Bracket.multiple, ``LogRank.Bracket.universal].contains root then
+    for prior in [``LogRank.Slope.leading, ``LogRank.Beacon.masked, ``LogRank.Readout.cube_competition, ``LogRank.Readout.protocol,
+        ``LogRank.Echo.both, ``LogRank.Echo.alternative, ``LogRank.Echo.sample, ``LogRank.Echo.hit, ``LogRank.Bracket.inner, ``LogRank.Bracket.finite] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.SpanList.alternative, ``LogRank.SpanList.bases, ``LogRank.SpanList.simultaneously].contains root then
+    for prior in [``LogRank.Bracket.alternative, ``LogRank.Bracket.finite, ``LogRank.Slope.leading, ``LogRank.Beacon.masked,
+        ``LogRank.Echo.both, ``LogRank.Echo.alternative, ``LogRank.Readout.cube_competition, ``LogRank.Readout.protocol] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Braid.alternative, ``LogRank.Braid.basis, ``LogRank.Braid.tests].contains root then
+    for prior in [``LogRank.Slope.leading, ``LogRank.Beacon.masked, ``LogRank.Echo.alternative, ``LogRank.Bracket.alternative, ``LogRank.SpanList.alternative,
+        ``LogRank.Readout.cube_competition, ``LogRank.Readout.protocol, ``LogRank.Bracket.multiple, ``LogRank.Echo.both] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Glide.alternative, ``LogRank.Glide.large, ``LogRank.Glide.choose].contains root then
+    for prior in [``LogRank.Slope.leading, ``LogRank.Beacon.masked, ``LogRank.Bracket.alternative, ``LogRank.SpanList.alternative,
+        ``LogRank.Braid.alternative, ``LogRank.Braid.rules, ``LogRank.Braid.binary, ``LogRank.Braid.axis, ``LogRank.Braid.multiply, ``LogRank.Bracket.multiple, ``LogRank.Echo.both] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Oracle.alternative, ``LogRank.Oracle.menu, ``LogRank.Latch.basis].contains root then
+    for prior in [``LogRank.Slope.leading, ``LogRank.Beacon.masked, ``LogRank.Bracket.alternative, ``LogRank.SpanList.alternative, ``LogRank.Braid.alternative,
+        ``LogRank.Glide.alternative, ``LogRank.Glide.large, ``LogRank.Braid.sampling, ``LogRank.Braid.multiply, ``LogRank.Bracket.multiple, ``LogRank.Echo.both] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Pledge.alternative, ``LogRank.Pledge.actual, ``LogRank.Pledge.independent].contains root then
+    for prior in [``LogRank.Slope.leading, ``LogRank.Beacon.masked, ``LogRank.Braid.alternative, ``LogRank.Bracket.alternative, ``LogRank.SpanList.alternative,
+        ``LogRank.Oracle.alternative, ``LogRank.Oracle.collapse, ``LogRank.Oracle.fixed, ``LogRank.Oracle.menu, ``LogRank.Oracle.classify, ``LogRank.Oracle.tree, ``LogRank.Glide.alternative] do
       if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
       logInfo m!"EXCLUDES {root} -> {prior}"
   for dep in deps do
