@@ -1,0 +1,130 @@
+import KSFullAmbientCoupling
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(["KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => name.toString.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSAmbient.Step.appendChain ``KSAmbient.Step.appendSquare
+  proofChain env ``KSAmbient.Step.testBase ``KSAmbient.Step.backAction
+  proofChain env ``KSAmbient.Step.testBase ``KSAmbient.Step.backCommute
+  proofChain env ``KSAmbient.Step.testBase ``KSAmbient.Step.backValue
+  proofChain env ``KSAmbient.Step.survives ``KSAmbient.Step.flipLive
+  proofChain env ``KSAmbient.Step.survives ``KSAmbient.Step.duplicate
+  proofChain env ``KSAmbient.Step.survives ``KSAmbient.Step.testLive
+  proofChain env ``KSAmbient.Step.survives ``KSAmbient.Step.testNext
+  proofChain env ``KSAmbient.Step.survives ``KSAmbient.Step.appendClosed
+  proofChain env ``KSAmbient.Step.survives ``KSAmbient.Step.appendChain
+  proofChain env ``KSAmbient.Step.survives ``KSLive.replicate
+  proofChain env ``KSAmbient.Step.tensor ``KSAmbient.Step.survives
+  proofChain env ``KSAmbient.Step.tensor ``KSAmbient.Step.testBase
+  proofChain env ``KSAmbient.Step.tensor ``KSAmbient.Step.extendChain
+  proofChain env ``KSAmbient.Step.tensor ``KSAmbient.Step.extendClosed
+  proofChain env ``KSAmbient.Step.tensor ``KSAmbient.Step.square
+  proofChain env ``KSAmbient.expand ``KSAmbient.Step.tensor
+  proofChain env ``KSAmbient.expand ``KSAmbient.forgetExtra
+  proofChain env ``KSAmbient.concrete ``KSAmbient.expand
+  proofChain env ``KSAmbient.concrete ``KSAmbient.oneFromMany
+  proofChain env ``KSAmbient.concrete ``KSAmbient.turnChain
+  proofChain env ``KSAmbient.concrete ``KSAmbient.turnSquare
+  proofChain env ``KSAmbient.before ``KSAmbient.concrete
+  proofChain env ``KSAmbient.before ``KSKoszul.productSquare
+  proofChain env ``KSAmbient.before ``KSKoszul.differential
+  proofChain env ``KSAmbient.afterEnd ``KSAmbient.concrete
+  proofChain env ``KSAmbient.afterEnd ``KSKoszul.productSquare
+  proofChain env ``KSAmbient.afterEnd ``KSKoszul.differential
+  proofChain env ``KSAmbient.criterion ``KSTag.drawn
+  proofChain env ``KSAmbient.criterion ``KSTag.lowerTest
+  proofChain env ``KSAmbient.atZone ``KSAmbient.criterion
+  proofChain env ``KSAmbient.occupied ``KSTag.setUnion
+  proofChain env ``KSAmbient.occupied ``KSTag.sameRegion
+  proofChain env ``KSAmbient.occupied ``KSOuter.Atlas.nearby
+  proofChain env ``KSAmbient.occupied ``KSOuter.Atlas.supportIff
+  proofChain env ``KSAmbient.sectionTest ``KSAmbient.occupied
+  proofChain env ``KSAmbient.sectionTest ``KSPatch.normalForm
+  proofChain env ``KSAmbient.sectionTest ``KSPatch.sectionAnalytic
+  proofChain env ``KSAmbient.sectionTest ``KSAmbient.atZone
+  proofChain env ``KSAmbient.bandTest ``KSAmbient.sectionTest
+  proofChain env ``KSAmbient.selected ``KSAmbient.spanning
+  proofChain env ``KSAmbient.selected ``KSTag.exactView
+  proofChain env ``KSAmbient.acts ``KSAmbient.before
+  proofChain env ``KSAmbient.acts ``KSAmbient.afterEnd
+  proofChain env ``KSAmbient.placed ``KSAmbient.acts
+  proofChain env ``KSAmbient.placed ``KSAmbient.indexed
+  proofChain env ``KSAmbient.placed ``KSLive.centreCheck
+  proofChain env ``KSAmbient.arranged ``KSAmbient.bandTest
+  proofChain env ``KSAmbient.arranged ``KSAmbient.fits
+  proofChain env ``KSAmbient.arranged ``KSAmbient.placed
+  proofChain env ``KSAmbient.arranged ``KSAmbient.selected
+  proofChain env ``KSAmbient.arranged ``KSAmbient.sectionTest
+  proofChain env ``KSAmbient.front ``KSAmbient.arranged
+  proofChain env ``KSAmbient.front ``KSAmbient.acts
+  proofChain env ``KSAmbient.front ``KSLive.centreCheck
+  proofChain env ``KSAmbient.back ``KSAmbient.arranged
+  proofChain env ``KSAmbient.back ``KSAmbient.acts
+  proofChain env ``KSAmbient.back ``KSLive.centreCheck
+  proofChain env ``KSAmbient.atEvery ``KSAmbient.front
+  proofChain env ``KSAmbient.atEvery ``KSAmbient.back
+  proofChain env ``KSAmbient.along ``KSAmbient.actualEdge
+  proofChain env ``KSAmbient.along ``KSAmbient.atEvery
+  proofChain env ``KSAmbient.along ``KSTag.incident
+  proofChain env ``KSAmbient.negative ``KSAmbient.along
+  proofChain env ``KSAmbient.negative ``KSLive.incidence
+  proofChain env ``KSAmbient.negative ``KSLive.cut
+  proofChain env ``KSAmbient.all ``KSAmbient.negative
+  proofChain env ``KSAmbient.all ``KSAmbient.along
+  proofChain env ``KSAmbient.all ``KSAmbient.front
+  proofChain env ``KSAmbient.all ``KSAmbient.back
+  proofChain env ``KSAmbient.all ``KSAmbient.acts
+  proofChain env ``KSAmbient.all ``KSAmbient.occupied
+  proofChain env ``KSAmbient.all ``KSAmbient.bandTest
+  proofChain env ``KSAmbient.all ``KSAmbient.atZone
+  proofChain env ``KSAmbient.all ``KSAmbient.sectionTest
+  proofChain env ``KSAmbient.all ``KSAmbient.arranged
+  proofChain env ``KSAmbient.all ``KSAmbient.selected
+  proofChain env ``KSAmbient.all ``KSAmbient.placed
+  proofChain env ``KSAmbient.all ``KSAmbient.concrete
+  proofChain env ``KSAmbient.all ``KSAmbient.before
+  proofChain env ``KSAmbient.all ``KSAmbient.afterEnd
+  proofChain env ``KSAmbient.all ``KSAmbient.oneFromMany
+  proofChain env ``KSAmbient.all ``KSAmbient.turnSquare
+  proofChain env ``KSAmbient.all ``KSAmbient.turnChain
+  proofChain env ``KSAmbient.all ``KSAmbient.expand
+  proofChain env ``KSAmbient.all ``KSAmbient.Step.tensor
+  proofChain env ``KSAmbient.all ``KSAmbient.Step.appendSquare
+  proofChain env ``KSAmbient.all ``KSAmbient.Step.appendClosed
+  proofChain env ``KSAmbient.all ``KSAmbient.Step.square
+  proofChain env ``KSAmbient.all ``KSAmbient.Step.backAction
+  proofChain env ``KSAmbient.all ``KSAmbient.Step.backCommute
+  proofChain env ``KSAmbient.all ``KSAmbient.Step.testBase
+  proofChain env ``KSAmbient.all ``KSAmbient.Step.testLive
+  proofChain env ``KSAmbient.all ``KSAmbient.Step.testNext
+  proofChain env ``KSAmbient.all ``KSAmbient.Step.flipLive
+  proofChain env ``KSAmbient.all ``KSLive.replicate
+  proofChain env ``KSAmbient.all ``KSLive.centreCheck
+  proofChain env ``KSAmbient.all ``KSLive.dualTest
+  proofChain env ``KSAmbient.all ``KSTag.negative
+  proofChain env ``KSAmbient.all ``NineTable.strictFromMinors
+  proofChain env ``KSAmbient.all ``KSCov.actualGerm

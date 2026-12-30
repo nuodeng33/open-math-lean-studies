@@ -1,0 +1,118 @@
+import KSFullReframeComparison
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(["KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => name.toString.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSReframe.reverseFrame ``KSReframe.pairCharge
+  proofChain env ``KSReframe.reverseFrame ``KSSeed.LatticeMap.reversePull
+  proofChain env ``KSReframe.reverseFrame ``KSSeed.LatticeMap.pullPlus
+  proofChain env ``KSReframe.replaced ``KSReframe.reverseFrame
+  proofChain env ``KSReframe.replaced ``KSCov.reverse
+  proofChain env ``KSReframe.onBase ``KSReframe.rowVector
+  proofChain env ``KSReframe.onBase ``KSDeck.inSlots
+  proofChain env ``KSReframe.crossing ``KSReframe.parameter
+  proofChain env ``KSReframe.coevaluation ``KSReframe.enters
+  proofChain env ``KSReframe.coevaluation ``KSReframe.replaced
+  proofChain env ``KSReframe.coevaluation ``KSReframe.firstAt
+  proofChain env ``KSReframe.coevaluation ``KSReframe.onBase
+  proofChain env ``KSReframe.coevaluation ``KSCov.enters
+  proofChain env ``KSReframe.evaluation ``KSReframe.leaves
+  proofChain env ``KSReframe.evaluation ``KSReframe.replaced
+  proofChain env ``KSReframe.evaluation ``KSReframe.lastAt
+  proofChain env ``KSReframe.evaluation ``KSReframe.onBase
+  proofChain env ``KSReframe.evaluation ``KSCov.leaves
+  proofChain env ``KSReframe.initial ``KSReframe.starts
+  proofChain env ``KSReframe.initial ``KSReframe.replaced
+  proofChain env ``KSReframe.initial ``KSReframe.crossing
+  proofChain env ``KSReframe.initial ``KSCov.starts
+  proofChain env ``KSReframe.mixed ``KSReframe.via
+  proofChain env ``KSReframe.mixed ``KSReframe.replaced
+  proofChain env ``KSReframe.mixed ``KSReframe.crossing
+  proofChain env ``KSReframe.mixed ``KSCov.via
+  proofChain env ``KSReframe.first ``KSReframe.launch
+  proofChain env ``KSReframe.first ``KSReframe.replaced
+  proofChain env ``KSReframe.first ``KSReframe.crossing
+  proofChain env ``KSReframe.first ``KSCov.source
+  proofChain env ``KSReframe.final ``KSReframe.arrive
+  proofChain env ``KSReframe.final ``KSReframe.replaced
+  proofChain env ``KSReframe.final ``KSReframe.crossing
+  proofChain env ``KSReframe.final ``KSCov.out
+  proofChain env ``KSReframe.singles ``KSReframe.covers
+  proofChain env ``KSReframe.singles ``KSReframe.liftValue
+  proofChain env ``KSReframe.singles ``KSDeck.descends
+  proofChain env ``KSReframe.initialMatched ``KSReframe.first
+  proofChain env ``KSReframe.initialMatched ``KSReframe.matchAt
+  proofChain env ``KSReframe.initialMatched ``KSDeck.routes
+  proofChain env ``KSReframe.initialMatched ``KSDeck.sourceEq
+  proofChain env ``KSReframe.finalMatched ``KSReframe.final
+  proofChain env ``KSReframe.finalMatched ``KSReframe.matchAt
+  proofChain env ``KSReframe.finalMatched ``KSDeck.routes
+  proofChain env ``KSReframe.finalMatched ``KSDeck.targetEq
+  proofChain env ``KSReframe.finalMatched ``KSReframe.finalLive
+  proofChain env ``KSReframe.mixedMatched ``KSReframe.mixed
+  proofChain env ``KSReframe.mixedMatched ``KSReframe.matchAt
+  proofChain env ``KSReframe.mixedMatched ``KSDeck.routes
+  proofChain env ``KSReframe.mixedMatched ``KSDeck.viaEq
+  proofChain env ``KSReframe.mixedMatched ``KSReframe.mixedLive
+  proofChain env ``KSReframe.allMatched ``KSReframe.initialMatched
+  proofChain env ``KSReframe.allMatched ``KSReframe.finalMatched
+  proofChain env ``KSReframe.allMatched ``KSReframe.mixedMatched
+  proofChain env ``KSReframe.inChart ``KSCov.given
+  proofChain env ``KSReframe.inChart ``KSCov.self
+  proofChain env ``KSReframe.comparison ``KSReframe.inChart
+  proofChain env ``KSReframe.comparison ``KSHol.pointOrigin
+  proofChain env ``KSReframe.restricted ``KSReframe.comparison
+  proofChain env ``KSReframe.physical ``KSPatch.physicalValue
+  proofChain env ``KSReframe.physical ``KSPatch.sectionCentre
+  proofChain env ``KSReframe.compared ``KSReframe.allMatched
+  proofChain env ``KSReframe.compared ``KSReframe.restricted
+  proofChain env ``KSReframe.compared ``KSReframe.physical
+  proofChain env ``KSReframe.compared ``KSReframe.via
+  proofChain env ``KSReframe.compared ``KSReframe.launch
+  proofChain env ``KSReframe.compared ``KSReframe.arrive
+  proofChain env ``KSReframe.anywhere ``KSReframe.compared
+  proofChain env ``KSReframe.anywhere ``KSReframe.comparison
+  proofChain env ``KSReframe.anywhere ``KSPatch.everywhere
+  proofChain env ``KSReframe.anywhere ``KSPatch.crossing
+  proofChain env ``KSReframe.anywhere ``KSDeck.cover
+  proofChain env ``KSReframe.anywhere ``KSReframe.replaced
+  proofChain env ``KSReframe.anywhere ``KSReframe.allMatched
+  proofChain env ``KSReframe.anywhere ``KSReframe.crossing
+  proofChain env ``KSReframe.anywhere ``KSDeck.Data.fromPlane
+  proofChain env ``KSReframe.anywhere ``KSDeck.routes
+  proofChain env ``KSReframe.anywhere ``KSReframe.matchAt
+  proofChain env ``KSReframe.anywhere ``KSReframe.mixed
+  proofChain env ``KSReframe.anywhere ``KSReframe.first
+  proofChain env ``KSReframe.anywhere ``KSReframe.final
+  proofChain env ``KSReframe.anywhere ``KSReframe.reverseFrame
+  proofChain env ``KSReframe.anywhere ``KSHol.pointOrigin
+  proofChain env ``KSReframe.anywhere ``KSSeed.LatticeMap.pullPlus
+  proofChain env ``KSReframe.anywhere ``KSSeed.LatticeMap.reversePull
+  proofChain env ``KSReframe.anywhere ``KSCov.classOf
+  proofChain env ``KSReframe.anywhere ``KSCov.via
+  proofChain env ``KSReframe.anywhere ``KSCov.source
+  proofChain env ``KSReframe.anywhere ``KSCov.out

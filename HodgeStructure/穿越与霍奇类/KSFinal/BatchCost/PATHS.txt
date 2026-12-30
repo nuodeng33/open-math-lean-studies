@@ -1,0 +1,111 @@
+import KSFinalBatchCostCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.BatchCost.near_iff
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.BatchCost.savings_eq
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.BatchCost.dual
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.BatchCost.nonnegative
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.auto_optimum
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.BatchCost.charge_ok
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.BatchCost.whole
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.BatchCost.geometric
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.BatchCost.merge_build
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.BatchCost.merge_signal
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.BatchCost.merge_add
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.BatchCost.realize_word
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.Surface.same_signal
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.Surface.solve
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.Surface.deepest
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.Surface.can_extend
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.Surface.fuse
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.Surface.Build.makes
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.Surface.pad_remove
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.CellCost.canonical
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.Dyadic.Fermat.criterion
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.certificate
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.maximal
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.rejected
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.System.join
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.additive_iff
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.oriented
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.height_pair
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.optimum
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.rates_bound
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.rates_nonempty
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.loss
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.shifted
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.affordable
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.returns_add
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.requests_add
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.System.cover
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.System.free
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.height_upper
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.height_add
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.height_zero
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.height_neg
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.height_le
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.filled_bound
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.choose_side
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.ray_plus
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.ray_contains
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.ray_point
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.Valid.scale
+  proofChain env ``KSFinal.BatchCost.least_slack ``KSFinal.AdditiveCost.Valid.pair
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.BatchCost.all_batches
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.BatchCost.dual
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.AdditiveCost.shifted
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.BatchCost.charge_ok
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.BatchCost.whole
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.BatchCost.geometric
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.BatchCost.merge_build
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.BatchCost.merge_signal
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.BatchCost.merge_add
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.BatchCost.realize_word
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.Surface.same_signal
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.Surface.solve
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.Surface.deepest
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.Surface.can_extend
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.Surface.fuse
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.Surface.Build.makes
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.Surface.pad_remove
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.CellCost.canonical
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.Dyadic.Fermat.criterion
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.AdditiveCost.certificate
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.AdditiveCost.maximal
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.AdditiveCost.rejected
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.AdditiveCost.System.join
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.AdditiveCost.additive_iff
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.AdditiveCost.oriented
+  proofChain env ``KSFinal.BatchCost.compare_loss ``KSFinal.AdditiveCost.height_pair
+  proofChain env ``KSFinal.BatchCost.all_batches ``KSFinal.BatchCost.merge_signal
+  proofChain env ``KSFinal.BatchCost.all_batches ``KSFinal.Surface.solve
+  proofChain env ``KSFinal.BatchCost.all_batches ``KSFinal.Surface.same_signal
+  proofChain env ``KSFinal.BatchCost.all_batches ``KSFinal.Dyadic.Fermat.criterion
+  proofChain env ``KSFinal.BatchCost.all_batches ``KSFinal.AdditiveCost.oriented
+  proofChain env ``KSFinal.BatchCost.all_batches ``KSFinal.AdditiveCost.rejected

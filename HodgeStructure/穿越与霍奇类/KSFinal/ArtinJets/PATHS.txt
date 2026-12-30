@@ -1,0 +1,151 @@
+import KSFinalArtinJetsCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","Sections."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.rank_one
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.detects
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.times_zero
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.entries_inj
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.array_entry
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.entries_onto
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.dim_forms
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.dim_quad
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.shadow_in
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.shadow_bot
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.vanishes
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.restrict_apply
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.restrict_inj
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.descends
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.residue_rank
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.stage_two
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.collapse
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.adjustment_mem
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.adjust_scale
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.realize_change
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.lift_criterion
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.upper_dim
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.rank_none
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.line_dim
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.clipped
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.split_rank
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.loss_cap
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.sub_dim
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.choose_inside
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.quotient_map
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.pairing_kernel
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.choose_row
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.leading_row
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.no_first
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.trailing_row
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.only_line
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.build
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.dominates
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.tri_step
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.total_zero
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.step
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.antitone
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.strict
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.ceiling
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.gap
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.classify
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.Classified.frontier
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.strict_bend
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.Classified.hide
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.Classified.first
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.Classified.last
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.Classified.hidden
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.admit_left
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.admit_right
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.pair_left
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.pair_right
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.split_left
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.split_right
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.measured_iff
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.physical
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.full
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.numerical
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.central
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.nineteen_law
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.graph_inj
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.all_values
+  proofChain env ``KSFinal.ArtinJets.count_values ``KSFinal.ArtinJets.hidden_values
+  proofChain env ``KSFinal.ArtinJets.count_values ``Sections.both_losses
+  proofChain env ``KSFinal.ArtinJets.count_values ``Sections.exact_count
+  proofChain env ``KSFinal.ArtinJets.count_values ``Sections.realize
+  proofChain env ``KSFinal.ArtinJets.count_values ``Sections.limit
+  proofChain env ``KSFinal.ArtinJets.count_values ``Sections.mutual_rank
+  proofChain env ``KSFinal.ArtinJets.count_values ``Sections.onto_rank
+  proofChain env ``KSFinal.ArtinJets.count_values ``Sections.first_section
+  proofChain env ``KSFinal.ArtinJets.count_values ``Sections.dual_full
+  proofChain env ``KSFinal.ArtinJets.nineteen_quota ``KSFinal.ArtinJets.Classified.quota
+  proofChain env ``KSFinal.ArtinJets.nineteen_quota ``KSFinal.ArtinJets.Classified.forced
+  proofChain env ``KSFinal.ArtinJets.nineteen_quota ``KSFinal.ArtinJets.physical
+  proofChain env ``KSFinal.ArtinJets.nineteen_quota ``KSFinal.ArtinJets.strict
+  proofChain env ``KSFinal.ArtinJets.nineteen_quota ``KSFinal.ArtinJets.antitone
+  proofChain env ``KSFinal.ArtinJets.nineteen_quota ``KSFinal.ArtinJets.measured_iff
+  proofChain env ``KSFinal.ArtinJets.nineteen_quota ``KSFinal.ArtinJets.leading_row
+  proofChain env ``KSFinal.ArtinJets.nineteen_quota ``KSFinal.ArtinJets.residue_rank
+  proofChain env ``KSFinal.ArtinJets.nineteen_quota ``KSFinal.ArtinJets.vanishes
+  proofChain env ``KSFinal.ArtinJets.nineteen_quota ``KSFinal.ArtinJets.lift_criterion
+  proofChain env ``KSFinal.ArtinJets.nineteen_quota ``KSFinal.ArtinJets.times_zero
+  proofChain env ``KSFinal.ArtinJets.nineteen_quota ``KSFinal.ArtinJets.loss_cap
+  proofChain env ``KSFinal.ArtinJets.nineteen_quota ``Sections.both_losses
+  proofChain env ``KSFinal.ArtinJets.nineteen_quota ``Sections.exact_count
+  proofChain env ``KSFinal.ArtinJets.nineteen_law ``KSFinal.ArtinJets.Classified.hidden
+  proofChain env ``KSFinal.ArtinJets.nineteen_law ``KSFinal.ArtinJets.strict_bend
+  proofChain env ``KSFinal.ArtinJets.nineteen_law ``KSFinal.ArtinJets.gap
+  proofChain env ``KSFinal.ArtinJets.nineteen_law ``KSFinal.ArtinJets.build
+  proofChain env ``KSFinal.ArtinJets.nineteen_law ``KSFinal.ArtinJets.choose_row
+  proofChain env ``KSFinal.ArtinJets.nineteen_law ``KSFinal.ArtinJets.trailing_row
+  proofChain env ``KSFinal.ArtinJets.nineteen_law ``KSFinal.ArtinJets.loss_cap
+  proofChain env ``KSFinal.ArtinJets.nineteen_law ``KSFinal.ArtinJets.clipped
+  proofChain env ``KSFinal.ArtinJets.nineteen_law ``KSFinal.ArtinJets.dim_forms
+  proofChain env ``KSFinal.ArtinJets.nineteen_law ``KSFinal.ArtinJets.collapse
+  proofChain env ``KSFinal.ArtinJets.nineteen_law ``KSFinal.ArtinJets.split_rank
+  proofChain env ``KSFinal.ArtinJets.nineteen_law ``KSFinal.ArtinJets.adjustment_mem
+  proofChain env ``KSFinal.ArtinJets.nineteen_law ``Sections.exact_count
+  proofChain env ``KSFinal.ArtinJets.physical ``KSFinal.ArtinJets.measured_iff
+  proofChain env ``KSFinal.ArtinJets.physical ``KSFinal.ArtinJets.lift_criterion
+  proofChain env ``KSFinal.ArtinJets.physical ``KSFinal.ArtinJets.rank_one
+  proofChain env ``KSFinal.ArtinJets.physical ``KSFinal.ArtinJets.entries_onto
+  proofChain env ``KSFinal.ArtinJets.physical ``KSFinal.ArtinJets.residue_rank
+  proofChain env ``KSFinal.ArtinJets.physical ``KSFinal.ArtinJets.classify
+  proofChain env ``KSFinal.ArtinJets.physical ``KSFinal.ArtinJets.build
+  proofChain env ``KSFinal.ArtinJets.physical ``KSFinal.ArtinJets.leading_row
+  proofChain env ``KSFinal.ArtinJets.physical ``KSFinal.ArtinJets.trailing_row
+  proofChain env ``KSFinal.ArtinJets.physical ``Sections.both_losses
+  proofChain env ``KSFinal.ArtinJets.physical ``Sections.realize
+  proofChain env ``KSFinal.ArtinJets.physical ``Sections.limit
+  proofChain env ``KSFinal.ArtinJets.Classified.hidden ``KSFinal.ArtinJets.Classified.frontier
+  proofChain env ``KSFinal.ArtinJets.Classified.hidden ``KSFinal.ArtinJets.Classified.first
+  proofChain env ``KSFinal.ArtinJets.Classified.hidden ``KSFinal.ArtinJets.Classified.last
+  proofChain env ``KSFinal.ArtinJets.Classified.hidden ``KSFinal.ArtinJets.Classified.hide
+  proofChain env ``KSFinal.ArtinJets.Classified.hidden ``KSFinal.ArtinJets.strict_bend
+  proofChain env ``KSFinal.ArtinJets.Classified.hidden ``KSFinal.ArtinJets.gap
+  proofChain env ``KSFinal.ArtinJets.Classified.hidden ``KSFinal.ArtinJets.step
+  proofChain env ``KSFinal.ArtinJets.Classified.hidden ``KSFinal.ArtinJets.tri_step

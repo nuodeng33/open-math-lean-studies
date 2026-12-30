@@ -1,0 +1,175 @@
+import KSFullPlaneEndpoint
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(["KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => name.toString.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSPlane.shiftPlus ``KSPlane.offsetAdd
+  proofChain env ``KSPlane.tangential ``KSPlane.offset
+  proofChain env ``KSPlane.transport ``KSPlane.tangential
+  proofChain env ``KSPlane.transport ``KSPlane.shiftPlus
+  proofChain env ``KSPlane.torsor ``KSPlane.orbit
+  proofChain env ``KSPlane.torsor ``KSPlane.translates
+  proofChain env ``KSPlane.torsor ``KSPlane.injective
+  proofChain env ``KSPlane.torsor ``KSPlane.unique
+  proofChain env ``KSPlane.torsor ``KSOuter.Atlas.equivalent
+  proofChain env ``KSPlane.torsor ``KSOuter.Atlas.projectLattice
+  proofChain env ``KSPlane.one ``KSPlane.torsor
+  proofChain env ``KSPlane.one ``KSDeck.cover
+  proofChain env ``KSPlane.one ``KSDeck.shiftPlane
+  proofChain env ``KSPlane.one ``KSPlane.transport
+  proofChain env ``KSPlane.one ``KSPlane.resetSector
+  proofChain env ``KSPlane.one ``KSPlane.towards
+  proofChain env ``KSPlane.nextPair ``KSPlane.shiftSame
+  proofChain env ``KSPlane.nextPair ``KSPlane.dropSame
+  proofChain env ``KSPlane.facePair ``KSPlane.nextPair
+  proofChain env ``KSPlane.facePair ``KSPlane.jumpPair
+  proofChain env ``KSPlane.facePair ``KSDeck.Data.successive
+  proofChain env ``KSPlane.nerve ``KSPlane.facePair
+  proofChain env ``KSPlane.nerve ``KSDeck.Data.vertical
+  proofChain env ``KSPlane.nerve ``KSDeck.Data.preserves
+  proofChain env ``KSPlane.restrictFace ``KSPlane.longErase
+  proofChain env ``KSPlane.upD ``KSPlane.upDelta
+  proofChain env ``KSPlane.upD ``KSPlane.inflateHorizontal
+  proofChain env ``KSPlane.upD ``KSPlane.inflateAlt
+  proofChain env ``KSPlane.upD ``KSPlane.inflateFace
+  proofChain env ``KSPlane.downD ``KSPlane.downDelta
+  proofChain env ``KSPlane.downD ``KSPlane.restrictHorizontal
+  proofChain env ``KSPlane.downD ``KSPlane.restrictAlt
+  proofChain env ``KSPlane.downD ``KSPlane.restrictFace
+  proofChain env ``KSPlane.upZero ``KSPlane.upD
+  proofChain env ``KSPlane.upZero ``KSPlane.downD
+  proofChain env ``KSPlane.upZero ``KSPlane.upHom
+  proofChain env ``KSPlane.upZero ``KSPlane.downHom
+  proofChain env ``KSPlane.upZero ``KSPlane.retract
+  proofChain env ``KSPlane.sameSector ``KSDeck.Data.moveZero
+  proofChain env ``KSPlane.sameSector ``KSPlane.fromZero
+  proofChain env ``KSPlane.sameSector ``KSPlane.atZero
+  proofChain env ``KSPlane.sameSector ``KSKoszul.Nerve.compatibility
+  proofChain env ``KSPlane.sampled ``KSPlane.sameSector
+  proofChain env ``KSPlane.sampled ``KSDeck.distinct
+  proofChain env ``KSPlane.returnZero ``KSPlane.sameSector
+  proofChain env ``KSPlane.returnZero ``KSKoszul.Descent.equalClasses
+  proofChain env ``KSPlane.returnZero ``KSPlane.upCycle
+  proofChain env ``KSPlane.returnZero ``KSPlane.downCycle
+  proofChain env ``KSPlane.downZero ``KSPlane.returnZero
+  proofChain env ``KSPlane.downZero ``KSPlane.upZero
+  proofChain env ``KSPlane.downSame ``KSPlane.downZero
+  proofChain env ``KSPlane.compare ``KSPlane.downSame
+  proofChain env ``KSPlane.compare ``KSPlane.downZero
+  proofChain env ``KSPlane.compare ``KSPlane.displaysUp
+  proofChain env ``KSPlane.compare ``KSPlane.displaysDown
+  proofChain env ``KSPlane.compare ``KSPlane.upCycle
+  proofChain env ``KSPlane.compare ``KSPlane.downCycle
+  proofChain env ``KSPlane.Lift.relate ``KSPlane.tangential
+  proofChain env ``KSPlane.Lift.actualFrame ``KSPlane.Lift.placed
+  proofChain env ``KSPlane.Lift.actualFrame ``KSPlane.Lift.relate
+  proofChain env ``KSPlane.Lift.actualFrame ``KSPlane.transport
+  proofChain env ``KSPlane.Lift.actualFrame ``KSDeck.Data.moveValue
+  proofChain env ``KSPlane.Lift.equation ``KSPlane.Lift.scales
+  proofChain env ``KSPlane.Lift.coface ``KSPlane.Lift.actualFrame
+  proofChain env ``KSPlane.Lift.locus ``KSPlane.Lift.four
+  proofChain env ``KSPlane.Lift.locus ``KSPlane.one
+  proofChain env ``KSPlane.Lift.actualIff ``KSPlane.Lift.placed
+  proofChain env ``KSPlane.Lift.actualIff ``KSPlane.resetSector
+  proofChain env ``KSPlane.Lift.descend ``KSPlane.Lift.actualIff
+  proofChain env ``KSPlane.Lift.descend ``KSPlane.compare
+  proofChain env ``KSPlane.Lift.descend ``KSPlane.Lift.equation
+  proofChain env ``KSPlane.Lift.descend ``KSPlane.Lift.coface
+  proofChain env ``KSPlane.Lift.descend ``KSPlane.Lift.round
+  proofChain env ``KSPlane.Lift.descend ``KSPlane.Lift.back
+  proofChain env ``KSPlane.admissible ``KSPlane.primary
+  proofChain env ``KSPlane.admissible ``KSPlane.marked.sub
+  proofChain env ``KSPlane.admissible ``KSPlane.marked.add
+  proofChain env ``KSPlane.row ``KSPlane.agree
+  proofChain env ``KSPlane.row ``KSPlane.law
+  proofChain env ``KSPlane.row ``KSSeed.LatticeMap.pullPlus
+  proofChain env ``KSPlane.row ``KSPlane.value
+  proofChain env ``KSPlane.allEight ``KSPlane.Lift.descend
+  proofChain env ``KSPlane.allEight ``KSDeck.routes
+  proofChain env ``KSPlane.allEight ``KSDeck.allIdeal
+  proofChain env ``KSPlane.Lift.upgrade ``KSPlane.Lift.eval
+  proofChain env ``KSPlane.Lift.upgrade ``KSPlane.Lift.equation
+  proofChain env ``KSPlane.Lift.upgrade ``KSPlane.Lift.coface
+  proofChain env ``KSPlane.Lift.upgrade ``KSPlane.upCycle
+  proofChain env ``KSPlane.Lift.upgrade ``KSPlane.upNonzero
+  proofChain env ``KSPlane.compared ``KSPlane.Lift.upgrade
+  proofChain env ``KSPlane.compared ``KSReframe.compared
+  proofChain env ``KSPlane.anywhere ``KSPlane.compared
+  proofChain env ``KSPlane.anywhere ``KSReframe.anywhere
+  proofChain env ``KSPlane.synchronize ``KSPlane.anywhere
+  proofChain env ``KSPlane.synchronize ``KSAmbient.acts
+  proofChain env ``KSPlane.cut ``KSPlane.synchronize
+  proofChain env ``KSPlane.cut ``KSAmbient.negative
+  proofChain env ``KSPlane.equivalence ``KSPlane.pullPush
+  proofChain env ``KSPlane.equivalence ``KSPlane.pushPull
+  proofChain env ``KSPlane.equivalence ``KSPlane.downZero
+  proofChain env ``KSPlane.equivalence ``KSPlane.upZero
+  proofChain env ``KSPlane.equivalence ``KSPlane.returnZero
+  proofChain env ``KSPlane.equivalence ``KSPlane.sameSector
+  proofChain env ``KSPlane.equivalence ``KSPlane.downD
+  proofChain env ``KSPlane.equivalence ``KSPlane.upD
+  proofChain env ``KSPlane.complete ``KSPlane.allEight
+  proofChain env ``KSPlane.complete ``KSPlane.Lift.locus
+  proofChain env ``KSPlane.complete ``KSPlane.torsor
+  proofChain env ``KSPlane.complete ``KSPlane.transport
+  proofChain env ``KSPlane.complete ``KSPlane.tangential
+  proofChain env ``KSPlane.complete ``KSPlane.orbit
+  proofChain env ``KSPlane.complete ``KSPlane.one
+  proofChain env ``KSPlane.complete ``KSPlane.compare
+  proofChain env ``KSPlane.complete ``KSPlane.returnZero
+  proofChain env ``KSPlane.complete ``KSPlane.upCycle
+  proofChain env ``KSPlane.complete ``KSPlane.downCycle
+  proofChain env ``KSPlane.complete ``KSPlane.downD
+  proofChain env ``KSPlane.complete ``KSPlane.upD
+  proofChain env ``KSPlane.complete ``KSPlane.downSame
+  proofChain env ``KSPlane.complete ``KSPlane.sameSector
+  proofChain env ``KSPlane.complete ``KSPlane.Lift.equation
+  proofChain env ``KSPlane.complete ``KSPlane.Lift.coface
+  proofChain env ``KSPlane.complete ``KSPlane.Lift.actualFrame
+  proofChain env ``KSPlane.complete ``KSPlane.Lift.relate
+  proofChain env ``KSPlane.complete ``KSPlane.Lift.actualIff
+  proofChain env ``KSPlane.complete ``KSPlane.Lift.upgrade
+  proofChain env ``KSPlane.complete ``KSPlane.cut
+  proofChain env ``KSPlane.complete ``KSPlane.incidence
+  proofChain env ``KSPlane.complete ``KSPlane.synchronize
+  proofChain env ``KSPlane.complete ``KSReframe.anywhere
+  proofChain env ``KSPlane.complete ``KSReframe.replaced
+  proofChain env ``KSPlane.complete ``KSReframe.compared
+  proofChain env ``KSPlane.complete ``KSReframe.comparison
+  proofChain env ``KSPlane.complete ``KSCov.classOf
+  proofChain env ``KSPlane.complete ``KSAmbient.sectionTest
+  proofChain env ``KSPlane.complete ``KSAmbient.concrete
+  proofChain env ``KSPlane.complete ``KSAmbient.Step.tensor
+  proofChain env ``KSPlane.complete ``KSLive.assigned
+  proofChain env ``KSPlane.complete ``NineTable.strictFromMinors
+  proofChain env ``KSPlane.complete ``KSDeck.routes
+  proofChain env ``KSPlane.complete ``KSDeck.division
+  proofChain env ``KSPlane.complete ``KSDeck.Data.fromPlane
+  proofChain env ``KSPlane.complete ``KSDeck.Data.allCycles
+  proofChain env ``KSPlane.toCanonical ``KSReframe.correctionPlus
+  proofChain env ``KSPlane.toCanonical ``KSPlane.value
+  proofChain env ``KSPlane.sameInput ``KSPlane.value

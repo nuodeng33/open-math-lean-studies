@@ -1,0 +1,23 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+Symmetry e188b563929b46bc6d2d8c3ba5a805036db3d04da14c5732939998dbfe8d2cc9
+'Jumping.arm_cons' does not depend on any axioms
+'Jumping.cut' depends on axioms: [propext]
+'Jumping.cut'' depends on axioms: [propext]
+'Jumping.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jumping.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jumping.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jumping.firstTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jumping.lowerPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price d4aa9022653579f955ea7fae0b8fcf25187573266f5f0b03e718785f88f9561d
+'Jumping.Price.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jumping.Price.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jumping.Price.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jumping.Price.genericLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jumping.Price.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jumping.Price.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jumping.Price.filtration' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 15 declarations
+leanchecker --fresh TestAlgebraCheck
+replaying TestAlgebraCheck with --fresh
+Kernel replay PASS

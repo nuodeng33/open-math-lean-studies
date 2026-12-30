@@ -1,0 +1,84 @@
+import HaloLaw
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Sections.","LocalArity."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.positions
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.arity
+  proofChain env ``Sections.Mirror.input_and_pairs ``LocalArity.exact_width
+  proofChain env ``Sections.Mirror.input_and_pairs ``LocalArity.excess
+  proofChain env ``Sections.Mirror.input_and_pairs ``LocalArity.localized
+  proofChain env ``Sections.Mirror.input_and_pairs ``LocalArity.short_rows
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.short_limit
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.pin_bound
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.hidden
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.deep
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.force
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.tight
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.height
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.on_column
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.rank_at
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.gain
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.upper
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.two_sides
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.orthogonal
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.shift
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.scalar_pair
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.Mirror.all_pairs
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.exact_pair
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.vectors
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.opposed
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.box_bound
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.lost
+  proofChain env ``Sections.Mirror.input_and_pairs ``Sections.map_rank
+  proofChain env ``Sections.Mirror.input_and_ideals ``Sections.Mirror.positions
+  proofChain env ``Sections.Mirror.input_and_ideals ``Sections.Mirror.scalar_pair
+  proofChain env ``Sections.Mirror.input_and_ideals ``Sections.Mirror.upper
+  proofChain env ``Sections.Mirror.input_and_ideals ``Sections.Mirror.gain
+  proofChain env ``Sections.Mirror.input_and_ideals ``LocalArity.exact_width
+  proofChain env ``Sections.Mirror.positions ``Sections.Mirror.arity
+  proofChain env ``Sections.Mirror.positions ``Sections.Mirror.same_gate
+  proofChain env ``Sections.Mirror.two_sides ``Sections.Mirror.rank_at
+  proofChain env ``Sections.Mirror.two_sides ``Sections.Mirror.first_product
+  proofChain env ``Sections.Mirror.two_sides ``Sections.Mirror.first_kernel
+  proofChain env ``Sections.Mirror.two_sides ``Sections.Mirror.one_fibre
+  proofChain env ``Sections.Mirror.two_sides ``Sections.Mirror.dual_size
+  proofChain env ``Sections.Mirror.two_sides ``Sections.Mirror.inside
+  proofChain env ``Sections.Mirror.gain ``Sections.Mirror.rank_at
+  proofChain env ``Sections.Mirror.gain ``Sections.Mirror.shift
+  proofChain env ``Sections.Mirror.gain ``Sections.Mirror.fringe_tangent
+  proofChain env ``Sections.Mirror.gain ``Sections.Mirror.head_tangent
+  proofChain env ``Sections.Mirror.tight ``Sections.Mirror.reduced_sum
+  proofChain env ``Sections.Mirror.tight ``Sections.Mirror.on_column
+  proofChain env ``Sections.Mirror.pin_bound ``Sections.Mirror.hidden
+  proofChain env ``Sections.Mirror.pin_bound ``Sections.Mirror.deep
+  proofChain env ``Sections.Mirror.pin_bound ``Sections.lost
+  proofChain env ``Sections.Mirror.arity ``LocalArity.exact_width
+  proofChain env ``Sections.Mirror.arity ``Sections.Mirror.force
+  proofChain env ``Sections.Mirror.arity ``Sections.Mirror.short_limit
+  proofChain env ``Sections.Mirror.arity ``Sections.Mirror.local_eq
+  proofChain env ``Sections.Mirror.reflect_unit ``Sections.Mirror.has_inverse

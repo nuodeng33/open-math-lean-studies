@@ -1,0 +1,174 @@
+import KSFullDeckEndpoints
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(["KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => name.toString.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSDeck.division ``KSDeck.smooth
+  proofChain env ``KSDeck.division ``KSDeck.identity
+  proofChain env ``KSDeck.division ``KSGerm.exactAt
+  proofChain env ``KSDeck.division ``KSGerm.extend
+  proofChain env ``KSDeck.division ``KSGerm.smoothAt
+  proofChain env ``KSDeck.regularPair ``KSDeck.cut
+  proofChain env ``KSDeck.regularPair ``KSDeck.monic
+  proofChain env ``KSDeck.regularPair ``KSDeck.keep
+  proofChain env ``KSDeck.regularPair ``KSDeck.drop
+  proofChain env ``KSDeck.regularPair ``KSDeck.division
+  proofChain env ``KSDeck.sequence ``KSDeck.regularPair
+  proofChain env ``KSDeck.sequence ``KSDeck.ker
+  proofChain env ``KSDeck.sequence ``KSDeck.second
+  proofChain env ``KSDeck.kernel ``KSDeck.fixed
+  proofChain env ``KSDeck.kernel ``KSDeck.projected
+  proofChain env ``KSDeck.kernel ``KSDeck.allIdeal
+  proofChain env ``KSDeck.kernel ``KSDeck.landing
+  proofChain env ``KSDeck.onPlane ``KSDeck.kernel
+  proofChain env ``KSDeck.onPlane ``KSKoszul.combinedMap
+  proofChain env ``KSDeck.onPlane ``KSKoszul.combinedPi
+  proofChain env ``KSDeck.variableApply ``KSDeck.scale
+  proofChain env ``KSDeck.variableApply ``KSDeck.sumReg
+  proofChain env ``KSDeck.operator ``KSDeck.post
+  proofChain env ``KSDeck.operator ``KSDeck.sumReg
+  proofChain env ``KSDeck.Data.vertical ``KSDeck.Data.normalAction
+  proofChain env ``KSDeck.Data.vertical ``KSDeck.axes
+  proofChain env ``KSDeck.dropSame ``KSKoszul.dropDrop
+  proofChain env ``KSDeck.shiftSame ``KSKoszul.dropDrop
+  proofChain env ``KSDeck.Data.facePair ``KSDeck.shiftSame
+  proofChain env ``KSDeck.Data.facePair ``KSDeck.dropSame
+  proofChain env ``KSDeck.Data.facePair ``KSDeck.Data.successive
+  proofChain env ``KSDeck.Data.nerve ``KSDeck.Data.facePair
+  proofChain env ``KSDeck.Data.nerve ``KSDeck.Data.vertical
+  proofChain env ``KSDeck.Data.nerve ``KSDeck.Data.preserves
+  proofChain env ``KSDeck.Data.compatible ``KSKoszul.Nerve.compatibility
+  proofChain env ``KSDeck.Data.compatible ``KSDeck.Data.zeroFaces
+  proofChain env ``KSDeck.Data.compatible ``KSDeck.distinct
+  proofChain env ``KSDeck.Data.checkLift ``KSDeck.Data.compatible
+  proofChain env ``KSDeck.Data.checkLift ``KSKoszul.Descent.extend
+  proofChain env ``KSDeck.Data.allCycles ``KSKoszul.Descent.nonzeroClasses
+  proofChain env ``KSDeck.Data.allCycles ``KSDeck.distinct
+  proofChain env ``KSDeck.Data.allCycles ``KSDeck.onPlane
+  proofChain env ``KSDeck.Data.fromPlane ``KSDeck.Data.allCycles
+  proofChain env ``KSDeck.Data.fromPlane ``KSDeck.Data.checkLift
+  proofChain env ``KSDeck.Data.fromPlane ``KSDeck.shiftPlane
+  proofChain env ``KSDeck.lies ``KSDeck.parameters
+  proofChain env ``KSDeck.lies ``KSPatch.natural
+  proofChain env ``KSDeck.transformed ``KSSeed.LatticeMap.reversePull
+  proofChain env ``KSDeck.transformed ``KSDeck.translate
+  proofChain env ``KSDeck.replaced ``KSDeck.transformed
+  proofChain env ``KSDeck.replaced ``KSCov.reverse
+  proofChain env ``KSDeck.System.regular ``KSDeck.System.inverse
+  proofChain env ``KSDeck.System.regular ``KSDeck.pre
+  proofChain env ``KSDeck.System.regular ``KSDeck.shiftAnalytic
+  proofChain env ``KSDeck.Frame.pair ``KSDeck.Frame.reversed
+  proofChain env ``KSDeck.Frame.pair ``KSDeck.Frame.advance
+  proofChain env ``KSDeck.Frame.pair ``KSDeck.mult
+  proofChain env ``KSDeck.frame ``KSDeck.observed
+  proofChain env ``KSDeck.frame ``KSDeck.forwardEntry
+  proofChain env ``KSDeck.frame ``KSDeck.translate
+  proofChain env ``KSDeck.frame ``KSSeed.LatticeMap.pullZero
+  proofChain env ``KSDeck.frame ``KSSeed.LatticeMap.pullPlus
+  proofChain env ``KSDeck.viaReg ``KSDeck.operator
+  proofChain env ``KSDeck.viaReg ``KSDeck.entering
+  proofChain env ``KSDeck.viaReg ``KSDeck.leaving
+  proofChain env ``KSDeck.viaReg ``KSDeck.mult
+  proofChain env ``KSDeck.viaReg ``KSDeck.outer
+  proofChain env ``KSDeck.sourceReg ``KSDeck.starting
+  proofChain env ``KSDeck.sourceReg ``KSDeck.entering
+  proofChain env ``KSDeck.targetReg ``KSDeck.leaving
+  proofChain env ``KSDeck.targetReg ``KSDeck.operator
+  proofChain env ``KSDeck.viaFixed ``KSCov.via
+  proofChain env ``KSDeck.viaFixed ``KSDeck.mixed
+  proofChain env ``KSDeck.viaFixed ``KSDeck.lies
+  proofChain env ``KSDeck.viaFixed ``KSDeck.replaced
+  proofChain env ``KSDeck.sourceFixed ``KSCov.source
+  proofChain env ``KSDeck.sourceFixed ``KSDeck.active
+  proofChain env ``KSDeck.sourceFixed ``KSDeck.lies
+  proofChain env ``KSDeck.sourceFixed ``KSDeck.replaced
+  proofChain env ``KSDeck.targetFixed ``KSCov.out
+  proofChain env ``KSDeck.targetFixed ``KSDeck.final
+  proofChain env ``KSDeck.targetFixed ``KSDeck.lies
+  proofChain env ``KSDeck.targetFixed ``KSDeck.replaced
+  proofChain env ``KSDeck.middleGlobal ``KSDeck.Data.fromPlane
+  proofChain env ``KSDeck.middleGlobal ``KSDeck.viaFixed
+  proofChain env ``KSDeck.middleGlobal ``KSDeck.viaNZ
+  proofChain env ``KSDeck.middleGlobal ``KSDeck.viaEq
+  proofChain env ``KSDeck.middleGlobal ``KSDeck.viaReg
+  proofChain env ``KSDeck.sourceGlobal ``KSDeck.Data.fromPlane
+  proofChain env ``KSDeck.sourceGlobal ``KSDeck.sourceFixed
+  proofChain env ``KSDeck.sourceGlobal ``KSLocal.Reflection.unitSource
+  proofChain env ``KSDeck.sourceGlobal ``KSDeck.sourceEq
+  proofChain env ``KSDeck.sourceGlobal ``KSDeck.sourceReg
+  proofChain env ``KSDeck.targetGlobal ``KSDeck.Data.fromPlane
+  proofChain env ``KSDeck.targetGlobal ``KSDeck.targetFixed
+  proofChain env ``KSDeck.targetGlobal ``KSDeck.targetNZ
+  proofChain env ``KSDeck.targetGlobal ``KSDeck.targetEq
+  proofChain env ``KSDeck.targetGlobal ``KSDeck.targetReg
+  proofChain env ``KSDeck.routes ``KSDeck.Data.realize
+  proofChain env ``KSDeck.routes ``KSDeck.Data.existsPair
+  proofChain env ``KSDeck.routes ``KSDeck.middleGlobal
+  proofChain env ``KSDeck.routes ``KSDeck.sourceGlobal
+  proofChain env ``KSDeck.routes ``KSDeck.targetGlobal
+  proofChain env ``KSDeck.projectedSlots ``KSDeck.inSlots
+  proofChain env ``KSDeck.projectedSlots ``KSPatch.natural
+  proofChain env ``KSDeck.cover ``KSDeck.represents
+  proofChain env ``KSDeck.cover ``KSDeck.liftable
+  proofChain env ``KSDeck.cover ``KSDeck.descends
+  proofChain env ``KSDeck.torsor ``KSDeck.orbitExact
+  proofChain env ``KSDeck.torsor ``KSDeck.orbit
+  proofChain env ``KSDeck.all ``KSDeck.routes
+  proofChain env ``KSDeck.all ``KSDeck.cover
+  proofChain env ``KSDeck.all ``KSDeck.torsor
+  proofChain env ``KSDeck.all ``KSDeck.projectedSlots
+  proofChain env ``KSDeck.all ``KSDeck.replaced
+  proofChain env ``KSDeck.all ``KSDeck.Data.fromPlane
+  proofChain env ``KSDeck.all ``KSDeck.Data.checkLift
+  proofChain env ``KSDeck.all ``KSDeck.Data.allCycles
+  proofChain env ``KSDeck.all ``KSDeck.Data.compatible
+  proofChain env ``KSDeck.all ``KSDeck.Data.existsPair
+  proofChain env ``KSDeck.all ``KSDeck.Data.facePair
+  proofChain env ``KSDeck.all ``KSDeck.Data.vertical
+  proofChain env ``KSDeck.all ``KSDeck.shiftSame
+  proofChain env ``KSDeck.all ``KSDeck.dropSame
+  proofChain env ``KSDeck.all ``KSDeck.kernel
+  proofChain env ``KSDeck.all ``KSDeck.allIdeal
+  proofChain env ``KSDeck.all ``KSDeck.division
+  proofChain env ``KSDeck.all ``KSDeck.onPlane
+  proofChain env ``KSDeck.all ``KSDeck.viaFixed
+  proofChain env ``KSDeck.all ``KSDeck.sourceFixed
+  proofChain env ``KSDeck.all ``KSDeck.targetFixed
+  proofChain env ``KSDeck.all ``KSDeck.transformed
+  proofChain env ``KSDeck.all ``KSDeck.entering
+  proofChain env ``KSDeck.all ``KSDeck.leaving
+  proofChain env ``KSDeck.all ``KSDeck.viaEq
+  proofChain env ``KSDeck.all ``KSDeck.sourceEq
+  proofChain env ``KSDeck.all ``KSDeck.targetEq
+  proofChain env ``KSDeck.all ``KSSeed.LatticeMap.reversePull
+  proofChain env ``KSDeck.all ``KSCov.via
+  proofChain env ``KSDeck.all ``KSCov.source
+  proofChain env ``KSDeck.all ``KSCov.out
+  proofChain env ``KSDeck.all ``KSGerm.exactAt
+  proofChain env ``KSDeck.all ``KSGerm.extend
+  proofChain env ``KSDeck.all ``KSKoszul.Descent.extend
+  proofChain env ``KSDeck.all ``KSKoszul.Descent.nonzeroClasses

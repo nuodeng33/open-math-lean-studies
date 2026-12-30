@@ -1,0 +1,136 @@
+import KSFinalUniversalCostCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead.","SupportChoice.","StructureCompetition.","SpectralMenu."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.form
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.injective
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.full_conductor
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.one_present
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.root_read
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.at_top
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.top_entry
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.lengths
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.loaded
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.attain
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.charged
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.weighted_entry
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.label_entry
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.label_anchor
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.anchor_pay
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.anchor_build
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.anchor_size
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.weighted_anchor
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.extend_piece
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.extend_spot
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.extra_index
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.valid
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.shade_zero_one
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.pure_intrinsic
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.pure_binary
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.binary_total
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.binary_zero
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.quote_exact
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.common
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.cover_game
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.cover_zero
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.discounted
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.envelope
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.dominates
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.shortfall_nonneg
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.shortfall_one
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.loss_single
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.no_loss
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.some_column
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.active
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.simultaneous
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.pass
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.UniversalCost.projection
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.Helly.team_exists
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.Helly.Team.compact
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.Helly.piece_sum
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.Helly.shade_piece
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.Helly.shade_valid
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.Surface.fuse
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.Surface.same_signal
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.CellCost.step
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.CellCost.leaf
+  proofChain env ``KSFinal.UniversalCost.realize ``KSFinal.Dyadic.Fermat.criterion
+  proofChain env ``KSFinal.UniversalCost.realize ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.UniversalCost.realize ``SupportChoice.minimum
+  proofChain env ``KSFinal.UniversalCost.realize ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.UniversalCost.realize ``StructureCompetition.W_le_of_domination
+  proofChain env ``KSFinal.UniversalCost.integer_games ``KSFinal.UniversalCost.form
+  proofChain env ``KSFinal.UniversalCost.integer_games ``KSFinal.UniversalCost.game_intrinsic
+  proofChain env ``KSFinal.UniversalCost.integer_games ``KSFinal.UniversalCost.pure_intrinsic
+  proofChain env ``KSFinal.UniversalCost.integer_games ``KSFinal.UniversalCost.cover_game
+  proofChain env ``KSFinal.UniversalCost.integer_games ``KSFinal.UniversalCost.simultaneous
+  proofChain env ``KSFinal.UniversalCost.integer_games ``KSFinal.UniversalCost.common
+  proofChain env ``KSFinal.UniversalCost.integer_games ``KSFinal.UniversalCost.charged
+  proofChain env ``KSFinal.UniversalCost.integer_games ``KSFinal.UniversalCost.dominates
+  proofChain env ``KSFinal.UniversalCost.integer_games ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.UniversalCost.integer_games ``SupportChoice.minimum
+  proofChain env ``KSFinal.UniversalCost.integer_games ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.UniversalCost.least_degree ``KSFinal.UniversalCost.obstruction
+  proofChain env ``KSFinal.UniversalCost.least_degree ``KSFinal.UniversalCost.universal
+  proofChain env ``KSFinal.UniversalCost.least_degree ``KSFinal.Helly.additivity
+  proofChain env ``KSFinal.UniversalCost.least_degree ``KSFinal.Helly.glue
+  proofChain env ``KSFinal.UniversalCost.least_degree ``KSFinal.Helly.partial_solution
+  proofChain env ``KSFinal.UniversalCost.least_degree ``KSFinal.Rounding.all_prices
+  proofChain env ``KSFinal.UniversalCost.least_degree ``KSFinal.Surface.simultaneous
+  proofChain env ``KSFinal.UniversalCost.least_degree ``KSFinal.Helly.Team.compact
+  proofChain env ``KSFinal.UniversalCost.least_degree ``KSFinal.UniversalCost.charged
+  proofChain env ``KSFinal.UniversalCost.least_degree ``KSFinal.UniversalCost.no_loss
+  proofChain env ``KSFinal.UniversalCost.least_degree ``KSFinal.UniversalCost.common
+  proofChain env ``KSFinal.UniversalCost.least_degree ``KSFinal.Surface.Build.lower
+  proofChain env ``KSFinal.UniversalCost.least_degree ``KSFinal.Surface.quartet_support
+  proofChain env ``KSFinal.UniversalCost.least_degree ``KSFinal.CellCost.peak
+  proofChain env ``KSFinal.UniversalCost.least_degree ``KSFinal.CellCost.four_bound
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``KSFinal.UniversalCost.threshold
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``KSFinal.UniversalCost.single_intrinsic
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``KSFinal.UniversalCost.one_mix
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``KSFinal.UniversalCost.average
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``KSFinal.UniversalCost.ring_col
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``KSFinal.UniversalCost.even_loss
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``KSFinal.UniversalCost.ring_sum
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``KSFinal.UniversalCost.ring_zero
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``KSFinal.UniversalCost.injective
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``KSFinal.UniversalCost.form
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``KSFinal.UniversalCost.charged
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``KSFinal.UniversalCost.dominates
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``KSFinal.UniversalCost.cover_game
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``KSFinal.Helly.Team.compact
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``SupportChoice.minimum
+  proofChain env ``KSFinal.UniversalCost.whole_grid ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.UniversalCost.single_intrinsic ``KSFinal.UniversalCost.average
+  proofChain env ``KSFinal.UniversalCost.single_intrinsic ``KSFinal.UniversalCost.even_loss
+  proofChain env ``KSFinal.UniversalCost.single_intrinsic ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``KSFinal.UniversalCost.pure_intrinsic ``KSFinal.UniversalCost.cover_zero
+  proofChain env ``KSFinal.UniversalCost.pure_intrinsic ``KSFinal.UniversalCost.no_loss
+  proofChain env ``KSFinal.UniversalCost.pure_intrinsic ``KSFinal.UniversalCost.loss_single
+  proofChain env ``KSFinal.UniversalCost.pure_intrinsic ``StructureCompetition.theorem1_simultaneous_minimum
