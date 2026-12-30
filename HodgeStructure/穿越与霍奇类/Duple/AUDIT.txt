@@ -1,0 +1,51 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+DupleSurface 08d197186a64706fbd96df9d7d33c39ad9437ffe07df14bd1869825a807b49af
+DupleSlots 9825c7d4b523d00cb55133023317970103c470786e4df55390b4f7f7f2ade5d5
+DupleMenu d5b52dd1bb02500af0e3382651c15362bb8548d0b0fb8160ca6d9c89656ed98e
+DupleAssign 3bd36886fac669ef55d4a95d3c722d8eee365596bbefddba593d80e6c475ffaa
+DupleSpin 696a955aa78455b21d598022577a8e0ffaae4a34d97d80383c6f7930f68e2b44
+DupleAudit 5c559d8a80d123c2b239069187459ffb3b9b9c091173a91f2390282cb44386e8
+'Duple.double_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duple.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duple.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duple.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duple.holomorphic' does not depend on any axioms
+'Duple.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duple.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duple.convert' does not depend on any axioms
+'Duple.defect' does not depend on any axioms
+'Duple.align' does not depend on any axioms
+'Duple.together' does not depend on any axioms
+'Duple.characterize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duple.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duple.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duple.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duple.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duple.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duple.two' depends on axioms: [propext]
+'Duple.levels' depends on axioms: [propext]
+'Duple.count' does not depend on any axioms
+'Duple.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duple.eitherEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 22 declarations
+Clean build PASS (local files)
+Inspector 7b0687e127f3dbf5cf8d0da6f584e98b431ee0c8e47ebece8bb45a23a6ddfdad
+Duple.two -> Duple.together
+Duple.two -> Duple.together -> Duple.align
+Duple.two -> Duple.together -> Duple.convert
+Duple.packed -> Duple.arrange
+Duple.packed -> Duple.minimum
+Duple.packed -> Duple.minimum -> Duple.minimum._simp_1_1 -> Duple.characterize
+Duple.gain -> Duple.arrange
+Duple.gain -> Duple.diagonal
+Duple.gain -> Duple.diagonal -> Duple.characterize
+Duple.minimum -> Duple.minimum._simp_1_1 -> Duple.characterize
+Duple.diagonal -> Duple.characterize
+Duple.equality -> Duple.characterize
+Proof term paths PASS: 12
+Local module replay PASS 6
+leanchecker --fresh DupleAudit
+replaying DupleAudit with --fresh
+Kernel replay PASS
