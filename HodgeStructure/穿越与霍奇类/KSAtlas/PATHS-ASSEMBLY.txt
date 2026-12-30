@@ -1,0 +1,74 @@
+import KSFullAssemblyTables
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(["KSKoszul.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => name.toString.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSAssembly.primary ``KSBlock.diagonal
+  proofChain env ``KSAssembly.terminal ``KSBlock.diagonalIn
+  proofChain env ``KSAssembly.via ``KSBlock.crossed
+  proofChain env ``KSAssembly.fixedIn ``KSBlock.single
+  proofChain env ``KSAssembly.fixedOut ``KSBlock.single
+  proofChain env ``KSAssembly.direct ``KSAssembly.primary
+  proofChain env ``KSAssembly.direct ``KSAssembly.terminal
+  proofChain env ``KSAssembly.direct ``KSAssembly.via
+  proofChain env ``KSAssembly.direct ``KSAssembly.fixedIn
+  proofChain env ``KSAssembly.direct ``KSAssembly.fixedOut
+  proofChain env ``KSAssembly.direct ``KSJoin.directAll
+  proofChain env ``KSAssembly.fixedB ``KSAssembly.fixedIn
+  proofChain env ``KSAssembly.fixedC ``KSAssembly.fixedOut
+  proofChain env ``KSAssembly.opposite ``KSAssembly.primary
+  proofChain env ``KSAssembly.opposite ``KSAssembly.terminal
+  proofChain env ``KSAssembly.opposite ``KSAssembly.via
+  proofChain env ``KSAssembly.opposite ``KSAssembly.fixedB
+  proofChain env ``KSAssembly.opposite ``KSAssembly.fixedC
+  proofChain env ``KSAssembly.opposite ``KSJoin.reverseAll
+  proofChain env ``KSAssembly.launchAt ``KSBlock.detectIn
+  proofChain env ``KSAssembly.launchAt ``KSBlock.sameIn
+  proofChain env ``KSAssembly.finishAt ``KSBlock.detectOut
+  proofChain env ``KSAssembly.finishAt ``KSBlock.sameOut
+  proofChain env ``KSAssembly.mixedAt ``KSBlock.detectPair
+  proofChain env ``KSAssembly.mixedAt ``KSBlock.samePair
+  proofChain env ``KSAssembly.positiveAll ``KSReadout.forward
+  proofChain env ``KSAssembly.positiveAll ``KSAssembly.launchAt
+  proofChain env ``KSAssembly.positiveAll ``KSAssembly.finishAt
+  proofChain env ``KSAssembly.positiveAll ``KSAssembly.mixedAt
+  proofChain env ``KSAssembly.negativeAll ``KSReadout.backward
+  proofChain env ``KSAssembly.negativeAll ``KSAssembly.launchAt
+  proofChain env ``KSAssembly.negativeAll ``KSAssembly.finishAt
+  proofChain env ``KSAssembly.negativeAll ``KSAssembly.mixedAt
+  proofChain env ``KSAssembly.all ``KSAssembly.direct
+  proofChain env ``KSAssembly.all ``KSAssembly.opposite
+  proofChain env ``KSAssembly.all ``KSAssembly.positiveAll
+  proofChain env ``KSAssembly.all ``KSAssembly.negativeAll
+  proofChain env ``KSAssembly.all ``KSFactors.all
+  proofChain env ``KSAssembly.all ``KSPush.all
+  proofChain env ``KSAssembly.all ``KSBlock.detectPair
+  proofChain env ``KSAssembly.all ``KSBar.square
+  proofChain env ``KSAssembly.all ``KSCap.chain
+  proofChain env ``KSAssembly.all ``KSCap.composed
+  proofChain env ``KSAssembly.all ``KSModel.Tensor.obstruction
+  proofChain env ``KSAssembly.all ``KSInflate.synchronized

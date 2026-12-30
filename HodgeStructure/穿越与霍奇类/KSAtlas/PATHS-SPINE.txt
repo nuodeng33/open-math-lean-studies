@@ -1,0 +1,88 @@
+import KSFullSpineAll
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !(["KSKoszul.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => name.toString.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => n.toString.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSSpine.direct ``KSAssembly.direct
+  proofChain env ``KSSpine.direct ``KSPorts.before
+  proofChain env ``KSSpine.direct ``KSPorts.full
+  proofChain env ``KSSpine.reverse ``KSAssembly.opposite
+  proofChain env ``KSSpine.reverse ``KSPorts.before
+  proofChain env ``KSSpine.reverse ``KSPorts.full
+  proofChain env ``KSSpine.opening ``KSAssembly.direct
+  proofChain env ``KSSpine.openingDual ``KSAssembly.opposite
+  proofChain env ``KSSpine.start ``KSRidge.first
+  proofChain env ``KSSpine.start ``KSAssembly.positiveAll
+  proofChain env ``KSSpine.start ``KSSpine.opening
+  proofChain env ``KSSpine.startDual ``KSRidge.first
+  proofChain env ``KSSpine.startDual ``KSAssembly.negativeAll
+  proofChain env ``KSSpine.startDual ``KSSpine.openingDual
+  proofChain env ``KSSpine.closing ``KSAssembly.direct
+  proofChain env ``KSSpine.closingDual ``KSAssembly.opposite
+  proofChain env ``KSSpine.finish ``KSRidge.final
+  proofChain env ``KSSpine.finish ``KSAssembly.positiveAll
+  proofChain env ``KSSpine.finish ``KSSpine.closing
+  proofChain env ``KSSpine.finishDual ``KSRidge.final
+  proofChain env ``KSSpine.finishDual ``KSAssembly.negativeAll
+  proofChain env ``KSSpine.finishDual ``KSSpine.closingDual
+  proofChain env ``KSSpine.locations ``KSArrow.firstMixed
+  proofChain env ``KSSpine.locations ``KSArrow.firstEdge
+  proofChain env ``KSSpine.locations ``KSArrow.lastMixed
+  proofChain env ``KSSpine.locations ``KSArrow.lastEdge
+  proofChain env ``KSSpine.diagonal ``KSSpine.locations
+  proofChain env ``KSSpine.diagonal ``KSRecode.enter
+  proofChain env ``KSSpine.diagonal ``KSRecode.leave
+  proofChain env ``KSSpine.diagonal ``KSRecode.atlas
+  proofChain env ``KSSpine.diagonal ``KSSingle.self
+  proofChain env ``KSSpine.diagonal ``KSPorts.pass
+  proofChain env ``KSSpine.diagonal ``KSAssembly.direct
+  proofChain env ``KSSpine.diagonalDual ``KSSpine.locations
+  proofChain env ``KSSpine.diagonalDual ``KSRecode.leaveDual
+  proofChain env ``KSSpine.diagonalDual ``KSRecode.enterDual
+  proofChain env ``KSSpine.diagonalDual ``KSRecode.atlas
+  proofChain env ``KSSpine.diagonalDual ``KSSingle.self
+  proofChain env ``KSSpine.diagonalDual ``KSPorts.pass
+  proofChain env ``KSSpine.diagonalDual ``KSAssembly.opposite
+  proofChain env ``KSSpine.center ``KSRidge.middle
+  proofChain env ``KSSpine.center ``KSSpine.locations
+  proofChain env ``KSSpine.center ``KSAssembly.positiveAll
+  proofChain env ``KSSpine.center ``KSSpine.diagonal
+  proofChain env ``KSSpine.centerDual ``KSRidge.middle
+  proofChain env ``KSSpine.centerDual ``KSSpine.locations
+  proofChain env ``KSSpine.centerDual ``KSAssembly.negativeAll
+  proofChain env ``KSSpine.centerDual ``KSSpine.diagonalDual
+  proofChain env ``KSSpine.twoSided ``KSSpine.direct
+  proofChain env ``KSSpine.twoSided ``KSSpine.reverse
+  proofChain env ``KSSpine.twoSided ``KSSpine.start
+  proofChain env ``KSSpine.twoSided ``KSSpine.startDual
+  proofChain env ``KSSpine.twoSided ``KSSpine.finish
+  proofChain env ``KSSpine.twoSided ``KSSpine.finishDual
+  proofChain env ``KSSpine.twoSided ``KSSpine.center
+  proofChain env ``KSSpine.twoSided ``KSSpine.centerDual
+  proofChain env ``KSSpine.twoSided ``KSPorts.shifted
+  proofChain env ``KSSpine.twoSided ``KSRecode.intertwine
+  proofChain env ``KSSpine.twoSided ``KSRecode.cycle
