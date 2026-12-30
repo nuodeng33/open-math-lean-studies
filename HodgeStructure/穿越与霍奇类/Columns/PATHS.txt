@@ -1,0 +1,75 @@
+import ColumnsWitness
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Columns."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Columns.minimum ``Columns.make
+  proofChain env ``Columns.minimum ``Columns.best
+  proofChain env ``Columns.minimum ``Columns.bound
+  proofChain env ``Columns.minimum ``Columns.bound_inj
+  proofChain env ``Columns.minimum ``Columns.pessimistic
+  proofChain env ``Columns.minimum ``Columns.compare
+  proofChain env ``Columns.minimum ``Columns.ideal
+  proofChain env ``Columns.minimum ``Columns.linear
+  proofChain env ``Columns.minimum ``Columns.secant
+  proofChain env ``Columns.minimum ``Columns.convex
+  proofChain env ``Columns.minimum ``Columns.decreasing
+  proofChain env ``Columns.minimum ``Columns.gap_step
+  proofChain env ``Columns.minimum ``Columns.tight
+  proofChain env ``Columns.minimum ``Columns.distinct
+  proofChain env ``Columns.minimum ``Columns.partition
+  proofChain env ``Columns.minimum ``Columns.total
+  proofChain env ``Columns.minimum ``Columns.lower
+  proofChain env ``Columns.minimum ``Columns.upper
+  proofChain env ``Columns.minimum ``Columns.pos
+  proofChain env ``Columns.minimum ``Columns.recurrence
+  proofChain env ``Columns.minimum ``Columns.sheet
+  proofChain env ``Columns.minimum ``Columns.readout
+  proofChain env ``Columns.minimum ``Columns.paid_step
+  proofChain env ``Columns.minimum ``Columns.tally_nil
+  proofChain env ``Columns.minimum ``Columns.tally_count
+  proofChain env ``Columns.minimum ``Columns.tally_step
+  proofChain env ``Columns.minimum ``Columns.split_word
+  proofChain env ``Columns.compare ``Columns.ideal
+  proofChain env ``Columns.compare ``Columns.pessimistic
+  proofChain env ``Columns.compare ``Columns.total
+  proofChain env ``Columns.compare ``Columns.secant
+  proofChain env ``Columns.compare ``Columns.decreasing
+  proofChain env ``Columns.compare ``Columns.convex
+  proofChain env ``Columns.best ``Columns.tally_count
+  proofChain env ``Columns.best ``Columns.split_word
+  proofChain env ``Columns.best ``Columns.pessimistic
+  proofChain env ``Columns.best ``Columns.ideal
+  proofChain env ``Columns.best ``Columns.lower
+  proofChain env ``Columns.best ``Columns.upper
+  proofChain env ``Columns.best ``Columns.sheet
+  proofChain env ``Columns.lower ``Columns.paid_nil
+  proofChain env ``Columns.lower ``Columns.paid_step
+  proofChain env ``Columns.lower ``Columns.recurrence
+  proofChain env ``Columns.upper ``Columns.pos
+  proofChain env ``Columns.upper ``Columns.recurrence
+  proofChain env ``Columns.upper ``Columns.paid_step

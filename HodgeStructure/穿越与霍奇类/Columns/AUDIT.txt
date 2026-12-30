@@ -1,0 +1,101 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ColumnsRow 89c2a1a367459565e7cc18bf33e83b9cb7e397273a974ca60be2c6f88b493faf
+ColumnsConvex ed92a82ad81c5fa48814a5faa9569dcc5f9c239056a9095719c7e3923abcc73a
+ColumnsSecant 89311cd64dae25272c4f41b180b32a4ef470c2b2b09ae814cf9027702a03b0f9
+ColumnsMatrix e147051808a9d3df6767fdfbed8daf4c13eb44a9eedbe63e75dde125da51acd6
+ColumnsCompare a7807bdc50eb0ee0b0ce9d93a274dbd945e58b9b68996de68956e1de275f4ba4
+ColumnsMatch c782cc48b17a3a585530602916a018d791907267539fc9e47b9f13897ae4b265
+ColumnsBounds 3e6334af4a6a59b13f02602b52bd41c2d2b9700f8ac27c373021e58f3a257da1
+ColumnsPolynomial 1a7c281b244b765302ba19adfcc83fdc7413a63398da23aa62929ba8ff2fb587
+ColumnsWords 2615970b2cd36777ed883476a99a68471015a2a4ff38c7cc79d72a38ff856296
+ColumnsCount 10ced7f278f086eb565bb422c8fff2613ac0df415943ffb9d5e1776991c2de96
+ColumnsAll 754a3848bd6f442da25f2b7923e446654b1100cd67f157d6bd335f2db036c0a3
+ColumnsWitness a80a59fe81ce97d29d86e6dcd897f7ca24b16e93eb3cb2e403afc164e1a4ed1f
+ColumnsAudit d1c1810eff272cfca9ebf9beb1f9cead59f061ce9926310adc9973afd9df1100
+'Columns.gap_step' depends on axioms: [propext, Quot.sound]
+'Columns.intro_head' does not depend on any axioms
+'Columns.slope_step' depends on axioms: [propext, Quot.sound]
+'Columns.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.pessimistic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.recurrence' depends on axioms: [propext, Quot.sound]
+'Columns.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.paid_step' depends on axioms: [propext]
+'Columns.paid_nil' depends on axioms: [propext]
+'Columns.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.split_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.tally_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.tally_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.tally_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.bound_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.make' depends on axioms: [propext, Quot.sound]
+'Columns.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 31 declarations
+Clean build PASS (local files)
+Inspector 89a2e9e80035ae152aacda2eca53080a453afba52a386eee8b80502995d9dc14
+Columns.minimum -> Columns.make
+Columns.minimum -> Columns.best
+Columns.minimum -> Columns.best -> Columns.bound
+Columns.minimum -> Columns.best -> Columns.bound_inj
+Columns.minimum -> Columns.best -> Columns.bound -> Columns.pessimistic
+Columns.minimum -> Columns.best -> Columns.compare
+Columns.minimum -> Columns.best -> Columns.bound_inj -> Columns.ideal
+Columns.minimum -> Columns.best -> Columns.bound -> Columns.pessimistic -> Columns.linear
+Columns.minimum -> Columns.best -> Columns.bound -> Columns.pessimistic -> Columns.secant
+Columns.minimum -> Columns.best -> Columns.bound -> Columns.pessimistic -> Columns.secant -> Columns.decreasing -> Columns.convex
+Columns.minimum -> Columns.best -> Columns.bound -> Columns.pessimistic -> Columns.secant -> Columns.decreasing
+Columns.minimum -> Columns.best -> Columns.bound -> Columns.pessimistic -> Columns.secant -> Columns.decreasing -> Columns.convex -> Columns.slope_step -> Columns.gap_step
+Columns.minimum -> Columns.best -> Columns.bound_inj -> Columns.ideal -> Columns.tight
+Columns.minimum -> Columns.best -> Columns.bound_inj -> Columns.ideal -> Columns.distinct
+Columns.minimum -> Columns.best -> Columns.bound -> Columns.pessimistic -> Columns.partition
+Columns.minimum -> Columns.best -> Columns.bound -> Columns.pessimistic -> Columns.linear -> Columns.total
+Columns.minimum -> Columns.best -> Columns.bound -> Columns.lower
+Columns.minimum -> Columns.best -> Columns.bound_inj -> Columns.upper
+Columns.minimum -> Columns.best -> Columns.bound -> Columns.lower -> Columns.pos
+Columns.minimum -> Columns.best -> Columns.bound -> Columns.lower -> Columns.recurrence
+Columns.minimum -> Columns.best -> Columns.bound -> Columns.sheet
+Columns.minimum -> Columns.best -> Columns.bound -> Columns.sheet -> Columns.readout
+Columns.minimum -> Columns.best -> Columns.bound -> Columns.lower -> Columns.paid_step
+Columns.minimum -> Columns.best -> Columns.tally_count -> Columns.tally_nil
+Columns.minimum -> Columns.best -> Columns.tally_count
+Columns.minimum -> Columns.best -> Columns.tally_count -> Columns.tally_step
+Columns.minimum -> Columns.best -> Columns.tally_count -> Columns.tally_step -> Columns.tally_step._simp_1_1 -> Columns.split_word
+Columns.compare -> Columns.ideal
+Columns.compare -> Columns.pessimistic
+Columns.compare -> Columns.ideal -> Columns.linear -> Columns.total
+Columns.compare -> Columns.pessimistic -> Columns.secant
+Columns.compare -> Columns.pessimistic -> Columns.secant -> Columns.decreasing
+Columns.compare -> Columns.pessimistic -> Columns.secant -> Columns.decreasing -> Columns.convex
+Columns.best -> Columns.tally_count
+Columns.best -> Columns.tally_count -> Columns.tally_step -> Columns.tally_step._simp_1_1 -> Columns.split_word
+Columns.best -> Columns.bound -> Columns.pessimistic
+Columns.best -> Columns.bound_inj -> Columns.ideal
+Columns.best -> Columns.bound -> Columns.lower
+Columns.best -> Columns.bound_inj -> Columns.upper
+Columns.best -> Columns.bound -> Columns.sheet
+Columns.lower -> Columns.paid_nil
+Columns.lower -> Columns.paid_step
+Columns.lower -> Columns.recurrence
+Columns.upper -> Columns.pos
+Columns.upper -> Columns.recurrence
+Columns.upper -> Columns.paid_step
+Proof term paths PASS: 46
+Local module replay PASS 13
+leanchecker --fresh ColumnsAudit
+replaying ColumnsAudit with --fresh
+Kernel replay PASS

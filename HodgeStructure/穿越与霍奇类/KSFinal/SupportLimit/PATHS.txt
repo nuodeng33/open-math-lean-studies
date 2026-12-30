@@ -1,0 +1,73 @@
+import KSFinalSupportLimitCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.SupportLimit.bounded ``KSFinal.SupportLimit.head
+  proofChain env ``KSFinal.SupportLimit.injective ``KSFinal.SupportLimit.head
+  proofChain env ``KSFinal.SupportLimit.different ``KSFinal.SupportLimit.bounded
+  proofChain env ``KSFinal.SupportLimit.different ``KSFinal.SupportLimit.injective
+  proofChain env ``KSFinal.SupportLimit.radii ``KSFinal.SupportLimit.bounded
+  proofChain env ``KSFinal.SupportLimit.minimum ``KSFinal.SupportLimit.different
+  proofChain env ``KSFinal.SupportLimit.simultaneous ``KSFinal.SupportLimit.radii
+  proofChain env ``KSFinal.SupportLimit.simultaneous ``KSFinal.SupportLimit.minimum
+  proofChain env ``KSFinal.SupportLimit.simultaneous ``KSFinal.SupportLimit.head
+  proofChain env ``KSFinal.SupportLimit.initial ``KSFinal.SupportLimit.vanish_power
+  proofChain env ``KSFinal.SupportLimit.leading ``KSFinal.SupportLimit.initial
+  proofChain env ``KSFinal.SupportLimit.recover ``KSFinal.SupportLimit.simultaneous
+  proofChain env ``KSFinal.SupportLimit.recover ``KSFinal.SupportLimit.leading
+  proofChain env ``KSFinal.SupportLimit.torus ``KSFinal.SupportLimit.simultaneous
+  proofChain env ``KSFinal.SupportLimit.torus ``KSFinal.SupportLimit.leading
+  proofChain env ``KSFinal.SupportLimit.torus ``KSFinal.SupportLimit.substitution
+  proofChain env ``KSFinal.SupportLimit.torus ``KSFinal.SupportLimit.bounded
+  proofChain env ``KSFinal.SupportLimit.torus ``KSFinal.SupportLimit.head
+  proofChain env ``KSFinal.SupportLimit.chart ``KSFinal.SupportLimit.dimension
+  proofChain env ``KSFinal.SupportLimit.chart ``KSFinal.SupportLimit.torus
+  proofChain env ``KSFinal.SupportLimit.chart ``KSFinal.SupportLimit.leading
+  proofChain env ``KSFinal.SupportLimit.chart ``KSFinal.SupportLimit.vanish_power
+  proofChain env ``KSFinal.SupportLimit.Effective.supports ``KSFinal.SupportLimit.Effective.sum_mem
+  proofChain env ``KSFinal.SupportLimit.Effective.joint ``KSFinal.SupportLimit.Effective.supports
+  proofChain env ``KSFinal.SupportLimit.Effective.joint ``KSFinal.SupportLimit.Effective.positive
+  proofChain env ``KSFinal.SupportLimit.axis ``KSFinal.SupportLimit.zero_others
+  proofChain env ``KSFinal.SupportLimit.Stable.through ``KSFinal.SupportLimit.Stable.shift
+  proofChain env ``KSFinal.SupportLimit.Stable.insert ``KSFinal.SupportLimit.Stable.through
+  proofChain env ``KSFinal.SupportLimit.Stable.insert ``KSFinal.SupportLimit.axis
+  proofChain env ``KSFinal.SupportLimit.Stable.all ``KSFinal.SupportLimit.Stable.insert
+  proofChain env ``KSFinal.SupportLimit.Stable.all ``KSFinal.SupportLimit.zero_others
+  proofChain env ``KSFinal.SupportLimit.Stable.all ``KSFinal.SupportLimit.Stable.shift
+  proofChain env ``KSFinal.SupportLimit.projection ``KSFinal.SupportLimit.dimension
+  proofChain env ``KSFinal.SupportLimit.projection ``KSFinal.SupportLimit.torus
+  proofChain env ``KSFinal.SupportLimit.projection ``KSFinal.SupportLimit.leading
+  proofChain env ``KSFinal.SupportLimit.projection ``KSFinal.SupportLimit.initial
+  proofChain env ``KSFinal.SupportLimit.projection ``KSFinal.SupportLimit.simultaneous
+  proofChain env ``KSFinal.SupportLimit.projection ``KSFinal.SupportLimit.radii
+  proofChain env ``KSFinal.SupportLimit.projection ``KSFinal.SupportLimit.minimum
+  proofChain env ``KSFinal.SupportLimit.projection ``KSFinal.SupportLimit.different
+  proofChain env ``KSFinal.SupportLimit.projection ``KSFinal.SupportLimit.injective
+  proofChain env ``KSFinal.SupportLimit.projection ``KSFinal.SupportLimit.head
+  proofChain env ``KSFinal.SupportLimit.projection ``KSFinal.SupportLimit.substitution
+  proofChain env ``KSFinal.SupportLimit.projection ``KSFinal.SupportLimit.vanish_power

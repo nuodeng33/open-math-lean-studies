@@ -1,0 +1,66 @@
+import KSFullPiecesTransposed
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let tag := name.toString
+    if !(["KSKoszul.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSTranslate.","KSEquiv.","KSTransition.","KSNetwork.","KSProjection.","KSInvariant.","KSDown.","KSPatching.","KSDetection.","KSPin.","KSStem.","KSBlade.","KSJet.","KSLanding.","KSSquares.","KSComponent.","KSSegment.","KSIsolate.","KSPieces.","KSRealGrid.","KSPresent.","KSUntie.","KSPhysical.","KSMoved.","KSPorted.","KSRealign.","KSTurning.","KSIncidence.","KSPrecise.","KSLeading.","KSProbe.","KSConvey.","KSCarrier.","KSRealize.","KSBundle.","KSSurface.","KSNative.","KSStratum.","KSResolve.","KSRestrict.","KSLineage.","KSSite.","KSValuation.","KSConductor.","KSWorld.","KSOutcome.","KSDeflate.","KSEscape.","KSReduced.","KSLocus.","KSSpecialize.","KSLocale.","KSCrop.","KSVanishing.","KSRegular.","KSBands.","KSLifts.","KSLocals.","KSLaws.","KSSections.","KSFibre.","KSSheaf.","KSCovering.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => tag.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      let desc := n.toString
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSTranslate.","KSEquiv.","KSTransition.","KSNetwork.","KSProjection.","KSInvariant.","KSDown.","KSPatching.","KSDetection.","KSPin.","KSStem.","KSBlade.","KSJet.","KSLanding.","KSSquares.","KSComponent.","KSSegment.","KSIsolate.","KSPieces.","KSRealGrid.","KSPresent.","KSUntie.","KSPhysical.","KSMoved.","KSPorted.","KSRealign.","KSTurning.","KSIncidence.","KSPrecise.","KSLeading.","KSProbe.","KSConvey.","KSCarrier.","KSRealize.","KSBundle.","KSSurface.","KSNative.","KSStratum.","KSResolve.","KSRestrict.","KSLineage.","KSSite.","KSValuation.","KSConductor.","KSWorld.","KSOutcome.","KSDeflate.","KSEscape.","KSReduced.","KSLocus.","KSSpecialize.","KSLocale.","KSCrop.","KSVanishing.","KSRegular.","KSBands.","KSLifts.","KSLocals.","KSLaws.","KSSections.","KSFibre.","KSSheaf.","KSCovering.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => desc.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSPieces.separate ``KSPieces.included
+  proofChain env ``KSPieces.complete ``KSTag.setUnion
+  proofChain env ``KSPieces.complete ``KSTag.stampInj
+  proofChain env ``KSPieces.complete ``KSProjection.localPlane
+  proofChain env ``KSPieces.complete ``KSAmbient.occupied
+  proofChain env ``KSPieces.complete ``KSPlane.orbit
+  proofChain env ``KSPieces.full0 ``KSAmbient.atZone
+  proofChain env ``KSPieces.full1 ``KSAmbient.atZone
+  proofChain env ``KSPieces.upperFull ``KSPieces.complete
+  proofChain env ``KSPieces.pullback ``KSPieces.complete
+  proofChain env ``KSPieces.pullback ``KSTurning.atBase
+  proofChain env ``KSPieces.leftFirst ``KSPieces.pullback
+  proofChain env ``KSPieces.leftFirst ``KSPresent.start
+  proofChain env ``KSPieces.leftFirst ``KSIncidence.first
+  proofChain env ``KSPieces.leftLast ``KSPieces.pullback
+  proofChain env ``KSPieces.leftLast ``KSPresent.finish
+  proofChain env ``KSPieces.leftLast ``KSIncidence.last
+  proofChain env ``KSPieces.leftWest ``KSPieces.pullback
+  proofChain env ``KSPieces.leftWest ``KSPresent.west
+  proofChain env ``KSPieces.leftWest ``KSIncidence.west
+  proofChain env ``KSPieces.leftEast ``KSPieces.pullback
+  proofChain env ``KSPieces.leftEast ``KSPresent.east
+  proofChain env ``KSPieces.leftEast ``KSIncidence.east
+  proofChain env ``KSPieces.rightFirst ``KSPieces.pullback
+  proofChain env ``KSPieces.rightFirst ``KSPresent.start
+  proofChain env ``KSPieces.rightFirst ``KSIncidence.last
+  proofChain env ``KSPieces.rightLast ``KSPieces.pullback
+  proofChain env ``KSPieces.rightLast ``KSPresent.finish
+  proofChain env ``KSPieces.rightLast ``KSIncidence.first
+  proofChain env ``KSPieces.rightWest ``KSPieces.pullback
+  proofChain env ``KSPieces.rightWest ``KSPresent.west
+  proofChain env ``KSPieces.rightWest ``KSIncidence.east
+  proofChain env ``KSPieces.rightEast ``KSPieces.pullback
+  proofChain env ``KSPieces.rightEast ``KSPresent.east
+  proofChain env ``KSPieces.rightEast ``KSIncidence.west

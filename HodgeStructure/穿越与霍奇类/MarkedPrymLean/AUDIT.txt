@@ -1,0 +1,55 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+MarkedPrym.Threshold c7d9347b3b77d124eb7ed32459f375b0b8e9c511310f9159aab7f0831f48cc15
+MarkedPrym.Dimensions 5295548169fe682ff01d1c66b6458e4d0170ffb8386bee8a8a926dbc13ec2758
+MarkedPrym.Rotation 738360c75a0492d45cb511cc71c390e5d0ea71666fe3bc7cec2744036f09b6c3
+MarkedPrym.Audit 044bae0424f771baacff6b1209d6e13c52a4fa2829253bcf91606c614662228b
+'MarkedPrym.active' does not depend on any axioms
+'MarkedPrym.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.first_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.choose' does not depend on any axioms
+'MarkedPrym.multiplicity' does not depend on any axioms
+'MarkedPrym.first_packet' does not depend on any axioms
+'MarkedPrym.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.any_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.equal_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.same_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.disjoint_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.initial_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.deck_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.pair_or_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.pair_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.odd_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.odd_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.even_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.even_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.odd_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.even_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.projective_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.anti_symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPrym.tail_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 28 declarations
+Clean build PASS (local files)
+Inspector 9f36bb25dbfcd141abedb123161cc7e4cf89632b9bad0e4b96b3f7a2184a5767
+MarkedPrym.first_two -> MarkedPrym.residual
+MarkedPrym.threshold -> MarkedPrym.lower
+MarkedPrym.threshold -> MarkedPrym.lower -> MarkedPrym.residual
+MarkedPrym.threshold -> MarkedPrym.attain
+MarkedPrym.any_delay -> MarkedPrym.threshold
+MarkedPrym.any_delay -> MarkedPrym.dimensions
+MarkedPrym.any_delay -> MarkedPrym.threshold -> MarkedPrym.attain
+MarkedPrym.equal_delay -> MarkedPrym.threshold
+MarkedPrym.same_dimension -> MarkedPrym.equal_delay
+MarkedPrym.same_dimension -> MarkedPrym.equal_delay -> MarkedPrym.threshold -> MarkedPrym.lower
+MarkedPrym.same_dimension -> MarkedPrym.equal_delay -> MarkedPrym.threshold -> MarkedPrym.lower -> MarkedPrym.residual
+MarkedPrym.same_dimension -> MarkedPrym.equal_delay -> MarkedPrym.threshold -> MarkedPrym.attain
+MarkedPrym.pair_final -> MarkedPrym.pair_or_triple
+Proof term paths PASS: 13
+Local module replay PASS 4
+leanchecker --fresh MarkedPrym.Audit
+replaying MarkedPrym.Audit with --fresh
+Kernel replay PASS

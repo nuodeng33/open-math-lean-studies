@@ -1,0 +1,41 @@
+import PrymAnyBase.Reflection
+import PrymAnyBase.Commutant
+import PrymAnyBase.Block
+import PrymAnyBase.Separation
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PrymAnyBase."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PrymAnyBase.repeat_impossible ``PrymAnyBase.rectangle
+  proofChain env ``PrymAnyBase.table_recovery ``PrymAnyBase.recover
+  proofChain env ``PrymAnyBase.table_recovery ``PrymAnyBase.coincidence
+  proofChain env ``PrymAnyBase.cyclic_recovery ``PrymAnyBase.double_zero
+  proofChain env ``PrymAnyBase.paired_label ``PrymAnyBase.cyclic_recovery
+  proofChain env ``PrymAnyBase.paired_label ``PrymAnyBase.double_zero
+  proofChain env ``PrymAnyBase.scalar ``PrymAnyBase.blocks
+  proofChain env ``PrymAnyBase.scalar ``PrymAnyBase.diagonal
+  proofChain env ``PrymAnyBase.full_kernel ``PrymAnyBase.supported

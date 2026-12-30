@@ -1,0 +1,41 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PrymAnyBase.Reflection e8d2deedfe58b8d37992c0a01c8654ef1014eee8a047f5b0255760fd44ab64b0
+PrymAnyBase.Commutant ba7fae6116c866373daf44072506f483ddedd79fcfb9852de3910a2d24cc5d3f
+PrymAnyBase.Block e6dfc197444493b14596f3809bbe70ac33c61e086db3938fe89360afccea8349
+PrymAnyBase.Separation 641f9c7b3ae5b4a3b9ede319e3e9792f10e9c155d8619e995eff3dc44aa9b1ed
+PrymAnyBase.Audit 6ca99d4b17876de3ec46d6828f3fed5cf815a790f23dc87d0208014f7d513a8b
+'PrymAnyBase.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymAnyBase.repeat_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymAnyBase.pair_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymAnyBase.coincidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymAnyBase.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymAnyBase.table_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymAnyBase.double_zero' does not depend on any axioms
+'PrymAnyBase.cyclic_recovery' depends on axioms: [Quot.sound]
+'PrymAnyBase.delta' does not depend on any axioms
+'PrymAnyBase.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymAnyBase.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymAnyBase.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymAnyBase.oneSlot' does not depend on any axioms
+'PrymAnyBase.supported' depends on axioms: [propext, Quot.sound]
+'PrymAnyBase.full_kernel' depends on axioms: [propext, Quot.sound]
+'PrymAnyBase.split_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymAnyBase.paired_label' depends on axioms: [Quot.sound]
+Axiom audit PASS: 17 declarations
+Clean build PASS (local files)
+Inspector 54c196afde7b6ea4fcce30cb75ce7de4d177b4f46d6eec6f4eae6a463c536a5b
+PrymAnyBase.repeat_impossible -> PrymAnyBase.rectangle
+PrymAnyBase.table_recovery -> PrymAnyBase.recover
+PrymAnyBase.table_recovery -> PrymAnyBase.recover -> PrymAnyBase.coincidence
+PrymAnyBase.cyclic_recovery -> PrymAnyBase.double_zero
+PrymAnyBase.paired_label -> PrymAnyBase.cyclic_recovery
+PrymAnyBase.paired_label -> PrymAnyBase.cyclic_recovery -> PrymAnyBase.double_zero
+PrymAnyBase.scalar -> PrymAnyBase.blocks
+PrymAnyBase.scalar -> PrymAnyBase.blocks -> PrymAnyBase.diagonal
+PrymAnyBase.full_kernel -> PrymAnyBase.supported
+Proof term paths PASS: 9
+Local module replay PASS 5
+leanchecker --fresh PrymAnyBase.Audit
+replaying PrymAnyBase.Audit with --fresh
+Kernel replay PASS

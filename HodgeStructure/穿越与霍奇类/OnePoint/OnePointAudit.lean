@@ -1,0 +1,36 @@
+import Exceptions
+
+#print axioms OnePoint.First
+#print axioms OnePoint.not_neg_one
+#print axioms OnePoint.first_exists
+#print axioms OnePoint.of_small
+#print axioms OnePoint.First.two_le
+#print axioms OnePoint.sum_forbidden
+#print axioms OnePoint.First.next_square
+#print axioms OnePoint.First.gap
+#print axioms OnePoint.Top
+#print axioms OnePoint.Feasible
+#print axioms OnePoint.First.witness
+#print axioms OnePoint.First.shortest
+#print axioms OnePoint.upper_identity
+#print axioms OnePoint.First.above
+#print axioms OnePoint.choose_nonzero
+#print axioms OnePoint.optimal
+#print axioms OnePoint.next
+#print axioms OnePoint.next_identity
+#print axioms OnePoint.next_lift
+#print axioms OnePoint.at_residue
+#print axioms OnePoint.First.lift
+#print axioms OnePoint.digit
+#print axioms OnePoint.Upper
+#print axioms OnePoint.upper_cast
+#print axioms OnePoint.First.integral_choose
+#print axioms OnePoint.first_length_all_depths
+#print axioms OnePoint.Forbidden
+#print axioms OnePoint.blocked_three
+#print axioms OnePoint.blocked_seven
+#print axioms OnePoint.Forbidden.loss
+#print axioms OnePoint.Wins
+#print axioms OnePoint.Forbidden.no_win
+#print axioms OnePoint.length_two
+#print axioms OnePoint.odd_exceptions

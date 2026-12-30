@@ -1,0 +1,55 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ChargePackets.Path 3a6e83dd73788abfbc4c500d8cef922746ae0adecfe7fb117349c89f4e69caab
+ChargePackets.Raw c225728f32214e69e24509fe692d224f5402e006c46fc032011207c0f86757ad
+ChargePackets.Common a66d4b8b0b381d6a3ab3bc72e43944ccea14eff491ec085fa9eb0c3f27c12447
+ChargePackets.Capacity 65e9f78752530f7e00f66b0b02db92529420eef7b0778324a52f8c2223fe0f03
+ChargePackets.Audit 4b302d19c8dfa922840f38b52b1962ed7d27a6d7179e48a21ab395b209cc6e51
+'ChargePackets.edge' does not depend on any axioms
+'ChargePackets.Reach' does not depend on any axioms
+'ChargePackets.delta' does not depend on any axioms
+'ChargePackets.Span' does not depend on any axioms
+'ChargePackets.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargePackets.telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargePackets.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargePackets.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargePackets.Raw' does not depend on any axioms
+'ChargePackets.raw_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargePackets.atPoint' does not depend on any axioms
+'ChargePackets.raw_to_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargePackets.edge_to_raw' depends on axioms: [propext]
+'ChargePackets.no_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargePackets.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargePackets.shared' does not depend on any axioms
+'ChargePackets.common_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargePackets.common_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargePackets.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargePackets.hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargePackets.chainCost' does not depend on any axioms
+'ChargePackets.chainCost_supplies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargePackets.Sizes' does not depend on any axioms
+'ChargePackets.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargePackets.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargePackets.size_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargePackets.affine_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 27 declarations
+Clean build PASS (local files)
+Inspector c608cab8a14ece310ecda813f23ccc05a21b44498b2fab7baba117b8511c1cbf
+ChargePackets.contrast -> ChargePackets.no_contraction -> ChargePackets.raw_to_edge -> ChargePackets.raw_support
+ChargePackets.contrast -> ChargePackets.no_contraction -> ChargePackets.edge_to_raw
+ChargePackets.contrast -> ChargePackets.connected -> ChargePackets.separated -> ChargePackets.cut
+ChargePackets.contrast -> ChargePackets.connected -> ChargePackets.telescoping
+ChargePackets.compare -> ChargePackets.common_coverage -> ChargePackets.no_contraction -> ChargePackets.raw_to_edge -> ChargePackets.raw_support
+ChargePackets.compare -> ChargePackets.common_coverage -> ChargePackets.no_contraction -> ChargePackets.edge_to_raw
+ChargePackets.compare -> ChargePackets.common_connected -> ChargePackets.connected -> ChargePackets.separated -> ChargePackets.cut
+ChargePackets.compare -> ChargePackets.common_connected -> ChargePackets.connected -> ChargePackets.telescoping
+ChargePackets.compare -> ChargePackets.common_coverage
+ChargePackets.compare -> ChargePackets.common_connected
+ChargePackets.chainCost_supplies -> ChargePackets.hub
+ChargePackets.affine_budget -> ChargePackets.size_iff -> ChargePackets.size_bound
+ChargePackets.affine_budget -> ChargePackets.size_iff -> ChargePackets.realize
+Proof term paths PASS: 13
+Local module replay PASS 5
+leanchecker --fresh ChargePackets.Audit
+replaying ChargePackets.Audit with --fresh
+Kernel replay PASS

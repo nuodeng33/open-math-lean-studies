@@ -1,0 +1,33 @@
+import ColumnsWitness
+
+#print axioms Columns.gap_step
+#print axioms Columns.intro_head
+#print axioms Columns.slope_step
+#print axioms Columns.convex
+#print axioms Columns.decreasing
+#print axioms Columns.secant
+#print axioms Columns.tight
+#print axioms Columns.total
+#print axioms Columns.partition
+#print axioms Columns.distinct
+#print axioms Columns.linear
+#print axioms Columns.pessimistic
+#print axioms Columns.ideal
+#print axioms Columns.compare
+#print axioms Columns.recurrence
+#print axioms Columns.pos
+#print axioms Columns.paid_step
+#print axioms Columns.paid_nil
+#print axioms Columns.lower
+#print axioms Columns.upper
+#print axioms Columns.readout
+#print axioms Columns.sheet
+#print axioms Columns.split_word
+#print axioms Columns.tally_nil
+#print axioms Columns.tally_step
+#print axioms Columns.tally_count
+#print axioms Columns.bound
+#print axioms Columns.bound_inj
+#print axioms Columns.best
+#print axioms Columns.make
+#print axioms Columns.minimum

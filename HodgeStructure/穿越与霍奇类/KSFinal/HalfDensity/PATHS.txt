@@ -1,0 +1,85 @@
+import KSFinalHalfDensityCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal.","CycleRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.HalfDensity.fill ``KSFinal.HalfDensity.obstruct
+  proofChain env ``KSFinal.HalfDensity.full ``KSFinal.HalfDensity.fill
+  proofChain env ``KSFinal.HalfDensity.step_iff ``KSFinal.HalfDensity.step_power
+  proofChain env ``KSFinal.HalfDensity.recurrence ``KSFinal.HalfDensity.kernel_split
+  proofChain env ``KSFinal.HalfDensity.first_row ``KSFinal.HalfDensity.mid
+  proofChain env ``KSFinal.HalfDensity.stage_zero ``KSFinal.HalfDensity.zero_dim
+  proofChain env ``KSFinal.HalfDensity.stage_zero ``KSFinal.HalfDensity.nil_dim
+  proofChain env ``KSFinal.HalfDensity.extend ``KSFinal.HalfDensity.recurrence
+  proofChain env ``KSFinal.HalfDensity.extend ``KSFinal.HalfDensity.kernel_split
+  proofChain env ``KSFinal.HalfDensity.extend ``KSFinal.HalfDensity.first_row
+  proofChain env ``KSFinal.HalfDensity.extend ``KSFinal.HalfDensity.next_row
+  proofChain env ``KSFinal.HalfDensity.extend ``KSFinal.HalfDensity.zero_dim
+  proofChain env ``KSFinal.HalfDensity.central ``KSFinal.HalfDensity.mid
+  proofChain env ``KSFinal.HalfDensity.central ``KSFinal.HalfDensity.zero_dim
+  proofChain env ``KSFinal.HalfDensity.move ``KSFinal.HalfDensity.power_conj
+  proofChain env ``KSFinal.HalfDensity.move ``KSFinal.HalfDensity.same_kernel
+  proofChain env ``KSFinal.HalfDensity.cube_profile ``KSFinal.HalfDensity.stage_zero
+  proofChain env ``KSFinal.HalfDensity.cube_profile ``KSFinal.HalfDensity.move
+  proofChain env ``KSFinal.HalfDensity.cube_profile ``KSFinal.HalfDensity.raise_iff
+  proofChain env ``KSFinal.HalfDensity.cube_profile ``KSFinal.HalfDensity.extend
+  proofChain env ``KSFinal.HalfDensity.cube_profile ``KSFinal.HalfDensity.kernel_split
+  proofChain env ``KSFinal.HalfDensity.cube_kernel ``KSFinal.HalfDensity.central
+  proofChain env ``KSFinal.HalfDensity.cube_kernel ``KSFinal.HalfDensity.cube_profile
+  proofChain env ``KSFinal.HalfDensity.total_kernel ``KSFinal.HalfDensity.cube_kernel
+  proofChain env ``KSFinal.HalfDensity.total_kernel ``KSFinal.HalfDensity.split
+  proofChain env ``KSFinal.HalfDensity.operator_nullity ``KSFinal.HalfDensity.total_kernel
+  proofChain env ``KSFinal.HalfDensity.operator_nullity ``KSFinal.HalfDensity.cube_kernel
+  proofChain env ``KSFinal.HalfDensity.operator_nullity ``KSFinal.HalfDensity.extend
+  proofChain env ``KSFinal.HalfDensity.operator_nullity ``KSFinal.HalfDensity.kernel_split
+  proofChain env ``KSFinal.HalfDensity.recover ``KSFinal.HalfDensity.fill
+  proofChain env ``KSFinal.HalfDensity.recover ``KSFinal.HalfDensity.obstruct
+  proofChain env ``KSFinal.HalfDensity.recover ``KSFinal.HalfDensity.operator_nullity
+  proofChain env ``KSFinal.HalfDensity.generated ``KSFinal.HalfDensity.recover
+  proofChain env ``KSFinal.HalfDensity.usable ``KSFinal.HalfDensity.inversion
+  proofChain env ``KSFinal.HalfDensity.recovery_from_counts ``KSFinal.HalfDensity.recover
+  proofChain env ``KSFinal.HalfDensity.recovery_from_counts ``KSFinal.HalfDensity.usable
+  proofChain env ``KSFinal.HalfDensity.recovery_from_counts ``KSFinal.HalfDensity.inversion
+  proofChain env ``KSFinal.HalfDensity.finite ``KSFinal.HalfDensity.no_miss
+  proofChain env ``KSFinal.HalfDensity.finite ``KSFinal.HalfDensity.recovery_from_counts
+  proofChain env ``KSFinal.HalfDensity.finite ``KSFinal.HalfDensity.power_size
+  proofChain env ``KSFinal.HalfDensity.finite ``KSFinal.HalfDensity.total_size
+  proofChain env ``KSFinal.HalfDensity.finite ``KSFinal.HalfDensity.inversion
+  proofChain env ``KSFinal.HalfDensity.finite ``KSFinal.HalfDensity.operator_nullity
+  proofChain env ``KSFinal.HalfDensity.finite ``KSFinal.HalfDensity.kernel_split
+  proofChain env ``KSFinal.HalfDensity.finite ``KSFinal.HalfDensity.first_row
+  proofChain env ``KSFinal.HalfDensity.finite ``KSFinal.HalfDensity.next_row
+  proofChain env ``KSFinal.HalfDensity.finite ``KSFinal.HalfDensity.raise_iff
+  proofChain env ``KSFinal.HalfDensity.deficit ``KSFinal.HalfDensity.finite
+  proofChain env ``KSFinal.HalfDensity.deficit ``KSFinal.HalfDensity.obstruct
+  proofChain env ``KSFinal.HalfDensity.deficit ``KSFinal.HalfDensity.power_size
+  proofChain env ``KSFinal.HalfDensity.deficit ``KSFinal.HalfDensity.inversion
+  proofChain env ``KSFinal.HalfDensity.deficit ``KSFinal.HalfDensity.cube_profile
+  proofChain env ``KSFinal.HalfDensity.deficit ``KSFinal.HalfDensity.cube_kernel
+  proofChain env ``KSFinal.HalfDensity.deficit ``KSFinal.HalfDensity.total_kernel
+  proofChain env ``KSFinal.HalfDensity.deficit ``KSFinal.HalfDensity.kernel_split
+  proofChain env ``KSFinal.HalfDensity.deficit ``KSFinal.HalfDensity.extend

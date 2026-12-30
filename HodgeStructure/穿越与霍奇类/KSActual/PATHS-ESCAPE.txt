@@ -1,0 +1,70 @@
+import KSFullEscapeGlobal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let tag := name.toString
+    if !(["KSKoszul.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSTranslate.","KSEquiv.","KSTransition.","KSNetwork.","KSProjection.","KSInvariant.","KSDown.","KSPatching.","KSDetection.","KSPin.","KSStem.","KSBlade.","KSJet.","KSLanding.","KSLocus.","KSVanishing.","KSCrop.","KSLocale.","KSSpecialize.","KSLineage.","KSSite.","KSValuation.","KSConductor.","KSWorld.","KSOutcome.","KSDeflate.","KSEscape.","KSReduced.","KSRegular.","KSBands.","KSLifts.","KSLocals.","KSLaws.","KSSections.","KSFibre.","KSSheaf.","KSCovering.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => tag.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      let desc := n.toString
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSTranslate.","KSEquiv.","KSTransition.","KSNetwork.","KSProjection.","KSInvariant.","KSDown.","KSPatching.","KSDetection.","KSPin.","KSStem.","KSBlade.","KSJet.","KSLanding.","KSLocus.","KSVanishing.","KSCrop.","KSLocale.","KSSpecialize.","KSLineage.","KSSite.","KSValuation.","KSConductor.","KSWorld.","KSOutcome.","KSDeflate.","KSEscape.","KSReduced.","KSRegular.","KSBands.","KSLifts.","KSLocals.","KSLaws.","KSSections.","KSFibre.","KSSheaf.","KSCovering.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => desc.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSEscape.intertwining ``KSPin.present
+  proofChain env ``KSEscape.intertwining ``KSPin.sent
+  proofChain env ``KSEscape.intertwining ``KSPin.eq
+  proofChain env ``KSEscape.arrow ``KSJet.derivative
+  proofChain env ``KSEscape.arrow ``KSEscape.intertwining
+  proofChain env ``KSEscape.collapse ``KSEscape.arrow
+  proofChain env ``KSEscape.includeFirst ``KSEscape.arrow
+  proofChain env ``KSEscape.right ``KSPin.present
+  proofChain env ``KSEscape.right ``KSPin.sent
+  proofChain env ``KSEscape.right ``KSPin.eq
+  proofChain env ``KSEscape.equation ``KSPin.present
+  proofChain env ``KSEscape.equation ``KSPin.sent
+  proofChain env ``KSEscape.equation ``KSPin.added
+  proofChain env ``KSEscape.equation ``KSPin.eq
+  proofChain env ``KSEscape.homotopy ``CochainComplex.HomComplex.Cochain.equivHomotopy
+  proofChain env ``KSEscape.homotopy ``KSJet.cochain
+  proofChain env ``KSEscape.homotopy ``KSJet.derivative
+  proofChain env ``KSEscape.homotopy ``KSEscape.equation
+  proofChain env ``KSEscape.equivalence ``KSEscape.homotopy
+  proofChain env ``KSEscape.equivalence ``KSEscape.right
+  proofChain env ``KSEscape.quasi ``KSEscape.equivalence
+  proofChain env ``KSEscape.quasi ``HomotopyEquiv.quasiIso_hom
+  proofChain env ``KSEscape.conservative ``TopCat.Presheaf.isIso_iff_stalkFunctor_map_iso
+  proofChain env ``KSEscape.conservative ``KSProjection.onto
+  proofChain env ``KSEscape.conservative ``KSValuation.forgetIso
+  proofChain env ``KSEscape.exactTest ``KSEscape.conservative
+  proofChain env ``KSEscape.exactTest ``KSValuation.limit
+  proofChain env ``KSEscape.exactTest ``KSValuation.colimit
+  proofChain env ``KSEscape.exactTest ``CategoryTheory.ShortComplex.mapHomologyIso_hom_naturality
+  proofChain env ``KSEscape.quasiTest ``KSEscape.exactTest
+  proofChain env ``KSEscape.globalMap ``KSSite.diffOf
+  proofChain env ``KSEscape.globalMap ``KSSite.mapOf
+  proofChain env ``KSEscape.globalMap ``KSDown.ext
+  proofChain env ``KSEscape.globalMap ``KSEscape.zeroAt
+  proofChain env ``KSEscape.across ``KSConductor.naturality
+  proofChain env ``KSEscape.globalQuasi ``KSEscape.quasiTest
+  proofChain env ``KSEscape.globalQuasi ``KSEscape.quasi
+  proofChain env ``KSEscape.globalQuasi ``KSEscape.across
+  proofChain env ``KSEscape.iso ``KSEscape.globalQuasi

@@ -1,0 +1,84 @@
+import KSFullRealizeBoth
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let tag := name.toString
+    if !(["KSKoszul.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSTranslate.","KSEquiv.","KSTransition.","KSNetwork.","KSProjection.","KSInvariant.","KSDown.","KSPatching.","KSDetection.","KSPin.","KSStem.","KSBlade.","KSJet.","KSLanding.","KSConvey.","KSCarrier.","KSRealize.","KSBundle.","KSSurface.","KSNative.","KSStratum.","KSResolve.","KSRestrict.","KSLineage.","KSSite.","KSValuation.","KSConductor.","KSWorld.","KSOutcome.","KSDeflate.","KSEscape.","KSReduced.","KSLocus.","KSSpecialize.","KSLocale.","KSCrop.","KSVanishing.","KSRegular.","KSBands.","KSLifts.","KSLocals.","KSLaws.","KSSections.","KSFibre.","KSSheaf.","KSCovering.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck."].any (fun pre => tag.startsWith pre) || info.isTheorem || name == ``KSLive.visible || name == ``KSLive.initial || name == ``KSLive.final || name == ``KSLive.check || name == ``KSLive.witnessed || name == ``KSLive.closed || name == ``KSLive.describes || name == ``KSLive.present || name == ``KSLive.attributed || name == ``KSLive.respects || name == ``KSPatch.split || name == ``KSPatch.glue || name == ``KSPatch.arrange || name == ``KSPatch.unpack || name == ``KSPatch.transform || name == ``KSPatch.code || name == ``KSPatch.reverse || name == ``KSPatch.sectionAt || name == ``KSPatch.firstSheet || name == ``KSPatch.secondSheet || name == ``KSPatch.physical || name == ``KSPatch.sampleKeys || name == ``KSPatch.zeroOn || name == ``KSPatch.ideals || name == ``KSPatch.holds ||  name == ``KSCov.Change.hom || name == ``KSCov.Change.cross || name == ``KSCov.Change.four || name == ``KSCov.replace || name == ``KSCov.entry || name == ``KSCov.exit || name == ``KSCov.full || name == ``KSCov.middle || name == ``KSCov.target || name == ``KSCov.face || name == ``KSCov.nerve || name == ``KSCov.realized || name == ``KSCov.charts || name == ``KSCov.constrained || name == ``KSCov.inFrame || name == ``KSHol.lift || name == ``KSHol.twistIndex || name == ``KSHol.flip || name == ``KSHol.iso || name == ``KSHol.localOp || name == ``KSHol.inputs || name == ``KSHol.point || name == ``KSHol.germ || name == ``KSHol.actual || name == ``KSHol.sample || name == ``KSHol.source || name == ``KSGerm.good || name == ``KSGerm.clip || name == ``KSGerm.integral || name == ``KSGerm.holomorphic || name == ``KSGerm.mk || name == ``KSGerm.pull || name == ``KSGerm.rho || name == ``KSGerm.support || name == ``KSGerm.domain) then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      let desc := n.toString
+      if (n == dst || ["KSEnergy.","KSClifford.","KSFull.","KSVolume.","KSElliptic.","KSTorus.","KSGram.","KSChern.","KSSeed.","KSDegree.","KSOuter.","KSLocal.","KSKoszul.","KSGerm.","KSHol.","KSCov.","KSPatch.","KSBar.","KSCap.","KSSeries.","KSModel.","KSShift.","KSImplement.","KSInflate.","KSUnroll.","KSSplice.","KSReadout.","KSJoin.","KSAction.","KSFrame.","KSFactors.","KSLane.","KSBlock.","KSAssembly.","KSRecode.","KSPorts.","KSRidge.","KSSpine.","KSPairs.","KSFive.","KSLevel.","KSWeighted.","KSSlot.","KSRadial.","KSChannel.","KSFlow.","KSHit.","KSVisible.","KSClasses.","KSGraded.","KSTranslate.","KSEquiv.","KSTransition.","KSNetwork.","KSProjection.","KSInvariant.","KSDown.","KSPatching.","KSDetection.","KSPin.","KSStem.","KSBlade.","KSJet.","KSLanding.","KSConvey.","KSCarrier.","KSRealize.","KSBundle.","KSSurface.","KSNative.","KSStratum.","KSResolve.","KSRestrict.","KSLineage.","KSSite.","KSValuation.","KSConductor.","KSWorld.","KSOutcome.","KSDeflate.","KSEscape.","KSReduced.","KSLocus.","KSSpecialize.","KSLocale.","KSCrop.","KSVanishing.","KSRegular.","KSBands.","KSLifts.","KSLocals.","KSLaws.","KSSections.","KSFibre.","KSSheaf.","KSCovering.","KSSheet.","KSPaths.","KSPush.","KSHomotopy.","KSUniform.","KSSummand.","KSActive.","KSStalk.","KSDg.","KSOperator.","KSCell.","KSTurn.","KSCob.","KSUnary.","KSArrow.","KSSingle.","KSReceipt.","KSPlane.","KSLink.","KSReframe.","KSAmbient.","KSDeck.","KSLive.","KSTag.","KSVeil.","KSGrid.","KSTower.","NineTable.","KSHeight.","KSDegree."].any (fun pre => desc.startsWith pre))
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSRealize.native ``HomologicalComplex.single
+  proofChain env ``KSRealize.native ``KSBundle.geometric
+  proofChain env ``KSRealize.compare ``KSBundle.comparison
+  proofChain env ``KSRealize.toNative ``KSResolve.augment
+  proofChain env ``KSRealize.toNative ``KSRealize.compare
+  proofChain env ``KSRealize.toNativeQuasi ``KSResolve.supported
+  proofChain env ``KSRealize.realize ``KSEscape.globalMap
+  proofChain env ``KSRealize.realize ``KSRealize.toNative
+  proofChain env ``KSRealize.realize ``KSEscape.globalQuasi
+  proofChain env ``KSRealize.realize ``KSRealize.toNativeQuasi
+  proofChain env ``KSRealize.via ``KSRealize.realize
+  proofChain env ``KSRealize.via ``KSDeflate.Retract.stage
+  proofChain env ``KSRealize.first ``KSRealize.via
+  proofChain env ``KSRealize.first ``KSSurface.origin
+  proofChain env ``KSRealize.first ``KSStratum.chartIn
+  proofChain env ``KSRealize.first ``KSStratum.pairChart
+  proofChain env ``KSRealize.second ``KSRealize.via
+  proofChain env ``KSRealize.second ``KSSurface.singleLeft
+  proofChain env ``KSRealize.second ``KSStratum.chartIn
+  proofChain env ``KSRealize.second ``KSStratum.singleChart
+  proofChain env ``KSRealize.third ``KSRealize.via
+  proofChain env ``KSRealize.third ``KSSurface.allLocal
+  proofChain env ``KSRealize.third ``KSStratum.fullChart
+  proofChain env ``KSRealize.fourth ``KSRealize.via
+  proofChain env ``KSRealize.fourth ``KSSurface.singleRight
+  proofChain env ``KSRealize.fourth ``KSStratum.chartOut
+  proofChain env ``KSRealize.fourth ``KSStratum.singleChart
+  proofChain env ``KSRealize.fifth ``KSRealize.via
+  proofChain env ``KSRealize.fifth ``KSSurface.terminal
+  proofChain env ``KSRealize.fifth ``KSStratum.chartOut
+  proofChain env ``KSRealize.fifth ``KSStratum.pairChart
+  proofChain env ``KSRealize.forwardAll ``KSReduced.first
+  proofChain env ``KSRealize.forwardAll ``KSRealize.first
+  proofChain env ``KSRealize.forwardAll ``KSRealize.second
+  proofChain env ``KSRealize.forwardAll ``KSRealize.third
+  proofChain env ``KSRealize.forwardAll ``KSRealize.fourth
+  proofChain env ``KSRealize.forwardAll ``KSRealize.fifth
+  proofChain env ``KSRealize.backwardAll ``KSReduced.second
+  proofChain env ``KSRealize.backwardAll ``KSRealize.first
+  proofChain env ``KSRealize.backwardAll ``KSRealize.second
+  proofChain env ``KSRealize.backwardAll ``KSRealize.third
+  proofChain env ``KSRealize.backwardAll ``KSRealize.fourth
+  proofChain env ``KSRealize.backwardAll ``KSRealize.fifth
+  proofChain env ``KSRealize.all ``KSRealize.forwardAll
+  proofChain env ``KSRealize.all ``KSRealize.backwardAll
+  proofChain env ``KSRealize.all ``KSLocus.all
+  proofChain env ``KSRealize.all ``KSResolve.supported
+  proofChain env ``KSRealize.all ``KSRestrict.onto
+  proofChain env ``KSRealize.all ``KSRestrict.kernel
+  proofChain env ``KSRealize.all ``KSLocale.singleMove
+  proofChain env ``KSRealize.all ``KSLocale.pairMove
+  proofChain env ``KSRealize.all ``KSEscape.quasiTest
+  proofChain env ``KSRealize.all ``KSNative.description

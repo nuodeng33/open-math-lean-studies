@@ -1,0 +1,75 @@
+import ProfilesBarrier
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Profiles.","StructureCompetition."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Profiles.barrier ``Profiles.intrinsic
+  proofChain env ``Profiles.barrier ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``Profiles.barrier ``StructureCompetition.W_M_le_W_R_comp
+  proofChain env ``Profiles.barrier ``StructureCompetition.universal_attains
+  proofChain env ``Profiles.barrier ``Profiles.simultaneous
+  proofChain env ``Profiles.barrier ``Profiles.flexible
+  proofChain env ``Profiles.barrier ``Profiles.binary
+  proofChain env ``Profiles.barrier ``Profiles.hit
+  proofChain env ``Profiles.barrier ``Profiles.denied
+  proofChain env ``Profiles.barrier ``Profiles.cell_hit
+  proofChain env ``Profiles.barrier ``Profiles.cell_at
+  proofChain env ``Profiles.barrier ``Profiles.limits
+  proofChain env ``Profiles.barrier ``Profiles.stays
+  proofChain env ``Profiles.barrier ``Profiles.supported
+  proofChain env ``Profiles.barrier ``Profiles.piece
+  proofChain env ``Profiles.barrier ``StructureCompetition.subset_stableCore_of_isOpenMap
+  proofChain env ``Profiles.barrier ``Profiles.active
+  proofChain env ``Profiles.barrier ``Profiles.live_open
+  proofChain env ``Profiles.barrier ``Profiles.track_cont
+  proofChain env ``Profiles.barrier ``Profiles.cell_miss
+  proofChain env ``Profiles.barrier ``Profiles.fixed
+  proofChain env ``Profiles.barrier ``Profiles.gap
+  proofChain env ``Profiles.intrinsic ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``Profiles.intrinsic ``StructureCompetition.W_M_le_W_R_comp
+  proofChain env ``Profiles.intrinsic ``StructureCompetition.W_M_le_W_M_comp
+  proofChain env ``Profiles.intrinsic ``StructureCompetition.universal_attains
+  proofChain env ``Profiles.intrinsic ``Profiles.binary
+  proofChain env ``Profiles.intrinsic ``Profiles.hit
+  proofChain env ``Profiles.intrinsic ``Profiles.denied
+  proofChain env ``Profiles.intrinsic ``Profiles.cell_miss
+  proofChain env ``Profiles.intrinsic ``Profiles.cell_hit
+  proofChain env ``Profiles.intrinsic ``Profiles.limits
+  proofChain env ``Profiles.intrinsic ``Profiles.supported
+  proofChain env ``Profiles.intrinsic ``Profiles.piece
+  proofChain env ``Profiles.intrinsic ``Profiles.fixed
+  proofChain env ``Profiles.binary ``Profiles.hit
+  proofChain env ``Profiles.binary ``Profiles.denied
+  proofChain env ``Profiles.binary ``Profiles.below
+  proofChain env ``Profiles.binary ``Profiles.approx
+  proofChain env ``Profiles.binary ``Profiles.cell_zero
+  proofChain env ``Profiles.binary ``Profiles.cell_at
+  proofChain env ``Profiles.binary ``Profiles.track_cont
+  proofChain env ``Profiles.binary ``Profiles.live_open
+  proofChain env ``Profiles.binary ``Profiles.active
+  proofChain env ``Profiles.binary ``Profiles.point_cont
+  proofChain env ``Profiles.binary ``Profiles.zero_point

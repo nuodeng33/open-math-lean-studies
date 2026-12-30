@@ -1,0 +1,75 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M1700 -DwarningAsError=true
+FirstLength 9dda1c123dc5d46ea29a3f671e0d2a103f8030aebf8509a547a42c286894eb43
+AllDepths e4508f4f56e03f04113c0cc9f95766d2adaaa2c064a8b92972bfe03f6c973fd4
+Exceptions 135eb9adf7bda8017df2ddca8625e18f737eb07efa2cf3e773b688286ad3b29c
+OnePointAudit b65e4893a5b42235e22beab773ec9d80011bc83474ffdedd03a83e9332f7e7e2
+'OnePoint.First' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.not_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.first_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.First.two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.sum_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.First.next_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.First.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.Top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.Feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.First.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.First.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.upper_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.First.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.choose_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.next' depends on axioms: [propext]
+'OnePoint.next_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.next_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.at_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.First.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.Upper' depends on axioms: [propext]
+'OnePoint.upper_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.First.integral_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.first_length_all_depths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.Forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.blocked_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.blocked_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.Forbidden.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.Wins' depends on axioms: [propext]
+'OnePoint.Forbidden.no_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.length_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePoint.odd_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 34 declarations
+Clean build PASS (local files)
+Inspector 27656dfb813c97d7372a5bee13d558ce5097fb1d9e03baec24d64907c2b8c681
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.optimal -> OnePoint.first_exists -> OnePoint.not_neg_one
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.optimal -> OnePoint.first_exists
+OnePoint.odd_exceptions -> OnePoint.length_two -> OnePoint.of_small
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.optimal -> OnePoint.First.two_le
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.optimal -> OnePoint.First.above -> OnePoint.First.gap -> OnePoint.sum_forbidden
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.optimal -> OnePoint.First.above -> OnePoint.First.gap -> OnePoint.First.next_square
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.optimal -> OnePoint.First.above -> OnePoint.First.gap
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.optimal -> OnePoint.First.witness
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.optimal -> OnePoint.First.shortest
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.optimal -> OnePoint.First.above -> OnePoint.upper_identity
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.optimal -> OnePoint.First.above
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.optimal -> OnePoint.choose_nonzero
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.optimal
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.First.lift -> OnePoint.next_lift -> OnePoint.next_identity
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.First.lift -> OnePoint.next_lift
+OnePoint.odd_exceptions -> OnePoint.Forbidden.no_win -> OnePoint.at_residue
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.First.lift
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.First.integral_choose -> OnePoint.digit
+OnePoint.odd_exceptions -> OnePoint.length_two -> OnePoint.upper_cast
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths -> OnePoint.First.integral_choose
+OnePoint.odd_exceptions -> OnePoint.first_length_all_depths
+OnePoint.odd_exceptions -> OnePoint.blocked_three
+OnePoint.odd_exceptions -> OnePoint.blocked_seven
+OnePoint.odd_exceptions -> OnePoint.Forbidden.no_win -> OnePoint.Forbidden.loss
+OnePoint.odd_exceptions -> OnePoint.Forbidden.no_win
+OnePoint.odd_exceptions -> OnePoint.length_two
+Proof term paths PASS: 26
+Local module replay PASS 4
+leanchecker --fresh OnePointAudit
+replaying OnePointAudit with --fresh
+Kernel replay PASS

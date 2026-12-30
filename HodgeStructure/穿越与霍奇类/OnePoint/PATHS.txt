@@ -1,0 +1,55 @@
+import Exceptions
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["OnePoint."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.not_neg_one
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.first_exists
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.of_small
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.First.two_le
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.sum_forbidden
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.First.next_square
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.First.gap
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.First.witness
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.First.shortest
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.upper_identity
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.First.above
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.choose_nonzero
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.optimal
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.next_identity
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.next_lift
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.at_residue
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.First.lift
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.digit
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.upper_cast
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.First.integral_choose
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.first_length_all_depths
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.blocked_three
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.blocked_seven
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.Forbidden.loss
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.Forbidden.no_win
+  proofChain env ``OnePoint.odd_exceptions ``OnePoint.length_two
