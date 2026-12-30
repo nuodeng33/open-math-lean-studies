@@ -111,3 +111,8 @@ public import LogRank.PhaseGramRank
 public import LogRank.SlotMixSeparation
 public import LogRank.SlotMenuExponential
 public import LogRank.JointAddressOnce
+public import LogRank.ChoiceReverse
+public import LogRank.ChoiceLocalFixed
+public import LogRank.ChoiceTreeSubcritical
+public import LogRank.MailBook
+public import LogRank.TurnsLimit

@@ -676,6 +676,37 @@ open Lean
 #print axioms LogRank.JointAddress.extendPolicy_iff
 #print axioms LogRank.JointAddress.release
 
+#print axioms LogRank.ChoiceLocal.fixedLoss
+#print axioms LogRank.ChoiceLocal.boundary
+#print axioms LogRank.ChoiceTree.subcritical
+#print axioms LogRank.ChoiceTree.rank_lower_product
+#print axioms LogRank.ChoiceTree.leaf_rank_exact
+#print axioms LogRank.ChoiceTree.tower_example
+#print axioms LogRank.ChoiceTree.reverse
+#print axioms LogRank.ChoiceTree.reverse_all
+#print axioms LogRank.ChoiceTree.max_losses_mem
+
+#print axioms LogRank.Tile.both
+#print axioms LogRank.Tile.split
+#print axioms LogRank.Tile.capture
+#print axioms LogRank.Tile.ball
+#print axioms LogRank.Tile.sturdy_points
+#print axioms LogRank.Mail.lower
+#print axioms LogRank.Mail.mirror_lower
+#print axioms LogRank.Mail.book_both
+#print axioms LogRank.Mail.book_split
+#print axioms LogRank.Mail.book
+#print axioms LogRank.Mail.book_mirror_half
+
+#print axioms LogRank.Turns.tree_exponent
+#print axioms LogRank.Turns.exponent
+#print axioms LogRank.Turns.flexible_exponent
+#print axioms LogRank.Turns.tree_hard
+#print axioms LogRank.Turns.tree_upper
+#print axioms LogRank.Turns.hard
+#print axioms LogRank.Turns.Universal.both
+#print axioms LogRank.Turns.general
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -6850,10 +6881,323 @@ private def checkList24 : List (Name × List Name) := [
     ``LogRank.JointAddress.fixed_policy,
     ``LogRank.JointAddress.single_zero,
     ``LogRank.JointAddress.policy_cheap,
-    ``LogRank.JointAddress.Resists.no_patch])]
+    ``LogRank.JointAddress.Resists.no_patch]),
+  (``LogRank.ChoiceLocal.fixedLoss, [
+    ``LogRank.ChoiceLocal.sharp,
+    ``LogRank.ChoiceLocal.level,
+    ``LogRank.ChoiceLocal.tree,
+    ``LogRank.ChoiceLocal.seed,
+    ``LogRank.ChoiceLocal.withstand,
+    ``LogRank.ChoiceLocal.crossed,
+    ``LogRank.ChoiceLocal.short,
+    ``LogRank.ChoiceLocal.small_list,
+    ``LogRank.ChoiceLocal.robust,
+    ``LogRank.ChoiceLocal.select,
+    ``LogRank.ChoiceLocal.unpad,
+    ``LogRank.ChoiceLocal.center_bound,
+    ``LogRank.ChoiceLocal.threshold,
+    ``LogRank.ChoiceTree.Example.extend,
+    ``LogRank.ChoiceTree.propagate,
+    ``LogRank.ChoiceTree.inside,
+    ``LogRank.ChoiceTree.realize,
+    ``LogRank.ChoiceTree.many,
+    ``LogRank.ChoiceTree.fiber_large,
+    ``LogRank.ChoiceTree.control,
+    ``LogRank.ChoiceTree.strong,
+    ``LogRank.ChoiceTree.rate,
+    ``LogRank.ChoiceTree.Cap.step_bound,
+    ``LogRank.ChoiceTree.rank_upper_sharp,
+    ``LogRank.ChoiceTree.communication,
+    ``LogRank.Weave.uniform,
+    ``LogRank.ChoiceWeight.count,
+    ``LogRank.ChoiceWeight.weighted_count,
+    ``LogRank.ChoiceWeight.gain,
+    ``LogRank.ChoiceWeight.average,
+    ``LogRank.SlotSmooth.price,
+    ``LogRank.ChoiceVariance.small,
+    ``LogRank.ChoiceVariance.perturb,
+    ``LogRank.ChoiceVariance.price,
+    ``LogRank.SlotDual.robust,
+    ``LogRank.SlotLetters.signal]),
+  (``LogRank.ChoiceLocal.boundary, [
+    ``LogRank.ChoiceLocal.sharp,
+    ``LogRank.ChoiceLocal.logs]),
+  (``LogRank.ChoiceTree.subcritical, [
+    ``LogRank.ChoiceTree.hardness,
+    ``LogRank.ChoiceTree.level,
+    ``LogRank.ChoiceTree.build,
+    ``LogRank.ChoiceTree.seed,
+    ``LogRank.ChoiceTree.leaf_resists,
+    ``LogRank.ChoiceTree.leaf_escape,
+    ``LogRank.ChoiceTree.leaf_floor,
+    ``LogRank.ChoiceTree.log_slack,
+    ``LogRank.ChoiceTree.scale_loss,
+    ``LogRank.ChoiceTree.strong,
+    ``LogRank.JointAddress.transport,
+    ``LogRank.RelayRead.robust]),
+  (``LogRank.ChoiceTree.rank_lower_product, [
+    ]),
+  (``LogRank.ChoiceTree.leaf_rank_exact, [
+    ``LogRank.ChoiceTree.leaf_block_floor]),
+  (``LogRank.ChoiceTree.tower_example, [
+    ``LogRank.ChoiceTree.tower_size,
+    ``LogRank.ChoiceTree.tower_rank,
+    ``LogRank.ChoiceTree.tower_loss]),
+  (``LogRank.ChoiceTree.reverse, [
+    ``LogRank.ChoiceTree.tower_for_gain,
+    ``LogRank.ChoiceTree.tower_floor,
+    ``LogRank.ChoiceTree.tower_rank,
+    ``LogRank.ChoiceTree.tower_size,
+    ``LogRank.ChoiceTree.leaf_block_floor,
+    ``LogRank.ChoiceTree.tower_resists,
+    ``LogRank.JointAddress.fixed]),
+  (``LogRank.ChoiceTree.reverse_all, [
+    ``LogRank.ChoiceTree.reverse_depth,
+    ``LogRank.ChoiceTree.reverse_tradeoff,
+    ``LogRank.ChoiceTree.gain_price,
+    ``LogRank.ChoiceTree.max_depth_le,
+    ``LogRank.ChoiceTree.max_depth_mem,
+    ``LogRank.ChoiceTree.max_bounds,
+    ``LogRank.ChoiceTree.fit_cap,
+    ``LogRank.ChoiceTree.at_cap,
+    ``LogRank.ChoiceTree.tower_interval,
+    ``LogRank.ChoiceTree.tower_floor,
+    ``LogRank.ChoiceTree.onset_gt,
+    ``LogRank.ChoiceTree.onset_bounds,
+    ``LogRank.ChoiceTree.fixed_gain,
+    ``LogRank.ChoiceTree.tower_for_gain,
+    ``LogRank.ChoiceTree.tower_loss,
+    ``LogRank.ChoiceTree.tower_resists,
+    ``LogRank.ChoiceTree.propagate,
+    ``LogRank.ChoiceTree.leaf_block_floor,
+    ``LogRank.JointAddress.restriction]),
+  (``LogRank.ChoiceTree.max_losses_mem, [
+    ]),
+  (``LogRank.Tile.both, [
+    ``LogRank.Tile.two,
+    ``LogRank.Tile.count_bound,
+    ``LogRank.Tile.columns,
+    ``LogRank.Tile.sturdy_points,
+    ``LogRank.Tile.width_of_sturdy_strong,
+    ``LogRank.Tile.width_points,
+    ``LogRank.Tile.mesh_weak,
+    ``LogRank.Tile.points,
+    ``LogRank.Tile.capture,
+    ``LogRank.Mail.optimized,
+    ``LogRank.Mail.optimized_computes,
+    ``LogRank.Mail.tradeoff,
+    ``LogRank.Mail.of_sturdy_log,
+    ``LogRank.Mail.of_sturdy,
+    ``LogRank.Mail.select,
+    ``LogRank.Mail.rank_drop,
+    ``LogRank.Mail.of_local_sharp,
+    ``LogRank.Mail.of_blocks,
+    ``LogRank.Mail.Reply.of_labels,
+    ``LogRank.Mail.Reply.computes,
+    ``LogRank.Extracts.library,
+    ``LogRank.Dyad.sum_atom,
+    ``LogRank.Spread.inverse]),
+  (``LogRank.Tile.split, [
+    ``LogRank.Tile.columns,
+    ``LogRank.Tile.sturdy_points,
+    ``LogRank.Tile.capture,
+    ``LogRank.Mail.of_sturdy_log,
+    ``LogRank.Mail.of_local_sharp]),
+  (``LogRank.Tile.capture, [
+    ``LogRank.Tile.pick,
+    ``LogRank.Tile.Best.affine,
+    ``LogRank.Tile.Best.test,
+    ``LogRank.Tile.Best.charge,
+    ``LogRank.Tile.Weak.price_drop,
+    ``LogRank.Tile.Weak.mod_price,
+    ``LogRank.Tile.half,
+    ``LogRank.Tile.half_exact,
+    ``LogRank.Tile.half_matrix,
+    ``LogRank.Tile.Weak.discount,
+    ``LogRank.Tile.basis,
+    ``LogRank.Tile.parity,
+    ``LogRank.Tile.digits_strong,
+    ``LogRank.Tile.digit_packing,
+    ``LogRank.Tile.DigitPacking.append,
+    ``LogRank.Tile.digit_lift,
+    ``LogRank.Tile.pack_le,
+    ``LogRank.Tile.Weak.yield_sum_ge,
+    ``LogRank.Tile.eventually_card_mul_gram_le,
+    ``LogRank.Tile.volume_closedBall_mul_sqrt_le,
+    ``LogRank.Dyad.sum_atom,
+    ``LogRank.Dyad.sum_atom_with,
+    ``LogRank.Dyad.independent_atom,
+    ``LogRank.Dyad.repeated_cost,
+    ``LogRank.Dyad.certificate,
+    ``LogRank.Dyad.terminal,
+    ``LogRank.Dyad.Stationary.vanish,
+    ``LogRank.Dyad.Stationary.total,
+    ``LogRank.Dyad.quotient_inverse,
+    ``LogRank.Dyad.start,
+    ``LogRank.Dyad.cosets_of_zero,
+    ``LogRank.Spread.inverse])]
+
+private def checkList25 : List (Name × List Name) := [
+  (``LogRank.Tile.ball, [
+    ``LogRank.Tile.points,
+    ``LogRank.Tile.count_aux,
+    ``LogRank.Tile.parity_grid,
+    ``LogRank.Tile.large_step,
+    ``LogRank.Tile.capture]),
+  (``LogRank.Tile.sturdy_points, [
+    ``LogRank.Tile.width_of_sturdy_strong,
+    ``LogRank.Tile.short_exact,
+    ``LogRank.Tile.width_sample_weak,
+    ``LogRank.Tile.short_dual_exact,
+    ``LogRank.Tile.dual_span_price,
+    ``LogRank.Tile.dual_price,
+    ``LogRank.Tile.dual_complement,
+    ``LogRank.Tile.kernel_tail,
+    ``LogRank.Tile.sample_family,
+    ``LogRank.Tile.sample_sq,
+    ``LogRank.Tile.sample_loss,
+    ``LogRank.Tile.width_energy,
+    ``LogRank.Tile.width_zeros,
+    ``LogRank.Tile.width_capture,
+    ``LogRank.Tile.width_points,
+    ``LogRank.Tile.mesh_weak,
+    ``LogRank.Tile.points]),
+  (``LogRank.Mail.lower, [
+    ``LogRank.Mail.square_rank,
+    ``LogRank.Mail.square_volume,
+    ``LogRank.Mail.lookup_volume,
+    ``LogRank.Mail.square_short,
+    ``LogRank.Mail.square_bound]),
+  (``LogRank.Mail.mirror_lower, [
+    ``LogRank.Mail.lookup_dichotomy,
+    ``LogRank.Mail.lookup_volume,
+    ``LogRank.Mail.mirror_bound]),
+  (``LogRank.Mail.book_both, [
+    ``LogRank.Tile.both,
+    ``LogRank.Tile.count_bound,
+    ``LogRank.Tile.capture,
+    ``LogRank.Dyad.sum_atom,
+    ``LogRank.Mail.Reply.book_zero,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Mail.book_split, [
+    ``LogRank.Tile.split,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Mail.book, [
+    ``LogRank.Mail.book_value,
+    ``LogRank.Mail.book_round,
+    ``LogRank.Mail.answers_round,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Mail.book_mirror_half, [
+    ``LogRank.Mail.book_mirror,
+    ``LogRank.Mail.mirror_lower,
+    ``LogRank.Mail.book_inf,
+    ``LogRank.Mail.book_gap,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Turns.tree_exponent, [
+    ``LogRank.Turns.exponent,
+    ``LogRank.Turns.ceiling,
+    ``LogRank.Turns.cost_floor,
+    ``LogRank.Turns.tree_hard,
+    ``LogRank.Turns.hard_rank,
+    ``LogRank.Turns.of_switches,
+    ``LogRank.Turns.of_tree,
+    ``LogRank.Turns.cost_le,
+    ``LogRank.Turns.price_handles,
+    ``LogRank.Turns.Universal.tree,
+    ``LogRank.Turns.Play.tree,
+    ``LogRank.Turns.all_upper,
+    ``LogRank.Turns.upper,
+    ``LogRank.Turns.rates,
+    ``LogRank.Turns.general,
+    ``LogRank.Turns.stages,
+    ``LogRank.Turns.add_message,
+    ``LogRank.Turns.second,
+    ``LogRank.Turns.slice,
+    ``LogRank.Turns.step_arithmetic,
+    ``LogRank.Turns.first,
+    ``LogRank.Turns.cut,
+    ``LogRank.Turns.batch,
+    ``LogRank.Turns.fuse,
+    ``LogRank.Tile.count_bound,
+    ``LogRank.Tile.capture,
+    ``LogRank.Dyad.sum_atom,
+    ``LogRank.Rounds.subpolynomial,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Turns.exponent, [
+    ``LogRank.Turns.log_floor,
+    ``LogRank.Turns.floor,
+    ``LogRank.Turns.realizes,
+    ``LogRank.Turns.all_upper,
+    ``LogRank.Turns.one,
+    ``LogRank.Turns.upper,
+    ``LogRank.Turns.by_power,
+    ``LogRank.Turns.rates,
+    ``LogRank.Turns.ceiling,
+    ``LogRank.Turns.price_le,
+    ``LogRank.Turns.hard_rank,
+    ``LogRank.Dyad.sum_atom,
+    ``LogRank.Rounds.subpolynomial]),
+  (``LogRank.Turns.flexible_exponent, [
+    ``LogRank.Turns.least_le,
+    ``LogRank.Turns.least_floor,
+    ``LogRank.Turns.hard_rank,
+    ``LogRank.Turns.exponent]),
+  (``LogRank.Turns.tree_hard, [
+    ``LogRank.Turns.of_switches,
+    ``LogRank.Turns.of_tree,
+    ``LogRank.Turns.flip,
+    ``LogRank.Turns.hard_rank,
+    ``LogRank.Turns.hard_both,
+    ``LogRank.Turns.pad_rank,
+    ``LogRank.Turns.pad_computes,
+    ``LogRank.Turns.pad_symmetric,
+    ``LogRank.Turns.paired_rank,
+    ``LogRank.Turns.paired_computes,
+    ``LogRank.Turns.paired_pull,
+    ``LogRank.Turns.hard_family,
+    ``LogRank.Turns.Resistant.step,
+    ``LogRank.Turns.Resistant.cost,
+    ``LogRank.Turns.eliminate,
+    ``LogRank.Turns.free_position,
+    ``LogRank.Turns.Play.drop_first,
+    ``LogRank.Turns.PaddedIdentity.step,
+    ``LogRank.Turns.indexed_rank]),
+  (``LogRank.Turns.tree_upper, [
+    ``LogRank.Turns.Universal.tree,
+    ``LogRank.Turns.Play.tree,
+    ``LogRank.Turns.all_upper,
+    ``LogRank.Turns.upper,
+    ``LogRank.Turns.general,
+    ``LogRank.Turns.stages,
+    ``LogRank.Turns.first,
+    ``LogRank.Turns.second,
+    ``LogRank.Mail.tradeoff,
+    ``LogRank.Rounds.subpolynomial]),
+  (``LogRank.Turns.hard, [
+    ``LogRank.Turns.hard_exact,
+    ``LogRank.Turns.hard_family,
+    ``LogRank.Turns.indexed_reverse,
+    ``LogRank.Turns.indexed_computes,
+    ``LogRank.Turns.first_resists]),
+  (``LogRank.Turns.Universal.both, [
+    ``LogRank.Turns.Play.computes]),
+  (``LogRank.Turns.general, [
+    ``LogRank.Turns.stages,
+    ``LogRank.Turns.add_message,
+    ``LogRank.Turns.step_arithmetic,
+    ``LogRank.Turns.cut,
+    ``LogRank.Turns.batch,
+    ``LogRank.Turns.fuse,
+    ``LogRank.Turns.second,
+    ``LogRank.Turns.slice,
+    ``LogRank.Turns.blocks,
+    ``LogRank.large_block_of_covers,
+    ``LogRank.Mail.select,
+    ``LogRank.Mail.rank_drop,
+    ``LogRank.Extracts.library])]
 
 private def expected : List (Name × List Name) :=
-  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24].flatten
+  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25].flatten
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

@@ -36,6 +36,84 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Exact rank exponent at a fixed number of speaker changes
+
+Use the original [binary protocol tree](Lean/LogRank/Protocol.lean). Every internal node specifies which party sends the next bit. On a path count transitions between different senders. Take the maximum over paths, with no charge for the first sender. For $k\ge1$ let $C_k(r)$ be the least depth cap that works for **every** finite 0/1 table of ordinary real rank **exactly** $r$, with at most $k$ [speaker changes](Lean/LogRank/TurnsSwitch.lean). Each table may choose its own tree, with message lengths depending on the transcript.
+
+[Turns.tree_exponent](Lean/LogRank/TurnsLimit.lean) proves for each fixed positive integer $k$ that
+$$
+       \lim_{r\to\infty}\frac{\ln C_k(r)}{\ln(r+1)}=\frac1k.
+$$
+The same exponent holds for [a single list of widths](Lean/LogRank/TurnsExponent.lean) common to all tables of rank at most $r$ and for [table-dependent widths and order](Lean/LogRank/TurnsFlexible.lean) at exact rank. In those two formulations the next speaker decodes after the last of $k$ messages. A [final bit](Lean/LogRank/TurnsSend.lean) makes the answer common. Conversely, [packing each run](Lean/LogRank/TurnsPad.lean) of bits into a message of length at most the tree depth leaves the final run to be evaluated locally by the decoder.
+
+For $r\ge2\cdot17^k$ the [lower bound](Lean/LogRank/TurnsWorst.lean) is witnessed by a single symmetric table of exact rank $r$ whose unrestricted depth is at most $2H(r)+1$. Any tree with at most $k$ changes needs depth at least $(r+1)^{1/k}/16$. Starting from a table of rank one, a [step](Lean/LogRank/TurnsHardStep.lean) replaces $f$ by $(u,(i,x))\mapsto f(x,u_i)$. Fix a frequent first message and use a large projection of the surviving words at an address with a large surviving receiver fiber. This eliminates one message. [Identity submatrices](Lean/LogRank/TurnsHardRank.lean) and [padding](Lean/LogRank/TurnsHard.lean) ensure exact rank.
+
+For the [upper bound](Lean/LogRank/TurnsStage.lean), take any single table of rank at most $r$ and unrestricted cost at most $d$. Let $m\ge0$, $b\ge1$ and $w$ be integers with
+$$
+       2b(d+1)\le w,\qquad H(r)\le w,\qquad rH(r)\le b^m w^2 .
+$$
+It has $m+2$ alternating messages with at most $4w$ bits in the first and $2^{101}w$ in each remaining message. The base case uses the two-message result below. For each further step, the first speaker uses a [cover](Lean/LogRank/TurnsBlocks.lean) with row price $w/(r+1)$. The [second speaker](Lean/LogRank/TurnsSecond.lean) finds, on every remaining column set, a block where the **entire column strip** has lower rank subject to [integer rounding](Lean/LogRank/TurnsArithmetic.lean). This uses the large rectangle guaranteed by the unrestricted protocol. The choice of column block and the first message of the smaller protocol are sent together.
+
+The [asymptotic calculation](Lean/LogRank/TurnsRate.lean) takes $d=r^{o(1)}$ from the previously checked unrestricted bound. The constants in the power estimate depend on $k$ and the extra exponent. The limit gives no polylogarithmic upper bound when the number of changes grows with rank.
+
+### Two messages from ordinary real rank
+
+The [two-message model](Lean/LogRank/MailCore.lean) prescribes a first speaker. Alice sends a label computed from her row. Bob chooses a reply using that label and his column. Alice can then give the exact bit. Announcing this bit to Bob costs one further bit.
+
+For any finite Boolean matrix of ordinary real rank at most $r$, put $H(r)=1+\lfloor\log_2 r\rfloor$ for positive $r$, $H(0)=1$, and $q=1+\lfloor\sqrt{rH(r)}\rfloor$.
+
+* [Tile.both](Lean/LogRank/TileReply.lean) supplies a protocol with message lengths $3q,2^{101}q$ in each of the two prescribed orders. The encoders can differ between orders. This gives $O(\sqrt{r\log(2+r)}+1)$ total bits with one reply. The unrestricted depth bounds above are asymptotically smaller.
+* [Tile.split](Lean/LogRank/TileReply.lean) gives the asymmetric pair $2a+H(r),2^{95}b$ whenever $H(a)\le b$ and $rH(a)\le ab$. In particular one may spend $O(\log r)$ bits first and $O(r\log\log r/\log r)$ on the reply for large $r$.
+* [Mail.lower and Mail.mirror_lower](Lean/LogRank/MailLower.lean) give the opposite bounds. With the prescribed speaker, the square lookup of rank $\lfloor\sqrt r\rfloor^2$ requires at least $\lfloor\sqrt r\rfloor$ total bits in the two messages. A single symmetric table of rank at most $8n^2+3$ requires one message of length at least $n$ in either order. Both families have logarithmic unrestricted communication. The worst-case estimates differ by a square root of a logarithm.
+
+**How the protocol finds structure.** For a real price $0<\tau\le1$, [select](Lean/LogRank/MailStable.lean) a row set maximizing log cardinality minus $\tau$ times the rank on those rows. It loses at most $\tau r$ in natural log mass. Any further restriction on which $t$ independent functions in its column span vanish costs at least $\tau t$ in log mass.
+
+The selected row set works for **all** integer-valued functions in its real column span and **all** real centers. For any finite family of distinct such functions with mean squared distance at most $p>0$ from the center, [Tile.sturdy_points](Lean/LogRank/TileLocal.lean) bounds the log cardinality by
+$$
+  2^{93}(m+1)p/\tau\quad\text{when}\quad
+  \tau\,\dim V\le2^{m+91}p.
+$$
+Here $V$ is the retained column span, $m$ a nonnegative integer. Set $p=1$ to bound the number of column patterns. [Covering the distinct rows](Lean/LogRank/Mail.lean) then supplies the two encoders.
+
+**The counting argument.** The entropy argument takes inspiration from [Blackthorn on sums](https://hexagonmath.org/2612.03597v1). For background on weakly stable lattices see [Letwin, Reis and Rothvoss](https://arxiv.org/abs/2610.29238). The finite sum and lattice results used in this proof are proved inside the project.
+
+1. [Dyad.sum_atom](Lean/LogRank/Dyad.lean) bounds atoms of a sum in a binary group in terms of the costs of all affine cosets, with an adjustable coefficient on subgroup size. The proof uses the [entropy inverse theorem](Lean/LogRank/SpreadInverse.lean) on conditional subset sums.
+2. For the integer span $L$ of point differences, let $F_j(L)$ be the supremum of $n j\ln2-\ln v$ over independent $n$-tuples of volume $v$, including the empty tuple. If $P\le L$ maps into a subgroup $U$ modulo $2L$, [dividing dependent residues](Lean/LogRank/TileDifference.lean) gives $F_{j+1}(P)\le F_j(L)+\ln|U|$.
+3. [One choice of subset](Lean/LogRank/TileChoose.lean) pays for every level using the sum of prices $2^{-j}F_{j+1}$. Each level uses [a different number of samples](Lean/LogRank/TileSchedule.lean). [Signed representatives](Lean/LogRank/TileDigits.lean) yield distinct points with a uniform norm bound. On summing the increments, the logarithm of the basis volume cancels the same charge in the [Euclidean volume bound](Lean/LogRank/TilePack.lean).
+4. This proves [affine concentration](Lean/LogRank/TileCapture.lean) and [point counting](Lean/LogRank/TileCount.lean) in any weakly stable subgroup. [Applying concentration to projected coordinate vectors](Lean/LogRank/TileWidth.lean) bounds the smallest normalized volume in the integer-valued column space. The [dual step](Lean/LogRank/TileShort.lean) uses the integral kernel and orthogonal complement.
+
+**Structural competition.** The [actual targets](Lean/LogRank/MailBookRows.lean) are the 0/1 row functions in the real sup norm. A strategy fixes an arbitrary encoder of columns into $2^b$ symbols. Each target may be decoded by a different real function of those symbols. By the monograph's [closed-neighborhood cover theorem](https://doi.org/10.5281/zenodo.25578336), [Mail.book](Lean/LogRank/MailBookCover.lean) gives $W_{2^a}=0$ if the two-message protocol of budgets $a,b$ exists, and $W_{2^a}=1/2$ otherwise. At equality the constant half decoder always works. The [upper and lower instances](Lean/LogRank/MailBook.lean) call both the rank results and the cover theorem. On the symmetric example with $a<n$ and $1\le b<n$, both orders have $W_\infty=0$ and $\Gamma=W_{2^a}=1/2$. At $b=0$ the gap is zero.
+
+### Sharp budget after retaining a fixed fraction of each side
+
+Put $H=H(r)=1+\lfloor\log_2 r\rfloor$ for $r>0$, $H(0)=1$, $T(r)=(r+1)H(r+1)^2$, and $\lambda=\log_2 3$. The common budget $k$ bounds the two log ranks of the masks and the squared norms of the factors, as in [ProductRate](Lean/LogRank/ProductRateObstruct.lean). A rectangle has loss at most $b$ if **each** side retains at least a $2^{-b}$ fraction. All ranks of Boolean tables are ordinary real 0/1 ranks.
+
+[ChoiceLocal.fixedLoss](Lean/LogRank/ChoiceLocalFixed.lean) gives a worst-case budget of order
+$$
+  \Theta_b\!\left(r^{1/4}\sqrt{\log r}\right)
+$$
+at every fixed nonnegative integer loss $b$. The upper bound is exact realization of the entire table at $k\ge4$, $k^4\ge4T(r)$. The lower bound allows choosing the rectangle and **then** both masks and a real response with uniform signed error at most $1/2$. It holds even on examples with $D=O_b(H)$. The constants here depend on $b$.
+
+* [ChoiceLocal.sharp](Lean/LogRank/ChoiceLocalSharp.lean) gives a single table for each $1024\le\ell\le\lfloor\log_2 r\rfloor$, with rank at most $r$ and rank bit length at least $H/16$. It defeats all choices with
+$$
+  2^\ell k^4\le T(r),\qquad b\le4(\ell/2048)^\lambda .
+$$
+  Its communication cost is between $4(\ell/2048)^\lambda$ and $6H+204(\ell/1024)^\lambda$. Set $\ell=2048(b+1)$ for fixed loss. In [ChoiceLocal.boundary](Lean/LogRank/ChoiceLocalBoundary.lean) the choice $\ell=2\lfloor\log_2 H\rfloor$ excludes $k^4\le r$ up to loss of order $(\log H)^\lambda$ when $\lfloor\log_2 H\rfloor\ge1024$.
+* [ChoiceTree.subcritical](Lean/LogRank/ChoiceTreeSubcritical.lean) uses a simpler [cyclic address table of exact rank](Lean/LogRank/ChoiceLeafExact.lean) $2^{2s}(2^{2s}-1)$. For fixed integers $0\le4p<q$ and $\lfloor\log_2 r\rfloor\ge1024q$, one example works for **all** $k^q\le r^p$ and $b\le (H/(4096q))^\lambda$. Its communication cost is at most $205H^\lambda$. There is no matching general upper bound here for variable loss.
+
+The sharper example starts from [the orthogonal bases construction](Lean/LogRank/ChoiceLocalLeaf.lean) at loss four. [Zero padding](Lean/LogRank/ChoiceLocalPad.lean) gives masks of nonconstant row norm. The [entropy charge](Lean/LogRank/ChoiceWeight.lean) tracks their surviving trace mass. [Centering and perturbation](Lean/LogRank/ChoiceVariance.lean) give the covariance estimate after the holes are removed. Both examples use the same [eight-way selector](Lean/LogRank/ChoiceCore.lean). At least [five branches on each side](Lean/LogRank/ChoiceProjection.lean) have sufficiently large projections. A common branch can be [selected on both sides](Lean/LogRank/ChoiceTreeInside.lean) by three uses of a mixing table. The [area estimate](Lean/LogRank/ChoiceMixArea.lean) supplies [mixing at loss $64\cdot3^h$](Lean/LogRank/ChoiceMix.lean) with [rank bit cost $O(2^h)$](Lean/LogRank/ChoiceTreeBuild.lean).
+
+**Comparison with communication.** Let $D_*(r)$ denote the largest deterministic cost at rank at most $r$. Let $B_*(R,k)$ denote the worst minimum loss for the half-unit signed error test, and $E_*(R,k)$ its exact counterpart. The [maxima are attained](Lean/LogRank/ChoiceReverseMax.lean) for $k\ge1$. For any integer $b\ge0$ put
+$$
+ u=3\lfloor H(b)/2\rfloor(H+1),\qquad
+ g=\max\{0,\lfloor(D_*(r)-4)/(H+1)\rfloor-H-12\}.
+$$
+If $\lfloor\log_2 R\rfloor\ge u+256$, $k\ge1$ and $2^{u+132}k^4\le R$, [ChoiceTree.reverse_tradeoff](Lean/LogRank/ChoiceReverse.lean) gives
+$$
+ \min\{b,g\}<B_*(R,k)\le E_*(R,k)\le D_*(R)+1.
+$$
+The [restriction](Lean/LogRank/ChoiceReverseInterval.lean) is fixed before the depth of the tree and the width of its leaves are chosen. Taking $b=r+1$ gives $D_*(r)\le(H+1)(B_*(R,k)+12+H)+3$. This compares different rank caps. No improvement to the general communication exponent follows from these lower bounds.
+
 ### What survives on every large rectangle
 
 Measure a rectangle by the least integer loss $b\ge0$ for which each side retains a fraction at least $2^{-b}$. Write $M(f)$ for the least loss of a monochromatic rectangle of $f$. Ranks are ordinary real ranks of 0/1 matrices.
