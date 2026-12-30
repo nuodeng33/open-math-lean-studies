@@ -1,0 +1,30 @@
+import CrossRayBoth
+
+#print axioms CrossRay.data
+#print axioms CrossRay.axis
+#print axioms CrossRay.phase
+#print axioms CrossRay.branch_count
+#print axioms CrossRay.one_order
+#print axioms CrossRay.many_orders
+#print axioms CrossRay.shortage
+#print axioms CrossRay.vanish
+#print axioms CrossRay.primitive
+#print axioms CrossRay.hodge
+#print axioms CrossRay.targets
+#print axioms CrossRay.selected
+#print axioms CrossRay.no_top
+#print axioms CrossRay.orbit
+#print axioms CrossRay.all_hit
+#print axioms CrossRay.got
+#print axioms CrossRay.shift
+#print axioms CrossRay.output
+#print axioms CrossRay.exact_order
+#print axioms CrossRay.total_order
+#print axioms CrossRay.pay_bound
+#print axioms CrossRay.all_covers
+#print axioms CrossRay.subpower
+#print axioms CrossRay.local_min
+#print axioms CrossRay.costs
+#print axioms CrossRay.exclude
+#print axioms CrossRay.four
+#print axioms CrossRay.active

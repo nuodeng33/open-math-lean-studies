@@ -1,0 +1,60 @@
+import CrossRayBoth
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["CrossRay."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``CrossRay.active ``CrossRay.output
+  proofChain env ``CrossRay.active ``CrossRay.primitive
+  proofChain env ``CrossRay.active ``CrossRay.got
+  proofChain env ``CrossRay.active ``CrossRay.shift
+  proofChain env ``CrossRay.active ``CrossRay.phase
+  proofChain env ``CrossRay.active ``CrossRay.axis
+  proofChain env ``CrossRay.active ``CrossRay.vanish
+  proofChain env ``CrossRay.active ``CrossRay.shortage
+  proofChain env ``CrossRay.active ``CrossRay.branch_count
+  proofChain env ``CrossRay.active ``CrossRay.data
+  proofChain env ``CrossRay.active ``CrossRay.many_orders
+  proofChain env ``CrossRay.active ``CrossRay.one_order
+  proofChain env ``CrossRay.four ``CrossRay.hodge
+  proofChain env ``CrossRay.four ``CrossRay.selected
+  proofChain env ``CrossRay.four ``CrossRay.targets
+  proofChain env ``CrossRay.four ``CrossRay.no_top
+  proofChain env ``CrossRay.got ``CrossRay.primitive
+  proofChain env ``CrossRay.got ``CrossRay.all_hit
+  proofChain env ``CrossRay.got ``CrossRay.selected
+  proofChain env ``CrossRay.got ``CrossRay.targets
+  proofChain env ``CrossRay.exclude ``CrossRay.all_covers
+  proofChain env ``CrossRay.exclude ``CrossRay.costs
+  proofChain env ``CrossRay.exclude ``CrossRay.local_min
+  proofChain env ``CrossRay.exclude ``CrossRay.subpower
+  proofChain env ``CrossRay.exclude ``CrossRay.pay_bound
+  proofChain env ``CrossRay.exclude ``CrossRay.total_order
+  proofChain env ``CrossRay.exclude ``CrossRay.exact_order
+  proofChain env ``CrossRay.costs ``CrossRay.local_min
+  proofChain env ``CrossRay.costs ``CrossRay.subpower
+  proofChain env ``CrossRay.shortage ``CrossRay.one_order
+  proofChain env ``CrossRay.shortage ``CrossRay.data

@@ -1,0 +1,41 @@
+python -B central.py
+flat counts by codimension [1, 40, 330, 400, 1]
+dim 0 roots 240 orbit 1 mu 1
+dim 1 roots 72 orbit 40 mu -1
+dim 1 roots 30 orbit 360 mu -1
+dim 2 roots 24 orbit 90 mu 7
+dim 2 roots 12 orbit 240 mu 7
+dim 3 roots 6 orbit 40 mu -91
+dim 4 roots 0 orbit 1 mu 1729
+transitive on 240 roots, central -I and 72 fixed roots verified
+roots 240 order 155520 classes 102 R sizes [40] conjugate sizes [40]
+roots 72 order 648 classes 24 R sizes [12] conjugate sizes [12]
+roots 30 order 72 classes 21 R sizes [1, 4] conjugate sizes [1, 4]
+roots 24 order 24 classes 7 R sizes [4] conjugate sizes [4]
+roots 12 order 9 classes 9 R sizes [1, 1] conjugate sizes [1, 1]
+roots 6 order 3 classes 3 R sizes [1] conjugate sizes [1]
+
+python -B volume.py
+240 degree 104365243282541192579/486 volume 474322390816092832927/306110016 coefficient 1
+72 degree 15850361570985 volume 46209226597188806701/4251528 coefficient -1/6
+30 degree 31572231745/72 volume 763608964097832149/354294 coefficient -1/6
+24 degree 268427264/3 volume 3052275421994622919/472392 coefficient 7/72
+12 degree 43690/9 volume 4320868793411354/177147 coefficient 7/72
+6 degree 1/3 volume 2160434396705677/59049 coefficient -91/1296
+projected 17393993228660523475/81 4965040205125/729
+
+python -B modular.py
+prime 65537 roots 240 positive root 46884 expected 46884
+prime 65537 roots 72 positive root 60022 expected 60022
+prime 65537 roots 30 positive root 63274 expected 63274
+prime 65537 roots 24 positive root 61286 expected 61286
+prime 65537 roots 12 positive root 52001 expected 52001
+prime 65537 roots 6 positive root 45233 expected 45233
+projected 45146
+prime 65497 roots 240 positive root 53879 expected 53879
+prime 65497 roots 72 positive root 10573 expected 10573
+prime 65497 roots 30 positive root 19487 expected 19487
+prime 65497 roots 24 positive root 26384 expected 26384
+prime 65497 roots 12 positive root 18251 expected 18251
+prime 65497 roots 6 positive root 60125 expected 60125
+projected 55304

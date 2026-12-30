@@ -1,0 +1,78 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CrossRayZero 282f8e9bd085f64ee6e536e74fee8987a9035e0267dd1383e4d506d438115963
+CrossRayOrders f0b77d2c989e036454c0e216760ca0cc170ee175fa7718dd5d00051c409b5c22
+CrossRayBlocks 9c054eed9c91a2359c95f1fc3942de94c190a050f993ec38948252862d4d530e
+CrossRayPair fe8b2831500af27544d948d4170d56106d7b7d0ab256f683892512dfe4ee9172
+CrossRayGeneral 35572dacdcfcfac60f7cb5ca42c60bcb21e99d25836f394144ae23020b8fa92d
+CrossRayAngle d625e90b9bdf3c4b6c115af76334671572c636402cf22e4a6c4f67897b1b0f96
+CrossRayBoth 272d5081dc40285784f95cfaa7da14499e2aebf91cb2850c054ce2c6ba27c268
+CrossRayAudit 259be47c794180cb9adcd9ad20ec9d99670406ae5abe987330e42e84ff181103
+'CrossRay.data' does not depend on any axioms
+'CrossRay.axis' does not depend on any axioms
+'CrossRay.phase' does not depend on any axioms
+'CrossRay.branch_count' does not depend on any axioms
+'CrossRay.one_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossRay.many_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossRay.shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossRay.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossRay.primitive' does not depend on any axioms
+'CrossRay.hodge' does not depend on any axioms
+'CrossRay.targets' does not depend on any axioms
+'CrossRay.selected' depends on axioms: [propext]
+'CrossRay.no_top' does not depend on any axioms
+'CrossRay.orbit' does not depend on any axioms
+'CrossRay.all_hit' depends on axioms: [propext]
+'CrossRay.got' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossRay.shift' depends on axioms: [propext]
+'CrossRay.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossRay.exact_order' depends on axioms: [propext, Quot.sound]
+'CrossRay.total_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossRay.pay_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossRay.all_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossRay.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossRay.local_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossRay.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossRay.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossRay.four' depends on axioms: [propext]
+'CrossRay.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 28 declarations
+Clean build PASS (local files)
+Inspector 246dcf2ab74d4ea3233bf30d774fc7dd3a812fa4b85693d5a1eea76059356508
+CrossRay.active -> CrossRay.output
+CrossRay.active -> CrossRay.primitive
+CrossRay.active -> CrossRay.output -> CrossRay.got
+CrossRay.active -> CrossRay.output -> CrossRay.shift
+CrossRay.active -> CrossRay.output -> CrossRay.shift -> CrossRay.phase
+CrossRay.active -> CrossRay.output -> CrossRay.shift -> CrossRay.axis
+CrossRay.active -> CrossRay.output -> CrossRay.vanish
+CrossRay.active -> CrossRay.output -> CrossRay.vanish -> CrossRay.shortage
+CrossRay.active -> CrossRay.output -> CrossRay.vanish -> CrossRay.shortage -> CrossRay.branch_count
+CrossRay.active -> CrossRay.output -> CrossRay.vanish -> CrossRay.shortage -> CrossRay.data
+CrossRay.active -> CrossRay.output -> CrossRay.vanish -> CrossRay.shortage -> CrossRay.many_orders
+CrossRay.active -> CrossRay.output -> CrossRay.vanish -> CrossRay.shortage -> CrossRay.many_orders -> CrossRay.one_order
+CrossRay.four -> CrossRay.hodge
+CrossRay.four -> CrossRay.selected
+CrossRay.four -> CrossRay.selected -> CrossRay.targets
+CrossRay.four -> CrossRay.no_top
+CrossRay.got -> CrossRay.primitive
+CrossRay.got -> CrossRay.all_hit
+CrossRay.got -> CrossRay.selected
+CrossRay.got -> CrossRay.selected -> CrossRay.targets
+CrossRay.exclude -> CrossRay.all_covers
+CrossRay.exclude -> CrossRay.costs
+CrossRay.exclude -> CrossRay.costs -> CrossRay.local_min
+CrossRay.exclude -> CrossRay.costs -> CrossRay.local_min -> CrossRay.subpower
+CrossRay.exclude -> CrossRay.all_covers -> CrossRay.pay_bound
+CrossRay.exclude -> CrossRay.all_covers -> CrossRay.total_order
+CrossRay.exclude -> CrossRay.all_covers -> CrossRay.total_order -> CrossRay.exact_order
+CrossRay.costs -> CrossRay.local_min
+CrossRay.costs -> CrossRay.local_min -> CrossRay.subpower
+CrossRay.shortage -> CrossRay.many_orders -> CrossRay.one_order
+CrossRay.shortage -> CrossRay.data
+Proof term paths PASS: 31
+Local module replay PASS 8
+leanchecker --fresh CrossRayAudit
+replaying CrossRayAudit with --fresh
+Kernel replay PASS

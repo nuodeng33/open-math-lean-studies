@@ -1,0 +1,23 @@
+python -B subgroups.py
+flat counts by codimension [1, 40, 330, 400, 1]
+dim 0 roots 240 orbit 1 mu 1
+dim 1 roots 72 orbit 40 mu -1
+dim 1 roots 30 orbit 360 mu -1
+dim 2 roots 24 orbit 90 mu 7
+dim 2 roots 12 orbit 240 mu 7
+dim 3 roots 6 orbit 40 mu -91
+dim 4 roots 0 orbit 1 mu 1729
+roots 72 order 155520 classes 75 central 1944 R sizes [36] B sizes [80]
+roots 30 order 3456 classes 69 central 216 R sizes [3, 12] B sizes [16]
+roots 24 order 576 classes 23 central 72 R sizes [12] B sizes [8]
+roots 12 order 108 classes 27 central 27 R sizes [3, 3] B sizes [4]
+roots 6 order 18 classes 9 central 9 R sizes [3] B sizes [2]
+
+python -B combine.py
+total 838536859334992194 2545844814160153/629856
+72 degree 581037017065380 volume 251512003251223/8748 coefficient -1/6
+30 degree 514436364225/2 volume 42267020540305/5832 coefficient -1/6
+24 degree 82516174848 volume 21058550714113/972 coefficient 7/72
+12 degree 71646120 volume 299389991758/729 coefficient 7/72
+6 degree 78732 volume 149662979279/243 coefficient -91/1296
+projected 838439984991816900 145260500
