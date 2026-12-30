@@ -36,6 +36,32 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Separate costs for the two parties
+
+Use the original binary protocol tree on a finite 0/1 matrix of real rank at most $r$. Let $H=H(r)$ be its rank cap's bit length, with $H(0)=1$, and $N=1+\lfloor\sqrt H\rfloor$. Count the bits [sent](Lean/LogRank/AsymBitsBase.lean) by a party along a path and take the maximum over all paths, separately for each party.
+
+**Unrestricted interaction.** Prescribe either party. [Asym.directional](Lean/LogRank/AsymFree.lean) gives a single correct tree on which that party sends at most $2^{1600010N}$ bits and the other sends at most $2^{1140010(H(N)+1)N}$ bits. The order is free. Changing which party has the smaller allowance can change the tree. In asymptotic terms these bounds are $\exp(O(\sqrt H))$ and $\exp(O(\sqrt H\log(2+H)))$. Their sum gives a weaker general upper bound than [StatePick.uniform](Lean/LogRank/StatePickResult.lean). Obtaining the smaller cost for both parties on one tree is open here.
+
+**Monochromatic rectangles.** [Asym.sizes](Lean/LogRank/AsymSizes.lean) applies to every such nonempty table. For positive integers $n\le a\le mn$ with $2n+2\le 2^m$ and $r+1\le 2^{an}$, there is a monochromatic rectangle with row and column losses at most
+$$
+       2^{530000(a+m)},\qquad 2^{1140000mn},
+$$
+respectively. Loss means the negative base-two logarithm of the retained fraction. The [square-root choice](Lean/LogRank/AsymSquare.lean) takes $a=n=N$ and $m=H(N)+1$.
+
+* The [number of norm reductions](Lean/LogRank/AsymFit.lean) is independent of the inner splitting parameter. Put $v=2^{512m}$ and $b=v^{\lceil a/m\rceil}$. Retention at each anchor is charged using $b$ for all $n$ steps. Only the [final radius and alphabet](Lean/LogRank/AsymRoom.lean) require the larger allowance $v^n$.
+* The [spectral test](Lean/LogRank/AsymPick.lean) chooses the expensive side without charging that allowance to the opposite side. [Removing errors](Lean/LogRank/AsymClean.lean) uses a basis of at most $r+1$ error rows and loses at most one more bit on the expensive side. [Asym.Blocks.bits](Lean/LogRank/AsymBits.lean) applies the resulting bounds on every subtable and constructs a tree with separate costs.
+
+**Growing change budgets.** Let $C_k(r)$ be the worst minimum depth at rank exactly $r$ with at most $k$ speaker changes as defined below. For every $r$ and $k\ge 1$, [Asym.uniform](Lean/LogRank/AsymUniform.lean) gives
+$$
+ C_k(r)\le 1+\mathrm{price}(k,r)\le
+ 2^{\lfloor H/k\rfloor+3500200(N+1140000k(H(H)+1))}.
+$$
+Here $\mathrm{price}$ is the minimum sum of message widths for a common schedule valid at every rank up to $r$. Only the small loss enters the [rank reduction](Lean/LogRank/AsymStripDrop.lean). The large loss must [fit in the next message](Lean/LogRank/AsymStrip.lean). [Rounding both budgets](Lean/LogRank/AsymCeil.lean) allows this at every $k$. [Asym.window](Lean/LogRank/AsymWindow.lean) also gives the smaller additive exponent $1600200N$ whenever $k\ge 2$ and $1140000(H(N)+1)N\le \lfloor H/k\rfloor+1$.
+
+Together with [Asym.uniform_lower](Lean/LogRank/AsymUniform.lean), the finite bounds imply $\log_2 C_k(r)=(1+o(1))H/k$ for $1\le k=o(\sqrt{H/\log H})$. Indeed $r\ge 2\cdot17^k$ eventually, and the relative error is $O(k/\sqrt H+k^2\log(H)/H)$. This limiting observation follows on paper from the displayed estimates. The large constants make the estimates useful mainly as asymptotic results.
+
+The [proof audit](Lean/Audit.lean) checks the new proof paths and separately excludes six earlier communication results and the monograph's closed-neighborhood cover theorem from the six listed endpoints. The new proof uses the project's [finite extraction](Lean/LogRank/Extraction.lean), the sign interpolation machinery and the spectral test. The separate two-message interpretation in terms of structural competition below uses the monograph directly.
+
 ### Exact rank exponent at a fixed number of speaker changes
 
 Use the original [binary protocol tree](Lean/LogRank/Protocol.lean). Every internal node specifies which party sends the next bit. On a path count transitions between different senders. Take the maximum over paths, with no charge for the first sender. For $k\ge1$ let $C_k(r)$ be the least depth cap that works for **every** finite 0/1 table of ordinary real rank **exactly** $r$, with at most $k$ [speaker changes](Lean/LogRank/TurnsSwitch.lean). Each table may choose its own tree, with message lengths depending on the transcript.

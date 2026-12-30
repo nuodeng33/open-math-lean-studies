@@ -707,6 +707,13 @@ open Lean
 #print axioms LogRank.Turns.Universal.both
 #print axioms LogRank.Turns.general
 
+#print axioms LogRank.Asym.directional
+#print axioms LogRank.Asym.rank_only
+#print axioms LogRank.Asym.window
+#print axioms LogRank.Asym.sizes
+#print axioms LogRank.Asym.uniform
+#print axioms LogRank.Asym.uniform_lower
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -7194,7 +7201,94 @@ private def checkList25 : List (Name × List Name) := [
     ``LogRank.large_block_of_covers,
     ``LogRank.Mail.select,
     ``LogRank.Mail.rank_drop,
-    ``LogRank.Extracts.library])]
+    ``LogRank.Extracts.library]),
+  (``LogRank.Asym.directional, [
+    ``LogRank.Asym.fast_left,
+    ``LogRank.Asym.root_sizes,
+    ``LogRank.Asym.sizes,
+    ``LogRank.Asym.capacity_of_lengths,
+    ``LogRank.Asym.rectangles,
+    ``LogRank.Asym.clean,
+    ``LogRank.Asym.pick_columns,
+    ``LogRank.Asym.Blocks.protocol,
+    ``LogRank.Asym.Blocks.bits,
+    ``LogRank.Asym.Blocks.direction,
+    ``LogRank.Asym.Within.swap,
+    ``LogRank.Asym.depth_le,
+    ``LogRank.StatePick.conflict,
+    ``LogRank.StatePick.choose_set,
+    ``LogRank.Blend.iterate_split,
+    ``LogRank.Blend.initial_price,
+    ``LogRank.Turns.blocks,
+    ``LogRank.Extracts.library]),
+  (``LogRank.Asym.rank_only, [
+    ``LogRank.Asym.root_sizes,
+    ``LogRank.Asym.sizes,
+    ``LogRank.Asym.rectangles,
+    ``LogRank.Asym.heavy,
+    ``LogRank.Asym.fit,
+    ``LogRank.Asym.start,
+    ``LogRank.Asym.Capacity.radius,
+    ``LogRank.Blend.iterate_split,
+    ``LogRank.Blend.advance_split,
+    ``LogRank.StatePick.terminal,
+    ``LogRank.StatePick.every_row,
+    ``LogRank.StatePick.choose_set,
+    ``LogRank.StatePick.conflict,
+    ``LogRank.Asym.clean]),
+  (``LogRank.Asym.window, [
+    ``LogRank.Asym.cost_upper,
+    ``LogRank.Asym.schedule_price,
+    ``LogRank.Asym.Blocks.price,
+    ``LogRank.Asym.Blocks.play,
+    ``LogRank.Asym.stages,
+    ``LogRank.Asym.slice,
+    ``LogRank.Asym.strip_rank,
+    ``LogRank.Asym.heavy,
+    ``LogRank.Asym.clean,
+    ``LogRank.Asym.sizes,
+    ``LogRank.Turns.schedule_sum,
+    ``LogRank.Turns.tree_hard,
+    ``LogRank.Turns.of_switches,
+    ``LogRank.Turns.Play.tree,
+    ``LogRank.Turns.cut,
+    ``LogRank.Turns.batch,
+    ``LogRank.Mail.select,
+    ``LogRank.Tile.count_bound,
+    ``LogRank.Dyad.sum_atom,
+    ``LogRank.Asym.of_list,
+    ``LogRank.Asym.list,
+    ``LogRank.Asym.divide]),
+  (``LogRank.Asym.sizes, [
+    ``LogRank.Asym.heavy,
+    ``LogRank.Asym.Capacity.count,
+    ``LogRank.Asym.Capacity.letters,
+    ``LogRank.Asym.Capacity.radius,
+    ``LogRank.Asym.capacity_of_lengths,
+    ``LogRank.Asym.clean,
+    ``LogRank.Asym.pick_columns,
+    ``LogRank.StatePick.terminal,
+    ``LogRank.StatePick.conflict]),
+  (``LogRank.Asym.uniform, [
+    ``LogRank.Asym.of_list,
+    ``LogRank.Asym.list,
+    ``LogRank.Asym.slack,
+    ``LogRank.Asym.divide,
+    ``LogRank.Asym.sizes,
+    ``LogRank.Asym.Blocks.play,
+    ``LogRank.Asym.stages,
+    ``LogRank.Asym.slice,
+    ``LogRank.Turns.of_reply,
+    ``LogRank.Tile.count_bound,
+    ``LogRank.Turns.Play.tree,
+    ``LogRank.Turns.schedule_sum,
+    ``LogRank.Turns.one,
+    ``LogRank.Dyad.sum_atom]),
+  (``LogRank.Asym.uniform_lower, [
+    ``LogRank.Asym.uniform,
+    ``LogRank.Turns.tree_hard,
+    ``LogRank.Turns.of_switches,
+    ``LogRank.Turns.eliminate])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25].flatten
@@ -7217,6 +7311,13 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
     if let some e := info.value? true then
       for d in e.getUsedConstants do
         if !seen.contains d then work := d :: work
+  if [``LogRank.Asym.directional, ``LogRank.Asym.window, ``LogRank.Asym.uniform,
+      ``LogRank.Asym.uniform_lower, ``LogRank.Asym.sizes, ``LogRank.Asym.rank_only].contains root then
+    for prior in [``LogRank.Rounds.subpolynomial, ``LogRank.Grade.uniform, ``LogRank.Tuned.uniform,
+        ``LogRank.StatePick.uniform, ``LogRank.Turns.general, ``LogRank.Turns.slice,
+        ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
   for dep in deps do
     unless seen.contains dep do throwError "Missing proof dependency {root} -> {dep}"
     logInfo m!"PROOF {root} -> {dep}"
