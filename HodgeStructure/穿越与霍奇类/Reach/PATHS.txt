@@ -1,0 +1,70 @@
+import ReachTransfer
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["RelativeSp."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``RelativeSp.full ``RelativeSp.fullBasis
+  proofChain env ``RelativeSp.full ``RelativeSp.separate
+  proofChain env ``RelativeSp.connected ``RelativeSp.propagate
+  proofChain env ``RelativeSp.connected ``RelativeSp.bridge
+  proofChain env ``RelativeSp.connected ``RelativeSp.neighbours
+  proofChain env ``RelativeSp.connected ``RelativeSp.twiceAct
+  proofChain env ``RelativeSp.connected ``RelativeSp.action
+  proofChain env ``RelativeSp.connected ``RelativeSp.bracket
+  proofChain env ``RelativeSp.connected ``RelativeSp.spanBoth
+  proofChain env ``RelativeSp.connected ``RelativeSp.spanOne
+  proofChain env ``RelativeSp.connected ``RelativeSp.symplectic
+  proofChain env ``RelativeSp.connected ``RelativeSp.full
+  proofChain env ``RelativeSp.connected ``RelativeSp.fullBasis
+  proofChain env ``RelativeSp.connected ``RelativeSp.separate
+  proofChain env ``RelativeSp.pilot ``RelativeSp.wholeSide
+  proofChain env ``RelativeSp.pilot ``RelativeSp.expanded
+  proofChain env ``RelativeSp.pilot ``RelativeSp.oneSide
+  proofChain env ``RelativeSp.pilot ``RelativeSp.neighbours
+  proofChain env ``RelativeSp.firstBlock ``RelativeSp.pilot
+  proofChain env ``RelativeSp.firstBlock ``RelativeSp.jointPlane
+  proofChain env ``RelativeSp.firstBlock ``RelativeSp.extendTest
+  proofChain env ``RelativeSp.firstBlock ``RelativeSp.combine
+  proofChain env ``RelativeSp.crosses ``RelativeSp.spread
+  proofChain env ``RelativeSp.crosses ``RelativeSp.diagonalAction
+  proofChain env ``RelativeSp.crosses ``RelativeSp.mapsTouch
+  proofChain env ``RelativeSp.crosses ``RelativeSp.twiceAct
+  proofChain env ``RelativeSp.blockResult ``RelativeSp.crosses
+  proofChain env ``RelativeSp.blockResult ``RelativeSp.oldBlock
+  proofChain env ``RelativeSp.blockResult ``RelativeSp.combine
+  proofChain env ``RelativeSp.singleBlock ``RelativeSp.firstBlock
+  proofChain env ``RelativeSp.singleBlock ``RelativeSp.blockResult
+  proofChain env ``RelativeSp.singleBlock ``RelativeSp.pilot
+  proofChain env ``RelativeSp.singleBlock ``RelativeSp.jointPlane
+  proofChain env ``RelativeSp.singleBlock ``RelativeSp.crosses
+  proofChain env ``RelativeSp.singleBlock ``RelativeSp.spread
+  proofChain env ``RelativeSp.singleBlock ``RelativeSp.diagonalAction
+  proofChain env ``RelativeSp.singleBlock ``RelativeSp.mapsTouch
+  proofChain env ``RelativeSp.singleBlock ``RelativeSp.action
+  proofChain env ``RelativeSp.singleBlock ``RelativeSp.bracket
+  proofChain env ``RelativeSp.singleBlock ``RelativeSp.expanded
+  proofChain env ``RelativeSp.singleBlock ``RelativeSp.oldBlock

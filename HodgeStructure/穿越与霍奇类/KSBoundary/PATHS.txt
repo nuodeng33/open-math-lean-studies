@@ -1,0 +1,72 @@
+import KSFullSharp
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSShear.","KSSpectrum.","KSClifford.","KSFinal."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSShear.exactHalf ``KSShear.lowerHalf
+  proofChain env ``KSShear.exactHalf ``KSShear.upperHalf
+  proofChain env ``KSShear.exactHalf ``KSShear.oppositeEnergy
+  proofChain env ``KSShear.exactHalf ``KSShear.opposite
+  proofChain env ``KSShear.exactHalf ``KSShear.oneView
+  proofChain env ``KSShear.exactHalf ``KSShear.energyDecomp
+  proofChain env ``KSShear.exactHalf ``KSShear.exactRisk
+  proofChain env ``KSShear.exactHalf ``KSShear.dataFixed
+  proofChain env ``KSShear.exactHalf ``KSShear.wedgeCircle
+  proofChain env ``KSShear.exactHalf ``KSShear.truthFormula
+  proofChain env ``KSShear.exactHalf ``KSFinal.Family.proj_val
+  proofChain env ``KSShear.hodgeHalf ``KSShear.periodFixed
+  proofChain env ``KSShear.hodgeHalf ``KSShear.opposite
+  proofChain env ``KSShear.hodgeHalf ``KSShear.upperHalf
+  proofChain env ``KSShear.hodgeHalf ``KSShear.energyDecomp
+  proofChain env ``KSShear.hodgeHalf ``KSShear.oneView
+  proofChain env ``KSShear.rigid ``KSShear.twoTests
+  proofChain env ``KSShear.rigid ``KSShear.zeroEnergy
+  proofChain env ``KSShear.rigid ``KSShear.periodFixed
+  proofChain env ``KSShear.commonHodge ``KSShear.fixedFrame
+  proofChain env ``KSShear.commonHodge ``KSShear.jSquare
+  proofChain env ``KSShear.commonHodge ``KSShear.metricFixed
+  proofChain env ``KSShear.commonHodge ``KSClifford.System.pureOmega
+  proofChain env ``KSShear.commonHodge ``KSClifford.System.purePlane
+  proofChain env ``KSShear.commonHodge ``KSClifford.System.pureChi
+  proofChain env ``KSShear.polarizedUnbounded ``KSShear.jSquare
+  proofChain env ``KSShear.polarizedUnbounded ``KSShear.isPositive
+  proofChain env ``KSShear.polarizedUnbounded ``KSShear.metricEval
+  proofChain env ``KSShear.polarizedUnbounded ``KSShear.adjoint
+  proofChain env ``KSShear.polarizedUnbounded ``KSShear.allErrors
+  proofChain env ``KSShear.polarizedUnbounded ``KSShear.response
+  proofChain env ``KSShear.polarizedUnbounded ``KSShear.forms_constant
+  proofChain env ``KSShear.polarizedUnbounded ``KSShear.tripleConstant
+  proofChain env ``KSShear.polarizedUnbounded ``KSFinal.Family.proj_val
+  proofChain env ``KSShear.no_recovery ``KSShear.family_injective
+  proofChain env ``KSShear.no_recovery ``KSShear.constant
+  proofChain env ``KSShear.arbitrary_error ``KSShear.full_ambiguity
+  proofChain env ``KSShear.arbitrary_error ``KSShear.exact_signal
+  proofChain env ``KSShear.arbitrary_error ``KSShear.cup_upper
+  proofChain env ``KSShear.unbounded ``KSShear.arbitrary_error
+  proofChain env ``KSClifford.System.decoder_range ``KSClifford.System.projection
+  proofChain env ``KSClifford.System.decoder_range ``KSSpectrum.isolate
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Forms.recover

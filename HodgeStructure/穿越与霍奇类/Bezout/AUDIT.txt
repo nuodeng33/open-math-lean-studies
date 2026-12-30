@@ -1,0 +1,57 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+BezoutContent b1eff37fe2350fa4c8ec41d4ea3593fd9d6fa69f03c496a59ac7535fb83731d8
+BezoutPair 8f9fb715c9a5ad86e9f06b2fa1f4b7838bc106052607b1d514f140eedb15a4af
+BezoutUniform 35f42aed26d652037f54a0cf2b04aab15bb9851a3f3642f9c7696855e371c01d
+BezoutThree 82c759777482453ff8e5f338d4a88b4ad29dbff92615d63c0599459ce74949e0
+BezoutBuilt ee4d2eb792f80fb06f60d00ddaae617ed63d14a09594b75a453280411db2faae
+BezoutSharp 60de3be1fd376e1e86cd8a286f06feb37d02017c0844b11436b24f71618c3b84
+BezoutAudit e7f52af33d4c230247c0552f1313de8ff49840ed63ce113b53633237b0fcbcf6
+'IntegerAssembly.leastPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerAssembly.commonFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerAssembly.localEdge' depends on axioms: [propext]
+'IntegerAssembly.weighsZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerAssembly.edgeCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerAssembly.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerAssembly.allPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerAssembly.ab_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerAssembly.ac_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerAssembly.bc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerAssembly.lengthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerAssembly.shortZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerAssembly.divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerAssembly.firstPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerAssembly.targetBuilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerAssembly.firstAny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerAssembly.threePrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 17 declarations
+Clean build PASS (local files)
+Inspector c613aaa8575225c0a315b00a1107efce1ab88a248c2399ab84c4ae120f808185
+IntegerAssembly.commonFactor -> IntegerAssembly.leastPositive
+IntegerAssembly.allPairs -> IntegerAssembly.commonFactor
+IntegerAssembly.allPairs -> IntegerAssembly.commonFactor -> IntegerAssembly.leastPositive
+IntegerAssembly.allPairs -> IntegerAssembly.localEdge
+IntegerAssembly.allPairs -> IntegerAssembly.weighsZero
+IntegerAssembly.allPairs -> IntegerAssembly.edgeCost
+IntegerAssembly.allPairs -> IntegerAssembly.expand
+IntegerAssembly.shortZero -> IntegerAssembly.ab_eq
+IntegerAssembly.shortZero -> IntegerAssembly.ac_eq
+IntegerAssembly.shortZero -> IntegerAssembly.bc_eq
+IntegerAssembly.shortZero -> IntegerAssembly.lengthBound
+IntegerAssembly.divisibility -> IntegerAssembly.bc_eq
+IntegerAssembly.divisibility -> IntegerAssembly.ac_eq
+IntegerAssembly.divisibility -> IntegerAssembly.lengthBound
+IntegerAssembly.firstPair -> IntegerAssembly.shortZero
+IntegerAssembly.targetBuilt -> IntegerAssembly.divisibility
+IntegerAssembly.firstAny -> IntegerAssembly.firstPair
+IntegerAssembly.threePrices -> IntegerAssembly.firstAny
+IntegerAssembly.threePrices -> IntegerAssembly.firstPair
+IntegerAssembly.threePrices -> IntegerAssembly.targetBuilt
+IntegerAssembly.threePrices -> IntegerAssembly.targetBuilt -> IntegerAssembly.divisibility
+IntegerAssembly.threePrices -> IntegerAssembly.firstPair -> IntegerAssembly.shortZero -> IntegerAssembly.lengthBound
+Proof term paths PASS: 22
+Local module replay PASS 7
+leanchecker --fresh BezoutAudit
+replaying BezoutAudit with --fresh
+Kernel replay PASS

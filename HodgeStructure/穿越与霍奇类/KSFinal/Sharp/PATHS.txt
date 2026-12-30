@@ -1,0 +1,114 @@
+import KSFinalSharpCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Forms.axis_count
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.read_count
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.proj_one
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.trace_letter_zero
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Forms.measured_degree
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.size_log
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.size_power
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.rank_central
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.proj_range
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.run_as_polynomial
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.filter_degree
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.read_axes
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.degree_barrier
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.degree_lower
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.signLevel_injective
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.spectrum_full
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.residual
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.mask_visible
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.common_word
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.axis_move
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.point_zero
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.commute_letters
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Family.signed_tail
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.four_signs
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.share_first
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.share_last
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.share_middle
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.two_commute
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.biv_commute
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.biv_reverse
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.biv_anti_left
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.biv_anti_right
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.right_companion
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.right_dual
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.right_unit
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.right_transpose
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.right_adjoint_pair
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.right_commute
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.right_anticommute
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.right_anti
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.right_multiply
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.right_neg
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.alternating_spin
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.four_coordinates
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.pairing_unit
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.pairing_transpose
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.matrix_selfadjoint
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.matrix_size
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Frame.pair_spin_matrix
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Forms.packet_nonzero
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Forms.generated
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Forms.observe_packet
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Forms.contracted_axis
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.Forms.halfWedge_contract
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.spin_circle
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.signs_span
+  proofChain env ``KSFinal.Frame.exact_regular ``KSFinal.signs_independent
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Triple.measured_levels
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Triple.response_flatten
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Triple.trace_flatten
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Triple.enlarged_axes
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Triple.mask_flatten
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Triple.adj_flatten
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Triple.adj_fixed
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Triple.all_levels
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Triple.masked_zero
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Triple.masked_sign
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Triple.test_shift
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Triple.test_visible
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Triple.off_diag
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Triple.lane_ne
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Family.transport_projection
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Family.transport_response
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Family.transport_τ
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Forms.measured_degree
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Forms.observe_packet
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.Forms.halfWedge_contract
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.degree_lower
+  proofChain env ``KSFinal.Triple.sharp_packet ``KSFinal.signLevel_injective
+  proofChain env ``KSFinal.Triple.sharp_degree ``KSFinal.Triple.all_levels
+  proofChain env ``KSFinal.Triple.sharp_degree ``KSFinal.Triple.trace_one
+  proofChain env ``KSFinal.Triple.sharp_degree ``KSFinal.Triple.trace_cyclic
+  proofChain env ``KSFinal.Triple.sharp_degree ``KSFinal.Triple.adj_trace
+  proofChain env ``KSFinal.Triple.sharp_degree ``KSFinal.Family.read_axes
+  proofChain env ``KSFinal.Triple.sharp_degree ``KSFinal.degree_lower

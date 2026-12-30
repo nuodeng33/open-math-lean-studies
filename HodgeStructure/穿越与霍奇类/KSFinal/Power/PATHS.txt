@@ -1,0 +1,129 @@
+import KSFinalPowerCheck
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSFinal."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.twist_exists
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.pairing_unit
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.pairing_transpose
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.matrix_selfadjoint
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.matrix_size
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.four_coordinates
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.alternating_spin
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.alternating_val
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.pair_spin_matrix
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Forms.packet_nonzero
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Forms.generated
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.spin_circle
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Family.proj_range
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.pairing_spin
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.pairing_skew
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.pairing_selfadjoint
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.pairing_nondegenerate
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.trace_reverse
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.trace_nondegenerate
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.trace_pair_zero
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.basic_unit
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.combine_bijective
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.combine_injective
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.tests_basic
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.signs_independent
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.regularTrace_one
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.coordinate
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.inverse_sum
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.four_invariant
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.contracted_invariant
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.coefficient_natural
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.inverse_natural
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.sharp_transport
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.sharp_unique
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.Frame.sharp_val
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.spin_onto
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.spin_inv
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.act_spin
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.pin_pair
+  proofChain env ``KSFinal.Frame.regular_packet ``KSFinal.pencil_unit
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Forms.recover
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Forms.observe_packet
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Forms.packet_contract
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Forms.contracted_axis
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Forms.halfWedge_contract
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Forms.by_trace
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Forms.side
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Forms.side'
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Forms.adjoint_fixed
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Forms.skew_axis
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Forms.skew_input
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Family.single_recovery
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Family.response_raw
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Family.response_mask
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Family.proj_mask
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Family.proj_idem
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Family.proj_commute
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Family.sum_on_proj
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Family.sum_axes
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Family.trace_move
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.Family.trace_axes
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.signal_formula
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.signal_separated
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.sum_signs
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.isolate
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.signs_span
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.filter_eigen
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.filter_zero
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.recover_mask
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.filter_mask
+  proofChain env ``KSFinal.Forms.generated ``KSFinal.filter_ne
+  proofChain env ``KSFinal.Forms.identifiable ``KSFinal.Family.identify
+  proofChain env ``KSFinal.Forms.identifiable ``KSFinal.Family.size_bound
+  proofChain env ``KSFinal.Forms.identifiable ``KSFinal.Family.no_larger_level
+  proofChain env ``KSFinal.Forms.identifiable ``KSFinal.Family.response_eigen
+  proofChain env ``KSFinal.Forms.identifiable ``KSFinal.Family.response_gain
+  proofChain env ``KSFinal.Forms.identifiable ``KSFinal.signal_separated_above
+  proofChain env ``KSFinal.Forms.identifiable ``KSFinal.signal_injective
+  proofChain env ``KSFinal.Forms.identifiable ``KSFinal.detect_level
+  proofChain env ``KSFinal.Forms.identifiable ``KSFinal.Family.isolate_axes
+  proofChain env ``KSFinal.Forms.identifiable ``KSFinal.Family.read_axes
+  proofChain env ``KSFinal.Forms.identifiable ``KSFinal.filter_on_mask
+  proofChain env ``KSFinal.Forms.identifiable ``KSFinal.Family.proj_range
+  proofChain env ``KSFinal.generator_rigid ``KSFinal.no_shift
+  proofChain env ``KSFinal.Family.resolve_odd ``KSFinal.Family.Z_pair
+  proofChain env ``KSFinal.Family.resolve_odd ``KSFinal.Family.pair_product
+  proofChain env ``KSFinal.Family.resolve_odd ``KSFinal.Family.pairs_words
+  proofChain env ``KSFinal.Family.resolve_odd ``KSFinal.Family.resolve
+  proofChain env ``KSFinal.Family.grade_projection ``KSFinal.Family.trace_extract_same_degree
+  proofChain env ``KSFinal.Family.grade_projection ``KSFinal.Family.trace_same_degree
+  proofChain env ``KSFinal.Four.no_recovery ``KSFinal.Four.same_tensor
+  proofChain env ``KSFinal.Four.no_recovery ``KSFinal.Four.distinct
+  proofChain env ``KSFinal.actProduct_alt ``KSFinal.actProduct_val
+  proofChain env ``KSFinal.actProduct_alt ``KSFinal.actProduct_word
+  proofChain env ``KSFinal.actProduct_alt ``KSFinal.act_word
+  proofChain env ``KSFinal.actProduct_alt ``KSFinal.right_power
+  proofChain env ``KSFinal.actProduct_alt ``KSFinal.observe_formula
+  proofChain env ``KSFinal.actProduct_alt ``KSFinal.alternate_word
+  proofChain env ``KSFinal.Frame.alternating_independent ``KSFinal.Frame.four_independent
+  proofChain env ``KSFinal.Frame.alternating_independent ``KSFinal.Frame.sharp_invariant

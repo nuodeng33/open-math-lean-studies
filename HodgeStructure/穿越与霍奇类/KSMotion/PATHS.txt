@@ -1,0 +1,74 @@
+import KSFullAnchor
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["NineTable.","KSFull.","KSSpectrum.","KSClifford.","KSFinal."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.align
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.pair
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.sub_send
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.add_send
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.neg_send
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.twicePres
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.denseFrames
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.denseWords
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.continuousMove
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.continuousFlip
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.continuousDot
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.nearbyRegular
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.movePres
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.intertwine
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.intertwineRotation
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.intertwineOne
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.vectorUnit
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.scaleOmega
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.scaleChi
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.reflectionSum
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.scaleP
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.linkedScale
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.scaleCombination
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.normalData
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.swappedData
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.moveIncoming
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.moveOutgoing
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.tiltFrame
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.continuousRays
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.makeTurns
+  proofChain env ``KSFull.localToMarked ``KSClifford.System.openTurns
+  proofChain env ``KSFull.localToMarked ``KSFull.centerDense
+  proofChain env ``KSFull.localToMarked ``KSFull.preservePolar
+  proofChain env ``KSFull.localToMarked ``KSFull.starting
+  proofChain env ``KSFull.localToMarked ``KSFull.liftDot
+  proofChain env ``KSFull.localToMarked ``KSFull.rationalIntertwine
+  proofChain env ``KSFull.localToMarked ``KSFull.rationalQuartic
+  proofChain env ``KSFull.localToMarked ``KSFull.axisFrame
+  proofChain env ``KSFull.localToMarked ``KSFull.axisForm
+  proofChain env ``KSFull.localToMarked ``KSFull.anchorFor
+  proofChain env ``KSFull.localToMarked ``KSFull.rationalTransport
+  proofChain env ``KSFull.localToMarked ``KSFull.rawPacket
+  proofChain env ``KSFull.centerRotation ``KSFull.qCenter
+  proofChain env ``KSFull.centerRotation ``NineTable.unitCheck
+  proofChain env ``KSClifford.System.gramPositive ``KSClifford.System.completeGram

@@ -1,0 +1,96 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ReachBracket 4bb58104e2dd11cc5921022201cd354e04f5034a35d31feb0d62bda656a1058a
+ReachFull f6f1b21ec74a3394fd04162cf65398d811971b4e86089a419ddc476407f25aac
+ReachLink bf556c347190104cd65acb7fa06bd455f6046c72a03ab0db4a6b5891927e6a88
+ReachGraph 450b832b3ca0907058a7f4f4faf73164c2635126190bf1787cddabcb75233502
+ReachSide 7c4055dd65b362751a3890a49065edba1c167843d85758066e098cba1599faa5
+ReachPlane 2527341b88e9f8ae63d49f289c9e1f318698c75150d24b2d1049b3c388410e15
+ReachFill 3e71c3a4ab1a8067d3b98bc298e68b1c8b13200352b6c5abde0f4977131516c4
+ReachTransfer 35bae855765fe37739201731d415dc0bc4898bc98358e6182862c4f46cbb0635
+ReachAudit 5c0bfc513d873a718b3455a400ab0287e6c34aba757b0de3b12ca289d6d77f49
+'RelativeSp.applyS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.flipS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.sumS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.scaleS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.zeroS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.fullBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.flipMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.removeFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.oneSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.twiceAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.diagonalAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.spanOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.spanBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.wholeSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.pilot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.extendTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.jointPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.firstBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.oldBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.mapsTouch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.crosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.blockResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeSp.singleBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 35 declarations
+Clean build PASS (local files)
+Inspector 0b6f6dd165281de8de354a14d56cad25adf460bc3354652e8c33058c54290988
+RelativeSp.full -> RelativeSp.fullBasis
+RelativeSp.full -> RelativeSp.fullBasis -> RelativeSp.separate
+RelativeSp.connected -> RelativeSp.propagate
+RelativeSp.connected -> RelativeSp.propagate -> RelativeSp.bridge
+RelativeSp.connected -> RelativeSp.propagate -> RelativeSp.bridge -> RelativeSp.neighbours
+RelativeSp.connected -> RelativeSp.propagate -> RelativeSp.bridge -> RelativeSp.twiceAct
+RelativeSp.connected -> RelativeSp.propagate -> RelativeSp.bridge -> RelativeSp.twiceAct -> RelativeSp.action
+RelativeSp.connected -> RelativeSp.propagate -> RelativeSp.bridge -> RelativeSp.twiceAct -> RelativeSp.action -> RelativeSp.bracket
+RelativeSp.connected -> RelativeSp.spanBoth
+RelativeSp.connected -> RelativeSp.spanBoth -> RelativeSp.spanOne
+RelativeSp.connected -> RelativeSp.propagate -> RelativeSp.bridge -> RelativeSp.symplectic
+RelativeSp.connected -> RelativeSp.full
+RelativeSp.connected -> RelativeSp.full -> RelativeSp.fullBasis
+RelativeSp.connected -> RelativeSp.full -> RelativeSp.fullBasis -> RelativeSp.separate
+RelativeSp.pilot -> RelativeSp.wholeSide
+RelativeSp.pilot -> RelativeSp.wholeSide -> RelativeSp.expanded
+RelativeSp.pilot -> RelativeSp.oneSide
+RelativeSp.pilot -> RelativeSp.wholeSide -> RelativeSp.neighbours
+RelativeSp.firstBlock -> RelativeSp.pilot
+RelativeSp.firstBlock -> RelativeSp.jointPlane
+RelativeSp.firstBlock -> RelativeSp.jointPlane -> RelativeSp.extendTest
+RelativeSp.firstBlock -> RelativeSp.jointPlane -> RelativeSp.combine
+RelativeSp.crosses -> RelativeSp.spread
+RelativeSp.crosses -> RelativeSp.spread -> RelativeSp.diagonalAction
+RelativeSp.crosses -> RelativeSp.mapsTouch
+RelativeSp.crosses -> RelativeSp.mapsTouch -> RelativeSp.twiceAct
+RelativeSp.blockResult -> RelativeSp.crosses
+RelativeSp.blockResult -> RelativeSp.oldBlock
+RelativeSp.blockResult -> RelativeSp.combine
+RelativeSp.singleBlock -> RelativeSp.firstBlock
+RelativeSp.singleBlock -> RelativeSp.blockResult
+RelativeSp.singleBlock -> RelativeSp.firstBlock -> RelativeSp.pilot
+RelativeSp.singleBlock -> RelativeSp.firstBlock -> RelativeSp.jointPlane
+RelativeSp.singleBlock -> RelativeSp.blockResult -> RelativeSp.crosses
+RelativeSp.singleBlock -> RelativeSp.blockResult -> RelativeSp.crosses -> RelativeSp.spread
+RelativeSp.singleBlock -> RelativeSp.blockResult -> RelativeSp.crosses -> RelativeSp.spread -> RelativeSp.diagonalAction
+RelativeSp.singleBlock -> RelativeSp.blockResult -> RelativeSp.crosses -> RelativeSp.mapsTouch
+RelativeSp.singleBlock -> RelativeSp.blockResult -> RelativeSp.oldBlock -> RelativeSp.action
+RelativeSp.singleBlock -> RelativeSp.blockResult -> RelativeSp.oldBlock -> RelativeSp.action -> RelativeSp.bracket
+RelativeSp.singleBlock -> RelativeSp.firstBlock -> RelativeSp.pilot -> RelativeSp.wholeSide -> RelativeSp.expanded
+RelativeSp.singleBlock -> RelativeSp.blockResult -> RelativeSp.oldBlock
+Proof term paths PASS: 41
+Local module replay PASS 9
+leanchecker --fresh ReachAudit
+replaying ReachAudit with --fresh
+Kernel replay PASS

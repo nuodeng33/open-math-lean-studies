@@ -1,0 +1,37 @@
+import ReachTransfer
+
+#print axioms RelativeSp.applyS
+#print axioms RelativeSp.flipS
+#print axioms RelativeSp.sumS
+#print axioms RelativeSp.scaleS
+#print axioms RelativeSp.zeroS
+#print axioms RelativeSp.symplectic
+#print axioms RelativeSp.bracket
+#print axioms RelativeSp.action
+#print axioms RelativeSp.separate
+#print axioms RelativeSp.fullBasis
+#print axioms RelativeSp.full
+#print axioms RelativeSp.flipMem
+#print axioms RelativeSp.removeFirst
+#print axioms RelativeSp.oneSide
+#print axioms RelativeSp.twiceAct
+#print axioms RelativeSp.diagonalAction
+#print axioms RelativeSp.neighbours
+#print axioms RelativeSp.bridge
+#print axioms RelativeSp.spanOne
+#print axioms RelativeSp.spanBoth
+#print axioms RelativeSp.propagate
+#print axioms RelativeSp.connected
+#print axioms RelativeSp.expanded
+#print axioms RelativeSp.wholeSide
+#print axioms RelativeSp.pilot
+#print axioms RelativeSp.extendTest
+#print axioms RelativeSp.combine
+#print axioms RelativeSp.jointPlane
+#print axioms RelativeSp.firstBlock
+#print axioms RelativeSp.spread
+#print axioms RelativeSp.oldBlock
+#print axioms RelativeSp.mapsTouch
+#print axioms RelativeSp.crosses
+#print axioms RelativeSp.blockResult
+#print axioms RelativeSp.singleBlock
