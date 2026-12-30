@@ -1,0 +1,78 @@
+import WeaveEvery
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FiniteHodge."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FiniteHodge.curveSupports ``FiniteHodge.intervalForAll
+  proofChain env ``FiniteHodge.curveSupports ``FiniteHodge.curveToSurface
+  proofChain env ``FiniteHodge.curveSupports ``FiniteHodge.surfaceToCurve
+  proofChain env ``FiniteHodge.curveSupports ``FiniteHodge.curveCompare
+  proofChain env ``FiniteHodge.allOrNone ``FiniteHodge.matrixDep
+  proofChain env ``FiniteHodge.allOrNone ``FiniteHodge.edgeEq
+  proofChain env ``FiniteHodge.allOrNone ``FiniteHodge.edgeDot
+  proofChain env ``FiniteHodge.hypergraph ``FiniteHodge.specified
+  proofChain env ``FiniteHodge.hypergraph ``FiniteHodge.secondVertex
+  proofChain env ``FiniteHodge.hypergraph ``FiniteHodge.fullEdge
+  proofChain env ``FiniteHodge.hypergraph ``FiniteHodge.allOrNone
+  proofChain env ``FiniteHodge.hypergraph ``FiniteHodge.nonzeroColumn
+  proofChain env ``FiniteHodge.hypergraph ``FiniteHodge.curveSupports
+  proofChain env ``FiniteHodge.exactShort ``FiniteHodge.signedKernel
+  proofChain env ``FiniteHodge.exactShort ``FiniteHodge.exactPrice
+  proofChain env ``FiniteHodge.exactShort ``FiniteHodge.longExcluded
+  proofChain env ``FiniteHodge.exactShort ``FiniteHodge.momentCode
+  proofChain env ``FiniteHodge.exactShort ``FiniteHodge.shortKernel
+  proofChain env ``FiniteHodge.exactShort ``FiniteHodge.rates
+  proofChain env ``FiniteHodge.exactShort ``FiniteHodge.parameters
+  proofChain env ``FiniteHodge.precise ``FiniteHodge.exactShort
+  proofChain env ``FiniteHodge.precise ``FiniteHodge.oneFullGroup
+  proofChain env ``FiniteHodge.precise ``FiniteHodge.fullPrice
+  proofChain env ``FiniteHodge.precise ``FiniteHodge.chooseSign
+  proofChain env ``FiniteHodge.precise ``FiniteHodge.plusMinus
+  proofChain env ``FiniteHodge.precise ``FiniteHodge.zeroTotal
+  proofChain env ``FiniteHodge.precise ``FiniteHodge.straight
+  proofChain env ``FiniteHodge.precise ``FiniteHodge.twiceCopies
+  proofChain env ``FiniteHodge.precise ``FiniteHodge.witnessUses
+  proofChain env ``FiniteHodge.labelled ``FiniteHodge.slotCount
+  proofChain env ``FiniteHodge.labelled ``FiniteHodge.slotSet
+  proofChain env ``FiniteHodge.calendar ``FiniteHodge.represent
+  proofChain env ``FiniteHodge.calendar ``FiniteHodge.labelled
+  proofChain env ``FiniteHodge.calendar ``FiniteHodge.timeTable
+  proofChain env ``FiniteHodge.calendar ``FiniteHodge.precise
+  proofChain env ``FiniteHodge.calendar ``FiniteHodge.exactShort
+  proofChain env ``FiniteHodge.calendar ``FiniteHodge.exactPrice
+  proofChain env ``FiniteHodge.calendar ``FiniteHodge.fullPrice
+  proofChain env ``FiniteHodge.noSolo ``FiniteHodge.setMissing
+  proofChain env ``FiniteHodge.everyRule ``FiniteHodge.calendar
+  proofChain env ``FiniteHodge.everyRule ``FiniteHodge.monotoneTarget
+  proofChain env ``FiniteHodge.everyRule ``FiniteHodge.slotCount
+  proofChain env ``FiniteHodge.everyRule ``FiniteHodge.zeroTotal
+  proofChain env ``FiniteHodge.everyRule ``FiniteHodge.fullPrice
+  proofChain env ``FiniteHodge.everyRule ``FiniteHodge.shortKernel
+  proofChain env ``FiniteHodge.everyRule ``FiniteHodge.rateBound
+  proofChain env ``FiniteHodge.everyRule ``FiniteHodge.momentCode
+  proofChain env ``FiniteHodge.everyRule ``FiniteHodge.tableMoments
+  proofChain env ``FiniteHodge.everyRule ``FiniteHodge.longExcluded

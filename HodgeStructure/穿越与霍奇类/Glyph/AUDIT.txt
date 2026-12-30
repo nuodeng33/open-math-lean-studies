@@ -1,0 +1,154 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+GlyphRadix 53f6ad3b7ac484ba16bcd8e1c2f8e3bb595ce9ab1acdcc32302b41f2a397009a
+GlyphExact 470482bb22d0e838098b7ebb997b0f1d911474a13812f60c11b8c49f4ce3dd6e
+GlyphCost 58f1cc5e531659ef5b3c754e7d1dcd20bff5ea0788a0cb471defd5fc61bcb802
+GlyphCover e3dd6aa80fa841ce16ae6b4c64f1ed1d50919cb3efe689a6f47357dcc55f7534
+GlyphSupport a845ef131c38bf0b1b1006358f24bfd65f07242a3e4ec9b106c3db633ae3ec9a
+GlyphChart 4d7ba0464350d15d6149c928f7fd9a10faa3c85ea7d7c385b5e54e7aef2ccd69
+GlyphColumns 2e758f9383f5cfb8d3caa19791088576fa6dada2ad885c4fae28843325001947
+GlyphAll 0e6a93f911b57badefa012198b2b5cc01c35e0d2bd2dc8df6b85929d74ce2edc
+GlyphRational 439775c5f4b112ca027dcfc5af9b18215e23830fdb9f646c9a6c61ab6abc6725
+GlyphLift a9d269be79d5038c032f3ca56d3002ac5220e8b372092b1876e07665c6d9900a
+GlyphMatrix 86e66a81ff461efa5c72516c8ae5d4a846dad336934440832e522a4653a4fe11
+GlyphInterval c4181f40f2dac032462fc3938ecfd7ac813a6b9c9f68672e50707aa759aaad5d
+GlyphProfiles 4b7574e016ae96e9c08e2bedd968fb8966850b8cd977c34554495b03661c4230
+GlyphFill 9bda438ce098bd931ee26a7493a10c023f9c7981a50be346b0cc2418336a465a
+GlyphFeasible 69071cb3a88bb116b87dc4b05abbbc5368e8967f45c152d1556c5a87c4d55135
+GlyphLayout ceb36865d7e0fa1c5ee0f9dff8d4b552339eb58f51c896e67b215edf41691480
+GlyphPair 8e8e4d8a5ee05ac834889714cb07ececd59c50de3e94b9d0554a1dba5f4ac9d2
+GlyphAudit 44690d68a2bc21b5e4eab38c7e73a1056d1c9ec89c7e10f4364e13cd8a8c5ff1
+'FiniteHodge.size_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.pair_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.pair_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.smallDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.noCancellations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.shortKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.oddWeight' depends on axioms: [propext]
+'FiniteHodge.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.size_le_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.cost_lt_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.exactBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.strictOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.slotWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.twice_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.convertDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.finiteTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.budgetTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.amplified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.chartNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.commonProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.uses_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.affineColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.shiftBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.boundedRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.affNormalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.allSupports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.integerVersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.liftEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.liftEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.liftLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.liftDep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.rationalSupports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.rowMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.supportSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.matrixDep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.toRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.intervalForAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.mustUseAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.slots_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.costBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.fillOld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.oppositeParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.profileExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.profileIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.realizeLayout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.allIntervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.pairTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.twoK3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteHodge.unequalPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 58 declarations
+Clean build PASS (local files)
+Inspector 97324336147043d3abba368afcb415392a72256ee791e2f04ce4f9c42c00e3e3
+FiniteHodge.shortKernel -> FiniteHodge.smallDigit
+FiniteHodge.shortKernel -> FiniteHodge.noCancellations
+FiniteHodge.shortKernel -> FiniteHodge.pair_cons
+FiniteHodge.shortKernel -> FiniteHodge.pair_empty
+FiniteHodge.slotWindow -> FiniteHodge.bounds
+FiniteHodge.exactBudget -> FiniteHodge.cost_lt_next
+FiniteHodge.exactBudget -> FiniteHodge.size_le_cost
+FiniteHodge.exactBudget -> FiniteHodge.cost_lt_next -> FiniteHodge.excess
+FiniteHodge.strictOrder -> FiniteHodge.cost_lt_next
+FiniteHodge.strictOrder -> FiniteHodge.size_le_cost
+FiniteHodge.strictOrder -> FiniteHodge.cost_lt_next -> FiniteHodge.excess
+FiniteHodge.surface -> FiniteHodge.shortKernel
+FiniteHodge.surface -> FiniteHodge.oddWeight
+FiniteHodge.surface -> FiniteHodge.convertDegree
+FiniteHodge.surface -> FiniteHodge.slotWindow
+FiniteHodge.surface -> FiniteHodge.exactBudget
+FiniteHodge.surface -> FiniteHodge.twice_zero
+FiniteHodge.amplified -> FiniteHodge.budgetTable
+FiniteHodge.amplified -> FiniteHodge.finiteTable
+FiniteHodge.amplified -> FiniteHodge.simultaneous
+FiniteHodge.amplified -> FiniteHodge.simultaneous -> FiniteHodge.surface
+FiniteHodge.affineColumns -> FiniteHodge.forward
+FiniteHodge.affineColumns -> FiniteHodge.backward
+FiniteHodge.affineColumns -> FiniteHodge.chartNonzero
+FiniteHodge.affineColumns -> FiniteHodge.commonProduct
+FiniteHodge.affineColumns -> FiniteHodge.uses_mul
+FiniteHodge.affNormalization -> FiniteHodge.affNormalization._simp_1_4 -> FiniteHodge.shiftBalance
+FiniteHodge.affNormalization -> FiniteHodge.boundedRows
+FiniteHodge.affNormalization -> FiniteHodge.affineColumns
+FiniteHodge.allSupports -> FiniteHodge.amplified
+FiniteHodge.allSupports -> FiniteHodge.affNormalization
+FiniteHodge.rationalSupports -> FiniteHodge.liftDep
+FiniteHodge.rationalSupports -> FiniteHodge.liftLoop -> FiniteHodge.liftEntry
+FiniteHodge.rationalSupports -> FiniteHodge.liftDep -> FiniteHodge.integerVersion
+FiniteHodge.rationalSupports -> FiniteHodge.liftDep -> FiniteHodge.liftEval
+FiniteHodge.rationalSupports -> FiniteHodge.allSupports
+FiniteHodge.matrixDep -> FiniteHodge.rowMem
+FiniteHodge.matrixDep -> FiniteHodge.supportSum
+FiniteHodge.intervalForAll -> FiniteHodge.matrixDep
+FiniteHodge.intervalForAll -> FiniteHodge.toRows
+FiniteHodge.intervalForAll -> FiniteHodge.enlarge
+FiniteHodge.intervalForAll -> FiniteHodge.rationalSupports
+FiniteHodge.costBounds -> FiniteHodge.used
+FiniteHodge.costBounds -> FiniteHodge.used -> FiniteHodge.slots_pos
+FiniteHodge.profileExists -> FiniteHodge.fillOld
+FiniteHodge.profileExists -> FiniteHodge.fillOld -> FiniteHodge.distribute
+FiniteHodge.profileExists -> FiniteHodge.oppositeParts
+FiniteHodge.profileIff -> FiniteHodge.profileExists
+FiniteHodge.profileIff -> FiniteHodge.costBounds
+FiniteHodge.realizeLayout -> FiniteHodge.profileIff
+FiniteHodge.realizeLayout -> FiniteHodge.costBounds
+FiniteHodge.allIntervals -> FiniteHodge.realizeLayout
+FiniteHodge.allIntervals -> FiniteHodge.intervalForAll
+FiniteHodge.allIntervals -> FiniteHodge.intervalForAll -> FiniteHodge.matrixDep
+FiniteHodge.allIntervals -> FiniteHodge.intervalForAll -> FiniteHodge.rationalSupports -> FiniteHodge.allSupports -> FiniteHodge.amplified -> FiniteHodge.simultaneous -> FiniteHodge.surface -> FiniteHodge.shortKernel
+FiniteHodge.allIntervals -> FiniteHodge.intervalForAll -> FiniteHodge.rationalSupports -> FiniteHodge.allSupports -> FiniteHodge.affNormalization -> FiniteHodge.affineColumns -> FiniteHodge.chartNonzero -> FiniteHodge.chart
+FiniteHodge.allIntervals -> FiniteHodge.intervalForAll -> FiniteHodge.rationalSupports -> FiniteHodge.allSupports -> FiniteHodge.affNormalization -> FiniteHodge.affineColumns
+FiniteHodge.allIntervals -> FiniteHodge.intervalForAll -> FiniteHodge.rationalSupports -> FiniteHodge.allSupports -> FiniteHodge.amplified -> FiniteHodge.simultaneous -> FiniteHodge.surface -> FiniteHodge.exactBudget
+FiniteHodge.allIntervals -> FiniteHodge.realizeLayout -> FiniteHodge.profileIff
+FiniteHodge.pairTest -> FiniteHodge.profileIff
+FiniteHodge.pairTest -> FiniteHodge.costBounds
+FiniteHodge.twoK3 -> FiniteHodge.pairTest
+FiniteHodge.twoK3 -> FiniteHodge.pairTest -> FiniteHodge.profileIff
+FiniteHodge.twoK3 -> FiniteHodge.pairTest -> FiniteHodge.profileIff -> FiniteHodge.profileExists -> FiniteHodge.fillOld -> FiniteHodge.distribute
+FiniteHodge.unequalPair -> FiniteHodge.pairTest
+FiniteHodge.unequalPair -> FiniteHodge.pairTest -> FiniteHodge.profileIff
+FiniteHodge.unequalPair -> FiniteHodge.pairTest -> FiniteHodge.profileIff -> FiniteHodge.profileExists -> FiniteHodge.fillOld -> FiniteHodge.distribute
+Proof term paths PASS: 67
+Local module replay PASS 18
+leanchecker --fresh GlyphAudit
+replaying GlyphAudit with --fresh
+Kernel replay PASS

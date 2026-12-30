@@ -1,0 +1,49 @@
+import TrioLayout
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FiniteHodge."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FiniteHodge.trioSmall ``FiniteHodge.threeBounds
+  proofChain env ``FiniteHodge.trioSmall ``FiniteHodge.threeGap
+  proofChain env ``FiniteHodge.trioSmall ``FiniteHodge.threeCost
+  proofChain env ``FiniteHodge.trioSmall ``FiniteHodge.threeNonzero
+  proofChain env ``FiniteHodge.firstThree ``FiniteHodge.trioPositive
+  proofChain env ``FiniteHodge.firstThree ``FiniteHodge.trioSmall
+  proofChain env ``FiniteHodge.firstThree ``FiniteHodge.threeBounds
+  proofChain env ``FiniteHodge.firstThree ``FiniteHodge.realizeLayout
+  proofChain env ``FiniteHodge.firstThree ``FiniteHodge.profileExists
+  proofChain env ``FiniteHodge.firstThree ``FiniteHodge.costBounds
+  proofChain env ``FiniteHodge.firstThree ``FiniteHodge.threeGap
+  proofChain env ``FiniteHodge.firstThree ``FiniteHodge.threeCost
+  proofChain env ``FiniteHodge.firstProper ``FiniteHodge.trioPositive
+  proofChain env ``FiniteHodge.firstProper ``FiniteHodge.trioSmall
+  proofChain env ``FiniteHodge.firstProper ``FiniteHodge.threeBounds
+  proofChain env ``FiniteHodge.firstProper ``FiniteHodge.realizeLayout
+  proofChain env ``FiniteHodge.firstProper ``FiniteHodge.profileExists
+  proofChain env ``FiniteHodge.firstProper ``FiniteHodge.costBounds
+  proofChain env ``FiniteHodge.firstProper ``FiniteHodge.threeGap
+  proofChain env ``FiniteHodge.firstProper ``FiniteHodge.threeCost

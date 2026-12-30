@@ -1,0 +1,96 @@
+import GlyphPair
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FiniteHodge."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FiniteHodge.shortKernel ``FiniteHodge.smallDigit
+  proofChain env ``FiniteHodge.shortKernel ``FiniteHodge.noCancellations
+  proofChain env ``FiniteHodge.shortKernel ``FiniteHodge.pair_cons
+  proofChain env ``FiniteHodge.shortKernel ``FiniteHodge.pair_empty
+  proofChain env ``FiniteHodge.slotWindow ``FiniteHodge.bounds
+  proofChain env ``FiniteHodge.exactBudget ``FiniteHodge.cost_lt_next
+  proofChain env ``FiniteHodge.exactBudget ``FiniteHodge.size_le_cost
+  proofChain env ``FiniteHodge.exactBudget ``FiniteHodge.excess
+  proofChain env ``FiniteHodge.strictOrder ``FiniteHodge.cost_lt_next
+  proofChain env ``FiniteHodge.strictOrder ``FiniteHodge.size_le_cost
+  proofChain env ``FiniteHodge.strictOrder ``FiniteHodge.excess
+  proofChain env ``FiniteHodge.surface ``FiniteHodge.shortKernel
+  proofChain env ``FiniteHodge.surface ``FiniteHodge.oddWeight
+  proofChain env ``FiniteHodge.surface ``FiniteHodge.convertDegree
+  proofChain env ``FiniteHodge.surface ``FiniteHodge.slotWindow
+  proofChain env ``FiniteHodge.surface ``FiniteHodge.exactBudget
+  proofChain env ``FiniteHodge.surface ``FiniteHodge.twice_zero
+  proofChain env ``FiniteHodge.amplified ``FiniteHodge.budgetTable
+  proofChain env ``FiniteHodge.amplified ``FiniteHodge.finiteTable
+  proofChain env ``FiniteHodge.amplified ``FiniteHodge.simultaneous
+  proofChain env ``FiniteHodge.amplified ``FiniteHodge.surface
+  proofChain env ``FiniteHodge.affineColumns ``FiniteHodge.forward
+  proofChain env ``FiniteHodge.affineColumns ``FiniteHodge.backward
+  proofChain env ``FiniteHodge.affineColumns ``FiniteHodge.chartNonzero
+  proofChain env ``FiniteHodge.affineColumns ``FiniteHodge.commonProduct
+  proofChain env ``FiniteHodge.affineColumns ``FiniteHodge.uses_mul
+  proofChain env ``FiniteHodge.affNormalization ``FiniteHodge.shiftBalance
+  proofChain env ``FiniteHodge.affNormalization ``FiniteHodge.boundedRows
+  proofChain env ``FiniteHodge.affNormalization ``FiniteHodge.affineColumns
+  proofChain env ``FiniteHodge.allSupports ``FiniteHodge.amplified
+  proofChain env ``FiniteHodge.allSupports ``FiniteHodge.affNormalization
+  proofChain env ``FiniteHodge.rationalSupports ``FiniteHodge.liftDep
+  proofChain env ``FiniteHodge.rationalSupports ``FiniteHodge.liftEntry
+  proofChain env ``FiniteHodge.rationalSupports ``FiniteHodge.integerVersion
+  proofChain env ``FiniteHodge.rationalSupports ``FiniteHodge.liftEval
+  proofChain env ``FiniteHodge.rationalSupports ``FiniteHodge.allSupports
+  proofChain env ``FiniteHodge.matrixDep ``FiniteHodge.rowMem
+  proofChain env ``FiniteHodge.matrixDep ``FiniteHodge.supportSum
+  proofChain env ``FiniteHodge.intervalForAll ``FiniteHodge.matrixDep
+  proofChain env ``FiniteHodge.intervalForAll ``FiniteHodge.toRows
+  proofChain env ``FiniteHodge.intervalForAll ``FiniteHodge.enlarge
+  proofChain env ``FiniteHodge.intervalForAll ``FiniteHodge.rationalSupports
+  proofChain env ``FiniteHodge.costBounds ``FiniteHodge.used
+  proofChain env ``FiniteHodge.costBounds ``FiniteHodge.slots_pos
+  proofChain env ``FiniteHodge.profileExists ``FiniteHodge.fillOld
+  proofChain env ``FiniteHodge.profileExists ``FiniteHodge.distribute
+  proofChain env ``FiniteHodge.profileExists ``FiniteHodge.oppositeParts
+  proofChain env ``FiniteHodge.profileIff ``FiniteHodge.profileExists
+  proofChain env ``FiniteHodge.profileIff ``FiniteHodge.costBounds
+  proofChain env ``FiniteHodge.realizeLayout ``FiniteHodge.profileIff
+  proofChain env ``FiniteHodge.realizeLayout ``FiniteHodge.costBounds
+  proofChain env ``FiniteHodge.allIntervals ``FiniteHodge.realizeLayout
+  proofChain env ``FiniteHodge.allIntervals ``FiniteHodge.intervalForAll
+  proofChain env ``FiniteHodge.allIntervals ``FiniteHodge.matrixDep
+  proofChain env ``FiniteHodge.allIntervals ``FiniteHodge.shortKernel
+  proofChain env ``FiniteHodge.allIntervals ``FiniteHodge.chart
+  proofChain env ``FiniteHodge.allIntervals ``FiniteHodge.affineColumns
+  proofChain env ``FiniteHodge.allIntervals ``FiniteHodge.exactBudget
+  proofChain env ``FiniteHodge.allIntervals ``FiniteHodge.profileIff
+  proofChain env ``FiniteHodge.pairTest ``FiniteHodge.profileIff
+  proofChain env ``FiniteHodge.pairTest ``FiniteHodge.costBounds
+  proofChain env ``FiniteHodge.twoK3 ``FiniteHodge.pairTest
+  proofChain env ``FiniteHodge.twoK3 ``FiniteHodge.profileIff
+  proofChain env ``FiniteHodge.twoK3 ``FiniteHodge.distribute
+  proofChain env ``FiniteHodge.unequalPair ``FiniteHodge.pairTest
+  proofChain env ``FiniteHodge.unequalPair ``FiniteHodge.profileIff
+  proofChain env ``FiniteHodge.unequalPair ``FiniteHodge.distribute
