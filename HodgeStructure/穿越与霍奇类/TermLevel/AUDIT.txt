@@ -1,0 +1,40 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TermLevelEnds 1078dd0320c4bbe1994cf2f4fec1221e62337e0665727b8a262cc949286431ec
+TermLevelHeights d1ae1d2ee83c70569d088f663786b42ec6027404688ac0d3051c2e01405d9575
+TermLevelSharp 58df9e152c2bf5bb1844ce7f48359181c6493f57051647d93a34d8ce9d4f7367
+TermLevelAudit 9e88f7ab79fe5328e393c61916b782d4540e00656ba654735fd8dc8151908f70
+'TermLevel.maxabs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TermLevel.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TermLevel.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TermLevel.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TermLevel.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TermLevel.opposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TermLevel.heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TermLevel.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TermLevel.hasEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TermLevel.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TermLevel.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 11 declarations
+Clean build PASS (local files)
+Inspector d10f27f61a0e1855c7a22297d1452386b283436e09c90d609aa47c9c751ffee0
+TermLevel.attained -> TermLevel.hasEnds
+TermLevel.attained -> TermLevel.enough
+TermLevel.attained -> TermLevel.enough -> TermLevel.heights
+TermLevel.attained -> TermLevel.extreme
+TermLevel.attained -> TermLevel.extreme -> TermLevel.joint
+TermLevel.attained -> TermLevel.extreme -> TermLevel.joint -> TermLevel.maxabs
+TermLevel.extreme -> TermLevel.joint
+TermLevel.extreme -> TermLevel.joint -> TermLevel.maxabs
+TermLevel.enough -> TermLevel.heights
+TermLevel.small -> TermLevel.width
+TermLevel.small -> TermLevel.width -> TermLevel.joint
+TermLevel.square -> TermLevel.width
+TermLevel.square -> TermLevel.width -> TermLevel.joint
+TermLevel.opposed -> TermLevel.joint
+Proof term paths PASS: 14
+Local module replay PASS 4
+leanchecker --fresh TermLevelAudit
+replaying TermLevelAudit with --fresh
+Kernel replay PASS
