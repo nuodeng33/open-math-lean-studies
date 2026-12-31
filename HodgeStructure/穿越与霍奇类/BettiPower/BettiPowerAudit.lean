@@ -1,0 +1,34 @@
+import BettiPowerFaster
+
+#print axioms BettiPower.width
+#print axioms BettiPower.difference
+#print axioms BettiPower.mirror
+#print axioms BettiPower.boxes
+#print axioms BettiPower.strict_count
+#print axioms BettiPower.floor_error
+#print axioms BettiPower.small
+#print axioms BettiPower.cap_bound
+#print axioms BettiPower.large_coord
+#print axioms BettiPower.block
+#print axioms BettiPower.upper_sum
+#print axioms BettiPower.one_deficit
+#print axioms BettiPower.losses
+#print axioms BettiPower.positive
+#print axioms BettiPower.threshold
+#print axioms BettiPower.saturation
+#print axioms BettiPower.sign_choice
+#print axioms BettiPower.combine
+#print axioms BettiPower.attain_mono
+#print axioms BettiPower.large_denominator
+#print axioms BettiPower.threshold_upper
+#print axioms BettiPower.threshold_lower
+#print axioms BettiPower.exact_rate
+#print axioms BettiPower.lattice_grid
+#print axioms BettiPower.keep_relation
+#print axioms BettiPower.independent
+#print axioms BettiPower.simultaneous
+#print axioms BettiPower.all_axes
+#print axioms BettiPower.speed_limit
+#print axioms BettiPower.faster_forces
+#print axioms BettiPower.all_slower
+#print axioms BettiPower.unbounded_rows

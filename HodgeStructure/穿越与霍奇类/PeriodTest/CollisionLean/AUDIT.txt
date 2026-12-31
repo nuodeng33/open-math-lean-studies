@@ -1,0 +1,72 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CollisionChern 301f5a0d59bbd908a7be3744e3247a8d428e0a9a425e87dbf3f4b46a1765834c
+CollisionLocal a362b8de6af4e1f9569d3b0316ad13eef452654730c38458aac0b67a901ea403
+CollisionOrbit ec9351768b6143286899dbc24a0395ecfb9aef70db61f7a0175996364d04bfd6
+CollisionTriangle 5ec75f12e9f62ce25c29c59e7d269bc5973e2ba408f461fad70de19f397d9dda
+CollisionRank 2afc397086cbb1164896a86bb86489595ca31c1f22dff060e003cf70672e83ff
+CollisionAudit 61d66112607c22f062fb01142218b4803dc46620d818539829ce2cd2216acf6f
+'Collision.Chern.symmetric_cube' depends on axioms: [propext]
+'Collision.Chern.twist' depends on axioms: [propext]
+'Collision.Chern.twisted_cube' depends on axioms: [propext]
+'Collision.Chern.kernel_formula' depends on axioms: [propext, Quot.sound]
+'Collision.Chern.line_sum' depends on axioms: [propext, Quot.sound]
+'Collision.Chern.corrected_sum' depends on axioms: [propext, Quot.sound]
+'Collision.Chern.primitive' depends on axioms: [propext, Quot.sound]
+'Collision.Chern.two_traces' depends on axioms: [propext, Quot.sound]
+'Collision.Chern.primitive_self' depends on axioms: [propext, Quot.sound]
+'Collision.Chern.euler_row' depends on axioms: [propext, Quot.sound]
+'Collision.Chern.plane_numbers' depends on axioms: [propext]
+'Collision.Local.incidence' depends on axioms: [propext, Quot.sound]
+'Collision.Local.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collision.Local.implicit_term' depends on axioms: [propext, Quot.sound]
+'Collision.Local.jacobian' depends on axioms: [propext, Quot.sound]
+'Collision.Local.leading' depends on axioms: [propext, Quot.sound]
+'Collision.Local.endpoint_difference' depends on axioms: [propext, Quot.sound]
+'Collision.Local.cubic_difference' depends on axioms: [propext, Quot.sound]
+'Collision.Local.three_samples' depends on axioms: [propext, Quot.sound]
+'Collision.Local.cubic_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collision.Orbit.block_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collision.Orbit.fixed_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collision.Orbit.block_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collision.Orbit.nat_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collision.Orbit.block_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collision.Orbit.block_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collision.Orbit.tagged_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collision.Orbit.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collision.Triangle.three_special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collision.Triangle.common_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collision.Triangle.not_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collision.Triangle.bicubic_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collision.Triangle.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collision.Rank.kernel_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collision.Rank.bicubic_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 35 declarations
+Clean build PASS (local files)
+Inspector 23b81ec6c746c9c38fcc2148403d30e1b74cb44e8ee4bc6fd73e1715ef53502a
+Collision.Chern.twisted_cube -> Collision.Chern.symmetric_cube
+Collision.Chern.twisted_cube -> Collision.Chern.twist
+Collision.Chern.line_sum -> Collision.Chern.kernel_formula
+Collision.Local.endpoint -> Collision.Local.incidence
+Collision.Local.leading -> Collision.Local.jacobian
+Collision.Local.cubic_obstruction -> Collision.Local.three_samples
+Collision.Rank.bicubic_rank -> Collision.Rank.kernel_rank
+Collision.Rank.bicubic_rank -> Collision.Triangle.kernel
+Collision.Rank.bicubic_rank -> Collision.Triangle.bicubic_nonconstant
+Collision.Rank.bicubic_rank -> Collision.Triangle.bicubic_nonconstant -> Collision.Triangle.not_constant
+Collision.Rank.bicubic_rank -> Collision.Triangle.bicubic_nonconstant -> Collision.Triangle.not_constant -> Collision.Triangle.common_value
+Collision.Rank.bicubic_rank -> Collision.Triangle.bicubic_nonconstant -> Collision.Triangle.not_constant -> Collision.Triangle.three_special
+Collision.Rank.bicubic_rank -> Collision.Triangle.kernel -> Collision.Orbit.coefficients
+Collision.Rank.bicubic_rank -> Collision.Triangle.kernel -> Collision.Orbit.coefficients -> Collision.Orbit.block_eq
+Collision.Rank.bicubic_rank -> Collision.Triangle.kernel -> Collision.Orbit.coefficients -> Collision.Orbit.block_relation
+Collision.Rank.bicubic_rank -> Collision.Triangle.kernel -> Collision.Orbit.coefficients -> Collision.Orbit.block_detects
+Collision.Rank.bicubic_rank -> Collision.Triangle.kernel -> Collision.Orbit.coefficients -> Collision.Orbit.block_detects -> Collision.Orbit.block_total
+Collision.Rank.bicubic_rank -> Collision.Orbit.nat_cancel
+Collision.Rank.bicubic_rank -> Collision.Triangle.kernel -> Collision.Orbit.coefficients -> Collision.Orbit.block_detects -> Collision.Orbit.fixed_block
+Collision.Rank.bicubic_rank -> Collision.Triangle.kernel -> Collision.Orbit.coefficients -> Collision.Orbit.tagged_sum
+Proof term paths PASS: 20
+Local module replay PASS 6
+leanchecker --fresh CollisionAudit
+replaying CollisionAudit with --fresh
+Kernel replay PASS

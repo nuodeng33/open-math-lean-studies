@@ -1,0 +1,42 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PeriodLabel 214d842eff0bd18e2e9c8332042e9bbe7452cbf191002182e7523bbf5e8780a8
+PeriodWinding ac5e2ec0abb28d47091bec026991ed605357869883217411ecca5e242dc54cfa
+PeriodBetti 7bfcf048422a2ac17814d39047a7217626643af800fe146cee192d26467337d6
+PeriodAudit 6cc28aecb0e966e119bd5517f7646f9e925ea3418bcf4d0de0dc1158cfd6ebfa
+'PeriodPath.interior_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodPath.choose_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodPath.antipode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodPath.traverses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodPath.winds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodPath.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodPath.exact_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodPath.continuous_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodPath.project_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodPath.project_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodPath.rational_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodPath.chart_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodPath.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodPath.additive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 14 declarations
+Clean build PASS (local files)
+Inspector 3ed73e8b1c7e5c62a5768152b26f2228c29785be1191422070259cf6b6c8d739
+PeriodPath.additive_gap -> PeriodPath.continuous_gap -> PeriodPath.choose_label -> PeriodPath.interior_piece
+PeriodPath.additive_gap -> PeriodPath.continuous_gap -> PeriodPath.choose_label
+PeriodPath.additive_gap -> PeriodPath.continuous_gap -> PeriodPath.exact_error -> PeriodPath.winds -> PeriodPath.traverses -> PeriodPath.antipode
+PeriodPath.additive_gap -> PeriodPath.continuous_gap -> PeriodPath.exact_error -> PeriodPath.winds -> PeriodPath.traverses
+PeriodPath.additive_gap -> PeriodPath.continuous_gap -> PeriodPath.exact_error -> PeriodPath.winds
+PeriodPath.additive_gap -> PeriodPath.continuous_gap -> PeriodPath.exact_error -> PeriodPath.diameter
+PeriodPath.additive_gap -> PeriodPath.continuous_gap -> PeriodPath.exact_error
+PeriodPath.additive_gap -> PeriodPath.continuous_gap
+PeriodPath.additive_gap -> PeriodPath.project_add
+PeriodPath.additive_gap -> PeriodPath.project_sub
+PeriodPath.additive_gap -> PeriodPath.chart_injective -> PeriodPath.rational_period
+PeriodPath.additive_gap -> PeriodPath.chart_injective
+PeriodPath.additive_gap -> PeriodPath.displacement
+Proof term paths PASS: 13
+Local module replay PASS 4
+leanchecker --fresh PeriodAudit
+replaying PeriodAudit with --fresh
+Kernel replay PASS

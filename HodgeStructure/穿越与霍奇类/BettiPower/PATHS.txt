@@ -1,0 +1,92 @@
+import BettiPowerFaster
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["BettiPower."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``BettiPower.boxes ``BettiPower.width
+  proofChain env ``BettiPower.boxes ``BettiPower.difference
+  proofChain env ``BettiPower.small ``BettiPower.floor_error
+  proofChain env ``BettiPower.small ``BettiPower.strict_count
+  proofChain env ``BettiPower.small ``BettiPower.boxes
+  proofChain env ``BettiPower.small ``BettiPower.width
+  proofChain env ``BettiPower.small ``BettiPower.difference
+  proofChain env ``BettiPower.losses ``BettiPower.block
+  proofChain env ``BettiPower.losses ``BettiPower.upper_sum
+  proofChain env ``BettiPower.losses ``BettiPower.one_deficit
+  proofChain env ``BettiPower.losses ``BettiPower.cap_bound
+  proofChain env ``BettiPower.saturation ``BettiPower.threshold
+  proofChain env ``BettiPower.saturation ``BettiPower.positive
+  proofChain env ``BettiPower.saturation ``BettiPower.losses
+  proofChain env ``BettiPower.saturation ``BettiPower.block
+  proofChain env ``BettiPower.saturation ``BettiPower.upper_sum
+  proofChain env ``BettiPower.saturation ``BettiPower.one_deficit
+  proofChain env ``BettiPower.saturation ``BettiPower.cap_bound
+  proofChain env ``BettiPower.saturation ``BettiPower.large_coord
+  proofChain env ``BettiPower.large_denominator ``BettiPower.small
+  proofChain env ``BettiPower.large_denominator ``BettiPower.saturation
+  proofChain env ``BettiPower.large_denominator ``BettiPower.combine
+  proofChain env ``BettiPower.large_denominator ``BettiPower.sign_choice
+  proofChain env ``BettiPower.large_denominator ``BettiPower.mirror
+  proofChain env ``BettiPower.threshold_upper ``BettiPower.large_denominator
+  proofChain env ``BettiPower.threshold_upper ``BettiPower.attain_mono
+  proofChain env ``BettiPower.threshold_upper ``BettiPower.combine
+  proofChain env ``BettiPower.threshold_upper ``BettiPower.width
+  proofChain env ``BettiPower.threshold_lower ``BettiPower.saturation
+  proofChain env ``BettiPower.threshold_lower ``BettiPower.block
+  proofChain env ``BettiPower.exact_rate ``BettiPower.threshold_lower
+  proofChain env ``BettiPower.exact_rate ``BettiPower.threshold_upper
+  proofChain env ``BettiPower.exact_rate ``BettiPower.saturation
+  proofChain env ``BettiPower.exact_rate ``BettiPower.losses
+  proofChain env ``BettiPower.exact_rate ``BettiPower.block
+  proofChain env ``BettiPower.exact_rate ``BettiPower.upper_sum
+  proofChain env ``BettiPower.exact_rate ``BettiPower.one_deficit
+  proofChain env ``BettiPower.exact_rate ``BettiPower.cap_bound
+  proofChain env ``BettiPower.exact_rate ``BettiPower.small
+  proofChain env ``BettiPower.exact_rate ``BettiPower.floor_error
+  proofChain env ``BettiPower.exact_rate ``BettiPower.strict_count
+  proofChain env ``BettiPower.exact_rate ``BettiPower.boxes
+  proofChain env ``BettiPower.exact_rate ``BettiPower.width
+  proofChain env ``BettiPower.exact_rate ``BettiPower.difference
+  proofChain env ``BettiPower.exact_rate ``BettiPower.large_coord
+  proofChain env ``BettiPower.exact_rate ``BettiPower.combine
+  proofChain env ``BettiPower.exact_rate ``BettiPower.sign_choice
+  proofChain env ``BettiPower.exact_rate ``BettiPower.mirror
+  proofChain env ``BettiPower.all_axes ``BettiPower.simultaneous
+  proofChain env ``BettiPower.all_axes ``BettiPower.independent
+  proofChain env ``BettiPower.all_axes ``BettiPower.keep_relation
+  proofChain env ``BettiPower.all_axes ``BettiPower.lattice_grid
+  proofChain env ``BettiPower.unbounded_rows ``BettiPower.faster_forces
+  proofChain env ``BettiPower.unbounded_rows ``BettiPower.speed_limit
+  proofChain env ``BettiPower.unbounded_rows ``BettiPower.threshold_lower
+  proofChain env ``BettiPower.unbounded_rows ``BettiPower.saturation
+  proofChain env ``BettiPower.unbounded_rows ``BettiPower.losses
+  proofChain env ``BettiPower.all_slower ``BettiPower.threshold_upper
+  proofChain env ``BettiPower.all_slower ``BettiPower.large_denominator
+  proofChain env ``BettiPower.all_slower ``BettiPower.saturation
+  proofChain env ``BettiPower.all_slower ``BettiPower.combine
+  proofChain env ``BettiPower.all_slower ``BettiPower.sign_choice
+  proofChain env ``BettiPower.all_slower ``BettiPower.mirror

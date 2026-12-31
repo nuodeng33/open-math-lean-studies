@@ -1,0 +1,49 @@
+import CollisionAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Collision."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Collision.Chern.twisted_cube ``Collision.Chern.symmetric_cube
+  proofChain env ``Collision.Chern.twisted_cube ``Collision.Chern.twist
+  proofChain env ``Collision.Chern.line_sum ``Collision.Chern.kernel_formula
+  proofChain env ``Collision.Local.endpoint ``Collision.Local.incidence
+  proofChain env ``Collision.Local.leading ``Collision.Local.jacobian
+  proofChain env ``Collision.Local.cubic_obstruction ``Collision.Local.three_samples
+  proofChain env ``Collision.Rank.bicubic_rank ``Collision.Rank.kernel_rank
+  proofChain env ``Collision.Rank.bicubic_rank ``Collision.Triangle.kernel
+  proofChain env ``Collision.Rank.bicubic_rank ``Collision.Triangle.bicubic_nonconstant
+  proofChain env ``Collision.Rank.bicubic_rank ``Collision.Triangle.not_constant
+  proofChain env ``Collision.Rank.bicubic_rank ``Collision.Triangle.common_value
+  proofChain env ``Collision.Rank.bicubic_rank ``Collision.Triangle.three_special
+  proofChain env ``Collision.Rank.bicubic_rank ``Collision.Orbit.coefficients
+  proofChain env ``Collision.Rank.bicubic_rank ``Collision.Orbit.block_eq
+  proofChain env ``Collision.Rank.bicubic_rank ``Collision.Orbit.block_relation
+  proofChain env ``Collision.Rank.bicubic_rank ``Collision.Orbit.block_detects
+  proofChain env ``Collision.Rank.bicubic_rank ``Collision.Orbit.block_total
+  proofChain env ``Collision.Rank.bicubic_rank ``Collision.Orbit.nat_cancel
+  proofChain env ``Collision.Rank.bicubic_rank ``Collision.Orbit.fixed_block
+  proofChain env ``Collision.Rank.bicubic_rank ``Collision.Orbit.tagged_sum

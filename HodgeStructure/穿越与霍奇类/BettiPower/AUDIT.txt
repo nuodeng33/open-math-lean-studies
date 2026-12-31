@@ -1,0 +1,117 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+BettiPowerBox 9f4d08d25d486efba91ad3b1084a0c231c5b297f709949afede2c6f0649566f3
+BettiPowerCount d1dc45d7b4ac6edfe34fe0fad5e29165a77e8d333b69ad495c5f0ba9c5cdf2f7
+BettiPowerEnvelope 4fcf4ed7b0da18422a9d746906c8f0b68c4c7a196e0e579cb8898ce83a6a11e3
+BettiPowerLoss f4d2b66c49249ff345d7729e0f764c412ddaa2f6c7a0ac937c48a58d48c223a2
+BettiPowerFull 7c9206769f8d6dc93e7f45c168811f983bb8c4538e5c05e583587fe6089bbdd0
+BettiPowerRaw 615e2a6cf0a4bc319efd82cc3da6814aaf75594e42972adb51a194e6624b1131
+BettiPowerRate 3e8531abce530111ac963314ce422830865e00c4f8d921f6b4a2d874fa89b930
+BettiPowerField ad2707fa00f968a578aad7da5dd274085ca171d1d2a7ea7723731e557645a78e
+BettiPowerTranslate 2c04310a96ae2c87fa132043d98bb8b175d5e105cb3932e8a6903315b664fdec
+BettiPowerFaster e1b70cf9ecc8e8167c0c7f2a1caa7f7d81bb9d121f16235be556e54f0a7d73b4
+BettiPowerAudit 42debf5c3617ce9dba14bbc0839dc1abbb59bbd9f058d2410972d810a5fdedc6
+'BettiPower.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.strict_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.floor_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.cap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.large_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.upper_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.one_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.sign_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.attain_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.large_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.threshold_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.threshold_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.exact_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.lattice_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.keep_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.all_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.speed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.faster_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.all_slower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BettiPower.unbounded_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 32 declarations
+Clean build PASS (local files)
+Inspector c33c8a9a957b999d3288f95df767c1a6ce017d9ea3aeda7eb5155192f0bb17d9
+BettiPower.boxes -> BettiPower.width
+BettiPower.boxes -> BettiPower.difference
+BettiPower.small -> BettiPower.floor_error
+BettiPower.small -> BettiPower.strict_count
+BettiPower.small -> BettiPower.boxes
+BettiPower.small -> BettiPower.boxes -> BettiPower.width
+BettiPower.small -> BettiPower.boxes -> BettiPower.difference
+BettiPower.losses -> BettiPower.block
+BettiPower.losses -> BettiPower.upper_sum
+BettiPower.losses -> BettiPower.one_deficit
+BettiPower.losses -> BettiPower.cap_bound
+BettiPower.saturation -> BettiPower.threshold
+BettiPower.saturation -> BettiPower.positive
+BettiPower.saturation -> BettiPower.losses
+BettiPower.saturation -> BettiPower.block
+BettiPower.saturation -> BettiPower.losses -> BettiPower.upper_sum
+BettiPower.saturation -> BettiPower.losses -> BettiPower.one_deficit
+BettiPower.saturation -> BettiPower.cap_bound
+BettiPower.saturation -> BettiPower.large_coord
+BettiPower.large_denominator -> BettiPower.small
+BettiPower.large_denominator -> BettiPower.saturation
+BettiPower.large_denominator -> BettiPower.combine
+BettiPower.large_denominator -> BettiPower.combine -> BettiPower.sign_choice
+BettiPower.large_denominator -> BettiPower.combine -> BettiPower.sign_choice -> BettiPower.mirror
+BettiPower.threshold_upper -> BettiPower.large_denominator
+BettiPower.threshold_upper -> BettiPower.attain_mono
+BettiPower.threshold_upper -> BettiPower.large_denominator -> BettiPower.combine
+BettiPower.threshold_upper -> BettiPower.large_denominator -> BettiPower.small -> BettiPower.boxes -> BettiPower.width
+BettiPower.threshold_lower -> BettiPower.saturation
+BettiPower.threshold_lower -> BettiPower.saturation -> BettiPower.block
+BettiPower.exact_rate -> BettiPower.threshold_lower
+BettiPower.exact_rate -> BettiPower.threshold_upper
+BettiPower.exact_rate -> BettiPower.threshold_lower -> BettiPower.saturation
+BettiPower.exact_rate -> BettiPower.threshold_lower -> BettiPower.saturation -> BettiPower.losses
+BettiPower.exact_rate -> BettiPower.threshold_lower -> BettiPower.saturation -> BettiPower.block
+BettiPower.exact_rate -> BettiPower.threshold_lower -> BettiPower.saturation -> BettiPower.losses -> BettiPower.upper_sum
+BettiPower.exact_rate -> BettiPower.threshold_lower -> BettiPower.saturation -> BettiPower.losses -> BettiPower.one_deficit
+BettiPower.exact_rate -> BettiPower.threshold_lower -> BettiPower.saturation -> BettiPower.cap_bound
+BettiPower.exact_rate -> BettiPower.threshold_upper -> BettiPower.large_denominator -> BettiPower.small
+BettiPower.exact_rate -> BettiPower.threshold_upper -> BettiPower.large_denominator -> BettiPower.small -> BettiPower.floor_error
+BettiPower.exact_rate -> BettiPower.threshold_upper -> BettiPower.large_denominator -> BettiPower.small -> BettiPower.strict_count
+BettiPower.exact_rate -> BettiPower.threshold_upper -> BettiPower.large_denominator -> BettiPower.small -> BettiPower.boxes
+BettiPower.exact_rate -> BettiPower.threshold_upper -> BettiPower.large_denominator -> BettiPower.small -> BettiPower.boxes -> BettiPower.width
+BettiPower.exact_rate -> BettiPower.threshold_upper -> BettiPower.large_denominator -> BettiPower.small -> BettiPower.boxes -> BettiPower.difference
+BettiPower.exact_rate -> BettiPower.threshold_lower -> BettiPower.saturation -> BettiPower.large_coord
+BettiPower.exact_rate -> BettiPower.threshold_upper -> BettiPower.large_denominator -> BettiPower.combine
+BettiPower.exact_rate -> BettiPower.threshold_upper -> BettiPower.large_denominator -> BettiPower.combine -> BettiPower.sign_choice
+BettiPower.exact_rate -> BettiPower.threshold_upper -> BettiPower.large_denominator -> BettiPower.combine -> BettiPower.sign_choice -> BettiPower.mirror
+BettiPower.all_axes -> BettiPower.simultaneous
+BettiPower.all_axes -> BettiPower.independent
+BettiPower.all_axes -> BettiPower.independent -> BettiPower.keep_relation
+BettiPower.all_axes -> BettiPower.independent -> BettiPower.lattice_grid
+BettiPower.unbounded_rows -> BettiPower.faster_forces
+BettiPower.unbounded_rows -> BettiPower.faster_forces -> BettiPower.speed_limit
+BettiPower.unbounded_rows -> BettiPower.faster_forces -> BettiPower.speed_limit -> BettiPower.threshold_lower
+BettiPower.unbounded_rows -> BettiPower.faster_forces -> BettiPower.speed_limit -> BettiPower.threshold_lower -> BettiPower.saturation
+BettiPower.unbounded_rows -> BettiPower.faster_forces -> BettiPower.speed_limit -> BettiPower.threshold_lower -> BettiPower.saturation -> BettiPower.losses
+BettiPower.all_slower -> BettiPower.threshold_upper
+BettiPower.all_slower -> BettiPower.threshold_upper -> BettiPower.large_denominator
+BettiPower.all_slower -> BettiPower.threshold_upper -> BettiPower.large_denominator -> BettiPower.saturation
+BettiPower.all_slower -> BettiPower.threshold_upper -> BettiPower.large_denominator -> BettiPower.combine
+BettiPower.all_slower -> BettiPower.threshold_upper -> BettiPower.large_denominator -> BettiPower.combine -> BettiPower.sign_choice
+BettiPower.all_slower -> BettiPower.threshold_upper -> BettiPower.large_denominator -> BettiPower.combine -> BettiPower.sign_choice -> BettiPower.mirror
+Proof term paths PASS: 63
+Local module replay PASS 11
+leanchecker --fresh BettiPowerAudit
+replaying BettiPowerAudit with --fresh
+Kernel replay PASS
