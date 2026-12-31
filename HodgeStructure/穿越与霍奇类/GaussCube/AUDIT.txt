@@ -1,0 +1,47 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+GaussCubeCharts d3358ed154dafc9f84ff3750326ba1dd9ae5795a8026566a6e5e8efa8cc6edd3
+GaussCubeSigns 8ff08afc02ea6c85a6fde7e9d28829a336d577b18770d33e81bb8c6de22611ee
+GaussCubeAudit 7f8918e05ae6b264b6a62ac6bbc85a8500dbc953ea51a68f370a3f8903e6a373
+'GaussCube.product_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.compare_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.chart_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.point_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.inverse_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.inverse_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.chart_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.fixed_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.graph_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.flip_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.flip_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.correct_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.even_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.odd_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.factor_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.original_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.shifted_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussCube.values' depends on axioms: [propext]
+Axiom audit PASS: 19 declarations
+Clean build PASS (local files)
+Inspector 633d558bdaa20548be7a07c03bab13dc1b94cafe2d87f342939571536e4fc72c
+GaussCube.chart_bijection -> GaussCube.inverse_left
+GaussCube.chart_bijection -> GaussCube.inverse_right
+GaussCube.transfer -> GaussCube.point_iff
+GaussCube.transfer -> GaussCube.product_model
+GaussCube.transfer -> GaussCube.point_iff -> GaussCube.chart_iff
+GaussCube.transfer -> GaussCube.point_iff -> GaussCube.chart_iff -> GaussCube.compare_eq
+GaussCube.point_iff -> GaussCube.chart_iff
+GaussCube.point_iff -> GaussCube.chart_iff -> GaussCube.compare_eq
+GaussCube.chart_iff -> GaussCube.compare_eq
+GaussCube.correct_sign -> GaussCube.flip_even
+GaussCube.correct_sign -> GaussCube.flip_even -> GaussCube.flip_even._unary -> GaussCube.flip_pair
+GaussCube.flip_even -> GaussCube.flip_even._unary -> GaussCube.flip_pair
+GaussCube.original_det -> GaussCube.factor_block
+GaussCube.shifted_det -> GaussCube.factor_block
+Proof term paths PASS: 14
+Local module replay PASS 3
+leanchecker --fresh GaussCubeAudit
+replaying GaussCubeAudit with --fresh
+Kernel replay PASS
