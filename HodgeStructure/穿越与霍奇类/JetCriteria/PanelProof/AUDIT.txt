@@ -1,0 +1,54 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PanelSpan f5feef9ca2fc13ffba25ffe3551deba86e5e77ffb3e94ef39697b80936e060de
+PanelDegree 83f593451d9dec693044346e8f7166859bd0f2de261bb85ee35fe06f160c2491
+PanelBoundary 3512cf85111d13ccb204a3ed92456711d13fe74c7ac2542c2296deab4e96bd2b
+PanelFactor b6139ab1152ca5c004319a7895f4d2eda6936be0b40639d5d37dc6fcac9eab4e
+PanelCompact aebedcc746244a69675945cef2da7ae3a8a3af32b8872040c23dfdd3aec1d676
+PanelAudit 1acbde8ae3b08d4ab9dae60910a26c428472f2c296cff1d2588723aea2b0b1ed
+'PanelSpan.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSpan.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSpan.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelDegree.decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelDegree.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelDegree.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelDegree.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelBoundary.Bounds.exactCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelBoundary.Bounds.degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelBoundary.Bounds.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelBoundary.Bounds.misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelBoundary.Bounds.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelBoundary.Bounds.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelFactor.split' depends on axioms: [propext]
+'PanelFactor.trim' depends on axioms: [propext]
+'PanelFactor.exactCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelFactor.linear' depends on axioms: [propext, Quot.sound]
+'PanelCompact.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelCompact.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 19 declarations
+Clean build PASS (local files)
+Inspector ec8b939097f5730ade91918b6b8dd43b3bbcff70bc595fd02f6c59a89a97bd5d
+PanelDegree.selection -> PanelSpan.keep -> PanelSpan.included
+PanelDegree.selection -> PanelSpan.keep -> PanelSpan.loss
+PanelDegree.selection -> PanelSpan.keep
+PanelDegree.selection -> PanelDegree.stable -> PanelDegree.decrease
+PanelDegree.selection -> PanelDegree.stable
+PanelDegree.selection -> PanelDegree.twist
+PanelCompact.boundary -> PanelCompact.witness -> PanelBoundary.Bounds.degrees -> PanelBoundary.Bounds.exactCut
+PanelCompact.boundary -> PanelCompact.witness -> PanelBoundary.Bounds.degrees
+PanelCompact.boundary -> PanelBoundary.Bounds.misses -> PanelBoundary.Bounds.high
+PanelCompact.boundary -> PanelBoundary.Bounds.misses
+PanelCompact.boundary -> PanelBoundary.Bounds.survives
+PanelCompact.boundary -> PanelBoundary.Bounds.projection
+PanelCompact.boundary -> PanelCompact.witness -> PanelFactor.exactCut -> PanelFactor.trim -> PanelFactor.split
+PanelCompact.boundary -> PanelCompact.witness -> PanelFactor.exactCut -> PanelFactor.trim
+PanelCompact.boundary -> PanelCompact.witness -> PanelFactor.exactCut
+PanelCompact.boundary -> PanelCompact.witness -> PanelFactor.linear
+PanelCompact.boundary -> PanelCompact.witness
+Proof term paths PASS: 17
+Local module replay PASS 6
+leanchecker --fresh PanelAudit
+replaying PanelAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3582

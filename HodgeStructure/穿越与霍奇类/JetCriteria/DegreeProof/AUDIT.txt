@@ -1,0 +1,67 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+DegreeArrow f33b20c9a09bf6c809a15faa5cf65795aebe2534efb955dd423ca74c81cf0ba3
+DegreeResidual 6a65eb0bda1d963519f4b133449f1e8e83edc8c6dc147f965d22136243e62f91
+DegreeSelect eb3bd9ec2743bf725b3cc5c81ee30133f44cd53ae5a4205fec0ea41578a37a0f
+DegreeConductor 2c3f49122c294c97ab90980e3f895705491c53f9189b7f9c6dd9872fb3fccfe5
+DegreeKoszul 61647a15f9ebbb1da41180c220c3bee3ace821733cdecbc94affe6d0e076d9df
+DegreeLift d322b74041c2b1122d1871f3e80391608d963bd31dfea944d85b0dc241357ee3
+DegreePlucker 5c7d3ed8860141041ead8152623374c3b089c1cc8cd1e50f50eee546943a5b64
+DegreeAudit 9559d8fcf0207f2d46ae310cc64ec587b2a46747afb33465ec077f21ed9da350
+'DegreeArrow.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeArrow.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeArrow.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeArrow.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeResidual.container' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeResidual.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeResidual.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeResidual.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeResidual.surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSelect.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSelect.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeConductor.NormalChart.vpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeConductor.NormalChart.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeConductor.NormalChart.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeConductor.NormalChart.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeKoszul.Seed.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeKoszul.Seed.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeKoszul.Seed.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeKoszul.Seed.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeLift.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeLift.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeLift.thick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreePlucker.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreePlucker.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreePlucker.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreePlucker.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 26 declarations
+Clean build PASS (local files)
+Inspector 9df649453b383004876e40e5f3b3516ae3e965552541dd6156d180947b315e85
+DegreeSelect.certificate -> DegreeResidual.surface -> DegreeResidual.container -> DegreeArrow.threshold -> DegreeArrow.slope -> DegreeArrow.moves
+DegreeSelect.certificate -> DegreeResidual.surface -> DegreeResidual.container -> DegreeArrow.threshold -> DegreeArrow.slope
+DegreeSelect.certificate -> DegreeResidual.surface -> DegreeResidual.container -> DegreeArrow.threshold -> DegreeArrow.degree
+DegreeSelect.certificate -> DegreeResidual.surface -> DegreeResidual.container -> DegreeArrow.threshold
+DegreeSelect.certificate -> DegreeResidual.surface -> DegreeResidual.container
+DegreeSelect.certificate -> DegreeResidual.surface -> DegreeResidual.square
+DegreeSelect.certificate -> DegreeResidual.surface -> DegreeResidual.budget
+DegreeSelect.certificate -> DegreeResidual.surface -> DegreeResidual.eliminate
+DegreeSelect.certificate -> DegreeResidual.surface
+DegreeSelect.certificate -> DegreeSelect.select
+DegreeConductor.NormalChart.cube -> DegreeConductor.NormalChart.kill -> DegreeConductor.NormalChart.ratio -> DegreeConductor.NormalChart.vpow
+DegreeConductor.NormalChart.cube -> DegreeConductor.NormalChart.kill -> DegreeConductor.NormalChart.ratio
+DegreeConductor.NormalChart.cube -> DegreeConductor.NormalChart.kill
+DegreeKoszul.Seed.silent -> DegreeKoszul.Seed.all -> DegreeKoszul.Seed.two
+DegreeKoszul.Seed.silent -> DegreeKoszul.Seed.all
+DegreeKoszul.Seed.silent -> DegreeKoszul.Seed.factor
+DegreeLift.thick -> DegreeLift.principal -> DegreeLift.onto
+DegreeLift.thick -> DegreeLift.principal
+DegreePlucker.extend -> DegreePlucker.together -> DegreePlucker.compatible
+DegreePlucker.extend -> DegreePlucker.together
+DegreePlucker.extend -> DegreePlucker.negative
+Proof term paths PASS: 21
+Local module replay PASS 8
+leanchecker --fresh DegreeAudit
+replaying DegreeAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3786

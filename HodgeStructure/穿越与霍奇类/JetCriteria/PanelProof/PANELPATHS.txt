@@ -1,0 +1,46 @@
+import PanelAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Panel"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PanelDegree.selection ``PanelSpan.included
+  proofChain env ``PanelDegree.selection ``PanelSpan.loss
+  proofChain env ``PanelDegree.selection ``PanelSpan.keep
+  proofChain env ``PanelDegree.selection ``PanelDegree.decrease
+  proofChain env ``PanelDegree.selection ``PanelDegree.stable
+  proofChain env ``PanelDegree.selection ``PanelDegree.twist
+  proofChain env ``PanelCompact.boundary ``PanelBoundary.Bounds.exactCut
+  proofChain env ``PanelCompact.boundary ``PanelBoundary.Bounds.degrees
+  proofChain env ``PanelCompact.boundary ``PanelBoundary.Bounds.high
+  proofChain env ``PanelCompact.boundary ``PanelBoundary.Bounds.misses
+  proofChain env ``PanelCompact.boundary ``PanelBoundary.Bounds.survives
+  proofChain env ``PanelCompact.boundary ``PanelBoundary.Bounds.projection
+  proofChain env ``PanelCompact.boundary ``PanelFactor.split
+  proofChain env ``PanelCompact.boundary ``PanelFactor.trim
+  proofChain env ``PanelCompact.boundary ``PanelFactor.exactCut
+  proofChain env ``PanelCompact.boundary ``PanelFactor.linear
+  proofChain env ``PanelCompact.boundary ``PanelCompact.witness

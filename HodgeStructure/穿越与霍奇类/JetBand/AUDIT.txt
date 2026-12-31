@@ -1,0 +1,156 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+JetBandOrder 560c7f8c91de2b23d911c97d240e46c95cd92ddd8641b63480df6edec17079d2
+JetBandGaps e8cd2136567f90747d8602efa9b01ae2fe175961e8588e7dd6280dfa59ef57f7
+JetBandColumn 8fa6b0eaaa10da139f10010cfcb7d6dfe1c7cf44fb926130d5ce704b271a6976
+JetBandRows a15010d0f2d9f7282d8fad760ee94438b6a8033d02a206b7dda22abc7d7637b8
+JetBandMatching cb96a3269ee19025f83367e51bd71c21e9edfe88752640c5d805e6e1e44b60fd
+JetBandRead 220b7a1c92b5cf69e36cbf1ef0c0794fac9d43e91a08a776debce3ec3b90f28f
+JetBandImage c3346048483f07338511a9dd29a84da6a02eb9507c3c50c67ca697a7c9a72a1e
+JetBandRange eb64fbe312a15d8bbd725ab38c9622a0fad6b319aeba092f15e759699f9068f4
+JetBandKernel ab34b887342b1ec79ea5c79fc214735338ba1c43d6045fcf57a92c7a8f24efd2
+JetBandComplete 9f4f6bd744892f3f2de5520915f3cf8b9b1c52191040b02d2dfc42eda7df8344
+JetBandBridge b422b3f886ee2bfd1787c0c5b3ccabd99563c530dac2f2a90c0bae57015280c0
+JetBandAudit 03c9a0f595e0e838e4ecc018b9bd3bbfd8467d66241756c560977fe50e0d7c0b
+'JetBand.line_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.order_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.cut_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.later_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.coincident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.line_to_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.tail_le' depends on axioms: [propext]
+'JetBand.low_to_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.low_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.high_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.tail_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.residual_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.band_le' depends on axioms: [propext, Quot.sound]
+'JetBand.band_inter' depends on axioms: [propext, Quot.sound]
+'JetBand.diff_zero' depends on axioms: [propext, Quot.sound]
+'JetBand.diff_succ' depends on axioms: [propext, Quot.sound]
+'JetBand.diff_mem' depends on axioms: [propext, Quot.sound]
+'JetBand.unit_mem' depends on axioms: [propext, Quot.sound]
+'JetBand.diff_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.diff_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.lead_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.fix_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.row_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.one_le_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.one_le_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.split_tail' depends on axioms: [propext, Quot.sound]
+'JetBand.direct_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.solve_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.read_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.high_previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.read_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.read_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.to_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.image_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.relative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.families_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.room_step' depends on axioms: [propext]
+'JetBand.room_longer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.room_for_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.room_four' depends on axioms: [propext]
+'JetBand.close_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.vertical_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.trim_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.kernel_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.complete_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.complete_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.four_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBand.cost_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 54 declarations
+Clean build PASS (local files)
+Inspector fc5e7488e75f98ef2f00570195eac41b71089ff520d0cf1c3a3c198b158a6209
+JetBand.later_order -> JetBand.order_descends
+JetBand.line_to_high -> JetBand.later_order
+JetBand.line_to_high -> JetBand.cut_large
+JetBand.low_to_tail -> JetBand.coincident
+JetBand.low_descends -> JetBand.order_descends
+JetBand.low_descends -> JetBand.line_descends
+JetBand.high_descends -> JetBand.order_descends
+JetBand.high_descends -> JetBand.line_descends
+JetBand.tail_descends -> JetBand.line_descends
+JetBand.residual_positive -> JetBand.cut_large
+JetBand.diff_mem -> JetBand.diff_succ
+JetBand.fix_next -> JetBand.lead_mem
+JetBand.fix_next -> JetBand.diff_at
+JetBand.fix_next -> JetBand.diff_before
+JetBand.fix_next -> JetBand.unit_mem
+JetBand.reach -> JetBand.fix_next
+JetBand.reach -> JetBand.diff_mem
+JetBand.row_exact -> JetBand.reach
+JetBand.row_exact -> JetBand.reach -> JetBand.fix_next -> JetBand.lead_mem
+JetBand.one_le_low -> JetBand.one_le_line
+JetBand.direct_match -> JetBand.one_le_low
+JetBand.direct_match -> JetBand.band_le
+JetBand.solve_diff -> JetBand.row_exact
+JetBand.solve_diff -> JetBand.line_to_high
+JetBand.solve_diff -> JetBand.high_descends
+JetBand.solve_diff -> JetBand.band_inter
+JetBand.simultaneous -> JetBand.direct_match
+JetBand.simultaneous -> JetBand.solve_diff
+JetBand.simultaneous -> JetBand.split_tail
+JetBand.simultaneous -> JetBand.one_le_line
+JetBand.read_zero -> JetBand.residual_positive
+JetBand.high_previous -> JetBand.residual_positive
+JetBand.read_diff -> JetBand.high_previous
+JetBand.read_diff -> JetBand.diff_succ
+JetBand.read_agree -> JetBand.read_diff
+JetBand.read_agree -> JetBand.read_zero
+JetBand.to_tail -> JetBand.low_descends
+JetBand.to_tail -> JetBand.row_exact
+JetBand.to_tail -> JetBand.low_to_tail
+JetBand.to_tail -> JetBand.tail_descends
+JetBand.extract -> JetBand.to_tail
+JetBand.extract -> JetBand.direct_match
+JetBand.extract -> JetBand.read_diff
+JetBand.restore -> JetBand.simultaneous
+JetBand.restore -> JetBand.read_agree
+JetBand.image_iff -> JetBand.extract
+JetBand.image_iff -> JetBand.restore
+JetBand.image_iff -> JetBand.extract -> JetBand.to_tail -> JetBand.row_exact
+JetBand.image_iff -> JetBand.restore -> JetBand.simultaneous -> JetBand.solve_diff -> JetBand.line_to_high -> JetBand.later_order
+JetBand.relative_iff -> JetBand.image_iff
+JetBand.relative_iff -> JetBand.image_iff -> JetBand.restore
+JetBand.families_iff -> JetBand.image_iff
+JetBand.families_iff -> JetBand.image_iff -> JetBand.extract
+JetBand.room_longer -> JetBand.room_step
+JetBand.room_for_rows -> JetBand.room_longer
+JetBand.close_column -> JetBand.room_for_rows
+JetBand.trim_step -> JetBand.close_column
+JetBand.trim_step -> JetBand.vertical_zero
+JetBand.trim_step -> JetBand.diff_at
+JetBand.trim_step -> JetBand.diff_before
+JetBand.kernel_exact -> JetBand.trim_step
+JetBand.complete_square -> JetBand.kernel_exact
+JetBand.complete_classes -> JetBand.complete_square
+JetBand.four_complete -> JetBand.complete_classes
+JetBand.four_complete -> JetBand.room_four
+JetBand.assemble -> JetBand.image_iff
+JetBand.assemble -> JetBand.complete_classes
+JetBand.assemble -> JetBand.image_iff -> JetBand.restore -> JetBand.simultaneous
+JetBand.assemble -> JetBand.image_iff -> JetBand.extract -> JetBand.to_tail -> JetBand.row_exact
+JetBand.assemble -> JetBand.complete_classes -> JetBand.complete_square -> JetBand.kernel_exact
+JetBand.cost_lower -> JetBand.assemble
+JetBand.cost_lower -> JetBand.assemble -> JetBand.image_iff
+JetBand.cost_lower -> JetBand.assemble -> JetBand.image_iff -> JetBand.restore
+JetBand.cost_lower -> JetBand.assemble -> JetBand.image_iff -> JetBand.extract
+JetBand.cost_lower -> JetBand.assemble -> JetBand.image_iff -> JetBand.extract -> JetBand.to_tail -> JetBand.row_exact -> JetBand.reach -> JetBand.fix_next -> JetBand.lead_mem
+JetBand.cost_lower -> JetBand.assemble -> JetBand.complete_classes -> JetBand.complete_square -> JetBand.kernel_exact
+JetBand.cost_lower -> JetBand.assemble -> JetBand.complete_classes -> JetBand.complete_square -> JetBand.kernel_exact -> JetBand.trim_step -> JetBand.close_column -> JetBand.room_for_rows
+JetBand.cost_lower -> JetBand.assemble -> JetBand.image_iff -> JetBand.restore -> JetBand.simultaneous -> JetBand.solve_diff
+JetBand.cost_lower -> JetBand.assemble -> JetBand.image_iff -> JetBand.restore -> JetBand.read_agree
+Proof term paths PASS: 79
+Local module replay PASS 12
+leanchecker --fresh JetBandAudit
+replaying JetBandAudit with --fresh
+Kernel replay PASS

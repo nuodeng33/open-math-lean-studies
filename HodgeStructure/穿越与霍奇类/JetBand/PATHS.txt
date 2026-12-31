@@ -1,0 +1,108 @@
+import JetBandBridge
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["JetBand."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``JetBand.later_order ``JetBand.order_descends
+  proofChain env ``JetBand.line_to_high ``JetBand.later_order
+  proofChain env ``JetBand.line_to_high ``JetBand.cut_large
+  proofChain env ``JetBand.low_to_tail ``JetBand.coincident
+  proofChain env ``JetBand.low_descends ``JetBand.order_descends
+  proofChain env ``JetBand.low_descends ``JetBand.line_descends
+  proofChain env ``JetBand.high_descends ``JetBand.order_descends
+  proofChain env ``JetBand.high_descends ``JetBand.line_descends
+  proofChain env ``JetBand.tail_descends ``JetBand.line_descends
+  proofChain env ``JetBand.residual_positive ``JetBand.cut_large
+  proofChain env ``JetBand.diff_mem ``JetBand.diff_succ
+  proofChain env ``JetBand.fix_next ``JetBand.lead_mem
+  proofChain env ``JetBand.fix_next ``JetBand.diff_at
+  proofChain env ``JetBand.fix_next ``JetBand.diff_before
+  proofChain env ``JetBand.fix_next ``JetBand.unit_mem
+  proofChain env ``JetBand.reach ``JetBand.fix_next
+  proofChain env ``JetBand.reach ``JetBand.diff_mem
+  proofChain env ``JetBand.row_exact ``JetBand.reach
+  proofChain env ``JetBand.row_exact ``JetBand.lead_mem
+  proofChain env ``JetBand.one_le_low ``JetBand.one_le_line
+  proofChain env ``JetBand.direct_match ``JetBand.one_le_low
+  proofChain env ``JetBand.direct_match ``JetBand.band_le
+  proofChain env ``JetBand.solve_diff ``JetBand.row_exact
+  proofChain env ``JetBand.solve_diff ``JetBand.line_to_high
+  proofChain env ``JetBand.solve_diff ``JetBand.high_descends
+  proofChain env ``JetBand.solve_diff ``JetBand.band_inter
+  proofChain env ``JetBand.simultaneous ``JetBand.direct_match
+  proofChain env ``JetBand.simultaneous ``JetBand.solve_diff
+  proofChain env ``JetBand.simultaneous ``JetBand.split_tail
+  proofChain env ``JetBand.simultaneous ``JetBand.one_le_line
+  proofChain env ``JetBand.read_zero ``JetBand.residual_positive
+  proofChain env ``JetBand.high_previous ``JetBand.residual_positive
+  proofChain env ``JetBand.read_diff ``JetBand.high_previous
+  proofChain env ``JetBand.read_diff ``JetBand.diff_succ
+  proofChain env ``JetBand.read_agree ``JetBand.read_diff
+  proofChain env ``JetBand.read_agree ``JetBand.read_zero
+  proofChain env ``JetBand.to_tail ``JetBand.low_descends
+  proofChain env ``JetBand.to_tail ``JetBand.row_exact
+  proofChain env ``JetBand.to_tail ``JetBand.low_to_tail
+  proofChain env ``JetBand.to_tail ``JetBand.tail_descends
+  proofChain env ``JetBand.extract ``JetBand.to_tail
+  proofChain env ``JetBand.extract ``JetBand.direct_match
+  proofChain env ``JetBand.extract ``JetBand.read_diff
+  proofChain env ``JetBand.restore ``JetBand.simultaneous
+  proofChain env ``JetBand.restore ``JetBand.read_agree
+  proofChain env ``JetBand.image_iff ``JetBand.extract
+  proofChain env ``JetBand.image_iff ``JetBand.restore
+  proofChain env ``JetBand.image_iff ``JetBand.row_exact
+  proofChain env ``JetBand.image_iff ``JetBand.later_order
+  proofChain env ``JetBand.relative_iff ``JetBand.image_iff
+  proofChain env ``JetBand.relative_iff ``JetBand.restore
+  proofChain env ``JetBand.families_iff ``JetBand.image_iff
+  proofChain env ``JetBand.families_iff ``JetBand.extract
+  proofChain env ``JetBand.room_longer ``JetBand.room_step
+  proofChain env ``JetBand.room_for_rows ``JetBand.room_longer
+  proofChain env ``JetBand.close_column ``JetBand.room_for_rows
+  proofChain env ``JetBand.trim_step ``JetBand.close_column
+  proofChain env ``JetBand.trim_step ``JetBand.vertical_zero
+  proofChain env ``JetBand.trim_step ``JetBand.diff_at
+  proofChain env ``JetBand.trim_step ``JetBand.diff_before
+  proofChain env ``JetBand.kernel_exact ``JetBand.trim_step
+  proofChain env ``JetBand.complete_square ``JetBand.kernel_exact
+  proofChain env ``JetBand.complete_classes ``JetBand.complete_square
+  proofChain env ``JetBand.four_complete ``JetBand.complete_classes
+  proofChain env ``JetBand.four_complete ``JetBand.room_four
+  proofChain env ``JetBand.assemble ``JetBand.image_iff
+  proofChain env ``JetBand.assemble ``JetBand.complete_classes
+  proofChain env ``JetBand.assemble ``JetBand.simultaneous
+  proofChain env ``JetBand.assemble ``JetBand.row_exact
+  proofChain env ``JetBand.assemble ``JetBand.kernel_exact
+  proofChain env ``JetBand.cost_lower ``JetBand.assemble
+  proofChain env ``JetBand.cost_lower ``JetBand.image_iff
+  proofChain env ``JetBand.cost_lower ``JetBand.restore
+  proofChain env ``JetBand.cost_lower ``JetBand.extract
+  proofChain env ``JetBand.cost_lower ``JetBand.lead_mem
+  proofChain env ``JetBand.cost_lower ``JetBand.kernel_exact
+  proofChain env ``JetBand.cost_lower ``JetBand.room_for_rows
+  proofChain env ``JetBand.cost_lower ``JetBand.solve_diff
+  proofChain env ``JetBand.cost_lower ``JetBand.read_agree

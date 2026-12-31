@@ -1,0 +1,50 @@
+import DegreeAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Degree"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``DegreeSelect.certificate ``DegreeArrow.moves
+  proofChain env ``DegreeSelect.certificate ``DegreeArrow.slope
+  proofChain env ``DegreeSelect.certificate ``DegreeArrow.degree
+  proofChain env ``DegreeSelect.certificate ``DegreeArrow.threshold
+  proofChain env ``DegreeSelect.certificate ``DegreeResidual.container
+  proofChain env ``DegreeSelect.certificate ``DegreeResidual.square
+  proofChain env ``DegreeSelect.certificate ``DegreeResidual.budget
+  proofChain env ``DegreeSelect.certificate ``DegreeResidual.eliminate
+  proofChain env ``DegreeSelect.certificate ``DegreeResidual.surface
+  proofChain env ``DegreeSelect.certificate ``DegreeSelect.select
+  proofChain env ``DegreeConductor.NormalChart.cube ``DegreeConductor.NormalChart.vpow
+  proofChain env ``DegreeConductor.NormalChart.cube ``DegreeConductor.NormalChart.ratio
+  proofChain env ``DegreeConductor.NormalChart.cube ``DegreeConductor.NormalChart.kill
+  proofChain env ``DegreeKoszul.Seed.silent ``DegreeKoszul.Seed.two
+  proofChain env ``DegreeKoszul.Seed.silent ``DegreeKoszul.Seed.all
+  proofChain env ``DegreeKoszul.Seed.silent ``DegreeKoszul.Seed.factor
+  proofChain env ``DegreeLift.thick ``DegreeLift.onto
+  proofChain env ``DegreeLift.thick ``DegreeLift.principal
+  proofChain env ``DegreePlucker.extend ``DegreePlucker.compatible
+  proofChain env ``DegreePlucker.extend ``DegreePlucker.together
+  proofChain env ``DegreePlucker.extend ``DegreePlucker.negative
