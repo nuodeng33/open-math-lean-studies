@@ -1,0 +1,91 @@
+import JetLiftCriterion
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["JetLift."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``JetLift.cut_kill ``JetLift.step_natural
+  proofChain env ``JetLift.cut_kill ``JetLift.step_succ
+  proofChain env ``JetLift.all_killed ``JetLift.cut_kill
+  proofChain env ``JetLift.all_killed ``JetLift.step_natural
+  proofChain env ``JetLift.boundary_zero ``JetLift.step_scalar
+  proofChain env ``JetLift.boundary_zero ``JetLift.step_natural
+  proofChain env ``JetLift.onto ``JetLift.boundary_zero
+  proofChain env ``JetLift.kernel_killed ``JetLift.step_natural
+  proofChain env ``JetLift.independent ``JetLift.kernel_killed
+  proofChain env ``JetLift.scale_image ``JetLift.step_scalar
+  proofChain env ``JetLift.scale_image ``JetLift.step_natural
+  proofChain env ``JetLift.pick_spec ``JetLift.onto
+  proofChain env ``JetLift.integral_section ``JetLift.pick_spec
+  proofChain env ``JetLift.integral_section ``JetLift.scale_image
+  proofChain env ``JetLift.by_any ``JetLift.independent
+  proofChain env ``JetLift.by_any ``JetLift.pick_spec
+  proofChain env ``JetLift.at_multiple ``JetLift.by_any
+  proofChain env ``JetLift.split_unique ``JetLift.pick_spec
+  proofChain env ``JetLift.split_injective ``JetLift.integral_section
+  proofChain env ``JetLift.split_natural ``JetLift.by_any
+  proofChain env ``JetLift.split_natural ``JetLift.pick_spec
+  proofChain env ``JetLift.split_natural ``JetLift.step_natural
+  proofChain env ``JetLift.from_cuts ``JetLift.all_killed
+  proofChain env ``JetLift.from_cuts ``JetLift.cut_kill
+  proofChain env ``JetLift.canonical_from_cuts ``JetLift.from_cuts
+  proofChain env ``JetLift.canonical_from_cuts ``JetLift.integral_section
+  proofChain env ``JetLift.canonical_from_cuts ``JetLift.at_multiple
+  proofChain env ``JetLift.canonical_from_cuts ``JetLift.split_unique
+  proofChain env ``JetLift.canonical_from_cuts ``JetLift.boundary_zero
+  proofChain env ``JetLift.canonical_from_cuts ``JetLift.kernel_killed
+  proofChain env ``JetLift.canonical_from_cuts ``JetLift.step_natural
+  proofChain env ``JetLift.canonical_from_cuts ``JetLift.step_scalar
+  proofChain env ``JetLift.canonical_from_cuts ``JetLift.cut_kill
+  proofChain env ``JetLift.detected ``JetLift.flank_zero
+  proofChain env ``JetLift.transferred ``JetLift.flank_zero
+  proofChain env ``JetLift.transferred_unique ``JetLift.transferred
+  proofChain env ``JetLift.transferred_unique ``JetLift.detected
+  proofChain env ``JetLift.transferred_unique ``JetLift.flank_zero
+  proofChain env ``JetLift.correct_boundary ``JetLift.value_prev
+  proofChain env ``JetLift.kernel_transfer ``JetLift.correct_boundary
+  proofChain env ``JetLift.matching ``JetLift.value_ambient
+  proofChain env ``JetLift.matching ``JetLift.find_ambient
+  proofChain env ``JetLift.matching ``JetLift.kernel_transfer
+  proofChain env ``JetLift.simultaneous ``JetLift.matching
+  proofChain env ``JetLift.all_kernels ``JetLift.simultaneous
+  proofChain env ``JetLift.forces_all ``JetLift.flank_zero
+  proofChain env ``JetLift.same_witness ``JetLift.forces_all
+  proofChain env ``JetLift.same_witness ``JetLift.simultaneous
+  proofChain env ``JetLift.finite_kernel ``JetLift.forces_all
+  proofChain env ``JetLift.finite_kernel ``JetLift.all_kernels
+  proofChain env ``JetLift.same_at_every_multiple ``JetLift.same_witness
+  proofChain env ``JetLift.same_at_every_multiple ``JetLift.matching
+  proofChain env ``JetLift.level_four ``JetLift.same_witness
+  proofChain env ``JetLift.level_four ``JetLift.finite_kernel
+  proofChain env ``JetLift.level_four ``JetLift.same_at_every_multiple
+  proofChain env ``JetLift.level_four ``JetLift.forces_all
+  proofChain env ``JetLift.level_four ``JetLift.flank_zero
+  proofChain env ``JetLift.level_four ``JetLift.correct_boundary
+  proofChain env ``JetLift.level_four ``JetLift.find_ambient
+  proofChain env ``JetLift.level_four ``JetLift.matching
+  proofChain env ``JetLift.level_four ``JetLift.simultaneous
+  proofChain env ``JetLift.level_four ``JetLift.all_kernels

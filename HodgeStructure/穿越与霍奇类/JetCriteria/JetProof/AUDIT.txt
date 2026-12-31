@@ -1,0 +1,44 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+JetLayer adc81decf3241dda4ba0f00ec4b121d2920f7d841b8a37a3bb89c3bd5c735b29
+JetTower b299fa3f004902d5c38d2584067725b4328848a7da1ee7dabfaaa4815678e7e7
+JetSymbol 920ab671d76b598e92ad57888287d7a38cd7b2e9374e5bc10b5b47085495f4fc
+JetCount fb5bbf5cd5e1fc6e1e1254c6719f07d6257f3bf90f7f8de8e52ac35b8b5fcfb5
+JetAudit b6699c055f21e47d44c523a67a292d64430fa04410caf64baa2b5e79fa8f63e9
+'JetLayer.Row.raiseTo' depends on axioms: [propext]
+'JetLayer.Row.upper' depends on axioms: [propext]
+'JetLayer.Row.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLayer.Row.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetTower.Tower.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetTower.Tower.sectionSpec' depends on axioms: [propext, Classical.choice]
+'JetTower.Tower.over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetTower.Tower.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetTower.Tower.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetTower.Tower.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSymbol.Data.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSymbol.Data.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSymbol.Data.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCount.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCount.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 15 declarations
+Clean build PASS (local files)
+Inspector f59f8e45b42d6e9152eecd32f166a2ca5def6f05de429e150369e37f4bc36cbe
+JetTower.Tower.unique -> JetTower.Tower.rigid -> JetTower.Tower.agrees -> JetLayer.Row.transfer -> JetLayer.Row.upper -> JetLayer.Row.raiseTo
+JetTower.Tower.unique -> JetTower.Tower.rigid -> JetTower.Tower.agrees -> JetLayer.Row.transfer -> JetLayer.Row.upper
+JetTower.Tower.unique -> JetTower.Tower.rigid -> JetTower.Tower.agrees -> JetLayer.Row.transfer -> JetLayer.Row.reaches
+JetTower.Tower.unique -> JetTower.Tower.rigid -> JetTower.Tower.agrees -> JetLayer.Row.transfer
+JetTower.Tower.unique -> JetTower.Tower.rigid -> JetTower.Tower.agrees
+JetTower.Tower.unique -> JetTower.Tower.over -> JetTower.Tower.sectionSpec
+JetTower.Tower.unique -> JetTower.Tower.over
+JetTower.Tower.unique -> JetTower.Tower.rigid
+JetTower.Tower.unique -> JetTower.Tower.coherent
+JetSymbol.Data.criterion -> JetSymbol.Data.eliminate
+JetSymbol.Data.criterion -> JetSymbol.Data.converse
+JetCount.factor -> JetCount.cap
+Proof term paths PASS: 12
+Local module replay PASS 5
+leanchecker --fresh JetAudit
+replaying JetAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3020

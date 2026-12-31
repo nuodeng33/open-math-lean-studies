@@ -1,0 +1,118 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+JetLiftStrata 47e17a57d54309617f2d5759725afac6d4876ea4eb982c03097d770b07e9507a
+JetLiftDiagram 6bda08b54f374d11e0cff54efe20dcfa8321cf9546fb6f45a755787f7ff4f49d
+JetLiftCompatible 5bb9577614184de3bd11a80e33c57a9956c31662683d498f20210c38cd62ef9b
+JetLiftSlice 2df169be3594578bf1b1c81da272f6be5f88a519771818d094ca1b231b2eb157
+JetLiftBoundary fa062b191bb3c1085525273b2deaafe9d271e7da3e29726f1440116a6eae7b38
+JetLiftCriterion 9325d90ca9336e6debca81600285615e949da3ee52a948b91bd858527519043c
+JetLiftAudit 4bdf54b812436d7d96ad802fd6cf935745fe4188d5ec037e26343c33d675f2a5
+'JetLift.step_succ' depends on axioms: [propext, Quot.sound]
+'JetLift.step_natural' depends on axioms: [propext, Quot.sound]
+'JetLift.step_scalar' depends on axioms: [propext, Quot.sound]
+'JetLift.cut_kill' depends on axioms: [propext, Quot.sound]
+'JetLift.all_killed' depends on axioms: [propext, Quot.sound]
+'JetLift.boundary_zero' depends on axioms: [propext, Quot.sound]
+'JetLift.onto' depends on axioms: [propext, Quot.sound]
+'JetLift.kernel_killed' depends on axioms: [propext, Quot.sound]
+'JetLift.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.scale_image' depends on axioms: [propext, Quot.sound]
+'JetLift.pick_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.integral_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.by_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.at_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.split_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.split_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.avoids_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.split_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.from_cuts' depends on axioms: [propext, Quot.sound]
+'JetLift.canonical_from_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.flank_zero' depends on axioms: [propext]
+'JetLift.detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.transferred' depends on axioms: [propext]
+'JetLift.transferred_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.value_ambient' depends on axioms: [propext, Quot.sound]
+'JetLift.value_prev' depends on axioms: [propext, Quot.sound]
+'JetLift.find_ambient' depends on axioms: [propext, Quot.sound]
+'JetLift.correct_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.kernel_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.all_kernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.forces_all' depends on axioms: [propext]
+'JetLift.same_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.finite_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.same_at_every_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLift.level_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 38 declarations
+Clean build PASS (local files)
+Inspector 4b2b0aa6e23d2ce34385fc7a752c125d60d931ceb460c5746de0cce4f0b11b63
+JetLift.cut_kill -> JetLift.step_natural
+JetLift.cut_kill -> JetLift.step_succ
+JetLift.all_killed -> JetLift.cut_kill
+JetLift.all_killed -> JetLift.cut_kill -> JetLift.step_natural
+JetLift.boundary_zero -> JetLift.step_scalar
+JetLift.boundary_zero -> JetLift.step_natural
+JetLift.onto -> JetLift.boundary_zero
+JetLift.kernel_killed -> JetLift.step_natural
+JetLift.independent -> JetLift.kernel_killed
+JetLift.scale_image -> JetLift.step_scalar
+JetLift.scale_image -> JetLift.step_natural
+JetLift.pick_spec -> JetLift.onto
+JetLift.integral_section -> JetLift.pick_spec
+JetLift.integral_section -> JetLift.scale_image
+JetLift.by_any -> JetLift.independent
+JetLift.by_any -> JetLift.pick_spec
+JetLift.at_multiple -> JetLift.by_any
+JetLift.split_unique -> JetLift.pick_spec
+JetLift.split_injective -> JetLift.integral_section
+JetLift.split_natural -> JetLift.by_any
+JetLift.split_natural -> JetLift.pick_spec
+JetLift.split_natural -> JetLift.step_natural
+JetLift.from_cuts -> JetLift.all_killed
+JetLift.from_cuts -> JetLift.all_killed -> JetLift.cut_kill
+JetLift.canonical_from_cuts -> JetLift.from_cuts
+JetLift.canonical_from_cuts -> JetLift.integral_section
+JetLift.canonical_from_cuts -> JetLift.at_multiple
+JetLift.canonical_from_cuts -> JetLift.split_unique
+JetLift.canonical_from_cuts -> JetLift.integral_section -> JetLift.pick_spec -> JetLift.onto -> JetLift.boundary_zero
+JetLift.canonical_from_cuts -> JetLift.at_multiple -> JetLift.by_any -> JetLift.independent -> JetLift.kernel_killed
+JetLift.canonical_from_cuts -> JetLift.integral_section -> JetLift.scale_image -> JetLift.step_natural
+JetLift.canonical_from_cuts -> JetLift.integral_section -> JetLift.scale_image -> JetLift.step_scalar
+JetLift.canonical_from_cuts -> JetLift.from_cuts -> JetLift.all_killed -> JetLift.cut_kill
+JetLift.detected -> JetLift.flank_zero
+JetLift.transferred -> JetLift.flank_zero
+JetLift.transferred_unique -> JetLift.transferred
+JetLift.transferred_unique -> JetLift.detected
+JetLift.transferred_unique -> JetLift.transferred -> JetLift.flank_zero
+JetLift.correct_boundary -> JetLift.value_prev
+JetLift.kernel_transfer -> JetLift.correct_boundary
+JetLift.matching -> JetLift.value_ambient
+JetLift.matching -> JetLift.find_ambient
+JetLift.matching -> JetLift.kernel_transfer
+JetLift.simultaneous -> JetLift.matching
+JetLift.all_kernels -> JetLift.simultaneous
+JetLift.forces_all -> JetLift.flank_zero
+JetLift.same_witness -> JetLift.forces_all
+JetLift.same_witness -> JetLift.simultaneous
+JetLift.finite_kernel -> JetLift.forces_all
+JetLift.finite_kernel -> JetLift.all_kernels
+JetLift.same_at_every_multiple -> JetLift.same_witness
+JetLift.same_at_every_multiple -> JetLift.same_witness -> JetLift.simultaneous -> JetLift.matching
+JetLift.level_four -> JetLift.same_witness
+JetLift.level_four -> JetLift.finite_kernel
+JetLift.level_four -> JetLift.same_at_every_multiple
+JetLift.level_four -> JetLift.same_witness -> JetLift.forces_all
+JetLift.level_four -> JetLift.same_witness -> JetLift.forces_all -> JetLift.flank_zero
+JetLift.level_four -> JetLift.same_witness -> JetLift.simultaneous -> JetLift.matching -> JetLift.kernel_transfer -> JetLift.correct_boundary
+JetLift.level_four -> JetLift.same_witness -> JetLift.simultaneous -> JetLift.matching -> JetLift.find_ambient
+JetLift.level_four -> JetLift.same_witness -> JetLift.simultaneous -> JetLift.matching
+JetLift.level_four -> JetLift.same_witness -> JetLift.simultaneous
+JetLift.level_four -> JetLift.finite_kernel -> JetLift.all_kernels
+Proof term paths PASS: 62
+Local module replay PASS 7
+leanchecker --fresh JetLiftAudit
+replaying JetLiftAudit with --fresh
+Kernel replay PASS
