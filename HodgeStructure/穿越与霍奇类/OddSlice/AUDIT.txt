@@ -1,0 +1,69 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+WindowCore 4c9edc7eed224bb76499045ad0ae94847d2fc2adf7151884427c5b4908af9206
+OddSliceNewton 1cd899114db6eae8c6398e89d7989d40c274d71fd0d0003044efb4b057f74332
+OddSliceTrace 56ecc9ea9754be2f545abf1a59f3190ed600b3ce101be96b5cd4425e7f4e7600
+OddSliceCoefficient 081a26b10fa9e7fb5fbf234ac200af801882122395c0f510455d35fb97e8485f
+OddSliceMoment f6e7b6b6da5ef8b733edf755e31b23e3e143025568ba2f4a1ecf8cf33d809106
+OddSliceAssembly 7be89b5522dd4a1575e1e16265229e11c6b63dfad241cc2f500dbb4b056de05a
+OddSliceAudit de1c9fa1ccfb82f67105a61d1afee91f72f1ebf6a88db370f095571e9ccb0a5f
+'OrderWindow.shifted_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderWindow.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderWindow.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderWindow.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.top_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.odd_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.root_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.scale_dickson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.two_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.conic_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.single_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.conic_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.conic_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.conic_from_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.balanced_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.paired_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.single_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.all_charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 28 declarations
+Clean build PASS (local files)
+Inspector c6c90a5d05ede70d3401e063f79119b8c88a0e73dc2665d80778cfea42158445
+OddSlice.assembled -> OddSlice.all_charges
+OddSlice.assembled -> OddSlice.all_charges -> OddSlice.single_charge
+OddSlice.assembled -> OddSlice.one_block
+OddSlice.assembled -> OddSlice.one_block -> OddSlice.sum_identity
+OddSlice.assembled -> OddSlice.one_block -> OddSlice.sum_identity -> OddSlice.top_elementary
+OddSlice.assembled -> OddSlice.one_block -> OddSlice.sum_identity -> OddSlice.odd_step
+OddSlice.two_edges -> OddSlice.eliminate
+OddSlice.two_edges -> OddSlice.eliminate -> OddSlice.one_block
+OddSlice.two_edges -> OddSlice.eliminate -> OddSlice.root_formula
+OddSlice.two_edges -> OddSlice.eliminate -> OddSlice.one_block -> OddSlice.sum_identity -> OddSlice.odd_step
+OddSlice.two_edges -> OddSlice.eliminate -> OddSlice.one_block -> OddSlice.sum_identity
+OddSlice.conic_from_pencil -> OddSlice.conic_equation
+OddSlice.conic_from_pencil -> OddSlice.conic_equation -> OddSlice.scale_dickson
+OddSlice.conic_inverse -> OddSlice.conic_chart
+OddSlice.nonzero -> OddSlice.fourier
+OddSlice.nonzero -> OddSlice.fourier -> OddSlice.single_factor
+OddSlice.nonzero -> OddSlice.fourier -> OddSlice.cancel
+OddSlice.paired_bound -> OddSlice.window_bound
+OddSlice.paired_bound -> OddSlice.window_bound -> OddSlice.leading
+OddSlice.paired_bound -> OddSlice.window_bound -> OddSlice.moments
+OddSlice.paired_bound -> OddSlice.window_bound -> OrderWindow.visible
+OddSlice.paired_bound -> OddSlice.window_bound -> OrderWindow.visible -> OrderWindow.shifted_injective
+OddSlice.paired_bound -> OddSlice.balanced_odd
+Proof term paths PASS: 23
+Local module replay PASS 7
+leanchecker --fresh OddSliceAudit
+replaying OddSliceAudit with --fresh
+Kernel replay PASS

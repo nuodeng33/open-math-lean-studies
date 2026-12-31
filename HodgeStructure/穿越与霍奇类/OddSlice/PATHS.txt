@@ -1,0 +1,52 @@
+import OddSliceAssembly
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["OddSlice.","OrderWindow."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``OddSlice.assembled ``OddSlice.all_charges
+  proofChain env ``OddSlice.assembled ``OddSlice.single_charge
+  proofChain env ``OddSlice.assembled ``OddSlice.one_block
+  proofChain env ``OddSlice.assembled ``OddSlice.sum_identity
+  proofChain env ``OddSlice.assembled ``OddSlice.top_elementary
+  proofChain env ``OddSlice.assembled ``OddSlice.odd_step
+  proofChain env ``OddSlice.two_edges ``OddSlice.eliminate
+  proofChain env ``OddSlice.two_edges ``OddSlice.one_block
+  proofChain env ``OddSlice.two_edges ``OddSlice.root_formula
+  proofChain env ``OddSlice.two_edges ``OddSlice.odd_step
+  proofChain env ``OddSlice.two_edges ``OddSlice.sum_identity
+  proofChain env ``OddSlice.conic_from_pencil ``OddSlice.conic_equation
+  proofChain env ``OddSlice.conic_from_pencil ``OddSlice.scale_dickson
+  proofChain env ``OddSlice.conic_inverse ``OddSlice.conic_chart
+  proofChain env ``OddSlice.nonzero ``OddSlice.fourier
+  proofChain env ``OddSlice.nonzero ``OddSlice.single_factor
+  proofChain env ``OddSlice.nonzero ``OddSlice.cancel
+  proofChain env ``OddSlice.paired_bound ``OddSlice.window_bound
+  proofChain env ``OddSlice.paired_bound ``OddSlice.leading
+  proofChain env ``OddSlice.paired_bound ``OddSlice.moments
+  proofChain env ``OddSlice.paired_bound ``OrderWindow.visible
+  proofChain env ``OddSlice.paired_bound ``OrderWindow.shifted_injective
+  proofChain env ``OddSlice.paired_bound ``OddSlice.balanced_odd

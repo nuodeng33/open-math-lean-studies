@@ -1,0 +1,30 @@
+import OddSliceAssembly
+
+#print axioms OrderWindow.shifted_injective
+#print axioms OrderWindow.visible
+#print axioms OrderWindow.recover
+#print axioms OrderWindow.backward
+#print axioms OddSlice.top_elementary
+#print axioms OddSlice.odd_step
+#print axioms OddSlice.sum_identity
+#print axioms OddSlice.one_block
+#print axioms OddSlice.root_formula
+#print axioms OddSlice.scale_dickson
+#print axioms OddSlice.eliminate
+#print axioms OddSlice.two_edges
+#print axioms OddSlice.conic_equation
+#print axioms OddSlice.cancel
+#print axioms OddSlice.single_factor
+#print axioms OddSlice.fourier
+#print axioms OddSlice.nonzero
+#print axioms OddSlice.conic_chart
+#print axioms OddSlice.conic_inverse
+#print axioms OddSlice.conic_from_pencil
+#print axioms OddSlice.leading
+#print axioms OddSlice.moments
+#print axioms OddSlice.window_bound
+#print axioms OddSlice.balanced_odd
+#print axioms OddSlice.paired_bound
+#print axioms OddSlice.single_charge
+#print axioms OddSlice.all_charges
+#print axioms OddSlice.assembled
