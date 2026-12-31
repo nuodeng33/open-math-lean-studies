@@ -1,0 +1,48 @@
+import PCOmission
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ParityCup."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ParityCup.twenty ``ParityCup.Pick
+  proofChain env ``ParityCup.twenty ``ParityCup.Cell
+  proofChain env ``ParityCup.twenty ``ParityCup.Apart
+  proofChain env ``ParityCup.twenty ``ParityCup.apart_iff
+  proofChain env ``ParityCup.twenty ``ParityCup.read
+  proofChain env ``ParityCup.twenty ``ParityCup.DistinctTest
+  proofChain env ``ParityCup.twenty ``ParityCup.LowerOdd
+  proofChain env ``ParityCup.twenty ``ParityCup.one_even
+  proofChain env ``ParityCup.twenty ``ParityCup.off_zero
+  proofChain env ``ParityCup.twenty ``ParityCup.matrix_mod_two
+  proofChain env ``ParityCup.twenty ``ParityCup.determinant
+  proofChain env ``ParityCup.twenty ``ParityCup.rat_unit
+  proofChain env ``ParityCup.twenty ``ParityCup.independent
+  proofChain env ``ParityCup.twenty ``ParityCup.card_cell
+  proofChain env ``ParityCup.twenty ``ParityCup.rank_lower
+  proofChain env ``ParityCup.twenty ``ParityCup.all_degrees
+  proofChain env ``ParityCup.twenty ``ParityCup.actual_numbers
+  proofChain env ``ParityCup.frobenius_image ``ParityCup.trace_kernel
+  proofChain env ``ParityCup.omitted ``ParityCup.PairTests
+  proofChain env ``ParityCup.omitted ``ParityCup.pair_even

@@ -1,0 +1,47 @@
+import EllipticAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSElliptic." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSElliptic."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSElliptic.floor ``KSElliptic.System.polar
+  proofChain env ``KSElliptic.floor ``KSElliptic.Tree.one
+  proofChain env ``KSElliptic.floor ``KSElliptic.Tree.neighbor
+  proofChain env ``KSElliptic.floor ``KSElliptic.System.atOff
+  proofChain env ``KSElliptic.floor ``KSElliptic.System.diagonal
+  proofChain env ``KSElliptic.floor ``KSElliptic.System.cap
+  proofChain env ``KSElliptic.floor ``KSElliptic.scalar_line
+  proofChain env ``KSElliptic.floor ``KSElliptic.Tree.joint
+  proofChain env ``KSElliptic.floor ``KSElliptic.Tree.rowCost
+  proofChain env ``KSElliptic.floor ``KSElliptic.offBound
+  proofChain env ``KSElliptic.floor ``KSElliptic.projectionBound
+  proofChain env ``KSElliptic.floor ``KSElliptic.rankCover
+  proofChain env ``KSElliptic.floor ``KSElliptic.account
+  proofChain env ``KSElliptic.floor ``KSElliptic.combined
+  proofChain env ``KSElliptic.forced ``KSElliptic.account
+  proofChain env ``KSElliptic.forced ``KSElliptic.combined
+  proofChain env ``KSElliptic.forced ``KSElliptic.exactEach
+  proofChain env ``KSElliptic.Tetrahedron.transferred ``KSElliptic.Tetrahedron.volume

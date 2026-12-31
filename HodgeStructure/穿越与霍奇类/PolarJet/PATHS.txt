@@ -1,0 +1,92 @@
+import PolarJetWeights
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PolarJet."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PolarJet.faces_map ``PolarJet.faces_prepend
+  proofChain env ``PolarJet.faces_sub ``PolarJet.faces_prepend
+  proofChain env ``PolarJet.faces_square ``PolarJet.faces_prepend
+  proofChain env ``PolarJet.faces_square ``PolarJet.faces_sub
+  proofChain env ``PolarJet.corr_face ``PolarJet.faces_prepend
+  proofChain env ``PolarJet.corr_face ``PolarJet.faces_map
+  proofChain env ``PolarJet.proj_face ``PolarJet.faces_prepend
+  proofChain env ``PolarJet.proj_face ``PolarJet.faces_map
+  proofChain env ``PolarJet.coboundary ``PolarJet.corr_face
+  proofChain env ``PolarJet.coboundary ``PolarJet.corr_after_proj
+  proofChain env ``PolarJet.closed_chain ``PolarJet.proj_face
+  proofChain env ``PolarJet.closed_chain ``PolarJet.coboundary
+  proofChain env ``PolarJet.closed_chain ``PolarJet.proj_twice
+  proofChain env ``PolarJet.double_closed ``PolarJet.closed_chain
+  proofChain env ``PolarJet.double_closed ``PolarJet.faces_square
+  proofChain env ``PolarJet.corr_zero ``PolarJet.corr_length
+  proofChain env ``PolarJet.proj_zero ``PolarJet.corr_zero
+  proofChain env ``PolarJet.proj_window ``PolarJet.proj_zero
+  proofChain env ``PolarJet.keep_proj ``PolarJet.keep_corr
+  proofChain env ``PolarJet.one_change ``PolarJet.any_lift
+  proofChain env ``PolarJet.one_change ``PolarJet.return_nil
+  proofChain env ``PolarJet.one_change ``PolarJet.commute_pow
+  proofChain env ``PolarJet.chain_change ``PolarJet.one_change
+  proofChain env ``PolarJet.cost_cap ``PolarJet.chain_change
+  proofChain env ``PolarJet.cost_cap ``PolarJet.increase
+  proofChain env ``PolarJet.all_powers ``PolarJet.two_powers
+  proofChain env ``PolarJet.singletons ``PolarJet.all_powers
+  proofChain env ``PolarJet.lowering ``PolarJet.next_layer
+  proofChain env ``PolarJet.lowering ``PolarJet.generated
+  proofChain env ``PolarJet.fraction_vanish ``PolarJet.singletons
+  proofChain env ``PolarJet.wedge_num ``PolarJet.lowering
+  proofChain env ``PolarJet.wedge_num ``PolarJet.generated
+  proofChain env ``PolarJet.fraction_zero ``PolarJet.wedge_num
+  proofChain env ``PolarJet.fraction_zero ``PolarJet.fraction_vanish
+  proofChain env ``PolarJet.fraction_zero ``PolarJet.two_powers
+  proofChain env ``PolarJet.tower_onto ``PolarJet.link_onto
+  proofChain env ``PolarJet.thick_onto ``PolarJet.tower_onto
+  proofChain env ``PolarJet.no_edge ``PolarJet.thick_onto
+  proofChain env ``PolarJet.thick_injection ``PolarJet.no_edge
+  proofChain env ``PolarJet.source_iff ``PolarJet.thick_injection
+  proofChain env ``PolarJet.source_iff ``PolarJet.factor_dual
+  proofChain env ``PolarJet.source_iff ``PolarJet.link_onto
+  proofChain env ``PolarJet.tail_denominator ``PolarJet.one_change
+  proofChain env ``PolarJet.tail_denominator ``PolarJet.split_corr
+  proofChain env ``PolarJet.tail_denominator ``PolarJet.increase
+  proofChain env ``PolarJet.tail_bound ``PolarJet.tail_denominator
+  proofChain env ``PolarJet.tail_bound ``PolarJet.proj_zero
+  proofChain env ``PolarJet.tail_numerator ``PolarJet.tail_bound
+  proofChain env ``PolarJet.tail_numerator ``PolarJet.keep_proj
+  proofChain env ``PolarJet.total_fraction ``PolarJet.tail_numerator
+  proofChain env ``PolarJet.total_fraction ``PolarJet.fraction_zero
+  proofChain env ``PolarJet.total_fraction ``PolarJet.one_change
+  proofChain env ``PolarJet.total_fraction ``PolarJet.any_lift
+  proofChain env ``PolarJet.total_fraction ``PolarJet.two_powers
+  proofChain env ``PolarJet.total_fraction ``PolarJet.lowering
+  proofChain env ``PolarJet.total_fraction ``PolarJet.keep_corr
+  proofChain env ``PolarJet.total_fraction ``PolarJet.proj_zero
+  proofChain env ``PolarJet.truncation_terms ``PolarJet.closed_chain
+  proofChain env ``PolarJet.truncation_terms ``PolarJet.coboundary
+  proofChain env ``PolarJet.truncation_terms ``PolarJet.proj_window
+  proofChain env ``PolarJet.truncation_terms ``PolarJet.corr_length
+  proofChain env ``PolarJet.truncation_terms ``PolarJet.proj_twice
+  proofChain env ``PolarJet.uniform_weights ``PolarJet.two_weights

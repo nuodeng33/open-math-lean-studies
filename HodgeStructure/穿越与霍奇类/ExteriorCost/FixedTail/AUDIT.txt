@@ -1,0 +1,58 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FlagFall 588b8ea675bee913f067771fdb60c1e445ab7380430333fccda0d375453cba9c
+FlagCover 5f42deee45061f55408534e1855c5d22af6bf212aadec44b9db4e52aa0718858
+FlagTerminal 67ca9fc6dd354922343bea2cbf8042f1e26c98141ecaa2ad5dee491660c0c718
+FlagSquare 3e21063b82ef15508191b85cd2919e9d7e94c3d6eb46307339508aeb69c9652d
+TailBinomial 073ac010ee808b6fa20441e862a408ecc8aa7f1067d1ff20a4cb0c8e4076175b
+TailRelative dba1a4d08ed22c816eef90733e2c199c661c33a715e642cdd306ceb09c3dafc0
+TailPower 21d8448a82cc3ea4047073bfaea3c62e95fef0cfa19d57c79bd962fb2fe7409a
+TailAudit fd4ccd5607b0de7389149269c27ddabb354b6b1d2a82a560942c364d1eb5bfff
+'FixedTail.level' does not depend on any axioms
+'FixedTail.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTail.cap' does not depend on any axioms
+'FixedTail.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTail.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTail.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTail.constant_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTail.Rows' does not depend on any axioms
+'FixedTail.cumulative' depends on axioms: [propext]
+'FixedTail.sum_mono' does not depend on any axioms
+'FixedTail.row_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTail.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTail.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTail.obstruction_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTail.floor_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTail.noether' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTail.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTail.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTail.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 19 declarations
+Clean build PASS (base and local files)
+Inspector 37dc4b90ee44119a142f920f31d84260e084ad00cb3d1fdca76e8386f55d5fc7
+FixedTail.four -> FixedTail.power
+FixedTail.four -> FixedTail.power -> FixedTail.noether
+FixedTail.four -> FixedTail.power -> FixedTail.floor_term
+FixedTail.four -> FixedTail.power -> FixedTail.ceiling
+FixedTail.four -> FixedTail.power -> FixedTail.obstruction_count
+FixedTail.four -> FixedTail.power -> FixedTail.obstruction_count -> FixedTail.limit
+FixedTail.four -> FixedTail.power -> FixedTail.obstruction_count -> FixedTail.interval
+FixedTail.four -> FixedTail.power -> FixedTail.obstruction_count -> FixedTail.interval -> FixedTail.boundary
+FixedTail.four -> FixedTail.power -> FixedTail.obstruction_count -> FixedTail.interval -> FixedTail.boundary -> FixedTail.step
+FixedTail.four -> FixedTail.power -> FixedTail.obstruction_count -> FixedTail.interval -> FixedTail.boundary -> FixedTail.step -> FixedTail.vanish
+FixedTail.four -> FixedTail.power -> FixedTail.obstruction_count -> FixedTail.interval -> FixedTail.row_cap
+FixedTail.four -> FixedTail.power -> FixedTail.obstruction_count -> FixedTail.limit -> FixedTail.constant_cap
+FixedTail.four -> FixedTail.power -> FixedTail.obstruction_count -> FixedTail.interval -> FixedTail.row_cap -> FixedTail.start
+FixedTail.four -> FixedTail.power -> FixedTail.obstruction_count -> FixedTail.interval -> FixedTail.row_cap -> FixedTail.cumulative
+FixedTail.four -> FixedTail.power -> FixedTail.obstruction_count -> FixedTail.interval -> FixedTail.sum_mono
+FixedTail.four -> FixedTail.power -> FixedTail.obstruction_count -> FixedTail.interval -> FixedTail.row_cap -> FixedTail.start -> FixedFlag.three_count
+FixedTail.four -> FixedTail.power -> FixedTail.obstruction_count -> FixedTail.interval -> FixedTail.row_cap -> FixedTail.start -> FixedFlag.three_drop
+FixedTail.four -> FixedTail.power -> FixedTail.obstruction_count -> FixedTail.interval -> FixedTail.row_cap -> FixedTail.start -> FixedFlag.three_count -> FixedFlag.surface_drop
+FixedTail.four -> FixedTail.power -> FixedTail.obstruction_count -> FixedTail.interval -> FixedTail.row_cap -> FixedTail.start -> FixedFlag.three_count -> FixedFlag.surface_count -> FixedFlag.curve
+FixedTail.four -> FixedTail.power -> FixedTail.obstruction_count -> FixedTail.interval -> FixedTail.row_cap -> FixedTail.start -> FixedFlag.three_count -> FixedFlag.credit
+Proof term paths PASS: 20
+Additional module replay PASS 4
+leanchecker --fresh TailAudit
+replaying TailAudit with --fresh
+Kernel replay PASS

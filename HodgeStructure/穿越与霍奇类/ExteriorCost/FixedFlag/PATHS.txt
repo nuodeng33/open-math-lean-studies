@@ -1,0 +1,51 @@
+import FlagSquare
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FixedFlag."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FixedFlag.necessary ``FixedFlag.square
+  proofChain env ``FixedFlag.necessary ``FixedFlag.twice
+  proofChain env ``FixedFlag.necessary ``FixedFlag.obstruction
+  proofChain env ``FixedFlag.necessary ``FixedFlag.thickness
+  proofChain env ``FixedFlag.necessary ``FixedFlag.higher_zero
+  proofChain env ``FixedFlag.necessary ``FixedFlag.no_rise
+  proofChain env ``FixedFlag.necessary ``FixedFlag.three_done
+  proofChain env ``FixedFlag.necessary ``FixedFlag.three_drop
+  proofChain env ``FixedFlag.necessary ``FixedFlag.three_count
+  proofChain env ``FixedFlag.necessary ``FixedFlag.surface_done
+  proofChain env ``FixedFlag.necessary ``FixedFlag.surface_drop
+  proofChain env ``FixedFlag.necessary ``FixedFlag.surface_count
+  proofChain env ``FixedFlag.necessary ``FixedFlag.surface_top
+  proofChain env ``FixedFlag.necessary ``FixedFlag.sections
+  proofChain env ``FixedFlag.necessary ``FixedFlag.curve
+  proofChain env ``FixedFlag.necessary ``FixedFlag.fall
+  proofChain env ``FixedFlag.necessary ``FixedFlag.constant_from
+  proofChain env ``FixedFlag.necessary ``FixedFlag.growth
+  proofChain env ``FixedFlag.necessary ``FixedFlag.expiry
+  proofChain env ``FixedFlag.necessary ``FixedFlag.descent
+  proofChain env ``FixedFlag.necessary ``FixedFlag.credit
+  proofChain env ``FixedFlag.budget ``FixedFlag.thickness
+  proofChain env ``FixedFlag.budget ``FixedFlag.square

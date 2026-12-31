@@ -1,0 +1,57 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+EllipticForest 4b7e56aa87295e2d240472c7e1b630ecebe3f6d9b10084d3c95502e4231a1bdf
+EllipticLine bfa458b8950dae18eb64be539e603b0e2024deb83822703b89fc0f5198aa5476
+EllipticSpan 20f89098865b3fae80d82dbc33c07cf337506b5dcccc562fbb68982559c5e2ac
+EllipticBatch f66da0479d83b9ba9abaff5834d283b7224fd28fd7bd4232612ea770a0764acf
+EllipticBudget 4df16e8e971752a20cf46daf3dadfeb1584edfc66fa4de436e160d4dd34c1bbd
+EllipticTetrahedron e3fc1c639dbab20abffacf111b14d50f1cee3acb59b2d449fedb23640695253a
+EllipticAudit e96c76b643d74eab684d8079d03f7ab00fb250f084a0900a83094a8e3e26c35d
+'KSElliptic.System.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.Tree.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.Tree.neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.System.atOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.System.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.System.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.scalar_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.Tree.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.Tree.rowCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.offBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.projectionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.rankCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.exactEach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.modelCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.Tetrahedron.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSElliptic.Tetrahedron.transferred' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 21 declarations
+Clean build PASS (local files)
+Inspector 1800e9b2f9555b36f3762f13eb9ab53af0e79abf25b90e71f9278c9c3f249d10
+KSElliptic.floor -> KSElliptic.combined -> KSElliptic.rankCover -> KSElliptic.offBound -> KSElliptic.Tree.rowCost -> KSElliptic.Tree.joint -> KSElliptic.System.polar
+KSElliptic.floor -> KSElliptic.combined -> KSElliptic.rankCover -> KSElliptic.offBound -> KSElliptic.Tree.rowCost -> KSElliptic.Tree.neighbor -> KSElliptic.Tree.one
+KSElliptic.floor -> KSElliptic.combined -> KSElliptic.rankCover -> KSElliptic.offBound -> KSElliptic.Tree.rowCost -> KSElliptic.Tree.neighbor
+KSElliptic.floor -> KSElliptic.combined -> KSElliptic.rankCover -> KSElliptic.offBound -> KSElliptic.Tree.rowCost -> KSElliptic.System.atOff
+KSElliptic.floor -> KSElliptic.combined -> KSElliptic.rankCover -> KSElliptic.System.cap -> KSElliptic.System.diagonal
+KSElliptic.floor -> KSElliptic.combined -> KSElliptic.rankCover -> KSElliptic.System.cap
+KSElliptic.floor -> KSElliptic.combined -> KSElliptic.rankCover -> KSElliptic.offBound -> KSElliptic.Tree.rowCost -> KSElliptic.scalar_line
+KSElliptic.floor -> KSElliptic.combined -> KSElliptic.rankCover -> KSElliptic.offBound -> KSElliptic.Tree.rowCost -> KSElliptic.Tree.joint
+KSElliptic.floor -> KSElliptic.combined -> KSElliptic.rankCover -> KSElliptic.offBound -> KSElliptic.Tree.rowCost
+KSElliptic.floor -> KSElliptic.combined -> KSElliptic.rankCover -> KSElliptic.offBound
+KSElliptic.floor -> KSElliptic.combined -> KSElliptic.rankCover -> KSElliptic.projectionBound
+KSElliptic.floor -> KSElliptic.combined -> KSElliptic.rankCover
+KSElliptic.floor -> KSElliptic.account
+KSElliptic.floor -> KSElliptic.combined
+KSElliptic.forced -> KSElliptic.account
+KSElliptic.forced -> KSElliptic.combined
+KSElliptic.forced -> KSElliptic.exactEach
+KSElliptic.Tetrahedron.transferred -> KSElliptic.Tetrahedron.volume
+Proof term paths PASS: 18
+Local module replay PASS 7
+leanchecker --fresh EllipticAudit
+replaying EllipticAudit with --fresh
+Kernel replay PASS

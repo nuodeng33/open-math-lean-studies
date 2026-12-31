@@ -1,0 +1,87 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+MatchBase 23988cf84b7aed8f47c876416c3d9e0d9f771195960b413e774b25dc393cfb17
+MatchPrime 44e3bd2c517df36d3e4c5c124898e13d98f61a7abc7afa4d13d0dc463a90fc9a
+MatchSlot cf7cff277002ce8e55f62ccfb7f071854008ab16d15930e7e64f7ca76d453519
+MatchDictionary cbc69b3a2e712b18f294fc8b85fa713e41e31296a1a36c53a1f7f40a1db79a2e
+MatchMarked 8e3f321c2e54927e94f8bc8ee1e8317d765f208b3ab370e540af4aedc21178d3
+MatchIntegral 704c4d5eaa0d461983670484612ff87224870a47fd041ae44c63f24aec45cda1
+MatchGram 44cef74ceb9b500b85ca1cc23ef39c76e0a03ae9e8f3e2d44a2a862a48083fe3
+MatchSaturation 26f15dde0038f1f77a5bbe079c9081f2e5b29add4fc336921dfb84f03a7292a4
+MatchRational a573d75134208f27cf73bd509cf36e5e39f6da1e9b73316973e0cca83966d1b3
+MatchAudit 991a540cc1482ae9aed626afa0d23fea1f6f7851570af7455b9f70c981365fbc
+'PairLattice.Match' does not depend on any axioms
+'PairLattice.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.mem_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.Test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.partner' does not depend on any axioms
+'PairLattice.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.Starts' depends on axioms: [propext]
+'PairLattice.point' depends on axioms: [propext]
+'PairLattice.corners' depends on axioms: [propext]
+'PairLattice.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.index' depends on axioms: [propext]
+'PairLattice.pair_eq' depends on axioms: [propext]
+'PairLattice.Dictionary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.Marked' does not depend on any axioms
+'PairLattice.mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.dictionary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.Root' does not depend on any axioms
+'PairLattice.Plane' does not depend on any axioms
+'PairLattice.Side' does not depend on any axioms
+'PairLattice.K3' does not depend on any axioms
+'PairLattice.eEight' does not depend on any axioms
+'PairLattice.plane' does not depend on any axioms
+'PairLattice.side' does not depend on any axioms
+'PairLattice.gram' does not depend on any axioms
+'PairLattice.polar' does not depend on any axioms
+'PairLattice.root' depends on axioms: [propext]
+'PairLattice.symp' depends on axioms: [propext]
+'PairLattice.embed' depends on axioms: [propext]
+'PairLattice.other' depends on axioms: [propext]
+'PairLattice.zero_polar' depends on axioms: [propext]
+'PairLattice.standard' depends on axioms: [propext]
+'PairLattice.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.exact_k3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLattice.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 46 declarations
+Clean build PASS (base and local files)
+Inspector 41a6cc21ce360e452b391be233c83a9123189c38b5db54ebdd04757f31e57d06
+PairLattice.rational -> PairLattice.denominator
+PairLattice.rational -> PairLattice.exact_k3
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.saturated
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.saturated -> PairLattice.divisibility
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.saturated -> PairLattice.divisibility -> PairLattice.dictionary
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.saturated -> PairLattice.divisibility -> PairLattice.dictionary -> PairLattice.dictionary._proof_4 -> PairLattice.mod_two
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.saturated -> PairLattice.divisibility -> PairLattice.prime
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.saturated -> PairLattice.divisibility -> PairLattice.prime -> PairLattice.independent
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.saturated -> PairLattice.divisibility -> PairLattice.prime -> PairLattice.independent -> PairLattice.self
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.saturated -> PairLattice.divisibility -> PairLattice.prime -> PairLattice.independent -> PairLattice.detect
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.saturated -> PairLattice.divisibility -> PairLattice.prime -> PairLattice.independent -> PairLattice.detect -> PairLattice.mem_move
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.saturated -> PairLattice.divisibility -> PairLattice.prime -> PairLattice.independent -> PairLattice.detect -> PairLattice.trace
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.saturated -> PairLattice.divisibility -> PairLattice.prime -> PairLattice.independent -> PairLattice.self -> PairLattice.partner
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.saturated -> PairLattice.divisibility -> PairLattice.test
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.saturated -> PairLattice.divisibility -> PairLattice.test -> PairLattice.pair_eq
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.saturated -> PairLattice.divisibility -> PairLattice.test -> PairLattice.label
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.saturated -> PairLattice.divisibility -> PairLattice.test -> PairLattice.label -> PairLattice.corners
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.saturated -> PairLattice.divisibility -> PairLattice.reduce
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.standard
+PairLattice.rational -> PairLattice.exact_k3 -> PairLattice.standard -> PairLattice.zero_polar
+Proof term paths PASS: 20
+Additional module replay PASS 10
+leanchecker --fresh MatchAudit
+replaying MatchAudit with --fresh
+Kernel replay PASS

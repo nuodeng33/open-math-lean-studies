@@ -1,0 +1,72 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FlagFall 588b8ea675bee913f067771fdb60c1e445ab7380430333fccda0d375453cba9c
+FlagCover 5f42deee45061f55408534e1855c5d22af6bf212aadec44b9db4e52aa0718858
+FlagTerminal 67ca9fc6dd354922343bea2cbf8042f1e26c98141ecaa2ad5dee491660c0c718
+FlagSquare 3e21063b82ef15508191b85cd2919e9d7e94c3d6eb46307339508aeb69c9652d
+FlagAudit 2dbc959e15cb943a701768d4999927059c71364a9a45c43d4bc4c60aaa3389bc
+'FixedFlag.triangle' does not depend on any axioms
+'FixedFlag.twice' depends on axioms: [propext]
+'FixedFlag.sum' does not depend on any axioms
+'FixedFlag.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.expiry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.growth' depends on axioms: [propext]
+'FixedFlag.EventuallyZero' does not depend on any axioms
+'FixedFlag.constant_from' does not depend on any axioms
+'FixedFlag.no_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.Stable' does not depend on any axioms
+'FixedFlag.fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.Flag' does not depend on any axioms
+'FixedFlag.surface' does not depend on any axioms
+'FixedFlag.three' does not depend on any axioms
+'FixedFlag.threshold' does not depend on any axioms
+'FixedFlag.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.surface_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.surface_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.surface_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.surface_done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.three_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.three_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.three_done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.Higher' does not depend on any axioms
+'FixedFlag.higher_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.thickness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.cost' depends on axioms: [propext]
+'FixedFlag.square' depends on axioms: [propext]
+'FixedFlag.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFlag.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 33 declarations
+Clean build PASS (base and local files)
+Inspector 373c6c70070c506bbcb6588ff0acea2b5434c5ddf76c553318a836b8a959e446
+FixedFlag.necessary -> FixedFlag.square
+FixedFlag.necessary -> FixedFlag.square -> FixedFlag.twice
+FixedFlag.necessary -> FixedFlag.obstruction
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero -> FixedFlag.no_rise
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero -> FixedFlag.three_done
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero -> FixedFlag.three_done -> FixedFlag.three_drop
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero -> FixedFlag.three_done -> FixedFlag.three_count
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero -> FixedFlag.three_done -> FixedFlag.three_drop -> FixedFlag.surface_done
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero -> FixedFlag.three_done -> FixedFlag.three_count -> FixedFlag.surface_drop
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero -> FixedFlag.three_done -> FixedFlag.three_count -> FixedFlag.surface_count
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero -> FixedFlag.three_done -> FixedFlag.three_drop -> FixedFlag.surface_top
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero -> FixedFlag.three_done -> FixedFlag.three_drop -> FixedFlag.surface_top -> FixedFlag.sections
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero -> FixedFlag.three_done -> FixedFlag.three_count -> FixedFlag.surface_count -> FixedFlag.curve
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero -> FixedFlag.three_done -> FixedFlag.three_drop -> FixedFlag.fall
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero -> FixedFlag.three_done -> FixedFlag.three_drop -> FixedFlag.fall -> FixedFlag.constant_from
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero -> FixedFlag.three_done -> FixedFlag.three_count -> FixedFlag.growth
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero -> FixedFlag.three_done -> FixedFlag.expiry
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero -> FixedFlag.three_done -> FixedFlag.expiry -> FixedFlag.descent
+FixedFlag.necessary -> FixedFlag.obstruction -> FixedFlag.thickness -> FixedFlag.higher_zero -> FixedFlag.three_done -> FixedFlag.three_count -> FixedFlag.credit
+FixedFlag.budget -> FixedFlag.thickness
+FixedFlag.budget -> FixedFlag.square
+Proof term paths PASS: 23
+Additional module replay PASS 5
+leanchecker --fresh FlagAudit
+replaying FlagAudit with --fresh
+Kernel replay PASS

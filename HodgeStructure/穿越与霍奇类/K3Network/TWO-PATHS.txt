@@ -1,0 +1,66 @@
+import EllipticTwoAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSElliptic." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSElliptic."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b00
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b01
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b02
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b03
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b04
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b05
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b10
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b11
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b12
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b13
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b14
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b15
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b20
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b21
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b22
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b23
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b24
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b25
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b30
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b31
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b32
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b33
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b34
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b35
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b40
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b41
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b42
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b43
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b44
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b45
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b50
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b51
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b52
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b53
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b54
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.b55
+  proofChain env ``KSElliptic.TwoKernels.exact ``KSElliptic.TwoKernels.full

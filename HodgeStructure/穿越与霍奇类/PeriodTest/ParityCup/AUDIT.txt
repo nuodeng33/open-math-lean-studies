@@ -1,0 +1,59 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PCIncidence ddebdba3317305bad1f79b373ec162883f5c492d8c954af34ef5f5b1e6371faa
+PCRank 791a4969f08b8871cb5f6c3f9563d48db1cd741581b2f0cba8f8f49d5f6eea30
+PCTop bc9a0415bf348ce62077345171e15952911624dc7fb6d7e7de488c5d8bcadd3e
+PCOmission 50d935ebde59ddaacf77428af97d2cdeed11e3e793ccec3c99560fef65b2e636
+PCAudit 39c09e46ab741d131c92965dc88f2c692e36397594a7322c67c8582f2bc2d0fe
+'ParityCup.Pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.Cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.Apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.apart_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.DistinctTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.LowerOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.one_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.off_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.matrix_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.rat_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.card_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.rank_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.all_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.actual_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.trace_kernel' depends on axioms: [propext, Quot.sound]
+'ParityCup.frobenius_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.PairTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.pair_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCup.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 23 declarations
+Clean build PASS (local files)
+Inspector 82ec93f8e13c5df07a0a62fa7899a96d752ad6a8e2ff555b7612607871d2dbd9
+ParityCup.twenty -> ParityCup.Cell -> ParityCup.Pick
+ParityCup.twenty -> ParityCup.Cell
+ParityCup.twenty -> ParityCup.LowerOdd -> ParityCup.Apart
+ParityCup.twenty -> ParityCup.rank_lower -> ParityCup.independent -> ParityCup.rat_unit -> ParityCup.determinant -> ParityCup.matrix_mod_two -> ParityCup.apart_iff
+ParityCup.twenty -> ParityCup.read
+ParityCup.twenty -> ParityCup.DistinctTest
+ParityCup.twenty -> ParityCup.LowerOdd
+ParityCup.twenty -> ParityCup.rank_lower -> ParityCup.independent -> ParityCup.rat_unit -> ParityCup.determinant -> ParityCup.matrix_mod_two -> ParityCup.off_zero -> ParityCup.one_even
+ParityCup.twenty -> ParityCup.rank_lower -> ParityCup.independent -> ParityCup.rat_unit -> ParityCup.determinant -> ParityCup.matrix_mod_two -> ParityCup.off_zero
+ParityCup.twenty -> ParityCup.rank_lower -> ParityCup.independent -> ParityCup.rat_unit -> ParityCup.determinant -> ParityCup.matrix_mod_two
+ParityCup.twenty -> ParityCup.rank_lower -> ParityCup.independent -> ParityCup.rat_unit -> ParityCup.determinant
+ParityCup.twenty -> ParityCup.rank_lower -> ParityCup.independent -> ParityCup.rat_unit
+ParityCup.twenty -> ParityCup.rank_lower -> ParityCup.independent
+ParityCup.twenty -> ParityCup.rank_lower -> ParityCup.card_cell
+ParityCup.twenty -> ParityCup.rank_lower
+ParityCup.twenty -> ParityCup.actual_numbers -> ParityCup.all_degrees
+ParityCup.twenty -> ParityCup.actual_numbers
+ParityCup.frobenius_image -> ParityCup.trace_kernel
+ParityCup.omitted -> ParityCup.PairTests
+ParityCup.omitted -> ParityCup.pair_even
+Proof term paths PASS: 20
+Local module replay PASS 5
+leanchecker --fresh PCAudit
+replaying PCAudit with --fresh
+Kernel replay PASS

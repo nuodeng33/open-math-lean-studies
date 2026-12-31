@@ -1,0 +1,35 @@
+import FlagSquare
+
+#print axioms FixedFlag.triangle
+#print axioms FixedFlag.twice
+#print axioms FixedFlag.sum
+#print axioms FixedFlag.descent
+#print axioms FixedFlag.expiry
+#print axioms FixedFlag.credit
+#print axioms FixedFlag.growth
+#print axioms FixedFlag.EventuallyZero
+#print axioms FixedFlag.constant_from
+#print axioms FixedFlag.no_rise
+#print axioms FixedFlag.Stable
+#print axioms FixedFlag.fall
+#print axioms FixedFlag.Flag
+#print axioms FixedFlag.surface
+#print axioms FixedFlag.three
+#print axioms FixedFlag.threshold
+#print axioms FixedFlag.curve
+#print axioms FixedFlag.sections
+#print axioms FixedFlag.surface_top
+#print axioms FixedFlag.surface_count
+#print axioms FixedFlag.surface_drop
+#print axioms FixedFlag.surface_done
+#print axioms FixedFlag.three_count
+#print axioms FixedFlag.three_drop
+#print axioms FixedFlag.three_done
+#print axioms FixedFlag.Higher
+#print axioms FixedFlag.higher_zero
+#print axioms FixedFlag.thickness
+#print axioms FixedFlag.obstruction
+#print axioms FixedFlag.cost
+#print axioms FixedFlag.square
+#print axioms FixedFlag.budget
+#print axioms FixedFlag.necessary

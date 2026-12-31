@@ -1,0 +1,48 @@
+import MatchRational
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PairLattice."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PairLattice.rational ``PairLattice.denominator
+  proofChain env ``PairLattice.rational ``PairLattice.exact_k3
+  proofChain env ``PairLattice.rational ``PairLattice.saturated
+  proofChain env ``PairLattice.rational ``PairLattice.divisibility
+  proofChain env ``PairLattice.rational ``PairLattice.dictionary
+  proofChain env ``PairLattice.rational ``PairLattice.mod_two
+  proofChain env ``PairLattice.rational ``PairLattice.prime
+  proofChain env ``PairLattice.rational ``PairLattice.independent
+  proofChain env ``PairLattice.rational ``PairLattice.self
+  proofChain env ``PairLattice.rational ``PairLattice.detect
+  proofChain env ``PairLattice.rational ``PairLattice.mem_move
+  proofChain env ``PairLattice.rational ``PairLattice.trace
+  proofChain env ``PairLattice.rational ``PairLattice.partner
+  proofChain env ``PairLattice.rational ``PairLattice.test
+  proofChain env ``PairLattice.rational ``PairLattice.pair_eq
+  proofChain env ``PairLattice.rational ``PairLattice.label
+  proofChain env ``PairLattice.rational ``PairLattice.corners
+  proofChain env ``PairLattice.rational ``PairLattice.reduce
+  proofChain env ``PairLattice.rational ``PairLattice.standard
+  proofChain env ``PairLattice.rational ``PairLattice.zero_polar

@@ -1,0 +1,138 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PolarJetFaces 1065bf96ce39405747c8a8c0a1eff1cf5e6c1faac533bbb8a263ef1a9a70104f
+PolarJetContraction b974c519287233cb3c1e2f28d44f5ac6a5fbf99b2c625218a6d048b05dc03603
+PolarJetLength e5e620b114813b4fea1cea08c1bf24930727e986a7e4979a74c39c14e34f8f26
+PolarJetClear b609f11c3a3e52cd503c0fccb6ed9d6c23e39ea4b3f1a64b04c455694c6307d6
+PolarJetSwitch 81c6eae806eef04b2c5caab712137326f587703be78b63bcff5abc9e6fa0b79b
+PolarJetIdeal 2e44182a8de73d20ef5bd895c60b026f833c28db7ba9ed2c413fb2809a0c2da5
+PolarJetDifferential 26bdf11d57e85b2fece4c06f8e06e293d88f20371f35df5b56e4bef9f2066138
+PolarJetPole 68baafe98022d15fe1441f34483594a34b8dad67834e7d3163f7784fed3594d6
+PolarJetThick d9d17e6d681ca64856c00ab5806bab81a4424fd734b33edf6bb13cc508d063ed
+PolarJetPrimitive 55bf38fe905e5558928b6725193e7a92141db32ee4274390f3262e30874a6e6f
+PolarJetTotal edca7eceb982a65c2fcdfe37fdb130e3843e745db835051ec3f1577cdbf7a0a6
+PolarJetSpecialize 4177ed9a6053493566713bebb11491d7c966a74f32b44ad18e53a9d1b75df400
+PolarJetWeights e8ed2ae162b10c84d457f8e5b6994162b679b2ac6fc7aaef0d91ab8b9c66ba58
+PolarJetAudit 582027fa62a63069954ece43eb482a354d5010b45fbe91cb46ff77f24a02992d
+'PolarJet.faces_prepend' depends on axioms: [propext]
+'PolarJet.faces_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.faces_sub' depends on axioms: [propext]
+'PolarJet.faces_square' depends on axioms: [propext, Quot.sound]
+'PolarJet.corr_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.proj_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.corr_after_proj' depends on axioms: [propext]
+'PolarJet.proj_twice' depends on axioms: [propext]
+'PolarJet.coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.closed_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.double_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.corr_length' depends on axioms: [propext]
+'PolarJet.corr_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.proj_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.proj_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.keep_corr' depends on axioms: [propext]
+'PolarJet.keep_proj' depends on axioms: [propext]
+'PolarJet.any_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.increase' depends on axioms: [propext]
+'PolarJet.commute_pow' depends on axioms: [propext]
+'PolarJet.return_nil' depends on axioms: [propext]
+'PolarJet.one_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.chain_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.cost_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.two_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.all_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.next_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.lowering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.fraction_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.wedge_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.fraction_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.link_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.tower_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.thick_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.no_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.factor_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.thick_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.source_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.split_corr' depends on axioms: [propext]
+'PolarJet.tail_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.tail_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.total_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.truncation_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.two_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.uniform_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.kan_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarJet.axis_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 50 declarations
+Clean build PASS (local files)
+Inspector fc3af3bc5e27d81e6b9bb335e7fbe2165fd3f336e4fb774a6b1dc6a9fd8c6c2d
+PolarJet.faces_map -> PolarJet.faces_prepend
+PolarJet.faces_sub -> PolarJet.faces_prepend
+PolarJet.faces_square -> PolarJet.faces_prepend
+PolarJet.faces_square -> PolarJet.faces_sub
+PolarJet.corr_face -> PolarJet.faces_prepend
+PolarJet.corr_face -> PolarJet.faces_map
+PolarJet.proj_face -> PolarJet.faces_prepend
+PolarJet.proj_face -> PolarJet.faces_map
+PolarJet.coboundary -> PolarJet.corr_face
+PolarJet.coboundary -> PolarJet.corr_after_proj
+PolarJet.closed_chain -> PolarJet.proj_face
+PolarJet.closed_chain -> PolarJet.coboundary
+PolarJet.closed_chain -> PolarJet.proj_twice
+PolarJet.double_closed -> PolarJet.closed_chain
+PolarJet.double_closed -> PolarJet.faces_square
+PolarJet.corr_zero -> PolarJet.corr_length
+PolarJet.proj_zero -> PolarJet.corr_zero
+PolarJet.proj_window -> PolarJet.proj_zero
+PolarJet.keep_proj -> PolarJet.keep_corr
+PolarJet.one_change -> PolarJet.any_lift
+PolarJet.one_change -> PolarJet.return_nil
+PolarJet.one_change -> PolarJet.commute_pow
+PolarJet.chain_change -> PolarJet.one_change
+PolarJet.cost_cap -> PolarJet.chain_change
+PolarJet.cost_cap -> PolarJet.increase
+PolarJet.all_powers -> PolarJet.two_powers
+PolarJet.singletons -> PolarJet.all_powers
+PolarJet.lowering -> PolarJet.next_layer
+PolarJet.lowering -> PolarJet.generated
+PolarJet.fraction_vanish -> PolarJet.singletons
+PolarJet.wedge_num -> PolarJet.lowering
+PolarJet.wedge_num -> PolarJet.generated
+PolarJet.fraction_zero -> PolarJet.wedge_num
+PolarJet.fraction_zero -> PolarJet.fraction_vanish
+PolarJet.fraction_zero -> PolarJet.fraction_vanish -> PolarJet.singletons -> PolarJet.all_powers -> PolarJet.two_powers
+PolarJet.tower_onto -> PolarJet.link_onto
+PolarJet.thick_onto -> PolarJet.tower_onto
+PolarJet.no_edge -> PolarJet.thick_onto
+PolarJet.thick_injection -> PolarJet.no_edge
+PolarJet.source_iff -> PolarJet.thick_injection
+PolarJet.source_iff -> PolarJet.factor_dual
+PolarJet.source_iff -> PolarJet.thick_injection -> PolarJet.no_edge -> PolarJet.thick_onto -> PolarJet.tower_onto -> PolarJet.link_onto
+PolarJet.tail_denominator -> PolarJet.one_change
+PolarJet.tail_denominator -> PolarJet.split_corr
+PolarJet.tail_denominator -> PolarJet.increase
+PolarJet.tail_bound -> PolarJet.tail_denominator
+PolarJet.tail_bound -> PolarJet.proj_zero
+PolarJet.tail_numerator -> PolarJet.tail_bound
+PolarJet.tail_numerator -> PolarJet.keep_proj
+PolarJet.total_fraction -> PolarJet.tail_numerator
+PolarJet.total_fraction -> PolarJet.fraction_zero
+PolarJet.total_fraction -> PolarJet.tail_numerator -> PolarJet.tail_bound -> PolarJet.tail_denominator -> PolarJet.one_change
+PolarJet.total_fraction -> PolarJet.tail_numerator -> PolarJet.tail_bound -> PolarJet.tail_denominator -> PolarJet.one_change -> PolarJet.any_lift
+PolarJet.total_fraction -> PolarJet.fraction_zero -> PolarJet.fraction_vanish -> PolarJet.singletons -> PolarJet.all_powers -> PolarJet.two_powers
+PolarJet.total_fraction -> PolarJet.fraction_zero -> PolarJet.wedge_num -> PolarJet.lowering
+PolarJet.total_fraction -> PolarJet.tail_numerator -> PolarJet.keep_proj -> PolarJet.keep_corr
+PolarJet.total_fraction -> PolarJet.tail_numerator -> PolarJet.tail_bound -> PolarJet.proj_zero
+PolarJet.truncation_terms -> PolarJet.closed_chain
+PolarJet.truncation_terms -> PolarJet.coboundary
+PolarJet.truncation_terms -> PolarJet.proj_window
+PolarJet.truncation_terms -> PolarJet.proj_window -> PolarJet.proj_zero -> PolarJet.corr_zero -> PolarJet.corr_length
+PolarJet.truncation_terms -> PolarJet.closed_chain -> PolarJet.proj_twice
+PolarJet.uniform_weights -> PolarJet.two_weights
+Proof term paths PASS: 63
+Local module replay PASS 14
+leanchecker --fresh PolarJetAudit
+replaying PolarJetAudit with --fresh
+Kernel replay PASS
