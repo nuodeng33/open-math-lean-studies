@@ -1,0 +1,83 @@
+import MomentPathWindow
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["MomentPath."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``MomentPath.limit ``MomentPath.factor
+  proofChain env ``MomentPath.full_lower ``MomentPath.unit_rank
+  proofChain env ``MomentPath.full_lower ``MomentPath.principal
+  proofChain env ``MomentPath.recover ``MomentPath.factor
+  proofChain env ``MomentPath.pos_power ``MomentPath.pos_step
+  proofChain env ``MomentPath.pos_power ``MomentPath.right_unit
+  proofChain env ``MomentPath.pos_power ``MomentPath.selfAdjoint
+  proofChain env ``MomentPath.dual_readings ``MomentPath.commute_power
+  proofChain env ``MomentPath.dual_readings ``MomentPath.selfAdjoint
+  proofChain env ``MomentPath.gram ``MomentPath.dual_readings
+  proofChain env ``MomentPath.gram ``MomentPath.factor
+  proofChain env ``MomentPath.at_dimension ``MomentPath.gram
+  proofChain env ``MomentPath.at_dimension ``MomentPath.pos_power
+  proofChain env ``MomentPath.exact_rank ``MomentPath.all_small
+  proofChain env ``MomentPath.exact_rank ``MomentPath.full_lower
+  proofChain env ``MomentPath.exact_rank ``MomentPath.limit
+  proofChain env ``MomentPath.exact_rank ``MomentPath.factor
+  proofChain env ``MomentPath.read_all ``MomentPath.recover
+  proofChain env ``MomentPath.read_all ``MomentPath.at_dimension
+  proofChain env ``MomentPath.columns_value ``MomentPath.at_point
+  proofChain env ``MomentPath.witness_ne ``MomentPath.read_witness
+  proofChain env ``MomentPath.witness_ne ``MomentPath.columns_value
+  proofChain env ``MomentPath.witness_ne ``MomentPath.initial
+  proofChain env ``MomentPath.generic ``MomentPath.witness_ne
+  proofChain env ``MomentPath.weighted_pos ``MomentPath.weighted_blocks
+  proofChain env ``MomentPath.weighted_pos ``MomentPath.blocks_nonneg
+  proofChain env ``MomentPath.weighted_pos ``MomentPath.full_blocks
+  proofChain env ``MomentPath.simultaneous ``MomentPath.metric_pos
+  proofChain env ``MomentPath.simultaneous ``MomentPath.weighted_pos
+  proofChain env ``MomentPath.simultaneous ``MomentPath.full_blocks
+  proofChain env ``MomentPath.simultaneous ``MomentPath.generic
+  proofChain env ``MomentPath.simultaneous ``MomentPath.witness_ne
+  proofChain env ``MomentPath.simultaneous ``MomentPath.initial
+  proofChain env ``MomentPath.simultaneous ``MomentPath.exact_rank
+  proofChain env ``MomentPath.simultaneous ``MomentPath.all_small
+  proofChain env ``MomentPath.simultaneous ``MomentPath.pos_power
+  proofChain env ``MomentPath.simultaneous ``MomentPath.read_all
+  proofChain env ``MomentPath.simultaneous ``MomentPath.recover
+  proofChain env ``MomentPath.degree_bound ``MomentPath.column_bound
+  proofChain env ``MomentPath.degree_bound ``MomentPath.power_bound
+  proofChain env ``MomentPath.degree_bound ``MomentPath.entry_bound
+  proofChain env ``MomentPath.hit ``MomentPath.degree_bound
+  proofChain env ``MomentPath.hit ``MomentPath.witness_ne
+  proofChain env ``MomentPath.finite_window ``MomentPath.increasing
+  proofChain env ``MomentPath.finite_window ``MomentPath.hit
+  proofChain env ``MomentPath.finite_window ``MomentPath.degree_bound
+  proofChain env ``MomentPath.finite_window ``MomentPath.power_bound
+  proofChain env ``MomentPath.finite_window ``MomentPath.initial
+  proofChain env ``MomentPath.finite_window ``MomentPath.witness_ne
+  proofChain env ``MomentPath.finite_window ``MomentPath.weighted_pos
+  proofChain env ``MomentPath.finite_window ``MomentPath.exact_rank
+  proofChain env ``MomentPath.finite_window ``MomentPath.limit
+  proofChain env ``MomentPath.finite_window ``MomentPath.pos_power
+  proofChain env ``MomentPath.finite_window ``MomentPath.all_small

@@ -1,0 +1,77 @@
+import SweepAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Sweep."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Sweep.antiPathVanishes ``Sweep.extend
+  proofChain env ``Sweep.antiPathVanishes ``Sweep.inner
+  proofChain env ``Sweep.antiPathVanishes ``Sweep.compose
+  proofChain env ``Sweep.antiPathVanishes ``Sweep.descend
+  proofChain env ``Sweep.antiPathVanishes ``Sweep.kernel
+  proofChain env ``Sweep.antiPathVanishes ``Sweep.zeroOfParts
+  proofChain env ``Sweep.antiPathVanishes ``Sweep.notSurjective
+  proofChain env ``Sweep.antiPathVanishes ``Sweep.linearFactor
+  proofChain env ``Sweep.antiPathVanishes ``Sweep.quotientEq
+  proofChain env ``Sweep.antiPathVanishes ``Sweep.vanishing
+  proofChain env ``Sweep.antiVanishes ``Sweep.extend
+  proofChain env ``Sweep.antiVanishes ``Sweep.inner
+  proofChain env ``Sweep.antiVanishes ``Sweep.compose
+  proofChain env ``Sweep.antiVanishes ``Sweep.descend
+  proofChain env ``Sweep.antiVanishes ``Sweep.kernel
+  proofChain env ``Sweep.antiVanishes ``Sweep.zeroOfParts
+  proofChain env ``Sweep.antiVanishes ``Sweep.notSurjective
+  proofChain env ``Sweep.antiVanishes ``Sweep.linearFactor
+  proofChain env ``Sweep.antiVanishes ``Sweep.quotientEq
+  proofChain env ``Sweep.antiVanishes ``Sweep.vanishing
+  proofChain env ``Sweep.bijection ``Sweep.extend
+  proofChain env ``Sweep.bijection ``Sweep.inner
+  proofChain env ``Sweep.bijection ``Sweep.compose
+  proofChain env ``Sweep.bijection ``Sweep.descend
+  proofChain env ``Sweep.bijection ``Sweep.kernel
+  proofChain env ``Sweep.bijection ``Sweep.zeroOfParts
+  proofChain env ``Sweep.bijection ``Sweep.notSurjective
+  proofChain env ``Sweep.bijection ``Sweep.linearFactor
+  proofChain env ``Sweep.bijection ``Sweep.quotientEq
+  proofChain env ``Sweep.bijection ``Sweep.vanishing
+  proofChain env ``Sweep.sweep ``Sweep.extend
+  proofChain env ``Sweep.sweep ``Sweep.inner
+  proofChain env ``Sweep.sweep ``Sweep.compose
+  proofChain env ``Sweep.sweep ``Sweep.descend
+  proofChain env ``Sweep.sweep ``Sweep.kernel
+  proofChain env ``Sweep.sweep ``Sweep.zeroOfParts
+  proofChain env ``Sweep.sweep ``Sweep.notSurjective
+  proofChain env ``Sweep.sweep ``Sweep.linearFactor
+  proofChain env ``Sweep.sweep ``Sweep.quotientEq
+  proofChain env ``Sweep.sweep ``Sweep.vanishing
+  proofChain env ``Sweep.bijection ``Sweep.injective
+  proofChain env ``Sweep.bijection ``Sweep.surjective
+  proofChain env ``Sweep.bijection ``Sweep.coboundary
+  proofChain env ``Sweep.bijection ``Sweep.sameClass
+  proofChain env ``Sweep.antiPathVanishes ``Sweep.deckPath
+  proofChain env ``Sweep.antiPathVanishes ``Sweep.half
+  proofChain env ``Sweep.antiVanishes ``Sweep.deck
+  proofChain env ``Sweep.antiVanishes ``Sweep.half

@@ -1,0 +1,110 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+MomentPathBase 7edd665839a629751a1b92888fc5590f88fe2bc5e5bda329a0b6e6bcad202d11
+MomentPathGram f71cbc96506ed299e813b59638df225b81ac253b6092690937ac104a629378dd
+MomentPathExact dec7b869c44f6ba652afe8c5f30813e286b626be88bf221d863380102e7c7c1f
+MomentPathWitness 4da7f413f7df6dc9efb5a51ae5ce3dc8bada5a70fdd8fee7ee74ed53b3de7918
+MomentPathBlocks 38254e68302f8ed46e8c9cebd9af0e402bddbc5a193701ac7276effb0a35117f
+MomentPathMain 95132de5074c4b9914b336aa05c1b424fba63fb7dfb8010243b4c72dd5025a02
+MomentPathDegree e8fd93d743176a17e545a0120b2cf5f0bc23384175874866a86a6e2d00a5f881
+MomentPathWindow cfb3b3c89daa36ab46679fcdfbfbe4d6e27056755163471e4c4bcacebc1266d5
+MomentPathAudit 5c27f50f363193208232b725c121555567b389e77080489178f71329af08f924
+'MomentPath.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.principal' depends on axioms: [Quot.sound]
+'MomentPath.unit_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.full_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.commute_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.right_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.pos_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.pos_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.dual_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.at_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.all_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.exact_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.read_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.at_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.columns_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.read_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.witness_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.full_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.blocks_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.weighted_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.metric_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.weighted_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.entry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentPath.finite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 36 declarations
+Clean build PASS (local files)
+Inspector 99b941ee1110f2cc75ce5635f9ae11af36198841e1fd0f52339692781b5b7815
+MomentPath.limit -> MomentPath.factor
+MomentPath.full_lower -> MomentPath.unit_rank
+MomentPath.full_lower -> MomentPath.principal
+MomentPath.recover -> MomentPath.factor
+MomentPath.pos_power -> MomentPath.pos_step
+MomentPath.pos_power -> MomentPath.pos_step -> MomentPath.right_unit
+MomentPath.pos_power -> MomentPath.pos_step -> MomentPath.selfAdjoint
+MomentPath.dual_readings -> MomentPath.commute_power
+MomentPath.dual_readings -> MomentPath.commute_power -> MomentPath.selfAdjoint
+MomentPath.gram -> MomentPath.dual_readings
+MomentPath.gram -> MomentPath.factor
+MomentPath.at_dimension -> MomentPath.gram
+MomentPath.at_dimension -> MomentPath.pos_power
+MomentPath.exact_rank -> MomentPath.all_small
+MomentPath.exact_rank -> MomentPath.full_lower
+MomentPath.exact_rank -> MomentPath.limit
+MomentPath.exact_rank -> MomentPath.limit -> MomentPath.factor
+MomentPath.read_all -> MomentPath.recover
+MomentPath.read_all -> MomentPath.at_dimension
+MomentPath.columns_value -> MomentPath.at_point
+MomentPath.witness_ne -> MomentPath.read_witness
+MomentPath.witness_ne -> MomentPath.read_witness -> MomentPath.columns_value
+MomentPath.witness_ne -> MomentPath.initial
+MomentPath.generic -> MomentPath.witness_ne
+MomentPath.weighted_pos -> MomentPath.weighted_blocks
+MomentPath.weighted_pos -> MomentPath.blocks_nonneg
+MomentPath.weighted_pos -> MomentPath.blocks_nonneg -> MomentPath.full_blocks
+MomentPath.simultaneous -> MomentPath.metric_pos
+MomentPath.simultaneous -> MomentPath.weighted_pos
+MomentPath.simultaneous -> MomentPath.weighted_pos -> MomentPath.blocks_nonneg -> MomentPath.full_blocks
+MomentPath.simultaneous -> MomentPath.generic
+MomentPath.simultaneous -> MomentPath.generic -> MomentPath.witness_ne
+MomentPath.simultaneous -> MomentPath.generic -> MomentPath.witness_ne -> MomentPath.initial
+MomentPath.simultaneous -> MomentPath.exact_rank
+MomentPath.simultaneous -> MomentPath.all_small
+MomentPath.simultaneous -> MomentPath.pos_power
+MomentPath.simultaneous -> MomentPath.read_all
+MomentPath.simultaneous -> MomentPath.read_all -> MomentPath.recover
+MomentPath.degree_bound -> MomentPath.column_bound
+MomentPath.degree_bound -> MomentPath.column_bound -> MomentPath.power_bound
+MomentPath.degree_bound -> MomentPath.column_bound -> MomentPath.power_bound -> MomentPath.entry_bound
+MomentPath.hit -> MomentPath.degree_bound
+MomentPath.hit -> MomentPath.witness_ne
+MomentPath.finite_window -> MomentPath.increasing
+MomentPath.finite_window -> MomentPath.hit
+MomentPath.finite_window -> MomentPath.hit -> MomentPath.degree_bound
+MomentPath.finite_window -> MomentPath.hit -> MomentPath.degree_bound -> MomentPath.column_bound -> MomentPath.power_bound
+MomentPath.finite_window -> MomentPath.hit -> MomentPath.witness_ne -> MomentPath.initial
+MomentPath.finite_window -> MomentPath.hit -> MomentPath.witness_ne
+MomentPath.finite_window -> MomentPath.weighted_pos
+MomentPath.finite_window -> MomentPath.exact_rank
+MomentPath.finite_window -> MomentPath.exact_rank -> MomentPath.limit
+MomentPath.finite_window -> MomentPath.pos_power
+MomentPath.finite_window -> MomentPath.all_small
+Proof term paths PASS: 54
+Local module replay PASS 9
+leanchecker --fresh MomentPathAudit
+replaying MomentPathAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,100 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SweepExtend 64ab1dcf23ce015d1f8735e813057954427a3c4b0375d195715ec55f1d17a9bc
+SweepDescend 80f9041313939c7ccd3cd9c1767e958d39d539a184a370d63a362d3083761055
+SweepWidth b2b3b56982b887f8dfd67cf20b0d3ae067eb508a505009b2f9d983c861b5c113
+SweepLayers 62ee88942e3e2b21f02ae32cfb15eaf9f8d54e3575c591e507f6c7eed3718a4c
+SweepClasses 1a980fbff0e8f9de54e3fa580b98ece35bc97cc63caba19f99aee5a280dfa528
+SweepSign dc9ff988b57d940cf757649465dc0a83dbaec17cc1f7ac6bfa9d3c64e1811321
+SweepAudit 275ee9e3402313fa39e6493be4459bd517e12ec07c9204b71c7af56d21b11809
+'Sweep.unique' depends on axioms: [propext]
+'Sweep.compose' does not depend on any axioms
+'Sweep.inner' depends on axioms: [propext, Quot.sound]
+'Sweep.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.one' depends on axioms: [propext]
+'Sweep.kernel' depends on axioms: [propext]
+'Sweep.constant' depends on axioms: [propext]
+'Sweep.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.transport_of_extension' does not depend on any axioms
+'Sweep.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.projectAt' depends on axioms: [propext, Quot.sound]
+'Sweep.notSurjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.zeroOfParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.surjectiveOrZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.noMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.linearFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.quotientEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.noKernelMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.pullCoc' does not depend on any axioms
+'Sweep.coboundary' depends on axioms: [propext]
+'Sweep.sameClass' depends on axioms: [propext, Quot.sound]
+'Sweep.injective' depends on axioms: [propext, Quot.sound]
+'Sweep.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.half' depends on axioms: [propext]
+'Sweep.deckPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.doublePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.antiVanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.antiPathVanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 33 declarations
+Clean build PASS (local files)
+Inspector 6d71f23af5c51c2fd03f55bb38ff881f62bdf6e33d6d0580c1ea77cf4a08f7b5
+Sweep.antiPathVanishes -> Sweep.doublePath -> Sweep.deckPath -> Sweep.factors -> Sweep.extend
+Sweep.antiPathVanishes -> Sweep.doublePath -> Sweep.deckPath -> Sweep.factors -> Sweep.extend -> Sweep.inner
+Sweep.antiPathVanishes -> Sweep.doublePath -> Sweep.deckPath -> Sweep.factors -> Sweep.extend -> Sweep.compose
+Sweep.antiPathVanishes -> Sweep.doublePath -> Sweep.deckPath -> Sweep.factors -> Sweep.descend
+Sweep.antiPathVanishes -> Sweep.doublePath -> Sweep.deckPath -> Sweep.factors -> Sweep.descend -> Sweep.constant -> Sweep.kernel
+Sweep.antiPathVanishes -> Sweep.noKernelMap -> Sweep.vanishing -> Sweep.noMap -> Sweep.zeroOfParts
+Sweep.antiPathVanishes -> Sweep.noKernelMap -> Sweep.vanishing -> Sweep.noMap -> Sweep.notSurjective
+Sweep.antiPathVanishes -> Sweep.noKernelMap -> Sweep.vanishing -> Sweep.linearFactor
+Sweep.antiPathVanishes -> Sweep.noKernelMap -> Sweep.vanishing -> Sweep.quotientEq
+Sweep.antiPathVanishes -> Sweep.noKernelMap -> Sweep.vanishing
+Sweep.antiVanishes -> Sweep.double -> Sweep.deck -> Sweep.factors -> Sweep.extend
+Sweep.antiVanishes -> Sweep.double -> Sweep.deck -> Sweep.factors -> Sweep.extend -> Sweep.inner
+Sweep.antiVanishes -> Sweep.double -> Sweep.deck -> Sweep.factors -> Sweep.extend -> Sweep.compose
+Sweep.antiVanishes -> Sweep.double -> Sweep.deck -> Sweep.factors -> Sweep.descend
+Sweep.antiVanishes -> Sweep.double -> Sweep.deck -> Sweep.factors -> Sweep.descend -> Sweep.constant -> Sweep.kernel
+Sweep.antiVanishes -> Sweep.noKernelMap -> Sweep.vanishing -> Sweep.noMap -> Sweep.zeroOfParts
+Sweep.antiVanishes -> Sweep.noKernelMap -> Sweep.vanishing -> Sweep.noMap -> Sweep.notSurjective
+Sweep.antiVanishes -> Sweep.noKernelMap -> Sweep.vanishing -> Sweep.linearFactor
+Sweep.antiVanishes -> Sweep.noKernelMap -> Sweep.vanishing -> Sweep.quotientEq
+Sweep.antiVanishes -> Sweep.noKernelMap -> Sweep.vanishing
+Sweep.bijection -> Sweep.surjective -> Sweep.factors -> Sweep.extend
+Sweep.bijection -> Sweep.surjective -> Sweep.factors -> Sweep.extend -> Sweep.inner
+Sweep.bijection -> Sweep.surjective -> Sweep.factors -> Sweep.extend -> Sweep.compose
+Sweep.bijection -> Sweep.surjective -> Sweep.factors -> Sweep.descend
+Sweep.bijection -> Sweep.surjective -> Sweep.factors -> Sweep.descend -> Sweep.constant -> Sweep.kernel
+Sweep.bijection -> Sweep.noKernelMap -> Sweep.vanishing -> Sweep.noMap -> Sweep.zeroOfParts
+Sweep.bijection -> Sweep.noKernelMap -> Sweep.vanishing -> Sweep.noMap -> Sweep.notSurjective
+Sweep.bijection -> Sweep.noKernelMap -> Sweep.vanishing -> Sweep.linearFactor
+Sweep.bijection -> Sweep.noKernelMap -> Sweep.vanishing -> Sweep.quotientEq
+Sweep.bijection -> Sweep.noKernelMap -> Sweep.vanishing
+Sweep.sweep -> Sweep.factors -> Sweep.extend
+Sweep.sweep -> Sweep.factors -> Sweep.extend -> Sweep.inner
+Sweep.sweep -> Sweep.factors -> Sweep.extend -> Sweep.compose
+Sweep.sweep -> Sweep.factors -> Sweep.descend
+Sweep.sweep -> Sweep.factors -> Sweep.descend -> Sweep.constant -> Sweep.kernel
+Sweep.sweep -> Sweep.noKernelMap -> Sweep.vanishing -> Sweep.noMap -> Sweep.zeroOfParts
+Sweep.sweep -> Sweep.noKernelMap -> Sweep.vanishing -> Sweep.noMap -> Sweep.notSurjective
+Sweep.sweep -> Sweep.noKernelMap -> Sweep.vanishing -> Sweep.linearFactor
+Sweep.sweep -> Sweep.noKernelMap -> Sweep.vanishing -> Sweep.quotientEq
+Sweep.sweep -> Sweep.noKernelMap -> Sweep.vanishing
+Sweep.bijection -> Sweep.injective
+Sweep.bijection -> Sweep.surjective
+Sweep.bijection -> Sweep.injective -> Sweep.sameClass -> Sweep.coboundary
+Sweep.bijection -> Sweep.injective -> Sweep.sameClass
+Sweep.antiPathVanishes -> Sweep.doublePath -> Sweep.deckPath
+Sweep.antiPathVanishes -> Sweep.half
+Sweep.antiVanishes -> Sweep.double -> Sweep.deck
+Sweep.antiVanishes -> Sweep.half
+Proof term paths PASS: 48
+Local module replay PASS 7
+leanchecker --fresh SweepAudit
+replaying SweepAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3115

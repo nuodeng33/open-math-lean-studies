@@ -1,0 +1,35 @@
+import SweepSign
+
+#print axioms Sweep.unique
+#print axioms Sweep.compose
+#print axioms Sweep.inner
+#print axioms Sweep.extend
+#print axioms Sweep.one
+#print axioms Sweep.kernel
+#print axioms Sweep.constant
+#print axioms Sweep.descend
+#print axioms Sweep.transport_of_extension
+#print axioms Sweep.factors
+#print axioms Sweep.projectAt
+#print axioms Sweep.notSurjective
+#print axioms Sweep.zeroOfParts
+#print axioms Sweep.surjectiveOrZero
+#print axioms Sweep.noMap
+#print axioms Sweep.linearFactor
+#print axioms Sweep.quotientEq
+#print axioms Sweep.vanishing
+#print axioms Sweep.noKernelMap
+#print axioms Sweep.sweep
+#print axioms Sweep.pullCoc
+#print axioms Sweep.coboundary
+#print axioms Sweep.sameClass
+#print axioms Sweep.injective
+#print axioms Sweep.surjective
+#print axioms Sweep.bijection
+#print axioms Sweep.deck
+#print axioms Sweep.double
+#print axioms Sweep.half
+#print axioms Sweep.deckPath
+#print axioms Sweep.doublePath
+#print axioms Sweep.antiVanishes
+#print axioms Sweep.antiPathVanishes
