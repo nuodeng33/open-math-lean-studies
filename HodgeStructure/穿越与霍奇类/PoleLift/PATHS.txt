@@ -1,0 +1,67 @@
+import PoleLiftThird
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PoleLift."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PoleLift.tail_iff ``PoleLift.drop
+  proofChain env ``PoleLift.tail_iff ``PoleLift.lower_step
+  proofChain env ``PoleLift.single_eq ``PoleLift.single_zero
+  proofChain env ``PoleLift.single_eq ``PoleLift.probe_zero
+  proofChain env ``PoleLift.single_eq ``PoleLift.tail_iff
+  proofChain env ``PoleLift.exact_iff ``PoleLift.exact_recovery
+  proofChain env ``PoleLift.exact_iff ``PoleLift.extract_ray
+  proofChain env ``PoleLift.exact_iff ``PoleLift.single_eq
+  proofChain env ``PoleLift.exact_iff ``PoleLift.drop
+  proofChain env ``PoleLift.exact_iff ``PoleLift.trivial_exact
+  proofChain env ``PoleLift.actual_zero ``PoleLift.extract_ray
+  proofChain env ``PoleLift.actual_zero ``PoleLift.lower_step
+  proofChain env ``PoleLift.contact_at_sample ``PoleLift.contact
+  proofChain env ``PoleLift.contact_at_sample ``PoleLift.wronskian
+  proofChain env ``PoleLift.fifth_split ``PoleLift.split_form
+  proofChain env ``PoleLift.equal_degree ``PoleLift.first_nonzero
+  proofChain env ``PoleLift.equal_degree ``PoleLift.first_read
+  proofChain env ``PoleLift.equal_degree ``PoleLift.first_zero
+  proofChain env ``PoleLift.equal_degree ``PoleLift.all_quadratics
+  proofChain env ``PoleLift.two_layers ``PoleLift.order_min
+  proofChain env ``PoleLift.threshold ``PoleLift.order_min
+  proofChain env ``PoleLift.truncate_index ``PoleLift.weight_forces_zero
+  proofChain env ``PoleLift.truncate_index ``PoleLift.order_min
+  proofChain env ``PoleLift.homogeneous_part ``PoleLift.highest_ray
+  proofChain env ``PoleLift.homogeneous_part ``PoleLift.tail_iff
+  proofChain env ``PoleLift.homogeneous_part ``PoleLift.drop
+  proofChain env ``PoleLift.leading_transfer ``PoleLift.highest_ray
+  proofChain env ``PoleLift.leading_transfer ``PoleLift.single_eq
+  proofChain env ``PoleLift.leading_transfer ``PoleLift.probe_zero
+  proofChain env ``PoleLift.leading_transfer ``PoleLift.lower_step
+  proofChain env ``PoleLift.threshold_test ``PoleLift.third_nonzero
+  proofChain env ``PoleLift.threshold_test ``PoleLift.actual_third
+  proofChain env ``PoleLift.threshold_test ``PoleLift.first_two_hypotheses
+  proofChain env ``PoleLift.threshold_test ``PoleLift.threshold
+  proofChain env ``PoleLift.threshold_test ``PoleLift.equal_degree
+  proofChain env ``PoleLift.threshold_test ``PoleLift.first_read
+  proofChain env ``PoleLift.threshold_test ``PoleLift.first_zero
+  proofChain env ``PoleLift.threshold_test ``PoleLift.all_quadratics

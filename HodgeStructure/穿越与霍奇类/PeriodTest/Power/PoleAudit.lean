@@ -1,0 +1,37 @@
+import PoleReturn
+
+#print axioms PolePowers.generated
+#print axioms PolePowers.member
+#print axioms PolePowers.tailPower
+#print axioms PolePowers.loss
+#print axioms PolePowers.weighted
+#print axioms PolePowers.test
+#print axioms PolePowers.powersInColon
+#print axioms PolePowers.Probe.productForm
+#print axioms PolePowers.Probe.detects
+#print axioms PolePowers.Probe.derivatives
+#print axioms PolePowers.Probe.twice
+#print axioms PolePowers.Probe.next
+#print axioms PolePowers.Probe.allPowers
+#print axioms PolePowers.indexRange
+#print axioms PolePowers.productCost
+#print axioms PolePowers.oneSlot
+#print axioms PolePowers.cutProduct
+#print axioms PolePowers.preserveOld
+#print axioms PolePowers.imposeNext
+#print axioms PolePowers.Entry.beginFrame
+#print axioms PolePowers.Entry.slots
+#print axioms PolePowers.Entry.shrink
+#print axioms PolePowers.Entry.step
+#print axioms PolePowers.Entry.front
+#print axioms PolePowers.Entry.common
+#print axioms PolePowers.Entry.affine
+#print axioms PolePowers.Probe.allOrders
+#print axioms PolePowers.stableSubsystem
+#print axioms PolePowers.NodeAction.generators
+#print axioms PolePowers.NodeAction.images
+#print axioms PolePowers.NodeAction.invariantDual
+#print axioms PolePowers.NodeAction.force
+#print axioms PolePowers.fixedFrame
+#print axioms PolePowers.projected
+#print axioms PolePowers.supportFrame

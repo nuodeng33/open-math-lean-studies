@@ -1,0 +1,62 @@
+import PoleReturn
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PolePowers."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PolePowers.supportFrame ``PolePowers.generated
+  proofChain env ``PolePowers.supportFrame ``PolePowers.member
+  proofChain env ``PolePowers.supportFrame ``PolePowers.tailPower
+  proofChain env ``PolePowers.supportFrame ``PolePowers.loss
+  proofChain env ``PolePowers.supportFrame ``PolePowers.weighted
+  proofChain env ``PolePowers.supportFrame ``PolePowers.test
+  proofChain env ``PolePowers.supportFrame ``PolePowers.powersInColon
+  proofChain env ``PolePowers.supportFrame ``PolePowers.Probe.productForm
+  proofChain env ``PolePowers.supportFrame ``PolePowers.Probe.detects
+  proofChain env ``PolePowers.supportFrame ``PolePowers.Probe.derivatives
+  proofChain env ``PolePowers.supportFrame ``PolePowers.Probe.twice
+  proofChain env ``PolePowers.supportFrame ``PolePowers.Probe.next
+  proofChain env ``PolePowers.supportFrame ``PolePowers.Probe.allPowers
+  proofChain env ``PolePowers.supportFrame ``PolePowers.indexRange
+  proofChain env ``PolePowers.supportFrame ``PolePowers.productCost
+  proofChain env ``PolePowers.supportFrame ``PolePowers.oneSlot
+  proofChain env ``PolePowers.supportFrame ``PolePowers.cutProduct
+  proofChain env ``PolePowers.supportFrame ``PolePowers.preserveOld
+  proofChain env ``PolePowers.supportFrame ``PolePowers.imposeNext
+  proofChain env ``PolePowers.supportFrame ``PolePowers.Entry.beginFrame
+  proofChain env ``PolePowers.supportFrame ``PolePowers.Entry.slots
+  proofChain env ``PolePowers.supportFrame ``PolePowers.Entry.shrink
+  proofChain env ``PolePowers.supportFrame ``PolePowers.Entry.step
+  proofChain env ``PolePowers.supportFrame ``PolePowers.Entry.front
+  proofChain env ``PolePowers.supportFrame ``PolePowers.Entry.common
+  proofChain env ``PolePowers.supportFrame ``PolePowers.Entry.affine
+  proofChain env ``PolePowers.supportFrame ``PolePowers.Probe.allOrders
+  proofChain env ``PolePowers.supportFrame ``PolePowers.stableSubsystem
+  proofChain env ``PolePowers.supportFrame ``PolePowers.NodeAction.generators
+  proofChain env ``PolePowers.supportFrame ``PolePowers.NodeAction.images
+  proofChain env ``PolePowers.supportFrame ``PolePowers.NodeAction.invariantDual
+  proofChain env ``PolePowers.supportFrame ``PolePowers.NodeAction.force
+  proofChain env ``PolePowers.supportFrame ``PolePowers.fixedFrame
+  proofChain env ``PolePowers.supportFrame ``PolePowers.projected

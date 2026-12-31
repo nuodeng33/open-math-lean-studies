@@ -1,0 +1,90 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PoleWords 2d751ec729f627a4a61d0c9508c8322b3a3ea2228758f7f312f3c28ef48720a3
+PoleData 7144f4ba6ee8eb14b473325a0716c70f3405b92335ac17cb885e63d94cff556b
+PoleTail 5e2e98750cb204f823f4f75179cc153f2e7c8135543e589f9fc8a977c1ac0658
+PoleProducts 313333e6b7369335bd511dd5f4511fd392251d21b75d861b587be577f24d20dc
+PoleStart b8429774b410b0c8610a38bbfef132978f33cd2ed1ade8b0b98a7b6161f24fc8
+PoleFrame 310f90acd9dc7ea3a5d78c13371bfba7f578b55d0dc4dac2a5d471327716fb8e
+PoleBudget c384d44613a873837869570b00f163d8bf45e06154f633a88499e92b967eaee8
+PoleOrbit c5409ebbe88de1a7f16bc653455c0d8434dc54b11242d2351549f30490d6af51
+PoleReturn 56896c314d6678f5f454641a9a1f1251ddff5fb9e516cf58854af4d9c2ad02da
+PoleAudit ce7418f7943ea2252cb46a74c29fbc6dec7f8677b8707aff7986abad47248816
+'PolePowers.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.tailPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.test' depends on axioms: [propext]
+'PolePowers.powersInColon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.Probe.productForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.Probe.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.Probe.derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.Probe.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.Probe.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.Probe.allPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.indexRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.productCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.oneSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.cutProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.preserveOld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.imposeNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.Entry.beginFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.Entry.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.Entry.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.Entry.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.Entry.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.Entry.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.Entry.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.Probe.allOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.stableSubsystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.NodeAction.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.NodeAction.images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.NodeAction.invariantDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.NodeAction.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.fixedFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolePowers.supportFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 35 declarations
+Clean build PASS (local files)
+Inspector d8c2040540b9808fc6ec84bb74da02687699827a15e4ba2e95f98e022fd890e2
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Probe.allPowers -> PolePowers.Probe.next -> PolePowers.generated
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Probe.allPowers -> PolePowers.Probe.next -> PolePowers.member
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Entry.front -> PolePowers.Entry.step -> PolePowers.imposeNext -> PolePowers.tailPower
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Probe.allPowers -> PolePowers.Probe.next -> PolePowers.Probe.derivatives -> PolePowers.loss
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Entry.front -> PolePowers.Entry.step -> PolePowers.weighted
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Probe.allPowers -> PolePowers.Probe.next -> PolePowers.Probe.detects -> PolePowers.test
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Probe.allPowers -> PolePowers.Probe.next -> PolePowers.powersInColon
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Probe.allPowers -> PolePowers.Probe.next -> PolePowers.Probe.productForm
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Probe.allPowers -> PolePowers.Probe.next -> PolePowers.Probe.detects
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Probe.allPowers -> PolePowers.Probe.next -> PolePowers.Probe.derivatives
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Probe.allPowers -> PolePowers.Probe.next -> PolePowers.Probe.twice
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Probe.allPowers -> PolePowers.Probe.next
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Probe.allPowers
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Entry.front -> PolePowers.Entry.step -> PolePowers.Entry.shrink -> PolePowers.indexRange
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Entry.front -> PolePowers.Entry.step -> PolePowers.Entry.shrink -> PolePowers.productCost
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Entry.front -> PolePowers.Entry.step -> PolePowers.Entry.shrink -> PolePowers.oneSlot
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Entry.front -> PolePowers.Entry.step -> PolePowers.Entry.shrink -> PolePowers.cutProduct
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Entry.front -> PolePowers.Entry.step -> PolePowers.preserveOld
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Entry.front -> PolePowers.Entry.step -> PolePowers.imposeNext
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Entry.front -> PolePowers.Entry.beginFrame
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Entry.front -> PolePowers.Entry.step -> PolePowers.Entry.shrink -> PolePowers.Entry.slots
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Entry.front -> PolePowers.Entry.step -> PolePowers.Entry.shrink
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Entry.front -> PolePowers.Entry.step
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common -> PolePowers.Entry.front
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine -> PolePowers.Entry.common
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Entry.affine
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem -> PolePowers.Probe.allOrders
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.stableSubsystem
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.NodeAction.force -> PolePowers.NodeAction.generators
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.NodeAction.force -> PolePowers.NodeAction.images
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.NodeAction.force -> PolePowers.NodeAction.invariantDual
+PolePowers.supportFrame -> PolePowers.fixedFrame -> PolePowers.NodeAction.force
+PolePowers.supportFrame -> PolePowers.fixedFrame
+PolePowers.supportFrame -> PolePowers.projected
+Proof term paths PASS: 34
+Local module replay PASS 10
+leanchecker --fresh PoleAudit
+replaying PoleAudit with --fresh
+Kernel replay PASS

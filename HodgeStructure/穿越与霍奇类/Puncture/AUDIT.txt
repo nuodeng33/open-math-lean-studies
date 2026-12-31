@@ -1,0 +1,103 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PuncturePair 3c12d9d92dedec1a9188d5463d4b26f69091ab873a11fbe87e8fbe1d8f217733
+PunctureRank 04f5997b68fd9333b0a3193cd3b3c2fdb57aaf3026ae47843897994b0262656b
+PunctureEquality f27db9611e1064da6c50b1be978e677f06d62f00aedd6cacd925f3d8ce618773
+PunctureColumns be88a02776ef1ba53c4ee07b77335134fc2c1d0d9cfd75106d993136a1ea0075
+PunctureProjection 5298bf7ac4f835b163318f3a8cf1a26e9d6c4aadf394426e684e56b9697ebb76
+PunctureIncidence 925a9e20230fd50cb3f6292dda640f5fe86f9a8fca09889d8e2994be020a744c
+PunctureBudget de8f4c4bc7f82f8ac69798aa1731c5a6c2528c6bebff104e8415ae0a91163661
+PunctureAudit fc5ec3d6bb16bc12b25ec05be01f6e3108ba5795c87afde0603ffeea032158f5
+'Puncture.mark_old' depends on axioms: [propext]
+'Puncture.test_mark' depends on axioms: [propext]
+'Puncture.joint_zero' depends on axioms: [propext]
+'Puncture.joint_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.realize_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.cartesian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.lift_injective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.positive_use' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.component_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.sharp_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.sharp_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.sharp_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.sharp_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.sharp_backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.common_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.shared_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.shared_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.shared_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.sum_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.inverse_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.recovered_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.measure_eq' depends on axioms: [propext]
+'Puncture.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.slice_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.incidence_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.corrected_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.descended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.no_cheaper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.difference_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Puncture.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 37 declarations
+Clean build PASS (local files)
+Inspector 4a7671d648be5de4f3fa7e69a02af552651fc955e4a40a3c3c439607b35aa48d
+Puncture.lift_injective_iff -> Puncture.cartesian
+Puncture.lift_injective_iff -> Puncture.joint_unique
+Puncture.lift_injective_iff -> Puncture.joint_unique -> Puncture.joint_zero
+Puncture.cartesian -> Puncture.realize_pair
+Puncture.cartesian -> Puncture.joint_unique
+Puncture.cartesian -> Puncture.realize_pair -> Puncture.mark_old
+Puncture.cartesian -> Puncture.realize_pair -> Puncture.test_mark
+Puncture.component_lower -> Puncture.sharp_lower -> Puncture.sum_bound -> Puncture.rank_bound -> Puncture.ranges
+Puncture.component_lower -> Puncture.sharp_lower -> Puncture.positive_use
+Puncture.component_lower -> Puncture.sharp_lower -> Puncture.sum_bound -> Puncture.rank_bound
+Puncture.component_lower -> Puncture.sharp_lower -> Puncture.sum_bound
+Puncture.component_lower -> Puncture.sharp_lower
+Puncture.sharp_injective -> Puncture.sharp_ranks
+Puncture.sharp_forward -> Puncture.sharp_injective
+Puncture.sharp_forward -> Puncture.sharp_injective -> Puncture.sharp_ranks -> Puncture.rank_bound
+Puncture.sharp_backward -> Puncture.sharp_range
+Puncture.sharp_backward -> Puncture.sharp_range -> Puncture.sharp_ranks -> Puncture.rank_bound
+Puncture.shared_basis -> Puncture.shared_covers
+Puncture.shared_basis -> Puncture.shared_covers -> Puncture.ranges
+Puncture.difference_basis -> Puncture.shared_exact
+Puncture.difference_basis -> Puncture.shared_exact -> Puncture.shared_basis
+Puncture.difference_basis -> Puncture.shared_exact -> Puncture.used
+Puncture.difference_basis -> Puncture.shared_exact -> Puncture.sharp_forward
+Puncture.difference_basis -> Puncture.shared_exact -> Puncture.sharp_backward
+Puncture.difference_basis -> Puncture.shared_exact -> Puncture.sharp_forward -> Puncture.sharp_injective
+Puncture.difference_basis -> Puncture.shared_exact -> Puncture.sharp_backward -> Puncture.sharp_range
+Puncture.difference_basis -> Puncture.shared_exact -> Puncture.sharp_forward -> Puncture.sharp_injective -> Puncture.sharp_ranks
+Puncture.minimum -> Puncture.no_cheaper
+Puncture.minimum -> Puncture.no_cheaper -> Puncture.component_lower
+Puncture.minimum -> Puncture.no_cheaper -> Puncture.component_lower -> Puncture.sharp_lower
+Puncture.minimum -> Puncture.no_cheaper -> Puncture.component_lower -> Puncture.sharp_lower -> Puncture.sum_bound
+Puncture.minimum -> Puncture.no_cheaper -> Puncture.component_lower -> Puncture.sharp_lower -> Puncture.sum_bound -> Puncture.rank_bound
+Puncture.minimum -> Puncture.shared_basis -> Puncture.shared_covers -> Puncture.ranges
+Puncture.minimum -> Puncture.shared_basis
+Puncture.minimum -> Puncture.shared_basis -> Puncture.shared_covers
+Puncture.all_rows -> Puncture.corrected_eq
+Puncture.all_rows -> Puncture.constants
+Puncture.all_rows -> Puncture.constants -> Puncture.inverse_rows
+Puncture.all_rows -> Puncture.constants -> Puncture.inverse_rows -> Puncture.sum_rows
+Puncture.all_rows -> Puncture.corrected_eq -> Puncture.incidence_row
+Puncture.descended -> Puncture.support_bound
+Puncture.descended -> Puncture.support_bound -> Puncture.recovered_in
+Puncture.descended -> Puncture.support_bound -> Puncture.recovered_in -> Puncture.inverse_rows -> Puncture.sum_rows
+Puncture.descended -> Puncture.support_bound -> Puncture.measure_eq
+Puncture.descended -> Puncture.corrected_eq
+Puncture.descended -> Puncture.corrected_eq -> Puncture.incidence_row
+Puncture.descended -> Puncture.slice_dimension
+Proof term paths PASS: 47
+Local module replay PASS 8
+leanchecker --fresh PunctureAudit
+replaying PunctureAudit with --fresh
+Kernel replay PASS

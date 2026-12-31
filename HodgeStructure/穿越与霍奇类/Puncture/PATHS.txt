@@ -1,0 +1,76 @@
+import PunctureBudget
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Puncture."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Puncture.lift_injective_iff ``Puncture.cartesian
+  proofChain env ``Puncture.lift_injective_iff ``Puncture.joint_unique
+  proofChain env ``Puncture.lift_injective_iff ``Puncture.joint_zero
+  proofChain env ``Puncture.cartesian ``Puncture.realize_pair
+  proofChain env ``Puncture.cartesian ``Puncture.joint_unique
+  proofChain env ``Puncture.cartesian ``Puncture.mark_old
+  proofChain env ``Puncture.cartesian ``Puncture.test_mark
+  proofChain env ``Puncture.component_lower ``Puncture.ranges
+  proofChain env ``Puncture.component_lower ``Puncture.positive_use
+  proofChain env ``Puncture.component_lower ``Puncture.rank_bound
+  proofChain env ``Puncture.component_lower ``Puncture.sum_bound
+  proofChain env ``Puncture.component_lower ``Puncture.sharp_lower
+  proofChain env ``Puncture.sharp_injective ``Puncture.sharp_ranks
+  proofChain env ``Puncture.sharp_forward ``Puncture.sharp_injective
+  proofChain env ``Puncture.sharp_forward ``Puncture.rank_bound
+  proofChain env ``Puncture.sharp_backward ``Puncture.sharp_range
+  proofChain env ``Puncture.sharp_backward ``Puncture.rank_bound
+  proofChain env ``Puncture.shared_basis ``Puncture.shared_covers
+  proofChain env ``Puncture.shared_basis ``Puncture.ranges
+  proofChain env ``Puncture.difference_basis ``Puncture.shared_exact
+  proofChain env ``Puncture.difference_basis ``Puncture.shared_basis
+  proofChain env ``Puncture.difference_basis ``Puncture.used
+  proofChain env ``Puncture.difference_basis ``Puncture.sharp_forward
+  proofChain env ``Puncture.difference_basis ``Puncture.sharp_backward
+  proofChain env ``Puncture.difference_basis ``Puncture.sharp_injective
+  proofChain env ``Puncture.difference_basis ``Puncture.sharp_range
+  proofChain env ``Puncture.difference_basis ``Puncture.sharp_ranks
+  proofChain env ``Puncture.minimum ``Puncture.no_cheaper
+  proofChain env ``Puncture.minimum ``Puncture.component_lower
+  proofChain env ``Puncture.minimum ``Puncture.sharp_lower
+  proofChain env ``Puncture.minimum ``Puncture.sum_bound
+  proofChain env ``Puncture.minimum ``Puncture.rank_bound
+  proofChain env ``Puncture.minimum ``Puncture.ranges
+  proofChain env ``Puncture.minimum ``Puncture.shared_basis
+  proofChain env ``Puncture.minimum ``Puncture.shared_covers
+  proofChain env ``Puncture.all_rows ``Puncture.corrected_eq
+  proofChain env ``Puncture.all_rows ``Puncture.constants
+  proofChain env ``Puncture.all_rows ``Puncture.inverse_rows
+  proofChain env ``Puncture.all_rows ``Puncture.sum_rows
+  proofChain env ``Puncture.all_rows ``Puncture.incidence_row
+  proofChain env ``Puncture.descended ``Puncture.support_bound
+  proofChain env ``Puncture.descended ``Puncture.recovered_in
+  proofChain env ``Puncture.descended ``Puncture.sum_rows
+  proofChain env ``Puncture.descended ``Puncture.measure_eq
+  proofChain env ``Puncture.descended ``Puncture.corrected_eq
+  proofChain env ``Puncture.descended ``Puncture.incidence_row
+  proofChain env ``Puncture.descended ``Puncture.slice_dimension

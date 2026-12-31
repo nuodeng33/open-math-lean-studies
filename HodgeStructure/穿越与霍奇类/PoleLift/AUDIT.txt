@@ -1,0 +1,95 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PoleLiftWeight b90ee7d988b665a1b9c502fb9d4584c02c36367bac6ed71870210355c955cb56
+PoleLiftProbe 18f10d29e54e877aac333a46f4e9f31308f2bd7ffeab71af979a8130b03cf676
+PoleLiftGrade 669f82376aadbdef0f13349657d637cd200999e4ca3df568ccfea7579c0d76d9
+PoleLiftQuintic fe9d6a3699d3e7594ae50b8bd7ca2b7ad5ea889e3b1cbd6fab13beb075c6c9ff
+PoleLiftTable fe55e21def8f874d93beda97b2be0f47419bb0dfffc6ab0c7b3e0b0c0942e554
+PoleLiftCut ee1e6d4872b86e8e44756378c7685b0dd1794bf3de82a0b96bf167d1baf6971f
+PoleLiftHighest 9bf1ca600957a09a04379fc91e90b9d9ef716d0898a5e0c5942b8178583cd4ee
+PoleLiftThird ecdf1c89b808775d4c5edec851ece678f016cedf88262bc2df4a29938664f22e
+PoleLiftAudit a04fa5c8c9a1e08a9c1d1af6d74a885309c8b0c610978902fb1ca8ba7045d0b1
+'PoleLift.lower_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.tail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.probe_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.single_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.single_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.extract_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.actual_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.exact_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.trivial_exact' depends on axioms: [propext]
+'PoleLift.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.wronskian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.split_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.cubic_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.contact_at_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.first_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.first_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.first_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.all_quadratics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.equal_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.order_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.order_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.two_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.weight_forces_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.truncate_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.cutoff_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.highest_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.homogeneous_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.leading_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.first_two_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.fifth_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.actual_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.third_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleLift.threshold_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 37 declarations
+Clean build PASS (local files)
+Inspector 02ccd8ca8c5ab5e7a1a3d48a9abc227c436efff0be0ed709c425b9e5c6c1c2a5
+PoleLift.tail_iff -> PoleLift.drop
+PoleLift.tail_iff -> PoleLift.drop -> PoleLift.lower_step
+PoleLift.single_eq -> PoleLift.single_zero
+PoleLift.single_eq -> PoleLift.single_zero -> PoleLift.probe_zero
+PoleLift.single_eq -> PoleLift.single_zero -> PoleLift.probe_zero -> PoleLift.tail_iff
+PoleLift.exact_iff -> PoleLift.exact_recovery
+PoleLift.exact_iff -> PoleLift.exact_recovery -> PoleLift.extract_ray
+PoleLift.exact_iff -> PoleLift.exact_recovery -> PoleLift.single_eq
+PoleLift.exact_iff -> PoleLift.exact_recovery -> PoleLift.single_eq -> PoleLift.single_zero -> PoleLift.probe_zero -> PoleLift.tail_iff -> PoleLift.drop
+PoleLift.exact_iff -> PoleLift.trivial_exact
+PoleLift.actual_zero -> PoleLift.extract_ray
+PoleLift.actual_zero -> PoleLift.tail_iff -> PoleLift.drop -> PoleLift.lower_step
+PoleLift.contact_at_sample -> PoleLift.contact
+PoleLift.contact_at_sample -> PoleLift.contact -> PoleLift.wronskian
+PoleLift.fifth_split -> PoleLift.split_form
+PoleLift.equal_degree -> PoleLift.first_nonzero
+PoleLift.equal_degree -> PoleLift.first_nonzero -> PoleLift.first_read
+PoleLift.equal_degree -> PoleLift.first_zero
+PoleLift.equal_degree -> PoleLift.all_quadratics
+PoleLift.two_layers -> PoleLift.order_min
+PoleLift.threshold -> PoleLift.order_min
+PoleLift.truncate_index -> PoleLift.weight_forces_zero
+PoleLift.truncate_index -> PoleLift.weight_forces_zero -> PoleLift.order_min
+PoleLift.homogeneous_part -> PoleLift.highest_ray
+PoleLift.homogeneous_part -> PoleLift.tail_iff
+PoleLift.homogeneous_part -> PoleLift.tail_iff -> PoleLift.drop
+PoleLift.leading_transfer -> PoleLift.highest_ray
+PoleLift.leading_transfer -> PoleLift.single_eq
+PoleLift.leading_transfer -> PoleLift.single_eq -> PoleLift.single_zero -> PoleLift.probe_zero
+PoleLift.leading_transfer -> PoleLift.single_eq -> PoleLift.single_zero -> PoleLift.probe_zero -> PoleLift.tail_iff -> PoleLift.drop -> PoleLift.lower_step
+PoleLift.threshold_test -> PoleLift.third_nonzero
+PoleLift.threshold_test -> PoleLift.third_nonzero -> PoleLift.actual_third
+PoleLift.threshold_test -> PoleLift.first_two_hypotheses
+PoleLift.threshold_test -> PoleLift.first_two_hypotheses -> PoleLift.threshold
+PoleLift.threshold_test -> PoleLift.first_two_hypotheses -> PoleLift.equal_degree
+PoleLift.threshold_test -> PoleLift.first_two_hypotheses -> PoleLift.equal_degree -> PoleLift.first_nonzero -> PoleLift.first_read
+PoleLift.threshold_test -> PoleLift.first_two_hypotheses -> PoleLift.equal_degree -> PoleLift.first_zero
+PoleLift.threshold_test -> PoleLift.first_two_hypotheses -> PoleLift.equal_degree -> PoleLift.all_quadratics
+Proof term paths PASS: 38
+Local module replay PASS 9
+leanchecker --fresh PoleLiftAudit
+replaying PoleLiftAudit with --fresh
+Kernel replay PASS
