@@ -1,0 +1,198 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+BitWindows bbbea74b45b7ba2896eb3b1a23444bb88194d77710ddf34110e4c651a9256e55
+SymmetricLift 2db7180a57f515d9620bbb7b178ee450d4816d07d1c6c21d3906704da975bf7f
+IntegralBasis 6230832b0b08bacec054211048a55dcfab7b00820815f67246bd3ce7538921fc
+Triangular 5f5631f31366a56faf72dfa0faf6d646944decce143d6fe78d16f75b88c6f830
+ArbitraryTests 1ffc3de3519760a68016a371ad440567382802d66b0ea548358624d45be58e88
+LocalToGlobal bc7e049eea216bfac9a3c58abb6f2522c0ab0661933169ac04616a10b3905116
+LatticeBasis 310d0190a472da07626a5bdf0c6e0aade1176f02cccea3da7d321a8eed1ec8a7
+BinaryCoordinates a6efd5d40e097b612bc0590cedd78c946745ace8d6c00053c74e81dce239ab5f
+ParityWitness b4ec843c3507f817dfb3a143c9d9f1d4459de0ee3ff19eefd7e686e97c5b6fed
+FourProducts af1a129756af432476882217172f2cd754cb0b5811fd1a66cf5836bba77a0475
+SharpThreshold 20ee178ce782cbecd7c6174e1cdbc7c7c2289a0666d7a8283f3956d6157dfd62
+ExactThreshold 72f18ce79748435044f0fcb44a025c13fda05b9f70a56bdb9033beca5b58b36f
+ArityAudit b952b65798f30f70026ac1ee348ecd8f848614a5bccedeb1bcca8608adb66fc1
+'BitWindows.Bits.cons' depends on axioms: [propext]
+'BitWindows.Bits.constantOff' depends on axioms: [propext, Quot.sound]
+'BitWindows.Bits.square' depends on axioms: [propext, Quot.sound]
+'BitWindows.Bits.identity' depends on axioms: [propext, Quot.sound]
+'BitWindows.Bits.rearrange' depends on axioms: [propext, Quot.sound]
+'BitWindows.Bits.subsetMon' depends on axioms: [propext, Quot.sound]
+'BitWindows.Bits.sumMon' depends on axioms: [propext, Quot.sound]
+'BitWindows.Bits.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.permFront' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.zeroValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.basisWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.moveLetter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.normalForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.oneWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.addWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.pairLocal' depends on axioms: [propext, Quot.sound]
+'BitWindows.Bits.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.reflectsZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.values' depends on axioms: [propext]
+'BitWindows.Bits.sliceAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.sliceDepends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.masked' depends on axioms: [propext, Quot.sound]
+'BitWindows.Bits.division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.generateTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.toCoherent' depends on axioms: [propext, Quot.sound]
+'BitWindows.Bits.fromMonomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.uniqueOnTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.inGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.graphValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.hasValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.localToGlobal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.idCommon' depends on axioms: [propext, Quot.sound]
+'BitWindows.Bits.weightFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.uniqueWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Bits.exactBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.twoValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.charTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.zeroRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.oneRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.readSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.readSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.sumEqZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.dotLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.dotRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.caseBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.dotUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.lowerSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.lowerFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.eachWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.lowBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.lastBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.rectified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.binaryMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.otherThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.nonextension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitWindows.Binary.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 88 declarations
+Clean build PASS (local files)
+Inspector 98b2bdb526116f0611b231a68eb99a02e4a0d173a0cc30cbd418b3ecafd8e223
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.nonextension -> BitWindows.Binary.linked -> BitWindows.Bits.cons
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.zeroValue -> BitWindows.Bits.constantOff
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.basisWords -> BitWindows.Bits.compress -> BitWindows.Bits.square
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.expand -> BitWindows.Bits.identity
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.basisWords -> BitWindows.Bits.symmetric -> BitWindows.Bits.permFront -> BitWindows.Bits.interchange -> BitWindows.Bits.boundary -> BitWindows.Bits.rearrange
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.nonextension -> BitWindows.Binary.shape -> BitWindows.Bits.subsetMon
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.expand -> BitWindows.Bits.sumMon
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.short
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.zeroValue -> BitWindows.Bits.long
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.basisWords -> BitWindows.Bits.symmetric -> BitWindows.Bits.permFront -> BitWindows.Bits.interchange -> BitWindows.Bits.boundary -> BitWindows.Bits.step
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.basisWords -> BitWindows.Bits.symmetric -> BitWindows.Bits.permFront -> BitWindows.Bits.interchange -> BitWindows.Bits.boundary
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.basisWords -> BitWindows.Bits.symmetric -> BitWindows.Bits.permFront -> BitWindows.Bits.interchange
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.basisWords -> BitWindows.Bits.symmetric -> BitWindows.Bits.permFront
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.basisWords -> BitWindows.Bits.symmetric
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.zeroValue
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.basisWords -> BitWindows.Bits.compress
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.expand
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.basisWords -> BitWindows.repeated
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.basisWords
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize -> BitWindows.Bits.moveLetter
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm -> BitWindows.Bits.normalize
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.normalForm
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.oneWord
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.pairLocal
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.graphValue -> BitWindows.Bits.reflectsZero -> BitWindows.Bits.independent -> BitWindows.Bits.triangular -> BitWindows.Bits.weight
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.graphValue -> BitWindows.Bits.reflectsZero -> BitWindows.Bits.independent -> BitWindows.Bits.triangular -> BitWindows.Bits.evaluate
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.graphValue -> BitWindows.Bits.reflectsZero -> BitWindows.Bits.independent -> BitWindows.Bits.triangular
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.graphValue -> BitWindows.Bits.reflectsZero -> BitWindows.Bits.independent
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.graphValue -> BitWindows.Bits.reflectsZero
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.fromMonomials -> BitWindows.Bits.generateTests -> BitWindows.Bits.division -> BitWindows.Bits.values
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.fromMonomials -> BitWindows.Bits.generateTests -> BitWindows.Bits.division -> BitWindows.Bits.sliceAt
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.fromMonomials -> BitWindows.Bits.generateTests -> BitWindows.Bits.sliceDepends
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.fromMonomials -> BitWindows.Bits.generateTests -> BitWindows.Bits.masked
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.fromMonomials -> BitWindows.Bits.generateTests -> BitWindows.Bits.division
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.fromMonomials -> BitWindows.Bits.generateTests
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.toCoherent
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph -> BitWindows.Bits.fromMonomials
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.uniqueOnTests
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.inGraph
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.graphValue
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal -> BitWindows.Bits.hasValue
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Bits.localToGlobal
+BitWindows.Bits.exactBasis -> BitWindows.Bits.idCommon
+BitWindows.Bits.exactBasis -> BitWindows.Bits.weightFrame
+BitWindows.Bits.exactBasis -> BitWindows.Bits.generated
+BitWindows.Bits.exactBasis -> BitWindows.Bits.uniqueWeights
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Binary.spanning -> BitWindows.Binary.twoValues
+BitWindows.Binary.threshold -> BitWindows.Binary.Sufficient -> BitWindows.Binary.system -> BitWindows.Binary.twice -> BitWindows.Binary.charTwo
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Binary.complete -> BitWindows.Binary.zeroRead
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Binary.complete -> BitWindows.Binary.oneRead
+BitWindows.Binary.threshold -> BitWindows.Binary.Sufficient -> BitWindows.Binary.system -> BitWindows.Binary.system._proof_2 -> BitWindows.Binary.readSquare
+BitWindows.Binary.threshold -> BitWindows.Binary.Sufficient -> BitWindows.Binary.system -> BitWindows.Binary.system._proof_3 -> BitWindows.Binary.readSum
+BitWindows.Binary.threshold -> BitWindows.Binary.Sufficient -> BitWindows.Binary.system -> BitWindows.Binary.twice
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.eachWindow -> BitWindows.Binary.kernel -> BitWindows.Binary.sumEqZero
+BitWindows.Binary.threshold -> BitWindows.Binary.Sufficient -> BitWindows.Binary.system -> BitWindows.Binary.system._proof_3 -> BitWindows.Binary.dotLeft
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.eachWindow -> BitWindows.Binary.kernel -> BitWindows.Binary.dotRight
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Binary.complete -> BitWindows.Binary.get -> BitWindows.Binary.caseBit
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Binary.complete -> BitWindows.Binary.get -> BitWindows.Binary.dotUnit
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Binary.complete -> BitWindows.Binary.get
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Binary.complete
+BitWindows.Binary.threshold -> BitWindows.Binary.upper -> BitWindows.Binary.spanning
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.eachWindow -> BitWindows.Binary.kernel
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.eachWindow -> BitWindows.Binary.paired -> BitWindows.Binary.lowerFixed -> BitWindows.Binary.lowerSum
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.eachWindow -> BitWindows.Binary.horizontal -> BitWindows.Binary.decomposition
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.eachWindow -> BitWindows.Binary.horizontal
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.eachWindow -> BitWindows.Binary.paired -> BitWindows.Binary.lowerFixed
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.eachWindow -> BitWindows.Binary.paired
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.eachWindow -> BitWindows.Binary.slide
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.eachWindow
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.nonextension -> BitWindows.Binary.otherThree -> BitWindows.Binary.lowBit
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.nonextension -> BitWindows.Binary.otherThree -> BitWindows.Binary.lastBit
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.nonextension -> BitWindows.Binary.shape
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.nonextension -> BitWindows.Binary.otherThree -> BitWindows.Binary.rectified
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.nonextension -> BitWindows.Binary.chosen -> BitWindows.Binary.original -> BitWindows.Binary.stable
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.nonextension -> BitWindows.Binary.chosen -> BitWindows.Binary.original
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.nonextension -> BitWindows.Binary.chosen -> BitWindows.Binary.binaryMatrix
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.nonextension -> BitWindows.Binary.chosen
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.nonextension -> BitWindows.Binary.linked
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.nonextension -> BitWindows.Binary.otherThree -> BitWindows.Binary.misses
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.nonextension -> BitWindows.Binary.otherThree
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp -> BitWindows.Binary.nonextension
+BitWindows.Binary.threshold -> BitWindows.Binary.lower -> BitWindows.Binary.sharp
+BitWindows.Binary.threshold -> BitWindows.Binary.upper
+BitWindows.Binary.threshold -> BitWindows.Binary.lower
+BitWindows.Bits.relation -> BitWindows.Bits.localToGlobal
+BitWindows.Bits.exactBasis -> BitWindows.addWords
+Proof term paths PASS: 86
+Local module replay PASS 13
+leanchecker --fresh ArityAudit
+replaying ArityAudit with --fresh
+Kernel replay PASS

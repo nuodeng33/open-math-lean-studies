@@ -1,0 +1,114 @@
+import ExactThreshold
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["BitWindows."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.cons
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.constantOff
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.square
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.identity
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.rearrange
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.subsetMon
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.sumMon
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.short
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.long
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.step
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.boundary
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.interchange
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.permFront
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.symmetric
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.zeroValue
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.compress
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.expand
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.repeated
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.basisWords
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.moveLetter
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.normalize
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.normalForm
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.oneWord
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.pairLocal
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.weight
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.evaluate
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.triangular
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.independent
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.reflectsZero
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.values
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.sliceAt
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.sliceDepends
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.masked
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.division
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.generateTests
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.toCoherent
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.fromMonomials
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.uniqueOnTests
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.inGraph
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.graphValue
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.hasValue
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Bits.localToGlobal
+  proofChain env ``BitWindows.Bits.exactBasis ``BitWindows.Bits.idCommon
+  proofChain env ``BitWindows.Bits.exactBasis ``BitWindows.Bits.weightFrame
+  proofChain env ``BitWindows.Bits.exactBasis ``BitWindows.Bits.generated
+  proofChain env ``BitWindows.Bits.exactBasis ``BitWindows.Bits.uniqueWeights
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.twoValues
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.charTwo
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.zeroRead
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.oneRead
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.readSquare
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.readSum
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.twice
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.sumEqZero
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.dotLeft
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.dotRight
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.caseBit
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.dotUnit
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.get
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.complete
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.spanning
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.kernel
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.lowerSum
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.decomposition
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.horizontal
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.lowerFixed
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.paired
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.slide
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.eachWindow
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.lowBit
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.lastBit
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.shape
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.rectified
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.stable
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.original
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.binaryMatrix
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.chosen
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.linked
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.misses
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.otherThree
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.nonextension
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.sharp
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.upper
+  proofChain env ``BitWindows.Binary.threshold ``BitWindows.Binary.lower
+  proofChain env ``BitWindows.Bits.relation ``BitWindows.Bits.localToGlobal
+  proofChain env ``BitWindows.Bits.exactBasis ``BitWindows.addWords

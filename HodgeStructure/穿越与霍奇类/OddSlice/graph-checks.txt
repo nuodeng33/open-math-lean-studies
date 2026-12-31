@@ -1,0 +1,47 @@
+anchored.py 29e575b13602267ffbca77882a2a7f0d46104f15228cd660452b0d19e52b6d02
+2 2 {'frozen': 1, 'generic': 485}
+3 3 {'generic': 144}
+2 c {'exception-1': 540, 'exception3': 285, 'exception4': 24, 'generic': 682}
+ring_cert.py 6f939388a83411fd94a7515e2ae9d7223337d3dd21e6848ab9585a01affdc928
+external 1 {'expected': 10, 'generic': 124} 6
+external 2 {'expected': 10, 'generic': 123} 4
+external 1009 {'-1': 254, '-2': 12, '3': 142, '3/2': 18, '4': 10, 'expected': 8, 'generic': 342} 6
+same origin, 2-contacts only 1100
+two distinct central contacts 0 4 ((0,), (1,)) [1, 2, 2, 2, 2, 2, 0, 0] 1 [-3, -2, -1, 1, 2, 3]
+two distinct central contacts 0 4 ((1,), (0,)) [1, 2, 2, 2, 2, 2, 0, 0] 2 [-4, -2, -1, 2, 4]
+two distinct central contacts 1 4 ((0,), (2,)) [1, 1, 2, 2, 2, 2, 2, 0, 0] 1 [-3, -2, -1, 1, 2, 3]
+two distinct central contacts 1 4 ((2,), (0,)) [1, 1, 2, 2, 2, 2, 2, 0, 0] 2 [-4, -2, -1, 2, 4]
+origin doubled, no shared C 54
+origin doubled, shared Cs 1 witness [1, 1, 1, 0, 0, 2, 2]
+origin doubled, shared Cs 2 witness [1, 1, 1, 2, 0, 0, 2, 2]
+soft_cert.py cd93763480fc63f72368884a912d61a0f2a66f342315bb576416c4fe2d775d30
+external anchor False 1 {'generic': 72, 'permitted': 6} 1 3
+external anchor False 1009 {'-1': 48, '3': 72, '4': 72, 'generic': 78} 1 5
+external anchor True 1 {'generic': 60} 1 4
+external anchor True 1009 {'-1': 72, '3': 96, '4': 100, 'generic': 120} 1 6
+return 12
+compression_audit.py 3ec1340175f5f00833fe42534a626b2c7497d222c92837a3a90a5f33a4dbf3e4
+exterior Counter({'excluded': 2435, 'extra checks': 1841, 'expected': 51})
+same 7794
+different-colour disjoint rows, count by common joints Counter({1: 108, 0: 72, 2: 24})
+shared row Counter({1: 12, 2: 12})
+soft Counter({'extra checks': 1992, 'excluded': 1458, 'expected': 18})
+anchors_replay.py 7988d93e924ba42b327aa96866205404b9cda717f8f6aaff4e4e24bacfafe980
+anchored 2 2 Counter({'excluded': 2747, 'permitted': 2, 'specialized': 0})
+anchored 3 3 Counter({'excluded': 639, 'specialized': 0})
+anchored 2 1009 Counter({'specialized': 4268, 'excluded': 3550})
+odd_ii_probe.py ee214d47b38ca5cb3e59443b58773ea8a149255d42ea1e33b35aa0b2fc945771
+{'B-change': 506540, 'C-change': 72090, 'new hard slots': 24300, 'packages': 2430, 'second key': 240, 'second seam': 2400}
+odd_overlap_direct.py f9470ce10f6a859f588a61ec63ea6ef538a86001ac101dfa5ba9e97ecc0f7302
+shared 1 {((1, 2), (2, 1), (4, -1))}
+shared 2 {((1, 2), (2, 1), (4, -1))}
+separate 0 1 (1, 2, 0, 0, 0, 2, 2) {((1, 2), (2, 1), (4, -1))}
+separate 0 2 (1, 2, 0, 0, 0, 0, 2, 2) {((1, 2), (2, 1), (4, -1))}
+separate 1 1 (1, 1, 2, 0, 0, 0, 2, 2) {((1, 2), (2, 1), (4, -1))}
+separate 1 2 (1, 1, 2, 0, 0, 0, 0, 2, 2) {((1, 2), (2, 1), (4, -1))}
+odd_overlap_reaudit.py 06a4c07056d5cf7f4ec941766f49bd5c3c85268dac4874bafb7d1ffd2b06a66a
+external 1 Counter({'rejected': 124, 'allowed': 10})
+external 2 Counter({'rejected': 123, 'allowed': 10})
+external 1009 Counter({'rejected': 342, '-1': 254, '3': 142, '3/2': 18, '-2': 12, '4': 10, 'allowed': 8})
+same 1100
+distinct Counter({0: 32, 1: 18, 2: 4})

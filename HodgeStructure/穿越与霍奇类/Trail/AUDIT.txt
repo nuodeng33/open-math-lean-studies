@@ -1,0 +1,61 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+OddSliceNewton 1cd899114db6eae8c6398e89d7989d40c274d71fd0d0003044efb4b057f74332
+OddSliceTrace 56ecc9ea9754be2f545abf1a59f3190ed600b3ce101be96b5cd4425e7f4e7600
+TraceArc 517c50741d7bf6c4a1a38f252fb77d51f0f48e3332793df1469c6f6eb8b4d863
+TraceLink d3d9286a97f73294a21246aa9b9249cd0cf0ec595095cfe2c70555880bc6bb57
+TraceEnd 68f4ed6a02af4e31a8ce26344d89fb38e742b92eb85fa5203193720bccb18b51
+TrailAudit af57f52a0c2ff1786d3f29634dff842b70a3b49fabe46a03c7f43b3e96f82eb5
+'OddSlice.top_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.odd_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.root_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.scale_dickson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.two_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSlice.conic_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArc.edge_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArc.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArc.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArc.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArc.loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArc.two_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArc.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArc.private_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArc.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArc.private_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArc.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceArc.lift_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 21 declarations
+Clean build PASS (local files)
+Inspector c4afb522c53d1ec018d4c30227c37def61f9d1603347dbd67848f6be6dd18dac
+TraceArc.lift_private -> TraceArc.first
+TraceArc.lift_private -> TraceArc.private_joint
+TraceArc.lift_private -> TraceArc.private_joint -> TraceArc.corrected
+TraceArc.lift_private -> TraceArc.private_joint -> TraceArc.private_edge
+TraceArc.lift_private -> TraceArc.private_joint -> TraceArc.corrected -> TraceArc.loop
+TraceArc.lift_private -> TraceArc.private_joint -> TraceArc.corrected -> TraceArc.boundary
+TraceArc.lift_private -> TraceArc.private_joint -> TraceArc.corrected -> TraceArc.boundary -> TraceArc.telescope
+TraceArc.lift_private -> TraceArc.private_joint -> TraceArc.corrected -> TraceArc.boundary -> TraceArc.telescope -> TraceArc.edge_value
+TraceArc.lift_private -> TraceArc.private_joint -> TraceArc.corrected -> TraceArc.boundary -> TraceArc.telescope -> TraceArc.edge_value -> OddSlice.eliminate
+TraceArc.lift_private -> TraceArc.private_joint -> TraceArc.corrected -> TraceArc.boundary -> TraceArc.telescope -> TraceArc.edge_value -> OddSlice.eliminate -> OddSlice.one_block
+TraceArc.lift_private -> TraceArc.private_joint -> TraceArc.corrected -> TraceArc.boundary -> TraceArc.telescope -> TraceArc.edge_value -> OddSlice.eliminate -> OddSlice.one_block -> OddSlice.sum_identity
+TraceArc.lift_private -> TraceArc.private_joint -> TraceArc.corrected -> TraceArc.boundary -> TraceArc.telescope -> TraceArc.edge_value -> OddSlice.eliminate -> OddSlice.one_block -> OddSlice.sum_identity -> OddSlice.odd_step
+TraceArc.meet -> TraceArc.loop
+TraceArc.meet -> TraceArc.boundary
+TraceArc.meet -> TraceArc.boundary -> TraceArc.telescope
+TraceArc.meet -> TraceArc.boundary -> TraceArc.telescope -> TraceArc.edge_value -> OddSlice.root_formula
+TraceArc.meet -> TraceArc.boundary -> TraceArc.telescope -> TraceArc.edge_value -> OddSlice.eliminate -> OddSlice.one_block -> OddSlice.sum_identity -> OddSlice.top_elementary
+TraceArc.two_outside -> TraceArc.loop
+TraceArc.two_outside -> TraceArc.loop -> TraceArc.closed
+TraceArc.two_outside -> TraceArc.loop -> TraceArc.closed -> TraceArc.telescope
+TraceArc.two_outside -> TraceArc.loop -> TraceArc.closed -> TraceArc.telescope -> TraceArc.edge_value
+TraceArc.two_outside -> TraceArc.loop -> TraceArc.closed -> TraceArc.telescope -> TraceArc.edge_value -> OddSlice.eliminate
+TraceArc.two_outside -> TraceArc.loop -> TraceArc.closed -> TraceArc.telescope -> TraceArc.edge_value -> OddSlice.eliminate -> OddSlice.one_block -> OddSlice.sum_identity -> OddSlice.odd_step
+Proof term paths PASS: 23
+Local module replay PASS 6
+leanchecker --fresh TrailAudit
+replaying TrailAudit with --fresh
+Kernel replay PASS
