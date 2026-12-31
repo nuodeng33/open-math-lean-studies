@@ -1,0 +1,187 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CurveDeletion 183911dbdf397421c58c61c4fd2f856a8f25441b1d905f9e5eef12df12d0af8b
+CurveSlots 7b90cea39912ad95677b7f72ef5a17489f9667e13550f2ac79557ade909cbccb
+CurveSigned 040b48b93a5de25569048f8e9942d57bc9a94be515c56d047e8001ed66fb8357
+CurveMatching 9caaeeb1ad06c42558382c266bfc70c057a376bf0b3c929ad13b4e829384fa24
+CurveWeights 10ece95939ae872d790e94861e75618f8117202c84685d2c70cae24ed2816617
+CurveTests c457050f5320328b25fa70485b76e8312ed4054b31cd60852f8a8ed3732403c1
+CurveFrame 0cac6219e829ef77704668d42af7fb59587f60d0960a4312db523aae4647f414
+CurveGram 9acb2a585898205881b661f81194fc50ced422bc0da53e4d6fc77ac089a2a55d
+CurveReduction 729cb0044f4419ec57846a65ec2452f5c036cc2461315726b7b4b31df11ce216
+CurveHandle a92b51ec1ef1be4ed6b04e408317de8e0b4c667089bcd38343f59f5ea176fe10
+CurveComplete 7df4f3ba62741fb2972c1953d12a39d9217cc78b70a2c3588c81c99e83adcd36
+CurveLocal ff69021c0e95ec60bf798dcc5ae6276e7c94077341d65fe5bea53d8cc65a9092
+CurvePacking 61e4beffd2cc52966d7b20ce1fda03bd57b3d18240534c0542198686f1438498
+CurveProduct c76436bdba3a619cfdbfa1122695c9d22f47df42520d7082078599d343da8e0e
+CurveExtension 1b2f60996b51094578abb4c8b941cacff73801283e2dfca26236d79235c2614d
+CurveAudit c68d676a35441360ea71855f8d378b2eea3eb4d9c285ad17d0a78baca7b14179
+'CurveTensor.partials_mem' depends on axioms: [propext]
+'CurveTensor.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.sum_steps' depends on axioms: [propext, Quot.sound]
+'CurveTensor.discard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.jump_apply' depends on axioms: [propext, Quot.sound]
+'CurveTensor.jump_comm' depends on axioms: [propext, Quot.sound]
+'CurveTensor.slot_update' depends on axioms: [propext, Quot.sound]
+'CurveTensor.jump_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.separate_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.jump_separate' depends on axioms: [propext, Quot.sound]
+'CurveTensor.offset_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.jump_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.jump_annihilates' depends on axioms: [propext, Quot.sound]
+'CurveTensor.jump_vanishes' depends on axioms: [propext, Quot.sound]
+'CurveTensor.Edge.visit_expansion' depends on axioms: [propext, Quot.sound]
+'CurveTensor.Edge.two_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Edge.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Edge.two_sep' depends on axioms: [propext, Quot.sound]
+'CurveTensor.Edge.two_old' depends on axioms: [propext, Quot.sound]
+'CurveTensor.Edge.two_left' depends on axioms: [propext, Quot.sound]
+'CurveTensor.Edge.two_right' depends on axioms: [propext, Quot.sound]
+'CurveTensor.Edge.two_drop' depends on axioms: [propext, Quot.sound]
+'CurveTensor.Edge.two_unused' depends on axioms: [propext, Quot.sound]
+'CurveTensor.Residual.multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Residual.combo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Residual.two' depends on axioms: [propext, Quot.sound]
+'CurveTensor.Residual.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Residual.invalid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Residual.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Residual.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.steps_action' depends on axioms: [propext, Quot.sound]
+'CurveTensor.delta_action' depends on axioms: [propext, Quot.sound]
+'CurveTensor.high_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.all_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.signed_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Edge.addAt_eq' depends on axioms: [propext, Quot.sound]
+'CurveTensor.Edge.offset_left' depends on axioms: [propext]
+'CurveTensor.Edge.offset_right' depends on axioms: [propext]
+'CurveTensor.Edge.offset_out' depends on axioms: [propext]
+'CurveTensor.Choice.orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Frame.local_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Frame.untouched' depends on axioms: [propext, Quot.sound]
+'CurveTensor.Frame.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Frame.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Frame.edge_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Frame.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Residual.independent' depends on axioms: [propext, Quot.sound]
+'CurveTensor.Residual.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.forget_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.integral_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Handle.bracket_left' depends on axioms: [propext]
+'CurveTensor.Handle.bracket_right' depends on axioms: [propext]
+'CurveTensor.Handle.bracket_flip' depends on axioms: [propext]
+'CurveTensor.Handle.bracket_zero' depends on axioms: [propext]
+'CurveTensor.Handle.form_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Handle.form_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Handle.form_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Handle.base_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Handle.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Handle.block_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Handle.edge_inj' depends on axioms: [propext]
+'CurveTensor.Handle.graph_has' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Handle.graph_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.Handle.atom_put' depends on axioms: [propext]
+'CurveTensor.Handle.supplied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.erase_match' depends on axioms: [propext]
+'CurveTensor.erase_indices' depends on axioms: [propext]
+'CurveTensor.erase_price' depends on axioms: [propext, Quot.sound]
+'CurveTensor.factors_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.from_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.marked' depends on axioms: [propext, Quot.sound]
+'CurveTensor.clean' depends on axioms: [propext, Quot.sound]
+'CurveTensor.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.price_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.weight_cons' depends on axioms: [propext, Quot.sound]
+'CurveTensor.weight_off' depends on axioms: [propext, Quot.sound]
+'CurveTensor.weight_on' depends on axioms: [propext, Quot.sound]
+'CurveTensor.factors_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.erase_twice' depends on axioms: [propext, Quot.sound]
+'CurveTensor.extend_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveTensor.extension_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 82 declarations
+Clean build PASS (local files)
+Inspector f2f336fa1ce8294d41a573d5110f7278e6b00715955781612b03c474092ad1dd
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.discard -> CurveTensor.deletion -> CurveTensor.partials_mem
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.discard -> CurveTensor.deletion
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.discard -> CurveTensor.sum_steps
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.discard
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.forget_aux -> CurveTensor.Residual.independent -> CurveTensor.jump_apply
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.Residual.overlap -> CurveTensor.Residual.invalid -> CurveTensor.Edge.two_drop -> CurveTensor.jump_comm
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.forget_aux -> CurveTensor.Residual.independent -> CurveTensor.slot_update
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.Residual.multi -> CurveTensor.separate_multi -> CurveTensor.jump_multi
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.Residual.multi -> CurveTensor.separate_multi
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.factor -> CurveTensor.Residual.next -> CurveTensor.Residual.two -> CurveTensor.Edge.two_sep -> CurveTensor.jump_separate
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.forget_aux -> CurveTensor.Residual.linear -> CurveTensor.offset_additive
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.factor -> CurveTensor.Edge.cancellation -> CurveTensor.jump_scale
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.factor -> CurveTensor.Residual.next -> CurveTensor.Residual.two -> CurveTensor.Edge.two_right -> CurveTensor.jump_annihilates
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.factor -> CurveTensor.Residual.next -> CurveTensor.Residual.two -> CurveTensor.Edge.two_unused -> CurveTensor.jump_vanishes
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.factor -> CurveTensor.Edge.cancellation -> CurveTensor.Edge.visit_expansion
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.factor -> CurveTensor.Edge.cancellation -> CurveTensor.Edge.two_scale
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.factor -> CurveTensor.Edge.cancellation
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.factor -> CurveTensor.Residual.next -> CurveTensor.Residual.two -> CurveTensor.Edge.two_sep
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.factor -> CurveTensor.Residual.next -> CurveTensor.Residual.two -> CurveTensor.Edge.two_old
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.factor -> CurveTensor.Residual.next -> CurveTensor.Residual.two -> CurveTensor.Edge.two_left
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.factor -> CurveTensor.Residual.next -> CurveTensor.Residual.two -> CurveTensor.Edge.two_right
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.Residual.overlap -> CurveTensor.Residual.invalid -> CurveTensor.Edge.two_drop
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.factor -> CurveTensor.Residual.next -> CurveTensor.Residual.two -> CurveTensor.Edge.two_unused
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.Residual.multi
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.factor -> CurveTensor.Residual.next -> CurveTensor.Residual.combo
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.factor -> CurveTensor.Residual.next -> CurveTensor.Residual.two
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.factor -> CurveTensor.Residual.next
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.Residual.overlap -> CurveTensor.Residual.invalid
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.Residual.all
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.Residual.overlap
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.factor
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.steps_action
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms -> CurveTensor.delta_action
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.high_terms
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition -> CurveTensor.all_choices
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.signed_decomposition
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.Frame.cover -> CurveTensor.Frame.edge_value -> CurveTensor.Frame.increment -> CurveTensor.Edge.addAt_eq
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.Frame.cover -> CurveTensor.Frame.edge_value -> CurveTensor.Edge.offset_left
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.Frame.cover -> CurveTensor.Frame.edge_value -> CurveTensor.Edge.offset_right
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.Frame.cover -> CurveTensor.Frame.edge_value -> CurveTensor.Frame.untouched -> CurveTensor.Edge.offset_out
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.Frame.cover -> CurveTensor.Frame.edge_value -> CurveTensor.Frame.increment -> CurveTensor.Choice.orth
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.Frame.cover -> CurveTensor.Frame.edge_value -> CurveTensor.Frame.local_pair
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.Frame.cover -> CurveTensor.Frame.edge_value -> CurveTensor.Frame.untouched
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.Frame.cover -> CurveTensor.Frame.edge_value -> CurveTensor.Frame.increment -> CurveTensor.Frame.fresh
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.Frame.cover -> CurveTensor.Frame.edge_value -> CurveTensor.Frame.increment
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.Frame.cover -> CurveTensor.Frame.edge_value
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.Frame.cover
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.forget_aux -> CurveTensor.Residual.independent
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.forget_aux -> CurveTensor.Residual.linear
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs -> CurveTensor.forget_aux
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.integral_pairs
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.Handle.supplied -> CurveTensor.Handle.form_alt -> CurveTensor.Handle.bracket_zero
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.Handle.supplied -> CurveTensor.Handle.block_pair -> CurveTensor.Handle.form_apply
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.Handle.supplied -> CurveTensor.Handle.form_alt
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.Handle.supplied -> CurveTensor.Handle.form_skew
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.Handle.supplied -> CurveTensor.Handle.base_orth
+CurveTensor.extension_iff -> CurveTensor.Handle.preserve
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.Handle.supplied -> CurveTensor.Handle.block_pair
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.Handle.supplied -> CurveTensor.Handle.edge_inj
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.Handle.supplied -> CurveTensor.Handle.graph_has
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.Handle.supplied -> CurveTensor.Handle.graph_get
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.Handle.supplied -> CurveTensor.Handle.atom_put
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.Handle.supplied
+CurveTensor.extension_iff -> CurveTensor.extend_factors -> CurveTensor.erase_match
+CurveTensor.extension_iff -> CurveTensor.extend_factors -> CurveTensor.erase_indices
+CurveTensor.extension_iff -> CurveTensor.extend_factors -> CurveTensor.erase_price
+CurveTensor.extension_iff -> CurveTensor.from_extension -> CurveTensor.factors_source
+CurveTensor.extension_iff -> CurveTensor.from_extension
+CurveTensor.extension_iff -> CurveTensor.factors_test -> CurveTensor.factors_test._simp_1_2 -> CurveTensor.marked
+CurveTensor.extension_iff -> CurveTensor.factors_test -> CurveTensor.weight_on -> CurveTensor.clean
+CurveTensor.extension_iff -> CurveTensor.factors_test -> CurveTensor.price_zero -> CurveTensor.packing
+CurveTensor.extension_iff -> CurveTensor.factors_test -> CurveTensor.price_zero
+CurveTensor.extension_iff -> CurveTensor.factors_test -> CurveTensor.weight_on -> CurveTensor.weight_cons
+CurveTensor.extension_iff -> CurveTensor.factors_test -> CurveTensor.weight_off
+CurveTensor.extension_iff -> CurveTensor.factors_test -> CurveTensor.weight_on
+CurveTensor.extension_iff -> CurveTensor.factors_test
+CurveTensor.extension_iff -> CurveTensor.extend_factors -> CurveTensor.erase_twice
+CurveTensor.extension_iff -> CurveTensor.extend_factors
+Proof term paths PASS: 78
+Local module replay PASS 16
+leanchecker --fresh CurveAudit
+replaying CurveAudit with --fresh
+Kernel replay PASS

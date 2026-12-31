@@ -1,0 +1,88 @@
+import CrossRank
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SixRows."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SixRows.fromTests ``SixRows.fromPairing
+  proofChain env ``SixRows.fromTests ``SixRows.trade
+  proofChain env ``SixRows.fromTests ``SixRows.pairedWords
+  proofChain env ``SixRows.fromTests ``SixRows.twoSteps
+  proofChain env ``SixRows.fromTests ``SixRows.assemble
+  proofChain env ``SixRows.fromTests ``SixRows.pairFromCounts
+  proofChain env ``SixRows.fromTests ``SixRows.peelPair
+  proofChain env ``SixRows.fromTests ``SixRows.removePair
+  proofChain env ``SixRows.fromTests ``SixRows.hasMate
+  proofChain env ``SixRows.fromTests ``SixRows.lineCount
+  proofChain env ``SixRows.fromTests ``SixRows.goodOfTests
+  proofChain env ``SixRows.fromTests ``SixRows.readCounts
+  proofChain env ``SixRows.fromTests ``SixRows.contribution
+  proofChain env ``SixRows.fromTests ``SixRows.separate
+  proofChain env ``SixRows.fromTests ``SixRows.total
+  proofChain env ``SixRows.fromTests ``SixRows.orthogonal
+  proofChain env ``SixRows.fromTests ``SixRows.shiftSum
+  proofChain env ``SixRows.fromTests ``SixRows.diagonal
+  proofChain env ``SixRows.small ``SixRows.freeSmall
+  proofChain env ``SixRows.small ``SixRows.hitThree
+  proofChain env ``SixRows.small ``SixRows.mass
+  proofChain env ``SixRows.small ``SixRows.triple
+  proofChain env ``SixRows.small ``SixRows.single
+  proofChain env ``SixRows.small ``SixRows.pairTotal
+  proofChain env ``SixRows.small ``SixRows.orthogonal
+  proofChain env ``SixRows.small ``SixRows.shiftSum
+  proofChain env ``SixRows.small ``SixRows.mismatch
+  proofChain env ``SixRows.small ``SixRows.expandThree
+  proofChain env ``SixRows.small ``SixRows.saturated
+  proofChain env ``SixRows.small ``SixRows.pack
+  proofChain env ``SixRows.small ``SixRows.joinSlots
+  proofChain env ``SixRows.small ``SixRows.extendTo
+  proofChain env ``SixRows.small ``SixRows.extend
+  proofChain env ``SixRows.small ``SixRows.extra
+  proofChain env ``SixRows.small ``SixRows.costEq
+  proofChain env ``SixRows.small ``SixRows.writePrepared
+  proofChain env ``SixRows.small ``SixRows.countAll
+  proofChain env ``SixRows.small ``SixRows.best
+  proofChain env ``SixRows.small ``SixRows.optimal
+  proofChain env ``SixRows.small ``SixRows.testCost
+  proofChain env ``SixRows.small ``SixRows.visibleAt
+  proofChain env ``SixRows.small ``SixRows.readCounts
+  proofChain env ``SixRows.small ``SixRows.loadBound
+  proofChain env ``SixRows.small ``SixRows.bound
+  proofChain env ``SixRows.small ``SixRows.upper
+  proofChain env ``SixRows.small ``SixRows.opposite
+  proofChain env ``SixRows.small ``SixRows.loadHit
+  proofChain env ``SixRows.small ``SixRows.direct
+  proofChain env ``SixRows.freedom ``SixRows.direct
+  proofChain env ``SixRows.freedom ``SixRows.measuresAll
+  proofChain env ``SixRows.freedom ``SixRows.invertTest
+  proofChain env ``SixRows.compensated ``SixRows.parameters
+  proofChain env ``SixRows.compensated ``SixRows.fermat
+  proofChain env ``SixRows.compensated ``SixRows.crossing
+  proofChain env ``SixRows.compensated ``SixRows.signatures
+  proofChain env ``SixRows.compensated ``SixRows.rankOutput
+  proofChain env ``SixRows.compensated ``SixRows.rankFromDet
+  proofChain env ``SixRows.compensated ``SixRows.noTop
+  proofChain env ``SixRows.compensated ``SixRows.rankRaw

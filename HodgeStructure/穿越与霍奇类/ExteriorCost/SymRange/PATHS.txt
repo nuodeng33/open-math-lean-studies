@@ -1,0 +1,96 @@
+import SymCostOptimal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SymCost.", "RectCap."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SymCost.all_widths ``SymCost.small_group
+  proofChain env ``SymCost.all_widths ``SymCost.no_small_group
+  proofChain env ``SymCost.all_widths ``SymCost.count_both_signs
+  proofChain env ``SymCost.all_widths ``SymCost.joint_split
+  proofChain env ``SymCost.all_widths ``SymCost.shade_split
+  proofChain env ``SymCost.all_widths ``SymCost.joint_placement
+  proofChain env ``SymCost.all_widths ``SymCost.choose_positive
+  proofChain env ``SymCost.all_widths ``SymCost.thin_rows
+  proofChain env ``SymCost.all_widths ``SymCost.count_sparse
+  proofChain env ``SymCost.all_widths ``SymCost.rounded_band
+  proofChain env ``SymCost.all_widths ``SymCost.strict_spread
+  proofChain env ``SymCost.all_widths ``SymCost.gap_spread
+  proofChain env ``SymCost.all_widths ``SymCost.band_shrink
+  proofChain env ``SymCost.all_widths ``SymCost.band_exact
+  proofChain env ``SymCost.all_widths ``RectCap.cut
+  proofChain env ``SymCost.all_widths ``SymCost.row_light
+  proofChain env ``SymCost.all_widths ``SymCost.list_mass
+  proofChain env ``SymCost.all_widths ``SymCost.plan
+  proofChain env ``SymCost.all_widths ``SymCost.prefix_partition
+  proofChain env ``SymCost.all_widths ``SymCost.slot_capacity
+  proofChain env ``SymCost.continuous_ten ``SymCost.sign_replacement
+  proofChain env ``SymCost.continuous_ten ``SymCost.all_widths
+  proofChain env ``SymCost.continuous_ten ``SymCost.binary_small
+  proofChain env ``SymCost.continuous_ten ``RectCap.exactTest
+  proofChain env ``SymCost.continuous_ten ``RectCap.lowest_ten
+  proofChain env ``SymCost.continuous_pair ``SymCost.one_pair_capacity
+  proofChain env ``SymCost.continuous_pair ``SymCost.many_necessary
+  proofChain env ``SymCost.peak_exact ``SymCost.peak_grade
+  proofChain env ``SymCost.peak_exact ``SymCost.midpoint_card
+  proofChain env ``SymCost.peak_exact ``SymCost.centre_odd
+  proofChain env ``SymCost.peak_exact ``SymCost.centre_even
+  proofChain env ``SymCost.peak_exact ``SymCost.room_middle
+  proofChain env ``SymCost.peak_exact ``SymCost.next_residue
+  proofChain env ``SymCost.peak_exact ``SymCost.count_gap
+  proofChain env ``SymCost.peak_exact ``SymCost.room_sum
+  proofChain env ``SymCost.peak_exact ``SymCost.tail_jump
+  proofChain env ``SymCost.peak_exact ``SymCost.first_centre
+  proofChain env ``SymCost.peak_exact ``SymCost.second_centre
+  proofChain env ``SymCost.peak_exact ``SymCost.move_even
+  proofChain env ``SymCost.peak_exact ``SymCost.move_odd
+  proofChain env ``SymCost.peak_exact ``SymCost.top_value
+  proofChain env ``SymCost.peak_exact ``SymCost.attains_top
+  proofChain env ``SymCost.peak_exact ``SymCost.saturated_grade
+  proofChain env ``SymCost.peak_exact ``SymCost.saturated_count
+  proofChain env ``SymCost.peak_exact ``SymCost.dimension_bound
+  proofChain env ``SymCost.peak_exact ``SymCost.all_charge
+  proofChain env ``SymCost.peak_exact ``SymCost.target_charge
+  proofChain env ``SymCost.peak_exact ``SymCost.total_uses
+  proofChain env ``SymCost.peak_exact ``SymCost.to_corner
+  proofChain env ``SymCost.peak_exact ``SymCost.winner_bound
+  proofChain env ``SymCost.peak_exact ``SymCost.positive_part
+  proofChain env ``SymCost.peak_exact ``SymCost.stratum_card
+  proofChain env ``SymCost.peak_exact ``SymCost.split_union
+  proofChain env ``SymCost.peak_exact ``SymCost.no_tie
+  proofChain env ``SymCost.peak_exact ``SymCost.half_winners
+  proofChain env ``SymCost.peak_exact ``SymCost.assemble
+  proofChain env ``SymCost.peak_exact ``SymCost.totals_vector
+  proofChain env ``SymCost.peak_exact ``SymCost.same_side
+  proofChain env ``SymCost.peak_exact ``SymCost.winner_mass
+  proofChain env ``SymCost.peak_exact ``SymCost.active_sum
+  proofChain env ``SymCost.peak_exact ``SymCost.active_size
+  proofChain env ``SymCost.sharp_six ``SymCost.elite_3
+  proofChain env ``SymCost.sharp_six ``SymCost.assemble
+  proofChain env ``SymCost.sharp_six ``SymCost.dimension_bound
+  proofChain env ``SymCost.sharp_six ``SymCost.winner_mass
+  proofChain env ``SymCost.sharp_decade ``SymCost.elite_5
+  proofChain env ``SymCost.sharp_decade ``SymCost.saturated_grade
+  proofChain env ``SymCost.sharp_decade ``SymCost.same_side

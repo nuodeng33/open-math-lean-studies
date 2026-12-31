@@ -1,0 +1,272 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CubicEdge 81e85686e7b3cc716929c7e7d7d1a538eecce6089d42ceee53234acf2dcf8b37
+CubicArrays 20751b37a6c3cf1114d691584a94f14cbef07bc096cfd59a80a1ada6b86d6782
+CubicLink f61a57c51557263ed4d19168dd540a93b485c3c943e49ed0d2470c8ccd482475
+CubicGate 094b2ad565b5cccf9297d2557448f6fb4dbf6ec65db444029364099fd60e112a
+CubicCritical a9f7c8dda9e6da43da6d2bb2e9639c3d1399c96d428bf1325db1d4c55c78df6b
+TriangleArray 51013448dbb25aaa9acc4e9c58c2f3ded31bb931a5c89ed1d323355c03a55904
+TriangleRead 5f35abadb1726cb47073acc0b53114102bf55533c598f2b984df14409a829230
+TriangleResidual 70e29eccdbba6e60b9d2662cd2ac26a72b9dbc50c4e37f2bd5621e28b0eb01aa
+TriangleTerms a576e32e278b166de8378bf7867f9b80465ce5dc2d0c13bdfc392236d01f7057
+TriangleNorms 2b80e4cb0cb92d5577417c6addab00b7a9c56dfea4e6ccbfe42c7cc1b8df6f1e
+TriangleBounds 39fca79d2f417f9a77847fbaaafad7c271386b519047f4136bd8c5e3b004bbcd
+TriangleSecond 1c1de35d15b895668fe1d5d58bfcf042668ed96dc3d2fc7c3b3de7e1c18f3daa
+TriangleFirst 2ad6f7176476c99f7b46de660faea5825d858371f1f8d64aa17cb6d73720ae7f
+TriangleMain f6385b98a56715e3ab6372f867e0487b74aaeba40ab272c592545a8e1bf927cc
+TriangleShape b8226eb7b90ccb745c3f45ab140f14ad4d4771f2cedcf39cf4e4ef03fdb3ad2c
+TriangleExact fb1081a40163cd611b28f790e2f9d6260f7ae9edb67c54727aa74ace6a939ab4
+TriangleProduct b4c10b3be9eb09e00675bce3088e29f9559c5ab9ecebcd31f66a9b9ae98ca2cb
+TriangleBasis f5d4b8b75b05958ba152ed81de86c4e49049fc888d7e649cec83ec2056ad96e2
+TriangleSlice d0b9282d4aec897558b25e36f17010c61737973a39b889e5b6d84f8159e7e80e
+TriangleAxes 996c4e1541970d032a729d22c2c1c9ae1e2f0e389f433239c09db12790ac2945
+TriangleSort 5b0d08aa001d9ac4b44d15926098cc06a2371eec5360fc3d3690378d60e43617
+TrianglePeak a6ce23268d48e8adff23a5b317862c8a1403734acda762217e102261e716da6b
+TriangleCoordinates 9c5c8f5727c682c4fcdb6396b4434d3c9b0b205777670cc961f2f98bf16af19c
+TriangleMaximum abcd8f319928aadb7bea7823d6a311182007c2cdc8f7630ea30a67f563bd8f20
+TriangleScale cb02b6c5b8f1de81d485bf6abd0efea6f89daceb9ba798a0e9c9e166f6a15e4f
+TriangleSharp 450b563129db917ba1807c135650f927d8a7a593a6f85cc540cc7a9c9b275fe7
+TriangleEquality 732cacf09420b9fd697e398674189e5b5ad431c0d26b46aa353b9a31083bcf70
+TriangleSurface 29d816be6ddf3264680f40932418777b9068f90e3808afdd0d1c74d50b6ac3bb
+TriangleAudit 7e75c81e3ac71c82a392ae355c3b1af9061916e906fc0ee1cdf9009da9d37905
+'TriangleReturn.Cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.gramMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.diagPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.diagVS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.gramHead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.gramHeadRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.gramSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.gramRowRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.vMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.rowMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.normColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.graphHead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.weightedRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.graphRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.resid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.headMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.rowTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.normResid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.mixedRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.lowRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.normAdjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.cubicAdjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.innerVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.innerCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.innerMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.innerDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.quadDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.graphResid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.graphSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.v_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.e_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.named' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Names.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.dBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Names.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Names.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Names.vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.normFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Names.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Names.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Names.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Names.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Names.secondBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.cubicFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.wtFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.rowFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.poly1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.poly2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.positiveHead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Names.massFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.forceCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.forcePositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Names.negativeHead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.forceValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.zeroArray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.zeroPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.zeroCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.triangleNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.triangleZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Peak.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Peak.val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Peak.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Peak.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Peak.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.linExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.linPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.bilPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.bilEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.sliceGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.sliceEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.gramCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.evalCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.evalEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.evalExpand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.zeroOtherBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.energyBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.restrictB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.sliceEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.sliceEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.symmetricEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.eigens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.axisCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.extendAxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.sliceBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.chooseAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.noEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.tangentExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.tangentTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.fromAxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.fromAxes_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.applyChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.pureExpand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.continuousPure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.topIf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.maximize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.scaleSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.scaleEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.scaleGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.scaleGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.vanishScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.energyNN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.Triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.atPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.elementaryValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.harmonicSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.harmonicChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.sharpExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.sharpTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.onceZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.sampleCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.sampleRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.sampleTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.sampleFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.samplePositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.binaryJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReturn.binaryEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 147 declarations
+Clean build PASS (base and local files)
+Inspector bfb5919674a06c5dc8d91a9474a64b03cac227dc1977dde0a7057616fc452275
+TriangleReturn.nonzero -> TriangleReturn.quarter
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.maximize
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.maximize -> TriangleReturn.topIf
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.maximize -> TriangleReturn.continuousPure
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.maximize -> TriangleReturn.continuousPure -> TriangleReturn.pureExpand
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.sliceBasis
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.sliceBasis -> TriangleReturn.eigens
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.sliceBasis -> TriangleReturn.eigens -> TriangleReturn.symmetricEnd
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.sliceBasis -> TriangleReturn.eigens -> TriangleReturn.sliceEntry
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.sliceBasis -> TriangleReturn.extendAxes
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.sliceBasis -> TriangleReturn.extendAxes -> TriangleReturn.axisCount
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.energyBasis
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.zeroOtherBasis
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.zeroOtherBasis -> TriangleReturn.evalEqual
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.zeroOtherBasis -> TriangleReturn.evalExpand
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.energyBasis -> TriangleReturn.bilEqual
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.energyBasis -> TriangleReturn.linPair
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.maximize -> TriangleReturn.continuousPure -> TriangleReturn.pureExpand -> TriangleReturn.linExpansion
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.chooseAxis
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.chooseAxis -> TriangleReturn.relabel
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.noEmpty
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.fromAxes_val
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.fromAxes
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.fromAxes -> TriangleReturn.fromAxes._proof_1 -> TriangleReturn.tangentTest
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.fromAxes -> TriangleReturn.fromAxes._proof_1 -> TriangleReturn.tangentTest -> TriangleReturn.tangentExpansion
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.Peak.normal -> CubicReturn.peakZero
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.Peak.normal
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.heavy
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.positiveHead
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.heavy -> TriangleReturn.poly1
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.positiveHead -> TriangleReturn.poly2
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.forcePositive
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.forcePositive -> TriangleReturn.forceCone
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.massFloor
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.secondBound
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.secondBound -> TriangleReturn.clash
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.secondBound -> TriangleReturn.Names.second
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.secondBound -> TriangleReturn.Names.second -> TriangleReturn.graphSecond
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.secondBound -> TriangleReturn.Names.second -> TriangleReturn.graphSecond -> TriangleReturn.graphResid
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.secondBound -> TriangleReturn.Names.second -> TriangleReturn.graphSecond -> TriangleReturn.graphResid -> TriangleReturn.mixedRows
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.secondBound -> TriangleReturn.Names.second -> TriangleReturn.graphSecond -> TriangleReturn.graphResid -> TriangleReturn.lowRows
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.secondBound -> TriangleReturn.Names.second -> TriangleReturn.Names.diag
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.secondBound -> TriangleReturn.Names.second -> TriangleReturn.Names.quad
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.secondBound -> TriangleReturn.Names.second -> TriangleReturn.Names.vec
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.secondBound -> TriangleReturn.Names.second -> TriangleReturn.Names.cube
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.secondBound -> TriangleReturn.Names.second -> TriangleReturn.Names.mix
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.secondBound -> TriangleReturn.Names.second -> TriangleReturn.Names.total
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.secondBound -> TriangleReturn.Names.second -> TriangleReturn.Names.vec -> CubicReturn.matrixDot
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.secondBound -> TriangleReturn.Names.second -> TriangleReturn.Names.cube -> CubicReturn.smallTri
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.normColumn -> TriangleReturn.gramRowRow
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.normColumn -> TriangleReturn.gramHead -> TriangleReturn.diagPair
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.heavy -> TriangleReturn.cubicFloor
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.heavy -> TriangleReturn.rowFloor
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.normResid
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.normColumn
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.heavy -> TriangleReturn.graphHead
+TriangleReturn.nonzero -> TriangleReturn.quarter -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.forceValue -> TriangleReturn.Names.negativeHead -> TriangleReturn.Names.secondBound -> TriangleReturn.Names.second -> TriangleReturn.graphSecond -> TriangleReturn.graphRow
+TriangleReturn.classify -> TriangleReturn.quarter
+TriangleReturn.classify -> TriangleReturn.atPeak
+TriangleReturn.classify -> TriangleReturn.triangleZero
+TriangleReturn.classify -> TriangleReturn.triangleNorm
+TriangleReturn.classify -> TriangleReturn.zeroOtherBasis
+TriangleReturn.classify -> TriangleReturn.energyBasis
+TriangleReturn.classify -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape
+TriangleReturn.classify -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.zeroArray
+TriangleReturn.classify -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.zeroCube -> TriangleReturn.zeroPlane
+TriangleReturn.classify -> TriangleReturn.atPeak -> TriangleReturn.applyChart -> TriangleReturn.Peak.sharp -> TriangleReturn.shape -> TriangleReturn.zeroCube
+TriangleReturn.sharpTwo -> TriangleReturn.sharpExample
+TriangleReturn.sharpTwo -> TriangleReturn.sharpExample -> TriangleReturn.harmonicChart
+TriangleReturn.sharpTwo -> TriangleReturn.sharpExample -> TriangleReturn.harmonicSymmetric
+TriangleReturn.sharpTwo -> TriangleReturn.sharpExample -> TriangleReturn.triangleZero
+TriangleReturn.sharpTwo -> TriangleReturn.sharpExample -> TriangleReturn.triangleNorm
+TriangleReturn.binaryJump -> TriangleReturn.onceZero
+TriangleReturn.binaryJump -> TriangleReturn.sampleCost
+TriangleReturn.binaryJump -> TriangleReturn.sampleRead
+TriangleReturn.binaryEdge -> TriangleReturn.triangleZero
+TriangleReturn.binaryEdge -> TriangleReturn.triangleNorm
+TriangleReturn.samplePositive -> TriangleReturn.sampleFormula
+TriangleReturn.samplePositive -> TriangleReturn.sampleFormula -> TriangleReturn.sampleRead
+Proof term paths PASS: 85
+Additional module replay PASS 24
+leanchecker --fresh TriangleAudit
+replaying TriangleAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,83 @@
+import CubicFinal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["CubicReturn."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.rootValue
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.recover
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.network_eq
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.slicesNorm
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.quietZero
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.peakZero
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.slicesEqual
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.produce
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.threshold
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.total_norm
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.total_slices
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.energySlices
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.smallTriple
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.decomposition
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.smallEdge
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.matrixDot
+  proofChain env ``CubicReturn.explicitSuccess ``CubicReturn.smallTri
+  proofChain env ``CubicReturn.recoverExplicit ``CubicReturn.rationalGate
+  proofChain env ``CubicReturn.recoverExplicit ``CubicReturn.threshold
+  proofChain env ``CubicReturn.recoverExplicit ``CubicReturn.peakZero
+  proofChain env ``CubicReturn.recoverExplicit ``CubicReturn.smallEdge
+  proofChain env ``CubicReturn.recoverExplicit ``CubicReturn.smallTri
+  proofChain env ``CubicReturn.powers ``CubicReturn.smallPower
+  proofChain env ``CubicReturn.powers ``CubicReturn.findSmall
+  proofChain env ``CubicReturn.powers ``CubicReturn.oneBand
+  proofChain env ``CubicReturn.powers ``CubicReturn.bandBudget
+  proofChain env ``CubicReturn.powers ``CubicReturn.budget
+  proofChain env ``CubicReturn.powers ``CubicReturn.deficit
+  proofChain env ``CubicReturn.powers ``CubicReturn.tail
+  proofChain env ``CubicReturn.powers ``CubicReturn.pairedPowers
+  proofChain env ``CubicReturn.powers ``CubicReturn.Gauges.splitPower
+  proofChain env ``CubicReturn.powers ``CubicReturn.Gauges.nucPower
+  proofChain env ``CubicReturn.powers ``CubicReturn.Gauges.opPower
+  proofChain env ``CubicReturn.powers ``CubicReturn.Gauges.gapPower
+  proofChain env ``CubicReturn.cubicAverage ``CubicReturn.cubicEnvelope
+  proofChain env ``CubicReturn.signed_isolation ``CubicReturn.signedForm
+  proofChain env ``CubicReturn.signed_isolation ``CubicReturn.signedValue
+  proofChain env ``CubicReturn.null_slices ``CubicReturn.signedForm
+  proofChain env ``CubicReturn.null_slices ``CubicReturn.signedValue
+  proofChain env ``CubicReturn.smallCov ``CubicReturn.affineAvg
+  proofChain env ``CubicReturn.smallCov ``CubicReturn.avgLe
+  proofChain env ``CubicReturn.smallCov ``CubicReturn.Major.hermite
+  proofChain env ``CubicReturn.smallCov ``CubicReturn.Major.step
+  proofChain env ``CubicReturn.smallCov ``CubicReturn.Major.valid
+  proofChain env ``CubicReturn.smallCov ``CubicReturn.Major.hit
+  proofChain env ``CubicReturn.smallCov ``CubicReturn.Major.formula
+  proofChain env ``CubicReturn.smallCov ``CubicReturn.Major.recurrence
+  proofChain env ``CubicReturn.smallCov ``CubicReturn.Major.dominates
+  proofChain env ``CubicReturn.signBound ``CubicReturn.signedMeans
+  proofChain env ``CubicReturn.signBound ``CubicReturn.aboveChord
+  proofChain env ``CubicReturn.signBound ``CubicReturn.belowTangent
+  proofChain env ``CubicReturn.signBound ``CubicReturn.chord
+  proofChain env ``CubicReturn.signBound ``CubicReturn.tangent
+  proofChain env ``CubicReturn.signBound ``CubicReturn.affineAvg
+  proofChain env ``CubicReturn.signBound ``CubicReturn.avgLe

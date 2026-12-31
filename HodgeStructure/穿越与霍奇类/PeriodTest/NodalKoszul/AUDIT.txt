@@ -1,0 +1,57 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+NKSwap e7296692d95df7be7df8b54c5eb0c080357e136f8517634a9ff301d50712fb5a
+NKTransfer b7cb0f7d29bb79391eaf7d5cfee7ee00b11fff659e85f1ad668d7b2c55b9eeb3
+NKKernel 04e87e2aac85a921f432faefa3602edfbec19da01577d274f7a114291bfdcb21
+NKHiggs d58f4f0cd3b3a8361fdf6add4721a1261acf426eb5731f650c9652fc4174bcc2
+NKAudit 9b7140756fbd46c7e0e1a96d84a60e74596c817219108571faaadea690c7acdb
+'NodalKoszul.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.Symmetric' depends on axioms: [propext, Quot.sound]
+'NodalKoszul.Descends' depends on axioms: [propext, Quot.sound]
+'NodalKoszul.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.double_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.high_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.low_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.product_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.ExactRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.rel_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.factor_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.descends_of_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.exact_of_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.exact_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.unique_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalKoszul.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 21 declarations
+Clean build PASS (local files)
+Inspector 011b18bf1dbd499c1042cbd4867a013ef3c4df0a69b0f8a81066d4e4803a516a
+NodalKoszul.solve -> NodalKoszul.row
+NodalKoszul.solve -> NodalKoszul.Symmetric
+NodalKoszul.solve -> NodalKoszul.descends_of_exact -> NodalKoszul.Descends
+NodalKoszul.solve -> NodalKoszul.exact_transfer -> NodalKoszul.transfer -> NodalKoszul.block
+NodalKoszul.solve -> NodalKoszul.exact_transfer -> NodalKoszul.transfer -> NodalKoszul.high_exchange -> NodalKoszul.double_swap
+NodalKoszul.solve -> NodalKoszul.exact_transfer -> NodalKoszul.transfer -> NodalKoszul.high_exchange
+NodalKoszul.solve -> NodalKoszul.exact_transfer -> NodalKoszul.transfer -> NodalKoszul.low_exchange
+NodalKoszul.solve -> NodalKoszul.exact_transfer -> NodalKoszul.transfer
+NodalKoszul.solve -> NodalKoszul.ExactRows -> NodalKoszul.product
+NodalKoszul.solve -> NodalKoszul.descends_of_exact -> NodalKoszul.product_tmul
+NodalKoszul.solve -> NodalKoszul.descends_of_exact -> NodalKoszul.coeff
+NodalKoszul.solve -> NodalKoszul.ExactRows -> NodalKoszul.relations
+NodalKoszul.solve -> NodalKoszul.ExactRows
+NodalKoszul.solve -> NodalKoszul.exact_transfer -> NodalKoszul.exact_of_descends -> NodalKoszul.rel_le
+NodalKoszul.solve -> NodalKoszul.descends_of_exact -> NodalKoszul.factor_linear
+NodalKoszul.solve -> NodalKoszul.descends_of_exact
+NodalKoszul.solve -> NodalKoszul.exact_transfer -> NodalKoszul.exact_of_descends
+NodalKoszul.solve -> NodalKoszul.exact_transfer
+NodalKoszul.solve -> NodalKoszul.annihilate
+NodalKoszul.solve -> NodalKoszul.unique_rows
+Proof term paths PASS: 20
+Local module replay PASS 5
+leanchecker --fresh NKAudit
+replaying NKAudit with --fresh
+Kernel replay PASS

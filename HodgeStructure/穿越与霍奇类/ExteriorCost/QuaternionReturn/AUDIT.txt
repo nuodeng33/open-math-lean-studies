@@ -1,0 +1,62 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+QuaternionPlane 80b762ae92d8231aad1cde50748e819947abb5d04b79f710a0fd2145c73fe159
+QuaternionSpan 0136f75cd215206073018ccefc7a8e76bdd90d2b40250d07ffb95a138d269f5d
+QuaternionCross ea344335be94ddca9374bda1cf9ee1e26218676446d859fe2a7ac37f124f266e
+QuaternionGroup af4f29335e84e84dbb220109798192849b2b417aa0f5b9e8c7a8535e081570b4
+QuaternionAudit 3b49b13124dc939529a98987d86070f2e7bb61ba174887f27001c19da838fd65
+'QuaternionReturn.Plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.A_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.B_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.C_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.C_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.localTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.sumSheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.diffSheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.sheets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.Seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.cross_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.separateWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.Lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.LiftedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.obtain_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternionReturn.coeff_square' depends on axioms: [propext]
+'QuaternionReturn.crossing' depends on axioms: [propext]
+'QuaternionReturn.palindrome' depends on axioms: [propext]
+'QuaternionReturn.extract' depends on axioms: [propext]
+'QuaternionReturn.bracket' depends on axioms: [propext]
+Axiom audit PASS: 31 declarations
+Clean build PASS (base and local files)
+Inspector c9d81a44a0e2b9cd75600ed485c0adfb2af7965288c2a033c6a4987053627ca9
+QuaternionReturn.obtain_all -> QuaternionReturn.cross_full
+QuaternionReturn.obtain_all -> QuaternionReturn.transfer
+QuaternionReturn.obtain_all -> QuaternionReturn.transfer -> QuaternionReturn.isolate
+QuaternionReturn.obtain_all -> QuaternionReturn.cross_full -> QuaternionReturn.both -> QuaternionReturn.sheets
+QuaternionReturn.obtain_all -> QuaternionReturn.cross_full -> QuaternionReturn.both -> QuaternionReturn.separate
+QuaternionReturn.obtain_all -> QuaternionReturn.cross_full -> QuaternionReturn.both
+QuaternionReturn.obtain_all -> QuaternionReturn.cross_full -> QuaternionReturn.decomp
+QuaternionReturn.obtain_all -> QuaternionReturn.cross_full -> QuaternionReturn.C_add
+QuaternionReturn.obtain_all -> QuaternionReturn.cross_full -> QuaternionReturn.C_sub
+QuaternionReturn.obtain_all -> QuaternionReturn.cross_full -> QuaternionReturn.A_sq
+QuaternionReturn.obtain_all -> QuaternionReturn.cross_full -> QuaternionReturn.B_sq
+QuaternionReturn.obtain_all -> QuaternionReturn.cross_full -> QuaternionReturn.C_add -> QuaternionReturn.anti
+QuaternionReturn.extract -> QuaternionReturn.palindrome -> QuaternionReturn.crossing
+QuaternionReturn.extract -> QuaternionReturn.palindrome
+QuaternionReturn.extract -> QuaternionReturn.coeff_square
+Proof term paths PASS: 15
+Additional module replay PASS 5
+leanchecker --fresh QuaternionAudit
+replaying QuaternionAudit with --fresh
+Kernel replay PASS

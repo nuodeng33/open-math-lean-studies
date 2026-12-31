@@ -1,0 +1,216 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+RectCapBound 65ea5cfe9d6b38ecc1637542f4985b4883a3176f46df34bfd515b3a52c5595e7
+RectCapExact 28a5a856ad0d60e04655df4bb947890c500cc8a80fd8ede44d7a4e9ebc703b7a
+SymCostOrbit 48c071f96e46fcfd671471362d82fc93c30b486e38c272614ff27f26334531d9
+SymCostSingle 62114937e1f23218b6808d470686942b739f3ddc63391122c18b4ff1af7e1075
+SymCostColumn 94b0d6a7d3839fac9232d8e4800264c4d5dd080873edc21a602a48cda092cfc9
+SymCostRound cb560ca3849721b8b5f6bd01d0028cd648444e08ab095cbb5c36bc813217d1ce
+SymCostLower e0fc75a87bd0eca39ce77dfbd9e21c0e11ec1c5cc8964512f644162faf3fa1f0
+SymCostBlocks 633712ba8ac99c7625d946992530b6b06715669b65083d07a80e88e1c4a58011
+SymCostExact c4bbf4737cec9b638a54fdbcaa4e03a04a09a4fb8302afaef9afc139c6ea1935
+SymCostSix 5a94400ce3bd6a3cace26f4a61bb39c35f848a31e4f50a21e17756e91b55e2ff
+SymCostWeyl c7551e3848faaa393ea41c054745d22b20ff82f83a56f198878a7fe203ad1dc3
+SymCostCounts e02ee6ef875acd0d43144d35214853a1a2ba382fb0b2da1bbe76e4c3ef987d77
+SymCostFill 824ccfb20556bc6fafea458ec3e22f0084011c3267d744095d2e8d6d6fb95143
+SymCostWeylExact 8c87b2b748a351d698fe94df86390b3c83bf213304de5ed08d99a40b8691626e
+SymCostTariff 435755c228195cb48d9c499f0adf0bf417167d2e870d6dd7da88aecc6a59e1b6
+SymCostMany 1113cdc28e7487f9692988b801ee7f5772934fb247bb2293b4cd901af95fd06f
+SymCostContinuous 9e583ede249b676ed201f1d41ec44bcf61572c5d1ddef15dd2f5601148e73545
+SymCostSparse 0feb6c50fe55f53575e44bf1b9475c03e5dc277e97844eaba091234ac968baae
+SymCostBand 29041966c36b42bd7befd1bdc76bb8f0a5f3a1729c08af174533c581406a5bae
+SymCostTransfer 4ecccdf6ff05927b5d3afeab6167f2056f4682fa337470fb4be8c50eaaacb613
+SymCostCorner 30ccf2b01c81eaadd714e47eb6912697382016ea4483837fb0290738b16de087
+SymCostHyper 4d52f7e1872967287e1b5e51e17f174a9451790fd764ab25c3178be0c7f1e33c
+SymCostMajority a5ec0953a5f732ea1bddca949ac6626922e80a83925ab4583eb664106849d971
+SymCostCommon ac72b71650e728eb18c71dacfb875de227045c195b6e716529d73a9bd02a0355
+SymCostExtrema 6b47f8a32d12744812ed89d767b840971d024089760690d48900e25d983ef758
+SymCostEqual f1bc829620c5a61662e9660c9a2d8a708515f6d77199c8a3d679666965e993ac
+SymCostAttain 79f083c91963a88fcf7df50d1f646a2bcb7f0abf556e24e4215676eff7aa176c
+SymCostTelescoping e882dba255d7843b1f150c44e3c818aec3666ccebfb70e38650db28a3ca29c12
+SymCostCentre bf034505e3274e74764e2730c016a155045dae7eb586d6550c99ed63e1430ab1
+SymCostOdd df4763304f9f023726beed36985e2d4348c87eeb7c0934156a1ae74d8221539f
+SymCostOptimal 986df82e4726344e2c0f2e84f786d09352a1f56cfc14fe4bce1ec74dbc5afadd
+SymRangeAudit 356afdf8190c037ba02f5fe11ee00edf2b0856120eb222eb8442eeba835c53a3
+'SymCost.joint_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.shade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.shade_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.small_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.no_small_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.orbit_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.Band' does not depend on any axioms
+'SymCost.band_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.band_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.strict_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.gap_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.rounded_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.thin_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.count_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.sparse_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.many_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.row_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.list_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.add_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.sign_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.continuous_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.continuous_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.Point' depends on axioms: [propext, Quot.sound]
+'SymCost.cloud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.cloud_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.cloud_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.cloud_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.score_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.score_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.vector_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.corner_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.to_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.stratum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.split_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.stratum_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.benefit' depends on axioms: [propext, Quot.sound]
+'SymCost.hypergeometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.Elite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.winners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.positive_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.winner_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.no_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.half_winners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.winner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.sweep_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.Common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.target_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.all_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.total_uses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.dimension_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.saturated_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.saturated_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.elite_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.elite_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.six_unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.ten_unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.score_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.same_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.totals_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.totals_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.totals_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.active_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.active_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.sharp_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.sharp_decade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.level' does not depend on any axioms
+'SymCost.residue' does not depend on any axioms
+'SymCost.next_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.count_gap' depends on axioms: [propext, Quot.sound]
+'SymCost.residue_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.tail' does not depend on any axioms
+'SymCost.tail_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.room_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.centre' does not depend on any axioms
+'SymCost.first_centre' depends on axioms: [propext]
+'SymCost.second_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.room_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.centre_zero' does not depend on any axioms
+'SymCost.centre_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.centre_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.centre_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.room_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.next_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.move_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.centre_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.move_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.IsTop' does not depend on any axioms
+'SymCost.top_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.top_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.nearestOdd' does not depend on any axioms
+'SymCost.attains_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.elite_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.midVolume' does not depend on any axioms
+'SymCost.midPower' does not depend on any axioms
+'SymCost.midpoint_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.midpoint_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.peak_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCost.peak_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 105 declarations
+Clean build PASS (base and local files)
+Inspector be78e0299f31bf01113d80736c4f7a2dc1d160a0ee4f222264257c3e64e0c764
+SymCost.all_widths -> SymCost.many_necessary -> SymCost.thin -> SymCost.orbit_many -> SymCost.small_group
+SymCost.all_widths -> SymCost.many_necessary -> SymCost.thin -> SymCost.orbit_many -> SymCost.no_small_group
+SymCost.all_widths -> SymCost.many_necessary -> SymCost.thin -> SymCost.orbit_many -> SymCost.no_small_group -> SymCost.count_both_signs
+SymCost.all_widths -> SymCost.many_necessary -> SymCost.thin -> SymCost.orbit_many -> SymCost.small_group -> SymCost.joint_split
+SymCost.all_widths -> SymCost.many_necessary -> SymCost.thin -> SymCost.orbit_many -> SymCost.small_group -> SymCost.shade_split
+SymCost.all_widths -> SymCost.many_necessary -> SymCost.thin -> SymCost.orbit_many -> SymCost.no_small_group -> SymCost.two_cards -> SymCost.joint_placement
+SymCost.all_widths -> SymCost.many_necessary -> SymCost.thin -> SymCost.orbit_many -> SymCost.no_small_group -> SymCost.choose_positive
+SymCost.all_widths -> SymCost.many_necessary -> SymCost.sparse_band -> SymCost.thin_rows
+SymCost.all_widths -> SymCost.many_necessary -> SymCost.sparse_band -> SymCost.count_sparse
+SymCost.all_widths -> SymCost.many_necessary -> SymCost.sparse_band -> SymCost.rounded_band
+SymCost.all_widths -> SymCost.many_necessary -> SymCost.sparse_band -> SymCost.rounded_band -> SymCost.strict_spread
+SymCost.all_widths -> SymCost.many_necessary -> SymCost.sparse_band -> SymCost.rounded_band -> SymCost.gap_spread
+SymCost.all_widths -> SymCost.many_necessary -> SymCost.band_shrink
+SymCost.all_widths -> SymCost.band_exact
+SymCost.all_widths -> SymCost.band_exact -> RectCap.cut
+SymCost.all_widths -> SymCost.add_large -> SymCost.row_light
+SymCost.all_widths -> SymCost.add_large -> SymCost.list_mass
+SymCost.all_widths -> SymCost.build_weyl -> SymCost.plan
+SymCost.all_widths -> SymCost.build_weyl -> SymCost.plan -> SymCost.prefix_partition
+SymCost.all_widths -> SymCost.build_weyl -> SymCost.plan -> SymCost.slot_capacity
+SymCost.continuous_ten -> SymCost.sign_replacement
+SymCost.continuous_ten -> SymCost.sign_replacement -> SymCost.all_widths
+SymCost.continuous_ten -> SymCost.ten_double_exact -> SymCost.ten_two -> SymCost.whole_tally -> SymCost.binary_small
+SymCost.continuous_ten -> SymCost.ten_double_exact -> RectCap.exactTest
+SymCost.continuous_ten -> SymCost.ten_double_exact -> RectCap.lowest_ten
+SymCost.continuous_pair -> SymCost.one_pair_capacity
+SymCost.continuous_pair -> SymCost.all_widths -> SymCost.many_necessary
+SymCost.peak_exact -> SymCost.peak_grade
+SymCost.peak_exact -> SymCost.midpoint_card
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.elite_all -> SymCost.top_value -> SymCost.top_side -> SymCost.move_even -> SymCost.next_odd -> SymCost.centre_odd
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.elite_all -> SymCost.top_value -> SymCost.top_side -> SymCost.move_even -> SymCost.centre_even
+SymCost.peak_exact -> SymCost.midpoint_value -> SymCost.room_middle
+SymCost.peak_exact -> SymCost.midpoint_value -> SymCost.room_middle -> SymCost.room_product -> SymCost.room_sum -> SymCost.tail_jump -> SymCost.residue_jump -> SymCost.next_residue
+SymCost.peak_exact -> SymCost.midpoint_value -> SymCost.room_middle -> SymCost.room_product -> SymCost.room_sum -> SymCost.tail_jump -> SymCost.residue_jump -> SymCost.count_gap
+SymCost.peak_exact -> SymCost.midpoint_value -> SymCost.room_middle -> SymCost.room_product -> SymCost.room_sum
+SymCost.peak_exact -> SymCost.midpoint_value -> SymCost.room_middle -> SymCost.room_product -> SymCost.room_sum -> SymCost.tail_jump
+SymCost.peak_exact -> SymCost.midpoint_value -> SymCost.room_middle -> SymCost.room_product -> SymCost.first_centre
+SymCost.peak_exact -> SymCost.midpoint_value -> SymCost.room_middle -> SymCost.room_product -> SymCost.second_centre
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.elite_all -> SymCost.top_value -> SymCost.top_side -> SymCost.move_even
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.elite_all -> SymCost.top_value -> SymCost.top_side -> SymCost.move_odd
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.elite_all -> SymCost.top_value
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.elite_all -> SymCost.attains_top
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.saturated_grade
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.saturated_grade -> SymCost.saturated_count
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.dimension_bound
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.dimension_bound -> SymCost.all_charge
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.dimension_bound -> SymCost.all_charge -> SymCost.target_charge
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.saturated_grade -> SymCost.total_uses
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.dimension_bound -> SymCost.sweep_bound -> SymCost.to_corner
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.dimension_bound -> SymCost.sweep_bound -> SymCost.winner_bound
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.dimension_bound -> SymCost.sweep_bound -> SymCost.winner_bound -> SymCost.positive_part
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.dimension_bound -> SymCost.sweep_bound -> SymCost.winner_bound -> SymCost.hypergeometric -> SymCost.stratum_card
+SymCost.peak_exact -> SymCost.peak_grade -> SymCost.dimension_bound -> SymCost.sweep_bound -> SymCost.winner_bound -> SymCost.hypergeometric -> SymCost.stratum_card -> SymCost.split_union
+SymCost.peak_exact -> SymCost.assemble -> SymCost.assemble._proof_4 -> SymCost.active_size -> SymCost.half_winners -> SymCost.no_tie
+SymCost.peak_exact -> SymCost.assemble -> SymCost.assemble._proof_4 -> SymCost.active_size -> SymCost.half_winners
+SymCost.peak_exact -> SymCost.assemble
+SymCost.peak_exact -> SymCost.assemble -> SymCost.assemble._proof_5 -> SymCost.totals_vector
+SymCost.peak_exact -> SymCost.assemble -> SymCost.assemble._proof_5 -> SymCost.totals_vector -> SymCost.same_side
+SymCost.peak_exact -> SymCost.assemble -> SymCost.assemble._proof_5 -> SymCost.totals_vector -> SymCost.totals_charge -> SymCost.winner_mass
+SymCost.peak_exact -> SymCost.assemble -> SymCost.assemble._proof_5 -> SymCost.active_sum
+SymCost.peak_exact -> SymCost.assemble -> SymCost.assemble._proof_4 -> SymCost.active_size
+SymCost.sharp_six -> SymCost.six_unrestricted -> SymCost.elite_3
+SymCost.sharp_six -> SymCost.assemble
+SymCost.sharp_six -> SymCost.six_unrestricted -> SymCost.dimension_bound
+SymCost.sharp_six -> SymCost.assemble -> SymCost.assemble._proof_5 -> SymCost.totals_vector -> SymCost.totals_charge -> SymCost.winner_mass
+SymCost.sharp_decade -> SymCost.ten_unrestricted -> SymCost.elite_5
+SymCost.sharp_decade -> SymCost.ten_unrestricted -> SymCost.saturated_grade
+SymCost.sharp_decade -> SymCost.assemble -> SymCost.assemble._proof_5 -> SymCost.totals_vector -> SymCost.same_side
+Proof term paths PASS: 68
+Additional module replay PASS 17
+leanchecker --fresh SymRangeAudit
+replaying SymRangeAudit with --fresh
+Kernel replay PASS

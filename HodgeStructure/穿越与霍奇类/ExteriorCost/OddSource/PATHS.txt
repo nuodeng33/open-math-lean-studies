@@ -1,0 +1,95 @@
+import OddFinal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["OddSource."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``OddSource.primeDetection ``OddSource.testTrivial
+  proofChain env ``OddSource.primeDetection ``OddSource.transitive_sylow
+  proofChain env ``OddSource.primeDetection ``OddSource.move
+  proofChain env ``OddSource.primeDetection ``OddSource.testOrder
+  proofChain env ``OddSource.Slices.odd ``OddSource.oddDetect
+  proofChain env ``OddSource.Slices.odd ``OddSource.rootDetect
+  proofChain env ``OddSource.Slices.odd ``OddSource.testTrivial
+  proofChain env ``OddSource.Slices.odd ``OddSource.transitive_sylow
+  proofChain env ``OddSource.Slices.odd ``OddSource.restrict_orbit
+  proofChain env ``OddSource.Slices.odd ``OddSource.move
+  proofChain env ``OddSource.Slices.odd ``OddSource.testOrder
+  proofChain env ``OddSource.Slices.odd ``OddSource.Slices.detect
+  proofChain env ``OddSource.Slices.odd ``OddSource.blockScalar
+  proofChain env ``OddSource.Slices.odd ``OddSource.centeredWeights
+  proofChain env ``OddSource.Slices.odd ``OddSource.phaseCount
+  proofChain env ``OddSource.Slices.odd ``OddSource.phasePower
+  proofChain env ``OddSource.Slices.odd ``OddSource.phaseSame
+  proofChain env ``OddSource.Slices.coprime ``OddSource.coprimeRead
+  proofChain env ``OddSource.Slices.coprime ``OddSource.unitRead
+  proofChain env ``OddSource.Slices.coprime ``OddSource.readsSpan
+  proofChain env ``OddSource.Slices.coprime ``OddSource.Slices.detect
+  proofChain env ``OddSource.Slices.coprime ``OddSource.blockScalar
+  proofChain env ``OddSource.reduceThree ``OddSource.Slices.full
+  proofChain env ``OddSource.reduceThree ``OddSource.fullThree
+  proofChain env ``OddSource.reduceThree ``OddSource.inverseThree
+  proofChain env ``OddSource.reduceThree ``OddSource.integerRows
+  proofChain env ``OddSource.reduceThree ``OddSource.fullRead
+  proofChain env ``OddSource.reduceThree ``OddSource.readsSpan
+  proofChain env ``OddSource.reduceThree ``OddSource.blockScalar
+  proofChain env ``OddSource.reduceFive ``OddSource.Slices.full
+  proofChain env ``OddSource.reduceFive ``OddSource.fullFive
+  proofChain env ``OddSource.reduceFive ``OddSource.inverseFive
+  proofChain env ``OddSource.reduceFive ``OddSource.integerRows
+  proofChain env ``OddSource.reduceFive ``OddSource.fullRead
+  proofChain env ``OddSource.reduceFive ``OddSource.readsSpan
+  proofChain env ``OddSource.reduceFive ``OddSource.blockScalar
+  proofChain env ``OddSource.cyclicFails ``OddSource.cyclicEquation
+  proofChain env ``OddSource.primitiveIff ``OddSource.shortResidue
+  proofChain env ``OddSource.primitiveIff ``OddSource.necessary
+  proofChain env ``OddSource.primitiveIff ``OddSource.dividesWord
+  proofChain env ``OddSource.primitiveIff ``OddSource.centerPair
+  proofChain env ``OddSource.primitiveIff ``OddSource.offset
+  proofChain env ``OddSource.sharp ``OddSource.simultaneous
+  proofChain env ``OddSource.sharp ``OddSource.strictlyBelow
+  proofChain env ``OddSource.sharp ``OddSource.topEntry
+  proofChain env ``OddSource.sharp ``OddSource.strictPair
+  proofChain env ``OddSource.sharp ``OddSource.thirdStep
+  proofChain env ``OddSource.sharp ``OddSource.pickPair
+  proofChain env ``OddSource.sharp ``OddSource.strictCenter
+  proofChain env ``OddSource.sharp ``OddSource.otherCenter
+  proofChain env ``OddSource.sharp ``OddSource.strictNonCoprime
+  proofChain env ``OddSource.sharp ``OddSource.liftShort
+  proofChain env ``OddSource.sharp ``OddSource.strictSmall
+  proofChain env ``OddSource.sharp ``OddSource.wordBound
+  proofChain env ``OddSource.sharp ``OddSource.correctResidue
+  proofChain env ``OddSource.sharp ``OddSource.shortResidue
+  proofChain env ``OddSource.sharp ``OddSource.centerPair
+  proofChain env ``OddSource.sharp ``OddSource.offset
+  proofChain env ``OddSource.sharp ``OddSource.center
+  proofChain env ``OddSource.sharp ``OddSource.smallDivisor
+  proofChain env ``OddSource.sharp ``OddSource.necessary
+  proofChain env ``OddSource.sharp ``OddSource.dividesWord
+  proofChain env ``OddSource.sharp ``OddSource.compress
+  proofChain env ``OddSource.sharp ``OddSource.jointMinimum
+  proofChain env ``OddSource.sharp ``OddSource.reachNeighbors
+  proofChain env ``OddSource.sharp ``OddSource.lowerNeighbors
+  proofChain env ``OddSource.sharp ``OddSource.coverPair

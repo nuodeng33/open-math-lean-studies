@@ -1,0 +1,49 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+IsoPair 529ad25949678c1706be63872f5849b00bdda110683f2f4f60ce19853d16c13d
+IsoSplit c8c1ea6c32be9a76231d3fa5dd2a622e879b579ef9e8d8156e3678366865f4d3
+IsoGenus 55cf11a69f8ba6edc2e0d170ea22639587248ad26b4882d4b40369031309456b
+IsoAudit afa13feda3874d389075ba0f123b6f50c0be72b5fa0496e529e94876d7067e84
+'IsotropicSpin.DualPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.Oppose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.onNull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.dimNull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.split_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.split_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.zero_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.SectionCount' does not depend on any axioms
+'IsotropicSpin.TwoLines' does not depend on any axioms
+'IsotropicSpin.small_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.genus_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsotropicSpin.forced_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 21 declarations
+Clean build PASS (base and local files)
+Inspector 310d5c5651da4b7d63619ea45c632f8ce7eb94ce38516db70e84acb1b7270aae
+IsotropicSpin.forced_genus -> IsotropicSpin.genus_budget
+IsotropicSpin.forced_genus -> IsotropicSpin.genus_budget -> IsotropicSpin.two_bound
+IsotropicSpin.forced_genus -> IsotropicSpin.genus_budget -> IsotropicSpin.two_bound -> IsotropicSpin.small_sections
+IsotropicSpin.forced_genus -> IsotropicSpin.genus_budget -> IsotropicSpin.variation
+IsotropicSpin.forced_genus -> IsotropicSpin.lower
+IsotropicSpin.forced_genus -> IsotropicSpin.jump
+IsotropicSpin.forced_genus -> IsotropicSpin.jump -> IsotropicSpin.split_pair
+IsotropicSpin.forced_genus -> IsotropicSpin.lower -> IsotropicSpin.split_single
+IsotropicSpin.forced_genus -> IsotropicSpin.jump -> IsotropicSpin.quarter
+IsotropicSpin.forced_genus -> IsotropicSpin.lower -> IsotropicSpin.half
+IsotropicSpin.forced_genus -> IsotropicSpin.lower -> IsotropicSpin.half -> IsotropicSpin.sides
+IsotropicSpin.forced_genus -> IsotropicSpin.jump -> IsotropicSpin.zero_pair -> IsotropicSpin.transverse
+IsotropicSpin.forced_genus -> IsotropicSpin.jump -> IsotropicSpin.zero_pair
+Proof term paths PASS: 13
+Additional module replay PASS 4
+leanchecker --fresh IsoAudit
+replaying IsoAudit with --fresh
+Kernel replay PASS

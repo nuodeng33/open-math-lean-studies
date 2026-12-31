@@ -1,0 +1,39 @@
+import StarWord
+import StarNormal
+
+#print axioms StarKernel.Form
+#print axioms StarKernel.Triple
+#print axioms StarKernel.reflect
+#print axioms StarKernel.cox
+#print axioms StarKernel.three
+#print axioms StarKernel.leaves
+#print axioms StarKernel.value
+#print axioms StarKernel.one_step
+#print axioms StarKernel.read_step
+#print axioms StarKernel.second
+#print axioms StarKernel.cube
+#print axioms StarKernel.Four
+#print axioms StarKernel.axis
+#print axioms StarKernel.axis_pair
+#print axioms StarKernel.cube_pair
+#print axioms StarKernel.cube_inv
+#print axioms StarKernel.outer_pair
+#print axioms StarKernel.step
+#print axioms StarKernel.product
+#print axioms StarKernel.loop
+#print axioms StarKernel.loop_act
+#print axioms StarKernel.diff
+#print axioms StarKernel.diff_val
+#print axioms StarKernel.square
+#print axioms StarKernel.nil3
+#print axioms StarKernel.not_nil2
+#print axioms StarKernel.shift
+#print axioms StarKernel.repetitions
+#print axioms StarKernel.orbit_injective
+#print axioms StarKernel.reverse
+#print axioms StarKernel.comm
+#print axioms StarKernel.actual
+#print axioms StarKernel.probe
+#print axioms StarKernel.center
+#print axioms StarKernel.primitive
+#print axioms StarKernel.normal

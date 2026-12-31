@@ -1,0 +1,70 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+StarTriple ce9b471fd7ab88379010ac4636fde61c8786dbad3719aa50f42d5068b6073d68
+StarProduct e29e1b01d28481e70ed9478bc921f6416d0733f0c9e06967a0ae1b49f6daf387
+StarComm 7ef9f4dacf43566682d9301328c83b53ddaacd60f40b636e6836d1e3c5f01a6f
+StarWord d68b11f85575d83cf106cf91f7e80f00829095c5b3a836eefd5e2cee6943b923
+StarNormal e06b4ce8111a96ebb57c0a218cf31b9015eb975a5773e9230bc467a7cd6ae403
+StarAudit d0e13d6b20fc7048ba276310271190bb8c12c762518c7c05a9cb34d8ae56c492
+'StarKernel.Form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.Triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.cox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.read_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.Four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.axis' does not depend on any axioms
+'StarKernel.axis_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.cube_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.cube_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.outer_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.loop_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.diff_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.nil3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.not_nil2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.repetitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.orbit_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarKernel.probe' depends on axioms: [propext]
+'StarKernel.center' depends on axioms: [propext]
+'StarKernel.primitive' depends on axioms: [propext]
+'StarKernel.normal' depends on axioms: [propext]
+Axiom audit PASS: 36 declarations
+Clean build PASS (base and local files)
+Inspector e8ad480a0e75c7b1361f086da73f0aab7d9f315ed8433a9b7712270224fa9966
+StarKernel.actual -> StarKernel.loop_act
+StarKernel.actual -> StarKernel.orbit_injective
+StarKernel.actual -> StarKernel.orbit_injective -> StarKernel.repetitions
+StarKernel.actual -> StarKernel.loop_act -> StarKernel.axis_pair
+StarKernel.actual -> StarKernel.loop_act -> StarKernel.product
+StarKernel.actual -> StarKernel.reverse
+StarKernel.actual -> StarKernel.reverse -> StarKernel.cube_inv
+StarKernel.actual -> StarKernel.reverse -> StarKernel.cube_inv -> StarKernel.cube
+StarKernel.actual -> StarKernel.reverse -> StarKernel.cube_inv -> StarKernel.cube_pair
+StarKernel.actual -> StarKernel.loop_act -> StarKernel.product -> StarKernel.outer_pair
+StarKernel.actual -> StarKernel.reverse -> StarKernel.cube_inv -> StarKernel.cube -> StarKernel.one_step
+StarKernel.actual -> StarKernel.reverse -> StarKernel.cube_inv -> StarKernel.cube -> StarKernel.second
+StarKernel.actual -> StarKernel.reverse -> StarKernel.cube_inv -> StarKernel.cube -> StarKernel.read_step
+StarKernel.nil3 -> StarKernel.square
+StarKernel.not_nil2 -> StarKernel.square -> StarKernel.diff_val
+StarKernel.normal -> StarKernel.center
+StarKernel.normal -> StarKernel.primitive
+Proof term paths PASS: 17
+Additional module replay PASS 6
+leanchecker --fresh StarAudit
+replaying StarAudit with --fresh
+Kernel replay PASS

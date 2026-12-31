@@ -1,0 +1,34 @@
+import TwentyFour
+
+#print axioms Sheets.forward
+#print axioms Sheets.every
+#print axioms Sheets.lap
+#print axioms Sheets.unfoldLap
+#print axioms Sheets.multiplicity
+#print axioms Sheets.topZero
+#print axioms Sheets.parity
+#print axioms Sheets.primitive
+#print axioms Sheets.divided
+#print axioms Sheets.branchPair
+#print axioms Sheets.readThree
+#print axioms Sheets.fivePure
+#print axioms Sheets.tensors
+#print axioms Sheets.transfer
+#print axioms Sheets.decompose
+#print axioms Sheets.outer
+#print axioms Sheets.obstruction
+#print axioms Sheets.oneFace
+#print axioms Sheets.unitClasses
+#print axioms Sheets.localChoices
+#print axioms Sheets.missing
+#print axioms Sheets.exchange
+#print axioms Sheets.repair
+#print axioms Sheets.tradeThird
+#print axioms Sheets.elliptic
+#print axioms Sheets.modThree
+#print axioms Sheets.modFive
+#print axioms Sheets.normObstruction
+#print axioms Sheets.deck
+#print axioms Sheets.all24
+#print axioms Sheets.localThree
+#print axioms Sheets.restrict

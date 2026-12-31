@@ -1,0 +1,74 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FullTurn 961b5cf5465bff21a8ebc7031795a1327697b8e1cfa1189b0c67f58b7c6fed84
+ResidueSheets 47d1a6779ccd0533e3e130b842f838a7cb6a26880097703444b54f95b7b85400
+CubeParity 656452bbd857a169c6afe1de97f5f93eff97312379992cddd4cd46001c569d45
+QuadraticBridge 5f3bdd1112f39196bb66f00f32cf150812dfdcd5d9d5df81b93069ae1880875e
+TwentyFour e758455e9b90aff3e8ba07b12084d35357156ad30dd27cc5cea5fc211ae42bb9
+SheetsAudit d3bc12f93362151724a32798ee61db2d8f361e706d5656798128e1226becdd53
+'Sheets.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheets.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheets.lap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheets.unfoldLap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheets.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheets.topZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheets.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheets.primitive' does not depend on any axioms
+'Sheets.divided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheets.branchPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheets.readThree' does not depend on any axioms
+'Sheets.fivePure' does not depend on any axioms
+'Sheets.tensors' does not depend on any axioms
+'Sheets.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheets.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheets.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheets.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheets.oneFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheets.unitClasses' depends on axioms: [propext]
+'Sheets.localChoices' does not depend on any axioms
+'Sheets.missing' does not depend on any axioms
+'Sheets.exchange' depends on axioms: [propext, Quot.sound]
+'Sheets.repair' depends on axioms: [propext, Quot.sound]
+'Sheets.tradeThird' depends on axioms: [propext, Quot.sound]
+'Sheets.elliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheets.modThree' depends on axioms: [propext]
+'Sheets.modFive' depends on axioms: [propext]
+'Sheets.normObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheets.deck' does not depend on any axioms
+'Sheets.all24' does not depend on any axioms
+'Sheets.localThree' depends on axioms: [propext]
+'Sheets.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 32 declarations
+Clean build PASS (local files)
+Inspector bab7f579a3f11bceea3e355fe1098589da03c68cd860f62d39bed806aa3ab6c6
+Sheets.transfer -> Sheets.topZero
+Sheets.transfer -> Sheets.multiplicity
+Sheets.transfer -> Sheets.topZero -> Sheets.lap
+Sheets.transfer -> Sheets.topZero -> Sheets.every
+Sheets.transfer -> Sheets.topZero -> Sheets.every -> Sheets.forward
+Sheets.transfer -> Sheets.multiplicity -> Sheets.restrict
+Sheets.transfer -> Sheets.multiplicity -> Sheets.restrict -> Sheets.restrict._proof_7 -> Sheets.unfoldLap
+Sheets.transfer -> Sheets.fivePure
+Sheets.transfer -> Sheets.readThree
+Sheets.transfer -> Sheets.tensors
+Sheets.multiplicity -> Sheets.restrict
+Sheets.multiplicity -> Sheets.restrict -> Sheets.restrict._proof_7 -> Sheets.unfoldLap
+Sheets.multiplicity -> Sheets.restrict -> Sheets.restrict._proof_2 -> Sheets.lap
+Sheets.multiplicity -> Sheets.restrict -> Sheets.restrict._proof_9 -> Sheets.every
+Sheets.multiplicity -> Sheets.restrict -> Sheets.restrict._proof_9 -> Sheets.every -> Sheets.forward
+Sheets.topZero -> Sheets.lap
+Sheets.topZero -> Sheets.every
+Sheets.topZero -> Sheets.every -> Sheets.forward
+Sheets.oneFace -> Sheets.outer
+Sheets.oneFace -> Sheets.decompose
+Sheets.outer -> Sheets.decompose
+Sheets.branchPair -> Sheets.branchPair._simp_1_1 -> Sheets.parity
+Sheets.tradeThird -> Sheets.exchange
+Sheets.tradeThird -> Sheets.repair
+Sheets.localThree -> Sheets.modThree
+Proof term paths PASS: 25
+Local module replay PASS 6
+leanchecker --fresh SheetsAudit
+replaying SheetsAudit with --fresh
+Kernel replay PASS

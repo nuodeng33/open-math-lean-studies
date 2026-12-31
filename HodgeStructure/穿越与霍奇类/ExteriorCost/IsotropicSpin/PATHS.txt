@@ -1,0 +1,41 @@
+import IsoGenus
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["IsotropicSpin."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``IsotropicSpin.forced_genus ``IsotropicSpin.genus_budget
+  proofChain env ``IsotropicSpin.forced_genus ``IsotropicSpin.two_bound
+  proofChain env ``IsotropicSpin.forced_genus ``IsotropicSpin.small_sections
+  proofChain env ``IsotropicSpin.forced_genus ``IsotropicSpin.variation
+  proofChain env ``IsotropicSpin.forced_genus ``IsotropicSpin.lower
+  proofChain env ``IsotropicSpin.forced_genus ``IsotropicSpin.jump
+  proofChain env ``IsotropicSpin.forced_genus ``IsotropicSpin.split_pair
+  proofChain env ``IsotropicSpin.forced_genus ``IsotropicSpin.split_single
+  proofChain env ``IsotropicSpin.forced_genus ``IsotropicSpin.quarter
+  proofChain env ``IsotropicSpin.forced_genus ``IsotropicSpin.half
+  proofChain env ``IsotropicSpin.forced_genus ``IsotropicSpin.sides
+  proofChain env ``IsotropicSpin.forced_genus ``IsotropicSpin.transverse
+  proofChain env ``IsotropicSpin.forced_genus ``IsotropicSpin.zero_pair

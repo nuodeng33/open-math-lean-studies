@@ -1,0 +1,113 @@
+import TriangleSurface
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["CubicReturn.", "TriangleReturn."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.quarter
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.maximize
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.topIf
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.continuousPure
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.pureExpand
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.atPeak
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.sliceBasis
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.eigens
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.symmetricEnd
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.sliceEntry
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.extendAxes
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.axisCount
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.energyBasis
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.zeroOtherBasis
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.evalEqual
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.evalExpand
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.bilEqual
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.linPair
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.linExpansion
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.applyChart
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.chooseAxis
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.relabel
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.noEmpty
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.fromAxes_val
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.fromAxes
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.tangentTest
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.tangentExpansion
+  proofChain env ``TriangleReturn.nonzero ``CubicReturn.peakZero
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.Peak.sharp
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.Peak.normal
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.shape
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.forceValue
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.heavy
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.positiveHead
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.poly1
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.poly2
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.Names.negativeHead
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.forcePositive
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.forceCone
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.Names.massFloor
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.Names.secondBound
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.clash
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.Names.second
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.graphSecond
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.graphResid
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.mixedRows
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.lowRows
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.Names.diag
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.Names.quad
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.Names.vec
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.Names.cube
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.Names.mix
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.Names.total
+  proofChain env ``TriangleReturn.nonzero ``CubicReturn.matrixDot
+  proofChain env ``TriangleReturn.nonzero ``CubicReturn.smallTri
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.gramRowRow
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.diagPair
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.cubicFloor
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.rowFloor
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.normResid
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.normColumn
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.graphHead
+  proofChain env ``TriangleReturn.nonzero ``TriangleReturn.graphRow
+  proofChain env ``TriangleReturn.classify ``TriangleReturn.quarter
+  proofChain env ``TriangleReturn.classify ``TriangleReturn.atPeak
+  proofChain env ``TriangleReturn.classify ``TriangleReturn.triangleZero
+  proofChain env ``TriangleReturn.classify ``TriangleReturn.triangleNorm
+  proofChain env ``TriangleReturn.classify ``TriangleReturn.zeroOtherBasis
+  proofChain env ``TriangleReturn.classify ``TriangleReturn.energyBasis
+  proofChain env ``TriangleReturn.classify ``TriangleReturn.shape
+  proofChain env ``TriangleReturn.classify ``TriangleReturn.zeroArray
+  proofChain env ``TriangleReturn.classify ``TriangleReturn.zeroPlane
+  proofChain env ``TriangleReturn.classify ``TriangleReturn.zeroCube
+  proofChain env ``TriangleReturn.sharpTwo ``TriangleReturn.sharpExample
+  proofChain env ``TriangleReturn.sharpTwo ``TriangleReturn.harmonicChart
+  proofChain env ``TriangleReturn.sharpTwo ``TriangleReturn.harmonicSymmetric
+  proofChain env ``TriangleReturn.sharpTwo ``TriangleReturn.triangleZero
+  proofChain env ``TriangleReturn.sharpTwo ``TriangleReturn.triangleNorm
+  proofChain env ``TriangleReturn.binaryJump ``TriangleReturn.onceZero
+  proofChain env ``TriangleReturn.binaryJump ``TriangleReturn.sampleCost
+  proofChain env ``TriangleReturn.binaryJump ``TriangleReturn.sampleRead
+  proofChain env ``TriangleReturn.binaryEdge ``TriangleReturn.triangleZero
+  proofChain env ``TriangleReturn.binaryEdge ``TriangleReturn.triangleNorm
+  proofChain env ``TriangleReturn.samplePositive ``TriangleReturn.sampleFormula
+  proofChain env ``TriangleReturn.samplePositive ``TriangleReturn.sampleRead

@@ -1,0 +1,174 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CubicEdge 81e85686e7b3cc716929c7e7d7d1a538eecce6089d42ceee53234acf2dcf8b37
+CubicArrays 20751b37a6c3cf1114d691584a94f14cbef07bc096cfd59a80a1ada6b86d6782
+CubicLink f61a57c51557263ed4d19168dd540a93b485c3c943e49ed0d2470c8ccd482475
+CubicGate 094b2ad565b5cccf9297d2557448f6fb4dbf6ec65db444029364099fd60e112a
+CubicCritical a9f7c8dda9e6da43da6d2bb2e9639c3d1399c96d428bf1325db1d4c55c78df6b
+CubicEntry f6bcde413cd4f180e24e8d9304888a5a286f9778639b5882aa539eecc2f7f042
+CubicGraph b711f9f3c5e79444c029b982e41f8e8848b3180e6343e8bb3937b72a872c38ef
+CubicRange 3716abe1a2292943f1e5f39131d4425a18e101e35aad1b9b7e9d8d2418fdbcc3
+CubicMetric 53b23849741744b97965bc1a5692c3a7850f18b4cc0fe029c59228ae719cbde5
+CubicPowers db273298d1ee74679ff5a01f9ffed25d862a3e86e37896d7b6a7a9866425f922
+CubicTransfer 9d3532f3648c03d65ffa7404bad9bbc282658591d52c775bfd9a0bcbb3d34ede
+CubicSample cd3a31875956f278ed8a374a64a9ef4ccce65170189cc39dfa89201844cb6177
+CubicSign b63073c16ad1fbd3b9b5c69febf0d75001f803b1223ed15a131cfdc40bd02250
+CubicOdd 9550f07b4d6394fdede0c22a3c589c2241f6c8f77c09fca18306736c747fc79f
+CubicMeans f7c9fbb89fb26d8c2f087fc5ad06a86d688b81cb1fc83f2444054bf1b74d9459
+CubicCosets 7ddb459ce2134dadd4a8c606b25ddd1ad6e0b85812e2df8c58608250fe4829b3
+CubicFinal cf015aebf50c8c266fcf1e236bb31366d5bf66c4aaa33a80aafbe16ee697d1c8
+CubicAudit 48d8ac4de74163a259433cefbf889c21be83dc65e24cbea0ada04a0f1b54b218
+'CubicReturn.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.mass_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.matrixDot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.smallEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.smallTri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Root.val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Leaf.val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Leaf.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.total_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.LeafNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.total_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.smallTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.produce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.rationalGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.halfGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.peakTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.peakZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.quietZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.slicesEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.slicesNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.energySlices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.network_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.recoverExplicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.oneBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.bandBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.twoBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Gauges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Gauges.opPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Gauges.nucPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Gauges.gapPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Gauges.splitPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.pairedPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.smallPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.findSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.fluct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.cubicEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.cubicAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.signedOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.signedValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.signedForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.null_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.signed_isolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Major' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Major.val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Major.OK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Major.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Major.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Major.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Major.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Major.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Major.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Major.hermite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Major.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Major.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.Law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.affineAvg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.avgLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.smallCov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.aboveChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.belowTangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.signedMeans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.signBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.rootValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.rootUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReturn.explicitSuccess' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 90 declarations
+Clean build PASS (local files)
+Inspector d6b9e52aa1abf241bae13e6016a196735d2d8d5dd569ab23a0557ee672cf4a00
+CubicReturn.explicitSuccess -> CubicReturn.rootValue
+CubicReturn.explicitSuccess -> CubicReturn.recover
+CubicReturn.explicitSuccess -> CubicReturn.recover -> CubicReturn.network_eq
+CubicReturn.explicitSuccess -> CubicReturn.recover -> CubicReturn.slicesNorm
+CubicReturn.explicitSuccess -> CubicReturn.recover -> CubicReturn.network_eq -> CubicReturn.quietZero
+CubicReturn.explicitSuccess -> CubicReturn.recover -> CubicReturn.network_eq -> CubicReturn.quietZero -> CubicReturn.peakZero
+CubicReturn.explicitSuccess -> CubicReturn.recover -> CubicReturn.network_eq -> CubicReturn.slicesEqual
+CubicReturn.explicitSuccess -> CubicReturn.recover -> CubicReturn.produce
+CubicReturn.explicitSuccess -> CubicReturn.recover -> CubicReturn.produce -> CubicReturn.threshold
+CubicReturn.explicitSuccess -> CubicReturn.recover -> CubicReturn.produce -> CubicReturn.total_norm
+CubicReturn.explicitSuccess -> CubicReturn.recover -> CubicReturn.produce -> CubicReturn.total_norm -> CubicReturn.total_slices
+CubicReturn.explicitSuccess -> CubicReturn.recover -> CubicReturn.energySlices
+CubicReturn.explicitSuccess -> CubicReturn.recover -> CubicReturn.produce -> CubicReturn.smallTriple
+CubicReturn.explicitSuccess -> CubicReturn.recover -> CubicReturn.produce -> CubicReturn.smallTriple -> CubicReturn.decomposition
+CubicReturn.explicitSuccess -> CubicReturn.recover -> CubicReturn.produce -> CubicReturn.smallTriple -> CubicReturn.smallEdge
+CubicReturn.explicitSuccess -> CubicReturn.recover -> CubicReturn.produce -> CubicReturn.smallTriple -> CubicReturn.smallEdge -> CubicReturn.matrixDot
+CubicReturn.explicitSuccess -> CubicReturn.recover -> CubicReturn.produce -> CubicReturn.smallTriple -> CubicReturn.smallTri
+CubicReturn.recoverExplicit -> CubicReturn.rationalGate
+CubicReturn.recoverExplicit -> CubicReturn.rationalGate -> CubicReturn.produce -> CubicReturn.threshold
+CubicReturn.recoverExplicit -> CubicReturn.network_eq -> CubicReturn.quietZero -> CubicReturn.peakZero
+CubicReturn.recoverExplicit -> CubicReturn.rationalGate -> CubicReturn.produce -> CubicReturn.smallTriple -> CubicReturn.smallEdge
+CubicReturn.recoverExplicit -> CubicReturn.rationalGate -> CubicReturn.produce -> CubicReturn.smallTriple -> CubicReturn.smallTri
+CubicReturn.powers -> CubicReturn.smallPower
+CubicReturn.powers -> CubicReturn.findSmall
+CubicReturn.powers -> CubicReturn.findSmall -> CubicReturn.oneBand
+CubicReturn.powers -> CubicReturn.findSmall -> CubicReturn.bandBudget
+CubicReturn.powers -> CubicReturn.smallPower -> CubicReturn.budget
+CubicReturn.powers -> CubicReturn.smallPower -> CubicReturn.deficit
+CubicReturn.powers -> CubicReturn.smallPower -> CubicReturn.tail
+CubicReturn.powers -> CubicReturn.smallPower -> CubicReturn.tail -> CubicReturn.pairedPowers
+CubicReturn.powers -> CubicReturn.smallPower -> CubicReturn.Gauges.splitPower
+CubicReturn.powers -> CubicReturn.smallPower -> CubicReturn.Gauges.nucPower
+CubicReturn.powers -> CubicReturn.smallPower -> CubicReturn.Gauges.gapPower -> CubicReturn.Gauges.opPower
+CubicReturn.powers -> CubicReturn.smallPower -> CubicReturn.Gauges.gapPower
+CubicReturn.cubicAverage -> CubicReturn.cubicEnvelope
+CubicReturn.signed_isolation -> CubicReturn.signedForm
+CubicReturn.signed_isolation -> CubicReturn.signedForm -> CubicReturn.signedValue
+CubicReturn.null_slices -> CubicReturn.signedForm
+CubicReturn.null_slices -> CubicReturn.signedValue
+CubicReturn.smallCov -> CubicReturn.affineAvg
+CubicReturn.smallCov -> CubicReturn.avgLe
+CubicReturn.smallCov -> CubicReturn.Major.hermite
+CubicReturn.smallCov -> CubicReturn.Major.valid -> CubicReturn.Major.step
+CubicReturn.smallCov -> CubicReturn.Major.valid
+CubicReturn.smallCov -> CubicReturn.Major.formula -> CubicReturn.Major.hit
+CubicReturn.smallCov -> CubicReturn.Major.formula
+CubicReturn.smallCov -> CubicReturn.Major.hermite -> CubicReturn.Major.dominates -> CubicReturn.Major.recurrence
+CubicReturn.smallCov -> CubicReturn.Major.hermite -> CubicReturn.Major.dominates
+CubicReturn.signBound -> CubicReturn.signedMeans
+CubicReturn.signBound -> CubicReturn.signedMeans -> CubicReturn.aboveChord
+CubicReturn.signBound -> CubicReturn.signedMeans -> CubicReturn.belowTangent
+CubicReturn.signBound -> CubicReturn.signedMeans -> CubicReturn.aboveChord -> CubicReturn.chord
+CubicReturn.signBound -> CubicReturn.signedMeans -> CubicReturn.belowTangent -> CubicReturn.tangent
+CubicReturn.signBound -> CubicReturn.signedMeans -> CubicReturn.aboveChord -> CubicReturn.affineAvg
+CubicReturn.signBound -> CubicReturn.signedMeans -> CubicReturn.aboveChord -> CubicReturn.avgLe
+Proof term paths PASS: 55
+Local module replay PASS 18
+leanchecker --fresh CubicAudit
+replaying CubicAudit with --fresh
+Kernel replay PASS

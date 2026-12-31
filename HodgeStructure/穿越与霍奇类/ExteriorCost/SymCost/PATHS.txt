@@ -1,0 +1,105 @@
+import SymCostResults
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SymCost.", "RectCap."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SymCost.cm_six ``SymCost.orbit_single
+  proofChain env ``SymCost.cm_six ``SymCost.binary_size
+  proofChain env ``SymCost.cm_six ``SymCost.three_values
+  proofChain env ``SymCost.cm_six ``SymCost.joint_placement
+  proofChain env ``SymCost.cm_six ``SymCost.combine_injective
+  proofChain env ``SymCost.cm_six ``SymCost.count_both_signs
+  proofChain env ``SymCost.cm_six ``SymCost.gap_cost
+  proofChain env ``SymCost.cm_six ``SymCost.many_counts
+  proofChain env ``SymCost.cm_six ``SymCost.single_price
+  proofChain env ``SymCost.cm_six ``SymCost.recipe_size
+  proofChain env ``SymCost.cm_six ``SymCost.recipe_sum
+  proofChain env ``SymCost.cm_six ``SymCost.light_peak
+  proofChain env ``SymCost.cm_six ``SymCost.compensation
+  proofChain env ``SymCost.cm_six ``SymCost.two_probes
+  proofChain env ``SymCost.cm_six ``SymCost.probe_witness
+  proofChain env ``SymCost.six_sequence ``SymCost.round_counts
+  proofChain env ``SymCost.six_sequence ``SymCost.adjust_cost
+  proofChain env ``SymCost.six_sequence ``SymCost.balanced_price
+  proofChain env ``SymCost.six_pair ``SymCost.asymmetric_price
+  proofChain env ``SymCost.six_pair ``SymCost.one_column
+  proofChain env ``SymCost.six_width ``SymCost.few_constant
+  proofChain env ``SymCost.six_width ``SymCost.orbit_single
+  proofChain env ``SymCost.six_width ``SymCost.score_limits
+  proofChain env ``SymCost.pair_period ``SymCost.binary_small
+  proofChain env ``SymCost.pair_period ``SymCost.one_pair_capacity
+  proofChain env ``SymCost.pair_period ``SymCost.prefix_partition
+  proofChain env ``SymCost.pair_period ``RectCap.exactTest
+  proofChain env ``SymCost.sharp_ten ``SymCost.four_steps
+  proofChain env ``SymCost.sharp_ten ``SymCost.binary_small
+  proofChain env ``SymCost.sharp_ten ``SymCost.slot_count
+  proofChain env ``SymCost.sharp_ten ``SymCost.slot_capacity
+  proofChain env ``SymCost.sharp_ten ``SymCost.prefix_partition
+  proofChain env ``SymCost.sharp_ten ``SymCost.plan_mass
+  proofChain env ``SymCost.sharp_ten ``RectCap.exactTest
+  proofChain env ``SymCost.sharp_ten ``RectCap.pack
+  proofChain env ``SymCost.sharp_ten ``RectCap.cut
+  proofChain env ``SymCost.sharp_ten ``RectCap.jump
+  proofChain env ``SymCost.sharp_ten ``RectCap.lowest_ten
+  proofChain env ``SymCost.sharp_ten ``SymCost.cost_charge
+  proofChain env ``SymCost.sharp_ten ``SymCost.local_charge
+  proofChain env ``SymCost.sharp_ten ``SymCost.spare_double
+  proofChain env ``SymCost.sharp_ten ``SymCost.orbital_difference
+  proofChain env ``SymCost.sharp_ten ``SymCost.inside_bounds
+  proofChain env ``SymCost.sharp_ten ``SymCost.packed_grade
+  proofChain env ``SymCost.sharp_ten ``SymCost.block_row
+  proofChain env ``SymCost.sharp_ten ``SymCost.block_abs
+  proofChain env ``SymCost.independent_ten ``SymCost.joint_minimum
+  proofChain env ``SymCost.independent_ten ``SymCost.optimum_has_no_double
+  proofChain env ``SymCost.independent_ten ``SymCost.rigid_multiplicity
+  proofChain env ``SymCost.independent_ten ``SymCost.count_level
+  proofChain env ``SymCost.independent_ten ``SymCost.signed_parity
+  proofChain env ``SymCost.independent_ten ``SymCost.size_exact
+  proofChain env ``SymCost.independent_ten ``SymCost.exact_use
+  proofChain env ``SymCost.independent_ten ``SymCost.no_double
+  proofChain env ``SymCost.independent_ten ``SymCost.width_min
+  proofChain env ``SymCost.independent_ten ``SymCost.ledger_width
+  proofChain env ``SymCost.ten_segment ``SymCost.trade_bound
+  proofChain env ``SymCost.ten_segment ``SymCost.local_charge
+  proofChain env ``SymCost.ten_segment ``SymCost.packed
+  proofChain env ``SymCost.ten_segment ``SymCost.packed_grade
+  proofChain env ``SymCost.ten_segment ``SymCost.count_double
+  proofChain env ``SymCost.ten_segment ``SymCost.block_equation
+  proofChain env ``SymCost.ten_small ``SymCost.no_readout
+  proofChain env ``SymCost.ten_small ``SymCost.binary_small
+  proofChain env ``SymCost.ten_triple_exact ``SymCost.binary_small
+  proofChain env ``SymCost.ten_triple_exact ``SymCost.slot_strict
+  proofChain env ``SymCost.front_gap ``SymCost.five_lower
+  proofChain env ``SymCost.front_gap ``SymCost.seven_lower
+  proofChain env ``SymCost.front_gap ``SymCost.tight_single_copy
+  proofChain env ``SymCost.front_gap ``SymCost.tight_anti
+  proofChain env ``SymCost.front_gap ``SymCost.label_injective
+  proofChain env ``SymCost.front_gap ``SymCost.label_exists
+  proofChain env ``SymCost.front_gap ``SymCost.five_wires
+  proofChain env ``SymCost.front_gap ``SymCost.seven_wires
+  proofChain env ``SymCost.front_gap ``SymCost.one_covector
+  proofChain env ``SymCost.front_gap ``SymCost.size_exact
+  proofChain env ``SymCost.odd_cut ``SymCost.cut

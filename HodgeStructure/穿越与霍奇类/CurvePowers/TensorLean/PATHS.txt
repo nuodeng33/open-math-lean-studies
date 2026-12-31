@@ -1,0 +1,107 @@
+import CurveAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["CurveTensor."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.partials_mem
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.deletion
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.sum_steps
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.discard
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.jump_apply
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.jump_comm
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.slot_update
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.jump_multi
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.separate_multi
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.jump_separate
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.offset_additive
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.jump_scale
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.jump_annihilates
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.jump_vanishes
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Edge.visit_expansion
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Edge.two_scale
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Edge.cancellation
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Edge.two_sep
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Edge.two_old
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Edge.two_left
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Edge.two_right
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Edge.two_drop
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Edge.two_unused
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Residual.multi
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Residual.combo
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Residual.two
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Residual.next
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Residual.invalid
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Residual.all
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Residual.overlap
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.factor
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.steps_action
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.delta_action
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.high_terms
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.all_choices
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.signed_decomposition
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Edge.addAt_eq
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Edge.offset_left
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Edge.offset_right
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Edge.offset_out
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Choice.orth
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Frame.local_pair
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Frame.untouched
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Frame.fresh
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Frame.increment
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Frame.edge_value
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Frame.cover
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Residual.independent
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Residual.linear
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.forget_aux
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.integral_pairs
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Handle.bracket_zero
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Handle.form_apply
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Handle.form_alt
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Handle.form_skew
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Handle.base_orth
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Handle.preserve
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Handle.block_pair
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Handle.edge_inj
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Handle.graph_has
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Handle.graph_get
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Handle.atom_put
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.Handle.supplied
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.erase_match
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.erase_indices
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.erase_price
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.factors_source
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.from_extension
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.marked
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.clean
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.packing
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.price_zero
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.weight_cons
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.weight_off
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.weight_on
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.factors_test
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.erase_twice
+  proofChain env ``CurveTensor.extension_iff ``CurveTensor.extend_factors

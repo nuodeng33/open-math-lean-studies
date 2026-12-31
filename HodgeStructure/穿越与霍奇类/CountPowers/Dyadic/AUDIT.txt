@@ -1,0 +1,187 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+DyadicBit f784c606cb4b11a2e632de6688e7ba817159e4a8548ae282013e7f3639b49ae9
+DyadicEdges 8fa53e7cc4040144354a01f9f6fba4ee1492388f9fb2dfc2a1bf1f3416df878b
+DyadicInteger ef06c2fe52e7738a1d60252507503ea0c4a071fdf8012f32860ac4004600a4f3
+DyadicScale f005fade93391d2f7910e7f029b095a969bf9eed0c6ec25d43ed7f57b3bdae50
+EvenRows 88f6c32abc16c3689b5814f8decbf7fa3155ad5a383abdd6b1ae366f264dc20b
+DyadicLabels f4ecd601a3bce05d06c743a36ab7a2ab3a43fa0f40fa7d3d18c4ca4cbebbbfc4
+SignedOrbit df4d0768a39290d9781fa9d1dda4219ba3ad1243da4a728cd4461f97503e5025
+AlignedPairs 7152a4ce49c5dca23bef61085133b5bd72c9afdfe72c4ee812cf59b4fbc76862
+CyclotomicRows 451219bbe49fe76375f57e7f92844ea8daa131aa13a2f85451aabffa84eedb46
+AllScales fcea3b6ba4d51daec41d37e7b3708da5be2d8a5dcd1dee0ac960eadb773c35cc
+MarkTables 083f0cde9c682cb5febd1970fc074297fba5c7de8f69078785f258b3b27924db
+DyadicAudit fe6da5f233fe8bd34e455d62629889454a24874ad0c34e48b9a829cff8575dbc
+'DyadicBit.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.merged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.pulseValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.edgeUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.singleUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.shiftUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.nonperiod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.expandSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.evenAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.intIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.halfShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.belowShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.activeBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.varying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.oddResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.oddProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.halfProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.sourceCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.next' depends on axioms: [propext]
+'DyadicBit.halfNext' depends on axioms: [propext]
+'DyadicBit.sizeEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.power' depends on axioms: [propext]
+'DyadicBit.shiftPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.upperResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.liftEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.transPair' depends on axioms: [propext]
+'DyadicBit.changeRight' depends on axioms: [propext]
+'DyadicBit.phaseShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.oddLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.castNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.normalForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.bitValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.sortPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.twoByTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.jointSwap' depends on axioms: [propext, Quot.sound]
+'DyadicBit.pairTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.noConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.liftOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.positive' depends on axioms: [propext, Classical.choice]
+'DyadicBit.alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.weightFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.oneBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.mixedRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.shifted' depends on axioms: [propext, Classical.choice]
+'DyadicBit.multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.readLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.readAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBit.fifteen' does not depend on any axioms
+'DyadicBit.sixteen' does not depend on any axioms
+'DyadicBit.determinantTable' does not depend on any axioms
+'DyadicBit.lowerPieces' does not depend on any axioms
+'DyadicBit.normData' depends on axioms: [propext]
+Axiom audit PASS: 85 declarations
+Clean build PASS (local files)
+Inspector e545d1d3696d78c37c8456a8ef62f5921446b3840fe683e592c91b027d5f6a7e
+DyadicBit.matching -> DyadicBit.alignment
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.twoByTwo
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.twoByTwo -> DyadicBit.compare
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.edgeUnique
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.atMost
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.atMost -> DyadicBit.activeBelow
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.atMost -> DyadicBit.activeBelow -> DyadicBit.period
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.atMost -> DyadicBit.nonperiod
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.atMost -> DyadicBit.nonperiod -> DyadicBit.shiftUnique
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.atMost -> DyadicBit.nonperiod -> DyadicBit.shiftUnique -> DyadicBit.singleUnique
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.edgeUnique -> DyadicBit.independent
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.reduce
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.edgeUnique -> DyadicBit.independent -> DyadicBit.fold
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.edgeUnique -> DyadicBit.independent -> DyadicBit.merged
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.atMost -> DyadicBit.nonperiod -> DyadicBit.shorter
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.sortPair -> DyadicBit.label
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.sortPair -> DyadicBit.label -> DyadicBit.normalForm
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.liftOdd -> DyadicBit.oddLabel
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.liftOdd -> DyadicBit.lifted
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.liftOdd -> DyadicBit.phaseShift
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.anti -> DyadicBit.shiftPower
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.anti -> DyadicBit.shiftPower -> DyadicBit.power
+DyadicBit.matching -> DyadicBit.mixedRow
+DyadicBit.matching -> DyadicBit.weightFormula
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.different
+DyadicBit.matching -> DyadicBit.mixedRow -> DyadicBit.counts -> DyadicBit.oddProduct
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.sortPair
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.conjugate -> DyadicBit.mirror -> DyadicBit.castNeg
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.conjugate -> DyadicBit.mirror
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.conjugate
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.positive
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.represented
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.sortPair -> DyadicBit.transPair
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.liftOdd
+DyadicBit.matching -> DyadicBit.oneBit
+DyadicBit.matching -> DyadicBit.mixedRow -> DyadicBit.counts
+DyadicBit.matching -> DyadicBit.mixedRow -> DyadicBit.counts -> DyadicBit.allowed
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.anti
+DyadicBit.matching -> DyadicBit.mixedRow -> DyadicBit.counts -> DyadicBit.oddResidue
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.jointSwap
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.twoByTwo -> DyadicBit.compare -> DyadicBit.bitValues
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.liftOdd -> DyadicBit.lifted -> DyadicBit.liftEq -> DyadicBit.halves
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.liftOdd -> DyadicBit.lifted -> DyadicBit.liftEq
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.liftOdd -> DyadicBit.changeRight
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.liftOdd -> DyadicBit.oddLabel -> DyadicBit.halfNext
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.liftOdd -> DyadicBit.oddLabel -> DyadicBit.next
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.edgeUnique -> DyadicBit.pulseValue
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.edgeUnique -> DyadicBit.combined
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.atMost -> DyadicBit.nonperiod -> DyadicBit.shiftUnique -> DyadicBit.phase
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.edgeUnique -> DyadicBit.independent -> DyadicBit.shift
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.sortPair -> DyadicBit.label -> DyadicBit.neg
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.edgeUnique -> DyadicBit.independent -> DyadicBit.double
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.edgeUnique -> DyadicBit.independent -> DyadicBit.base
+DyadicBit.matching -> DyadicBit.alignment -> DyadicBit.pairTransfer -> DyadicBit.unique -> DyadicBit.edgeUnique -> DyadicBit.vanish
+DyadicBit.matching -> DyadicBit.mixedRow -> DyadicBit.dim
+DyadicBit.matching -> DyadicBit.mixedRow -> DyadicBit.counts -> DyadicBit.upperResidue
+DyadicBit.both -> DyadicBit.noConstant
+DyadicBit.both -> DyadicBit.noConstant -> DyadicBit.varying
+DyadicBit.both -> DyadicBit.noConstant -> DyadicBit.varying -> DyadicBit.nonperiod
+DyadicBit.both -> DyadicBit.mixedRow
+DyadicBit.balance -> DyadicBit.mixed
+DyadicBit.balance -> DyadicBit.mixed -> DyadicBit.simultaneous
+DyadicBit.balance -> DyadicBit.mixed -> DyadicBit.simultaneous -> DyadicBit.belowShift
+DyadicBit.balance -> DyadicBit.mixed -> DyadicBit.simultaneous -> DyadicBit.halfShift
+DyadicBit.balance -> DyadicBit.mixed -> DyadicBit.simultaneous -> DyadicBit.intIndependent
+DyadicBit.balance -> DyadicBit.mixed -> DyadicBit.simultaneous -> DyadicBit.intIndependent -> DyadicBit.arbitrary
+DyadicBit.balance -> DyadicBit.mixed -> DyadicBit.simultaneous -> DyadicBit.intIndependent -> DyadicBit.arbitrary -> DyadicBit.divide
+DyadicBit.balance -> DyadicBit.mixed -> DyadicBit.simultaneous -> DyadicBit.intIndependent -> DyadicBit.arbitrary -> DyadicBit.evenAll
+DyadicBit.balance -> DyadicBit.mixed -> DyadicBit.simultaneous -> DyadicBit.intIndependent -> DyadicBit.arbitrary -> DyadicBit.evenAll -> DyadicBit.expandSign
+DyadicBit.balance -> DyadicBit.mixed -> DyadicBit.simultaneous -> DyadicBit.intIndependent -> DyadicBit.arbitrary -> DyadicBit.evenAll -> DyadicBit.independent
+DyadicBit.balance -> DyadicBit.multiplier
+DyadicBit.balance -> DyadicBit.multiplier -> DyadicBit.reflected
+DyadicBit.balance -> DyadicBit.multiplier -> DyadicBit.shifted
+DyadicBit.balance -> DyadicBit.readAll -> DyadicBit.readLayer
+DyadicBit.balance -> DyadicBit.readAll
+DyadicBit.sourceCounts -> DyadicBit.oddProduct
+DyadicBit.sourceCounts -> DyadicBit.halfProduct
+Proof term paths PASS: 79
+Local module replay PASS 12
+leanchecker --fresh DyadicAudit
+replaying DyadicAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,164 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+MovingRank e57b03fd2690d05fe20d71823f8a536acdba3ade1554529c6a07114429e96b8e
+MovingPeak 569acbaaf008d64e5c5eb5b76967e4dbe71606d1ef841d0e7db4d629e96be863
+MovingBlock 3ef305defbac90411a9439110cf4728f2dd9cb1b5646c1875c3555831bc13f9a
+MovingCircle 125f17616940933695f6ad9b5692c5b108d5466f7547e41616889f0d88e65217
+MovingSelf 615f9dccc900476ff6eb0f9d16d4f6ebc7191e4cfad4c57ab341df7f9d50afab
+MovingRays 49ab70aaee63923b303527ceaa361a78028f09e7979c3b508374a9ce44aba860
+MovingUnitary 6b60caf12b3bb3c2cbba08db93e8a32ae8c5dd6e56fa6c21ab8c2c39e2b19ab2
+MovingPair ace159a117f8c8b8f65fe33eec756e911cc34b55d7d732cca10fecfea6c0f3a8
+MovingSpread 57062dedac83af59afef1600e49500ce0de95a57d9504dfa2cf2619fd5457a2f
+MovingAvoid 2e6485d5bde858f0fdea80eba0106e33c4b86e5f17f2658c6e9af1915f3bc3c8
+MovingDual eda9b989ecbc54d8c36e091101d4161305bbe80d76a48236887f692f1d44a955
+MovingRestrict 3e01d0f23285adefeb73eb86c3c64317f60fda8266556d61f7c620eb3edc29da
+MovingMeet 5b5e1452c5878a532bf2438c6dbe21321621326e859df1dc34be585e0633b436
+MovingCounter 6d84eea9b0cb93f7a62d694dcd5520e14a0a0b9eadfb2abef65c0b8d6b56c1a9
+MovingOne 88f4eb5904f72b27318630ee8b7a15448c890ccaddb9713ee2130f2115103117
+MovingAudit 780c54d4d8718b79c456cd3852afc4e5799c89752a2012f16ce8bc4f1f783c06
+'MovingSource.rank_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.rank_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.score_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.score_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.Blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.test_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.turn_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.test_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.turn_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.turn_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.slope_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.circle_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.ray_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.lengthSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.real_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.ray_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.outer_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.ray_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.ray_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.conjugateRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.ray_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.unit_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.both_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.unit_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.Pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.pair_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.skew_vals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.pair_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.nonzero_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.spread_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.spread_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.spread_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.orbit_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.localPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.rank_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.unit_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.pair_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.pair_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.pair_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.ann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.cut_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.cut_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.count_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.sum_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.span_of_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.tr_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.symm_valued' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.tr_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.TwoMore' does not depend on any axioms
+'MovingSource.Square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.skip_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.skip_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.first_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.cross_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.copyBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.one_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingSource.single_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 81 declarations
+Clean build PASS (base and local files)
+Inspector 173e96384510fd48845e82d0d9f60264914d57f9ccb2a1ef5d68c60166a97ab7
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.score_jump -> MovingSource.rank_line
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.score_jump -> MovingSource.rank_jump
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.score_best
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.score_jump
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.orbit_floor -> MovingSource.spread_rank -> MovingSource.spread_zero -> MovingSource.test_val
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.turn_blocks -> MovingSource.turn_val
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.test_mul
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.both_unit -> MovingSource.turn_regular
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.turn_blocks
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.circle_meet -> MovingSource.slope_law
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.circle_meet
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.twist -> MovingSource.phase -> MovingSource.ray_star
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.real_sq
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.twist -> MovingSource.phase -> MovingSource.ray_sq
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.twist -> MovingSource.phase
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.twist
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.ray_span -> MovingSource.ray_cross -> MovingSource.ray_mix -> MovingSource.outer_id
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.ray_span -> MovingSource.ray_cross -> MovingSource.ray_mix
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.ray_span -> MovingSource.ray_cross
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.ray_span -> MovingSource.row_sum
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak -> MovingSource.ray_span
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_inj
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.both_unit
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.unit_peak
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.orbit_floor -> MovingSource.spread_rank -> MovingSource.spread_zero -> MovingSource.pair_pivot -> MovingSource.pair_action
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.orbit_floor -> MovingSource.spread_rank -> MovingSource.spread_zero -> MovingSource.pair_pivot -> MovingSource.skew_vals
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.orbit_floor -> MovingSource.spread_rank -> MovingSource.spread_zero -> MovingSource.pair_pivot
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.orbit_floor -> MovingSource.nonzero_entry
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.orbit_floor -> MovingSource.spread_rank -> MovingSource.spread_zero -> MovingSource.spread_val
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.orbit_floor -> MovingSource.spread_rank -> MovingSource.spread_zero
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.orbit_floor -> MovingSource.spread_rank
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.orbit_floor
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid -> MovingSource.rank_strict
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid -> MovingSource.avoid
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.unit_avoid
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.budget -> MovingSource.sum_count -> MovingSource.cut_rank -> MovingSource.cut_pair -> MovingSource.pair_val
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.span_of_avoid -> MovingSource.faithful
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.span_of_avoid -> MovingSource.perfect
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.span_of_avoid -> MovingSource.pair_test -> MovingSource.pair_tr
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.span_of_avoid -> MovingSource.pair_test -> MovingSource.pair_move
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.span_of_avoid -> MovingSource.pair_test
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.budget -> MovingSource.sum_count -> MovingSource.cut_rank -> MovingSource.cut_pair
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.budget -> MovingSource.sum_count -> MovingSource.cut_rank
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.budget -> MovingSource.sum_count -> MovingSource.count_blocks
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.budget -> MovingSource.sum_count
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.budget
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.span_of_avoid
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.tr_inverse
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.symm_valued
+MovingSource.single_transverse -> MovingSource.transverse -> MovingSource.tr_star
+MovingSource.single_transverse -> MovingSource.transverse
+MovingSource.sharp -> MovingSource.skip_cost -> MovingSource.skip_free
+MovingSource.sharp -> MovingSource.skip_cost
+MovingSource.sharp -> MovingSource.cross_equal -> MovingSource.first_two
+MovingSource.sharp -> MovingSource.cross_equal
+MovingSource.single_transverse -> MovingSource.one_count
+Proof term paths PASS: 56
+Additional module replay PASS 16
+leanchecker --fresh MovingAudit
+replaying MovingAudit with --fresh
+Kernel replay PASS

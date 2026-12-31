@@ -1,0 +1,43 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SpinOrbit a134179c75ec9ea0133bce9b8d5caac14f5317e4684f494c192da235ef10c469
+SpinCount d6f425d817bc74c978b1fa9213ea33a165f56d39c08e31445de2d4b1fdd5f224
+SpinBlock 1181f18aab79dde633098bd790e10cb73ef680f7610d9e52eb5593132f4fc12f
+SpinSharp 67c08560d86dec9c40cf3b65508534b3325f55cad4c9c09d35f7434fc893242d
+SpinAudit 3acfe7ed97aa6a8320c8151ace6cb9e79c557bbbe58edfec9108c5a91cf85fb1
+'SpinSource.signed' does not depend on any axioms
+'SpinSource.Table' does not depend on any axioms
+'SpinSource.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinSource.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinSource.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinSource.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinSource.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinSource.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinSource.genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinSource.plane_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinSource.twoAxes' does not depend on any axioms
+'SpinSource.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinSource.no_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinSource.enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinSource.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinSource.basic_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinSource.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 17 declarations
+Clean build PASS (base and local files)
+Inspector a6144fe1e29300655f16e98aa7cee361dd01c2ec2bc761a134a9ed45fdf683b6
+SpinSource.plane_bound -> SpinSource.genus
+SpinSource.plane_bound -> SpinSource.genus -> SpinSource.two
+SpinSource.plane_bound -> SpinSource.genus -> SpinSource.two -> SpinSource.orbit
+SpinSource.plane_bound -> SpinSource.genus -> SpinSource.two -> SpinSource.orbit -> SpinSource.occupied
+SpinSource.plane_bound -> SpinSource.genus -> SpinSource.two -> SpinSource.width
+SpinSource.plane_bound -> SpinSource.genus -> SpinSource.two -> SpinSource.orbit -> SpinSource.distinct
+SpinSource.total -> SpinSource.two -> SpinSource.orbit
+SpinSource.no_tensor -> SpinSource.single
+SpinSource.no_tensor -> SpinSource.single -> SpinSource.occupied
+SpinSource.sharp -> SpinSource.basic_read
+Proof term paths PASS: 10
+Additional module replay PASS 5
+leanchecker --fresh SpinAudit
+replaying SpinAudit with --fresh
+Kernel replay PASS

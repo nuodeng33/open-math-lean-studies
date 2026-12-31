@@ -1,0 +1,84 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CubeLower 5d025b505a3872f876ba398c89fadd4ecc41151ec73d65a68c1b1bc3c4ddbae1
+CubeUpper 66787f23144534261d475fbf6833a74bbaee8bbc24e35187ddcaabb86b223e6e
+CubeTree 14d1c4a994780764470074a98da34fdb3dc6c82af38bd844fdf1f5b1efcc97ad
+CubePair 76946bbde94fb5bffaa3d054dad0f4f305fbf4ad43c87e7c363bc69ecbaf8c92
+CubeFull 2937d13a1605120f7b1f1f9fd71d372cf06f25bf3b90e7788e99add74be3c716
+CubeAudit 487ba283906adc31e2a72a537624da9f9f3cd54cd10705cf39a9435f0d164f86
+'SpinCube.env0' does not depend on any axioms
+'SpinCube.env1' does not depend on any axioms
+'SpinCube.env2' does not depend on any axioms
+'SpinCube.env3' does not depend on any axioms
+'SpinCube.env4' does not depend on any axioms
+'SpinCube.env5' does not depend on any axioms
+'SpinCube.env6' does not depend on any axioms
+'SpinCube.step1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.step2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.step3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.step4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.step5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.step6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.env7' does not depend on any axioms
+'SpinCube.env8' does not depend on any axioms
+'SpinCube.env9' does not depend on any axioms
+'SpinCube.step7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.step8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.step9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.Subset' does not depend on any axioms
+'SpinCube.size' does not depend on any axioms
+'SpinCube.included' does not depend on any axioms
+'SpinCube.covers' does not depend on any axioms
+'SpinCube.monotone' depends on axioms: [propext]
+'SpinCube.base' depends on axioms: [propext]
+'SpinCube.valid' does not depend on any axioms
+'SpinCube.deepen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.prefix_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.grouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.Expansion' does not depend on any axioms
+'SpinCube.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.Colored' depends on axioms: [propext]
+'SpinCube.colored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.Mixed' does not depend on any axioms
+'SpinCube.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.cube_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCube.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 43 declarations
+Clean build PASS (base and local files)
+Inspector 89122f217f084b3a33d30c1b3536bf09d74f2b8f5ae3c41c43de36b3a4e3cfab
+SpinCube.budget -> SpinCube.cube_bound
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.colored
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.mixed
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.colored -> SpinCube.grouping
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.colored -> SpinCube.grouping -> SpinCube.prefix_cut
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.colored -> SpinCube.expansion
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.colored -> SpinCube.expansion -> SpinCube.two
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.colored -> SpinCube.expansion -> SpinCube.two -> SpinCube.estimate
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.colored -> SpinCube.expansion -> SpinCube.two -> SpinCube.estimate -> SpinCube.larger
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.mixed -> SpinCube.large
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.colored -> SpinCube.expansion -> SpinCube.two -> SpinCube.estimate -> SpinCube.central
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.mixed -> SpinCube.large -> SpinCube.nine
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.mixed -> SpinCube.large -> SpinCube.nine -> SpinCube.deepen
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.mixed -> SpinCube.large -> SpinCube.nine -> SpinCube.base
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.mixed -> SpinCube.large -> SpinCube.nine -> SpinCube.deepen -> SpinCube.monotone
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.mixed -> SpinCube.large -> SpinCube.nine -> SpinCube.step1
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.mixed -> SpinCube.large -> SpinCube.nine -> SpinCube.step2
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.mixed -> SpinCube.large -> SpinCube.nine -> SpinCube.step3
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.mixed -> SpinCube.large -> SpinCube.nine -> SpinCube.step4
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.mixed -> SpinCube.large -> SpinCube.nine -> SpinCube.step5
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.mixed -> SpinCube.large -> SpinCube.nine -> SpinCube.step6
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.mixed -> SpinCube.large -> SpinCube.nine -> SpinCube.step7
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.mixed -> SpinCube.large -> SpinCube.nine -> SpinCube.step8
+SpinCube.budget -> SpinCube.cube_bound -> SpinCube.mixed -> SpinCube.large -> SpinCube.nine -> SpinCube.step9
+Proof term paths PASS: 24
+Additional module replay PASS 6
+leanchecker --fresh CubeAudit
+replaying CubeAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,48 @@
+import NKHiggs
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["NodalKoszul."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.row
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.Symmetric
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.Descends
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.block
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.double_swap
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.high_exchange
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.low_exchange
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.transfer
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.product
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.product_tmul
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.coeff
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.relations
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.ExactRows
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.rel_le
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.factor_linear
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.descends_of_exact
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.exact_of_descends
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.exact_transfer
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.annihilate
+  proofChain env ``NodalKoszul.solve ``NodalKoszul.unique_rows

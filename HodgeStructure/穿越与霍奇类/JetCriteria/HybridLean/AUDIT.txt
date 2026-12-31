@@ -1,0 +1,50 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+HybridBlocks 235704efe83296ac8ae1a295571a854c4f13ab18cfef0149f67eb617f2585ff6
+HybridDegree e032fd6ca78a94c43e43fcd88b79fd09d1e5ad299a78d39fbb971fb538accb7f
+HybridBoundary 1ecfd0b59599f271ce98cc3404a724c8122869c8fe41b1e9f536b9bea853425e
+HybridCounts f3829f600449bdd6155a2c03d27ea01a0fc1bfb80f192c5b73926014c749df48
+HybridAudit 0a846d2b371d64ffac23e4500e1a5beb439b9bf8987d00c38c3e6a840a82e5ba
+'HybridPolarization.two_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridPolarization.two_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridPolarization.cast_sq' depends on axioms: [propext, Quot.sound]
+'HybridPolarization.four_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridPolarization.four_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridPolarization.many_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridPolarization.many_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridPolarization.integral_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridPolarization.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactBoundary.split' depends on axioms: [propext]
+'CompactBoundary.telescope' depends on axioms: [propext, Quot.sound]
+'CompactBoundary.pushforward_input' depends on axioms: [propext, Quot.sound]
+'CompactBoundary.trim' depends on axioms: [propext]
+'CompactBoundary.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactBoundary.group_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactBoundary.exponent_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactBoundary.evaluation_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactBoundary.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactBoundary.stamp_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 19 declarations
+Clean build PASS (local files)
+Inspector 12af1810a604a9c2f4059be157ad09d77e3817294606fc3a4675832fffad0d8b
+HybridPolarization.both -> HybridPolarization.two_scale
+HybridPolarization.both -> HybridPolarization.two_det
+HybridPolarization.both -> HybridPolarization.cast_sq
+HybridPolarization.both -> HybridPolarization.many_scale -> HybridPolarization.four_scale
+HybridPolarization.both -> HybridPolarization.many_det -> HybridPolarization.four_det
+HybridPolarization.both -> HybridPolarization.many_scale
+HybridPolarization.both -> HybridPolarization.many_det
+HybridPolarization.both -> HybridPolarization.integral_parameters
+CompactBoundary.pushforward_input -> CompactBoundary.telescope
+CompactBoundary.boundary -> CompactBoundary.trim -> CompactBoundary.split
+CompactBoundary.boundary -> CompactBoundary.telescope
+CompactBoundary.boundary -> CompactBoundary.trim
+CompactBoundary.few -> CompactBoundary.exponent_budgets -> CompactBoundary.group_bound
+CompactBoundary.few -> CompactBoundary.exponent_budgets
+CompactBoundary.few -> CompactBoundary.evaluation_defect
+Proof term paths PASS: 15
+Local module replay PASS 5
+leanchecker --fresh HybridAudit
+replaying HybridAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,108 @@
+import MarkTables
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["DyadicBit."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``DyadicBit.matching ``DyadicBit.alignment
+  proofChain env ``DyadicBit.matching ``DyadicBit.pairTransfer
+  proofChain env ``DyadicBit.matching ``DyadicBit.twoByTwo
+  proofChain env ``DyadicBit.matching ``DyadicBit.compare
+  proofChain env ``DyadicBit.matching ``DyadicBit.edgeUnique
+  proofChain env ``DyadicBit.matching ``DyadicBit.unique
+  proofChain env ``DyadicBit.matching ``DyadicBit.atMost
+  proofChain env ``DyadicBit.matching ``DyadicBit.activeBelow
+  proofChain env ``DyadicBit.matching ``DyadicBit.period
+  proofChain env ``DyadicBit.matching ``DyadicBit.nonperiod
+  proofChain env ``DyadicBit.matching ``DyadicBit.shiftUnique
+  proofChain env ``DyadicBit.matching ``DyadicBit.singleUnique
+  proofChain env ``DyadicBit.matching ``DyadicBit.independent
+  proofChain env ``DyadicBit.matching ``DyadicBit.reduce
+  proofChain env ``DyadicBit.matching ``DyadicBit.fold
+  proofChain env ``DyadicBit.matching ``DyadicBit.merged
+  proofChain env ``DyadicBit.matching ``DyadicBit.shorter
+  proofChain env ``DyadicBit.matching ``DyadicBit.label
+  proofChain env ``DyadicBit.matching ``DyadicBit.normalForm
+  proofChain env ``DyadicBit.matching ``DyadicBit.oddLabel
+  proofChain env ``DyadicBit.matching ``DyadicBit.lifted
+  proofChain env ``DyadicBit.matching ``DyadicBit.phaseShift
+  proofChain env ``DyadicBit.matching ``DyadicBit.shiftPower
+  proofChain env ``DyadicBit.matching ``DyadicBit.power
+  proofChain env ``DyadicBit.matching ``DyadicBit.mixedRow
+  proofChain env ``DyadicBit.matching ``DyadicBit.weightFormula
+  proofChain env ``DyadicBit.matching ``DyadicBit.different
+  proofChain env ``DyadicBit.matching ``DyadicBit.oddProduct
+  proofChain env ``DyadicBit.matching ``DyadicBit.sortPair
+  proofChain env ``DyadicBit.matching ``DyadicBit.castNeg
+  proofChain env ``DyadicBit.matching ``DyadicBit.mirror
+  proofChain env ``DyadicBit.matching ``DyadicBit.conjugate
+  proofChain env ``DyadicBit.matching ``DyadicBit.positive
+  proofChain env ``DyadicBit.matching ``DyadicBit.represented
+  proofChain env ``DyadicBit.matching ``DyadicBit.transPair
+  proofChain env ``DyadicBit.matching ``DyadicBit.liftOdd
+  proofChain env ``DyadicBit.matching ``DyadicBit.oneBit
+  proofChain env ``DyadicBit.matching ``DyadicBit.counts
+  proofChain env ``DyadicBit.matching ``DyadicBit.allowed
+  proofChain env ``DyadicBit.matching ``DyadicBit.anti
+  proofChain env ``DyadicBit.matching ``DyadicBit.oddResidue
+  proofChain env ``DyadicBit.matching ``DyadicBit.jointSwap
+  proofChain env ``DyadicBit.matching ``DyadicBit.bitValues
+  proofChain env ``DyadicBit.matching ``DyadicBit.halves
+  proofChain env ``DyadicBit.matching ``DyadicBit.liftEq
+  proofChain env ``DyadicBit.matching ``DyadicBit.changeRight
+  proofChain env ``DyadicBit.matching ``DyadicBit.halfNext
+  proofChain env ``DyadicBit.matching ``DyadicBit.next
+  proofChain env ``DyadicBit.matching ``DyadicBit.pulseValue
+  proofChain env ``DyadicBit.matching ``DyadicBit.combined
+  proofChain env ``DyadicBit.matching ``DyadicBit.phase
+  proofChain env ``DyadicBit.matching ``DyadicBit.shift
+  proofChain env ``DyadicBit.matching ``DyadicBit.neg
+  proofChain env ``DyadicBit.matching ``DyadicBit.double
+  proofChain env ``DyadicBit.matching ``DyadicBit.base
+  proofChain env ``DyadicBit.matching ``DyadicBit.vanish
+  proofChain env ``DyadicBit.matching ``DyadicBit.dim
+  proofChain env ``DyadicBit.matching ``DyadicBit.upperResidue
+  proofChain env ``DyadicBit.both ``DyadicBit.noConstant
+  proofChain env ``DyadicBit.both ``DyadicBit.varying
+  proofChain env ``DyadicBit.both ``DyadicBit.nonperiod
+  proofChain env ``DyadicBit.both ``DyadicBit.mixedRow
+  proofChain env ``DyadicBit.balance ``DyadicBit.mixed
+  proofChain env ``DyadicBit.balance ``DyadicBit.simultaneous
+  proofChain env ``DyadicBit.balance ``DyadicBit.belowShift
+  proofChain env ``DyadicBit.balance ``DyadicBit.halfShift
+  proofChain env ``DyadicBit.balance ``DyadicBit.intIndependent
+  proofChain env ``DyadicBit.balance ``DyadicBit.arbitrary
+  proofChain env ``DyadicBit.balance ``DyadicBit.divide
+  proofChain env ``DyadicBit.balance ``DyadicBit.evenAll
+  proofChain env ``DyadicBit.balance ``DyadicBit.expandSign
+  proofChain env ``DyadicBit.balance ``DyadicBit.independent
+  proofChain env ``DyadicBit.balance ``DyadicBit.multiplier
+  proofChain env ``DyadicBit.balance ``DyadicBit.reflected
+  proofChain env ``DyadicBit.balance ``DyadicBit.shifted
+  proofChain env ``DyadicBit.balance ``DyadicBit.readLayer
+  proofChain env ``DyadicBit.balance ``DyadicBit.readAll
+  proofChain env ``DyadicBit.sourceCounts ``DyadicBit.oddProduct
+  proofChain env ``DyadicBit.sourceCounts ``DyadicBit.halfProduct

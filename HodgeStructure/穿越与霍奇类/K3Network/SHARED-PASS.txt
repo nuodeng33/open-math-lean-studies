@@ -1,0 +1,76 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+SharedRows aef3e122c5f5a75f06c5fb9ae014cff3ea37fb0dc828816e196c9a4240f7b817
+SharedDegree e0466609296a791f774be7758a6348fab15629cae7c310007dae7d9212b0b6b1
+SharedForm 956d276cda9a454eccb55d9f949574614c608733409b333726fdac20cdbc847a
+SharedDrop b9d7fd21a1701e610d3423afbcb0a355b41704250e91038b66bd3811a56abdc9
+SharedBoth 5f8db4a1fd23abe6c376fed2a31b666f56e028aa1ea8ca551016ebf0eac1df21
+SharedClifford 18cf69fc313940be8d9c2c8dc2e2ac259ce823d212122b4ef0874aea84d321b3
+SharedSwitch a49a02a6edc98cd716ca91b58778ac4be5525bd00cafc5ec60ec333cccf45685
+SharedAudit a7f56bed449174bf1af1a2950295f52161a017450c0af94489e3d57c726b23b3
+'KSShared.Rows.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.Rows.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.Rows.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.Rows.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.Rows.several' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.Curves.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.Curves.aboveTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.oneSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.Form.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.Form.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.Rows.noKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.Rows.withoutInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.Rows.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.Isotropic.range_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.Isotropic.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.OrthogonalPair.restrictIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.OrthogonalPair.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.changed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShared.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 30 declarations
+Clean build PASS (local files)
+Inspector a6d2b4cee459139422c86dab0fcbdd1e92f2db3900ab95816299d76e6bef6ce7
+KSShared.both -> KSShared.raised -> KSShared.Rows.cost -> KSShared.Rows.faithful
+KSShared.both -> KSShared.raised -> KSShared.Rows.cost
+KSShared.both -> KSShared.bound -> KSShared.shared -> KSShared.oneSide -> KSShared.Rows.strict -> KSShared.Rows.square
+KSShared.both -> KSShared.bound -> KSShared.shared -> KSShared.oneSide -> KSShared.Rows.strict
+KSShared.both -> KSShared.raised -> KSShared.low -> KSShared.Rows.several
+KSShared.both -> KSShared.bound -> KSShared.shared -> KSShared.oneSide -> KSShared.Curves.high
+KSShared.both -> KSShared.bound -> KSShared.shared -> KSShared.oneSide -> KSShared.Curves.aboveTwo
+KSShared.both -> KSShared.bound -> KSShared.shared -> KSShared.oneSide
+KSShared.both -> KSShared.bound -> KSShared.shared
+KSShared.both -> KSShared.Form.toRows -> KSShared.Form.normalized -> KSShared.Form.inverse
+KSShared.both -> KSShared.Form.toRows -> KSShared.Form.normalized
+KSShared.both -> KSShared.bound
+KSShared.both -> KSShared.raised -> KSShared.low -> KSShared.Rows.drop -> KSShared.Rows.withoutInj -> KSShared.Rows.noKernel
+KSShared.both -> KSShared.raised -> KSShared.low -> KSShared.Rows.drop -> KSShared.Rows.withoutInj
+KSShared.both -> KSShared.raised -> KSShared.low -> KSShared.Rows.drop
+KSShared.both -> KSShared.raised -> KSShared.low -> KSShared.genus
+KSShared.both -> KSShared.raised -> KSShared.low
+KSShared.both -> KSShared.raised -> KSShared.large
+KSShared.both -> KSShared.raised
+KSShared.changed -> KSShared.count -> KSShared.Isotropic.half -> KSShared.Isotropic.range_eq
+KSShared.changed -> KSShared.count -> KSShared.Isotropic.half
+KSShared.changed -> KSShared.count -> KSShared.OrthogonalPair.quarter -> KSShared.OrthogonalPair.restrictIso
+KSShared.changed -> KSShared.count -> KSShared.OrthogonalPair.quarter
+KSShared.changed -> KSShared.transverse
+KSShared.changed -> KSShared.count
+KSShared.sizes -> KSShared.plateau
+KSShared.sizes -> KSShared.minor
+Proof term paths PASS: 27
+Local module replay PASS 8
+leanchecker --fresh SharedAudit
+replaying SharedAudit with --fresh
+Kernel replay PASS

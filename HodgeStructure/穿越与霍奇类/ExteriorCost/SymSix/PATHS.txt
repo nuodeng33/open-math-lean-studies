@@ -1,0 +1,121 @@
+import SymSixFinal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SymCost.", "RectCap."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SymCost.initial_prices ``SymCost.six_switch
+  proofChain env ``SymCost.initial_prices ``SymCost.class_one
+  proofChain env ``SymCost.initial_prices ``SymCost.site_balance
+  proofChain env ``SymCost.initial_prices ``SymCost.site_charge
+  proofChain env ``SymCost.initial_prices ``SymCost.site_floor
+  proofChain env ``SymCost.initial_prices ``SymCost.class_three
+  proofChain env ``SymCost.initial_prices ``SymCost.first_hole
+  proofChain env ``SymCost.initial_prices ``SymCost.second_hole
+  proofChain env ``SymCost.initial_prices ``SymCost.class_seven
+  proofChain env ``SymCost.initial_prices ``SymCost.small_pool
+  proofChain env ``SymCost.initial_prices ``SymCost.spike_count
+  proofChain env ``SymCost.initial_prices ``SymCost.centre_count
+  proofChain env ``SymCost.initial_prices ``SymCost.sat_restricted
+  proofChain env ``SymCost.initial_prices ``SymCost.all_signs_sat
+  proofChain env ``SymCost.initial_prices ``SymCost.binary_max
+  proofChain env ``SymCost.initial_prices ``SymCost.opposed
+  proofChain env ``SymCost.initial_prices ``SymCost.split_row
+  proofChain env ``SymCost.initial_prices ``SymCost.common_zero
+  proofChain env ``SymCost.initial_prices ``SymCost.seed_with
+  proofChain env ``SymCost.initial_prices ``SymCost.binary_one
+  proofChain env ``SymCost.initial_prices ``SymCost.binary_two
+  proofChain env ``SymCost.initial_prices ``SymCost.almost
+  proofChain env ``SymCost.initial_prices ``SymCost.binary_three
+  proofChain env ``SymCost.initial_prices ``SymCost.binary_four
+  proofChain env ``SymCost.initial_prices ``SymCost.three_restricted
+  proofChain env ``SymCost.initial_prices ``SymCost.seven_restricted
+  proofChain env ``SymCost.initial_prices ``SymCost.near_values
+  proofChain env ``SymCost.initial_prices ``SymCost.ThreePerm.blockSign
+  proofChain env ``SymCost.initial_prices ``SymCost.ThreePerm.colourForm
+  proofChain env ``SymCost.initial_prices ``SymCost.crossing_word
+  proofChain env ``SymCost.all_prices ``SymCost.later_hit
+  proofChain env ``SymCost.all_prices ``SymCost.many_binary
+  proofChain env ``SymCost.all_prices ``SymCost.binary_five
+  proofChain env ``SymCost.all_prices ``SymCost.seven_rows
+  proofChain env ``SymCost.all_prices ``SymCost.copies_binary
+  proofChain env ``SymCost.all_prices ``SymCost.with_labels
+  proofChain env ``SymCost.all_prices ``SymCost.with_sum
+  proofChain env ``SymCost.all_prices ``SymCost.seed_with
+  proofChain env ``SymCost.all_prices ``SymCost.common_three
+  proofChain env ``SymCost.all_prices ``SymCost.row_capacity
+  proofChain env ``SymCost.all_prices ``SymCost.charge_corner
+  proofChain env ``SymCost.all_prices ``SymCost.bonus_total
+  proofChain env ``SymCost.all_prices ``SymCost.stratum_card
+  proofChain env ``SymCost.all_prices ``SymCost.score_bonus
+  proofChain env ``SymCost.all_prices ``SymCost.six_charge
+  proofChain env ``SymCost.repeated_prices ``SymCost.floor_three
+  proofChain env ``SymCost.repeated_prices ``SymCost.floor_two
+  proofChain env ``SymCost.repeated_prices ``SymCost.floor_one
+  proofChain env ``SymCost.repeated_prices ``SymCost.pool_bounds
+  proofChain env ``SymCost.repeated_prices ``SymCost.little_charge
+  proofChain env ``SymCost.repeated_prices ``SymCost.residual_orbit
+  proofChain env ``SymCost.repeated_prices ``SymCost.residual_neg
+  proofChain env ``SymCost.repeated_prices ``SymCost.residual_move
+  proofChain env ``SymCost.repeated_prices ``SymCost.residual_size
+  proofChain env ``SymCost.repeated_prices ``SymCost.residual_charge
+  proofChain env ``SymCost.repeated_prices ``SymCost.three_restrict
+  proofChain env ``SymCost.repeated_prices ``SymCost.three_mirror
+  proofChain env ``SymCost.repeated_prices ``SymCost.three_pair
+  proofChain env ``SymCost.repeated_prices ``SymCost.three_one
+  proofChain env ``SymCost.repeated_prices ``SymCost.two_nonsingle
+  proofChain env ``SymCost.repeated_prices ``SymCost.shade_split
+  proofChain env ``SymCost.repeated_prices ``SymCost.twin_bound
+  proofChain env ``SymCost.repeated_prices ``SymCost.count_both_signs
+  proofChain env ``SymCost.repeated_prices ``SymCost.two_limit
+  proofChain env ``SymCost.repeated_prices ``SymCost.one_limit
+  proofChain env ``SymCost.repeated_prices ``SymCost.face_pair
+  proofChain env ``SymCost.repeated_prices ``SymCost.noncentral_bound
+  proofChain env ``SymCost.repeated_prices ``SymCost.part_size
+  proofChain env ``SymCost.repeated_prices ``SymCost.grade_charge
+  proofChain env ``SymCost.repeated_prices ``SymCost.unique_high
+  proofChain env ``SymCost.repeated_prices ``SymCost.high_move
+  proofChain env ``SymCost.repeated_prices ``SymCost.aligned_move
+  proofChain env ``SymCost.repeated_prices ``SymCost.homogeneous_count
+  proofChain env ``SymCost.repeated_prices ``SymCost.combine_seed
+  proofChain env ``SymCost.repeated_prices ``SymCost.Seed.read
+  proofChain env ``SymCost.near_cases ``SymCost.omissions_three
+  proofChain env ``SymCost.near_cases ``SymCost.omissions_one
+  proofChain env ``SymCost.near_cases ``SymCost.defect_window
+  proofChain env ``SymCost.near_cases ``SymCost.when_straight
+  proofChain env ``SymCost.near_cases ``SymCost.ThreePerm.complete
+  proofChain env ``SymCost.near_cases ``SymCost.when_crossed
+  proofChain env ``SymCost.near_cases ``SymCost.crossing_word
+  proofChain env ``SymCost.near_cases ``SymCost.trivial_word
+  proofChain env ``SymCost.near_values ``SymCost.no_correction
+  proofChain env ``SymCost.near_values ``SymCost.word_selection
+  proofChain env ``SymCost.near_values ``SymCost.inversion_pair
+  proofChain env ``SymCost.near_values ``SymCost.ThreePerm.blockSign
+  proofChain env ``SymCost.near_values ``SymCost.ThreePerm.numerator
+  proofChain env ``SymCost.near_values ``SymCost.ThreePerm.sumFormula
+  proofChain env ``SymCost.near_values ``SymCost.ThreePerm.two_count
+  proofChain env ``SymCost.near_values ``SymCost.ThreePerm.three_count
+  proofChain env ``SymCost.near_values ``SymCost.ThreePerm.colourForm
+  proofChain env ``SymCost.lower_hit_iff ``SymCost.near_values

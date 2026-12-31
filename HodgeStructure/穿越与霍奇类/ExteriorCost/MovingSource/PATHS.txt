@@ -1,0 +1,84 @@
+import MovingOne
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["MovingSource."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``MovingSource.single_transverse ``MovingSource.rank_line
+  proofChain env ``MovingSource.single_transverse ``MovingSource.rank_jump
+  proofChain env ``MovingSource.single_transverse ``MovingSource.score_best
+  proofChain env ``MovingSource.single_transverse ``MovingSource.score_jump
+  proofChain env ``MovingSource.single_transverse ``MovingSource.test_val
+  proofChain env ``MovingSource.single_transverse ``MovingSource.turn_val
+  proofChain env ``MovingSource.single_transverse ``MovingSource.test_mul
+  proofChain env ``MovingSource.single_transverse ``MovingSource.turn_regular
+  proofChain env ``MovingSource.single_transverse ``MovingSource.turn_blocks
+  proofChain env ``MovingSource.single_transverse ``MovingSource.slope_law
+  proofChain env ``MovingSource.single_transverse ``MovingSource.circle_meet
+  proofChain env ``MovingSource.single_transverse ``MovingSource.ray_star
+  proofChain env ``MovingSource.single_transverse ``MovingSource.real_sq
+  proofChain env ``MovingSource.single_transverse ``MovingSource.ray_sq
+  proofChain env ``MovingSource.single_transverse ``MovingSource.phase
+  proofChain env ``MovingSource.single_transverse ``MovingSource.twist
+  proofChain env ``MovingSource.single_transverse ``MovingSource.outer_id
+  proofChain env ``MovingSource.single_transverse ``MovingSource.ray_mix
+  proofChain env ``MovingSource.single_transverse ``MovingSource.ray_cross
+  proofChain env ``MovingSource.single_transverse ``MovingSource.row_sum
+  proofChain env ``MovingSource.single_transverse ``MovingSource.ray_span
+  proofChain env ``MovingSource.single_transverse ``MovingSource.unit_inj
+  proofChain env ``MovingSource.single_transverse ``MovingSource.both_unit
+  proofChain env ``MovingSource.single_transverse ``MovingSource.unit_peak
+  proofChain env ``MovingSource.single_transverse ``MovingSource.pair_action
+  proofChain env ``MovingSource.single_transverse ``MovingSource.skew_vals
+  proofChain env ``MovingSource.single_transverse ``MovingSource.pair_pivot
+  proofChain env ``MovingSource.single_transverse ``MovingSource.nonzero_entry
+  proofChain env ``MovingSource.single_transverse ``MovingSource.spread_val
+  proofChain env ``MovingSource.single_transverse ``MovingSource.spread_zero
+  proofChain env ``MovingSource.single_transverse ``MovingSource.spread_rank
+  proofChain env ``MovingSource.single_transverse ``MovingSource.orbit_floor
+  proofChain env ``MovingSource.single_transverse ``MovingSource.rank_strict
+  proofChain env ``MovingSource.single_transverse ``MovingSource.avoid
+  proofChain env ``MovingSource.single_transverse ``MovingSource.unit_avoid
+  proofChain env ``MovingSource.single_transverse ``MovingSource.pair_val
+  proofChain env ``MovingSource.single_transverse ``MovingSource.faithful
+  proofChain env ``MovingSource.single_transverse ``MovingSource.perfect
+  proofChain env ``MovingSource.single_transverse ``MovingSource.pair_tr
+  proofChain env ``MovingSource.single_transverse ``MovingSource.pair_move
+  proofChain env ``MovingSource.single_transverse ``MovingSource.pair_test
+  proofChain env ``MovingSource.single_transverse ``MovingSource.cut_pair
+  proofChain env ``MovingSource.single_transverse ``MovingSource.cut_rank
+  proofChain env ``MovingSource.single_transverse ``MovingSource.count_blocks
+  proofChain env ``MovingSource.single_transverse ``MovingSource.sum_count
+  proofChain env ``MovingSource.single_transverse ``MovingSource.budget
+  proofChain env ``MovingSource.single_transverse ``MovingSource.span_of_avoid
+  proofChain env ``MovingSource.single_transverse ``MovingSource.tr_inverse
+  proofChain env ``MovingSource.single_transverse ``MovingSource.symm_valued
+  proofChain env ``MovingSource.single_transverse ``MovingSource.tr_star
+  proofChain env ``MovingSource.single_transverse ``MovingSource.transverse
+  proofChain env ``MovingSource.sharp ``MovingSource.skip_free
+  proofChain env ``MovingSource.sharp ``MovingSource.skip_cost
+  proofChain env ``MovingSource.sharp ``MovingSource.first_two
+  proofChain env ``MovingSource.sharp ``MovingSource.cross_equal
+  proofChain env ``MovingSource.single_transverse ``MovingSource.one_count

@@ -1,0 +1,53 @@
+import TwentyFour
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Sheets."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Sheets.transfer ``Sheets.topZero
+  proofChain env ``Sheets.transfer ``Sheets.multiplicity
+  proofChain env ``Sheets.transfer ``Sheets.lap
+  proofChain env ``Sheets.transfer ``Sheets.every
+  proofChain env ``Sheets.transfer ``Sheets.forward
+  proofChain env ``Sheets.transfer ``Sheets.restrict
+  proofChain env ``Sheets.transfer ``Sheets.unfoldLap
+  proofChain env ``Sheets.transfer ``Sheets.fivePure
+  proofChain env ``Sheets.transfer ``Sheets.readThree
+  proofChain env ``Sheets.transfer ``Sheets.tensors
+  proofChain env ``Sheets.multiplicity ``Sheets.restrict
+  proofChain env ``Sheets.multiplicity ``Sheets.unfoldLap
+  proofChain env ``Sheets.multiplicity ``Sheets.lap
+  proofChain env ``Sheets.multiplicity ``Sheets.every
+  proofChain env ``Sheets.multiplicity ``Sheets.forward
+  proofChain env ``Sheets.topZero ``Sheets.lap
+  proofChain env ``Sheets.topZero ``Sheets.every
+  proofChain env ``Sheets.topZero ``Sheets.forward
+  proofChain env ``Sheets.oneFace ``Sheets.outer
+  proofChain env ``Sheets.oneFace ``Sheets.decompose
+  proofChain env ``Sheets.outer ``Sheets.decompose
+  proofChain env ``Sheets.branchPair ``Sheets.parity
+  proofChain env ``Sheets.tradeThird ``Sheets.exchange
+  proofChain env ``Sheets.tradeThird ``Sheets.repair
+  proofChain env ``Sheets.localThree ``Sheets.modThree

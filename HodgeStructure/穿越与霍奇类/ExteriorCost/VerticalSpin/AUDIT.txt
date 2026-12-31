@@ -1,0 +1,53 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+IsoPair 529ad25949678c1706be63872f5849b00bdda110683f2f4f60ce19853d16c13d
+IsoSplit c8c1ea6c32be9a76231d3fa5dd2a622e879b579ef9e8d8156e3678366865f4d3
+IsoGenus 55cf11a69f8ba6edc2e0d170ea22639587248ad26b4882d4b40369031309456b
+VerticalNull b4128c22ccc246828f7ef857262c025f54e00a9699a469a38b9a6c8c171c6df3
+VerticalBudget be263c6a646508e8423402ec4f367b931e5e9bfbd2aadbd525ad25d615ea8775
+VerticalIndex 3bacd68223cae1dc01b7460d0e42f5608eec8a29c79e221765c612c928511a80
+VerticalAudit 2d9172d5057af567f9a404c2fb99c181f5945cf35c44e99cccbb5815a4599b94
+'VerticalSpin.Endo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerticalSpin.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerticalSpin.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerticalSpin.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerticalSpin.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerticalSpin.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerticalSpin.DualFlag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerticalSpin.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerticalSpin.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerticalSpin.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerticalSpin.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerticalSpin.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerticalSpin.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerticalSpin.Kind' does not depend on any axioms
+'VerticalSpin.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerticalSpin.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerticalSpin.Intersection' does not depend on any axioms
+'VerticalSpin.Lines' does not depend on any axioms
+'VerticalSpin.index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerticalSpin.cliff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 20 declarations
+Clean build PASS (base and local files)
+Inspector 7d4590214c1a295be4f7c34bf84246d0b86e55ff539376eed2dc81921a5e2077
+VerticalSpin.series -> VerticalSpin.bound
+VerticalSpin.series -> VerticalSpin.measure
+VerticalSpin.series -> VerticalSpin.measure -> VerticalSpin.dyadic
+VerticalSpin.series -> VerticalSpin.measure -> VerticalSpin.dyadic -> VerticalSpin.step
+VerticalSpin.series -> VerticalSpin.measure -> VerticalSpin.dyadic -> VerticalSpin.step -> IsotropicSpin.half
+VerticalSpin.series -> VerticalSpin.measure -> VerticalSpin.dyadic -> VerticalSpin.step -> IsotropicSpin.half -> IsotropicSpin.sides
+VerticalSpin.cliff -> VerticalSpin.index_bound
+VerticalSpin.cliff -> VerticalSpin.index_bound -> VerticalSpin.both
+VerticalSpin.cliff -> VerticalSpin.index_bound -> VerticalSpin.both -> VerticalSpin.degree
+VerticalSpin.cliff -> IsotropicSpin.lower
+VerticalSpin.cliff -> IsotropicSpin.jump
+VerticalSpin.cliff -> IsotropicSpin.jump -> IsotropicSpin.quarter
+VerticalSpin.cliff -> IsotropicSpin.jump -> IsotropicSpin.split_pair
+VerticalSpin.cliff -> IsotropicSpin.jump -> IsotropicSpin.zero_pair
+VerticalSpin.cliff -> IsotropicSpin.jump -> IsotropicSpin.zero_pair -> IsotropicSpin.transverse
+Proof term paths PASS: 15
+Additional module replay PASS 4
+leanchecker --fresh VerticalAudit
+replaying VerticalAudit with --fresh
+Kernel replay PASS

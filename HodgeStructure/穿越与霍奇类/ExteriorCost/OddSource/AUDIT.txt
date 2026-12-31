@@ -1,0 +1,176 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+OddOrbits 7183dc48f00b54936fa2886c06c991170464133a8c8625a6a225d44806b447cc
+OddTest a397f3e4ce31d1fbde95ab8434f5d865280f3151e9a9f42fc311dff0bbb7eed5
+OddTorsion c3c399826b466852a23148ff5592acc493ff8f99b3f297d0f58c362790498bc2
+OddScalar c5a68c0002f580b44ecff0cb3ea712ac1815811cc1fabb4e96dd81cd46e1041c
+OddPhase e70450ff54891ec57b784eda9033b84cc3ff8b1bf285baf78a3e4f27fb65cc77
+OddWeights 088403d67d3550ed29022de16617f9cb8a38e0cfc76aad8851009682da7fffe0
+OddLattice 3b122395641c5d2a5b3408a99d6102d728f424e5ac3e637c46c46d67299d1dbb
+OddDetect eea4b9d112bf489c2ec0e5b3b08493ad4b267f48156903c85360a1e80fc89548
+OddIntegral f5541e71b5e4b9bf9e4d6f3c16b9bd12209353b395e5a3a4d24de89500e0e35e
+OddCyclic 863f2bdddf97e880c6db0ef5f4f20e8c53711403c13fcd5a85d89c3c377caf6d
+OddWords 5169ee91981d661e9352992abe6090b81fe03a8cd96391f2cbd073fab7497a91
+OddCentered 2150757b86124d3e4db669ad8d9395ce7861de5d3baf3f02eb80b15fe584c2c7
+OddResidue 9b2faeb2dabbac54280421fda5fc63b48c5b63df0793f2c4dcb383438f2975fe
+OddLift 0329496c37c73b2c899b5092e69c060407fe444a867123dd34fb0834dabc1c44
+OddPairs c27705316b4bae9e179cbccbf3ed23a4f499b93f86ccc0937fe2860734a0d982
+OddStrict 3076c8bb73d44324e80409d8f4f9e657254c11449cdcbf824d940ff4f36fd192
+OddNeighbors c17e0bb98d55808e6be4cd13485418aac365b2798ce57cf0042072c45f9b6245
+OddWorst ed6afa25229267c0779b189976c6b84e777e438ce2a2174d6431fbd64f60ef06
+OddFinal a00a4aba0a4dcdaae57592fa905d49fc23c03be670440928e285a76091323df8
+OddAudit 07ab980cf7147a7ab1a8a1e6e84d383c0cb3eaec13d43030ba6a90bbf2c51db7
+'OddSource.restrict_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.transitive_sylow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.tests' depends on axioms: [propext, Quot.sound]
+'OddSource.Test' depends on axioms: [propext, Quot.sound]
+'OddSource.move' depends on axioms: [propext, Quot.sound]
+'OddSource.testOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.testTrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.primeDetection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.rootDetect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.oddDetect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.phaseAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.phaseZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.phaseOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.phaseSame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.phaseCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.phasePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.centeredWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.blockScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.readsSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.unitRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.fullRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.coprimeRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.Slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.Slices.z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.Slices.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.Slices.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.Slices.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.Slices.coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.Slices.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.integerRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.fourRows' depends on axioms: [propext, Quot.sound]
+'OddSource.recoverThree' depends on axioms: [propext, Quot.sound]
+'OddSource.fiveRows' depends on axioms: [propext, Quot.sound]
+'OddSource.recoverFive' depends on axioms: [propext, Quot.sound]
+'OddSource.inverseThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.inverseFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.fullThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.fullFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.cyclicRows' depends on axioms: [propext, Quot.sound]
+'OddSource.cyclicEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.cyclicFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.Word' depends on axioms: [propext]
+'OddSource.Covers' depends on axioms: [propext]
+'OddSource.Primitive' does not depend on any axioms
+'OddSource.wordBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.dividesWord' depends on axioms: [propext]
+'OddSource.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.coverPair' depends on axioms: [propext]
+'OddSource.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.centerPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.smallDivisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.Short' depends on axioms: [propext]
+'OddSource.correctResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.shortResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.liftShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.primitiveIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.Strict' depends on axioms: [propext]
+'OddSource.strictSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.strictNonCoprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.strictCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.otherCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.pickPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.thirdStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.strictPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.neighbors' does not depend on any axioms
+'OddSource.jointMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.lowerNeighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.reachNeighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.topEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.strictlyBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.reduceThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSource.reduceFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 78 declarations
+Clean build PASS (local files)
+Inspector 4b7751724cf1f6a5d4a575dff5d1290f0e59f3c4e488863a9ce8e49050d81c5b
+OddSource.primeDetection -> OddSource.testTrivial
+OddSource.primeDetection -> OddSource.testTrivial -> OddSource.transitive_sylow
+OddSource.primeDetection -> OddSource.testTrivial -> OddSource.move
+OddSource.primeDetection -> OddSource.testTrivial -> OddSource.testOrder
+OddSource.Slices.odd -> OddSource.oddDetect
+OddSource.Slices.odd -> OddSource.oddDetect -> OddSource.rootDetect
+OddSource.Slices.odd -> OddSource.oddDetect -> OddSource.rootDetect -> OddSource.testTrivial
+OddSource.Slices.odd -> OddSource.oddDetect -> OddSource.rootDetect -> OddSource.testTrivial -> OddSource.transitive_sylow
+OddSource.Slices.odd -> OddSource.oddDetect -> OddSource.rootDetect -> OddSource.testTrivial -> OddSource.transitive_sylow -> OddSource.restrict_orbit
+OddSource.Slices.odd -> OddSource.oddDetect -> OddSource.rootDetect -> OddSource.testTrivial -> OddSource.move
+OddSource.Slices.odd -> OddSource.oddDetect -> OddSource.rootDetect -> OddSource.testTrivial -> OddSource.testOrder
+OddSource.Slices.odd -> OddSource.Slices.detect
+OddSource.Slices.odd -> OddSource.Slices.detect -> OddSource.Slices.slice -> OddSource.blockScalar
+OddSource.Slices.odd -> OddSource.Slices.detect -> OddSource.Slices.slice -> OddSource.blockScalar -> OddSource.centeredWeights
+OddSource.Slices.odd -> OddSource.Slices.detect -> OddSource.Slices.slice -> OddSource.blockScalar -> OddSource.centeredWeights -> OddSource.phaseCount
+OddSource.Slices.odd -> OddSource.Slices.detect -> OddSource.Slices.slice -> OddSource.blockScalar -> OddSource.phasePower
+OddSource.Slices.odd -> OddSource.Slices.detect -> OddSource.Slices.slice -> OddSource.blockScalar -> OddSource.phaseSame
+OddSource.Slices.coprime -> OddSource.coprimeRead
+OddSource.Slices.coprime -> OddSource.coprimeRead -> OddSource.unitRead
+OddSource.Slices.coprime -> OddSource.coprimeRead -> OddSource.unitRead -> OddSource.readsSpan
+OddSource.Slices.coprime -> OddSource.Slices.detect
+OddSource.Slices.coprime -> OddSource.Slices.slice -> OddSource.blockScalar
+OddSource.reduceThree -> OddSource.Slices.full
+OddSource.reduceThree -> OddSource.fullThree
+OddSource.reduceThree -> OddSource.fullThree -> OddSource.inverseThree
+OddSource.reduceThree -> OddSource.fullThree -> OddSource.integerRows
+OddSource.reduceThree -> OddSource.Slices.full -> OddSource.fullRead
+OddSource.reduceThree -> OddSource.Slices.full -> OddSource.fullRead -> OddSource.unitRead -> OddSource.readsSpan
+OddSource.reduceThree -> OddSource.Slices.full -> OddSource.Slices.detect -> OddSource.Slices.slice -> OddSource.blockScalar
+OddSource.reduceFive -> OddSource.Slices.full
+OddSource.reduceFive -> OddSource.fullFive
+OddSource.reduceFive -> OddSource.fullFive -> OddSource.inverseFive
+OddSource.reduceFive -> OddSource.fullFive -> OddSource.integerRows
+OddSource.reduceFive -> OddSource.Slices.full -> OddSource.fullRead
+OddSource.reduceFive -> OddSource.Slices.full -> OddSource.fullRead -> OddSource.unitRead -> OddSource.readsSpan
+OddSource.reduceFive -> OddSource.Slices.full -> OddSource.Slices.detect -> OddSource.Slices.slice -> OddSource.blockScalar
+OddSource.cyclicFails -> OddSource.cyclicEquation
+OddSource.primitiveIff -> OddSource.shortResidue
+OddSource.primitiveIff -> OddSource.necessary
+OddSource.primitiveIff -> OddSource.necessary -> OddSource.dividesWord
+OddSource.primitiveIff -> OddSource.shortResidue -> OddSource.shortResidue._unary -> OddSource.centerPair
+OddSource.primitiveIff -> OddSource.shortResidue -> OddSource.shortResidue._unary -> OddSource.centerPair -> OddSource.offset
+OddSource.sharp -> OddSource.simultaneous
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.topEntry
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.strictPair
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.strictPair -> OddSource.thirdStep
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.strictPair -> OddSource.pickPair
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.strictPair -> OddSource.pickPair -> OddSource.strictCenter
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.strictPair -> OddSource.pickPair -> OddSource.otherCenter
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.strictPair -> OddSource.strictNonCoprime
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.strictPair -> OddSource.strictNonCoprime -> OddSource.liftShort
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.strictSmall
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.strictSmall -> OddSource.wordBound
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.strictPair -> OddSource.strictNonCoprime -> OddSource.correctResidue
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.strictPair -> OddSource.strictNonCoprime -> OddSource.shortResidue
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.strictPair -> OddSource.pickPair -> OddSource.centerPair
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.strictPair -> OddSource.pickPair -> OddSource.centerPair -> OddSource.offset
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.strictPair -> OddSource.pickPair -> OddSource.centerPair -> OddSource.offset -> OddSource.center
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.strictPair -> OddSource.strictNonCoprime -> OddSource.smallDivisor
+OddSource.sharp -> OddSource.necessary
+OddSource.sharp -> OddSource.necessary -> OddSource.dividesWord
+OddSource.sharp -> OddSource.lowerNeighbors -> OddSource.compress
+OddSource.sharp -> OddSource.lowerNeighbors -> OddSource.jointMinimum
+OddSource.sharp -> OddSource.reachNeighbors
+OddSource.sharp -> OddSource.lowerNeighbors
+OddSource.sharp -> OddSource.simultaneous -> OddSource.strictlyBelow -> OddSource.strictPair -> OddSource.coverPair
+Proof term paths PASS: 67
+Local module replay PASS 20
+leanchecker --fresh OddAudit
+replaying OddAudit with --fresh
+Kernel replay PASS

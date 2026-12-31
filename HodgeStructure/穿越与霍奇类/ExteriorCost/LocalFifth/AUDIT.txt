@@ -1,0 +1,41 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FiveLocal df8b38ac8b8005bda144d821d19703d56467cd25949dc080b220ad9f5f063c4b
+FiveSlot d3ad2730f62190916ea135446861ff4ffc030c9501a617b11eaed7001adf7d86
+FiveJet 4e732a3480cace199b754945c922123c060c910ac32e30daa6ada5cc03b9b95d
+FiveAudit ec5b60d291af386685187b4bbe2701d099fbe8bc7c873bd5b27f896d6fb5a573
+'LocalFifth.shift' does not depend on any axioms
+'LocalFifth.pair' does not depend on any axioms
+'LocalFifth.G' does not depend on any axioms
+'LocalFifth.six' depends on axioms: [propext, Quot.sound]
+'LocalFifth.K' depends on axioms: [propext, Quot.sound]
+'LocalFifth.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFifth.X' does not depend on any axioms
+'LocalFifth.Total' does not depend on any axioms
+'LocalFifth.put' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFifth.put_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFifth.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFifth.dual' depends on axioms: [propext]
+'LocalFifth.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFifth.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFifth.put_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFifth.minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFifth.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFifth.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFifth.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFifth.degree_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 20 declarations
+Clean build PASS (base and local files)
+Inspector a5071d9733ef0d35e2e3d13759d98f08ab5ab7bbf7cdfdc16f8e7a665032fc8a
+LocalFifth.root -> LocalFifth.doubled
+LocalFifth.root -> LocalFifth.doubled -> LocalFifth.put_form -> LocalFifth.gram
+LocalFifth.root -> LocalFifth.doubled -> LocalFifth.value
+LocalFifth.put_injective -> LocalFifth.gram
+LocalFifth.derivative -> LocalFifth.minors
+LocalFifth.derivative -> LocalFifth.vertical
+Proof term paths PASS: 6
+Additional module replay PASS 4
+leanchecker --fresh FiveAudit
+replaying FiveAudit with --fresh
+Kernel replay PASS

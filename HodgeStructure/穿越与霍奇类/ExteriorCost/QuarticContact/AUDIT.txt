@@ -1,0 +1,86 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PolarGrid 104293a84f279bcb688248670560de523ff3786f7ad52d6c0527066820aa7fe2
+PolarRadical 5984989e246e0b03c85d182994ae5b35521c4b60c75d21b7d78effc179f2b9ac
+PolarPencil 1e67ae34c32ea81dc1a2eb4225cbe60470b3e159f79b5b2f101aaf3bc7474b7b
+PolarRational 103234edc8001864f8ec22b0ab443782bd98a5e88697a27e63927c745292bbc3
+PolarAudit d8ccfa44b89b993909aaa7685aef63fe6d4de746839d0894935c4c183f50ef51
+'QuarticContact.hess' does not depend on any axioms
+'QuarticContact.prim' does not depend on any axioms
+'QuarticContact.b' does not depend on any axioms
+'QuarticContact.conic' does not depend on any axioms
+'QuarticContact.val' depends on axioms: [propext]
+'QuarticContact.dx' depends on axioms: [propext]
+'QuarticContact.dy' depends on axioms: [propext]
+'QuarticContact.denominator' does not depend on any axioms
+'QuarticContact.weight' does not depend on any axioms
+'QuarticContact.sum5' does not depend on any axioms
+'QuarticContact.entry' depends on axioms: [propext]
+'QuarticContact.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.grid01' depends on axioms: [propext]
+'QuarticContact.grid02' depends on axioms: [propext]
+'QuarticContact.grid03' depends on axioms: [propext]
+'QuarticContact.grid04' depends on axioms: [propext]
+'QuarticContact.grid12' depends on axioms: [propext]
+'QuarticContact.grid13' depends on axioms: [propext]
+'QuarticContact.grid14' depends on axioms: [propext]
+'QuarticContact.grid23' depends on axioms: [propext]
+'QuarticContact.grid24' depends on axioms: [propext]
+'QuarticContact.grid34' depends on axioms: [propext]
+'QuarticContact.yOf' does not depend on any axioms
+'QuarticContact.s_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.t_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.pf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.frm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.poly0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.poly1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.poly2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.s5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.term' depends on axioms: [propext]
+'QuarticContact.ratWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.ratEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.s5map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.exactWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.exactEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.read_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticContact.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 47 declarations
+Clean build PASS (base and local files)
+Inspector fb2690810f0118289f19903d10c41d15e1323ff16a145a02b8f3172a696e8375
+QuarticContact.matrix -> QuarticContact.read_back
+QuarticContact.matrix -> QuarticContact.read_back -> QuarticContact.exactEntry
+QuarticContact.matrix -> QuarticContact.read_back -> QuarticContact.exactEntry -> QuarticContact.exactWeight
+QuarticContact.matrix -> QuarticContact.read_back -> QuarticContact.exactEntry -> QuarticContact.exactWeight -> QuarticContact.grid
+QuarticContact.matrix -> QuarticContact.polar
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.dual
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.poly0
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.poly1
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.poly2
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.injective
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.injective -> QuarticContact.small
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.injective -> QuarticContact.small -> QuarticContact.four
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.injective -> QuarticContact.change
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.poly0 -> QuarticContact.grid01
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.poly0 -> QuarticContact.grid02
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.poly0 -> QuarticContact.grid03
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.poly1 -> QuarticContact.grid04
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.poly0 -> QuarticContact.grid12
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.poly0 -> QuarticContact.grid13
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.poly1 -> QuarticContact.grid14
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.poly0 -> QuarticContact.grid23
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.poly1 -> QuarticContact.grid24
+QuarticContact.matrix -> QuarticContact.polar -> QuarticContact.poly2 -> QuarticContact.grid34
+Proof term paths PASS: 23
+Additional module replay PASS 5
+leanchecker --fresh PolarAudit
+replaying PolarAudit with --fresh
+Kernel replay PASS

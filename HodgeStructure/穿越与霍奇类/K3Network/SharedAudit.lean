@@ -1,0 +1,32 @@
+import SharedSwitch
+
+#print axioms KSShared.Rows.faithful
+#print axioms KSShared.Rows.cost
+#print axioms KSShared.Rows.square
+#print axioms KSShared.Rows.strict
+#print axioms KSShared.Rows.several
+#print axioms KSShared.Curves.high
+#print axioms KSShared.Curves.aboveTwo
+#print axioms KSShared.oneSide
+#print axioms KSShared.shared
+#print axioms KSShared.Form.inverse
+#print axioms KSShared.Form.normalized
+#print axioms KSShared.bound
+#print axioms KSShared.Rows.noKernel
+#print axioms KSShared.Rows.withoutInj
+#print axioms KSShared.Rows.drop
+#print axioms KSShared.genus
+#print axioms KSShared.low
+#print axioms KSShared.large
+#print axioms KSShared.raised
+#print axioms KSShared.both
+#print axioms KSShared.Isotropic.range_eq
+#print axioms KSShared.Isotropic.half
+#print axioms KSShared.OrthogonalPair.restrictIso
+#print axioms KSShared.OrthogonalPair.quarter
+#print axioms KSShared.transverse
+#print axioms KSShared.count
+#print axioms KSShared.changed
+#print axioms KSShared.plateau
+#print axioms KSShared.minor
+#print axioms KSShared.sizes
