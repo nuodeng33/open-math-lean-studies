@@ -1,0 +1,47 @@
+import TorsorAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["TorsorSpace."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.identity
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.move
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.difference
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.conjugate
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.rowMove
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.rowFull
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.mix_add
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.defect
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.full
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.central_descent
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.odd_full
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.square_zero
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.kernel_descent
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.parabolic_descent
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.parabolic_full
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.lift_factors
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.annihilated
+  proofChain env ``TorsorSpace.geometric_size ``TorsorSpace.all_levels

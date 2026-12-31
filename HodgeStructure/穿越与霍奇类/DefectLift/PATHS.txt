@@ -1,0 +1,57 @@
+import DefectLiftNorm
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["DefectLift."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``DefectLift.correction_iff ``DefectLift.compatible
+  proofChain env ``DefectLift.solves_iff ``DefectLift.correction
+  proofChain env ``DefectLift.solves_iff ``DefectLift.induces_one
+  proofChain env ``DefectLift.solves_iff ``DefectLift.induces_two
+  proofChain env ``DefectLift.gauge_iff ``DefectLift.difference
+  proofChain env ``DefectLift.exact_descent ``DefectLift.solves_iff
+  proofChain env ``DefectLift.exact_descent ``DefectLift.gauge_iff
+  proofChain env ``DefectLift.exact_descent ``DefectLift.rigid_of_comparison
+  proofChain env ``DefectLift.exact_descent ``DefectLift.comparison_of_rigid
+  proofChain env ``DefectLift.exact_descent ``DefectLift.correction
+  proofChain env ``DefectLift.exact_descent ``DefectLift.difference
+  proofChain env ``DefectLift.shared_iff ``DefectLift.agree_suffices
+  proofChain env ``DefectLift.shared_iff ``DefectLift.base_unique
+  proofChain env ``DefectLift.shared_iff ``DefectLift.difference
+  proofChain env ``DefectLift.shared_iff ``DefectLift.move
+  proofChain env ``DefectLift.simultaneous_criterion ``DefectLift.shared_iff
+  proofChain env ``DefectLift.simultaneous_criterion ``DefectLift.vanish_of_every
+  proofChain env ``DefectLift.simultaneous_criterion ``DefectLift.every_of_vanish
+  proofChain env ``DefectLift.simultaneous_criterion ``DefectLift.exact_descent
+  proofChain env ``DefectLift.simultaneous_criterion ``DefectLift.comparison_of_rigid
+  proofChain env ``DefectLift.simultaneous_criterion ``DefectLift.rigid_of_comparison
+  proofChain env ``DefectLift.simultaneous_criterion ``DefectLift.correction
+  proofChain env ``DefectLift.simultaneous_criterion ``DefectLift.compatible
+  proofChain env ``DefectLift.simultaneous_criterion ``DefectLift.difference
+  proofChain env ``DefectLift.simultaneous_criterion ``DefectLift.move
+  proofChain env ``DefectLift.simultaneous_root ``DefectLift.divisible_lift
+  proofChain env ``DefectLift.simultaneous_root ``DefectLift.root_lift
+  proofChain env ``DefectLift.simultaneous_root ``DefectLift.recovered

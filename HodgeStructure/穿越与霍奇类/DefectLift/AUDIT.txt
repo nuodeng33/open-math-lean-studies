@@ -1,0 +1,68 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+DefectLiftData 26cf61ef71d78d071bfebc2d1de9aa629e81aa0210179a13b3ca0135d76701c4
+DefectLiftSolve 43466e73f88d6ae590a80d9a48a5815e7c198f6871de21424bb42eece12c777c
+DefectLiftGauge 2690b7258a4abbe9ca9406fffdab411f409bf0fc9664610828dc6eb74c79465d
+DefectLiftJoint 923d795c01d26b8916d33e653a7305fc8ed3ca03de26707402a78016d1e824d9
+DefectLiftFamily c145919b59f9e6527d9090b08aac53b79b01af0f887050a01ccc846c52280aa2
+DefectLiftNorm ce3cd5d27f5831b93760502ecd4a9390d2744a879094b3c46e307d265c780eda
+DefectLiftAudit 9773d8f38e7041219859e0dff93f0f236d44c934f65458e0524b6561ee73e699
+'DefectLift.compatible' depends on axioms: [propext]
+'DefectLift.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectLift.induces_two' depends on axioms: [propext]
+'DefectLift.induces_one' depends on axioms: [propext]
+'DefectLift.solves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectLift.correction_iff' depends on axioms: [propext]
+'DefectLift.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectLift.rigid_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectLift.comparison_of_rigid' depends on axioms: [propext]
+'DefectLift.gauge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectLift.exact_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectLift.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectLift.base_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectLift.agree_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectLift.shared_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectLift.every_of_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectLift.vanish_of_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectLift.simultaneous_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectLift.divisible_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectLift.root_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectLift.recovered' depends on axioms: [propext]
+'DefectLift.simultaneous_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 22 declarations
+Clean build PASS (local files)
+Inspector 798fc2dbf030e86eb7dbbbd9d058b1136077d80d28eaa4763f35122615665625
+DefectLift.correction_iff -> DefectLift.compatible
+DefectLift.solves_iff -> DefectLift.correction
+DefectLift.solves_iff -> DefectLift.induces_one
+DefectLift.solves_iff -> DefectLift.induces_two
+DefectLift.gauge_iff -> DefectLift.difference
+DefectLift.exact_descent -> DefectLift.solves_iff
+DefectLift.exact_descent -> DefectLift.gauge_iff
+DefectLift.exact_descent -> DefectLift.rigid_of_comparison
+DefectLift.exact_descent -> DefectLift.comparison_of_rigid
+DefectLift.exact_descent -> DefectLift.solves_iff -> DefectLift.correction
+DefectLift.exact_descent -> DefectLift.gauge_iff -> DefectLift.difference
+DefectLift.shared_iff -> DefectLift.agree_suffices
+DefectLift.shared_iff -> DefectLift.base_unique
+DefectLift.shared_iff -> DefectLift.base_unique -> DefectLift.difference
+DefectLift.shared_iff -> DefectLift.agree_suffices -> DefectLift.move
+DefectLift.simultaneous_criterion -> DefectLift.vanish_of_every -> DefectLift.shared_iff
+DefectLift.simultaneous_criterion -> DefectLift.vanish_of_every
+DefectLift.simultaneous_criterion -> DefectLift.every_of_vanish
+DefectLift.simultaneous_criterion -> DefectLift.exact_descent
+DefectLift.simultaneous_criterion -> DefectLift.comparison_of_rigid
+DefectLift.simultaneous_criterion -> DefectLift.exact_descent -> DefectLift.rigid_of_comparison
+DefectLift.simultaneous_criterion -> DefectLift.exact_descent -> DefectLift.solves_iff -> DefectLift.correction
+DefectLift.simultaneous_criterion -> DefectLift.vanish_of_every -> DefectLift.compatible
+DefectLift.simultaneous_criterion -> DefectLift.gauge_iff -> DefectLift.difference
+DefectLift.simultaneous_criterion -> DefectLift.every_of_vanish -> DefectLift.agree_suffices -> DefectLift.move
+DefectLift.simultaneous_root -> DefectLift.root_lift -> DefectLift.divisible_lift
+DefectLift.simultaneous_root -> DefectLift.root_lift
+DefectLift.simultaneous_root -> DefectLift.recovered
+Proof term paths PASS: 28
+Local module replay PASS 7
+leanchecker --fresh DefectLiftAudit
+replaying DefectLiftAudit with --fresh
+Kernel replay PASS

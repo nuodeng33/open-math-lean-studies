@@ -1,0 +1,55 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TorsorSpace db07b8f609adfbba700128587535f07961515d6179b4dceb584eb6d77d3dc725
+TorsorDescent 583571f12f0c78156b2445d21971ec488d109f25c5e35bfed5d526d7ea2bbaf6
+TorsorLift f56bda0ec8430a00d7485a3770a1198b7ce0ffe7177b7acdae19fd2aaed7967d
+TorsorSize 827f0ee24d6ac5bfcd1bdec685328d932c30ce6e70c2773d154b0bc51b2ed54d
+IntegralLoops 93b304deefbbc2876e6820eb704bbbaf3a9e3e892151a6b853890b2f6eff38c6
+IntegralTable 60f5df53528debe448b69ad72907d17bd05405800941e8c3e5bb91cce043dd83
+IntegralSelection 8c8443bf3dc30d01edfc749288679d24c886add61da6df71eae6f5bf84aec1b3
+IntegralOutput 031add7b515c6f212be8f4e39977f004084716be6fe969ee25b135d020def2ef
+IntegralAudit 320b555ead936ea8743cd989095051f6b3b67c48eb1e75570614cfb95cea3781
+'IntegralLoops.fromAllResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralLoops.bOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralLoops.residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralLoops.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralLoops.finiteFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralLoops.everyModulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralLoops.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralLoops.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralLoops.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralLoops.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralLoops.activeSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralLoops.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralLoops.oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralLoops.containsActive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralLoops.onlyTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralLoops.nonzeroOutput' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 16 declarations
+Clean build PASS (local files)
+Inspector 058db22be5723244eb9eab0f43d4942ecced25e4fc51063ce5005ca3ac5ad8af
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.oneLoop -> IntegralLoops.simultaneous -> IntegralLoops.integral -> IntegralLoops.fromAllResidues
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.oneLoop -> IntegralLoops.simultaneous -> IntegralLoops.integral -> IntegralLoops.residues
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.oneLoop -> IntegralLoops.simultaneous -> IntegralLoops.integral
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.oneLoop -> IntegralLoops.simultaneous -> IntegralLoops.everyModulus -> IntegralLoops.finiteFull
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.oneLoop -> IntegralLoops.simultaneous -> IntegralLoops.everyModulus
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.oneLoop -> IntegralLoops.simultaneous
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.oneLoop -> IntegralLoops.selected -> IntegralLoops.first
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.oneLoop -> IntegralLoops.selected -> IntegralLoops.last
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.oneLoop -> IntegralLoops.selected
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.containsActive -> IntegralLoops.activeSize
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.oneLoop -> IntegralLoops.clean
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.oneLoop
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.containsActive
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.oneLoop -> IntegralLoops.simultaneous -> IntegralLoops.everyModulus -> IntegralLoops.finiteFull -> TorsorSpace.geometric_size
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.oneLoop -> IntegralLoops.simultaneous -> IntegralLoops.everyModulus -> IntegralLoops.finiteFull -> TorsorSpace.geometric_size -> TorsorSpace.all_levels
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.oneLoop -> IntegralLoops.simultaneous -> IntegralLoops.everyModulus -> IntegralLoops.finiteFull -> TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.odd_full
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.oneLoop -> IntegralLoops.simultaneous -> IntegralLoops.everyModulus -> IntegralLoops.finiteFull -> TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.parabolic_full
+IntegralLoops.nonzeroOutput -> IntegralLoops.onlyTerm -> IntegralLoops.oneLoop -> IntegralLoops.simultaneous -> IntegralLoops.everyModulus -> IntegralLoops.finiteFull -> TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.parabolic_full -> TorsorSpace.full -> TorsorSpace.defect
+Proof term paths PASS: 19
+Local module replay PASS 9
+leanchecker --fresh IntegralAudit
+replaying IntegralAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,55 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TorsorSpace db07b8f609adfbba700128587535f07961515d6179b4dceb584eb6d77d3dc725
+TorsorDescent 583571f12f0c78156b2445d21971ec488d109f25c5e35bfed5d526d7ea2bbaf6
+TorsorLift f56bda0ec8430a00d7485a3770a1198b7ce0ffe7177b7acdae19fd2aaed7967d
+TorsorSize 827f0ee24d6ac5bfcd1bdec685328d932c30ce6e70c2773d154b0bc51b2ed54d
+TorsorAudit c6272c04c14d446e50a08b17e5130167da2c01cc0a0a9a197e6149d7fd6d3162
+'TorsorSpace.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.rowMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.rowFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.mix_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.central_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.odd_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.kernel_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.parabolic_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.parabolic_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.lift_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.annihilated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.all_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.geometric_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsorSpace.rank_data' depends on axioms: [propext]
+Axiom audit PASS: 21 declarations
+Clean build PASS (local files)
+Inspector 1ab12a22f302f418abc0411d76a19fb0488fa31591898c089727b6f9abc1e3f2
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.parabolic_full -> TorsorSpace.parabolic_descent -> TorsorSpace.kernel_descent -> TorsorSpace.identity
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.parabolic_full -> TorsorSpace.full -> TorsorSpace.defect -> TorsorSpace.rowMove -> TorsorSpace.conjugate -> TorsorSpace.move
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.parabolic_full -> TorsorSpace.full -> TorsorSpace.defect -> TorsorSpace.difference
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.parabolic_full -> TorsorSpace.full -> TorsorSpace.defect -> TorsorSpace.rowMove -> TorsorSpace.conjugate
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.parabolic_full -> TorsorSpace.full -> TorsorSpace.defect -> TorsorSpace.rowMove
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.parabolic_full -> TorsorSpace.full -> TorsorSpace.defect -> TorsorSpace.rowFull
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.odd_full -> TorsorSpace.central_descent -> TorsorSpace.mix_add
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.parabolic_full -> TorsorSpace.full -> TorsorSpace.defect
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.parabolic_full -> TorsorSpace.full
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.odd_full -> TorsorSpace.central_descent
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.odd_full
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.parabolic_full -> TorsorSpace.parabolic_descent -> TorsorSpace.square_zero
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.parabolic_full -> TorsorSpace.parabolic_descent -> TorsorSpace.kernel_descent
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.parabolic_full -> TorsorSpace.parabolic_descent
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.parabolic_full
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.annihilated -> TorsorSpace.lift_factors
+TorsorSpace.geometric_size -> TorsorSpace.all_levels -> TorsorSpace.annihilated
+TorsorSpace.geometric_size -> TorsorSpace.all_levels
+Proof term paths PASS: 18
+Local module replay PASS 5
+leanchecker --fresh TorsorAudit
+replaying TorsorAudit with --fresh
+Kernel replay PASS

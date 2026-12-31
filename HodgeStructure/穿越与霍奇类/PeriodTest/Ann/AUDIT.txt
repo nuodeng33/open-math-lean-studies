@@ -1,0 +1,91 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+JetRows db18bd0225b55e50a59f9182b6d2ddfc735ff5392b3f61a1346d2f9ea2f1a659
+JetDegree 95eed022340819854cc5c32b1898aa2b8a701da6b0fbb58db7fa0668b256fe1d
+JetSquare 1c987567e77c58c05ac7cf43374c9bdcc043f05859f2e5d15c06d107cc6316a1
+JetPair 49a6235d36224d49630b1e2d13ef60ef85418be1d999b4f661a8d9717de784b3
+JetInput d5646d5c6fbad6cd7f20dad000d2bcf36fe9e09332bad86a915b62c4ec6a3602
+JetMonomial 31cc17c768ca79b16869225638920d8664fa7985cb3ca390c61e467f80b02d06
+JetQuadratic bb144f42be9e1a742340e8ae5b5fb4134d7be2c0b5f0ab812fc5f4be68b3c8f5
+JetConormal e5ee672a85537433fbf4c2179f9d12dda9438e1f2073ae66fc7914b0616409a1
+JetRecover 4320c119626bb85d1a36694dcf523148709e2563fd489842736df95ab4e19268
+JetPolar 3c60d982df070bc9f9a74ed71c40a70338547f168f3b3baa73a36af5f7ddcd85
+AnnAudit 8322557cec776e662ed5e48d3ca99e520525287ac6359f7dc02f2980a98d754c
+'SecondJet.chooseRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.allEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.fixedDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.restoredUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.columnKill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.linearKill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.inSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.degreeNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.degreeFix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.pairLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.lowerPole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.JetInput.sumForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.JetInput.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.JetInput.contracted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.JetInput.differentiated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.JetInput.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.JetInput.secondPole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.byWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.wordDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.JetInput.splitWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.JetInput.fromPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.asQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.JetInput.homogeneousCoefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.JetInput.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.JetInput.sameGradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.JetInput.nonzeroSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.constantSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.JetInput.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.JetInput.annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.JetInput.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJet.JetInput.secondJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 35 declarations
+Clean build PASS (local files)
+Inspector f8dd4ad9ed064564050324d13b73c816b52d5d073da36885c938e545551d0662
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.inSquare -> SecondJet.columnKill -> SecondJet.matched -> SecondJet.chooseRows
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.constantSym -> SecondJet.fixedDet -> SecondJet.allEqual
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.inSquare -> SecondJet.columnKill -> SecondJet.matched
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.constantSym -> SecondJet.fixedDet
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.inSquare -> SecondJet.columnKill -> SecondJet.restored
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.inSquare -> SecondJet.columnKill -> SecondJet.restoredUnit
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.inSquare -> SecondJet.columnKill
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.inSquare -> SecondJet.linearKill
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.inSquare
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.pairLow -> SecondJet.representative
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.pairLow -> SecondJet.degreeNeg
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.pairLow -> SecondJet.degreeFix
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.pairLow
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.JetInput.rows -> SecondJet.lowerPole
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.JetInput.sumForm
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.JetInput.coeff
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.JetInput.contracted
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.JetInput.differentiated
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole -> SecondJet.JetInput.rows
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.secondPole
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.byWords -> SecondJet.word
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.byWords
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.splitWord -> SecondJet.wordDegree
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods -> SecondJet.JetInput.splitWord
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.fromPeriods
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.homogeneousCoefficients -> SecondJet.asQuadratic
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.homogeneousCoefficients
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.nonzeroSym -> SecondJet.JetInput.sameGradient -> SecondJet.JetInput.reconstruct
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.nonzeroSym -> SecondJet.JetInput.sameGradient
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.JetInput.nonzeroSym
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover -> SecondJet.constantSym
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.recover
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.transfer -> SecondJet.JetInput.annihilates
+SecondJet.JetInput.secondJet -> SecondJet.JetInput.transfer
+Proof term paths PASS: 34
+Local module replay PASS 11
+leanchecker --fresh AnnAudit
+replaying AnnAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,46 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+HyperTriad c27cc226c756c464fee9e8f7e73279dfabb112e04258085a6f5847f6f666b368
+HyperFrame a1fa6223991a14dd4b6a704a2f3879b5843fb6d6a8fa4c4f88bcbb3e2497ec64
+HyperAudit 9e938fc7f3e0860316d1f5445b3f48db5c2d451dd41ac66923d6f84752118874
+'Triad.e123' does not depend on any axioms
+'Triad.e132' does not depend on any axioms
+'Triad.e213' does not depend on any axioms
+'Triad.e231' does not depend on any axioms
+'Triad.e312' does not depend on any axioms
+'Triad.e321' does not depend on any axioms
+'Triad.orient' does not depend on any axioms
+'Triad.contraction' does not depend on any axioms
+'Triad.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triad.fourth' does not depend on any axioms
+'Triad.single' does not depend on any axioms
+'Triad.pairs' does not depend on any axioms
+'Triad.negative' does not depend on any axioms
+'Triad.dualCross' does not depend on any axioms
+'Triad.diagonal' does not depend on any axioms
+'Triad.vanish' does not depend on any axioms
+'Triad.charge' does not depend on any axioms
+'Triad.Frame.oneWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triad.Frame.orientation' does not depend on any axioms
+'Triad.Frame.volume22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triad.Frame.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 21 declarations
+Clean build PASS (local files)
+Inspector 257a645566a5a58c6f81dca498f67c2763568075929eba9192ec4e3fd6487982
+Triad.nonzero -> Triad.orient -> Triad.e123
+Triad.nonzero -> Triad.orient -> Triad.e132
+Triad.nonzero -> Triad.orient -> Triad.e213
+Triad.nonzero -> Triad.orient -> Triad.e231
+Triad.nonzero -> Triad.orient -> Triad.e312
+Triad.nonzero -> Triad.orient -> Triad.e321
+Triad.nonzero -> Triad.orient
+Triad.contraction -> Triad.e123
+Triad.Frame.survives -> Triad.Frame.volume22
+Triad.Frame.survives -> Triad.Frame.volume22 -> Triad.Frame.oneWord
+Triad.Frame.survives -> Triad.Frame.volume22 -> Triad.Frame.orientation
+Proof term paths PASS: 11
+Local module replay PASS 3
+leanchecker --fresh HyperAudit
+replaying HyperAudit with --fresh
+Kernel replay PASS

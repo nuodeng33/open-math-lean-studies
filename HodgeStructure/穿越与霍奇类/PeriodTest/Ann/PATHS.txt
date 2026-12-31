@@ -1,0 +1,62 @@
+import JetPolar
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SecondJet."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.chooseRows
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.allEqual
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.matched
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.fixedDet
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.restored
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.restoredUnit
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.columnKill
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.linearKill
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.inSquare
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.representative
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.degreeNeg
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.degreeFix
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.pairLow
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.lowerPole
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.JetInput.sumForm
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.JetInput.coeff
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.JetInput.contracted
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.JetInput.differentiated
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.JetInput.rows
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.JetInput.secondPole
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.word
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.byWords
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.wordDegree
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.JetInput.splitWord
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.JetInput.fromPeriods
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.asQuadratic
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.JetInput.homogeneousCoefficients
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.JetInput.reconstruct
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.JetInput.sameGradient
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.JetInput.nonzeroSym
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.constantSym
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.JetInput.recover
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.JetInput.annihilates
+  proofChain env ``SecondJet.JetInput.secondJet ``SecondJet.JetInput.transfer

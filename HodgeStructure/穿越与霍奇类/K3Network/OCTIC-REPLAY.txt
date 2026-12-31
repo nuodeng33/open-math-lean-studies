@@ -1,0 +1,48 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+LineOctic 579063e26c01dda4b65d10ab92623e343f0ec1c508510bbf81ef8eb13e666efd
+SixTangents 1086e625c87952eabfcb8db88a147030872b8b5880118f9ddfb9eb123211ffb7
+OcticRank a3dd5d9a32b5cc06958c5b8480cd0186d2761f46efa7467d10508a04dc9643ac
+OcticAudit b63e97c8d5985b0fb131b60a6bc0d282197d0e1d3f11c39c8834b9c3b0a8f6cf
+'LineOctic.noDivisor' does not depend on any axioms
+'LineOctic.matching' does not depend on any axioms
+'LineOctic.interpolation' depends on axioms: [propext, Classical.choice]
+'LineOctic.cubicSections' depends on axioms: [propext, Classical.choice]
+'LineOctic.sampled' depends on axioms: [propext, Classical.choice]
+'LineOctic.transverse' depends on axioms: [propext, Classical.choice]
+'LineOctic.certificate' depends on axioms: [propext, Classical.choice]
+'LineOctic.weightsValid' does not depend on any axioms
+'LineOctic.sampledConic' depends on axioms: [propext, Classical.choice]
+'LineOctic.fullConic' depends on axioms: [propext, Classical.choice]
+'LineOctic.pencil' depends on axioms: [propext, Classical.choice]
+'LineOctic.jointCertificate' depends on axioms: [propext, Classical.choice]
+'LineOctic.sum_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineOctic.dot_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineOctic.pick_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineOctic.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineOctic.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 17 declarations
+Clean build PASS (local files)
+Inspector 297daf1d6f8bbf05fe25df8030a8a96150a8da5410a964bec16e18b39a6c8d80
+LineOctic.jointCertificate -> LineOctic.certificate -> LineOctic.matching
+LineOctic.jointCertificate -> LineOctic.certificate -> LineOctic.interpolation
+LineOctic.jointCertificate -> LineOctic.certificate -> LineOctic.cubicSections
+LineOctic.jointCertificate -> LineOctic.certificate -> LineOctic.transverse
+LineOctic.jointCertificate -> LineOctic.certificate -> LineOctic.transverse -> LineOctic.sampled
+LineOctic.jointCertificate -> LineOctic.weightsValid
+LineOctic.jointCertificate -> LineOctic.fullConic
+LineOctic.jointCertificate -> LineOctic.fullConic -> LineOctic.sampledConic
+LineOctic.ranks -> LineOctic.fullConic -> LineOctic.sampledConic
+LineOctic.ranks -> LineOctic.transverse
+LineOctic.ranks -> LineOctic.interpolation
+LineOctic.ranks -> LineOctic.transverse -> LineOctic.sampled
+LineOctic.ranks -> LineOctic.independent
+LineOctic.ranks -> LineOctic.independent -> LineOctic.dot_sum -> LineOctic.sum_split
+LineOctic.ranks -> LineOctic.independent -> LineOctic.dot_sum
+LineOctic.ranks -> LineOctic.independent -> LineOctic.pick_single
+Proof term paths PASS: 16
+Local module replay PASS 4
+leanchecker --fresh OcticAudit
+replaying OcticAudit with --fresh
+Kernel replay PASS

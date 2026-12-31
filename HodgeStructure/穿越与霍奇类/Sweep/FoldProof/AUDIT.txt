@@ -1,0 +1,91 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FoldPrime 2b3953bfc98814229629f4f04be87091e0093930bbfbfe2ca97ad406d5e6969c
+FoldOdd 60085c030802bc6b860ff05d09ddbec187f6e234584627091540d567222a539a
+FoldRoot f1eb816806bf1a325df2dcdc8c47cd9717c0682a7c669b0553d896e85c17e9c3
+FoldRank 44ce692a96c0ae8125446599109d9447933a87c57dad3e14879eb33e2f758db8
+FoldCorrect 2b55e14330540189f357ec7950d6bef8663bad9df42df0348bafd3ceae045269
+FoldEnd 432b8bbfa0c80cbe387f3cc382a1e192262a3ab6111b21a789f1cd130f65ea0d
+FoldCharacters 59d87261f5fa3e6a406d973e44880d08276df47549ccfc99d88f41e92732734a
+FoldAudit 235c7d9fe7e54e8d42b2d80955c74eebec7ab0d0bcf50e77c4a870dd36105b87
+'FoldPrime.fixedFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldPrime.fixedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldPrime.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldPrime.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldOdd.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldOdd.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldOdd.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldOdd.characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldOdd.oddUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldRoot.zeroOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldRoot.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldRoot.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldRoot.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldRoot.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldRoot.preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldRank.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldRank.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldRank.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldRank.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldCorrect.applyPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldCorrect.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldCorrect.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldCorrect.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldEnd.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldEnd.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldEnd.involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldCharacters.unitLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldCharacters.charLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldCharacters.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldCharacters.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 30 declarations
+Clean build PASS (local files)
+Inspector e545c6bf1fc6f96135a1d8ae6c042500ed9f6d5227924c66409aca433f4a9007
+FoldEnd.prime -> FoldRank.prime -> FoldRank.through -> FoldRank.lower
+FoldEnd.prime -> FoldRank.prime -> FoldRank.through
+FoldEnd.prime -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate -> FoldCorrect.corrected -> FoldRoot.preimage -> FoldRoot.restored -> FoldRoot.improves -> FoldRoot.zeroOrder
+FoldEnd.prime -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate -> FoldCorrect.corrected -> FoldRoot.preimage -> FoldRoot.restored -> FoldRoot.improves -> FoldRoot.step
+FoldEnd.prime -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate -> FoldCorrect.corrected -> FoldRoot.preimage -> FoldRoot.restored -> FoldRoot.improves
+FoldEnd.prime -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate -> FoldCorrect.corrected -> FoldRoot.preimage -> FoldRoot.restored
+FoldEnd.prime -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate -> FoldCorrect.corrected -> FoldRoot.preimage -> FoldRoot.transport
+FoldEnd.prime -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate -> FoldCorrect.corrected -> FoldRoot.preimage
+FoldEnd.prime -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate -> FoldCorrect.corrected -> FoldCorrect.applyPoly
+FoldEnd.prime -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate -> FoldCorrect.corrected
+FoldEnd.prime -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate
+FoldEnd.prime -> FoldEnd.coefficient -> FoldCorrect.extract
+FoldEnd.prime -> FoldEnd.coefficient
+FoldEnd.involution -> FoldRank.two -> FoldRank.through -> FoldRank.lower
+FoldEnd.involution -> FoldRank.two -> FoldRank.through
+FoldEnd.involution -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate -> FoldCorrect.corrected -> FoldRoot.preimage -> FoldRoot.restored -> FoldRoot.improves -> FoldRoot.zeroOrder
+FoldEnd.involution -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate -> FoldCorrect.corrected -> FoldRoot.preimage -> FoldRoot.restored -> FoldRoot.improves -> FoldRoot.step
+FoldEnd.involution -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate -> FoldCorrect.corrected -> FoldRoot.preimage -> FoldRoot.restored -> FoldRoot.improves
+FoldEnd.involution -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate -> FoldCorrect.corrected -> FoldRoot.preimage -> FoldRoot.restored
+FoldEnd.involution -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate -> FoldCorrect.corrected -> FoldRoot.preimage -> FoldRoot.transport
+FoldEnd.involution -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate -> FoldCorrect.corrected -> FoldRoot.preimage
+FoldEnd.involution -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate -> FoldCorrect.corrected -> FoldCorrect.applyPoly
+FoldEnd.involution -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate -> FoldCorrect.corrected
+FoldEnd.involution -> FoldEnd.coefficient -> FoldCorrect.extract -> FoldCorrect.integrate
+FoldEnd.involution -> FoldEnd.coefficient -> FoldCorrect.extract
+FoldEnd.involution -> FoldEnd.coefficient
+FoldEnd.prime -> FoldRank.prime
+FoldEnd.prime -> FoldRank.prime -> FoldPrime.table
+FoldEnd.prime -> FoldRank.prime -> FoldPrime.table -> FoldPrime.words
+FoldEnd.prime -> FoldRank.prime -> FoldPrime.table -> FoldPrime.words -> FoldPrime.fixedSum
+FoldEnd.prime -> FoldRank.prime -> FoldPrime.table -> FoldPrime.words -> FoldPrime.fixedSum -> FoldPrime.fixedFiber
+FoldEnd.involution -> FoldRank.two
+FoldEnd.involution -> FoldRank.two -> FoldOdd.gram
+FoldEnd.involution -> FoldRank.two -> FoldOdd.gram -> FoldOdd.diagonal
+FoldCharacters.lower -> FoldCharacters.identity -> FoldOdd.oddUnit -> FoldOdd.characteristic -> FoldOdd.diagonal
+FoldCharacters.lower -> FoldCharacters.identity -> FoldOdd.oddUnit -> FoldOdd.characteristic -> FoldOdd.gram
+FoldCharacters.lower -> FoldCharacters.identity -> FoldOdd.oddUnit -> FoldOdd.characteristic
+FoldCharacters.lower -> FoldCharacters.identity -> FoldOdd.oddUnit
+FoldCharacters.lower -> FoldCharacters.charLower -> FoldCharacters.unitLift
+FoldCharacters.lower -> FoldCharacters.charLower
+FoldCharacters.lower -> FoldCharacters.identity
+Proof term paths PASS: 41
+Local module replay PASS 8
+leanchecker --fresh FoldAudit
+replaying FoldAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3826

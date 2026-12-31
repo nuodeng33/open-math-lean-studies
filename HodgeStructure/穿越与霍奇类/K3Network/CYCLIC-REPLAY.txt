@@ -1,0 +1,31 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+LineOctic 579063e26c01dda4b65d10ab92623e343f0ec1c508510bbf81ef8eb13e666efd
+SixTangents 1086e625c87952eabfcb8db88a147030872b8b5880118f9ddfb9eb123211ffb7
+OcticRank a3dd5d9a32b5cc06958c5b8480cd0186d2761f46efa7467d10508a04dc9643ac
+CyclicNine 3236a4fc6006bc5a3ac8bcb5c3cd16d6bdc6101cf1b88a3f2320db91b3d9a888
+CyclicEleven f5184194fed000d96c493a9f18255ebde80a0c724d1e480dfab078674ec146a1
+CyclicAudit ea9f0f775e616e6bb5649c8fe6c2079c2d67fb1e4ebc7267c35b4ab3ea4325ec
+'LineOctic.Cyclic.pairs' does not depend on any axioms
+'LineOctic.Cyclic.checks9' depends on axioms: [propext, Classical.choice]
+'LineOctic.Cyclic.rank9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineOctic.Cyclic.checks11' depends on axioms: [propext, Classical.choice]
+'LineOctic.Cyclic.rank11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineOctic.Cyclic.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 6 declarations
+Clean build PASS (local files)
+Inspector d1853a88f695df43e1fd596979ac3ce6ff886524be6ad392db5323af3005b27a
+LineOctic.Cyclic.both -> LineOctic.Cyclic.rank9
+LineOctic.Cyclic.both -> LineOctic.Cyclic.rank11
+LineOctic.Cyclic.both -> LineOctic.Cyclic.rank9 -> LineOctic.Cyclic.checks9
+LineOctic.Cyclic.both -> LineOctic.Cyclic.rank11 -> LineOctic.Cyclic.checks11
+LineOctic.Cyclic.both -> LineOctic.Cyclic.rank9 -> LineOctic.independent
+LineOctic.Cyclic.both -> LineOctic.Cyclic.rank9 -> LineOctic.independent -> LineOctic.dot_sum -> LineOctic.sum_split
+LineOctic.Cyclic.both -> LineOctic.Cyclic.rank9 -> LineOctic.independent -> LineOctic.dot_sum
+LineOctic.Cyclic.both -> LineOctic.Cyclic.rank9 -> LineOctic.independent -> LineOctic.pick_single
+Proof term paths PASS: 8
+Local module replay PASS 6
+leanchecker --fresh CyclicAudit
+replaying CyclicAudit with --fresh
+Kernel replay PASS

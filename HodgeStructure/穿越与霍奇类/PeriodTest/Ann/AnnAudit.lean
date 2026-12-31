@@ -1,0 +1,37 @@
+import JetPolar
+
+#print axioms SecondJet.chooseRows
+#print axioms SecondJet.allEqual
+#print axioms SecondJet.matched
+#print axioms SecondJet.fixedDet
+#print axioms SecondJet.restored
+#print axioms SecondJet.restoredUnit
+#print axioms SecondJet.columnKill
+#print axioms SecondJet.linearKill
+#print axioms SecondJet.inSquare
+#print axioms SecondJet.representative
+#print axioms SecondJet.degreeNeg
+#print axioms SecondJet.degreeFix
+#print axioms SecondJet.pairLow
+#print axioms SecondJet.lowerPole
+#print axioms SecondJet.JetInput.sumForm
+#print axioms SecondJet.JetInput.coeff
+#print axioms SecondJet.JetInput.contracted
+#print axioms SecondJet.JetInput.differentiated
+#print axioms SecondJet.JetInput.rows
+#print axioms SecondJet.JetInput.secondPole
+#print axioms SecondJet.word
+#print axioms SecondJet.byWords
+#print axioms SecondJet.wordDegree
+#print axioms SecondJet.JetInput.splitWord
+#print axioms SecondJet.JetInput.fromPeriods
+#print axioms SecondJet.asQuadratic
+#print axioms SecondJet.JetInput.homogeneousCoefficients
+#print axioms SecondJet.JetInput.reconstruct
+#print axioms SecondJet.JetInput.sameGradient
+#print axioms SecondJet.JetInput.nonzeroSym
+#print axioms SecondJet.constantSym
+#print axioms SecondJet.JetInput.recover
+#print axioms SecondJet.JetInput.annihilates
+#print axioms SecondJet.JetInput.transfer
+#print axioms SecondJet.JetInput.secondJet

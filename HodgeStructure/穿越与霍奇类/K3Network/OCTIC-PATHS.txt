@@ -1,0 +1,45 @@
+import OcticAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["LineOctic."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``LineOctic.jointCertificate ``LineOctic.matching
+  proofChain env ``LineOctic.jointCertificate ``LineOctic.interpolation
+  proofChain env ``LineOctic.jointCertificate ``LineOctic.cubicSections
+  proofChain env ``LineOctic.jointCertificate ``LineOctic.transverse
+  proofChain env ``LineOctic.jointCertificate ``LineOctic.sampled
+  proofChain env ``LineOctic.jointCertificate ``LineOctic.weightsValid
+  proofChain env ``LineOctic.jointCertificate ``LineOctic.fullConic
+  proofChain env ``LineOctic.jointCertificate ``LineOctic.sampledConic
+  proofChain env ``LineOctic.ranks ``LineOctic.sampledConic
+  proofChain env ``LineOctic.ranks ``LineOctic.transverse
+  proofChain env ``LineOctic.ranks ``LineOctic.interpolation
+  proofChain env ``LineOctic.ranks ``LineOctic.sampled
+  proofChain env ``LineOctic.ranks ``LineOctic.independent
+  proofChain env ``LineOctic.ranks ``LineOctic.sum_split
+  proofChain env ``LineOctic.ranks ``LineOctic.dot_sum
+  proofChain env ``LineOctic.ranks ``LineOctic.pick_single

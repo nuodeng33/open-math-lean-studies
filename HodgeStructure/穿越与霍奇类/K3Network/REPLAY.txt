@@ -1,0 +1,44 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SepticTangent 33e7a5e6e21893de0bfaaf7f0220202464268daf50e13e506c9798c55aed0feb
+SepticSign ea3b4c60b0d139ee2dc80efd805d66ef4d71c9b884eac4716ab0315a275945dc
+SepticCoefficient df769d42af4e11a5562d215fd2c7898e0a7c57501635f32e27d9188a5a1cd969
+SepticAudit fcfb5d571f0a781f8488aa0079219cca484df650eca2fd62488256970e603b9b
+'Septic.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septic.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septic.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septic.leftZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septic.rightZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septic.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septic.fromUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septic.fortyTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septic.twoCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septic.anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septic.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septic.threeCoeff' does not depend on any axioms
+'Septic.sevenCoeff' does not depend on any axioms
+'Septic.cubicDegree' does not depend on any axioms
+'Septic.septicDegree' does not depend on any axioms
+'Septic.ratioBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 16 declarations
+Clean build PASS (local files)
+Inspector 6365ef85e7ece86d9047736c84a2eb056085bc58da58756a71aa7b2a1a2b61fb
+Septic.fortyTwo -> Septic.fromUpper
+Septic.fortyTwo -> Septic.transverse
+Septic.fortyTwo -> Septic.transverse -> Septic.leftZero
+Septic.fortyTwo -> Septic.transverse -> Septic.rightZero
+Septic.fortyTwo -> Septic.transverse -> Septic.rightZero -> Septic.cyclic
+Septic.fortyTwo -> Septic.transverse -> Septic.rightZero -> Septic.diag
+Septic.fortyTwo -> Septic.transverse -> Septic.rightZero -> Septic.anti
+Septic.reach -> Septic.twoCancel
+Septic.reach -> Septic.anchored
+Septic.cubicDegree -> Septic.threeCoeff
+Septic.septicDegree -> Septic.sevenCoeff
+Septic.ratioBound -> Septic.septicDegree
+Septic.ratioBound -> Septic.septicDegree -> Septic.sevenCoeff
+Proof term paths PASS: 13
+Local module replay PASS 4
+leanchecker --fresh SepticAudit
+replaying SepticAudit with --fresh
+Kernel replay PASS

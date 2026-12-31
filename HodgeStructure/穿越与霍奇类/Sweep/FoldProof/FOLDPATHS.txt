@@ -1,0 +1,70 @@
+import FoldAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Fold"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FoldEnd.prime ``FoldRank.lower
+  proofChain env ``FoldEnd.prime ``FoldRank.through
+  proofChain env ``FoldEnd.prime ``FoldRoot.zeroOrder
+  proofChain env ``FoldEnd.prime ``FoldRoot.step
+  proofChain env ``FoldEnd.prime ``FoldRoot.improves
+  proofChain env ``FoldEnd.prime ``FoldRoot.restored
+  proofChain env ``FoldEnd.prime ``FoldRoot.transport
+  proofChain env ``FoldEnd.prime ``FoldRoot.preimage
+  proofChain env ``FoldEnd.prime ``FoldCorrect.applyPoly
+  proofChain env ``FoldEnd.prime ``FoldCorrect.corrected
+  proofChain env ``FoldEnd.prime ``FoldCorrect.integrate
+  proofChain env ``FoldEnd.prime ``FoldCorrect.extract
+  proofChain env ``FoldEnd.prime ``FoldEnd.coefficient
+  proofChain env ``FoldEnd.involution ``FoldRank.lower
+  proofChain env ``FoldEnd.involution ``FoldRank.through
+  proofChain env ``FoldEnd.involution ``FoldRoot.zeroOrder
+  proofChain env ``FoldEnd.involution ``FoldRoot.step
+  proofChain env ``FoldEnd.involution ``FoldRoot.improves
+  proofChain env ``FoldEnd.involution ``FoldRoot.restored
+  proofChain env ``FoldEnd.involution ``FoldRoot.transport
+  proofChain env ``FoldEnd.involution ``FoldRoot.preimage
+  proofChain env ``FoldEnd.involution ``FoldCorrect.applyPoly
+  proofChain env ``FoldEnd.involution ``FoldCorrect.corrected
+  proofChain env ``FoldEnd.involution ``FoldCorrect.integrate
+  proofChain env ``FoldEnd.involution ``FoldCorrect.extract
+  proofChain env ``FoldEnd.involution ``FoldEnd.coefficient
+  proofChain env ``FoldEnd.prime ``FoldRank.prime
+  proofChain env ``FoldEnd.prime ``FoldPrime.table
+  proofChain env ``FoldEnd.prime ``FoldPrime.words
+  proofChain env ``FoldEnd.prime ``FoldPrime.fixedSum
+  proofChain env ``FoldEnd.prime ``FoldPrime.fixedFiber
+  proofChain env ``FoldEnd.involution ``FoldRank.two
+  proofChain env ``FoldEnd.involution ``FoldOdd.gram
+  proofChain env ``FoldEnd.involution ``FoldOdd.diagonal
+  proofChain env ``FoldCharacters.lower ``FoldOdd.diagonal
+  proofChain env ``FoldCharacters.lower ``FoldOdd.gram
+  proofChain env ``FoldCharacters.lower ``FoldOdd.characteristic
+  proofChain env ``FoldCharacters.lower ``FoldOdd.oddUnit
+  proofChain env ``FoldCharacters.lower ``FoldCharacters.unitLift
+  proofChain env ``FoldCharacters.lower ``FoldCharacters.charLower
+  proofChain env ``FoldCharacters.lower ``FoldCharacters.identity

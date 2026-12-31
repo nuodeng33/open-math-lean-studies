@@ -1,0 +1,28 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+HyperCycle 18eb625215d8205f140408a99ef969334130d469f1ffe1f5e4f0019e6adcec0b
+CycleAudit d9ce9f841c96d60da0d3edbecb6fad1c81d713d1fd767d2839caa590e72c351e
+'HyperCycle.positive' depends on axioms: [propext, Classical.choice]
+'HyperCycle.negative' depends on axioms: [propext, Classical.choice]
+'HyperCycle.commute' depends on axioms: [propext, Classical.choice]
+'HyperCycle.finalAxis' depends on axioms: [propext, Classical.choice]
+'HyperCycle.wordTrace' depends on axioms: [propext, Classical.choice]
+'HyperCycle.bothDirections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperCycle.shuffles' depends on axioms: [propext]
+'HyperCycle.traceValue' depends on axioms: [propext, Classical.choice]
+'HyperCycle.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperCycle.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 10 declarations
+Clean build PASS (local files)
+Inspector 01bf040a4ee759911017e6ccd2b5244a0eb86065323b993aaf37926232da1d44
+HyperCycle.survives -> HyperCycle.coefficient -> HyperCycle.traceValue -> HyperCycle.wordTrace
+HyperCycle.survives -> HyperCycle.coefficient -> HyperCycle.traceValue -> HyperCycle.shuffles
+HyperCycle.survives -> HyperCycle.coefficient -> HyperCycle.traceValue
+HyperCycle.survives -> HyperCycle.coefficient -> HyperCycle.bothDirections
+HyperCycle.survives -> HyperCycle.coefficient
+Proof term paths PASS: 5
+Local module replay PASS 2
+leanchecker --fresh CycleAudit
+replaying CycleAudit with --fresh
+Kernel replay PASS
