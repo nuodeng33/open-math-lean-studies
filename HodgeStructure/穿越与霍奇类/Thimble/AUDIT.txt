@@ -1,0 +1,121 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ThimbleOrbit fb65615ffc0fce18628086a0f4e84b45a93a96fa0e345c735240e30d8bc1cd38
+ThimbleSheet 94b456533c4b2b4c776652e21cb4227432b02666f382b5f20731bddbd8b95936
+ThimbleTriad 53f20584eb62a7437629ea5e8cefe8d4752e3c2293da63a3ae350d30a92341dd
+ThimbleIntegral 74782b3b84d948bfc454718a1aa4142535b36ec0208fff11d822209298b37930
+ThimbleFactors b0424eedc1284608b3805f552dd892c4d0c613acbd530c4c63fd75867e4b3cf5
+ThimbleJacobi 696cdf79a32e6084da20d30758486455ad92c35e2d3ba3c22092db196894b019
+ThimbleSplit 79b47a9011738a5adefadb59247ede37a9dad27e50697e135f391f66a060db7c
+ThimbleBlocks cb413d37d8b58406cf74022c2a6ee7e3ed7b46bd90dd22563fce924b292d93a5
+ThimbleGenerators f31da4134206980bfe67ce03d091b2e1bd61054d3638f3a4fa305bbfe3e613cd
+ThimbleAudit 5b0230522d3cf7c079efe699c9dd54f757d264fa3c1a85ce0c534ec66edaca41
+'Thimble.all_fillings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.one_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.every_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.good_travels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.full_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.onto_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.integer_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.no_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.lower_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.restrict_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.primitive_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.correct_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.only_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.exact_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.all_periods_one_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.whole_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.lift_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.exact_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.ambient_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.old_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.return_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.no_shortening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.absolute_read' depends on axioms: [propext]
+'Thimble.same_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.exact_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.same_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.image_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.image_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.split_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.keeps_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.exact_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.ordinary_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.weighted_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.weighted_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.low_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.low_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.ordinary_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.betti_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.torsion_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.period_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.all_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thimble.no_extra_chow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 45 declarations
+Clean build PASS (local files)
+Inspector fb52ee734302bfdf93db501fa397b011261e0fa46324c61c27d48501b42ccda9
+Thimble.every_sheet -> Thimble.one_disk
+Thimble.every_sheet -> Thimble.one_disk -> Thimble.all_fillings
+Thimble.full_lift -> Thimble.good_travels
+Thimble.full_lift -> Thimble.every_sheet
+Thimble.full_lift -> Thimble.every_sheet -> Thimble.one_disk
+Thimble.integer_periods -> Thimble.full_lift
+Thimble.integer_periods -> Thimble.full_lift -> Thimble.every_sheet -> Thimble.one_disk -> Thimble.all_fillings
+Thimble.lower_iso -> Thimble.no_boundary
+Thimble.lower_iso -> Thimble.no_boundary -> Thimble.onto_relative
+Thimble.primitive_vanishes -> Thimble.restrict_zero
+Thimble.primitive_vanishes -> Thimble.restrict_zero -> Thimble.avoid
+Thimble.primitive_vanishes -> Thimble.restrict_zero -> Thimble.avoid -> Thimble.onto_relative
+Thimble.ambient_division -> Thimble.primitive_vanishes
+Thimble.ambient_division -> Thimble.primitive_vanishes -> Thimble.restrict_zero
+Thimble.ambient_division -> Thimble.primitive_vanishes -> Thimble.restrict_zero -> Thimble.avoid -> Thimble.onto_relative -> Thimble.full_lift
+Thimble.ambient_division -> Thimble.primitive_vanishes -> Thimble.restrict_zero -> Thimble.avoid -> Thimble.onto_relative -> Thimble.full_lift -> Thimble.every_sheet -> Thimble.one_disk -> Thimble.all_fillings
+Thimble.ambient_division -> Thimble.exact_division
+Thimble.ambient_division -> Thimble.exact_division -> Thimble.factor
+Thimble.ambient_division -> Thimble.exact_division -> Thimble.factor -> Thimble.lift_equal
+Thimble.exact_mark -> Thimble.correct_torsion
+Thimble.exact_mark -> Thimble.only_lift
+Thimble.whole_fiber -> Thimble.all_periods_one_lift
+Thimble.whole_fiber -> Thimble.all_periods_one_lift -> Thimble.exact_mark
+Thimble.whole_fiber -> Thimble.all_periods_one_lift -> Thimble.exact_mark -> Thimble.correct_torsion
+Thimble.whole_fiber -> Thimble.all_periods_one_lift -> Thimble.exact_mark -> Thimble.only_lift
+Thimble.whole_fiber -> Thimble.all_periods_one_lift -> Thimble.integer_periods
+Thimble.whole_fiber -> Thimble.all_periods_one_lift -> Thimble.integer_periods -> Thimble.full_lift
+Thimble.whole_fiber -> Thimble.all_periods_one_lift -> Thimble.integer_periods -> Thimble.full_lift -> Thimble.every_sheet
+Thimble.whole_fiber -> Thimble.all_periods_one_lift -> Thimble.integer_periods -> Thimble.full_lift -> Thimble.every_sheet -> Thimble.one_disk
+Thimble.whole_fiber -> Thimble.all_periods_one_lift -> Thimble.integer_periods -> Thimble.full_lift -> Thimble.every_sheet -> Thimble.one_disk -> Thimble.all_fillings
+Thimble.no_shortening -> Thimble.return_injective
+Thimble.no_shortening -> Thimble.return_injective -> Thimble.old_unique
+Thimble.exact_orders -> Thimble.absolute_read
+Thimble.exact_orders -> Thimble.no_shortening
+Thimble.exact_criterion -> Thimble.image_equiv
+Thimble.exact_criterion -> Thimble.image_identity
+Thimble.exact_criterion -> Thimble.split_unique
+Thimble.exact_criterion -> Thimble.keeps_order
+Thimble.exact_criterion -> Thimble.split_unique -> Thimble.same_kernel
+Thimble.exact_criterion -> Thimble.image_equiv -> Thimble.same_reads
+Thimble.exact_criterion -> Thimble.image_equiv -> Thimble.same_reads -> Thimble.return_injective
+Thimble.exact_criterion -> Thimble.image_equiv -> Thimble.same_reads -> Thimble.return_injective -> Thimble.old_unique
+Thimble.betti_table -> Thimble.ordinary_top
+Thimble.betti_table -> Thimble.weighted_top
+Thimble.betti_table -> Thimble.low_free
+Thimble.torsion_table -> Thimble.weighted_torsion
+Thimble.torsion_table -> Thimble.low_torsion
+Thimble.torsion_table -> Thimble.ordinary_torsion
+Thimble.separated -> Thimble.all_relations
+Thimble.separated -> Thimble.all_relations -> Thimble.period_relation
+Thimble.separated -> Thimble.all_relations -> Thimble.period_relation -> Thimble.same_reads
+Thimble.no_extra_chow -> Thimble.all_relations
+Thimble.no_extra_chow -> Thimble.all_relations -> Thimble.period_relation
+Thimble.no_extra_chow -> Thimble.all_relations -> Thimble.period_relation -> Thimble.same_reads -> Thimble.return_injective
+Thimble.no_extra_chow -> Thimble.all_relations -> Thimble.period_relation -> Thimble.same_reads -> Thimble.return_injective -> Thimble.old_unique
+Proof term paths PASS: 55
+Local module replay PASS 10
+leanchecker --fresh ThimbleAudit
+replaying ThimbleAudit with --fresh
+Kernel replay PASS

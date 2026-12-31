@@ -1,0 +1,84 @@
+import ThimbleGenerators
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Thimble."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Thimble.every_sheet ``Thimble.one_disk
+  proofChain env ``Thimble.every_sheet ``Thimble.all_fillings
+  proofChain env ``Thimble.full_lift ``Thimble.good_travels
+  proofChain env ``Thimble.full_lift ``Thimble.every_sheet
+  proofChain env ``Thimble.full_lift ``Thimble.one_disk
+  proofChain env ``Thimble.integer_periods ``Thimble.full_lift
+  proofChain env ``Thimble.integer_periods ``Thimble.all_fillings
+  proofChain env ``Thimble.lower_iso ``Thimble.no_boundary
+  proofChain env ``Thimble.lower_iso ``Thimble.onto_relative
+  proofChain env ``Thimble.primitive_vanishes ``Thimble.restrict_zero
+  proofChain env ``Thimble.primitive_vanishes ``Thimble.avoid
+  proofChain env ``Thimble.primitive_vanishes ``Thimble.onto_relative
+  proofChain env ``Thimble.ambient_division ``Thimble.primitive_vanishes
+  proofChain env ``Thimble.ambient_division ``Thimble.restrict_zero
+  proofChain env ``Thimble.ambient_division ``Thimble.full_lift
+  proofChain env ``Thimble.ambient_division ``Thimble.all_fillings
+  proofChain env ``Thimble.ambient_division ``Thimble.exact_division
+  proofChain env ``Thimble.ambient_division ``Thimble.factor
+  proofChain env ``Thimble.ambient_division ``Thimble.lift_equal
+  proofChain env ``Thimble.exact_mark ``Thimble.correct_torsion
+  proofChain env ``Thimble.exact_mark ``Thimble.only_lift
+  proofChain env ``Thimble.whole_fiber ``Thimble.all_periods_one_lift
+  proofChain env ``Thimble.whole_fiber ``Thimble.exact_mark
+  proofChain env ``Thimble.whole_fiber ``Thimble.correct_torsion
+  proofChain env ``Thimble.whole_fiber ``Thimble.only_lift
+  proofChain env ``Thimble.whole_fiber ``Thimble.integer_periods
+  proofChain env ``Thimble.whole_fiber ``Thimble.full_lift
+  proofChain env ``Thimble.whole_fiber ``Thimble.every_sheet
+  proofChain env ``Thimble.whole_fiber ``Thimble.one_disk
+  proofChain env ``Thimble.whole_fiber ``Thimble.all_fillings
+  proofChain env ``Thimble.no_shortening ``Thimble.return_injective
+  proofChain env ``Thimble.no_shortening ``Thimble.old_unique
+  proofChain env ``Thimble.exact_orders ``Thimble.absolute_read
+  proofChain env ``Thimble.exact_orders ``Thimble.no_shortening
+  proofChain env ``Thimble.exact_criterion ``Thimble.image_equiv
+  proofChain env ``Thimble.exact_criterion ``Thimble.image_identity
+  proofChain env ``Thimble.exact_criterion ``Thimble.split_unique
+  proofChain env ``Thimble.exact_criterion ``Thimble.keeps_order
+  proofChain env ``Thimble.exact_criterion ``Thimble.same_kernel
+  proofChain env ``Thimble.exact_criterion ``Thimble.same_reads
+  proofChain env ``Thimble.exact_criterion ``Thimble.return_injective
+  proofChain env ``Thimble.exact_criterion ``Thimble.old_unique
+  proofChain env ``Thimble.betti_table ``Thimble.ordinary_top
+  proofChain env ``Thimble.betti_table ``Thimble.weighted_top
+  proofChain env ``Thimble.betti_table ``Thimble.low_free
+  proofChain env ``Thimble.torsion_table ``Thimble.weighted_torsion
+  proofChain env ``Thimble.torsion_table ``Thimble.low_torsion
+  proofChain env ``Thimble.torsion_table ``Thimble.ordinary_torsion
+  proofChain env ``Thimble.separated ``Thimble.all_relations
+  proofChain env ``Thimble.separated ``Thimble.period_relation
+  proofChain env ``Thimble.separated ``Thimble.same_reads
+  proofChain env ``Thimble.no_extra_chow ``Thimble.all_relations
+  proofChain env ``Thimble.no_extra_chow ``Thimble.period_relation
+  proofChain env ``Thimble.no_extra_chow ``Thimble.return_injective
+  proofChain env ``Thimble.no_extra_chow ``Thimble.old_unique
