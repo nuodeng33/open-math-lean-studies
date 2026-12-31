@@ -1,0 +1,83 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+DivisorCoverCount b89a12a95401af51dd1cc1e1673c6a6b146b271a3759b0c57d90dbeab8c979af
+DivisorCoverTri ef6d78b09cc3e8dd07cc33afafba6a3c18b8bda1697dd4ffd88719dfeeab4956
+DivisorCoverLayer 616f425da59757ebd5fcf5b8b7f771d9beb22c125532c20e46c1b3d091cbacb3
+DivisorCoverLead 1a3c4d9f6551f7e414f8d3fbd90db2127b9f4c7af5d7c387abd9b7cbbaaa2d46
+DivisorCoverSolve 16c94b71237e4e43644e03e2f0faab4280c41734f63df7ede0a7bb7414467349
+DivisorCoverExpand 6bcb045453fedaa66b55d40fcb7a7963a195a7bea92cd0fd1bb30d1ea9822e81
+DivisorCoverPure 4703bc477a5d00de2205a3599c71b299947d1b79106fc507378dd93543a2da73
+DivisorCoverQuadric d36120cecde2273290e92a235e184342f0417ff08f7eeff35e0097c05c731f7a
+DivisorCoverAudit 9a5f98363cd3dec5248599b22d21f2420a053c7ed1c7e270fcf56ea104bdb3c9
+'DivisorCover.slot_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.choose_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.contain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.same_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.any_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.cost_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.error_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.leading_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.factor_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.simultaneous_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.cancel_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.split_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.no_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.only_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.actual_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.pure_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.centered_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorCover.plane_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 26 declarations
+Clean build PASS (local files)
+Inspector 20dcf766b086ae5b028b829d3b7bd50bc3c97e46fdef5a456d859e439a5dc5e5
+DivisorCover.capacity -> DivisorCover.slot_count
+DivisorCover.choose_basis -> DivisorCover.slot_count
+DivisorCover.exact_count -> DivisorCover.capacity
+DivisorCover.exact_count -> DivisorCover.choose_basis
+DivisorCover.same_span -> DivisorCover.contain
+DivisorCover.same_span -> DivisorCover.recover
+DivisorCover.full_iff -> DivisorCover.same_span
+DivisorCover.any_errors -> DivisorCover.exact_count
+DivisorCover.any_errors -> DivisorCover.full_iff
+DivisorCover.any_errors -> DivisorCover.full_iff -> DivisorCover.same_span -> DivisorCover.contain
+DivisorCover.any_errors -> DivisorCover.full_iff -> DivisorCover.same_span -> DivisorCover.recover
+DivisorCover.any_errors -> DivisorCover.exact_count -> DivisorCover.choose_basis
+DivisorCover.any_errors -> DivisorCover.exact_count -> DivisorCover.capacity -> DivisorCover.slot_count
+DivisorCover.leading_pos -> DivisorCover.error_size
+DivisorCover.simultaneous_positive -> DivisorCover.leading_pos
+DivisorCover.simultaneous_positive -> DivisorCover.cost_nn
+DivisorCover.cancel_two -> DivisorCover.factor_leading
+DivisorCover.cancel_two -> DivisorCover.simultaneous_positive
+DivisorCover.no_background -> DivisorCover.cancel_two
+DivisorCover.no_background -> DivisorCover.split_normalize
+DivisorCover.no_background -> DivisorCover.cancel_two -> DivisorCover.simultaneous_positive -> DivisorCover.leading_pos
+DivisorCover.no_background -> DivisorCover.cancel_two -> DivisorCover.simultaneous_positive -> DivisorCover.leading_pos -> DivisorCover.error_size
+DivisorCover.mixed -> DivisorCover.combine
+DivisorCover.mixed -> DivisorCover.expansion
+DivisorCover.mixed -> DivisorCover.only_top
+DivisorCover.actual_power -> DivisorCover.mixed
+DivisorCover.actual_power -> DivisorCover.mixed -> DivisorCover.expansion
+DivisorCover.actual_power -> DivisorCover.mixed -> DivisorCover.only_top
+DivisorCover.pure_choice -> DivisorCover.actual_power
+DivisorCover.pure_choice -> DivisorCover.actual_power -> DivisorCover.mixed
+DivisorCover.pure_choice -> DivisorCover.actual_power -> DivisorCover.mixed -> DivisorCover.expansion
+DivisorCover.pure_choice -> DivisorCover.actual_power -> DivisorCover.mixed -> DivisorCover.combine
+DivisorCover.pure_choice -> DivisorCover.no_background
+DivisorCover.pure_choice -> DivisorCover.no_background -> DivisorCover.cancel_two -> DivisorCover.factor_leading
+DivisorCover.pure_choice -> DivisorCover.no_background -> DivisorCover.split_normalize
+DivisorCover.pure_choice -> DivisorCover.no_background -> DivisorCover.cancel_two -> DivisorCover.simultaneous_positive
+DivisorCover.pure_choice -> DivisorCover.no_background -> DivisorCover.cancel_two -> DivisorCover.simultaneous_positive -> DivisorCover.leading_pos -> DivisorCover.error_size
+Proof term paths PASS: 37
+Local module replay PASS 9
+leanchecker --fresh DivisorCoverAudit
+replaying DivisorCoverAudit with --fresh
+Kernel replay PASS

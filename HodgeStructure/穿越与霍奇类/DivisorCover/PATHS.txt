@@ -1,0 +1,66 @@
+import DivisorCoverQuadric
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["DivisorCover."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``DivisorCover.capacity ``DivisorCover.slot_count
+  proofChain env ``DivisorCover.choose_basis ``DivisorCover.slot_count
+  proofChain env ``DivisorCover.exact_count ``DivisorCover.capacity
+  proofChain env ``DivisorCover.exact_count ``DivisorCover.choose_basis
+  proofChain env ``DivisorCover.same_span ``DivisorCover.contain
+  proofChain env ``DivisorCover.same_span ``DivisorCover.recover
+  proofChain env ``DivisorCover.full_iff ``DivisorCover.same_span
+  proofChain env ``DivisorCover.any_errors ``DivisorCover.exact_count
+  proofChain env ``DivisorCover.any_errors ``DivisorCover.full_iff
+  proofChain env ``DivisorCover.any_errors ``DivisorCover.contain
+  proofChain env ``DivisorCover.any_errors ``DivisorCover.recover
+  proofChain env ``DivisorCover.any_errors ``DivisorCover.choose_basis
+  proofChain env ``DivisorCover.any_errors ``DivisorCover.slot_count
+  proofChain env ``DivisorCover.leading_pos ``DivisorCover.error_size
+  proofChain env ``DivisorCover.simultaneous_positive ``DivisorCover.leading_pos
+  proofChain env ``DivisorCover.simultaneous_positive ``DivisorCover.cost_nn
+  proofChain env ``DivisorCover.cancel_two ``DivisorCover.factor_leading
+  proofChain env ``DivisorCover.cancel_two ``DivisorCover.simultaneous_positive
+  proofChain env ``DivisorCover.no_background ``DivisorCover.cancel_two
+  proofChain env ``DivisorCover.no_background ``DivisorCover.split_normalize
+  proofChain env ``DivisorCover.no_background ``DivisorCover.leading_pos
+  proofChain env ``DivisorCover.no_background ``DivisorCover.error_size
+  proofChain env ``DivisorCover.mixed ``DivisorCover.combine
+  proofChain env ``DivisorCover.mixed ``DivisorCover.expansion
+  proofChain env ``DivisorCover.mixed ``DivisorCover.only_top
+  proofChain env ``DivisorCover.actual_power ``DivisorCover.mixed
+  proofChain env ``DivisorCover.actual_power ``DivisorCover.expansion
+  proofChain env ``DivisorCover.actual_power ``DivisorCover.only_top
+  proofChain env ``DivisorCover.pure_choice ``DivisorCover.actual_power
+  proofChain env ``DivisorCover.pure_choice ``DivisorCover.mixed
+  proofChain env ``DivisorCover.pure_choice ``DivisorCover.expansion
+  proofChain env ``DivisorCover.pure_choice ``DivisorCover.combine
+  proofChain env ``DivisorCover.pure_choice ``DivisorCover.no_background
+  proofChain env ``DivisorCover.pure_choice ``DivisorCover.factor_leading
+  proofChain env ``DivisorCover.pure_choice ``DivisorCover.split_normalize
+  proofChain env ``DivisorCover.pure_choice ``DivisorCover.simultaneous_positive
+  proofChain env ``DivisorCover.pure_choice ``DivisorCover.error_size
