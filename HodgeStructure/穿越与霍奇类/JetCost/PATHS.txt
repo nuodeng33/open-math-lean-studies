@@ -1,0 +1,85 @@
+import JetCostCombination
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["JetCost."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``JetCost.every_degree ``JetCost.gram
+  proofChain env ``JetCost.every_degree ``JetCost.four_degree
+  proofChain env ``JetCost.depth_iff ``JetCost.fits
+  proofChain env ``JetCost.depth_iff ``JetCost.too_thin
+  proofChain env ``JetCost.two_orders ``JetCost.depth_iff
+  proofChain env ``JetCost.two_orders ``JetCost.depth_at_least_three
+  proofChain env ``JetCost.curve_bounds ``JetCost.two_orders
+  proofChain env ``JetCost.curve_bounds ``JetCost.intermediate
+  proofChain env ``JetCost.curve_bounds ``JetCost.low_vanishing
+  proofChain env ``JetCost.no_corner ``JetCost.low_vanishing
+  proofChain env ``JetCost.left_exact ``JetCost.no_corner
+  proofChain env ``JetCost.right_exact ``JetCost.no_corner
+  proofChain env ``JetCost.unique_entry ``JetCost.left_exact
+  proofChain env ``JetCost.unique_entry ``JetCost.right_exact
+  proofChain env ``JetCost.unique_entry ``JetCost.no_corner
+  proofChain env ``JetCost.common_entry ``JetCost.unique_entry
+  proofChain env ``JetCost.relations_le ``JetCost.error_injective
+  proofChain env ``JetCost.image_cost ``JetCost.relations_le
+  proofChain env ``JetCost.one_parameter ``JetCost.image_cost
+  proofChain env ``JetCost.rigid_cost ``JetCost.image_cost
+  proofChain env ``JetCost.excess ``JetCost.sample_upper
+  proofChain env ``JetCost.detect_floor ``JetCost.excess
+  proofChain env ``JetCost.fixed_bound ``JetCost.detect_floor
+  proofChain env ``JetCost.forbidden ``JetCost.curve_bounds
+  proofChain env ``JetCost.forbidden ``JetCost.rigid_cost
+  proofChain env ``JetCost.budget_to_support ``JetCost.one_parameter
+  proofChain env ``JetCost.budget_to_support ``JetCost.two_orders
+  proofChain env ``JetCost.torsion_floor ``JetCost.fixed_bound
+  proofChain env ``JetCost.torsion_floor ``JetCost.forbidden
+  proofChain env ``JetCost.torsion_floor ``JetCost.curve_bounds
+  proofChain env ``JetCost.torsion_floor ``JetCost.error_injective
+  proofChain env ``JetCost.torsion_floor ``JetCost.sample_upper
+  proofChain env ``JetCost.weight_bound ``JetCost.sample_upper
+  proofChain env ``JetCost.weight_bound ``JetCost.sample_lower
+  proofChain env ``JetCost.uniform_four ``JetCost.every_degree
+  proofChain env ``JetCost.uniform_four ``JetCost.gram
+  proofChain env ``JetCost.uniform_four ``JetCost.four_degree
+  proofChain env ``JetCost.uniform_four ``JetCost.weight_bound
+  proofChain env ``JetCost.uniform_four ``JetCost.sample_lower
+  proofChain env ``JetCost.survives ``JetCost.geometric_cut
+  proofChain env ``JetCost.compact_pair ``JetCost.geometric_cut
+  proofChain env ``JetCost.binomial_bound ``JetCost.full_count
+  proofChain env ``JetCost.final_slack ``JetCost.last_count
+  proofChain env ``JetCost.curve_lift ``JetCost.common_entry
+  proofChain env ``JetCost.curve_lift ``JetCost.one_parameter
+  proofChain env ``JetCost.curve_lift ``JetCost.curve_bounds
+  proofChain env ``JetCost.curve_lift ``JetCost.error_injective
+  proofChain env ``JetCost.curve_lift ``JetCost.low_vanishing
+  proofChain env ``JetCost.curve_lift ``JetCost.too_thin
+  proofChain env ``JetCost.curve_lift ``JetCost.no_corner
+  proofChain env ``JetCost.curve_lift ``JetCost.intermediate
+  proofChain env ``JetCost.curve_lift ``JetCost.unique_entry
+  proofChain env ``JetCost.family_bound ``JetCost.image_cost
+  proofChain env ``JetCost.family_bound ``JetCost.binomial_bound
+  proofChain env ``JetCost.family_bound ``JetCost.full_count
+  proofChain env ``JetCost.family_bound ``JetCost.relations_le

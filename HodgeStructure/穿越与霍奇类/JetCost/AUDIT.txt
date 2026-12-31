@@ -1,0 +1,116 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+JetCostSquare f1ab0cbba5849dc08be40967fbe333f5b25960c0bf4b05738271ea34e88be338
+JetCostRows 27aba13b3be7ab2c720800774e978a8cc270acf09f8f1c4a084d3e02e78a1088
+JetCostPassage a08ddce49e4a54e650dfb20fd7c7dec92eb0716e8dc01f98f3a982512fa6a9a8
+JetCostDimension 6a8c34354b67910d29a02258def9790ccec7870e4beb69b801c098a3d9edbe8b
+JetCostTotals a72ea7dc0e039e00cc9961a8e22b4fafb058b62eed3a9d82fee83e3f4164fdf3
+JetCostConsequences 3e42dd0e7631323d377ddbb6148c9ca9c371ab153bb1c3a66a679e15ee2820fc
+JetCostPolynomial 19535e9d79779106b47aad23a9f189fa4343286817545cf9991a26ca5eb59c77
+JetCostCombination 468ff168a02ad8c0cf598ed8207be71be398f86d7c481930877715bc7c6dd9de
+JetCostAudit 13d726a901b6e03eae0711037a639c58ee02ab72322eeffaab4920aaf5ba94c3
+'JetCost.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.four_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.every_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.depth_at_least_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.too_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.depth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.two_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.low_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.curve_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.no_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.left_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.right_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.unique_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.common_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.error_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.relations_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.image_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.one_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.rigid_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.sample_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.sample_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.detect_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.fixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.budget_to_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.torsion_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.uniform_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.geometric_cut' depends on axioms: [propext, Quot.sound]
+'JetCost.survives' depends on axioms: [propext, Quot.sound]
+'JetCost.compact_pair' depends on axioms: [propext, Quot.sound]
+'JetCost.full_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.last_count' depends on axioms: [propext]
+'JetCost.binomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.final_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.curve_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetCost.family_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 40 declarations
+Clean build PASS (local files)
+Inspector 29d8a31230370cb0c88fae5cf905b9e942232a48a438e4c06384a0e7c7262563
+JetCost.every_degree -> JetCost.gram
+JetCost.every_degree -> JetCost.four_degree
+JetCost.depth_iff -> JetCost.fits
+JetCost.depth_iff -> JetCost.too_thin
+JetCost.two_orders -> JetCost.depth_iff
+JetCost.two_orders -> JetCost.depth_at_least_three
+JetCost.curve_bounds -> JetCost.two_orders
+JetCost.curve_bounds -> JetCost.intermediate
+JetCost.curve_bounds -> JetCost.low_vanishing
+JetCost.no_corner -> JetCost.low_vanishing
+JetCost.left_exact -> JetCost.no_corner
+JetCost.right_exact -> JetCost.no_corner
+JetCost.unique_entry -> JetCost.left_exact
+JetCost.unique_entry -> JetCost.right_exact
+JetCost.unique_entry -> JetCost.right_exact -> JetCost.no_corner
+JetCost.common_entry -> JetCost.unique_entry
+JetCost.relations_le -> JetCost.error_injective
+JetCost.image_cost -> JetCost.relations_le
+JetCost.one_parameter -> JetCost.image_cost
+JetCost.rigid_cost -> JetCost.image_cost
+JetCost.excess -> JetCost.sample_upper
+JetCost.detect_floor -> JetCost.excess
+JetCost.fixed_bound -> JetCost.detect_floor
+JetCost.forbidden -> JetCost.curve_bounds
+JetCost.forbidden -> JetCost.rigid_cost
+JetCost.budget_to_support -> JetCost.one_parameter
+JetCost.budget_to_support -> JetCost.two_orders
+JetCost.torsion_floor -> JetCost.fixed_bound
+JetCost.torsion_floor -> JetCost.forbidden
+JetCost.torsion_floor -> JetCost.forbidden -> JetCost.curve_bounds
+JetCost.torsion_floor -> JetCost.forbidden -> JetCost.rigid_cost -> JetCost.image_cost -> JetCost.relations_le -> JetCost.error_injective
+JetCost.torsion_floor -> JetCost.fixed_bound -> JetCost.detect_floor -> JetCost.excess -> JetCost.sample_upper
+JetCost.weight_bound -> JetCost.sample_upper
+JetCost.weight_bound -> JetCost.sample_lower
+JetCost.uniform_four -> JetCost.every_degree
+JetCost.uniform_four -> JetCost.every_degree -> JetCost.gram
+JetCost.uniform_four -> JetCost.every_degree -> JetCost.four_degree
+JetCost.uniform_four -> JetCost.weight_bound
+JetCost.uniform_four -> JetCost.weight_bound -> JetCost.sample_lower
+JetCost.survives -> JetCost.geometric_cut
+JetCost.compact_pair -> JetCost.geometric_cut
+JetCost.binomial_bound -> JetCost.full_count
+JetCost.final_slack -> JetCost.last_count
+JetCost.curve_lift -> JetCost.common_entry
+JetCost.curve_lift -> JetCost.one_parameter
+JetCost.curve_lift -> JetCost.curve_bounds
+JetCost.curve_lift -> JetCost.one_parameter -> JetCost.image_cost -> JetCost.relations_le -> JetCost.error_injective
+JetCost.curve_lift -> JetCost.curve_bounds -> JetCost.low_vanishing
+JetCost.curve_lift -> JetCost.curve_bounds -> JetCost.two_orders -> JetCost.depth_iff -> JetCost.too_thin
+JetCost.curve_lift -> JetCost.common_entry -> JetCost.unique_entry -> JetCost.right_exact -> JetCost.no_corner
+JetCost.curve_lift -> JetCost.curve_bounds -> JetCost.intermediate
+JetCost.curve_lift -> JetCost.common_entry -> JetCost.unique_entry
+JetCost.family_bound -> JetCost.image_cost
+JetCost.family_bound -> JetCost.binomial_bound
+JetCost.family_bound -> JetCost.binomial_bound -> JetCost.full_count
+JetCost.family_bound -> JetCost.image_cost -> JetCost.relations_le
+Proof term paths PASS: 56
+Local module replay PASS 9
+leanchecker --fresh JetCostAudit
+replaying JetCostAudit with --fresh
+Kernel replay PASS
