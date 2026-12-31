@@ -1,0 +1,58 @@
+import CurveScanTable
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["CurveScan."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``CurveScan.no_hidden ``CurveScan.coordinates
+  proofChain env ``CurveScan.no_hidden ``CurveScan.read
+  proofChain env ``CurveScan.no_hidden ``CurveScan.inject
+  proofChain env ``CurveScan.no_hidden ``CurveScan.carry
+  proofChain env ``CurveScan.no_hidden ``CurveScan.degree_le
+  proofChain env ``CurveScan.no_hidden ``CurveScan.sum_le
+  proofChain env ``CurveScan.no_hidden ``CurveScan.num_lt
+  proofChain env ``CurveScan.no_hidden ``CurveScan.lower_tail
+  proofChain env ``CurveScan.fixed_test ``CurveScan.finite_fixes
+  proofChain env ``CurveScan.fixed_test ``CurveScan.stationary
+  proofChain env ``CurveScan.fixed_test ``CurveScan.bounded_increment
+  proofChain env ``CurveScan.fixed_test ``CurveScan.constant_increment
+  proofChain env ``CurveScan.fixed_test ``CurveScan.box
+  proofChain env ``CurveScan.fixed_test ``CurveScan.from_subgroup
+  proofChain env ``CurveScan.fixed_test ``CurveScan.decompose
+  proofChain env ``CurveScan.finite_iff ``CurveScan.from_subgroup
+  proofChain env ``CurveScan.finite_iff ``CurveScan.decompose
+  proofChain env ``CurveScan.finite_table ``CurveScan.level_test
+  proofChain env ``CurveScan.finite_table ``CurveScan.propagate
+  proofChain env ``CurveScan.finite_table ``CurveScan.left_label
+  proofChain env ``CurveScan.finite_table ``CurveScan.state_mul
+  proofChain env ``CurveScan.finite_table ``CurveScan.congruent_pair
+  proofChain env ``CurveScan.finite_table ``CurveScan.same_state
+  proofChain env ``CurveScan.finite_table ``CurveScan.decomposition
+  proofChain env ``CurveScan.finite_table ``CurveScan.finite_fixes
+  proofChain env ``CurveScan.finite_table ``CurveScan.box
+  proofChain env ``CurveScan.finite_table ``CurveScan.stationary
+  proofChain env ``CurveScan.finite_table ``CurveScan.bounded_increment
+  proofChain env ``CurveScan.finite_table ``CurveScan.constant_increment

@@ -1,0 +1,74 @@
+import BinaryGram
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Binary."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Binary.volume_matching ``Binary.count_at
+  proofChain env ``Binary.volume_matching ``Binary.shared
+  proofChain env ``Binary.volume_matching ``Binary.count_all
+  proofChain env ``Binary.volume_matching ``Binary.equal_volumes
+  proofChain env ``Binary.paired ``Binary.mass
+  proofChain env ``Binary.paired ``Binary.sum_packets
+  proofChain env ``Binary.opposite ``Binary.packet_valid
+  proofChain env ``Binary.opposite ``Binary.volume_matching
+  proofChain env ``Binary.opposite ``Binary.sum_packets
+  proofChain env ``Binary.assemble ``Binary.paired
+  proofChain env ``Binary.assemble ``Binary.opposite
+  proofChain env ``Binary.assemble ``Binary.merge
+  proofChain env ``Binary.small_joined ``Binary.small_valid
+  proofChain env ``Binary.small_joined ``Binary.one_at_most
+  proofChain env ``Binary.exact_budget ``Binary.joined_valid
+  proofChain env ``Binary.exact_budget ``Binary.small_joined
+  proofChain env ``Binary.exact_budget ``Binary.tiny_left
+  proofChain env ``Binary.exact_budget ``Binary.empty
+  proofChain env ``Binary.exact_budget ``Binary.assemble
+  proofChain env ``Binary.test_distinct ``Binary.exact_budget
+  proofChain env ``Binary.test_distinct ``Binary.assemble
+  proofChain env ``Binary.test_distinct ``Binary.packet_valid
+  proofChain env ``Binary.no_charge_iff ``Binary.count_at
+  proofChain env ``Binary.no_charge_iff ``Binary.positive_mass
+  proofChain env ``Binary.no_charge_iff ``Binary.no_charge
+  proofChain env ``Binary.charge_bound ``Binary.charge_coordinate
+  proofChain env ``Binary.charge_bound ``Binary.positive_mass
+  proofChain env ``Binary.lower ``Binary.charge_fit
+  proofChain env ``Binary.lower ``Binary.charge_bound
+  proofChain env ``Binary.lower ``Binary.no_charge
+  proofChain env ``Binary.lower ``Binary.overlay
+  proofChain env ``Binary.upper ``Binary.volume_matching
+  proofChain env ``Binary.upper ``Binary.distribute
+  proofChain env ``Binary.upper ``Binary.bins_width
+  proofChain env ``Binary.upper ``Binary.same_bins
+  proofChain env ``Binary.upper ``Binary.read_bins
+  proofChain env ``Binary.upper ``Binary.bin_fit
+  proofChain env ``Binary.upper ``Binary.sum_packets
+  proofChain env ``Binary.exact_number ``Binary.upper
+  proofChain env ``Binary.exact_number ``Binary.lower
+  proofChain env ``Binary.exact_number ``Binary.count_at
+  proofChain env ``Binary.exact_number ``Binary.charge_coordinate
+  proofChain env ``Binary.injective_test ``Binary.restricted
+  proofChain env ``Binary.injective_test ``Binary.evaluate
+  proofChain env ``Binary.injective_test ``Binary.split_entry

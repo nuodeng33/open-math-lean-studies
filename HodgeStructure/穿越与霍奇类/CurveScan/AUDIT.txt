@@ -1,0 +1,74 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CurveScanDigits 337eb28b6cd3cbcdd51d6fe49cc23790f664f367ec83a32fc542ad3a6b197631
+CurveScanMatrix d8c92fa8e895c34a0fdd8acf3c7510c426259f0ebbf069c9986017add1aa69dd
+CurveScanOrbit 7a4bbc32b00d6e02f043681770e5ce96606430977eced2186a9a6539f27faf95
+CurveScanIntegral 8d5ba23273e7c07706f8446924b552d85e6cd4720dc0b83ff9c7e1f88b10592d
+CurveScanFinite 1eafa4d48fae09b18352cec713cdf6a28bcd74bbb221d71304a8d032b57e2b43
+CurveScanLevel e70061b4c348f105f20c85ad1bb111acfb247c04169a13427db43a0c4b61d2f5
+CurveScanTable f769657cac35b2728a186dce57ad175205a5bb44e9923d8e8c34bbeaee9219e1
+CurveScanAudit 9b1b1a4eb10da35ee2992f64394e8251535c3d230a7999284418549ba6884378
+'CurveScan.lower_tail' depends on axioms: [propext]
+'CurveScan.num_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.no_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.from_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.constant_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.bounded_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.finite_fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.fixed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.same_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.congruent_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.state_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.level_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.left_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveScan.finite_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 26 declarations
+Clean build PASS (local files)
+Inspector 077774cb172dd06a8906c82b7fc656844937a74d4f1757c573313f9e5d5f3848
+CurveScan.no_hidden -> CurveScan.coordinates
+CurveScan.no_hidden -> CurveScan.coordinates -> CurveScan.read
+CurveScan.no_hidden -> CurveScan.coordinates -> CurveScan.read -> CurveScan.inject
+CurveScan.no_hidden -> CurveScan.coordinates -> CurveScan.read -> CurveScan.inject -> CurveScan.carry
+CurveScan.no_hidden -> CurveScan.coordinates -> CurveScan.degree_le
+CurveScan.no_hidden -> CurveScan.coordinates -> CurveScan.degree_le -> CurveScan.sum_le
+CurveScan.no_hidden -> CurveScan.coordinates -> CurveScan.degree_le -> CurveScan.num_lt
+CurveScan.no_hidden -> CurveScan.coordinates -> CurveScan.degree_le -> CurveScan.sum_le -> CurveScan.lower_tail
+CurveScan.fixed_test -> CurveScan.finite_fixes
+CurveScan.fixed_test -> CurveScan.finite_fixes -> CurveScan.stationary
+CurveScan.fixed_test -> CurveScan.finite_fixes -> CurveScan.stationary -> CurveScan.bounded_increment
+CurveScan.fixed_test -> CurveScan.finite_fixes -> CurveScan.stationary -> CurveScan.bounded_increment -> CurveScan.constant_increment
+CurveScan.fixed_test -> CurveScan.finite_fixes -> CurveScan.box
+CurveScan.fixed_test -> CurveScan.from_subgroup
+CurveScan.fixed_test -> CurveScan.from_subgroup -> CurveScan.decompose
+CurveScan.finite_iff -> CurveScan.from_subgroup
+CurveScan.finite_iff -> CurveScan.from_subgroup -> CurveScan.decompose
+CurveScan.finite_table -> CurveScan.level_test
+CurveScan.finite_table -> CurveScan.propagate
+CurveScan.finite_table -> CurveScan.propagate -> CurveScan.left_label
+CurveScan.finite_table -> CurveScan.propagate -> CurveScan.left_label -> CurveScan.state_mul
+CurveScan.finite_table -> CurveScan.level_test -> CurveScan.congruent_pair
+CurveScan.finite_table -> CurveScan.level_test -> CurveScan.congruent_pair -> CurveScan.same_state
+CurveScan.finite_table -> CurveScan.level_test -> CurveScan.congruent_pair -> CurveScan.same_state -> CurveScan.decomposition
+CurveScan.finite_table -> CurveScan.level_test -> CurveScan.finite_fixes
+CurveScan.finite_table -> CurveScan.level_test -> CurveScan.finite_fixes -> CurveScan.box
+CurveScan.finite_table -> CurveScan.level_test -> CurveScan.finite_fixes -> CurveScan.stationary
+CurveScan.finite_table -> CurveScan.level_test -> CurveScan.finite_fixes -> CurveScan.stationary -> CurveScan.bounded_increment
+CurveScan.finite_table -> CurveScan.level_test -> CurveScan.finite_fixes -> CurveScan.stationary -> CurveScan.bounded_increment -> CurveScan.constant_increment
+Proof term paths PASS: 29
+Local module replay PASS 8
+leanchecker --fresh CurveScanAudit
+replaying CurveScanAudit with --fresh
+Kernel replay PASS

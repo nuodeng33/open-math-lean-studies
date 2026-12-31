@@ -1,0 +1,106 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+BinaryBalance 4617895f868c816787d2451e48e06722ee27bb03884c65388f177cb2162fb51c
+BinaryParts bd231c91e5bcf7a805282b0b071549bae6dc5714171c94f4125f28e7633f976b
+BinaryAssemble f1e6b5306112faae9fbd9b2d24b229288a4df16f38e3bed085267d5670e7e347
+BinaryThreshold 86a864c44f45651adc04e2e44694a9bf3195d0b120c69dfb8824ced496b7a980
+BinaryLoad 6f218862885f20a02db4ea59ab6cfbde9a3e3c4fc060a0eb61af8f1174bb9ae8
+BinaryBins 5dcc566df22abc3978ff6de4b37dd54884ca62d2859ed588564eaffc0086ba11
+BinaryBudget f9bf066a5158eeab0362eeaaba8a74b2cd4c837f7c5d3254ba418d757d5df0d2
+BinaryGram 742758621b75a4e12ce460ec2a84f9cfd77840a9424e8074a27624f021089e99
+BinaryAudit 981ac35f226415b56618fe974bee7d13d968aa97b1e327b8714b3006d71d4389
+'Binary.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.count_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.count_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.equal_volumes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.volume_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.sum_packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.packet_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.joined_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.one_at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.small_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.small_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.tiny_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.test_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.positive_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.no_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.no_charge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.charge_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.charge_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.bin_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.row_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.read_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.same_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.bins_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.overlay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.exact_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.split_entry' depends on axioms: [propext, Quot.sound]
+'Binary.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.injective_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 41 declarations
+Clean build PASS (local files)
+Inspector bb7c8d3e101601b6acf53672a04ca7ad7628cfe2a4efb16f7c97e9377403722f
+Binary.volume_matching -> Binary.equal_volumes -> Binary.count_all -> Binary.count_at
+Binary.volume_matching -> Binary.equal_volumes -> Binary.shared
+Binary.volume_matching -> Binary.equal_volumes -> Binary.count_all
+Binary.volume_matching -> Binary.equal_volumes
+Binary.paired -> Binary.mass
+Binary.paired -> Binary.sum_packets
+Binary.opposite -> Binary.packet_valid
+Binary.opposite -> Binary.volume_matching
+Binary.opposite -> Binary.sum_packets
+Binary.assemble -> Binary.paired
+Binary.assemble -> Binary.opposite
+Binary.assemble -> Binary.merge
+Binary.small_joined -> Binary.small_valid
+Binary.small_joined -> Binary.small_valid -> Binary.one_at_most
+Binary.exact_budget -> Binary.joined_valid
+Binary.exact_budget -> Binary.small_joined
+Binary.exact_budget -> Binary.tiny_left
+Binary.exact_budget -> Binary.empty
+Binary.exact_budget -> Binary.assemble
+Binary.test_distinct -> Binary.exact_budget
+Binary.test_distinct -> Binary.assemble
+Binary.test_distinct -> Binary.packet_valid
+Binary.no_charge_iff -> Binary.count_at
+Binary.no_charge_iff -> Binary.positive_mass
+Binary.no_charge_iff -> Binary.no_charge
+Binary.charge_bound -> Binary.charge_coordinate
+Binary.charge_bound -> Binary.charge_coordinate -> Binary.positive_mass
+Binary.lower -> Binary.charge_fit
+Binary.lower -> Binary.charge_bound
+Binary.lower -> Binary.no_charge
+Binary.lower -> Binary.overlay
+Binary.upper -> Binary.volume_matching
+Binary.upper -> Binary.distribute
+Binary.upper -> Binary.bins_width
+Binary.upper -> Binary.same_bins
+Binary.upper -> Binary.read_bins
+Binary.upper -> Binary.bins_width -> Binary.bin_fit
+Binary.upper -> Binary.read_bins -> Binary.sum_packets
+Binary.exact_number -> Binary.upper
+Binary.exact_number -> Binary.lower
+Binary.exact_number -> Binary.upper -> Binary.count_at
+Binary.exact_number -> Binary.lower -> Binary.charge_bound -> Binary.charge_coordinate
+Binary.injective_test -> Binary.restricted
+Binary.injective_test -> Binary.restricted -> Binary.evaluate
+Binary.injective_test -> Binary.restricted -> Binary.evaluate -> Binary.split_entry
+Proof term paths PASS: 45
+Local module replay PASS 9
+leanchecker --fresh BinaryAudit
+replaying BinaryAudit with --fresh
+Kernel replay PASS
