@@ -1,0 +1,62 @@
+import ChargeBoth
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Charge.","CubeRelations."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Charge.cube_same ``Charge.shared
+  proofChain env ``Charge.cube_same ``Charge.read_rows
+  proofChain env ``Charge.cube_same ``Charge.encode
+  proofChain env ``Charge.cube_same ``Charge.merge
+  proofChain env ``Charge.cube_same ``Charge.faithful
+  proofChain env ``Charge.cube_same ``Charge.cube_row
+  proofChain env ``Charge.cube_same ``CubeRelations.Table.cocycle
+  proofChain env ``Charge.cube_same ``CubeRelations.Table.rightZero
+  proofChain env ``Charge.cube_same ``CubeRelations.Table.swap
+  proofChain env ``Charge.cube_same ``Charge.extension
+  proofChain env ``Charge.jacobi_same ``Charge.shared
+  proofChain env ``Charge.jacobi_same ``Charge.read_rows
+  proofChain env ``Charge.jacobi_same ``Charge.faithful
+  proofChain env ``Charge.jacobi_same ``Charge.plain
+  proofChain env ``Charge.jacobi_same ``Charge.four_labels
+  proofChain env ``Charge.jacobi_same ``Charge.gap
+  proofChain env ``Charge.jacobi_same ``Charge.opposite
+  proofChain env ``Charge.jacobi_same ``Charge.extension
+  proofChain env ``Charge.jacobi_zero ``Charge.balanced
+  proofChain env ``Charge.jacobi_zero ``Charge.signed
+  proofChain env ``Charge.jacobi_zero ``Charge.reverse
+  proofChain env ``Charge.jacobi_zero ``Charge.read_rows
+  proofChain env ``Charge.replace_all ``Charge.substitute
+  proofChain env ``Charge.replace_all ``Charge.zero_for_balanced
+  proofChain env ``Charge.replace_all ``Charge.flatten
+  proofChain env ``Charge.replace_all ``Charge.join
+  proofChain env ``Charge.replace_all ``Charge.telescope
+  proofChain env ``Charge.replace_all ``Charge.merge
+  proofChain env ``Charge.replace_all ``Charge.faithful
+  proofChain env ``Charge.replace_all ``Charge.signed
+  proofChain env ``Charge.replace_all ``Charge.gap
+  proofChain env ``Charge.redistribute ``Charge.telescope
+  proofChain env ``Charge.redistribute ``Charge.faithful

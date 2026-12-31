@@ -1,0 +1,60 @@
+import SignedTests
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["CubeRelations."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Table.leftZero
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Table.rightZero
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Table.swap
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Table.cocycle
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Table.Extension.ext
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Table.Extension.instAddCommGroup
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Table.faithful
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Table.liftAdd
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Table.half
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Table.encode
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.dichotomy
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.expand
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.vanishes
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.orthogonal
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.spectrum
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.mass
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.coefficients
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.commute
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.duplicate
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.lattice
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.symm
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.diag
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.move
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.readPoint
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.readFour
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.allSums
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.liftIntegral
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.grouping
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.splitTest
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.cellTest
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.toLocal
+  proofChain env ``CubeRelations.Signs.relation ``CubeRelations.Signs.onTest

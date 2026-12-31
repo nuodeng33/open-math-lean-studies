@@ -1,0 +1,81 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CubeRelations 0d9ef2fdd8b140401c9111274369ff9582889992530be40f64a57bd3b477f273
+CharacterRows 957af05eec42a4d446f12c6647193f725a54b52f376e8e2bc4940eafa8f1a63d
+IntegralGrouping c2ad3b91b71d511cda87fd541ddb639a22f0257ef2ce5c86eb6f4bb428e3cad5
+SignedTests 15cdd59467fa6d58c4b4c05640afbe3a45ca68f9b42a4f8f350c92e85b4cab47
+JointAudit 84fd24a15d7de481ad3d377ff9b09ac2caa846a290fb3075651e665ada0fd33a
+'CubeRelations.Table.leftZero' depends on axioms: [propext]
+'CubeRelations.Table.rightZero' depends on axioms: [propext]
+'CubeRelations.Table.swap' depends on axioms: [propext]
+'CubeRelations.Table.cocycle' depends on axioms: [propext]
+'CubeRelations.Table.Extension.ext' depends on axioms: [propext]
+'CubeRelations.Table.Extension.instAddCommGroup' depends on axioms: [propext]
+'CubeRelations.Table.faithful' depends on axioms: [propext]
+'CubeRelations.Table.liftAdd' depends on axioms: [propext]
+'CubeRelations.Table.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.Table.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.Signs.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.Signs.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.Signs.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.Signs.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.Signs.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.Signs.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.Signs.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.Signs.commute' depends on axioms: [propext, Quot.sound]
+'CubeRelations.Signs.duplicate' depends on axioms: [propext, Quot.sound]
+'CubeRelations.Signs.lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.Signs.symm' depends on axioms: [propext, Quot.sound]
+'CubeRelations.Signs.diag' depends on axioms: [propext, Quot.sound]
+'CubeRelations.Signs.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.readPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.readFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.allSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.liftIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.grouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.Signs.splitTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.Signs.cellTest' depends on axioms: [propext]
+'CubeRelations.Signs.toLocal' depends on axioms: [propext, Quot.sound]
+'CubeRelations.Signs.onTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.Signs.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 33 declarations
+Clean build PASS (local files)
+Inspector 583082fd8f7fe074526bfe9ae67fdff0cf3dd4a8d99108023a1e95a742588281
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.liftIntegral -> CubeRelations.Table.Extension.instAddCommGroup -> CubeRelations.Table.Extension.instAddCommGroup._proof_2 -> CubeRelations.Table.leftZero
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.liftIntegral -> CubeRelations.Table.Extension.instAddCommGroup -> CubeRelations.Table.Extension.instAddCommGroup._proof_3 -> CubeRelations.Table.rightZero
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.liftIntegral -> CubeRelations.Table.Extension.instAddCommGroup -> CubeRelations.Table.Extension.instAddCommGroup._proof_11 -> CubeRelations.Table.swap
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.liftIntegral -> CubeRelations.Table.Extension.instAddCommGroup -> CubeRelations.Table.Extension.instAddCommGroup._proof_1 -> CubeRelations.Table.cocycle
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.liftIntegral -> CubeRelations.Table.Extension.instAddCommGroup -> CubeRelations.Table.Extension.instAddCommGroup._proof_1 -> CubeRelations.Table.Extension.ext
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.liftIntegral -> CubeRelations.Table.Extension.instAddCommGroup
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.liftIntegral -> CubeRelations.Table.faithful
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.liftIntegral -> CubeRelations.Table.encode -> CubeRelations.Table.liftAdd
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.liftIntegral -> CubeRelations.Table.encode -> CubeRelations.Table.half
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.liftIntegral -> CubeRelations.Table.encode
+CubeRelations.Signs.relation -> CubeRelations.Signs.splitTest -> CubeRelations.Signs.dichotomy
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.Signs.move -> CubeRelations.Signs.lattice -> CubeRelations.Signs.expand
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.Signs.coefficients -> CubeRelations.Signs.spectrum -> CubeRelations.Signs.orthogonal -> CubeRelations.Signs.vanishes
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.Signs.coefficients -> CubeRelations.Signs.spectrum -> CubeRelations.Signs.orthogonal
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.Signs.coefficients -> CubeRelations.Signs.spectrum
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.Signs.mass
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.Signs.coefficients
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.Signs.symm -> CubeRelations.Signs.commute
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.Signs.diag -> CubeRelations.Signs.duplicate
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.Signs.move -> CubeRelations.Signs.lattice
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.Signs.symm
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.Signs.diag
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.Signs.move
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.liftIntegral -> CubeRelations.allSums -> CubeRelations.allSums._simp_1_1 -> CubeRelations.readFour -> CubeRelations.readPoint
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.liftIntegral -> CubeRelations.allSums -> CubeRelations.allSums._simp_1_1 -> CubeRelations.readFour
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.liftIntegral -> CubeRelations.allSums
+CubeRelations.Signs.relation -> CubeRelations.grouping -> CubeRelations.liftIntegral
+CubeRelations.Signs.relation -> CubeRelations.grouping
+CubeRelations.Signs.relation -> CubeRelations.Signs.splitTest
+CubeRelations.Signs.relation -> CubeRelations.Signs.toLocal -> CubeRelations.Signs.cellTest
+CubeRelations.Signs.relation -> CubeRelations.Signs.toLocal
+CubeRelations.Signs.relation -> CubeRelations.Signs.onTest
+Proof term paths PASS: 32
+Local module replay PASS 5
+leanchecker --fresh JointAudit
+replaying JointAudit with --fresh
+Kernel replay PASS

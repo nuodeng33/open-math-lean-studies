@@ -1,0 +1,91 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CubeRelations 0d9ef2fdd8b140401c9111274369ff9582889992530be40f64a57bd3b477f273
+ChargeLaw 1d7619abfee2571d9888b8884cf83ef3aa2c3228e8d35e1e9488c7269455a718
+ChargeJacobi badf9ce166495d06923ae2e79502085967b69497d98aed0f255e5ff063644af3
+ChargeWords 46a368742aa71883486e2fe6042c5b0bf917e2f2b8fb6253eced223fa9e02e78
+ChargeBoth b5e6fe6f759385da8e8389783cdc904affb9f650aa575aa3476971a35393655f
+ChargeAudit acd48bf7835e57af3079302937de1ec427aa5006b6c5bfb08848ebf8a2a5f598
+'CubeRelations.Table.leftZero' depends on axioms: [propext]
+'CubeRelations.Table.rightZero' depends on axioms: [propext]
+'CubeRelations.Table.swap' depends on axioms: [propext]
+'CubeRelations.Table.cocycle' depends on axioms: [propext]
+'CubeRelations.Table.Extension.ext' depends on axioms: [propext]
+'CubeRelations.Table.faithful' depends on axioms: [propext]
+'CubeRelations.Table.liftAdd' depends on axioms: [propext]
+'CubeRelations.Table.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRelations.Table.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charge.left_zero' depends on axioms: [propext]
+'Charge.ext_equal' depends on axioms: [propext]
+'Charge.faithful' depends on axioms: [propext]
+'Charge.token_zero' depends on axioms: [propext]
+'Charge.merge' depends on axioms: [propext]
+'Charge.reverse' depends on axioms: [propext]
+'Charge.encode' depends on axioms: [propext]
+'Charge.extension' depends on axioms: [propext]
+'Charge.left_null' depends on axioms: [propext]
+'Charge.opposite' depends on axioms: [propext]
+'Charge.gap' depends on axioms: [propext]
+'Charge.four_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charge.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charge.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charge.read_append' depends on axioms: [propext]
+'Charge.telescope' depends on axioms: [propext]
+'Charge.join' depends on axioms: [propext]
+'Charge.redistribute' depends on axioms: [propext, Quot.sound]
+'Charge.reflect_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charge.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charge.flatten' depends on axioms: [propext]
+'Charge.substitute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charge.zero_for_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charge.replace_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charge.read_rows' depends on axioms: [propext]
+'Charge.shared' depends on axioms: [propext, Quot.sound]
+'Charge.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charge.jacobi_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charge.jacobi_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charge.cube_neg' depends on axioms: [propext]
+'Charge.cube_row' depends on axioms: [propext]
+'Charge.cube_same' depends on axioms: [propext, Quot.sound]
+Axiom audit PASS: 41 declarations
+Clean build PASS (local files)
+Inspector c6934c8dc19494d44a7d0e7c66bcb76797d8eb5e60763eb2d23cc8c1ba20987e
+Charge.cube_same -> Charge.shared
+Charge.cube_same -> Charge.shared -> Charge.read_rows
+Charge.cube_same -> Charge.shared -> Charge.read_rows -> Charge.encode
+Charge.cube_same -> Charge.shared -> Charge.read_rows -> Charge.encode -> Charge.merge
+Charge.cube_same -> Charge.shared -> Charge.faithful
+Charge.cube_same -> Charge.cube_row
+Charge.cube_same -> Charge.cubeLaw -> CubeRelations.Table.cocycle
+Charge.cube_same -> Charge.cubeLaw -> CubeRelations.Table.rightZero
+Charge.cube_same -> Charge.cubeLaw -> CubeRelations.Table.swap
+Charge.cube_same -> Charge.shared -> Charge.extension
+Charge.jacobi_same -> Charge.shared
+Charge.jacobi_same -> Charge.shared -> Charge.read_rows
+Charge.jacobi_same -> Charge.shared -> Charge.faithful
+Charge.jacobi_same -> Charge.plain
+Charge.jacobi_same -> Charge.law -> Charge.four_labels
+Charge.jacobi_same -> Charge.law -> Charge.four_labels -> Charge.gap
+Charge.jacobi_same -> Charge.plain -> Charge.opposite
+Charge.jacobi_same -> Charge.shared -> Charge.extension
+Charge.jacobi_zero -> Charge.balanced
+Charge.jacobi_zero -> Charge.balanced -> Charge.reflect_word -> Charge.signed
+Charge.jacobi_zero -> Charge.read_rows -> Charge.encode -> Charge.reverse
+Charge.jacobi_zero -> Charge.read_rows
+Charge.replace_all -> Charge.substitute
+Charge.replace_all -> Charge.zero_for_balanced
+Charge.replace_all -> Charge.substitute -> Charge.flatten
+Charge.replace_all -> Charge.substitute -> Charge.join
+Charge.replace_all -> Charge.zero_for_balanced -> Charge.telescope
+Charge.replace_all -> Charge.zero_for_balanced -> Charge.telescope -> Charge.merge
+Charge.replace_all -> Charge.zero_for_balanced -> Charge.faithful
+Charge.replace_all -> Charge.zero_for_balanced -> Charge.balanced -> Charge.reflect_word -> Charge.signed
+Charge.replace_all -> Charge.law -> Charge.four_labels -> Charge.gap
+Charge.redistribute -> Charge.telescope
+Charge.redistribute -> Charge.faithful
+Proof term paths PASS: 33
+Local module replay PASS 6
+leanchecker --fresh ChargeAudit
+replaying ChargeAudit with --fresh
+Kernel replay PASS

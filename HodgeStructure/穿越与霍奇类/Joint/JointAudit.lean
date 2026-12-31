@@ -1,0 +1,35 @@
+import SignedTests
+
+#print axioms CubeRelations.Table.leftZero
+#print axioms CubeRelations.Table.rightZero
+#print axioms CubeRelations.Table.swap
+#print axioms CubeRelations.Table.cocycle
+#print axioms CubeRelations.Table.Extension.ext
+#print axioms CubeRelations.Table.Extension.instAddCommGroup
+#print axioms CubeRelations.Table.faithful
+#print axioms CubeRelations.Table.liftAdd
+#print axioms CubeRelations.Table.half
+#print axioms CubeRelations.Table.encode
+#print axioms CubeRelations.Signs.dichotomy
+#print axioms CubeRelations.Signs.expand
+#print axioms CubeRelations.Signs.vanishes
+#print axioms CubeRelations.Signs.orthogonal
+#print axioms CubeRelations.Signs.spectrum
+#print axioms CubeRelations.Signs.mass
+#print axioms CubeRelations.Signs.coefficients
+#print axioms CubeRelations.Signs.commute
+#print axioms CubeRelations.Signs.duplicate
+#print axioms CubeRelations.Signs.lattice
+#print axioms CubeRelations.Signs.symm
+#print axioms CubeRelations.Signs.diag
+#print axioms CubeRelations.Signs.move
+#print axioms CubeRelations.readPoint
+#print axioms CubeRelations.readFour
+#print axioms CubeRelations.allSums
+#print axioms CubeRelations.liftIntegral
+#print axioms CubeRelations.grouping
+#print axioms CubeRelations.Signs.splitTest
+#print axioms CubeRelations.Signs.cellTest
+#print axioms CubeRelations.Signs.toLocal
+#print axioms CubeRelations.Signs.onTest
+#print axioms CubeRelations.Signs.relation

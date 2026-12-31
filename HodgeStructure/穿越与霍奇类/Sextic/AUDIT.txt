@@ -1,0 +1,69 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SexticCells b740a5f4bfdfc3d789d7196c149a6c139d8e2dbecc8753aacd48c31dea27336b
+SexticOrbit 7d1d2024ea4d018a5f85ca05c3a30d90dfa4fd72a06cb932213a96aaa12241f8
+SexticWeights 3f023a78452dcf3d89d3ced88706b76c2ca431f1d7180d795ba6698c8367ce97
+SexticSource eb7e1c9b2a27f64f97a936f1c1423f1c8a8d47e79078711d34dd7d3467312b48
+SexticAudit 4e68834f9d2e3dd4e6aad5facd15aced1884f17baf649445ff8fc097e9bcbe8f
+'Sextic.Mobile.rev' depends on axioms: [Quot.sound]
+'Sextic.Mobile.rot' depends on axioms: [Quot.sound]
+'Sextic.Joint.rev' does not depend on any axioms
+'Sextic.Joint.rot' does not depend on any axioms
+'Sextic.Split.rev' does not depend on any axioms
+'Sextic.Split.rot' does not depend on any axioms
+'Sextic.Split.apart' does not depend on any axioms
+'Sextic.pairDetermines' depends on axioms: [Quot.sound]
+'Sextic.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.productBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.sameCell' depends on axioms: [propext, Quot.sound]
+'Sextic.rectangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.reachable' depends on axioms: [propext]
+'Sextic.orbitMobile' depends on axioms: [propext, Quot.sound]
+'Sextic.orbitJoint' does not depend on any axioms
+'Sextic.readRow' depends on axioms: [propext]
+'Sextic.orbitSplit' depends on axioms: [propext]
+'Sextic.orbitFull' does not depend on any axioms
+'Sextic.commonRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.sextic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.splitOfSum' depends on axioms: [propext]
+'Sextic.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.linkedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.linkedThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.cmRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.oneProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.fixLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.labelMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 32 declarations
+Clean build PASS (local files)
+Inspector d1b3e78154deeeec00e3d6e5f438803077606efcee2cf6d2632284e7cd238809
+Sextic.source -> Sextic.labelMatch
+Sextic.source -> Sextic.labelMatch -> Sextic.fixLabel
+Sextic.source -> Sextic.labelMatch -> Sextic.fixLabel -> Sextic.oneProfile
+Sextic.source -> Sextic.cmRows
+Sextic.source -> Sextic.cmRows -> Sextic.commonRows
+Sextic.source -> Sextic.cmRows -> Sextic.commonRows -> Sextic.patterns
+Sextic.source -> Sextic.cmRows -> Sextic.commonRows -> Sextic.two
+Sextic.source -> Sextic.cmRows -> Sextic.commonRows -> Sextic.patterns -> Sextic.productBound
+Sextic.source -> Sextic.cmRows -> Sextic.commonRows -> Sextic.patterns -> Sextic.productBound -> Sextic.pairDetermines
+Sextic.source -> Sextic.cmRows -> Sextic.commonRows -> Sextic.patterns -> Sextic.total
+Sextic.source -> Sextic.cmRows -> Sextic.commonRows -> Sextic.sameCell
+Sextic.source -> Sextic.cmRows -> Sextic.commonRows -> Sextic.rectangular
+Sextic.source -> Sextic.orbitSplit
+Sextic.source -> Sextic.orbitSplit -> Sextic.readRow
+Sextic.source -> Sextic.orbitSplit -> Sextic.reachable
+Sextic.source -> Sextic.cmRows -> Sextic.commonRows -> Sextic.orbitJoint
+Sextic.source -> Sextic.cmRows -> Sextic.commonRows -> Sextic.orbitMobile
+Sextic.source -> Sextic.cmRows -> Sextic.commonRows -> Sextic.orbitFull
+Sextic.source -> Sextic.splitOfSum
+Sextic.labels -> Sextic.sextic
+Sextic.linkedPair -> Sextic.dichotomy
+Proof term paths PASS: 21
+Local module replay PASS 5
+leanchecker --fresh SexticAudit
+replaying SexticAudit with --fresh
+Kernel replay PASS

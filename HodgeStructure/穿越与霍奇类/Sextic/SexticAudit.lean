@@ -1,0 +1,34 @@
+import SexticSource
+
+#print axioms Sextic.Mobile.rev
+#print axioms Sextic.Mobile.rot
+#print axioms Sextic.Joint.rev
+#print axioms Sextic.Joint.rot
+#print axioms Sextic.Split.rev
+#print axioms Sextic.Split.rot
+#print axioms Sextic.Split.apart
+#print axioms Sextic.pairDetermines
+#print axioms Sextic.total
+#print axioms Sextic.productBound
+#print axioms Sextic.two
+#print axioms Sextic.patterns
+#print axioms Sextic.sameCell
+#print axioms Sextic.rectangular
+#print axioms Sextic.reachable
+#print axioms Sextic.orbitMobile
+#print axioms Sextic.orbitJoint
+#print axioms Sextic.readRow
+#print axioms Sextic.orbitSplit
+#print axioms Sextic.orbitFull
+#print axioms Sextic.commonRows
+#print axioms Sextic.sextic
+#print axioms Sextic.labels
+#print axioms Sextic.splitOfSum
+#print axioms Sextic.dichotomy
+#print axioms Sextic.linkedPair
+#print axioms Sextic.linkedThree
+#print axioms Sextic.cmRows
+#print axioms Sextic.oneProfile
+#print axioms Sextic.fixLabel
+#print axioms Sextic.labelMatch
+#print axioms Sextic.source
