@@ -1,0 +1,29 @@
+import SparseLift
+
+#print axioms SparseHiggs.incWt
+#print axioms SparseHiggs.decWt
+#print axioms SparseHiggs.chooseFit
+#print axioms SparseHiggs.moveIndex
+#print axioms SparseHiggs.stepDown
+#print axioms SparseHiggs.residual
+#print axioms SparseHiggs.joint
+#print axioms SparseHiggs.connected
+#print axioms SparseHiggs.dualExact
+#print axioms SparseHiggs.packetWt
+#print axioms SparseHiggs.capBound
+#print axioms SparseHiggs.slack
+#print axioms SparseHiggs.surplus
+#print axioms SparseHiggs.divide
+#print axioms SparseHiggs.edge
+#print axioms SparseHiggs.extendAt
+#print axioms SparseHiggs.extendGrid
+#print axioms SparseHiggs.wtAdd
+#print axioms SparseHiggs.rowDescent
+#print axioms SparseHiggs.uniqueness
+#print axioms SparseHiggs.liftFree
+#print axioms SparseHiggs.exactRows
+#print axioms SparseHiggs.Model.improve
+#print axioms SparseHiggs.Model.inject
+#print axioms SparseHiggs.Model.correct
+#print axioms SparseHiggs.Model.noFlat
+#print axioms SparseHiggs.Model.flatLift

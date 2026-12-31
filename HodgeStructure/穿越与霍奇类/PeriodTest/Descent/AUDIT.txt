@@ -1,0 +1,91 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FiniteRows 9435b7d07d42d17e6b14db671685216bb7c4e7bc5beab65e937a0552afc5ebbb
+SupportTriangle 850817c7716d36754f94ac6b9fddd83257dbc52fc75f000d1450ab2601055efb
+SupportTrace 1772287d92c98d3421f295b0a542dbb3a917a37603f73717d10863276fc483b6
+TraceGrid 017b47f43883f92ae3513a3da38f5cefe50d101d96785a46644a847a61645d76
+TraceTransfer fa3b223a17367d80b839cad5f8a5e591aa1fda8dd89ea7f19cac7ce18a540eec
+RadialTrace 9bbd6d6ca04e2616f2c5ba5915be2fb0e058243531e8b907ccfe36f6843f4a02
+CechConnection 521b50d40aaaf22dd2393a0eb20470f9b7fc91bea8c2d66b297516fa2a6fe07c
+ReturnPairing b0c2bd5fd44bc49ab197eb10b9220fc246f48e004ffcf9c2a504fa7934672c02
+DescentAudit e1e1ec25b536ee35463887404f9b77c23b77782ec149c78330326efaebedadf1
+'RelativeDescent.Differential.stepStep' depends on axioms: [propext]
+'RelativeDescent.Differential.commute' depends on axioms: [propext]
+'RelativeDescent.Differential.cycles' depends on axioms: [propext]
+'RelativeDescent.Differential.boundaryStep' depends on axioms: [propext]
+'RelativeDescent.Differential.boundaryEnd' depends on axioms: [propext]
+'RelativeDescent.Layers.addRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.Layers.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.Layers.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.PolarData.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.PolarData.firstStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.PolarData.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.GridAdjoint.sumShiftT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.GridAdjoint.sumShiftC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.GridAdjoint.summation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.GridAdjoint.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.GridAdjoint.exactZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.GridAdjoint.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.GridAdjoint.firstRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.GridAdjoint.firstColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.GridAdjoint.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.Cone.inverseRule' depends on axioms: [propext]
+'RelativeDescent.Cone.zeroInv' depends on axioms: [propext, Quot.sound]
+'RelativeDescent.Cone.nextInv' depends on axioms: [propext, Quot.sound]
+'RelativeDescent.Cone.invT' depends on axioms: [propext, Quot.sound]
+'RelativeDescent.Cone.invF' depends on axioms: [propext, Quot.sound]
+'RelativeDescent.Cone.invRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.Cone.factorialStep' does not depend on any axioms
+'RelativeDescent.Cone.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.Cone.recover' depends on axioms: [propext, Quot.sound]
+'RelativeDescent.Positive.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.Positive.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.Positive.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.Test.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeDescent.returnPairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 36 declarations
+Clean build PASS (local files)
+Inspector 1dbd6702ba7f996206181fe071b947b17fdb95558d41ed1493d4f259c93e5e0a
+RelativeDescent.returnPairing -> RelativeDescent.boundary -> RelativeDescent.Layers.terminal -> RelativeDescent.Differential.cycles -> RelativeDescent.Differential.stepStep
+RelativeDescent.returnPairing -> RelativeDescent.Positive.descent -> RelativeDescent.PolarData.initial -> RelativeDescent.PolarData.firstStep -> RelativeDescent.Differential.commute
+RelativeDescent.returnPairing -> RelativeDescent.boundary -> RelativeDescent.Layers.terminal -> RelativeDescent.Differential.cycles
+RelativeDescent.returnPairing -> RelativeDescent.boundary -> RelativeDescent.Differential.boundaryStep
+RelativeDescent.returnPairing -> RelativeDescent.boundary -> RelativeDescent.Differential.boundaryEnd
+RelativeDescent.returnPairing -> RelativeDescent.Positive.descent -> RelativeDescent.Layers.construct -> RelativeDescent.Layers.addRow
+RelativeDescent.returnPairing -> RelativeDescent.Positive.descent -> RelativeDescent.Layers.construct
+RelativeDescent.returnPairing -> RelativeDescent.boundary -> RelativeDescent.Layers.terminal
+RelativeDescent.returnPairing -> RelativeDescent.Positive.descent -> RelativeDescent.PolarData.initial -> RelativeDescent.PolarData.firstStep -> RelativeDescent.PolarData.pairing
+RelativeDescent.returnPairing -> RelativeDescent.Positive.descent -> RelativeDescent.PolarData.initial -> RelativeDescent.PolarData.firstStep
+RelativeDescent.returnPairing -> RelativeDescent.Positive.descent -> RelativeDescent.PolarData.initial
+RelativeDescent.returnPairing -> RelativeDescent.Test.matched -> RelativeDescent.GridAdjoint.transfer -> RelativeDescent.GridAdjoint.same -> RelativeDescent.GridAdjoint.exactZero -> RelativeDescent.GridAdjoint.summation -> RelativeDescent.GridAdjoint.sumShiftT -> RelativeDescent.shift
+RelativeDescent.returnPairing -> RelativeDescent.Test.matched -> RelativeDescent.GridAdjoint.transfer -> RelativeDescent.GridAdjoint.same -> RelativeDescent.GridAdjoint.exactZero -> RelativeDescent.GridAdjoint.summation -> RelativeDescent.GridAdjoint.sumShiftT
+RelativeDescent.returnPairing -> RelativeDescent.Test.matched -> RelativeDescent.GridAdjoint.transfer -> RelativeDescent.GridAdjoint.same -> RelativeDescent.GridAdjoint.exactZero -> RelativeDescent.GridAdjoint.summation -> RelativeDescent.GridAdjoint.sumShiftC
+RelativeDescent.returnPairing -> RelativeDescent.Test.matched -> RelativeDescent.GridAdjoint.transfer -> RelativeDescent.GridAdjoint.same -> RelativeDescent.GridAdjoint.exactZero -> RelativeDescent.GridAdjoint.summation
+RelativeDescent.returnPairing -> RelativeDescent.Test.matched -> RelativeDescent.GridAdjoint.transfer -> RelativeDescent.GridAdjoint.same -> RelativeDescent.GridAdjoint.exactZero -> RelativeDescent.GridAdjoint.vanishes
+RelativeDescent.returnPairing -> RelativeDescent.Test.matched -> RelativeDescent.GridAdjoint.transfer -> RelativeDescent.GridAdjoint.same -> RelativeDescent.GridAdjoint.exactZero
+RelativeDescent.returnPairing -> RelativeDescent.Test.matched -> RelativeDescent.GridAdjoint.transfer -> RelativeDescent.GridAdjoint.same
+RelativeDescent.returnPairing -> RelativeDescent.Test.matched -> RelativeDescent.GridAdjoint.transfer -> RelativeDescent.GridAdjoint.firstRow
+RelativeDescent.returnPairing -> RelativeDescent.Test.matched -> RelativeDescent.GridAdjoint.transfer -> RelativeDescent.GridAdjoint.firstColumn
+RelativeDescent.returnPairing -> RelativeDescent.Test.matched -> RelativeDescent.GridAdjoint.transfer
+RelativeDescent.returnPairing -> RelativeDescent.Positive.descent -> RelativeDescent.Positive.polar -> RelativeDescent.Positive.integrate -> RelativeDescent.Cone.reduce -> RelativeDescent.Cone.invRule -> RelativeDescent.Cone.inverseRule
+RelativeDescent.returnPairing -> RelativeDescent.Test.matched -> RelativeDescent.Cone.recover -> RelativeDescent.Cone.zeroInv
+RelativeDescent.returnPairing -> RelativeDescent.Test.matched -> RelativeDescent.Cone.recover -> RelativeDescent.Cone.invF -> RelativeDescent.Cone.nextInv
+RelativeDescent.returnPairing -> RelativeDescent.Positive.descent -> RelativeDescent.Positive.polar -> RelativeDescent.Positive.integrate -> RelativeDescent.Cone.reduce -> RelativeDescent.Cone.invRule -> RelativeDescent.Cone.invT
+RelativeDescent.returnPairing -> RelativeDescent.Test.matched -> RelativeDescent.Cone.recover -> RelativeDescent.Cone.invF
+RelativeDescent.returnPairing -> RelativeDescent.Positive.descent -> RelativeDescent.Positive.polar -> RelativeDescent.Positive.integrate -> RelativeDescent.Cone.reduce -> RelativeDescent.Cone.invRule
+RelativeDescent.returnPairing -> RelativeDescent.Positive.descent -> RelativeDescent.Positive.polar -> RelativeDescent.Positive.integrate -> RelativeDescent.Cone.reduce -> RelativeDescent.Cone.factorialStep
+RelativeDescent.returnPairing -> RelativeDescent.Positive.descent -> RelativeDescent.Positive.polar -> RelativeDescent.Positive.integrate -> RelativeDescent.Cone.reduce
+RelativeDescent.returnPairing -> RelativeDescent.Test.matched -> RelativeDescent.Cone.recover
+RelativeDescent.returnPairing -> RelativeDescent.Positive.descent -> RelativeDescent.Positive.polar -> RelativeDescent.Positive.integrate
+RelativeDescent.returnPairing -> RelativeDescent.Positive.descent -> RelativeDescent.Positive.polar
+RelativeDescent.returnPairing -> RelativeDescent.Positive.descent
+RelativeDescent.returnPairing -> RelativeDescent.boundary
+RelativeDescent.returnPairing -> RelativeDescent.Test.matched
+Proof term paths PASS: 35
+Local module replay PASS 9
+leanchecker --fresh DescentAudit
+replaying DescentAudit with --fresh
+Kernel replay PASS

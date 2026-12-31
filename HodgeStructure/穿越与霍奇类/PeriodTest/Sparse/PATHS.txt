@@ -1,0 +1,54 @@
+import SparseLift
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SparseHiggs."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.incWt
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.decWt
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.chooseFit
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.moveIndex
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.stepDown
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.residual
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.joint
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.connected
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.dualExact
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.packetWt
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.capBound
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.slack
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.surplus
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.divide
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.edge
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.extendAt
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.extendGrid
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.wtAdd
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.rowDescent
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.uniqueness
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.liftFree
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.exactRows
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.Model.improve
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.Model.inject
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.Model.correct
+  proofChain env ``SparseHiggs.Model.flatLift ``SparseHiggs.Model.noFlat

@@ -1,0 +1,73 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PacketWeight 38c81cd693c9e25ee77be838b5af82e88cb6a8e9fc08d043bf5144de7520436c
+PacketGraph 7a080a480cbd4466a42863facaf972bca0dce02fa852e1f27128d823db1b6d1d
+GridCapacity cf218707384da457a91c8e701a6333264cc0a14d70ec54be57852a3c8f49e89e
+GridSymmetry ca6112011c1c6f3d96a6654b71cbedf0c5ef7b942b91ba6e891eb74ee4f1a8a1
+GradedRows a5990a69e1008ae8d50757e8839214f73a5301c52eee31ecff5e64bff0ca1080
+HiggsExact 4f997f221f03b3175f8eac589d853412aaddd7231e2ae2991e0b0569a53e72ab
+FilteredStep b509953b82bec58f04355818d5857e4449894cbbaffccc122b44f89926ca8f99
+SparseLift 8271ec82664963f9163c5b64ab1c9c86d4a0bf0280804b4624f13f6e703d7e19
+SparseAudit c75a51377e8a6940512efe158b854a6bdd6e238b93631b293c08cbf9774667b4
+'SparseHiggs.incWt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.decWt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.chooseFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.moveIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.stepDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.dualExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.packetWt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.capBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.extendAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.extendGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.wtAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.rowDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.liftFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.exactRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.Model.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.Model.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.Model.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.Model.noFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseHiggs.Model.flatLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 27 declarations
+Clean build PASS (local files)
+Inspector 14b170b896195e153d35f38931a7c38e6bb844da06c7feb15c69ce4956ba4ba8
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.noFlat -> SparseHiggs.Model.inject -> SparseHiggs.divide -> SparseHiggs.chooseFit -> SparseHiggs.incWt
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.noFlat -> SparseHiggs.Model.inject -> SparseHiggs.divide -> SparseHiggs.chooseFit -> SparseHiggs.decWt
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.noFlat -> SparseHiggs.Model.inject -> SparseHiggs.divide -> SparseHiggs.chooseFit
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.correct -> SparseHiggs.Model.improve -> SparseHiggs.exactRows -> SparseHiggs.liftFree -> SparseHiggs.extendGrid -> SparseHiggs.extendAt -> SparseHiggs.dualExact -> SparseHiggs.connected -> SparseHiggs.connected._unary -> SparseHiggs.joint -> SparseHiggs.moveIndex
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.correct -> SparseHiggs.Model.improve -> SparseHiggs.exactRows -> SparseHiggs.liftFree -> SparseHiggs.extendGrid -> SparseHiggs.extendAt -> SparseHiggs.dualExact -> SparseHiggs.connected -> SparseHiggs.connected._unary -> SparseHiggs.joint -> SparseHiggs.stepDown
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.noFlat -> SparseHiggs.Model.inject -> SparseHiggs.divide -> SparseHiggs.residual
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.correct -> SparseHiggs.Model.improve -> SparseHiggs.exactRows -> SparseHiggs.liftFree -> SparseHiggs.extendGrid -> SparseHiggs.extendAt -> SparseHiggs.dualExact -> SparseHiggs.connected -> SparseHiggs.connected._unary -> SparseHiggs.joint
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.correct -> SparseHiggs.Model.improve -> SparseHiggs.exactRows -> SparseHiggs.liftFree -> SparseHiggs.extendGrid -> SparseHiggs.extendAt -> SparseHiggs.dualExact -> SparseHiggs.connected
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.correct -> SparseHiggs.Model.improve -> SparseHiggs.exactRows -> SparseHiggs.liftFree -> SparseHiggs.extendGrid -> SparseHiggs.extendAt -> SparseHiggs.dualExact
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.noFlat -> SparseHiggs.Model.inject -> SparseHiggs.divide -> SparseHiggs.packetWt
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.noFlat -> SparseHiggs.Model.inject -> SparseHiggs.divide -> SparseHiggs.slack -> SparseHiggs.capBound
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.noFlat -> SparseHiggs.Model.inject -> SparseHiggs.divide -> SparseHiggs.slack
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.noFlat -> SparseHiggs.Model.inject -> SparseHiggs.divide -> SparseHiggs.surplus
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.noFlat -> SparseHiggs.Model.inject -> SparseHiggs.divide
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.correct -> SparseHiggs.Model.improve -> SparseHiggs.exactRows -> SparseHiggs.liftFree -> SparseHiggs.extendGrid -> SparseHiggs.extendAt -> SparseHiggs.edge
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.correct -> SparseHiggs.Model.improve -> SparseHiggs.exactRows -> SparseHiggs.liftFree -> SparseHiggs.extendGrid -> SparseHiggs.extendAt
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.correct -> SparseHiggs.Model.improve -> SparseHiggs.exactRows -> SparseHiggs.liftFree -> SparseHiggs.extendGrid
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.correct -> SparseHiggs.Model.improve -> SparseHiggs.exactRows -> SparseHiggs.liftFree -> SparseHiggs.wtAdd
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.correct -> SparseHiggs.Model.improve -> SparseHiggs.exactRows -> SparseHiggs.rowDescent
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.correct -> SparseHiggs.Model.improve -> SparseHiggs.exactRows -> SparseHiggs.uniqueness
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.correct -> SparseHiggs.Model.improve -> SparseHiggs.exactRows -> SparseHiggs.liftFree
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.correct -> SparseHiggs.Model.improve -> SparseHiggs.exactRows
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.correct -> SparseHiggs.Model.improve
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.noFlat -> SparseHiggs.Model.inject
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.correct
+SparseHiggs.Model.flatLift -> SparseHiggs.Model.noFlat
+Proof term paths PASS: 26
+Local module replay PASS 9
+leanchecker --fresh SparseAudit
+replaying SparseAudit with --fresh
+Kernel replay PASS

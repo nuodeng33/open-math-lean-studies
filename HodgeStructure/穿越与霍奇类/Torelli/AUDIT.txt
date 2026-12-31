@@ -1,0 +1,148 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TorelliFrame 43a7cbe5c3cc0e5d843b1cf84b996624bb10d655575acb76d41944861e843b2b
+TorelliPowers eee3830146407eecb1def6ee400a18ad163d8bf609573c647378a0c33ab7c1f6
+TorelliImage 350b1672d8af14f95d383a6e56cd14c177497b911ab3a0a8a3abb2baa98beab8
+TorelliSize 6f4788e6e1d6a26fd4030d83900a490c9119959c89d781cc5b0f4caa2e062287
+TorelliScalar 4376a38c9357ba065e58bbe378a58d6257760af18b94b52a098e670b8333d54f
+TorelliSeparation dfa10dc5c7d321f65e2c157975345894a1a983a38049b2f03107192e7cc1865a
+TorelliAll fe7a7ff76038a250898920fb010cd3bbfa7bf30c43a43a3391f22bd85a0f159b
+TorelliLattice 1ac61d6afd1c5d86b024b4a7558ea44235944ae354f5005c31c9e5d3fed35ec3
+TorelliPaths d351c7134563348b051281cdd8388bfaec6899ea857746b964162c85a20377b7
+TorelliOrbit 3988cdbf004a5149bf3656f1fa04ea0d87ba058f5921037b50a1a2a8f9c7f383
+TorelliLinear 84f096fd784a63ebb312542dae9b7fab40363c9b873d56726851301aa90e37aa
+TorelliAction 7dc5229fd19c406968fca99324271e7c358f1fe8d83431ea6583165ae72d9012
+TorelliFinite 774834ea2ec1c25ce195e19c90053bdeae6e1588ff6d82bc463f92c6f9f95e19
+TorelliRealize 006e6ba1ca2535121bc3db624174ac802b4257bd43eafe9ebe9501ea31eba363
+TorelliAudit 3160e51a9d38cf1cb086b5c38ea1a44d490c5a55c42c2104fdcea78a1a9573b9
+'Torelli.section_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.primitive_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.no_second_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.step_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.move_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.pow_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.fixed_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.from_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.projects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.zero_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.cancel_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.restricted_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.range_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.visible_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.fixes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.inj_sensed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.image_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.one_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.all_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.max_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.sees_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.sees_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.action_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.span_by_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.gap_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.silent_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.old_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.missing_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.full_detection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.stable_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.take_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.one_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.along_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.any_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.full_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.all_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.matrix_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.scalar_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.move_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.move_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.in_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.orbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.finite_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.correct_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.no_blind_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torelli.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 54 declarations
+Clean build PASS (local files)
+Inspector 8ed5bb5062c96454126a572e5d2fe72aa3093f565a67c81b15e7bb41e0191d1d
+Torelli.step_fixed -> Torelli.no_second_change
+Torelli.step_fixed -> Torelli.no_second_change -> Torelli.change
+Torelli.move_pow -> Torelli.step_fixed
+Torelli.move_pow -> Torelli.step_fixed -> Torelli.no_second_change -> Torelli.change -> Torelli.erase
+Torelli.pow_fixed -> Torelli.move_pow
+Torelli.from_label -> Torelli.fixed_value
+Torelli.from_label -> Torelli.fixed_value -> Torelli.pow_fixed
+Torelli.from_label -> Torelli.fixed_value -> Torelli.change
+Torelli.from_label -> Torelli.fixed_value -> Torelli.primitive_error
+Torelli.from_label -> Torelli.fixed_value -> Torelli.primitive_error -> Torelli.section_res
+Torelli.failure -> Torelli.move_pow
+Torelli.range_identity -> Torelli.restricted_move
+Torelli.range_identity -> Torelli.restricted_move -> Torelli.change
+Torelli.range_identity -> Torelli.zero_label
+Torelli.range_identity -> Torelli.cancel_abs
+Torelli.range_identity -> Torelli.cancel_abs -> Torelli.projects
+Torelli.visible_images -> Torelli.range_identity
+Torelli.image_size -> Torelli.inj_sensed
+Torelli.image_size -> Torelli.visible_images
+Torelli.one_witness -> Torelli.fixes_iff
+Torelli.max_iff -> Torelli.all_costs
+Torelli.max_iff -> Torelli.all_costs -> Torelli.image_size
+Torelli.max_iff -> Torelli.all_costs -> Torelli.image_size -> Torelli.visible_images -> Torelli.range_identity
+Torelli.sees_one -> Torelli.positions
+Torelli.sees_one -> Torelli.cancel_abs
+Torelli.sees_one -> Torelli.positions -> Torelli.records
+Torelli.silent_test -> Torelli.sees_none
+Torelli.silent_test -> Torelli.sees_none -> Torelli.fixes_iff
+Torelli.missing_direction -> Torelli.gap_test
+Torelli.missing_direction -> Torelli.gap_test -> Torelli.span_by_tests
+Torelli.missing_direction -> Torelli.gap_test -> Torelli.span_by_tests -> Torelli.separate
+Torelli.missing_direction -> Torelli.old_changes
+Torelli.missing_direction -> Torelli.old_changes -> Torelli.action_detects
+Torelli.missing_direction -> Torelli.silent_test
+Torelli.missing_direction -> Torelli.silent_test -> Torelli.sees_none
+Torelli.missing_direction -> Torelli.silent_test -> Torelli.sees_none -> Torelli.fixes_iff
+Torelli.full_detection -> Torelli.span_by_tests
+Torelli.full_detection -> Torelli.span_by_tests -> Torelli.separate
+Torelli.full_detection -> Torelli.full_detection._simp_1_1 -> Torelli.silent_test
+Torelli.scalar_loop -> Torelli.actual
+Torelli.scalar_loop -> Torelli.actual -> Torelli.clear
+Torelli.scalar_loop -> Torelli.actual -> Torelli.all_units
+Torelli.actual -> Torelli.matrix_sum
+Torelli.actual -> Torelli.stable_span
+Torelli.actual -> Torelli.take_difference
+Torelli.actual -> Torelli.all_units -> Torelli.any_output
+Torelli.actual -> Torelli.all_units -> Torelli.any_output -> Torelli.along_path
+Torelli.actual -> Torelli.all_units -> Torelli.any_output -> Torelli.along_path -> Torelli.one_link
+Torelli.actual -> Torelli.all_units -> Torelli.full_rows
+Torelli.actual -> Torelli.all_units -> Torelli.full_rows -> Torelli.separate
+Torelli.finite_motion -> Torelli.move_mul
+Torelli.no_blind_input -> Torelli.finite_motion
+Torelli.no_blind_input -> Torelli.orbit_zero
+Torelli.no_blind_input -> Torelli.correct_generator
+Torelli.build -> Torelli.no_blind_input
+Torelli.build -> Torelli.no_blind_input -> Torelli.orbit_zero
+Torelli.build -> Torelli.no_blind_input -> Torelli.finite_motion
+Torelli.build -> Torelli.no_blind_input -> Torelli.correct_generator
+Torelli.build -> Torelli.actual
+Torelli.build -> Torelli.actual -> Torelli.clear
+Torelli.build -> Torelli.actual -> Torelli.matrix_sum
+Torelli.build -> Torelli.actual -> Torelli.all_units
+Torelli.build -> Torelli.actual -> Torelli.all_units -> Torelli.full_rows
+Torelli.build -> Torelli.actual -> Torelli.all_units -> Torelli.any_output
+Torelli.build -> Torelli.actual -> Torelli.all_units -> Torelli.any_output -> Torelli.along_path
+Torelli.build -> Torelli.actual -> Torelli.all_units -> Torelli.any_output -> Torelli.along_path -> Torelli.one_link
+Torelli.build -> Torelli.actual -> Torelli.all_units -> Torelli.full_rows -> Torelli.separate
+Torelli.in_orbit -> Torelli.move_mul
+Proof term paths PASS: 68
+Local module replay PASS 15
+leanchecker --fresh TorelliAudit
+replaying TorelliAudit with --fresh
+Kernel replay PASS

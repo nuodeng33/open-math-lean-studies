@@ -1,0 +1,63 @@
+import ReturnPairing
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["RelativeDescent."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Differential.stepStep
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Differential.commute
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Differential.cycles
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Differential.boundaryStep
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Differential.boundaryEnd
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Layers.addRow
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Layers.construct
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Layers.terminal
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.PolarData.pairing
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.PolarData.firstStep
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.PolarData.initial
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.shift
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.GridAdjoint.sumShiftT
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.GridAdjoint.sumShiftC
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.GridAdjoint.summation
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.GridAdjoint.vanishes
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.GridAdjoint.exactZero
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.GridAdjoint.same
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.GridAdjoint.firstRow
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.GridAdjoint.firstColumn
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.GridAdjoint.transfer
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Cone.inverseRule
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Cone.zeroInv
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Cone.nextInv
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Cone.invT
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Cone.invF
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Cone.invRule
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Cone.factorialStep
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Cone.reduce
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Cone.recover
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Positive.integrate
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Positive.polar
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Positive.descent
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.boundary
+  proofChain env ``RelativeDescent.returnPairing ``RelativeDescent.Test.matched

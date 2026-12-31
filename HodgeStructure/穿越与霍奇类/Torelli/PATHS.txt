@@ -1,0 +1,97 @@
+import TorelliRealize
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Torelli."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Torelli.step_fixed ``Torelli.no_second_change
+  proofChain env ``Torelli.step_fixed ``Torelli.change
+  proofChain env ``Torelli.move_pow ``Torelli.step_fixed
+  proofChain env ``Torelli.move_pow ``Torelli.erase
+  proofChain env ``Torelli.pow_fixed ``Torelli.move_pow
+  proofChain env ``Torelli.from_label ``Torelli.fixed_value
+  proofChain env ``Torelli.from_label ``Torelli.pow_fixed
+  proofChain env ``Torelli.from_label ``Torelli.change
+  proofChain env ``Torelli.from_label ``Torelli.primitive_error
+  proofChain env ``Torelli.from_label ``Torelli.section_res
+  proofChain env ``Torelli.failure ``Torelli.move_pow
+  proofChain env ``Torelli.range_identity ``Torelli.restricted_move
+  proofChain env ``Torelli.range_identity ``Torelli.change
+  proofChain env ``Torelli.range_identity ``Torelli.zero_label
+  proofChain env ``Torelli.range_identity ``Torelli.cancel_abs
+  proofChain env ``Torelli.range_identity ``Torelli.projects
+  proofChain env ``Torelli.visible_images ``Torelli.range_identity
+  proofChain env ``Torelli.image_size ``Torelli.inj_sensed
+  proofChain env ``Torelli.image_size ``Torelli.visible_images
+  proofChain env ``Torelli.one_witness ``Torelli.fixes_iff
+  proofChain env ``Torelli.max_iff ``Torelli.all_costs
+  proofChain env ``Torelli.max_iff ``Torelli.image_size
+  proofChain env ``Torelli.max_iff ``Torelli.range_identity
+  proofChain env ``Torelli.sees_one ``Torelli.positions
+  proofChain env ``Torelli.sees_one ``Torelli.cancel_abs
+  proofChain env ``Torelli.sees_one ``Torelli.records
+  proofChain env ``Torelli.silent_test ``Torelli.sees_none
+  proofChain env ``Torelli.silent_test ``Torelli.fixes_iff
+  proofChain env ``Torelli.missing_direction ``Torelli.gap_test
+  proofChain env ``Torelli.missing_direction ``Torelli.span_by_tests
+  proofChain env ``Torelli.missing_direction ``Torelli.separate
+  proofChain env ``Torelli.missing_direction ``Torelli.old_changes
+  proofChain env ``Torelli.missing_direction ``Torelli.action_detects
+  proofChain env ``Torelli.missing_direction ``Torelli.silent_test
+  proofChain env ``Torelli.missing_direction ``Torelli.sees_none
+  proofChain env ``Torelli.missing_direction ``Torelli.fixes_iff
+  proofChain env ``Torelli.full_detection ``Torelli.span_by_tests
+  proofChain env ``Torelli.full_detection ``Torelli.separate
+  proofChain env ``Torelli.full_detection ``Torelli.silent_test
+  proofChain env ``Torelli.scalar_loop ``Torelli.actual
+  proofChain env ``Torelli.scalar_loop ``Torelli.clear
+  proofChain env ``Torelli.scalar_loop ``Torelli.all_units
+  proofChain env ``Torelli.actual ``Torelli.matrix_sum
+  proofChain env ``Torelli.actual ``Torelli.stable_span
+  proofChain env ``Torelli.actual ``Torelli.take_difference
+  proofChain env ``Torelli.actual ``Torelli.any_output
+  proofChain env ``Torelli.actual ``Torelli.along_path
+  proofChain env ``Torelli.actual ``Torelli.one_link
+  proofChain env ``Torelli.actual ``Torelli.full_rows
+  proofChain env ``Torelli.actual ``Torelli.separate
+  proofChain env ``Torelli.finite_motion ``Torelli.move_mul
+  proofChain env ``Torelli.no_blind_input ``Torelli.finite_motion
+  proofChain env ``Torelli.no_blind_input ``Torelli.orbit_zero
+  proofChain env ``Torelli.no_blind_input ``Torelli.correct_generator
+  proofChain env ``Torelli.build ``Torelli.no_blind_input
+  proofChain env ``Torelli.build ``Torelli.orbit_zero
+  proofChain env ``Torelli.build ``Torelli.finite_motion
+  proofChain env ``Torelli.build ``Torelli.correct_generator
+  proofChain env ``Torelli.build ``Torelli.actual
+  proofChain env ``Torelli.build ``Torelli.clear
+  proofChain env ``Torelli.build ``Torelli.matrix_sum
+  proofChain env ``Torelli.build ``Torelli.all_units
+  proofChain env ``Torelli.build ``Torelli.full_rows
+  proofChain env ``Torelli.build ``Torelli.any_output
+  proofChain env ``Torelli.build ``Torelli.along_path
+  proofChain env ``Torelli.build ``Torelli.one_link
+  proofChain env ``Torelli.build ``Torelli.separate
+  proofChain env ``Torelli.in_orbit ``Torelli.move_mul
