@@ -1,0 +1,56 @@
+import MassAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Mass"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``MassOrder.one ``MassWeight.period
+  proofChain env ``MassOrder.one ``MassWeight.signed
+  proofChain env ``MassOrder.one ``MassWeight.absHit
+  proofChain env ``MassOrder.one ``MassWeight.hitRelation
+  proofChain env ``MassOrder.one ``MassWalls.opposite
+  proofChain env ``MassOrder.one ``MassWalls.Fan.advance
+  proofChain env ``MassOrder.one ``MassWalls.Fan.anywhere
+  proofChain env ``MassOrder.one ``MassWalls.Fan.exclusive
+  proofChain env ``MassOrder.one ``MassWalls.Fan.complete
+  proofChain env ``MassOrder.one ``MassWalls.relation
+  proofChain env ``MassOrder.one ``MassOrder.killed
+  proofChain env ``MassOrder.one ``MassOrder.each
+  proofChain env ``MassWeight.lower ``MassWeight.period
+  proofChain env ``MassWeight.lower ``MassWeight.upper
+  proofChain env ``MassCells.necessary ``MassNorm.expansion
+  proofChain env ``MassCells.necessary ``MassNorm.divides
+  proofChain env ``MassCells.necessary ``MassNorm.factor
+  proofChain env ``MassCells.necessary ``MassBound.binomial
+  proofChain env ``MassCells.necessary ``MassBound.coefficient
+  proofChain env ``MassCells.necessary ``MassBound.truncated
+  proofChain env ``MassCells.necessary ``MassBound.relation
+  proofChain env ``MassCells.necessary ``MassBound.exactThreshold
+  proofChain env ``MassCells.necessary ``MassCells.linear
+  proofChain env ``MassCells.necessary ``MassCells.lifted
+  proofChain env ``MassNorm.fundamental ``MassNorm.expansion
+  proofChain env ``MassNorm.fundamental ``MassNorm.divides
+  proofChain env ``MassNorm.fundamental ``MassNorm.factor

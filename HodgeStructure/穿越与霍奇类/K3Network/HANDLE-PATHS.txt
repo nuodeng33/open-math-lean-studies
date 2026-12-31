@@ -1,0 +1,46 @@
+import HandleAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Handle."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Pair.inv
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Pair.two
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Pair.no_pos
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Pair.no_neg
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Entry.minus
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Entry.commutator
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Entry.doubled
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Entry.realized
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Entry.center_twice
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Entry.gen
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Entry.triple_eq
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Entry.project
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Entry.matching
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Entry.relation
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Entry.pairwise
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Entry.last
+  proofChain env ``Handle.Entry.thirty_six ``Handle.Entry.coboundary

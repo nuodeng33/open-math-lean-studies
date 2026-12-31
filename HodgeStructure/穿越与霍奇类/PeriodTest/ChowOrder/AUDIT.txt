@@ -1,0 +1,43 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FilterOrder ce6e61c872edf92896b5af7aa5cfb915cdaf7cb2b2e9dd99001b93ec5323ccbe
+FilterStatic 214051d377ee5d86f44afd6b944a684620268ac7f5dd579066b4d28408888ff6
+FilterAudit d3ffb31897c5dc63cd7d200ea5077fd1bc9e0391b4e3d65d416622c106f837bc
+'FilterOrder.Rank' does not depend on any axioms
+'FilterOrder.Load' does not depend on any axioms
+'FilterOrder.step' depends on axioms: [Quot.sound]
+'FilterOrder.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterOrder.promote_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterOrder.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterOrder.Fits' depends on axioms: [Quot.sound]
+'FilterOrder.renew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterOrder.Can' depends on axioms: [Quot.sound]
+'FilterOrder.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterOrder.repeat_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterOrder.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterOrder.Static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterOrder.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterOrder.static_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterOrder.strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 16 declarations
+Clean build PASS (local files)
+Inspector 142a14657370d3ad83d379315578835a0070a3ec8ef1fa5cc15f1db47c5d0232
+FilterOrder.strict_gap -> FilterOrder.optimal -> FilterOrder.step
+FilterOrder.strict_gap -> FilterOrder.optimal -> FilterOrder.bound -> FilterOrder.move -> FilterOrder.promote
+FilterOrder.strict_gap -> FilterOrder.optimal -> FilterOrder.bound -> FilterOrder.move -> FilterOrder.move._proof_1 -> FilterOrder.promote_inj
+FilterOrder.strict_gap -> FilterOrder.optimal -> FilterOrder.bound -> FilterOrder.move
+FilterOrder.strict_gap -> FilterOrder.optimal -> FilterOrder.bound -> FilterOrder.Fits
+FilterOrder.strict_gap -> FilterOrder.optimal -> FilterOrder.bound -> FilterOrder.renew
+FilterOrder.strict_gap -> FilterOrder.Can
+FilterOrder.strict_gap -> FilterOrder.optimal -> FilterOrder.bound
+FilterOrder.strict_gap -> FilterOrder.optimal -> FilterOrder.repeat_at
+FilterOrder.strict_gap -> FilterOrder.optimal
+FilterOrder.strict_gap -> FilterOrder.Static
+FilterOrder.strict_gap -> FilterOrder.static_lower -> FilterOrder.twice
+FilterOrder.strict_gap -> FilterOrder.static_lower
+Proof term paths PASS: 13
+Local module replay PASS 3
+leanchecker --fresh FilterAudit
+replaying FilterAudit with --fresh
+Kernel replay PASS

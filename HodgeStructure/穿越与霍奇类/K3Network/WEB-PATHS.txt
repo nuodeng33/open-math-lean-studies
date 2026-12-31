@@ -1,0 +1,51 @@
+import WebAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSWeb."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Pencil.factor
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Pencil.cross
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Pencil.vanishes
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Pencil.nonzero
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Pencil.support
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Pencil.contact
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Pencil.injective
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Pencil.line
+  proofChain env ``KSWeb.Data.frame ``KSWeb.det_scale
+  proofChain env ``KSWeb.at_pole ``KSWeb.det_swap
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Jet.Jinv
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Jet.Jform
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Jet.Jnz
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Jet.trace_shift
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Jet.choose
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Jet.steer
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Jet.root_nz
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Jet.scale_sign
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Jet.norm
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Jet.unitVec
+  proofChain env ``KSWeb.Data.frame ``KSWeb.Data.read
+  proofChain env ``KSWeb.at_pole ``KSWeb.det_scale

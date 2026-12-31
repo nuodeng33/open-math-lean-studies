@@ -1,0 +1,61 @@
+import PairAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Pair"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PairMirror.irreducible ``PairKernel.keeps
+  proofChain env ``PairMirror.irreducible ``PairKernel.diff
+  proofChain env ``PairMirror.irreducible ``PairKernel.stableMeet
+  proofChain env ``PairMirror.irreducible ``PairKernel.spread
+  proofChain env ``PairMirror.irreducible ``PairKernel.annihilates
+  proofChain env ``PairMirror.irreducible ``PairMirror.pairDiff
+  proofChain env ``PairMirror.irreducible ``PairMirror.meets
+  proofChain env ``PairMirror.irreducible ``PairMirror.mobile
+  proofChain env ``PairMirror.irreducible ``PairMirror.extract
+  proofChain env ``PairMirror.irreducible ``PairMirror.readAll
+  proofChain env ``PairMirror.irreducible ``PairMirror.recover
+  proofChain env ``PairMirror.irreducible ``PairMirror.residual
+  proofChain env ``PairMirror.irreducible ``PairMirror.total
+  proofChain env ``PairMirror.irreducible ``PairMirror.detect
+  proofChain env ``PairDepth.three ``PairKernel.keeps
+  proofChain env ``PairDepth.three ``PairKernel.diff
+  proofChain env ``PairDepth.three ``PairKernel.stableMeet
+  proofChain env ``PairDepth.three ``PairKernel.spread
+  proofChain env ``PairDepth.three ``PairKernel.annihilates
+  proofChain env ``PairDepth.three ``PairMirror.pairDiff
+  proofChain env ``PairDepth.three ``PairMirror.meets
+  proofChain env ``PairDepth.three ``PairMirror.mobile
+  proofChain env ``PairDepth.three ``PairMirror.recover
+  proofChain env ``PairDepth.three ``PairMirror.residual
+  proofChain env ``PairDepth.three ``PairMirror.detect
+  proofChain env ``PairDepth.three ``PairDepth.mem
+  proofChain env ``PairDepth.three ``PairDepth.below
+  proofChain env ``PairDepth.three ``PairDepth.stable
+  proofChain env ``PairDepth.three ``PairDepth.oldFixed
+  proofChain env ``PairDepth.three ``PairDepth.update
+  proofChain env ``PairDepth.three ``PairDepth.two
+  proofChain env ``PairDepth.three ``PairDepth.pull

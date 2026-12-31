@@ -1,0 +1,80 @@
+import PolarExtended
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Polar."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Polar.arithmetic ``Polar.sum_split
+  proofChain env ``Polar.arithmetic ``Polar.dot_sum
+  proofChain env ``Polar.arithmetic ``Polar.pick_single
+  proofChain env ``Polar.arithmetic ``Polar.independent
+  proofChain env ``Polar.arithmetic ``Polar.values
+  proofChain env ``Polar.arithmetic ``Polar.quartic
+  proofChain env ``Polar.arithmetic ``Polar.quartic_rank
+  proofChain env ``Polar.arithmetic ``Polar.at_infinity
+  proofChain env ``Polar.arithmetic ``Polar.incidence
+  proofChain env ``Polar.arithmetic ``Polar.bridge
+  proofChain env ``Polar.arithmetic ``Polar.contact_rank
+  proofChain env ``Polar.arithmetic ``Polar.Residue.linear_ok
+  proofChain env ``Polar.arithmetic ``Polar.Residue.relations
+  proofChain env ``Polar.arithmetic ``Polar.Residue.regular
+  proofChain env ``Polar.arithmetic ``Polar.Residue.fifth
+  proofChain env ``Polar.arithmetic ``Polar.Residue.distinct
+  proofChain env ``Polar.arithmetic ``Polar.Residue.combine_pack
+  proofChain env ``Polar.arithmetic ``Polar.Residue.scale_pack
+  proofChain env ``Polar.arithmetic ``Polar.Residue.conv_pack
+  proofChain env ``Polar.arithmetic ``Polar.Residue.cap_scale
+  proofChain env ``Polar.arithmetic ``Polar.Residue.cap_add
+  proofChain env ``Polar.arithmetic ``Polar.Residue.cap_conv
+  proofChain env ``Polar.arithmetic ``Polar.Residue.unpack
+  proofChain env ``Polar.arithmetic ``Polar.Residue.sum_coeff
+  proofChain env ``Polar.arithmetic ``Polar.Residue.map_coeff
+  proofChain env ``Polar.arithmetic ``Polar.Residue.unbound
+  proofChain env ``Polar.arithmetic ``Polar.Residue.decode
+  proofChain env ``Polar.arithmetic ``Polar.Residue.all_relations
+
+  proofChain env ``Polar.arithmetic ``Polar.certificate
+  proofChain env ``Polar.arithmetic ``Polar.row0
+  proofChain env ``Polar.arithmetic ``Polar.row1
+  proofChain env ``Polar.arithmetic ``Polar.row2
+  proofChain env ``Polar.arithmetic ``Polar.row3
+  proofChain env ``Polar.arithmetic ``Polar.row4
+  proofChain env ``Polar.arithmetic ``Polar.row5
+  proofChain env ``Polar.arithmetic ``Polar.row6
+  proofChain env ``Polar.arithmetic ``Polar.row7
+  proofChain env ``Polar.arithmetic ``Polar.row8
+  proofChain env ``Polar.arithmetic ``Polar.row9
+  proofChain env ``Polar.arithmetic ``Polar.row10
+  proofChain env ``Polar.arithmetic ``Polar.row11
+  proofChain env ``Polar.arithmetic ``Polar.row12
+  proofChain env ``Polar.arithmetic ``Polar.row13
+  proofChain env ``Polar.arithmetic ``Polar.row14
+  proofChain env ``Polar.arithmetic ``Polar.row15
+  proofChain env ``Polar.arithmetic ``Polar.row16
+  proofChain env ``Polar.arithmetic ``Polar.row17
+  proofChain env ``Polar.arithmetic ``Polar.row18
+  proofChain env ``Polar.arithmetic ``Polar.row19
+  proofChain env ``Polar.arithmetic ``Polar.simplex

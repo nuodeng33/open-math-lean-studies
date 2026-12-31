@@ -1,0 +1,73 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+MassWeight 9671550ccb3f2ae16231be6b5617989f96006c1cf38c98ab73fb659ef47ac944
+MassWalls aca06c59022af54b493311261b4d200e19eb8546cc6b6537c2bd61a2becca331
+MassOrder 70a1333b39604873b8083c8659e0e80332b37c4dbd56dc3c58f6c288f9a1bfe0
+MassNorm eb4a6c3672a75e337eb33c7f0d0893c9f50860055b02538edabee4bd5085540a
+MassBound 9473697d7248ac26192aee76b62c0592139b78c713d4ef506bd0bd7c14a9efda
+MassCells 05da6adeba2b10761053dd3558f98ab9c8ae46b2725a023cc4275cb427ef0b9c
+MassAudit 2894a61a3717394146c02f1f264ad3d3dd45eb59f3808c7aa19bc1d02d7e4a64
+'MassWeight.period' depends on axioms: [propext, Quot.sound]
+'MassWeight.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassWeight.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassWeight.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassWeight.absHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassWeight.hitRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassWalls.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassWalls.Fan.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassWalls.Fan.anywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassWalls.Fan.exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassWalls.Fan.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassWalls.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassOrder.killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassOrder.each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassOrder.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassNorm.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassNorm.divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassNorm.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassNorm.fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassBound.binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassBound.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassBound.truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassBound.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassBound.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassCells.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassCells.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassCells.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 27 declarations
+Clean build PASS (local files)
+Inspector 21997343065363528194939894820686ccde4848989306a74e20fdcefd6fd710
+MassOrder.one -> MassOrder.each -> MassWalls.relation -> MassWeight.absHit -> MassWeight.signed -> MassWeight.period
+MassOrder.one -> MassOrder.each -> MassWalls.relation -> MassWeight.absHit -> MassWeight.signed
+MassOrder.one -> MassOrder.each -> MassWalls.relation -> MassWeight.absHit
+MassOrder.one -> MassOrder.each -> MassWalls.relation -> MassWeight.hitRelation
+MassOrder.one -> MassOrder.each -> MassWalls.relation -> MassWalls.Fan.complete -> MassWalls.Fan.anywhere -> MassWalls.Fan.advance -> MassWalls.opposite
+MassOrder.one -> MassOrder.each -> MassWalls.relation -> MassWalls.Fan.complete -> MassWalls.Fan.anywhere -> MassWalls.Fan.advance
+MassOrder.one -> MassOrder.each -> MassWalls.relation -> MassWalls.Fan.complete -> MassWalls.Fan.anywhere
+MassOrder.one -> MassOrder.each -> MassWalls.relation -> MassWalls.Fan.complete -> MassWalls.Fan.exclusive
+MassOrder.one -> MassOrder.each -> MassWalls.relation -> MassWalls.Fan.complete
+MassOrder.one -> MassOrder.each -> MassWalls.relation
+MassOrder.one -> MassOrder.each -> MassOrder.killed
+MassOrder.one -> MassOrder.each
+MassWeight.lower -> MassWeight.period
+MassWeight.lower -> MassWeight.upper
+MassCells.necessary -> MassBound.exactThreshold -> MassBound.coefficient -> MassNorm.expansion
+MassCells.necessary -> MassBound.exactThreshold -> MassBound.truncated -> MassNorm.factor -> MassNorm.divides
+MassCells.necessary -> MassBound.exactThreshold -> MassBound.truncated -> MassNorm.factor
+MassCells.necessary -> MassBound.exactThreshold -> MassBound.binomial
+MassCells.necessary -> MassBound.exactThreshold -> MassBound.coefficient
+MassCells.necessary -> MassBound.exactThreshold -> MassBound.truncated
+MassCells.necessary -> MassBound.exactThreshold -> MassBound.relation
+MassCells.necessary -> MassBound.exactThreshold
+MassCells.necessary -> MassCells.lifted -> MassCells.linear
+MassCells.necessary -> MassCells.lifted
+MassNorm.fundamental -> MassNorm.factor -> MassNorm.expansion
+MassNorm.fundamental -> MassNorm.factor -> MassNorm.divides
+MassNorm.fundamental -> MassNorm.factor
+Proof term paths PASS: 27
+Local module replay PASS 7
+leanchecker --fresh MassAudit
+replaying MassAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3405

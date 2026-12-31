@@ -1,0 +1,75 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+MarkingForm c9ddd2e90cd7a87ea7a9902c9d8931c9e24e553c18f49c85196f11e39fd74300
+MarkingParity 021d74067660612f24d38e956a59e2cdb28f656c07ebe2f1e358d810f1eecfd2
+MarkingTravel 87590faede335c434f902d309bfd0a95e4b16272fb9b080c91f8409d16a9ddc1
+MarkingModel 8cd90133906b8e3137e48080f07dde243ceecc3440b33016d860689cc41ebd8a
+MarkingAudit f914d2dde985bb23ba854be44d7c1e2c770861284ac61efaa20c52056cfd3f65
+'K3Marking.Form.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.turn_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.turn_invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.turn_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.mem_swing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.swing_invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.singular_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.swing_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.singular_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.self_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.swing_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.ortho_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.cap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.cut_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.follow_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.toward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.one_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.Form.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.dim_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.base_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.marked_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3Marking.quartic_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 31 declarations
+Clean build PASS (local files)
+Inspector 1604f616894f060adf74cd5a8bc81f6042571c18bdf2ce78ec25cfaae4880fcb
+K3Marking.quartic_mark -> K3Marking.marked_dimension -> K3Marking.Form.criterion -> K3Marking.Form.witness -> K3Marking.Form.bits
+K3Marking.quartic_mark -> K3Marking.marked_dimension -> K3Marking.Form.criterion -> K3Marking.Form.turn_invol -> K3Marking.Form.twice
+K3Marking.quartic_mark -> K3Marking.marked_dimension -> K3Marking.Form.criterion -> K3Marking.Form.witness -> K3Marking.Form.refl
+K3Marking.quartic_mark -> K3Marking.marked_dimension -> K3Marking.Form.criterion -> K3Marking.Form.turn_apply
+K3Marking.quartic_mark -> K3Marking.marked_dimension -> K3Marking.Form.criterion -> K3Marking.Form.turn_invol
+K3Marking.quartic_mark -> K3Marking.Form.distance -> K3Marking.Form.exact_cost -> K3Marking.Form.swing_maximal -> K3Marking.Form.turn_preserves
+K3Marking.quartic_mark -> K3Marking.marked_dimension -> K3Marking.Form.criterion -> K3Marking.Form.mem_swing
+K3Marking.quartic_mark -> K3Marking.Form.distance -> K3Marking.Form.exact_cost -> K3Marking.Form.toward -> K3Marking.Form.swing_invol
+K3Marking.quartic_mark -> K3Marking.marked_dimension -> K3Marking.Form.criterion -> K3Marking.Form.witness -> K3Marking.Form.singular_bound -> K3Marking.Form.singular_le
+K3Marking.quartic_mark -> K3Marking.Form.distance -> K3Marking.Form.exact_cost -> K3Marking.Form.swing_maximal -> K3Marking.Form.swing_rank
+K3Marking.quartic_mark -> K3Marking.marked_dimension -> K3Marking.Form.criterion -> K3Marking.Form.witness -> K3Marking.Form.singular_bound
+K3Marking.quartic_mark -> K3Marking.marked_dimension -> K3Marking.Form.criterion -> K3Marking.Form.witness -> K3Marking.Form.self_orth
+K3Marking.quartic_mark -> K3Marking.Form.distance -> K3Marking.Form.exact_cost -> K3Marking.Form.swing_maximal
+K3Marking.quartic_mark -> K3Marking.Form.distance -> K3Marking.Form.one_cost -> K3Marking.Form.gap -> K3Marking.Form.ortho_meet
+K3Marking.quartic_mark -> K3Marking.marked_dimension -> K3Marking.Form.criterion -> K3Marking.Form.witness
+K3Marking.quartic_mark -> K3Marking.Form.distance -> K3Marking.Form.exact_cost -> K3Marking.Form.toward -> K3Marking.Form.cap_eq
+K3Marking.quartic_mark -> K3Marking.Form.distance -> K3Marking.Form.exact_cost -> K3Marking.Form.toward -> K3Marking.Form.cut_rank
+K3Marking.quartic_mark -> K3Marking.Form.distance -> K3Marking.Form.one_cost -> K3Marking.Form.gap
+K3Marking.quartic_mark -> K3Marking.Form.distance -> K3Marking.Form.parity
+K3Marking.quartic_mark -> K3Marking.marked_dimension -> K3Marking.Form.criterion
+K3Marking.quartic_mark -> K3Marking.Form.distance -> K3Marking.Form.exact_cost -> K3Marking.Form.follow_snoc
+K3Marking.quartic_mark -> K3Marking.Form.distance -> K3Marking.Form.exact_cost -> K3Marking.Form.toward
+K3Marking.quartic_mark -> K3Marking.Form.distance -> K3Marking.Form.one_cost
+K3Marking.quartic_mark -> K3Marking.Form.distance -> K3Marking.Form.exact_cost
+K3Marking.quartic_mark -> K3Marking.Form.distance
+K3Marking.quartic_mark -> K3Marking.dim_split
+K3Marking.quartic_mark -> K3Marking.marked_dimension -> K3Marking.base_model
+K3Marking.quartic_mark -> K3Marking.marked_dimension
+Proof term paths PASS: 28
+Local module replay PASS 5
+leanchecker --fresh MarkingAudit
+replaying MarkingAudit with --fresh
+Kernel replay PASS

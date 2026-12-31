@@ -1,0 +1,30 @@
+import PhaseWindow
+
+#print axioms PhaseAction.actC
+#print axioms PhaseAction.onTerm
+#print axioms PhaseAction.onCoeff
+#print axioms PhaseAction.one
+#print axioms PhaseAction.compose
+#print axioms PhaseAction.back
+#print axioms PhaseAction.inj
+#print axioms PhaseAction.nonzero
+#print axioms PhaseAction.same
+#print axioms PhaseClass.generated
+#print axioms PhaseClass.phase
+#print axioms PhaseClass.value
+#print axioms PhaseClass.nonvanish
+#print axioms PhaseClass.hit
+#print axioms PhaseClass.inside
+#print axioms PhaseClass.source
+#print axioms PhaseClass.noZero
+#print axioms PhaseClass.adjust
+#print axioms PhaseWindow.eigen
+#print axioms PhaseWindow.freqOf
+#print axioms PhaseWindow.support
+#print axioms PhaseWindow.someCoeff
+#print axioms PhaseWindow.hitCharacter
+#print axioms PhaseWindow.fromSupport
+#print axioms OrderWindow.shifted_injective
+#print axioms OrderWindow.visible
+#print axioms OrderWindow.recover
+#print axioms OrderWindow.backward

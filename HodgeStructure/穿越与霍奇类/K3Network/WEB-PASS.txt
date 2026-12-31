@@ -1,0 +1,60 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+WebPencil fc3199baff4a402af930f6d2a29adea49ce7d0822868dda379066c186660f10e
+WebResidue fc108036685a7297563a0ebcacf6c4381fc04a5553de817feb7af35901d129df
+WebFrame 562d57496a65ac1727dbf1ae17473efe3ed5a456cf8a74ac8bf57a8424901a12
+WebAudit fc033f5d0409f2ef3b94ce354d74aaf3334bef855f51903f562f004ebb092669
+'KSWeb.Pencil.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Pencil.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Pencil.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Pencil.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Pencil.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Pencil.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Pencil.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Pencil.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.det_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.det_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.at_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Jet.Jinv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Jet.Jform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Jet.Jnz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Jet.trace_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Jet.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Jet.steer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Jet.root_nz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Jet.scale_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Jet.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Jet.unitVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Data.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSWeb.Data.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 23 declarations
+Clean build PASS (local files)
+Inspector 069917362050ac7e84aab3380c137783ab99d92c9c6b3fb64a4e846e7f33d2de
+KSWeb.Data.frame -> KSWeb.Data.read -> KSWeb.Pencil.line -> KSWeb.Pencil.support -> KSWeb.Pencil.cross -> KSWeb.Pencil.factor
+KSWeb.Data.frame -> KSWeb.Data.read -> KSWeb.Pencil.line -> KSWeb.Pencil.support -> KSWeb.Pencil.cross
+KSWeb.Data.frame -> KSWeb.Data.read -> KSWeb.Pencil.line -> KSWeb.Pencil.vanishes
+KSWeb.Data.frame -> KSWeb.Pencil.injective -> KSWeb.Pencil.nonzero
+KSWeb.Data.frame -> KSWeb.Data.read -> KSWeb.Pencil.line -> KSWeb.Pencil.support
+KSWeb.Data.frame -> KSWeb.Pencil.contact
+KSWeb.Data.frame -> KSWeb.Pencil.injective
+KSWeb.Data.frame -> KSWeb.Data.read -> KSWeb.Pencil.line
+KSWeb.Data.frame -> KSWeb.Jet.Jnz -> KSWeb.Jet.Jform -> KSWeb.det_scale
+KSWeb.at_pole -> KSWeb.det_swap
+KSWeb.Data.frame -> KSWeb.Jet.steer -> KSWeb.Jet.Jinv
+KSWeb.Data.frame -> KSWeb.Jet.Jnz -> KSWeb.Jet.Jform
+KSWeb.Data.frame -> KSWeb.Jet.Jnz
+KSWeb.Data.frame -> KSWeb.Jet.steer -> KSWeb.Jet.choose -> KSWeb.Jet.trace_shift
+KSWeb.Data.frame -> KSWeb.Jet.steer -> KSWeb.Jet.choose
+KSWeb.Data.frame -> KSWeb.Jet.steer
+KSWeb.Data.frame -> KSWeb.Data.read -> KSWeb.Jet.unitVec -> KSWeb.Jet.norm -> KSWeb.Jet.root_nz
+KSWeb.Data.frame -> KSWeb.Data.read -> KSWeb.Jet.scale_sign
+KSWeb.Data.frame -> KSWeb.Data.read -> KSWeb.Jet.unitVec -> KSWeb.Jet.norm
+KSWeb.Data.frame -> KSWeb.Data.read -> KSWeb.Jet.unitVec
+KSWeb.Data.frame -> KSWeb.Data.read
+KSWeb.at_pole -> KSWeb.det_scale
+Proof term paths PASS: 22
+Local module replay PASS 4
+leanchecker --fresh WebAudit
+replaying WebAudit with --fresh
+Kernel replay PASS

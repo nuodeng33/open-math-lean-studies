@@ -1,0 +1,75 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+PolarRank ed6ff69d1cbd06bfca3666dc37fd3dcf30631edec2cbfcf36c7241b8a0594949
+PolarData cc4edab7dabd8810e412f6f42edb10920f8e8ebe505d1d2dc79a0a1c36371f93
+PolarContact 84271a5188d7370167914814f24ca371511745c2bbf135bd256a8c6f58bb1df8
+PolarResidue 42b8baf2fee532f70beb545a4934e4104e2e882cd4816ea556438b6a285e44aa
+PolarDecode 2a1ed05efb77c5009367709ee2ed4a8592876a29fd0f2b72fda1ee79303403e6
+PolarFinal 2664487d49fca2ccfa0fbb36a9408b098eab8c075419cf54ffacc954197e21f5
+PolarAudit 8a3606aea11dcb351fd3dd4a6c5b073c5b5dd11a65bb4b6b34e0dc880a875fbe
+'Polar.sum_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.dot_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.pick_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.values' depends on axioms: [propext, Classical.choice]
+'Polar.quartic' depends on axioms: [propext, Classical.choice]
+'Polar.quartic_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.at_infinity' does not depend on any axioms
+'Polar.incidence' depends on axioms: [propext, Classical.choice]
+'Polar.bridge' depends on axioms: [propext, Classical.choice]
+'Polar.contact_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.Residue.linear_ok' depends on axioms: [propext, Classical.choice]
+'Polar.Residue.relations' does not depend on any axioms
+'Polar.Residue.regular' does not depend on any axioms
+'Polar.Residue.fifth' depends on axioms: [propext, Classical.choice]
+'Polar.Residue.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.Residue.combine_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.Residue.scale_pack' depends on axioms: [propext, Classical.choice]
+'Polar.Residue.conv_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.Residue.cap_scale' depends on axioms: [propext, Quot.sound]
+'Polar.Residue.cap_add' depends on axioms: [propext]
+'Polar.Residue.cap_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.Residue.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.Residue.sum_coeff' depends on axioms: [propext, Classical.choice]
+'Polar.Residue.map_coeff' depends on axioms: [propext, Classical.choice]
+'Polar.Residue.unbound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.Residue.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.Residue.all_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 29 declarations
+Clean build PASS (local files)
+Inspector 7ef51f0ded34800255dc746532b28add02d6c2361f94a67141462660c73fc8e0
+Polar.certificate -> Polar.quartic_rank -> Polar.independent -> Polar.dot_sum -> Polar.sum_split
+Polar.certificate -> Polar.quartic_rank -> Polar.independent -> Polar.dot_sum
+Polar.certificate -> Polar.quartic_rank -> Polar.independent -> Polar.pick_single
+Polar.certificate -> Polar.quartic_rank -> Polar.independent
+Polar.certificate -> Polar.values
+Polar.certificate -> Polar.quartic_rank -> Polar.quartic
+Polar.certificate -> Polar.quartic_rank
+Polar.certificate -> Polar.at_infinity
+Polar.certificate -> Polar.incidence
+Polar.certificate -> Polar.contact_rank -> Polar.bridge
+Polar.certificate -> Polar.contact_rank
+Polar.certificate -> Polar.Residue.linear_ok
+Polar.certificate -> Polar.Residue.all_relations -> Polar.Residue.relations
+Polar.certificate -> Polar.Residue.regular
+Polar.certificate -> Polar.Residue.distinct -> Polar.Residue.fifth
+Polar.certificate -> Polar.Residue.distinct
+Polar.certificate -> Polar.Residue.all_relations -> Polar.Residue.decode -> Polar.Residue.combine_pack
+Polar.certificate -> Polar.Residue.all_relations -> Polar.Residue.decode -> Polar.Residue.scale_pack
+Polar.certificate -> Polar.Residue.all_relations -> Polar.Residue.decode -> Polar.Residue.conv_pack
+Polar.certificate -> Polar.Residue.all_relations -> Polar.Residue.decode -> Polar.Residue.cap_scale
+Polar.certificate -> Polar.Residue.all_relations -> Polar.Residue.decode -> Polar.Residue.cap_add
+Polar.certificate -> Polar.Residue.all_relations -> Polar.Residue.decode -> Polar.Residue.cap_conv
+Polar.certificate -> Polar.Residue.all_relations -> Polar.Residue.decode -> Polar.Residue.unpack
+Polar.certificate -> Polar.Residue.all_relations -> Polar.Residue.decode -> Polar.Residue.sum_coeff
+Polar.certificate -> Polar.Residue.all_relations -> Polar.Residue.decode -> Polar.Residue.map_coeff
+Polar.certificate -> Polar.Residue.all_relations -> Polar.Residue.decode -> Polar.Residue.unbound
+Polar.certificate -> Polar.Residue.all_relations -> Polar.Residue.decode
+Polar.certificate -> Polar.Residue.all_relations
+Proof term paths PASS: 28
+Local module replay PASS 7
+leanchecker --fresh PolarAudit
+replaying PolarAudit with --fresh
+Kernel replay PASS

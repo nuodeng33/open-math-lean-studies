@@ -1,0 +1,90 @@
+import DiAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Di"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``DiOdd.fromCharge ``DiFlow.coordinate
+  proofChain env ``DiOdd.fromCharge ``DiFlow.eqCoord
+  proofChain env ``DiOdd.fromCharge ``DiFlow.orbit
+  proofChain env ``DiOdd.fromCharge ``DiFlow.exit
+  proofChain env ``DiOdd.fromCharge ``DiFlow.oneStep
+  proofChain env ``DiOdd.fromCharge ``DiFlow.twoStep
+  proofChain env ``DiOdd.fromCharge ``DiFlow.memSums
+  proofChain env ``DiOdd.fromCharge ``DiFlow.memLim
+  proofChain env ``DiOdd.fromCharge ``DiFlow.seed
+  proofChain env ``DiOdd.fromCharge ``DiFlow.seedL
+  proofChain env ``DiOdd.fromCharge ``DiFlow.mono
+  proofChain env ``DiOdd.fromCharge ``DiFlow.monoL
+  proofChain env ``DiOdd.fromCharge ``DiFlow.shift
+  proofChain env ``DiOdd.fromCharge ``DiFlow.shiftL
+  proofChain env ``DiOdd.fromCharge ``DiHalf.halfPos
+  proofChain env ``DiOdd.fromCharge ``DiHalf.halfNe
+  proofChain env ``DiOdd.fromCharge ``DiHalf.halfTwice
+  proofChain env ``DiOdd.fromCharge ``DiHalf.dichotomy
+  proofChain env ``DiOdd.fromCharge ``DiHalf.halfMul
+  proofChain env ``DiOdd.fromCharge ``DiHalf.predecessor
+  proofChain env ``DiOdd.fromCharge ``DiHalf.down
+  proofChain env ``DiOdd.fromCharge ``DiHalf.low
+  proofChain env ``DiOdd.fromCharge ``DiHalf.stepMem
+  proofChain env ``DiOdd.fromCharge ``DiHalf.uniqueStep
+  proofChain env ``DiOdd.fromCharge ``DiBound.part
+  proofChain env ``DiOdd.fromCharge ``DiBound.takePair
+  proofChain env ``DiOdd.fromCharge ``DiBound.paired
+  proofChain env ``DiOdd.fromCharge ``DiBound.manyCopies
+  proofChain env ``DiOdd.fromCharge ``DiBound.large
+  proofChain env ``DiOdd.fromCharge ``DiBound.short
+  proofChain env ``DiOdd.fromCharge ``DiMinimal.miss
+  proofChain env ``DiOdd.fromCharge ``DiMinimal.small
+  proofChain env ``DiOdd.fromCharge ``DiMinimal.start
+  proofChain env ``DiOdd.fromCharge ``DiMinimal.many
+  proofChain env ``DiOdd.fromCharge ``DiSplit.sumParity
+  proofChain env ``DiOdd.fromCharge ``DiSplit.zeroEven
+  proofChain env ``DiOdd.fromCharge ``DiSplit.halfOdd
+  proofChain env ``DiOdd.fromCharge ``DiSplit.meet
+  proofChain env ``DiOdd.fromCharge ``DiSplit.firstHalf
+  proofChain env ``DiOdd.fromCharge ``DiSplit.separate
+  proofChain env ``DiOdd.fromCharge ``DiQuot.vanish
+  proofChain env ``DiOdd.fromCharge ``DiQuot.sumFree
+  proofChain env ``DiOdd.fromCharge ``DiQuot.bound
+  proofChain env ``DiOdd.fromCharge ``DiPath.flipUnit
+  proofChain env ``DiOdd.fromCharge ``DiPath.restore
+  proofChain env ``DiOdd.fromCharge ``DiPath.splitSum
+  proofChain env ``DiOdd.fromCharge ``DiPath.join
+  proofChain env ``DiOdd.fromCharge ``DiPath.splitPath
+  proofChain env ``DiOdd.fromCharge ``DiPath.primitive
+  proofChain env ``DiOdd.fromCharge ``DiPath.reach
+  proofChain env ``DiOdd.fromCharge ``DiFiber.flipTotal
+  proofChain env ``DiOdd.fromCharge ``DiFiber.preserves
+  proofChain env ``DiOdd.fromCharge ``DiFiber.stable
+  proofChain env ``DiOdd.fromCharge ``DiFiber.locality
+  proofChain env ``DiOdd.fromCharge ``DiFiber.signs
+  proofChain env ``DiOdd.fromCharge ``DiFiber.fiber
+  proofChain env ``DiOdd.fromCharge ``DiFiber.charge
+  proofChain env ``DiOdd.fromCharge ``DiOdd.liftUnit
+  proofChain env ``DiOdd.fromCharge ``DiOdd.downLift
+  proofChain env ``DiOdd.fromCharge ``DiOdd.project
+  proofChain env ``DiOdd.fromCharge ``DiOdd.projectPath

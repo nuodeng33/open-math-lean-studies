@@ -1,0 +1,52 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+HandleEntry d1fcc8ca84a7f9f6178fcd86a8f677de22ec1d1b374936c7c4d72234ddc3be97
+HandleTriple d3bc8e5b044eccd7c51e1247378a4177cbdd74d8cf517d5b78fd1d0b90226861
+HandleTotal f5dc386f812c8f5224690dc91c50f27ef25f2f0d1636b7d38e47a1033adce8e0
+HandleAudit 630c39319d255b18d8e37995ea230c34136c8daa9a9591e38b06f1b66d52dfdf
+'Handle.Pair.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Pair.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Pair.no_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Pair.no_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Entry.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Entry.commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Entry.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Entry.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Entry.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Entry.center_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Entry.gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Entry.triple_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Entry.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Entry.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Entry.relation' depends on axioms: [propext]
+'Handle.Entry.pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Entry.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Entry.coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Entry.thirty_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handle.Entry.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 20 declarations
+Clean build PASS (local files)
+Inspector 675ad91637a6c55e608e04962fb64568fca377b7283af98303a15cb9a9ecef3b
+Handle.Entry.thirty_six -> Handle.Entry.last -> Handle.Entry.pairwise -> Handle.Entry.matching -> Handle.Pair.inv
+Handle.Entry.thirty_six -> Handle.Entry.last -> Handle.Entry.pairwise -> Handle.Entry.matching -> Handle.Entry.project -> Handle.Pair.two
+Handle.Entry.thirty_six -> Handle.Entry.last -> Handle.Entry.pairwise -> Handle.Entry.matching -> Handle.Pair.no_pos
+Handle.Entry.thirty_six -> Handle.Entry.last -> Handle.Entry.pairwise -> Handle.Entry.matching -> Handle.Pair.no_neg
+Handle.Entry.thirty_six -> Handle.Entry.last -> Handle.Entry.commutator -> Handle.Entry.minus
+Handle.Entry.thirty_six -> Handle.Entry.last -> Handle.Entry.commutator
+Handle.Entry.thirty_six -> Handle.Entry.coboundary -> Handle.Entry.gen -> Handle.Entry.realized -> Handle.Entry.doubled
+Handle.Entry.thirty_six -> Handle.Entry.coboundary -> Handle.Entry.gen -> Handle.Entry.realized
+Handle.Entry.thirty_six -> Handle.Entry.last -> Handle.Entry.pairwise -> Handle.Entry.center_twice
+Handle.Entry.thirty_six -> Handle.Entry.coboundary -> Handle.Entry.gen
+Handle.Entry.thirty_six -> Handle.Entry.last -> Handle.Entry.pairwise -> Handle.Entry.matching -> Handle.Entry.triple_eq
+Handle.Entry.thirty_six -> Handle.Entry.last -> Handle.Entry.pairwise -> Handle.Entry.matching -> Handle.Entry.project
+Handle.Entry.thirty_six -> Handle.Entry.last -> Handle.Entry.pairwise -> Handle.Entry.matching
+Handle.Entry.thirty_six -> Handle.Entry.last -> Handle.Entry.relation
+Handle.Entry.thirty_six -> Handle.Entry.last -> Handle.Entry.pairwise
+Handle.Entry.thirty_six -> Handle.Entry.last
+Handle.Entry.thirty_six -> Handle.Entry.coboundary
+Proof term paths PASS: 17
+Local module replay PASS 4
+leanchecker --fresh HandleAudit
+replaying HandleAudit with --fresh
+Kernel replay PASS

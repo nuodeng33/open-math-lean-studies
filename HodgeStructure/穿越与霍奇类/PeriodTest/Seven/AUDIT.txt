@@ -1,0 +1,48 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SeventhTable 78f61d6a2fdd59e188d81fac608e9ecde55b6ef04b9055ff17cc8ed94cd681f2
+SeventhCover a201e3bb5da3efda3dd4a9e02fc951ba6beab70b21c8005198e44697b676747f
+SeventhJoint efd6edf62e807fdcde88ee0d20edf447f9c16ac461aee80543d1b0264f52bf4b
+SeventhRows 40f68550d04f8a2fcc340838d5e349c55032336560bee026b06e9e467904e491
+SeventhExact 9be9802239c500440f0b4a1af50e04512487b482b4512fc583f665af6252d69b
+SeventhAudit 30dc264ba2bc18b62c30a37367087f581dc6762bb440ee2913ce4dc54326647d
+'Seventh.packetWt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seventh.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seventh.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seventh.pure' depends on axioms: [propext]
+'Seventh.pair' depends on axioms: [propext]
+'Seventh.manyThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seventh.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seventh.wtAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seventh.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seventh.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seventh.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seventh.allEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seventh.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seventh.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seventh.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seventh.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 16 declarations
+Clean build PASS (local files)
+Inspector 1ca4802c5b39d750626318a5fd9f4da220e7532c427c039fc96c14b44f2e07c3
+Seventh.descent -> Seventh.lift -> Seventh.packetWt
+Seventh.descent -> Seventh.lift -> Seventh.cover -> Seventh.grouped -> Seventh.triple
+Seventh.descent -> Seventh.lift -> Seventh.cover -> Seventh.grouped
+Seventh.descent -> Seventh.lift -> Seventh.cover -> Seventh.pure
+Seventh.descent -> Seventh.lift -> Seventh.cover -> Seventh.pair
+Seventh.descent -> Seventh.lift -> Seventh.cover -> Seventh.manyThree
+Seventh.descent -> Seventh.lift -> Seventh.cover
+Seventh.descent -> Seventh.lift -> Seventh.wtAdd
+Seventh.descent -> Seventh.transfer -> Seventh.residual
+Seventh.descent -> Seventh.lift -> Seventh.allEqual -> Seventh.common
+Seventh.descent -> Seventh.lift -> Seventh.allEqual -> Seventh.edge
+Seventh.descent -> Seventh.lift -> Seventh.allEqual
+Seventh.descent -> Seventh.transfer
+Seventh.descent -> Seventh.unique
+Seventh.descent -> Seventh.lift
+Proof term paths PASS: 15
+Local module replay PASS 6
+leanchecker --fresh SeventhAudit
+replaying SeventhAudit with --fresh
+Kernel replay PASS

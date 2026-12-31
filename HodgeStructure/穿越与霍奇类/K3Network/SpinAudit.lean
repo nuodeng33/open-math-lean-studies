@@ -1,0 +1,34 @@
+import SpinCRT
+
+#print axioms KSSpin.Frame.prod
+#print axioms KSSpin.Frame.pp
+#print axioms KSSpin.Frame.dd
+#print axioms KSSpin.Frame.flip
+#print axioms KSSpin.Frame.sandwich
+#print axioms KSSpin.Frame.negate
+#print axioms KSSpin.Source.negword
+#print axioms KSSpin.Source.positive
+#print axioms KSSpin.Source.rmul
+#print axioms KSSpin.Source.rone
+#print axioms KSSpin.Source.rsign
+#print axioms KSSpin.Source.recover
+#print axioms KSSpin.Source.undo
+#print axioms KSSpin.Source.rletter
+#print axioms KSSpin.product
+#print axioms KSSpin.near_mul
+#print axioms KSSpin.commutator
+#print axioms KSSpin.Source.rminus
+#print axioms KSSpin.Source.scalar_comm
+#print axioms KSSpin.Source.rtwo
+#print axioms KSSpin.Source.scalar_word
+#print axioms KSSpin.Source.scalar
+#print axioms KSSpin.Source.add_words
+#print axioms KSSpin.Source.symbol_word
+#print axioms KSSpin.Source.raise_level
+#print axioms KSSpin.Source.clear_pow
+#print axioms KSSpin.choose
+#print axioms KSSpin.merge
+#print axioms KSSpin.cancel_pair
+#print axioms KSSpin.Source.one_cancel
+#print axioms KSSpin.Source.cancel_word
+#print axioms KSSpin.Source.level_two

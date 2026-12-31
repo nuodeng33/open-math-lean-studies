@@ -1,0 +1,78 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SpinAlgebra ab90d1bf78ebaafd1b4184ff775861958b07560219fe85acb64c6d42e99b98f9
+SpinLift 097d3f7aa2265e945d0c1eb4c001832fa8c878c817c96d4186d94b80947fb37d
+SpinCRT 3c1c482a114e85490eca3cae8be602d4113392371308ef9d896f285ffe178d09
+SpinAudit 90f0fd14518284ac183e5a05a20615dfd7b5b6663935d57359959eff7f7ab2ac
+'KSSpin.Frame.prod' depends on axioms: [propext]
+'KSSpin.Frame.pp' depends on axioms: [propext]
+'KSSpin.Frame.dd' depends on axioms: [propext]
+'KSSpin.Frame.flip' depends on axioms: [propext]
+'KSSpin.Frame.sandwich' depends on axioms: [propext]
+'KSSpin.Frame.negate' depends on axioms: [propext]
+'KSSpin.Source.negword' depends on axioms: [propext]
+'KSSpin.Source.positive' depends on axioms: [propext]
+'KSSpin.Source.rmul' depends on axioms: [propext]
+'KSSpin.Source.rone' depends on axioms: [propext]
+'KSSpin.Source.rsign' depends on axioms: [propext]
+'KSSpin.Source.recover' depends on axioms: [propext]
+'KSSpin.Source.undo' depends on axioms: [propext]
+'KSSpin.Source.rletter' depends on axioms: [propext]
+'KSSpin.product' depends on axioms: [propext]
+'KSSpin.near_mul' depends on axioms: [propext]
+'KSSpin.commutator' depends on axioms: [propext]
+'KSSpin.Source.rminus' depends on axioms: [propext]
+'KSSpin.Source.scalar_comm' depends on axioms: [propext, Quot.sound]
+'KSSpin.Source.rtwo' depends on axioms: [propext]
+'KSSpin.Source.scalar_word' depends on axioms: [propext, Quot.sound]
+'KSSpin.Source.scalar' depends on axioms: [propext, Quot.sound]
+'KSSpin.Source.add_words' depends on axioms: [propext]
+'KSSpin.Source.symbol_word' depends on axioms: [propext, Quot.sound]
+'KSSpin.Source.raise_level' depends on axioms: [propext, Quot.sound]
+'KSSpin.Source.clear_pow' depends on axioms: [propext, Quot.sound]
+'KSSpin.choose' depends on axioms: [propext]
+'KSSpin.merge' depends on axioms: [propext]
+'KSSpin.cancel_pair' depends on axioms: [propext]
+'KSSpin.Source.one_cancel' depends on axioms: [propext]
+'KSSpin.Source.cancel_word' depends on axioms: [propext]
+'KSSpin.Source.level_two' depends on axioms: [propext, Quot.sound]
+Axiom audit PASS: 32 declarations
+Clean build PASS (local files)
+Inspector 8108aee94d8b6c220b9f93a704864476acf98889f69f1393d13a177cb56d4841
+KSSpin.Source.level_two -> KSSpin.Source.positive -> KSSpin.Source.negword -> KSSpin.Frame.negate -> KSSpin.Frame.pp -> KSSpin.Frame.prod
+KSSpin.Source.level_two -> KSSpin.Source.positive -> KSSpin.Source.negword -> KSSpin.Frame.negate -> KSSpin.Frame.pp
+KSSpin.Source.level_two -> KSSpin.Source.positive -> KSSpin.Source.negword -> KSSpin.Frame.negate -> KSSpin.Frame.dd
+KSSpin.Source.level_two -> KSSpin.Source.positive -> KSSpin.Source.negword -> KSSpin.Frame.negate -> KSSpin.Frame.flip
+KSSpin.Source.level_two -> KSSpin.Source.positive -> KSSpin.Source.negword -> KSSpin.Frame.negate -> KSSpin.Frame.sandwich
+KSSpin.Source.level_two -> KSSpin.Source.positive -> KSSpin.Source.negword -> KSSpin.Frame.negate
+KSSpin.Source.level_two -> KSSpin.Source.positive -> KSSpin.Source.negword
+KSSpin.Source.level_two -> KSSpin.Source.positive
+KSSpin.Source.level_two -> KSSpin.Source.clear_pow -> KSSpin.Source.rmul
+KSSpin.Source.level_two -> KSSpin.Source.clear_pow -> KSSpin.Source.rone
+KSSpin.Source.level_two -> KSSpin.Source.clear_pow -> KSSpin.Source.raise_level -> KSSpin.Source.symbol_word -> KSSpin.Source.scalar -> KSSpin.Source.rsign
+KSSpin.Source.level_two -> KSSpin.Source.recover
+KSSpin.Source.level_two -> KSSpin.Source.cancel_word -> KSSpin.Source.rletter -> KSSpin.Source.undo
+KSSpin.Source.level_two -> KSSpin.Source.cancel_word -> KSSpin.Source.rletter
+KSSpin.Source.level_two -> KSSpin.near_mul -> KSSpin.product
+KSSpin.Source.level_two -> KSSpin.near_mul
+KSSpin.Source.level_two -> KSSpin.Source.clear_pow -> KSSpin.Source.raise_level -> KSSpin.Source.symbol_word -> KSSpin.Source.scalar -> KSSpin.Source.scalar_word -> KSSpin.commutator
+KSSpin.Source.level_two -> KSSpin.Source.clear_pow -> KSSpin.Source.raise_level -> KSSpin.Source.symbol_word -> KSSpin.Source.scalar -> KSSpin.Source.scalar_word -> KSSpin.Source.rminus
+KSSpin.Source.level_two -> KSSpin.Source.clear_pow -> KSSpin.Source.raise_level -> KSSpin.Source.symbol_word -> KSSpin.Source.scalar -> KSSpin.Source.scalar_word -> KSSpin.Source.scalar_comm
+KSSpin.Source.level_two -> KSSpin.Source.clear_pow -> KSSpin.Source.raise_level -> KSSpin.Source.symbol_word -> KSSpin.Source.scalar -> KSSpin.Source.scalar_word -> KSSpin.Source.rtwo
+KSSpin.Source.level_two -> KSSpin.Source.clear_pow -> KSSpin.Source.raise_level -> KSSpin.Source.symbol_word -> KSSpin.Source.scalar -> KSSpin.Source.scalar_word
+KSSpin.Source.level_two -> KSSpin.Source.clear_pow -> KSSpin.Source.raise_level -> KSSpin.Source.symbol_word -> KSSpin.Source.scalar
+KSSpin.Source.level_two -> KSSpin.Source.clear_pow -> KSSpin.Source.raise_level -> KSSpin.Source.symbol_word -> KSSpin.Source.add_words
+KSSpin.Source.level_two -> KSSpin.Source.clear_pow -> KSSpin.Source.raise_level -> KSSpin.Source.symbol_word
+KSSpin.Source.level_two -> KSSpin.Source.clear_pow -> KSSpin.Source.raise_level
+KSSpin.Source.level_two -> KSSpin.Source.clear_pow
+KSSpin.Source.level_two -> KSSpin.choose
+KSSpin.Source.level_two -> KSSpin.merge
+KSSpin.Source.level_two -> KSSpin.Source.cancel_word -> KSSpin.cancel_pair
+KSSpin.Source.level_two -> KSSpin.Source.cancel_word -> KSSpin.Source.one_cancel
+KSSpin.Source.level_two -> KSSpin.Source.cancel_word
+Proof term paths PASS: 31
+Local module replay PASS 4
+leanchecker --fresh SpinAudit
+replaying SpinAudit with --fresh
+Kernel replay PASS

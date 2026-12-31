@@ -1,0 +1,33 @@
+import MarkingModel
+
+#print axioms K3Marking.Form.bits
+#print axioms K3Marking.Form.twice
+#print axioms K3Marking.Form.refl
+#print axioms K3Marking.Form.turn_apply
+#print axioms K3Marking.Form.turn_invol
+#print axioms K3Marking.Form.turn_preserves
+#print axioms K3Marking.Form.mem_swing
+#print axioms K3Marking.Form.swing_invol
+#print axioms K3Marking.Form.singular_le
+#print axioms K3Marking.Form.swing_rank
+#print axioms K3Marking.Form.singular_bound
+#print axioms K3Marking.Form.self_orth
+#print axioms K3Marking.Form.swing_maximal
+#print axioms K3Marking.Form.ortho_meet
+#print axioms K3Marking.Form.witness
+#print axioms K3Marking.Form.cap_eq
+#print axioms K3Marking.Form.cut_rank
+#print axioms K3Marking.Form.gap
+#print axioms K3Marking.Form.parity
+#print axioms K3Marking.Form.criterion
+#print axioms K3Marking.Form.twenty
+#print axioms K3Marking.Form.follow_snoc
+#print axioms K3Marking.Form.toward
+#print axioms K3Marking.Form.one_cost
+#print axioms K3Marking.Form.exact_cost
+#print axioms K3Marking.Form.distance
+#print axioms K3Marking.separates
+#print axioms K3Marking.dim_split
+#print axioms K3Marking.base_model
+#print axioms K3Marking.marked_dimension
+#print axioms K3Marking.quartic_mark

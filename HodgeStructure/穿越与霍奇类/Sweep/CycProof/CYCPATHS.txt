@@ -1,0 +1,94 @@
+import CycAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Cyc"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycGauge.shift
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycGauge.zeroMass
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycGauge.ranged
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycGauge.recovers
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycGauge.primitive
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycGauge.massSub
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycGauge.massConst
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycGauge.diffSub
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycGauge.constant
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycGauge.kernel
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycLevels.base
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycLevels.move
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycLevels.liftMass
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycLevels.codeDiff
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycLevels.codeSub
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycLevels.test
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycLevels.every
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycTable.trace
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycTable.comm
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycTable.one
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycTable.right
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycTable.left
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycTable.massConv
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycTable.both
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycTable.raiseRight
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycTable.allLevels
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycPair.Surface.orbit
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycPair.Surface.forced
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycQuot.codeAdd
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycQuot.onto
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycDual.Pairing.exactNorm
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycDual.simpleUpper
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycDual.simpleLower
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycDual.sumUpper
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycDual.Data.transfer
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycGrid.onto
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycGrid.Board.allZero
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycGrid.Board.allAtOnce
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycGrid.Board.actualKer
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycTorsion.Tower.kernel
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycTorsion.Tower.killed
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycTorsion.Tower.fromMultiple
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycTorsion.Tower.whole
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycTorsion.Tower.result
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycEnd.Bundle.descent
+  proofChain env ``CycEnd.Bundle.Source.complete ``CycEnd.Bundle.Source.desc
+  proofChain env ``CycLevels.cancel ``CycGauge.injective
+  proofChain env ``CycLevels.cancel ``CycLevels.inside
+  proofChain env ``CycPair.Surface.classify ``CycLevels.fibers
+  proofChain env ``CycPair.Surface.classify ``CycPair.Surface.orbit
+  proofChain env ``CycPair.Surface.classify ``CycPair.Surface.forced
+  proofChain env ``CycPair.Surface.classify ``CycPair.Surface.liftDiff
+  proofChain env ``CycPair.Surface.classify ``CycPair.Surface.all
+  proofChain env ``CycPair.Surface.full ``CycGauge.stepUp
+  proofChain env ``CycPair.Surface.full ``CycLevels.every
+  proofChain env ``CycPair.Surface.full ``CycLevels.raise
+  proofChain env ``CycPair.Surface.full ``CycPair.Surface.all
+  proofChain env ``CycPair.Surface.full ``CycPair.Surface.killed
+  proofChain env ``CycDual.Data.three ``CycQuot.kernel
+  proofChain env ``CycDual.Data.three ``CycQuot.identified
+  proofChain env ``CycDual.Data.three ``CycDual.Pairing.exactNorm
+  proofChain env ``CycDual.Data.three ``CycDual.Data.transfer
+  proofChain env ``CycGrid.Board.exactSize ``CycGrid.onto
+  proofChain env ``CycGrid.Board.exactSize ``CycGrid.Board.allZero
+  proofChain env ``CycGrid.Board.exactSize ``CycGrid.Board.allAtOnce
+  proofChain env ``CycGrid.Board.exactSize ``CycGrid.Board.actualKer

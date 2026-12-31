@@ -1,0 +1,66 @@
+import ChowRecover
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ChowRows."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ChowRows.recover ``ChowRows.L
+  proofChain env ``ChowRows.recover ``ChowRows.T
+  proofChain env ``ChowRows.recover ``ChowRows.C
+  proofChain env ``ChowRows.recover ``ChowRows.U
+  proofChain env ``ChowRows.recover ``ChowRows.S
+  proofChain env ``ChowRows.recover ``ChowRows.dL
+  proofChain env ``ChowRows.recover ``ChowRows.dT
+  proofChain env ``ChowRows.recover ``ChowRows.eT
+  proofChain env ``ChowRows.recover ``ChowRows.dU
+  proofChain env ``ChowRows.recover ``ChowRows.eU
+  proofChain env ``ChowRows.recover ``ChowRows.dS
+  proofChain env ``ChowRows.recover ``ChowRows.dC
+  proofChain env ``ChowRows.recover ``ChowRows.deL
+  proofChain env ``ChowRows.recover ``ChowRows.deC
+  proofChain env ``ChowRows.recover ``ChowRows.R
+  proofChain env ``ChowRows.recover ``ChowRows.B
+  proofChain env ``ChowRows.recover ``ChowRows.nextR
+  proofChain env ``ChowRows.recover ``ChowRows.dR
+  proofChain env ``ChowRows.recover ``ChowRows.dB
+  proofChain env ``ChowRows.recover ``ChowRows.eR
+  proofChain env ``ChowRows.recover ``ChowRows.loss
+  proofChain env ``ChowRows.recover ``ChowRows.deR
+  proofChain env ``ChowRows.recover ``ChowRows.dLoss
+  proofChain env ``ChowRows.recover ``ChowRows.ddeR
+  proofChain env ``ChowRows.recover ``ChowRows.edR
+  proofChain env ``ChowRows.recover ``ChowRows.dedR
+  proofChain env ``ChowRows.recover ``ChowRows.rowA
+  proofChain env ``ChowRows.recover ``ChowRows.rowZ
+  proofChain env ``ChowRows.recover ``ChowRows.evalA
+  proofChain env ``ChowRows.recover ``ChowRows.rawCancellation
+  proofChain env ``ChowRows.recover ``ChowRows.evalZ
+  proofChain env ``ChowRows.recover ``ChowRows.addA
+  proofChain env ``ChowRows.recover ``ChowRows.addZ
+  proofChain env ``ChowRows.recover ``ChowRows.lower
+  proofChain env ``ChowRows.recover ``ChowRows.flipL
+  proofChain env ``ChowRows.recover ``ChowRows.flipT
+  proofChain env ``ChowRows.recover ``ChowRows.plus
+  proofChain env ``ChowRows.recover ``ChowRows.minus

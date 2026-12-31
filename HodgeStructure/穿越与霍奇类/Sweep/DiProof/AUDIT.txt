@@ -1,0 +1,148 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+DiFlow 597036f6c28bc5bfd6c0ea10300891e9bca20d7688727e908e43e7b97a66d03a
+DiHalf 4ea5743ee73b083c12d677ca05d7d1981a9f887079da328903cc1c0dc4c6e9dd
+DiBound b52da3bb912f1cb251866c399d65f7757827f8c80d2ed3c5de8e319fc08274fc
+DiMinimal 9ae463baca35981ab290ff0a086d98c6d67dfbde8d30d8861574a325cc6f3f80
+DiSplit 4c46e8afd1370eca7c0df6e1a0e54b49a165cef92f96ead9089fc681a5f72fff
+DiQuot 8b549d702b2df7b583b1dab614584df5418f033f6ed54f01ad9db5f594da0abc
+DiPath 97b6ed0033e9a61da73e63242af6a1cc1aca507ccaa86e54be0a02102874e0d7
+DiFiber 045b545c66252abb3e363da8eaa62b64f20d29f6a41ff75c37afd09422f85319
+DiOdd ea3ad670acae57ab5fa61f78792acda6db1eb5e32c7cd0694b0472b7e4b99587
+DiAudit 5f457d851a89118c70ea34f0a4ddc7f56ba8661a0fc5207474a495ffc2cc6697
+'DiFlow.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFlow.eqCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFlow.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFlow.exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFlow.oneStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFlow.twoStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFlow.memSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFlow.memLim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFlow.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFlow.seedL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFlow.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFlow.monoL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFlow.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFlow.shiftL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiHalf.halfPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiHalf.halfNe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiHalf.halfTwice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiHalf.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiHalf.halfMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiHalf.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiHalf.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiHalf.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiHalf.stepMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiHalf.uniqueStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiBound.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiBound.takePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiBound.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiBound.manyCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiBound.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiBound.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiMinimal.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiMinimal.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiMinimal.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiMinimal.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiSplit.sumParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiSplit.zeroEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiSplit.halfOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiSplit.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiSplit.firstHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiSplit.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiQuot.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiQuot.sumFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiQuot.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiPath.flipUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiPath.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiPath.splitSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiPath.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiPath.splitPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiPath.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiPath.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFiber.flipTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFiber.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFiber.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFiber.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFiber.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFiber.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFiber.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiFiber.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiOdd.liftUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiOdd.downLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiOdd.turnUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiOdd.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiOdd.projectPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiOdd.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiOdd.fromCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 65 declarations
+Clean build PASS (local files)
+Inspector abda665e389fb523d9fdefafb88284f738a707427db730ac728ff24cc8aec149
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiMinimal.many -> DiHalf.low -> DiFlow.coordinate
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiMinimal.many -> DiFlow.eqCoord
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiMinimal.many -> DiFlow.oneStep -> DiFlow.exit -> DiFlow.orbit
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiMinimal.many -> DiFlow.oneStep -> DiFlow.exit
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiMinimal.many -> DiFlow.oneStep
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiBound.short -> DiBound.paired -> DiFlow.twoStep
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiQuot.bound -> DiQuot.sumFree -> DiFlow.memSums
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiFlow.memLim
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiQuot.bound -> DiQuot.sumFree -> DiFlow.seed
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiBound.short -> DiBound.paired -> DiFlow.seedL
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiMinimal.many -> DiFlow.mono
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiBound.short -> DiFlow.monoL
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiQuot.bound -> DiQuot.sumFree -> DiFlow.shift
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiBound.short -> DiBound.paired -> DiFlow.shiftL
+DiOdd.fromCharge -> DiOdd.projectPath -> DiSplit.halfOdd -> DiSplit.sumParity -> DiHalf.halfMul -> DiHalf.halfNe -> DiHalf.halfPos
+DiOdd.fromCharge -> DiOdd.projectPath -> DiSplit.halfOdd -> DiSplit.sumParity -> DiHalf.halfMul -> DiHalf.halfNe
+DiOdd.fromCharge -> DiFiber.charge -> DiHalf.halfTwice
+DiOdd.fromCharge -> DiFiber.charge -> DiHalf.dichotomy
+DiOdd.fromCharge -> DiOdd.projectPath -> DiSplit.halfOdd -> DiSplit.sumParity -> DiHalf.halfMul
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiMinimal.many -> DiHalf.predecessor
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiMinimal.many -> DiHalf.low -> DiHalf.down
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiMinimal.many -> DiHalf.low
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiMinimal.many -> DiHalf.uniqueStep -> DiHalf.stepMem
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiMinimal.many -> DiHalf.uniqueStep
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiBound.short -> DiBound.paired -> DiBound.takePair -> DiBound.part
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiBound.short -> DiBound.paired -> DiBound.takePair
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiBound.short -> DiBound.paired
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiBound.short -> DiBound.large -> DiBound.manyCopies
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiBound.short -> DiBound.large
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiBound.short
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiMinimal.many -> DiMinimal.miss
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiMinimal.many -> DiMinimal.small
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiMinimal.many -> DiMinimal.start
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiMinimal.many
+DiOdd.fromCharge -> DiOdd.projectPath -> DiSplit.halfOdd -> DiSplit.sumParity
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.zeroEven
+DiOdd.fromCharge -> DiOdd.projectPath -> DiSplit.halfOdd
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf -> DiSplit.meet
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate -> DiSplit.firstHalf
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiSplit.separate
+DiOdd.fromCharge -> DiFiber.charge -> DiQuot.vanish
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiQuot.bound -> DiQuot.sumFree
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiQuot.bound
+DiOdd.fromCharge -> DiPath.flipUnit
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.join -> DiPath.restore
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiPath.splitPath -> DiPath.splitSum
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.join
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive -> DiPath.splitPath
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach -> DiPath.primitive
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiPath.reach
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.flipTotal
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiFiber.preserves
+DiOdd.fromCharge -> DiOdd.projectPath -> DiFiber.stable
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiFiber.locality
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber -> DiFiber.signs
+DiOdd.fromCharge -> DiFiber.charge -> DiFiber.fiber
+DiOdd.fromCharge -> DiFiber.charge
+DiOdd.fromCharge -> DiOdd.liftUnit
+DiOdd.fromCharge -> DiOdd.downLift
+DiOdd.fromCharge -> DiOdd.project
+DiOdd.fromCharge -> DiOdd.projectPath
+Proof term paths PASS: 61
+Local module replay PASS 10
+leanchecker --fresh DiAudit
+replaying DiAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3276

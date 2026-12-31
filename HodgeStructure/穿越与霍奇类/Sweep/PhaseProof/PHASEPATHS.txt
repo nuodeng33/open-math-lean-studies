@@ -1,0 +1,54 @@
+import PhaseAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Phase","OrderWindow"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PhaseWindow.fromSupport ``PhaseAction.actC
+  proofChain env ``PhaseWindow.fromSupport ``PhaseAction.onTerm
+  proofChain env ``PhaseWindow.fromSupport ``PhaseAction.onCoeff
+  proofChain env ``PhaseWindow.fromSupport ``PhaseAction.one
+  proofChain env ``PhaseWindow.fromSupport ``PhaseAction.compose
+  proofChain env ``PhaseWindow.fromSupport ``PhaseAction.back
+  proofChain env ``PhaseWindow.fromSupport ``PhaseAction.inj
+  proofChain env ``PhaseWindow.fromSupport ``PhaseAction.nonzero
+  proofChain env ``PhaseWindow.fromSupport ``PhaseAction.same
+  proofChain env ``PhaseWindow.fromSupport ``PhaseClass.generated
+  proofChain env ``PhaseWindow.fromSupport ``PhaseClass.phase
+  proofChain env ``PhaseWindow.fromSupport ``PhaseClass.value
+  proofChain env ``PhaseWindow.fromSupport ``PhaseClass.nonvanish
+  proofChain env ``PhaseWindow.fromSupport ``PhaseClass.hit
+  proofChain env ``PhaseWindow.fromSupport ``PhaseClass.inside
+  proofChain env ``PhaseWindow.fromSupport ``PhaseClass.source
+  proofChain env ``PhaseWindow.fromSupport ``PhaseClass.noZero
+  proofChain env ``PhaseWindow.fromSupport ``PhaseClass.adjust
+  proofChain env ``PhaseWindow.fromSupport ``PhaseWindow.eigen
+  proofChain env ``PhaseWindow.fromSupport ``PhaseWindow.freqOf
+  proofChain env ``PhaseWindow.fromSupport ``PhaseWindow.support
+  proofChain env ``PhaseWindow.fromSupport ``PhaseWindow.someCoeff
+  proofChain env ``PhaseWindow.fromSupport ``PhaseWindow.hitCharacter
+  proofChain env ``PhaseWindow.fromSupport ``OrderWindow.shifted_injective
+  proofChain env ``PhaseWindow.fromSupport ``OrderWindow.visible

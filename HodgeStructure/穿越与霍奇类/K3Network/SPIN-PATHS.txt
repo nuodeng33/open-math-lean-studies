@@ -1,0 +1,60 @@
+import SpinAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSSpin."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Frame.prod
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Frame.pp
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Frame.dd
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Frame.flip
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Frame.sandwich
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Frame.negate
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.negword
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.positive
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.rmul
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.rone
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.rsign
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.recover
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.undo
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.rletter
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.product
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.near_mul
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.commutator
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.rminus
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.scalar_comm
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.rtwo
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.scalar_word
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.scalar
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.add_words
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.symbol_word
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.raise_level
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.clear_pow
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.choose
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.merge
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.cancel_pair
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.one_cancel
+  proofChain env ``KSSpin.Source.level_two ``KSSpin.Source.cancel_word

@@ -1,0 +1,71 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PairKernel 16248f4fab92f74d1f8befa8e622f0f2f3243b69a64c60b9d82a6798243a2ed6
+PairMirror d5718c13fb4f9533339ac1245681bc53e39a6f99eb13f29c55439be05ba6cc31
+PairDepth c97170f4e2993673d948859ee4440cfb7a9fd4a744a0c671fd043bbe07ba2725
+PairAudit 4f5dd188cfa8e7382a6a96f0aba9c561245174e9b3d8efe9670cc7a5ee9599dc
+'PairKernel.keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairKernel.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairKernel.stableMeet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairKernel.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairKernel.annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairMirror.pairDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairMirror.meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairMirror.mobile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairMirror.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairMirror.readAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairMirror.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairMirror.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairMirror.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairMirror.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairMirror.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairDepth.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairDepth.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairDepth.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairDepth.oldFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairDepth.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairDepth.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairDepth.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairDepth.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 23 declarations
+Clean build PASS (local files)
+Inspector d5d21bcb6cf78d481c405e972754619d97b1ee2d4029eb6f026da100feef66be
+PairMirror.irreducible -> PairKernel.spread -> PairKernel.stableMeet -> PairKernel.keeps
+PairMirror.irreducible -> PairKernel.spread -> PairKernel.diff
+PairMirror.irreducible -> PairKernel.spread -> PairKernel.stableMeet
+PairMirror.irreducible -> PairKernel.spread
+PairMirror.irreducible -> PairMirror.detect -> PairKernel.annihilates
+PairMirror.irreducible -> PairMirror.mobile -> PairMirror.pairDiff
+PairMirror.irreducible -> PairMirror.mobile -> PairMirror.meets
+PairMirror.irreducible -> PairMirror.mobile
+PairMirror.irreducible -> PairMirror.extract
+PairMirror.irreducible -> PairMirror.total -> PairMirror.readAll
+PairMirror.irreducible -> PairMirror.total -> PairMirror.residual -> PairMirror.recover
+PairMirror.irreducible -> PairMirror.total -> PairMirror.residual
+PairMirror.irreducible -> PairMirror.total
+PairMirror.irreducible -> PairMirror.detect
+PairDepth.three -> PairDepth.two -> PairMirror.detect -> PairKernel.annihilates -> PairKernel.stableMeet -> PairKernel.keeps
+PairDepth.three -> PairDepth.two -> PairMirror.detect -> PairKernel.annihilates -> PairKernel.diff
+PairDepth.three -> PairDepth.two -> PairMirror.detect -> PairKernel.annihilates -> PairKernel.stableMeet
+PairDepth.three -> PairDepth.two -> PairDepth.oldFixed -> PairKernel.spread
+PairDepth.three -> PairDepth.two -> PairMirror.detect -> PairKernel.annihilates
+PairDepth.three -> PairDepth.pull -> PairMirror.pairDiff
+PairDepth.three -> PairDepth.pull -> PairMirror.meets
+PairDepth.three -> PairDepth.two -> PairMirror.mobile
+PairDepth.three -> PairDepth.pull -> PairMirror.residual -> PairMirror.recover
+PairDepth.three -> PairDepth.pull -> PairMirror.residual
+PairDepth.three -> PairDepth.two -> PairMirror.detect
+PairDepth.three -> PairDepth.two -> PairDepth.mem
+PairDepth.three -> PairDepth.two -> PairDepth.oldFixed -> PairDepth.below
+PairDepth.three -> PairDepth.two -> PairDepth.oldFixed -> PairDepth.stable
+PairDepth.three -> PairDepth.two -> PairDepth.oldFixed
+PairDepth.three -> PairDepth.pull -> PairDepth.update
+PairDepth.three -> PairDepth.two
+PairDepth.three -> PairDepth.pull
+Proof term paths PASS: 32
+Local module replay PASS 4
+leanchecker --fresh PairAudit
+replaying PairAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3197

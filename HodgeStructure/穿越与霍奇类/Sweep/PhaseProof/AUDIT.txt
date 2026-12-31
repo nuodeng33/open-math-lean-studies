@@ -1,0 +1,70 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+WindowCore 4c9edc7eed224bb76499045ad0ae94847d2fc2adf7151884427c5b4908af9206
+PhaseAction 3034bf6f3d7246f0421d9fa43c3ce4372864a57e77db8c8bd3429c25733e10cb
+PhaseClass 1c6150d4051738bf52670166c9f03b35a2d49cd4cf357df951391eda68d7188a
+PhaseWindow 0fd95483a54a00832cf4f6d395ace46c9cedb6a4d7453cd407100334c974fe77
+PhaseAudit 179763c7dfddc02522e55401d996ae2532966b12a61567f94166e742f4850543
+'PhaseAction.actC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseAction.onTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseAction.onCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseAction.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseAction.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseAction.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseAction.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseAction.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseAction.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseClass.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseClass.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseClass.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseClass.nonvanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseClass.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseClass.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseClass.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseClass.noZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseClass.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseWindow.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseWindow.freqOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseWindow.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseWindow.someCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseWindow.hitCharacter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseWindow.fromSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderWindow.shifted_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderWindow.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderWindow.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderWindow.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 28 declarations
+Clean build PASS (local files)
+Inspector 1e5e082781bef422d0742ef0c3d6fb6d47c5ca334251f12af26a730e7cb1f110
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseWindow.freqOf -> PhaseWindow.eigen -> PhaseClass.adjust -> PhaseAction.actC
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseWindow.support -> PhaseAction.onCoeff -> PhaseAction.onTerm
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseWindow.support -> PhaseAction.onCoeff
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseClass.source -> PhaseAction.one
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseWindow.freqOf -> PhaseWindow.eigen -> PhaseAction.compose
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseClass.noZero -> PhaseAction.nonzero -> PhaseAction.inj -> PhaseAction.back
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseClass.noZero -> PhaseAction.nonzero -> PhaseAction.inj
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseClass.noZero -> PhaseAction.nonzero
+PhaseWindow.fromSupport -> PhaseClass.generated -> PhaseAction.same
+PhaseWindow.fromSupport -> PhaseClass.generated
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseClass.nonvanish -> PhaseClass.phase
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseWindow.freqOf -> PhaseWindow.eigen -> PhaseClass.adjust -> PhaseClass.value
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseClass.nonvanish
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseClass.source -> PhaseClass.hit
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseWindow.freqOf -> PhaseWindow.eigen -> PhaseClass.inside
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseClass.source
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseClass.noZero
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseWindow.freqOf -> PhaseWindow.eigen -> PhaseClass.adjust
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseWindow.freqOf -> PhaseWindow.eigen
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseWindow.freqOf
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseWindow.support
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> PhaseWindow.someCoeff
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> OrderWindow.visible -> OrderWindow.shifted_injective
+PhaseWindow.fromSupport -> PhaseWindow.hitCharacter -> OrderWindow.visible
+Proof term paths PASS: 25
+Local module replay PASS 5
+leanchecker --fresh PhaseAudit
+replaying PhaseAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3780

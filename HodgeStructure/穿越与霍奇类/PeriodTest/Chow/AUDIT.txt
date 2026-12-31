@@ -1,0 +1,93 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ChowRows f7538f4dd35979f8c3939d96ec049be9cfb2f4d0e4ee7c7589a3c8f5c1540373
+ChowJet 4c3499a69359975ac47a5ad9fb1133f26e82a3f34bfc77520bc57c32aacdd852
+ChowSwap 128a1a96b796dfad592e659ef7a1147fe22c8a90b43a1f34b4ab8fb1d108bfe6
+ChowRecover 0f08340e037b62d2b5775625bbe367b21f159ace30f8880e9638dff7bbda6548
+ChowAudit 581387b5aec8a7cecc8eaccda44ffcea123d01e8ad51410b86971d4d1138b985
+'ChowRows.L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.dL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.dT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.eT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.dU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.eU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.dS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.dC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.deL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.deC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.nextR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.dR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.dB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.eR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.deR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.dLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.ddeR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.edR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.dedR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.rowA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.rowZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.evalA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.rawCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.evalZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.addA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.addZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.flipL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.flipT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRows.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 39 declarations
+Clean build PASS (local files)
+Inspector a31cbe8149c1887a6b86cfb7bb86ae9981ea4c2cc48ff35ad000bce893b0033b
+ChowRows.recover -> ChowRows.L
+ChowRows.recover -> ChowRows.T
+ChowRows.recover -> ChowRows.C
+ChowRows.recover -> ChowRows.plus -> ChowRows.evalA -> ChowRows.U
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ -> ChowRows.S
+ChowRows.recover -> ChowRows.plus -> ChowRows.dT -> ChowRows.dL
+ChowRows.recover -> ChowRows.plus -> ChowRows.dT
+ChowRows.recover -> ChowRows.minus -> ChowRows.eT
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ -> ChowRows.ddeR -> ChowRows.dU
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ -> ChowRows.edR -> ChowRows.eU
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ -> ChowRows.dedR -> ChowRows.dS
+ChowRows.recover -> ChowRows.plus -> ChowRows.evalA -> ChowRows.dR -> ChowRows.dC
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ -> ChowRows.deR -> ChowRows.dB -> ChowRows.deL
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ -> ChowRows.deR -> ChowRows.deC
+ChowRows.recover -> ChowRows.lower -> ChowRows.R
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ -> ChowRows.deR -> ChowRows.B
+ChowRows.recover -> ChowRows.plus -> ChowRows.evalA -> ChowRows.dR -> ChowRows.nextR
+ChowRows.recover -> ChowRows.plus -> ChowRows.evalA -> ChowRows.dR
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ -> ChowRows.deR -> ChowRows.dB
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ -> ChowRows.deR -> ChowRows.eR
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ -> ChowRows.loss
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ -> ChowRows.deR
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ -> ChowRows.ddeR -> ChowRows.dLoss
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ -> ChowRows.ddeR
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ -> ChowRows.edR
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ -> ChowRows.dedR
+ChowRows.recover -> ChowRows.rowA
+ChowRows.recover -> ChowRows.rowZ
+ChowRows.recover -> ChowRows.plus -> ChowRows.evalA
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ -> ChowRows.rawCancellation
+ChowRows.recover -> ChowRows.minus -> ChowRows.evalZ
+ChowRows.recover -> ChowRows.plus -> ChowRows.addA
+ChowRows.recover -> ChowRows.minus -> ChowRows.addZ
+ChowRows.recover -> ChowRows.lower
+ChowRows.recover -> ChowRows.plus -> ChowRows.flipL
+ChowRows.recover -> ChowRows.minus -> ChowRows.flipT
+ChowRows.recover -> ChowRows.plus
+ChowRows.recover -> ChowRows.minus
+Proof term paths PASS: 38
+Local module replay PASS 5
+leanchecker --fresh ChowAudit
+replaying ChowAudit with --fresh
+Kernel replay PASS

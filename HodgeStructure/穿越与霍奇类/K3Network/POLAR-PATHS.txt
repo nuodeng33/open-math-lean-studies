@@ -1,0 +1,57 @@
+import PolarAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Polar."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Polar.certificate ``Polar.sum_split
+  proofChain env ``Polar.certificate ``Polar.dot_sum
+  proofChain env ``Polar.certificate ``Polar.pick_single
+  proofChain env ``Polar.certificate ``Polar.independent
+  proofChain env ``Polar.certificate ``Polar.values
+  proofChain env ``Polar.certificate ``Polar.quartic
+  proofChain env ``Polar.certificate ``Polar.quartic_rank
+  proofChain env ``Polar.certificate ``Polar.at_infinity
+  proofChain env ``Polar.certificate ``Polar.incidence
+  proofChain env ``Polar.certificate ``Polar.bridge
+  proofChain env ``Polar.certificate ``Polar.contact_rank
+  proofChain env ``Polar.certificate ``Polar.Residue.linear_ok
+  proofChain env ``Polar.certificate ``Polar.Residue.relations
+  proofChain env ``Polar.certificate ``Polar.Residue.regular
+  proofChain env ``Polar.certificate ``Polar.Residue.fifth
+  proofChain env ``Polar.certificate ``Polar.Residue.distinct
+  proofChain env ``Polar.certificate ``Polar.Residue.combine_pack
+  proofChain env ``Polar.certificate ``Polar.Residue.scale_pack
+  proofChain env ``Polar.certificate ``Polar.Residue.conv_pack
+  proofChain env ``Polar.certificate ``Polar.Residue.cap_scale
+  proofChain env ``Polar.certificate ``Polar.Residue.cap_add
+  proofChain env ``Polar.certificate ``Polar.Residue.cap_conv
+  proofChain env ``Polar.certificate ``Polar.Residue.unpack
+  proofChain env ``Polar.certificate ``Polar.Residue.sum_coeff
+  proofChain env ``Polar.certificate ``Polar.Residue.map_coeff
+  proofChain env ``Polar.certificate ``Polar.Residue.unbound
+  proofChain env ``Polar.certificate ``Polar.Residue.decode
+  proofChain env ``Polar.certificate ``Polar.Residue.all_relations
