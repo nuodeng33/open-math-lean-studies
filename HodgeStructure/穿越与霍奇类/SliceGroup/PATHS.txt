@@ -1,0 +1,75 @@
+import SliceGroupEnergy
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SliceGroup."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SliceGroup.is_skew ``SliceGroup.apply_cross
+  proofChain env ``SliceGroup.cross_derivation ``SliceGroup.apply_bracket
+  proofChain env ``SliceGroup.cross_derivation ``SliceGroup.apply_cross
+  proofChain env ``SliceGroup.cross_bracket ``SliceGroup.is_skew
+  proofChain env ``SliceGroup.cross_bracket ``SliceGroup.cross_derivation
+  proofChain env ``SliceGroup.cross_bracket ``SliceGroup.right_scalar
+  proofChain env ``SliceGroup.recover ``SliceGroup.cross_bracket
+  proofChain env ``SliceGroup.recover ``SliceGroup.is_skew
+  proofChain env ``SliceGroup.join_blocks ``SliceGroup.swap
+  proofChain env ``SliceGroup.join_blocks ``SliceGroup.expand
+  proofChain env ``SliceGroup.join_blocks ``SliceGroup.recover
+  proofChain env ``SliceGroup.trace_dual ``SliceGroup.operator_apply
+  proofChain env ``SliceGroup.skew_sum ``SliceGroup.sum_cross
+  proofChain env ``SliceGroup.skew_sum ``SliceGroup.trace_dual
+  proofChain env ``SliceGroup.skew_join ``SliceGroup.join_blocks
+  proofChain env ``SliceGroup.skew_join ``SliceGroup.recover
+  proofChain env ``SliceGroup.skew_join ``SliceGroup.cross_bracket
+  proofChain env ``SliceGroup.skew_join ``SliceGroup.cross_derivation
+  proofChain env ``SliceGroup.skew_join ``SliceGroup.skew_sum
+  proofChain env ``SliceGroup.skew_join ``SliceGroup.sum_cross
+  proofChain env ``SliceGroup.skew_join ``SliceGroup.trace_dual
+  proofChain env ``SliceGroup.trace_bound ``SliceGroup.trace_balance
+  proofChain env ``SliceGroup.propagate_zero ``SliceGroup.trace_bound
+  proofChain env ``SliceGroup.propagate_zero ``SliceGroup.trace_balance
+  proofChain env ``SliceGroup.forced_defect ``SliceGroup.trace_balance
+  proofChain env ``SliceGroup.more_on_small ``SliceGroup.trace_bound
+  proofChain env ``SliceGroup.more_on_small ``SliceGroup.trace_balance
+  proofChain env ``SliceGroup.identify_slope ``SliceGroup.affine_difference
+  proofChain env ``SliceGroup.split_orthogonal ``SliceGroup.split_sign
+  proofChain env ``SliceGroup.gap_test ``SliceGroup.read_floor
+  proofChain env ``SliceGroup.last_rise ``SliceGroup.difference
+  proofChain env ``SliceGroup.terminal_rank ``SliceGroup.terminal
+  proofChain env ``SliceGroup.terminal_rank ``SliceGroup.difference
+  proofChain env ``SliceGroup.scalar_kills ``SliceGroup.energy_pos
+  proofChain env ``SliceGroup.scalar_kills ``SliceGroup.energy_swap
+  proofChain env ``SliceGroup.scalar_kills ``SliceGroup.energy_zero
+  proofChain env ``SliceGroup.scalar_kills ``SliceGroup.coordinate
+  proofChain env ``SliceGroup.scalar_kills ``SliceGroup.propagate_zero
+  proofChain env ``SliceGroup.scalar_kills ``SliceGroup.trace_bound
+  proofChain env ``SliceGroup.scalar_kills ``SliceGroup.trace_balance
+  proofChain env ``SliceGroup.detect ``SliceGroup.energy_pos
+  proofChain env ``SliceGroup.detect ``SliceGroup.energy_swap
+  proofChain env ``SliceGroup.detect ``SliceGroup.energy_zero
+  proofChain env ``SliceGroup.detect ``SliceGroup.coordinate
+  proofChain env ``SliceGroup.detect ``SliceGroup.more_on_small
+  proofChain env ``SliceGroup.detect ``SliceGroup.trace_balance

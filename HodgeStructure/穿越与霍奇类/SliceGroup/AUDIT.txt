@@ -1,0 +1,104 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SliceGroupCross 0576b9b6b5014ad0beb07d0a07c35c84d0a973fb74305b6588a0db9950a4f253
+SliceGroupLie e456fd31a0820de858951f38cc633875f5d1023c79c65f2c187d9eeb02936305
+SliceGroupSpan a89fd0772b1a1543b759393f8dcca784690c00ad12aba44a200b000934305b10
+SliceGroupTrace b53eef25fb6e0607493b55d16568e2c82b927bb1fded07c0fae174467247b7ca
+SliceGroupRound 7e8da673ae4b13b05b28dbf90c67130bba49e852568a19c1cab4284970fd1663
+SliceGroupCost b8a2c10586d1e01239c64acfbaf628b601972fef9b89cfc10fde79cea89fccb2
+SliceGroupFinite feb6a749cb01d84b6839104164ca6e46f0a851eb69dd33cc99afa5df956004f9
+SliceGroupEnergy 861e356dc1bffcb31471aa22feef33412c59d6ade02fe45eecb7dfc201abf24b
+SliceGroupAudit b0257374b481d5a8782cd18a9115e10117502652b7d98946ee21fd58c13f75bc
+'SliceGroup.apply_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.apply_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.is_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.cross_derivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.left_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.right_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.cross_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.join_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.operator_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.trace_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.sum_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.skew_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.skew_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.trace_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.propagate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.forced_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.more_on_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.sharp_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.affine_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.identify_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.split_sign' depends on axioms: [propext]
+'SliceGroup.split_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.read_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.gap_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.last_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.terminal_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.energy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.energy_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.scalar_kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGroup.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 38 declarations
+Clean build PASS (local files)
+Inspector ac29e53fe749c37bff4ca4dcc88d9453dbf68f33614684421d4b2c1b4f33b44b
+SliceGroup.is_skew -> SliceGroup.apply_cross
+SliceGroup.cross_derivation -> SliceGroup.apply_bracket
+SliceGroup.cross_derivation -> SliceGroup.apply_cross
+SliceGroup.cross_bracket -> SliceGroup.is_skew
+SliceGroup.cross_bracket -> SliceGroup.cross_derivation
+SliceGroup.cross_bracket -> SliceGroup.right_scalar
+SliceGroup.recover -> SliceGroup.cross_bracket
+SliceGroup.recover -> SliceGroup.cross_bracket -> SliceGroup.is_skew
+SliceGroup.join_blocks -> SliceGroup.swap
+SliceGroup.join_blocks -> SliceGroup.expand
+SliceGroup.join_blocks -> SliceGroup.recover
+SliceGroup.trace_dual -> SliceGroup.operator_apply
+SliceGroup.skew_sum -> SliceGroup.sum_cross
+SliceGroup.skew_sum -> SliceGroup.trace_dual
+SliceGroup.skew_join -> SliceGroup.join_blocks
+SliceGroup.skew_join -> SliceGroup.join_blocks -> SliceGroup.recover
+SliceGroup.skew_join -> SliceGroup.join_blocks -> SliceGroup.recover -> SliceGroup.cross_bracket
+SliceGroup.skew_join -> SliceGroup.join_blocks -> SliceGroup.recover -> SliceGroup.cross_bracket -> SliceGroup.cross_derivation
+SliceGroup.skew_join -> SliceGroup.skew_sum
+SliceGroup.skew_join -> SliceGroup.skew_sum -> SliceGroup.sum_cross
+SliceGroup.skew_join -> SliceGroup.skew_sum -> SliceGroup.trace_dual
+SliceGroup.trace_bound -> SliceGroup.trace_balance
+SliceGroup.propagate_zero -> SliceGroup.trace_bound
+SliceGroup.propagate_zero -> SliceGroup.trace_bound -> SliceGroup.trace_balance
+SliceGroup.forced_defect -> SliceGroup.trace_balance
+SliceGroup.more_on_small -> SliceGroup.trace_bound
+SliceGroup.more_on_small -> SliceGroup.trace_bound -> SliceGroup.trace_balance
+SliceGroup.identify_slope -> SliceGroup.affine_difference
+SliceGroup.split_orthogonal -> SliceGroup.split_sign
+SliceGroup.gap_test -> SliceGroup.read_floor
+SliceGroup.last_rise -> SliceGroup.difference
+SliceGroup.terminal_rank -> SliceGroup.terminal
+SliceGroup.terminal_rank -> SliceGroup.terminal -> SliceGroup.difference
+SliceGroup.scalar_kills -> SliceGroup.energy_pos
+SliceGroup.scalar_kills -> SliceGroup.energy_swap
+SliceGroup.scalar_kills -> SliceGroup.energy_zero
+SliceGroup.scalar_kills -> SliceGroup.coordinate
+SliceGroup.scalar_kills -> SliceGroup.propagate_zero
+SliceGroup.scalar_kills -> SliceGroup.propagate_zero -> SliceGroup.trace_bound
+SliceGroup.scalar_kills -> SliceGroup.propagate_zero -> SliceGroup.trace_bound -> SliceGroup.trace_balance
+SliceGroup.detect -> SliceGroup.energy_pos
+SliceGroup.detect -> SliceGroup.energy_swap
+SliceGroup.detect -> SliceGroup.energy_zero
+SliceGroup.detect -> SliceGroup.coordinate
+SliceGroup.detect -> SliceGroup.more_on_small
+SliceGroup.detect -> SliceGroup.more_on_small -> SliceGroup.trace_bound -> SliceGroup.trace_balance
+Proof term paths PASS: 46
+Local module replay PASS 9
+leanchecker --fresh SliceGroupAudit
+replaying SliceGroupAudit with --fresh
+Kernel replay PASS
