@@ -1,0 +1,84 @@
+import MenuAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PeriodPath.","PeriodMenu.","StructureCompetition."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.slice_output
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.test_nonempty
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.rows_nonempty
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.cont_frame
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.test_compact
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.out_injective
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.same_time
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.dislocated
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.row_distance
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.out_cont
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.slice_connected
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.one_slice
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.out_closed
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.robust_all
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.stable_all
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.label_of_part
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.robust_label
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.stable_label
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.menu_score
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.row_width
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.partition
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.robust_price
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.stable_price
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.adaptive_price
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.adaptive_equal
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.adaptive_bound
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.minimum
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.singleton_price
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.fixed_price
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.prices_of_hits
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.Prices.advantage
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.catalogue_cont
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.goal_cont
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.any_choice
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodMenu.additive_bridge
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodPath.additive_gap
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodPath.continuous_gap
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodPath.chart_injective
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodPath.displacement
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodPath.choose_label
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodPath.interior_piece
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodPath.exact_error
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodPath.winds
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodPath.antipode
+  proofChain env ``PeriodMenu.finite_bridge ``PeriodPath.diameter
+  proofChain env ``PeriodMenu.finite_bridge ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``PeriodMenu.finite_bridge ``StructureCompetition.W_le_of_domination
+  proofChain env ``PeriodMenu.finite_bridge ``StructureCompetition.W_inf_R_eq_target
+  proofChain env ``PeriodMenu.finite_bridge ``StructureCompetition.W_inf_M_eq_target
+  proofChain env ``PeriodMenu.finite_bridge ``StructureCompetition.W_inf_target_comp
+  proofChain env ``PeriodMenu.finite_bridge ``StructureCompetition.connected_subset_robustLocus_subset_component
+  proofChain env ``PeriodMenu.finite_bridge ``StructureCompetition.connected_subset_stableCore_subset_component
+  proofChain env ``PeriodMenu.finite_bridge ``StructureCompetition.robustLocus_subset_stableCore
+  proofChain env ``PeriodMenu.closed_paths ``PeriodPath.continuous_gap
+  proofChain env ``PeriodMenu.closed_paths ``StructureCompetition.theorem1_simultaneous_minimum

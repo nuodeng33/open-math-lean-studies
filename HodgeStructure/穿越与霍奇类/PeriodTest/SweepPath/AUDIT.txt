@@ -1,0 +1,121 @@
+monograph fe18309ba63388af480aa1ebd3190139ce9bdd05
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
+StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
+StructureCompetition.FiniteCover 4a3578ec3eef06393d98019de752792ad0c710966ad0f30ef9d6270972a10960
+StructureCompetition.OpenLocus 7609f8592badef30cae2996fd39af9324e20502356bdfb4821caf40fbe28ac7d
+StructureCompetition.Components c303585c15dbb53a002849f7ccb8975d955dfcbded5c27df7cb6316bf7a1075f
+StructureCompetition.Presentation 69d1c3bedb2beda034d02c8e643580bc55837ad5825f0c4dec20a591278d829e
+StructureCompetition.StableCore.Glaeser 332cd6ecb1bc2f7206b6133653e0939457dcaac3bed1f4bc522d2895ed33291e
+StructureCompetition.NormRobustness 7a412188d455f707e298666fcacd7af01a76c99be9a0b9c2900b8f2df9a3b431
+StructureCompetition.StableCore.CoreEquivalence f42252be05b3429e119769e7d6b70456bd76908261a5e2c1cbf033ac013e8adf
+PeriodLabel 214d842eff0bd18e2e9c8332042e9bbe7452cbf191002182e7523bbf5e8780a8
+PeriodWinding ac5e2ec0abb28d47091bec026991ed605357869883217411ecca5e242dc54cfa
+PeriodBetti 7bfcf048422a2ac17814d39047a7217626643af800fe146cee192d26467337d6
+SweepPathGraph d20af8ba2d5d69c759c6448d8fc8a2ab3908784a84119e86c018b1f06dbda703
+SweepPathSheets 15377af87c518587ad797f598bc39dde1f541ca585e0b1fcbc970980fe1b0da3
+SweepPathMenu 35bee0e07030f869fc2ce81278984b75f89f261319ad0b4f4b459c2bef69d614
+SweepPathCore efce69ea46608cffb79b9d88317e812c19fb7162a16665b81bee134db3601ac4
+SweepPathSync 3ccb465cda707d6c25a320ccd9ad5b7a194a913d98dc3e542261ff2bffb08dc3
+SweepPathNet ef288919f13faf33063769d8b8ec783f32c59aa78cbbfb8577b489689087e6f0
+SweepPathDistortion 1512250d4166b8fb35b3534378e40d9222183b1aec65664b34bb6693edeabcc9
+SweepPathAll c7d6d4642e9755142d5615d3b9c21bd24a9f0d05c4d31abf8c00258271210f0b
+SweepPathAudit e7215b9a3dc0dcbe024774c7d385ca122520b0e31d74ae418e31d55d696bd24e
+'SweepPath.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.path_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.dense_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.connected_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.subfamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.trace_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.same_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.fails_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.path_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.lifted_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.no_open_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.no_open_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.every_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.singleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.winding_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.structure_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.near_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.price_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.cost_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.attainable_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPath.graph_conclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 28 declarations
+Clean build PASS (local files)
+Inspector 224548ec9d1158e86eab54dff23f68a662ac6fec8b5b3eb7cd622b9b6457fd03
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph
+SweepPath.graph_conclusions -> SweepPath.winding_price
+SweepPath.graph_conclusions -> SweepPath.equality
+SweepPath.graph_conclusions -> SweepPath.winding_price -> SweepPath.lower
+SweepPath.graph_conclusions -> SweepPath.winding_price -> SweepPath.singleton_iff
+SweepPath.graph_conclusions -> SweepPath.cost_quarter -> SweepPath.price_error
+SweepPath.graph_conclusions -> SweepPath.attainable_quarter
+SweepPath.graph_conclusions -> SweepPath.cost_quarter
+SweepPath.graph_conclusions -> SweepPath.cost_quarter -> SweepPath.price_error -> SweepPath.near_time
+SweepPath.graph_conclusions -> SweepPath.cost_quarter -> SweepPath.price_error -> SweepPath.near_time -> SweepPath.net
+SweepPath.graph_conclusions -> SweepPath.equality -> SweepPath.full
+SweepPath.graph_conclusions -> SweepPath.equality -> SweepPath.lifted_sheet
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph -> SweepPath.connected_graph
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph -> SweepPath.dense_graph
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph -> SweepPath.connected_graph -> SweepPath.both
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph -> SweepPath.dense_graph -> SweepPath.within
+SweepPath.graph_conclusions -> SweepPath.equality -> SweepPath.lifted_sheet -> SweepPath.path_sheet
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph -> SweepPath.fails_path
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph -> SweepPath.components
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph -> SweepPath.fails_path -> SweepPath.same_sheet -> SweepPath.trace_unique
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph -> SweepPath.fails_path -> SweepPath.same_sheet
+SweepPath.graph_conclusions -> SweepPath.winding_price -> SweepPath.lower -> SweepPath.path_image
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph -> SweepPath.every_model
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph -> SweepPath.every_model -> SweepPath.no_open_at
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph -> SweepPath.holes -> SweepPath.no_open_atom
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph -> SweepPath.holes
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph -> SweepPath.fails_path -> SweepPath.same_sheet -> SweepPath.trace_unique -> PeriodPath.choose_label
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph -> SweepPath.fails_path -> SweepPath.same_sheet -> SweepPath.trace_unique -> PeriodPath.choose_label -> PeriodPath.interior_piece
+SweepPath.graph_conclusions -> PeriodPath.exact_error
+SweepPath.graph_conclusions -> PeriodPath.exact_error -> PeriodPath.winds
+SweepPath.graph_conclusions -> PeriodPath.exact_error -> PeriodPath.winds -> PeriodPath.traverses -> PeriodPath.antipode
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph -> SweepPath.every_model -> StructureCompetition.stableCore_subset_openLocus
+SweepPath.graph_conclusions -> SweepPath.structure_of_graph -> SweepPath.every_model -> StructureCompetition.robustLocus_subset_stableCore
+SweepPath.components -> SweepPath.same_sheet
+SweepPath.components -> SweepPath.same_sheet -> SweepPath.trace_unique
+SweepPath.components -> SweepPath.same_sheet -> SweepPath.trace_unique -> PeriodPath.choose_label
+SweepPath.cost_quarter -> SweepPath.price_error
+SweepPath.cost_quarter -> SweepPath.price_error -> SweepPath.near_time
+SweepPath.cost_quarter -> SweepPath.price_error -> SweepPath.near_time -> SweepPath.net
+SweepPath.winding_price -> PeriodPath.exact_error
+SweepPath.winding_price -> SweepPath.singleton_iff -> PeriodPath.diameter
+SweepPath.winding_price -> SweepPath.lower
+SweepPath.winding_price -> SweepPath.lower -> SweepPath.path_image
+SweepPath.winding_price -> SweepPath.equality
+SweepPath.winding_price -> SweepPath.singleton_iff
+SweepPath.equality -> SweepPath.lower
+SweepPath.equality -> SweepPath.full
+SweepPath.equality -> SweepPath.lifted_sheet
+SweepPath.equality -> SweepPath.lower -> SweepPath.path_image
+SweepPath.equality -> SweepPath.lower -> SweepPath.path_image -> SweepPath.components
+SweepPath.equality -> SweepPath.lower -> SweepPath.path_image -> SweepPath.components -> SweepPath.same_sheet
+SweepPath.equality -> SweepPath.lower -> SweepPath.path_image -> SweepPath.components -> SweepPath.same_sheet -> SweepPath.trace_unique
+SweepPath.equality -> SweepPath.lower -> SweepPath.path_image -> SweepPath.components -> SweepPath.same_sheet -> SweepPath.trace_unique -> PeriodPath.choose_label -> PeriodPath.interior_piece
+SweepPath.structure_of_graph -> SweepPath.connected_graph
+SweepPath.structure_of_graph -> SweepPath.connected_graph -> SweepPath.both
+SweepPath.structure_of_graph -> SweepPath.fails_path
+SweepPath.structure_of_graph -> SweepPath.components
+SweepPath.structure_of_graph -> SweepPath.every_model
+SweepPath.structure_of_graph -> SweepPath.holes
+SweepPath.structure_of_graph -> SweepPath.every_model -> SweepPath.no_open_at
+Proof term paths PASS: 60
+Local module replay PASS 21
+leanchecker --fresh SweepPathAudit
+replaying SweepPathAudit with --fresh
+Kernel replay PASS

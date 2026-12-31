@@ -1,0 +1,30 @@
+import SweepPathAll
+
+#print axioms SweepPath.within
+#print axioms SweepPath.path_sheet
+#print axioms SweepPath.both
+#print axioms SweepPath.dense_graph
+#print axioms SweepPath.connected_graph
+#print axioms SweepPath.subfamily
+#print axioms SweepPath.trace_unique
+#print axioms SweepPath.same_sheet
+#print axioms SweepPath.components
+#print axioms SweepPath.fails_path
+#print axioms SweepPath.path_image
+#print axioms SweepPath.lower
+#print axioms SweepPath.full
+#print axioms SweepPath.lifted_sheet
+#print axioms SweepPath.equality
+#print axioms SweepPath.no_open_atom
+#print axioms SweepPath.holes
+#print axioms SweepPath.no_open_at
+#print axioms SweepPath.every_model
+#print axioms SweepPath.singleton_iff
+#print axioms SweepPath.winding_price
+#print axioms SweepPath.structure_of_graph
+#print axioms SweepPath.net
+#print axioms SweepPath.near_time
+#print axioms SweepPath.price_error
+#print axioms SweepPath.cost_quarter
+#print axioms SweepPath.attainable_quarter
+#print axioms SweepPath.graph_conclusions

@@ -1,0 +1,89 @@
+import SweepPathAll
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PeriodPath.","SweepPath.","StructureCompetition."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.structure_of_graph
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.winding_price
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.equality
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.lower
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.singleton_iff
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.price_error
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.attainable_quarter
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.cost_quarter
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.near_time
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.net
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.full
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.lifted_sheet
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.connected_graph
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.dense_graph
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.both
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.within
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.path_sheet
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.fails_path
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.components
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.trace_unique
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.same_sheet
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.path_image
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.every_model
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.no_open_at
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.no_open_atom
+  proofChain env ``SweepPath.graph_conclusions ``SweepPath.holes
+  proofChain env ``SweepPath.graph_conclusions ``PeriodPath.choose_label
+  proofChain env ``SweepPath.graph_conclusions ``PeriodPath.interior_piece
+  proofChain env ``SweepPath.graph_conclusions ``PeriodPath.exact_error
+  proofChain env ``SweepPath.graph_conclusions ``PeriodPath.winds
+  proofChain env ``SweepPath.graph_conclusions ``PeriodPath.antipode
+  proofChain env ``SweepPath.graph_conclusions ``StructureCompetition.stableCore_subset_openLocus
+  proofChain env ``SweepPath.graph_conclusions ``StructureCompetition.robustLocus_subset_stableCore
+  proofChain env ``SweepPath.components ``SweepPath.same_sheet
+  proofChain env ``SweepPath.components ``SweepPath.trace_unique
+  proofChain env ``SweepPath.components ``PeriodPath.choose_label
+  proofChain env ``SweepPath.cost_quarter ``SweepPath.price_error
+  proofChain env ``SweepPath.cost_quarter ``SweepPath.near_time
+  proofChain env ``SweepPath.cost_quarter ``SweepPath.net
+  proofChain env ``SweepPath.winding_price ``PeriodPath.exact_error
+  proofChain env ``SweepPath.winding_price ``PeriodPath.diameter
+  proofChain env ``SweepPath.winding_price ``SweepPath.lower
+  proofChain env ``SweepPath.winding_price ``SweepPath.path_image
+  proofChain env ``SweepPath.winding_price ``SweepPath.equality
+  proofChain env ``SweepPath.winding_price ``SweepPath.singleton_iff
+  proofChain env ``SweepPath.equality ``SweepPath.lower
+  proofChain env ``SweepPath.equality ``SweepPath.full
+  proofChain env ``SweepPath.equality ``SweepPath.lifted_sheet
+  proofChain env ``SweepPath.equality ``SweepPath.path_image
+  proofChain env ``SweepPath.equality ``SweepPath.components
+  proofChain env ``SweepPath.equality ``SweepPath.same_sheet
+  proofChain env ``SweepPath.equality ``SweepPath.trace_unique
+  proofChain env ``SweepPath.equality ``PeriodPath.interior_piece
+  proofChain env ``SweepPath.structure_of_graph ``SweepPath.connected_graph
+  proofChain env ``SweepPath.structure_of_graph ``SweepPath.both
+  proofChain env ``SweepPath.structure_of_graph ``SweepPath.fails_path
+  proofChain env ``SweepPath.structure_of_graph ``SweepPath.components
+  proofChain env ``SweepPath.structure_of_graph ``SweepPath.every_model
+  proofChain env ``SweepPath.structure_of_graph ``SweepPath.holes
+  proofChain env ``SweepPath.structure_of_graph ``SweepPath.no_open_at
