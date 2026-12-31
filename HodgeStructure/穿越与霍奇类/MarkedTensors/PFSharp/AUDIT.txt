@@ -1,0 +1,112 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PFStar 1e5b9e1379e86a722a62b225cb746dcdd6ee80042eda161de20ee7061df1aa02
+PFReads 90618354e51f1699788c4f02029d1cb39a55bf3e2be247dd70c5964bbb0715ec
+PFTriple 1485a7e2af2d36bc49b1a415c4f6ffaf02f327ca156163d94b481fbe6c9a3c4f
+PFTransfer 5ba2b304f410e2325cdeb76116f4b899ee8c085c3fbebe9157c40ec9790cda26
+PFNine 039de1394ef04049282208f1dea744d786f0cfde03ff71b075dc5dd261642c55
+PFPeriod 70f1c5bbd81be17d3798a2b402c13db7b7975da15df8552fa97a2987b0dd4b81
+PFGram c37631713b93302ee7bfc892fb300655b0f9916cd9b996e6570b32f4cdd3f727
+PFDiagram bf0fa1278363b804000179b1893a571470d905006532f44162824b87980154e4
+PFSharpAudit 279338aa6f9df8e9af53e0e15eee502f923c3707723b9bfba4397aba5b2b21c5
+'PFStar.allTranspositions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFStar.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFStar.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFStar.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFStar.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFStar.adjacentCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFStar.fullKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFStar.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFStar.isolated' depends on axioms: [propext, Quot.sound]
+'PFThree.primitive' depends on axioms: [propext, Quot.sound]
+'PFThree.p1' depends on axioms: [propext, Quot.sound]
+'PFThree.p2' depends on axioms: [propext, Quot.sound]
+'PFThree.p3' depends on axioms: [propext, Quot.sound]
+'PFThree.sixMixed' depends on axioms: [propext, Quot.sound]
+'PFThree.oddReadout' depends on axioms: [propext, Quot.sound]
+'PFThree.spectator' depends on axioms: [propext, Quot.sound]
+'PFThree.marked' depends on axioms: [propext, Quot.sound]
+'PFThree.transfer' depends on axioms: [propext, Quot.sound]
+'PFThree.integral' depends on axioms: [propext, Quot.sound]
+'PFThree.cyclic' depends on axioms: [propext, Quot.sound]
+'PFThree.cyclicRoots' depends on axioms: [propext, Quot.sound]
+'PFChannel.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFChannel.row' depends on axioms: [propext]
+'PFChannel.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFChannel.exactFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFChannel.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFChannel.injectiveOnImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFChannel.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFChannel.subtractValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFChannel.subtractScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFChannel.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFPeriod.riordan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFPeriod.rankCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFPeriod.firstValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFPeriod.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFPeriod.parityCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFPeriod.plucker' depends on axioms: [propext, Quot.sound]
+'PFPeriod.squareFreePair' depends on axioms: [propext, Quot.sound]
+'PFPeriod.sameWeight' depends on axioms: [propext, Quot.sound]
+'PFPeriod.primitiveProduct' depends on axioms: [propext]
+'PFGram.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFGram.pairs' does not depend on any axioms
+'PFGram.dimensions' does not depend on any axioms
+'PFDiagram.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFDiagram.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFDiagram.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 46 declarations
+Clean build PASS (local files)
+Inspector 150cf85ba2a05b858931163d1f2eb4075e2c11f93c87a5110b2b9da623455ee6
+PFStar.twice -> PFStar.allTranspositions
+PFStar.difference -> PFStar.allTranspositions
+PFStar.difference -> PFStar.twice
+PFStar.criterion -> PFStar.twice
+PFStar.criterion -> PFStar.difference
+PFStar.kernel -> PFStar.criterion
+PFStar.adjacentCriterion -> PFStar.kernel
+PFStar.fullKernel -> PFStar.adjacentCriterion
+PFStar.fullKernel -> PFStar.adjacentCriterion -> PFStar.kernel -> PFStar.criterion -> PFStar.difference
+PFStar.missing -> PFStar.fullKernel
+PFStar.missing -> PFStar.fullKernel -> PFStar.adjacentCriterion -> PFStar.kernel -> PFStar.criterion
+PFStar.missing -> PFStar.fullKernel -> PFStar.adjacentCriterion -> PFStar.kernel -> PFStar.criterion -> PFStar.twice -> PFStar.allTranspositions
+PFThree.sixMixed -> PFThree.p1
+PFThree.sixMixed -> PFThree.p2
+PFThree.sixMixed -> PFThree.p3
+PFThree.oddReadout -> PFThree.p1
+PFThree.oddReadout -> PFThree.p2
+PFThree.oddReadout -> PFThree.p3
+PFThree.transfer -> PFThree.marked
+PFThree.integral -> PFThree.marked
+PFThree.cyclicRoots -> PFThree.cyclic
+PFChannel.construct -> PFChannel.row
+PFChannel.exactFit -> PFChannel.construct
+PFChannel.exactFit -> PFChannel.necessary
+PFChannel.kernel -> PFChannel.construct
+PFChannel.kernel -> PFChannel.necessary
+PFChannel.injectiveOnImage -> PFChannel.kernel
+PFChannel.injectiveOnImage -> PFChannel.construct -> PFChannel.row
+PFChannel.classification -> PFChannel.subtractValue
+PFChannel.classification -> PFChannel.subtractScalar
+PFChannel.classification -> PFChannel.kernel
+PFChannel.classification -> PFChannel.kernel -> PFChannel.necessary
+PFChannel.classification -> PFChannel.kernel -> PFChannel.construct -> PFChannel.row
+PFPeriod.rankCount -> PFPeriod.riordan
+PFPeriod.firstValues -> PFPeriod.rankCount -> PFPeriod.riordan
+PFPeriod.firstValues -> PFPeriod.rankCount
+PFDiagram.recover -> PFDiagram.higher
+PFDiagram.combine -> PFDiagram.recover
+PFDiagram.combine -> PFDiagram.recover -> PFDiagram.higher
+PFDiagram.combine -> PFStar.adjacentCriterion -> PFStar.kernel -> PFStar.criterion -> PFStar.twice -> PFStar.allTranspositions
+PFDiagram.combine -> PFStar.adjacentCriterion -> PFStar.kernel -> PFStar.criterion -> PFStar.twice
+PFDiagram.combine -> PFStar.adjacentCriterion -> PFStar.kernel -> PFStar.criterion -> PFStar.difference
+PFDiagram.combine -> PFStar.adjacentCriterion -> PFStar.kernel -> PFStar.criterion
+PFDiagram.combine -> PFStar.adjacentCriterion -> PFStar.kernel
+PFDiagram.combine -> PFStar.adjacentCriterion
+Proof term paths PASS: 45
+Local module replay PASS 9
+leanchecker --fresh PFSharpAudit
+replaying PFSharpAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3136

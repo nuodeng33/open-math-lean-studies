@@ -1,0 +1,80 @@
+import PFIntAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PFInt.","PFCap.","PFLoc."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PFInt.restriction ``PFInt.liftColumns
+  proofChain env ``PFInt.torsion ``PFInt.liftColumns
+  proofChain env ``PFInt.integralCancellation ``PFInt.liftColumns
+  proofChain env ``PFInt.odd_mask ``PFInt.exact
+  proofChain env ``PFInt.real_exact ``PFInt.fourColumns
+  proofChain env ``PFInt.real_exact ``PFInt.read_relation
+  proofChain env ``PFInt.real_exact ``PFInt.targetUnit
+  proofChain env ``PFInt.real_exact ``PFInt.solveCongruence
+  proofChain env ``PFInt.pair_exact ``PFInt.probeK3
+  proofChain env ``PFInt.pair_exact ``PFInt.solveCongruence
+  proofChain env ``PFInt.exactTable ``PFInt.decompose
+  proofChain env ``PFInt.exactTable ``PFInt.solveCongruence
+  proofChain env ``PFInt.exactTable ``PFInt.vanishHigh
+  proofChain env ``PFInt.exactTable ``PFInt.vanishLast
+  proofChain env ``PFInt.exactTable ``PFInt.fourColumns
+  proofChain env ``PFInt.exactResidual ``PFInt.residualGenerator
+  proofChain env ``PFInt.exactResidual ``PFInt.exactTable
+  proofChain env ``PFInt.exactResidual ``PFInt.liftRepresentation
+  proofChain env ``PFInt.exactResidual ``PFInt.real_exact
+  proofChain env ``PFInt.actual_precision ``PFInt.exact
+  proofChain env ``PFInt.actual_precision ``PFInt.fourColumns
+  proofChain env ``PFInt.actual_precision ``PFInt.real_exact
+  proofChain env ``PFInt.actual_pair ``PFInt.exact
+  proofChain env ``PFInt.actual_pair ``PFInt.pair_exact
+  proofChain env ``PFInt.actual_pair ``PFInt.probeK3
+  proofChain env ``PFInt.residualHeight ``PFInt.integerHeight
+  proofChain env ``PFInt.residualHeight ``PFInt.solveCongruence
+  proofChain env ``PFInt.residualHeight ``PFInt.unitPower
+  proofChain env ``PFInt.residualHeight ``PFInt.exactTable
+  proofChain env ``PFInt.residualHeight ``PFInt.decompose
+  proofChain env ``PFInt.pairHeight ``PFInt.integerHeight
+  proofChain env ``PFInt.pairHeight ``PFInt.probeK3
+  proofChain env ``PFInt.pairHeight ``PFInt.unitPower
+  proofChain env ``PFInt.graphDegree ``PFInt.graphExpansion
+  proofChain env ``PFInt.graphLift ``PFInt.liftColumns
+  proofChain env ``PFInt.graphLift ``PFInt.graphExpansion
+  proofChain env ``PFInt.graphTorsion ``PFInt.graphLift
+  proofChain env ``PFInt.graphTorsion ``PFInt.liftColumns
+  proofChain env ``PFInt.graphTorsion ``PFInt.graphExpansion
+  proofChain env ``PFInt.graphCancellation ``PFInt.graphLift
+  proofChain env ``PFInt.graphCancellation ``PFInt.liftColumns
+  proofChain env ``PFInt.graphCancellation ``PFInt.graphExpansion
+  proofChain env ``PFCap.all_denominators ``PFCap.step
+  proofChain env ``PFCap.all_denominators ``PFCap.denominator
+  proofChain env ``PFCap.all_denominators ``PFCap.exponent_dvd
+  proofChain env ``PFCap.all_denominators ``PFCap.exactDenominators
+  proofChain env ``PFCap.two_part ``PFCap.degree_two
+  proofChain env ``PFLoc.finiteInjective ``PFLoc.finiteKernel
+  proofChain env ``PFLoc.readoutKernel ``PFLoc.finiteKernel
+  proofChain env ``PFLoc.readoutInjective ``PFLoc.readoutKernel
+  proofChain env ``PFLoc.readoutInjective ``PFLoc.finiteKernel

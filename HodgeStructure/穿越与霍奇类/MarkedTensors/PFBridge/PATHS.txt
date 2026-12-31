@@ -1,0 +1,52 @@
+import PFAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PFBridge."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PFBridge.compatible ``PFBridge.killFixed
+  proofChain env ``PFBridge.oneUpgrade ``PFBridge.killFixed
+  proofChain env ``PFBridge.oneUpgrade ``PFBridge.compatible
+  proofChain env ``PFBridge.straightening ``PFBridge.interpolate
+  proofChain env ``PFBridge.straightening ``PFBridge.descend
+  proofChain env ``PFBridge.Ext.triangle_coeff ``PFBridge.Ext.triangle
+  proofChain env ``PFBridge.Ext.triangle_coeff ``PFBridge.Ext.bits_coeff
+  proofChain env ``PFBridge.Ext.square_zero ``PFBridge.Ext.shear_h
+  proofChain env ``PFBridge.Ext.square_zero ``PFBridge.Ext.h_square
+  proofChain env ``PFBridge.Ext.no_invariant_lift ``PFBridge.Ext.shear_witness
+  proofChain env ``PFBridge.Ext.no_invariant_lift ``PFBridge.Ext.pass_to_boundary
+  proofChain env ``PFBridge.Ext.no_invariant_lift ``PFBridge.Ext.cup_assoc
+  proofChain env ``PFBridge.Ext.no_invariant_lift ``PFBridge.Ext.singleton_assoc
+  proofChain env ``PFBridge.Ext.no_invariant_lift ``PFBridge.Ext.mask_iff
+  proofChain env ``PFBridge.Ext.no_invariant_lift ``PFBridge.Ext.shear_defect
+  proofChain env ``PFBridge.Ext.no_invariant_lift ``PFBridge.Ext.defect_nonzero
+  proofChain env ``PFBridge.Ext.quadratic_term_necessary ``PFBridge.Ext.no_invariant_lift
+  proofChain env ``PFBridge.Ext.quadratic_term_necessary ``PFBridge.Ext.shear_z
+  proofChain env ``PFBridge.Ext.quadratic_term_necessary ``PFBridge.Ext.triangle
+  proofChain env ``PFBridge.Ext.quadratic_term_necessary ``PFBridge.Ext.cup_append
+  proofChain env ``PFBridge.triangle_reduce ``PFBridge.triangle_readout
+  proofChain env ``PFBridge.triangle_reduce ``PFBridge.divisibleAgainstTorsion
+  proofChain env ``PFBridge.triangle_reduce ``PFBridge.Ext.triangle

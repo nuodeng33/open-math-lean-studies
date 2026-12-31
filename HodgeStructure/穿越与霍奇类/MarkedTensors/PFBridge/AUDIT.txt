@@ -1,0 +1,84 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PFBridge 60a43cb03a0ae8eb77ab73da2ca01311c99a915fdd4b078022b374220e60dde9
+PFCost 6979a1a365802db0c4ffad2fcc6c72c528397bdf89de651093fdf2c2f0e27397
+PFLinear 4b65e8e5b70e29c37d1d2b2acf4610255c3b17ee985789d50f2c6cf2c0d23ab1
+PFExterior d1c48fd28472911fbdecb64f82e77d6b05dfcdc68f7bf4b5bec0701a704ce7c5
+PFMask 90a2756d44ad0109506b6451e1bcbd545e42903fd26b05d302503786912b6616
+PFObstruction ccfdc47eb8dcb7a004853dfcd3815f2dfdc5ae7b14f0cc4de7cd77106a5475df
+PFConsequences 3f4484d67c02cfc3dbff15f0395cf5000be30afd921c0849a13fb501e956cec4
+PFAudit cd705e32be25e6dfe664a8ad9bef3927467ae64dd32d1c7086b8d76a32f34f79
+'PFBridge.killFixed' depends on axioms: [propext]
+'PFBridge.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.divisibleAgainstTorsion' depends on axioms: [propext, Quot.sound]
+'PFBridge.nested_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.ordered_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.straightening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.bits_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.coeff_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.triangle' depends on axioms: [propext, Classical.choice]
+'PFBridge.Ext.triangle_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.primitive' depends on axioms: [propext, Classical.choice]
+'PFBridge.Ext.pairing' depends on axioms: [propext, Classical.choice]
+'PFBridge.Ext.h_square' depends on axioms: [propext, Classical.choice]
+'PFBridge.Ext.shear_h' depends on axioms: [propext, Classical.choice]
+'PFBridge.Ext.shear_z' depends on axioms: [propext, Classical.choice]
+'PFBridge.Ext.shear_defect' depends on axioms: [propext, Classical.choice]
+'PFBridge.Ext.defect_nonzero' depends on axioms: [propext, Classical.choice]
+'PFBridge.Ext.bits_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.mask_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.mask_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.mulOne_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.cup_right_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.cup_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.singleton_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.cup_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.cup_left_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.singleton_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.cup_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.cup_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.pass_to_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.shear_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.no_invariant_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.Ext.triangle_both' depends on axioms: [propext, Classical.choice]
+'PFBridge.Ext.quadratic_term_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.oneUpgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFBridge.escape' depends on axioms: [propext]
+'PFBridge.triangle_readout' depends on axioms: [propext, Classical.choice]
+'PFBridge.triangle_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 41 declarations
+Clean build PASS (local files)
+Inspector f84edd414cf5d6e35ec41aba1eecc33ca957b66f8ce822db8a1fcb9c23230d5e
+PFBridge.compatible -> PFBridge.killFixed
+PFBridge.oneUpgrade -> PFBridge.compatible -> PFBridge.killFixed
+PFBridge.oneUpgrade -> PFBridge.compatible
+PFBridge.straightening -> PFBridge.interpolate
+PFBridge.straightening -> PFBridge.descend
+PFBridge.Ext.triangle_coeff -> PFBridge.Ext.triangle
+PFBridge.Ext.triangle_coeff -> PFBridge.Ext.coeff_congr -> PFBridge.Ext.bits_coeff
+PFBridge.Ext.square_zero -> PFBridge.Ext.shear_h
+PFBridge.Ext.square_zero -> PFBridge.Ext.h_square
+PFBridge.Ext.no_invariant_lift -> PFBridge.Ext.shear_witness
+PFBridge.Ext.no_invariant_lift -> PFBridge.Ext.pass_to_boundary
+PFBridge.Ext.no_invariant_lift -> PFBridge.Ext.pass_to_boundary -> PFBridge.Ext.cup_kill -> PFBridge.Ext.cup_assoc
+PFBridge.Ext.no_invariant_lift -> PFBridge.Ext.pass_to_boundary -> PFBridge.Ext.cup_kill -> PFBridge.Ext.cup_assoc -> PFBridge.Ext.singleton_assoc
+PFBridge.Ext.no_invariant_lift -> PFBridge.Ext.cup_right_congr -> PFBridge.Ext.mulOne_congr -> PFBridge.Ext.mask_coeff -> PFBridge.Ext.mask_iff
+PFBridge.Ext.no_invariant_lift -> PFBridge.Ext.shear_witness -> PFBridge.Ext.shear_defect
+PFBridge.Ext.no_invariant_lift -> PFBridge.Ext.shear_witness -> PFBridge.Ext.defect_nonzero
+PFBridge.Ext.quadratic_term_necessary -> PFBridge.Ext.no_invariant_lift
+PFBridge.Ext.quadratic_term_necessary -> PFBridge.Ext.shear_z
+PFBridge.Ext.quadratic_term_necessary -> PFBridge.Ext.triangle_both -> PFBridge.Ext.triangle
+PFBridge.Ext.quadratic_term_necessary -> PFBridge.Ext.cup_append
+PFBridge.triangle_reduce -> PFBridge.triangle_readout
+PFBridge.triangle_reduce -> PFBridge.divisibleAgainstTorsion
+PFBridge.triangle_reduce -> PFBridge.triangle_readout -> PFBridge.Ext.triangle
+Proof term paths PASS: 23
+Local module replay PASS 8
+leanchecker --fresh PFAudit
+replaying PFAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3088

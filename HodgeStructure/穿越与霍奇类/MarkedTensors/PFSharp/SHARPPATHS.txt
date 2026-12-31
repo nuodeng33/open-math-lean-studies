@@ -1,0 +1,74 @@
+import PFSharpAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PFStar.","PFThree.","PFChannel.","PFPeriod.","PFDiagram.","PFGram."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PFStar.twice ``PFStar.allTranspositions
+  proofChain env ``PFStar.difference ``PFStar.allTranspositions
+  proofChain env ``PFStar.difference ``PFStar.twice
+  proofChain env ``PFStar.criterion ``PFStar.twice
+  proofChain env ``PFStar.criterion ``PFStar.difference
+  proofChain env ``PFStar.kernel ``PFStar.criterion
+  proofChain env ``PFStar.adjacentCriterion ``PFStar.kernel
+  proofChain env ``PFStar.fullKernel ``PFStar.adjacentCriterion
+  proofChain env ``PFStar.fullKernel ``PFStar.difference
+  proofChain env ``PFStar.missing ``PFStar.fullKernel
+  proofChain env ``PFStar.missing ``PFStar.criterion
+  proofChain env ``PFStar.missing ``PFStar.allTranspositions
+  proofChain env ``PFThree.sixMixed ``PFThree.p1
+  proofChain env ``PFThree.sixMixed ``PFThree.p2
+  proofChain env ``PFThree.sixMixed ``PFThree.p3
+  proofChain env ``PFThree.oddReadout ``PFThree.p1
+  proofChain env ``PFThree.oddReadout ``PFThree.p2
+  proofChain env ``PFThree.oddReadout ``PFThree.p3
+  proofChain env ``PFThree.transfer ``PFThree.marked
+  proofChain env ``PFThree.integral ``PFThree.marked
+  proofChain env ``PFThree.cyclicRoots ``PFThree.cyclic
+  proofChain env ``PFChannel.construct ``PFChannel.row
+  proofChain env ``PFChannel.exactFit ``PFChannel.construct
+  proofChain env ``PFChannel.exactFit ``PFChannel.necessary
+  proofChain env ``PFChannel.kernel ``PFChannel.construct
+  proofChain env ``PFChannel.kernel ``PFChannel.necessary
+  proofChain env ``PFChannel.injectiveOnImage ``PFChannel.kernel
+  proofChain env ``PFChannel.injectiveOnImage ``PFChannel.row
+  proofChain env ``PFChannel.classification ``PFChannel.subtractValue
+  proofChain env ``PFChannel.classification ``PFChannel.subtractScalar
+  proofChain env ``PFChannel.classification ``PFChannel.kernel
+  proofChain env ``PFChannel.classification ``PFChannel.necessary
+  proofChain env ``PFChannel.classification ``PFChannel.row
+  proofChain env ``PFPeriod.rankCount ``PFPeriod.riordan
+  proofChain env ``PFPeriod.firstValues ``PFPeriod.riordan
+  proofChain env ``PFPeriod.firstValues ``PFPeriod.rankCount
+  proofChain env ``PFDiagram.recover ``PFDiagram.higher
+  proofChain env ``PFDiagram.combine ``PFDiagram.recover
+  proofChain env ``PFDiagram.combine ``PFDiagram.higher
+  proofChain env ``PFDiagram.combine ``PFStar.allTranspositions
+  proofChain env ``PFDiagram.combine ``PFStar.twice
+  proofChain env ``PFDiagram.combine ``PFStar.difference
+  proofChain env ``PFDiagram.combine ``PFStar.criterion
+  proofChain env ``PFDiagram.combine ``PFStar.kernel
+  proofChain env ``PFDiagram.combine ``PFStar.adjacentCriterion

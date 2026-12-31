@@ -1,0 +1,125 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PFSurface 59657e6e3c8a6fb308692064775f40aa2c758e7bc7636d734bb5364447a34d16
+PFPrecision 1ea9f7547334730dae83994575d885d452525695d3dd5bc35344d752adf1c108
+PFColumns db6d8c153d0f537dd137cf5fc401ad98fde5d5eee13e15b69275a8f8e1aeb91c
+PFCap 116fbde2a9c26fc44e9623c3168a6d74bc018db4fac41528578a9e42a73e4e2b
+PFHeight 1963c2277d6139617307cc26342c63744d72029da546a135d2adbc1f924098b8
+PFValuation 87f03ebd10125c4b217e5b34381952d2b3feef813895232e88d6bf5222e80a69
+PFGraph 7e9636523cc2fd3a8e4a980176d8a6a920dfa376110635940ff99766f28b805b
+PFDeletion e95a791f9f4ab0048302e48066e364ec7e347fdd401ca036101a91734b483343
+PFIntAudit ad04cf7eececd29304f256096fe6cd29b98b3d3daf869b5b0ebc7dc2c2173424
+'PFInt.fourColumns' depends on axioms: [propext]
+'PFInt.targetUnit' depends on axioms: [propext]
+'PFInt.probeK3' depends on axioms: [propext]
+'PFInt.defectK3' does not depend on any axioms
+'PFInt.shift_isometry' depends on axioms: [propext, Quot.sound]
+'PFInt.shift_fixes_h' depends on axioms: [propext]
+'PFInt.separation' depends on axioms: [propext]
+'PFInt.liftColumns' depends on axioms: [propext, Quot.sound]
+'PFInt.restriction' depends on axioms: [propext, Quot.sound]
+'PFInt.torsion' depends on axioms: [propext, Quot.sound]
+'PFInt.integralCancellation' depends on axioms: [propext, Quot.sound]
+'PFInt.primitive' depends on axioms: [propext, Quot.sound]
+'PFInt.pairing' depends on axioms: [propext, Quot.sound]
+'PFInt.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFInt.odd_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFInt.forced_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFInt.solveCongruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFInt.read_relation' depends on axioms: [propext, Quot.sound]
+'PFInt.real_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFInt.pair_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFCap.step' depends on axioms: [propext]
+'PFCap.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFCap.exactDenominators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFCap.exponent_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFCap.all_denominators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFCap.degree_two' depends on axioms: [propext]
+'PFCap.two_part' depends on axioms: [propext]
+'PFCap.degree_four' depends on axioms: [propext]
+'PFInt.decompose' depends on axioms: [propext, Quot.sound]
+'PFInt.liftRepresentation' depends on axioms: [propext]
+'PFInt.vanishHigh' depends on axioms: [propext]
+'PFInt.vanishLast' depends on axioms: [propext]
+'PFInt.residualGenerator' depends on axioms: [propext]
+'PFInt.exactTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFInt.exactResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFInt.actual_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFInt.actual_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFInt.unitPower' depends on axioms: [propext]
+'PFInt.integerHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFInt.residualHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFInt.pairHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFInt.blockedForever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFInt.graphExpansion' depends on axioms: [propext]
+'PFInt.graphDegree' depends on axioms: [propext]
+'PFInt.graphLift' depends on axioms: [propext, Quot.sound]
+'PFInt.graphTorsion' depends on axioms: [propext, Quot.sound]
+'PFInt.graphCancellation' depends on axioms: [propext, Quot.sound]
+'PFInt.graphPrimitive' depends on axioms: [propext, Quot.sound]
+'PFInt.graphPairing' depends on axioms: [propext, Quot.sound]
+'PFLoc.finiteKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFLoc.finiteInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFLoc.readoutKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PFLoc.readoutInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 53 declarations
+Clean build PASS (local files)
+Inspector 2d9b32124a5661f1eb3e0e6c24b3b7672f207f2da1e274f28f92cad7519d24a1
+PFInt.restriction -> PFInt.liftColumns
+PFInt.torsion -> PFInt.restriction -> PFInt.liftColumns
+PFInt.integralCancellation -> PFInt.restriction -> PFInt.liftColumns
+PFInt.odd_mask -> PFInt.exact
+PFInt.real_exact -> PFInt.read_relation -> PFInt.fourColumns
+PFInt.real_exact -> PFInt.read_relation
+PFInt.real_exact -> PFInt.read_relation -> PFInt.targetUnit
+PFInt.real_exact -> PFInt.solveCongruence
+PFInt.pair_exact -> PFInt.probeK3
+PFInt.pair_exact -> PFInt.solveCongruence
+PFInt.exactTable -> PFInt.decompose
+PFInt.exactTable -> PFInt.solveCongruence
+PFInt.exactTable -> PFInt.vanishHigh
+PFInt.exactTable -> PFInt.vanishLast
+PFInt.exactTable -> PFInt.fourColumns
+PFInt.exactResidual -> PFInt.residualGenerator
+PFInt.exactResidual -> PFInt.exactTable
+PFInt.exactResidual -> PFInt.liftRepresentation
+PFInt.exactResidual -> PFInt.real_exact
+PFInt.actual_precision -> PFInt.exact
+PFInt.actual_precision -> PFInt.fourColumns
+PFInt.actual_precision -> PFInt.real_exact
+PFInt.actual_pair -> PFInt.exact
+PFInt.actual_pair -> PFInt.pair_exact
+PFInt.actual_pair -> PFInt.probeK3
+PFInt.residualHeight -> PFInt.integerHeight
+PFInt.residualHeight -> PFInt.real_exact -> PFInt.solveCongruence
+PFInt.residualHeight -> PFInt.integerHeight -> PFInt.unitPower
+PFInt.residualHeight -> PFInt.exactResidual -> PFInt.exactTable
+PFInt.residualHeight -> PFInt.exactResidual -> PFInt.exactTable -> PFInt.decompose
+PFInt.pairHeight -> PFInt.integerHeight
+PFInt.pairHeight -> PFInt.pair_exact -> PFInt.probeK3
+PFInt.pairHeight -> PFInt.integerHeight -> PFInt.unitPower
+PFInt.graphDegree -> PFInt.graphExpansion
+PFInt.graphLift -> PFInt.liftColumns
+PFInt.graphLift -> PFInt.graphExpansion
+PFInt.graphTorsion -> PFInt.graphLift
+PFInt.graphTorsion -> PFInt.graphLift -> PFInt.liftColumns
+PFInt.graphTorsion -> PFInt.graphLift -> PFInt.graphExpansion
+PFInt.graphCancellation -> PFInt.graphLift
+PFInt.graphCancellation -> PFInt.graphLift -> PFInt.liftColumns
+PFInt.graphCancellation -> PFInt.graphLift -> PFInt.graphExpansion
+PFCap.all_denominators -> PFCap.exactDenominators -> PFCap.denominator -> PFCap.step
+PFCap.all_denominators -> PFCap.exactDenominators -> PFCap.denominator
+PFCap.all_denominators -> PFCap.exponent_dvd
+PFCap.all_denominators -> PFCap.exactDenominators
+PFCap.two_part -> PFCap.degree_two
+PFLoc.finiteInjective -> PFLoc.finiteKernel
+PFLoc.readoutKernel -> PFLoc.finiteKernel
+PFLoc.readoutInjective -> PFLoc.readoutKernel
+PFLoc.readoutInjective -> PFLoc.readoutKernel -> PFLoc.finiteKernel
+Proof term paths PASS: 51
+Local module replay PASS 9
+leanchecker --fresh PFIntAudit
+replaying PFIntAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3009
