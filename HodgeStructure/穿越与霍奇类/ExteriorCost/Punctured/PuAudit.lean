@@ -1,0 +1,37 @@
+import PuSingle
+
+#print axioms Punctured.Page
+#print axioms Punctured.Pull
+#print axioms Punctured.Edge
+#print axioms Punctured.Edge.full
+#print axioms Punctured.Edge.middle
+#print axioms Punctured.Edge.separate
+#print axioms Punctured.spans
+#print axioms Punctured.hits
+#print axioms Punctured.linear
+#print axioms Punctured.spans_grade
+#print axioms Punctured.Edge.here
+#print axioms Punctured.Edge.one
+#print axioms Punctured.Edge.reduce
+#print axioms Punctured.Edge.erase
+#print axioms Punctured.Tower
+#print axioms Punctured.Tower.poles
+#print axioms Punctured.Tower.view
+#print axioms Punctured.Tower.one
+#print axioms Punctured.no_poles
+#print axioms Punctured.Tower.clean
+#print axioms Punctured.products
+#print axioms Punctured.sum_products
+#print axioms Punctured.vert
+#print axioms Punctured.twist
+#print axioms Punctured.vert_twist
+#print axioms Punctured.vert_sum
+#print axioms Punctured.vert_read
+#print axioms Punctured.axis
+#print axioms Punctured.grd
+#print axioms Punctured.Support
+#print axioms Punctured.axis_grade
+#print axioms Punctured.Support.extract
+#print axioms Punctured.exact_values
+#print axioms Punctured.hit_value
+#print axioms Punctured.single_test

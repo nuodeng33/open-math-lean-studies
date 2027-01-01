@@ -1,0 +1,48 @@
+import PuSingle
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Punctured."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Punctured.single_test ``Punctured.Edge.full
+  proofChain env ``Punctured.single_test ``Punctured.Edge.middle
+  proofChain env ``Punctured.single_test ``Punctured.Edge.separate
+  proofChain env ``Punctured.single_test ``Punctured.hits
+  proofChain env ``Punctured.single_test ``Punctured.linear
+  proofChain env ``Punctured.single_test ``Punctured.spans_grade
+  proofChain env ``Punctured.single_test ``Punctured.Edge.one
+  proofChain env ``Punctured.single_test ``Punctured.Edge.reduce
+  proofChain env ``Punctured.single_test ``Punctured.Edge.erase
+  proofChain env ``Punctured.single_test ``Punctured.Tower.one
+  proofChain env ``Punctured.single_test ``Punctured.no_poles
+  proofChain env ``Punctured.single_test ``Punctured.Tower.clean
+  proofChain env ``Punctured.single_test ``Punctured.sum_products
+  proofChain env ``Punctured.single_test ``Punctured.vert_twist
+  proofChain env ``Punctured.single_test ``Punctured.vert_sum
+  proofChain env ``Punctured.single_test ``Punctured.vert_read
+  proofChain env ``Punctured.single_test ``Punctured.axis_grade
+  proofChain env ``Punctured.single_test ``Punctured.Support.extract
+  proofChain env ``Punctured.single_test ``Punctured.exact_values
+  proofChain env ``Punctured.single_test ``Punctured.hit_value

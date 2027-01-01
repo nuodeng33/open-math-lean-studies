@@ -1,0 +1,133 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+MiddleReturnCut 76575285ef75935dada6dada99eb01f6610b014a2f2886d8d6d26d91e069ce1c
+MiddleReturnParts 505945d48aeeeb93728a655f50b9d15feda8aa9b81e0f88a1c864b515facc4cb
+MiddleReturnMultiplication f2b87dc90f9a953792093d7514d16fe381422179ecade1a69a4acfbbd38da4a1
+MiddleReturnSwap 7f308e48223e6fd1f1dc6c0529e4d4985db1ab182bea72149188eb48e7c9828c
+MiddleReturnCorner 5187c54a621f647f942ba0179b8604c0104388a0c980f816f56ae1ce49fb5f35
+MiddleReturnApply 0b6cf281387a1506e4bf5d82a8bf34f45299b785cb1d35ba373b11ad02d9f9c6
+MiddleReturnReflect 5ffa7d7765821059dea7c9373276fe0a2ec7c65a50af9a6ae3cdeab553dfa9a3
+MiddleReturnLift 0cd1d13b367d955cad9c7b375dd10d686d4d49e7a64bfdddaf8f7a3bf957d3b4
+MiddleReturnKernel 22e3cbd9b299caf8cf4f83f808d8bf17c01e0df9e203f75c3bace18cf716ea57
+MiddleReturnSpecial 5639fe0e285d0731969004d0079c28ce1bdd33951b7c40336263574700b98609
+MiddleReturnNonzero a68b4e6b19a82dee56f7877d2fbc20024da56c007f949d647de2ea3de52e5a70
+MiddleReturnHyperplane c9963b1f300ff118b46109c7b667c0c896213196eeca4a81c096e78d36e5406a
+MiddleReturnSigns 36b9fce0d4f8ef18a5d70456b3a0ceafed0de2c5ec6f3d8c37f008142abcdec3
+MiddleReturnDirect 797bc9a5e9edbe3ae680b5f92fdc6d2bf7ad3bd12e98600322aa0225eda2215c
+MiddleReturnDual 676190d19f918ccd0610e9fa30c7991ccb3b6e9b7b96492b57c2096910cfe4bd
+MiddleReturnModel 62d5cd0d42a4972d0958507fb8c7597d4e5e53fc19c283b8365096b2a39ba2dc
+MiddleReturnRows b7ab34823d740573e46b664fbcd7cd39296e29f08b20de70cb979b69ae8fde11
+MiddleReturnTogether becccb3165a080a963fb3857a5e136485e95065f9ea147a5e2b9a08059c25f8c
+MiddleReturnNormal 8121c9efd9d545ba55b29eb824efb2f0840106f86a0e41989046da31388b4b76
+MiddleReturnFull 3b30af37fce1d557b51f1015da19eb807397836160a8e0ce8ba51d2562ba77ea
+MiddleReturnMain 2a92f704ea902b4e6d9c6e8b863042305ab61352da623af00da4078ca29d0090
+MiddleReturnAudit 6de4d4ca8c210042e04b99858ed36970fe6ee78c24529921f97ba0e9a35cb7a9
+'MiddleReturn.cut_left' does not depend on any axioms
+'MiddleReturn.cut_right' does not depend on any axioms
+'MiddleReturn.cut_idem' depends on axioms: [propext]
+'MiddleReturn.parts_sum' depends on axioms: [propext]
+'MiddleReturn.parts_split' depends on axioms: [propext]
+'MiddleReturn.switch_left' depends on axioms: [propext]
+'MiddleReturn.switch_right' depends on axioms: [propext]
+'MiddleReturn.invertible_of_sides' does not depend on any axioms
+'MiddleReturn.exchange' depends on axioms: [propext, Classical.choice]
+'MiddleReturn.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.clip_one' does not depend on any axioms
+'MiddleReturn.clip_left' does not depend on any axioms
+'MiddleReturn.clip_right' does not depend on any axioms
+'MiddleReturn.clipped_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.reflect_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.lift_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.unit_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.unit_on_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.pencil_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.pencil_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.powers_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.avoid_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.pencil_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.scalar_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.perturbed_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.diagonal_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.sign_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.surface_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.dual_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.tested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.test_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.test_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.normalize_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.summand' depends on axioms: [propext]
+'MiddleReturn.widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.vary_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleReturn.one_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 40 declarations
+Clean build PASS (local files)
+Inspector bc8755723e2d38c5a55fea5edf061b8c44892e33674f5313e5b382fb3897cf92
+MiddleReturn.one_return -> MiddleReturn.summand -> MiddleReturn.cut_idem -> MiddleReturn.cut_left
+MiddleReturn.one_return -> MiddleReturn.summand -> MiddleReturn.cut_idem
+MiddleReturn.one_return -> MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product -> MiddleReturn.exchange -> MiddleReturn.switch_left
+MiddleReturn.one_return -> MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product -> MiddleReturn.exchange -> MiddleReturn.switch_right
+MiddleReturn.one_return -> MiddleReturn.test_large -> MiddleReturn.test_all -> MiddleReturn.unit_ker -> MiddleReturn.invertible_of_sides
+MiddleReturn.one_return -> MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product -> MiddleReturn.exchange
+MiddleReturn.one_return -> MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product -> MiddleReturn.reflect_corner -> MiddleReturn.repair
+MiddleReturn.one_return -> MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product -> MiddleReturn.reflect_corner -> MiddleReturn.clip_left
+MiddleReturn.one_return -> MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product -> MiddleReturn.reflect_corner -> MiddleReturn.clip_right
+MiddleReturn.one_return -> MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product -> MiddleReturn.reflect_corner -> MiddleReturn.clipped_error
+MiddleReturn.one_return -> MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product -> MiddleReturn.reflect_corner
+MiddleReturn.one_return -> MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product -> MiddleReturn.in_range
+MiddleReturn.one_return -> MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product
+MiddleReturn.one_return -> MiddleReturn.vary_target -> MiddleReturn.recover
+MiddleReturn.one_return -> MiddleReturn.test_large -> MiddleReturn.test_all -> MiddleReturn.unit_ker
+MiddleReturn.one_return -> MiddleReturn.vary_target -> MiddleReturn.widen -> MiddleReturn.unit_on_projector
+MiddleReturn.one_return -> MiddleReturn.test_large -> MiddleReturn.pencil_large -> MiddleReturn.pencil_exceptions -> MiddleReturn.pencil_at
+MiddleReturn.one_return -> MiddleReturn.test_large -> MiddleReturn.pencil_large -> MiddleReturn.pencil_exceptions
+MiddleReturn.one_return -> MiddleReturn.test_large -> MiddleReturn.pencil_large -> MiddleReturn.avoid_cast -> MiddleReturn.powers_inj
+MiddleReturn.one_return -> MiddleReturn.test_large -> MiddleReturn.pencil_large -> MiddleReturn.avoid_cast
+MiddleReturn.one_return -> MiddleReturn.test_large -> MiddleReturn.pencil_large
+MiddleReturn.one_return -> MiddleReturn.test_large -> MiddleReturn.test_all -> MiddleReturn.scalar_ker
+MiddleReturn.one_return -> MiddleReturn.test_large -> MiddleReturn.test_all -> MiddleReturn.tested -> MiddleReturn.perturbed_ker
+MiddleReturn.one_return -> MiddleReturn.test_large -> MiddleReturn.test_all -> MiddleReturn.tested -> MiddleReturn.diagonal_ker
+MiddleReturn.one_return -> MiddleReturn.test_large -> MiddleReturn.test_all -> MiddleReturn.tested -> MiddleReturn.surface_ker -> MiddleReturn.sign_ker
+MiddleReturn.one_return -> MiddleReturn.test_large -> MiddleReturn.test_all -> MiddleReturn.tested -> MiddleReturn.surface_ker
+MiddleReturn.one_return -> MiddleReturn.test_large -> MiddleReturn.test_all -> MiddleReturn.tested -> MiddleReturn.dual_ker
+MiddleReturn.one_return -> MiddleReturn.test_large -> MiddleReturn.test_all -> MiddleReturn.tested
+MiddleReturn.one_return -> MiddleReturn.test_large -> MiddleReturn.test_all
+MiddleReturn.one_return -> MiddleReturn.test_large
+MiddleReturn.one_return -> MiddleReturn.summand
+MiddleReturn.one_return -> MiddleReturn.vary_target -> MiddleReturn.widen
+MiddleReturn.one_return -> MiddleReturn.vary_target
+MiddleReturn.parts_split -> MiddleReturn.parts_sum
+MiddleReturn.normalize_image -> MiddleReturn.normalize
+MiddleReturn.normalize_image -> MiddleReturn.normalize -> MiddleReturn.unit_on_projector
+MiddleReturn.normalize_image -> MiddleReturn.normalize -> MiddleReturn.unit_on_projector -> MiddleReturn.unit_ker
+MiddleReturn.normalize_image -> MiddleReturn.normalize -> MiddleReturn.unit_on_projector -> MiddleReturn.unit_ker -> MiddleReturn.invertible_of_sides
+MiddleReturn.vary_target -> MiddleReturn.widen
+MiddleReturn.vary_target -> MiddleReturn.widen -> MiddleReturn.unit_on_projector
+MiddleReturn.vary_target -> MiddleReturn.recover
+MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product -> MiddleReturn.reflect_corner
+MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product -> MiddleReturn.exchange
+MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product -> MiddleReturn.in_range
+MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product -> MiddleReturn.reflect_corner -> MiddleReturn.repair
+MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product
+MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product -> MiddleReturn.reflect_corner -> MiddleReturn.clip_left
+MiddleReturn.vary_target -> MiddleReturn.recover -> MiddleReturn.lift_product -> MiddleReturn.reflect_corner -> MiddleReturn.clip_right
+MiddleReturn.test_large -> MiddleReturn.test_all -> MiddleReturn.tested -> MiddleReturn.surface_ker -> MiddleReturn.sign_ker
+MiddleReturn.test_large -> MiddleReturn.test_all -> MiddleReturn.tested -> MiddleReturn.surface_ker
+MiddleReturn.test_large -> MiddleReturn.test_all -> MiddleReturn.tested -> MiddleReturn.perturbed_ker
+MiddleReturn.test_large -> MiddleReturn.pencil_large -> MiddleReturn.avoid_cast -> MiddleReturn.powers_inj
+MiddleReturn.test_large -> MiddleReturn.test_all -> MiddleReturn.scalar_ker
+MiddleReturn.test_large -> MiddleReturn.test_all -> MiddleReturn.tested -> MiddleReturn.dual_ker
+MiddleReturn.test_large -> MiddleReturn.test_all -> MiddleReturn.tested -> MiddleReturn.diagonal_ker
+MiddleReturn.test_large -> MiddleReturn.test_all -> MiddleReturn.unit_ker
+MiddleReturn.test_large -> MiddleReturn.pencil_large -> MiddleReturn.pencil_exceptions -> MiddleReturn.pencil_at
+MiddleReturn.test_large -> MiddleReturn.test_all
+MiddleReturn.summand -> MiddleReturn.cut_idem -> MiddleReturn.cut_left
+MiddleReturn.summand -> MiddleReturn.cut_idem
+Proof term paths PASS: 60
+Local module replay PASS 22
+leanchecker --fresh MiddleReturnAudit
+replaying MiddleReturnAudit with --fresh
+Kernel replay PASS

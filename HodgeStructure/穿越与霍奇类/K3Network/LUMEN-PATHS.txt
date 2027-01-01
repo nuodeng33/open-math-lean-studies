@@ -1,0 +1,49 @@
+import LumenAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSLumen." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSLumen."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSLumen.spectral ``KSLumen.lifted
+  proofChain env ``KSLumen.spectral ``KSLumen.rows
+  proofChain env ``KSLumen.spectral ``KSLumen.incidence
+  proofChain env ``KSLumen.spectral ``KSLumen.separates
+  proofChain env ``KSLumen.spectral ``KSLumen.one_of_two
+  proofChain env ``KSLumen.spectral ``KSLumen.support
+  proofChain env ``KSLumen.spectral ``KSLumen.sum_bound
+  proofChain env ``KSLumen.spectral ``KSLumen.budget
+  proofChain env ``KSLumen.spectral ``KSLumen.center_rank
+  proofChain env ``KSLumen.spectral ``KSLumen.no_centers
+  proofChain env ``KSLumen.spectral ``KSLumen.line_count
+  proofChain env ``KSLumen.spectral ``KSLumen.start
+  proofChain env ``KSLumen.spectral ``KSLumen.fifth
+  proofChain env ``KSLumen.spectral ``KSLumen.fifth_le
+  proofChain env ``KSLumen.spectral ``KSLumen.spin_size
+  proofChain env ``KSLumen.spectral ``KSLumen.two_ends
+  proofChain env ``KSLumen.spectral ``KSLumen.compare
+  proofChain env ``KSLumen.spectral ``KSLumen.no_wedge
+  proofChain env ``KSLumen.spectral ``KSLumen.no_spin
+  proofChain env ``KSLumen.spectral ``KSLumen.small_table

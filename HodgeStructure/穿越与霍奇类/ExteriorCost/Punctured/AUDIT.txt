@@ -1,0 +1,74 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PuLayer b639718bf10d03f9aafee1529e1efc070e61b74a3d8fc7ea85bc2e59404d4bec
+PuMeridian 338649215fdbacb69b4505d317689bde99286d040bb9831a0cfc40ff1c9070c6
+PuReduce 28212c1127dbd750b3ae40b4901596738b4aeac41e67ec7862632426606c184b
+PuStair e7374d865cea471d941f17dbf0bba3dce5325332bde7c6600b8dd61a716bed66
+PuEval 308f3a42393eee62b49db064278501afd5c184ee7108ed840f0740ffee39f04c
+PuExtract f216da0f91f067662ed3d9fd197df5870342407bc5a3ba291c28049a8131c60b
+PuSingle 409775dd519b7a25fc6a8536841d9bdc48723061d2ff8d23863f679ae5bd5b47
+PuAudit 1e712062da3e4f372dbcc111b24ec457e0927d6d0e046cb9cdec804fc15a3234
+'Punctured.Page' depends on axioms: [propext]
+'Punctured.Pull' depends on axioms: [propext]
+'Punctured.Edge' depends on axioms: [propext]
+'Punctured.Edge.full' depends on axioms: [propext]
+'Punctured.Edge.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.Edge.separate' depends on axioms: [propext]
+'Punctured.spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.spans_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.Edge.here' depends on axioms: [propext]
+'Punctured.Edge.one' depends on axioms: [propext]
+'Punctured.Edge.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.Edge.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.Tower' depends on axioms: [propext]
+'Punctured.Tower.poles' depends on axioms: [propext]
+'Punctured.Tower.view' depends on axioms: [propext, Quot.sound]
+'Punctured.Tower.one' depends on axioms: [propext]
+'Punctured.no_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.Tower.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.sum_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.vert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.twist' does not depend on any axioms
+'Punctured.vert_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.vert_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.vert_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.axis' does not depend on any axioms
+'Punctured.grd' depends on axioms: [propext]
+'Punctured.Support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.axis_grade' depends on axioms: [propext]
+'Punctured.Support.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.exact_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.hit_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.single_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 35 declarations
+Clean build PASS (base and local files)
+Inspector 5fa6dff448449a58c861c4bb2fa70de31b226925e50e89e863949121f69bf143
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.Tower.clean -> Punctured.Edge.erase -> Punctured.Edge.separate -> Punctured.Edge.full
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.Tower.clean -> Punctured.Edge.erase -> Punctured.Edge.reduce -> Punctured.Edge.middle
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.Tower.clean -> Punctured.Edge.erase -> Punctured.Edge.separate
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.sum_products -> Punctured.linear -> Punctured.hits
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.sum_products -> Punctured.linear
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.Tower.clean -> Punctured.Edge.erase -> Punctured.spans_grade
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.Tower.clean -> Punctured.Tower.one -> Punctured.Edge.one
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.Tower.clean -> Punctured.Edge.erase -> Punctured.Edge.reduce
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.Tower.clean -> Punctured.Edge.erase
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.Tower.clean -> Punctured.Tower.one
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.Tower.clean -> Punctured.no_poles
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.Tower.clean
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.sum_products
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.Support.extract -> Punctured.vert_read -> Punctured.vert_twist
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.Support.extract -> Punctured.vert_read -> Punctured.vert_sum
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.Support.extract -> Punctured.vert_read
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.axis_grade
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values -> Punctured.Support.extract
+Punctured.single_test -> Punctured.hit_value -> Punctured.exact_values
+Punctured.single_test -> Punctured.hit_value
+Proof term paths PASS: 20
+Additional module replay PASS 8
+leanchecker --fresh PuAudit
+replaying PuAudit with --fresh
+Kernel replay PASS

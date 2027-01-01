@@ -1,0 +1,60 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+LumenIncidence 4307d03d9ac2c4bcf84b3520e95fd292d3acbdb7afa9836c3f6fa5f8a4b5ad7c
+LumenSupport 3ae8797cb021e12eb6373af5ab1551079f78c25ada74427786b49bba41eb8564
+LumenBudget 1e09defedf6b92e2ad8cb54659cf84420d3e74d5ab381c8dcb4f4041b5b5797f
+LumenCenter 763a3f3cee50a27153322ccf77bb283184620802b9a5ad6ab32b7ef3b32f791f
+LumenSize 5153ab33977829bca34796f26583e1216ee3b359316e22f58385c4b28e496f39
+LumenFlag 2ec17c18b70723fe7605db53af0dc16f9c4f0e8acc8c6c0e3ec1e271ade7cbb6
+LumenSpectral 0d4f87f28ae937714d7d1966eabbe8b6a67bab9ceebb275048eacdaf7769a179
+LumenAudit 82d1d2731048e0b82949aba49a3f7578a14412406569812457c2ca253b76fa00
+'KSLumen.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.one_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.center_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.no_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.line_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.fifth_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.spin_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.two_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.no_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.no_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.small_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSLumen.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 21 declarations
+Clean build PASS (local files)
+Inspector 0f058e896a50740399d8e427001a715b4648db490a6f69c25730b421b98b6d60
+KSLumen.spectral -> KSLumen.budget -> KSLumen.incidence -> KSLumen.rows -> KSLumen.lifted
+KSLumen.spectral -> KSLumen.budget -> KSLumen.incidence -> KSLumen.rows
+KSLumen.spectral -> KSLumen.budget -> KSLumen.incidence
+KSLumen.spectral -> KSLumen.budget -> KSLumen.support -> KSLumen.separates
+KSLumen.spectral -> KSLumen.budget -> KSLumen.support -> KSLumen.one_of_two
+KSLumen.spectral -> KSLumen.budget -> KSLumen.support
+KSLumen.spectral -> KSLumen.budget -> KSLumen.sum_bound
+KSLumen.spectral -> KSLumen.budget
+KSLumen.spectral -> KSLumen.no_centers -> KSLumen.center_rank
+KSLumen.spectral -> KSLumen.no_centers
+KSLumen.spectral -> KSLumen.small_table -> KSLumen.line_count
+KSLumen.spectral -> KSLumen.no_wedge -> KSLumen.fifth -> KSLumen.start
+KSLumen.spectral -> KSLumen.no_wedge -> KSLumen.fifth
+KSLumen.spectral -> KSLumen.no_wedge -> KSLumen.fifth_le
+KSLumen.spectral -> KSLumen.no_spin -> KSLumen.spin_size
+KSLumen.spectral -> KSLumen.no_wedge -> KSLumen.compare -> KSLumen.two_ends
+KSLumen.spectral -> KSLumen.no_wedge -> KSLumen.compare
+KSLumen.spectral -> KSLumen.no_wedge
+KSLumen.spectral -> KSLumen.no_spin
+KSLumen.spectral -> KSLumen.small_table
+Proof term paths PASS: 20
+Local module replay PASS 8
+leanchecker --fresh LumenAudit
+replaying LumenAudit with --fresh
+Kernel replay PASS

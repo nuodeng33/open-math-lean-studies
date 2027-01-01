@@ -1,0 +1,60 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SweepPfPairs 7856ea6694ba45f895404e10a4c8180e0f7ea417b15c75627065e677f82f1669
+SweepPfBudget ebf0c9be1912664e963a34dde39f03fe6a5971395e049ba41240aafc7d76bd37
+SweepPfCoefficients fd24c72928f20dd1a47fe91b4653e5145bd649f146076943d086174b1213812f
+SweepPfAverage 3d9b585c92892f51519a971aea9aedbe71f94797eb5d7c1b9f327a92c76a90cb
+SweepPfFiltration 7d2490f134e8cae5ea753e6fc9ed8890ee9ed61061fbee244aa4fb52140fc5a9
+SweepPfAttain 98eb722dbd819fedb6f96b1a50cbcb0df18bc31dacb1a3827b349db2a9ead65a
+SweepPfAudit 2b3bafbd22f833e7dd9be84aa76f253489f9ad35fa4cf9b5485a66fc0c0aa4c0
+'SweepPf.Slot' does not depend on any axioms
+'SweepPf.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.pairForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.signed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.flagged_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.flagged_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.alternating_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.min_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.Perms' does not depend on any axioms
+'SweepPf.contributions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.contribution_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.coefficient_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.mean_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.average_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.filtration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.top_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.rank_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.extract_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepPf.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 22 declarations
+Clean build PASS (local files)
+Inspector 07be74a9c64c901c12146e5a00191900b39dade96edd8a1bdd44e6ab65cf3cf6
+SweepPf.rank_forced -> SweepPf.Perms -> SweepPf.Slot
+SweepPf.rank_forced -> SweepPf.contributions -> SweepPf.signed -> SweepPf.pairs
+SweepPf.rank_forced -> SweepPf.top_vanish -> SweepPf.filtration -> SweepPf.average_low -> SweepPf.coefficient_zero -> SweepPf.contribution_zero -> SweepPf.min_degree -> SweepPf.alternating_zero -> SweepPf.pairForm -> SweepPf.pairForm._proof_1 -> SweepPf.replace
+SweepPf.rank_forced -> SweepPf.top_vanish -> SweepPf.filtration -> SweepPf.average_low -> SweepPf.coefficient_zero -> SweepPf.contribution_zero -> SweepPf.min_degree -> SweepPf.alternating_zero -> SweepPf.pairForm
+SweepPf.rank_forced -> SweepPf.contributions -> SweepPf.signed
+SweepPf.rank_forced -> SweepPf.top_vanish -> SweepPf.filtration -> SweepPf.average_low -> SweepPf.coefficient_zero -> SweepPf.contribution_zero -> SweepPf.min_degree -> SweepPf.alternating_zero -> SweepPf.signed_sum
+SweepPf.rank_forced -> SweepPf.top_vanish -> SweepPf.filtration -> SweepPf.average_low -> SweepPf.coefficient_zero -> SweepPf.contribution_zero -> SweepPf.min_degree -> SweepPf.alternating_zero -> SweepPf.flagged_bound -> SweepPf.flagged_independent
+SweepPf.rank_forced -> SweepPf.top_vanish -> SweepPf.filtration -> SweepPf.average_low -> SweepPf.coefficient_zero -> SweepPf.contribution_zero -> SweepPf.min_degree -> SweepPf.alternating_zero -> SweepPf.flagged_bound
+SweepPf.rank_forced -> SweepPf.top_vanish -> SweepPf.filtration -> SweepPf.average_low -> SweepPf.coefficient_zero -> SweepPf.contribution_zero -> SweepPf.min_degree -> SweepPf.alternating_zero
+SweepPf.rank_forced -> SweepPf.top_vanish -> SweepPf.filtration -> SweepPf.average_low -> SweepPf.coefficient_zero -> SweepPf.contribution_zero -> SweepPf.min_degree
+SweepPf.rank_forced -> SweepPf.Perms
+SweepPf.rank_forced -> SweepPf.contributions
+SweepPf.rank_forced -> SweepPf.top_vanish -> SweepPf.filtration -> SweepPf.average_low -> SweepPf.coefficient_zero -> SweepPf.contribution_zero
+SweepPf.rank_forced -> SweepPf.top_vanish -> SweepPf.filtration -> SweepPf.average_low -> SweepPf.coefficient_zero
+SweepPf.rank_forced -> SweepPf.top_vanish -> SweepPf.filtration -> SweepPf.average
+SweepPf.rank_forced -> SweepPf.top_vanish -> SweepPf.filtration -> SweepPf.mean_power
+SweepPf.rank_forced -> SweepPf.top_vanish -> SweepPf.filtration -> SweepPf.average_low
+SweepPf.rank_forced -> SweepPf.top_vanish -> SweepPf.filtration
+SweepPf.rank_forced -> SweepPf.top_vanish
+SweepPf.attained -> SweepPf.extract_one
+Proof term paths PASS: 20
+Local module replay PASS 7
+leanchecker --fresh SweepPfAudit
+replaying SweepPfAudit with --fresh
+Kernel replay PASS

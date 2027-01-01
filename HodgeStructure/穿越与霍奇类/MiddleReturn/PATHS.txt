@@ -1,0 +1,89 @@
+import MiddleReturnMain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["MiddleReturn."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.cut_left
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.cut_idem
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.switch_left
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.switch_right
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.invertible_of_sides
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.exchange
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.repair
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.clip_left
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.clip_right
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.clipped_error
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.reflect_corner
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.in_range
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.lift_product
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.recover
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.unit_ker
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.unit_on_projector
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.pencil_at
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.pencil_exceptions
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.powers_inj
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.avoid_cast
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.pencil_large
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.scalar_ker
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.perturbed_ker
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.diagonal_ker
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.sign_ker
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.surface_ker
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.dual_ker
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.tested
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.test_all
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.test_large
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.summand
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.widen
+  proofChain env ``MiddleReturn.one_return ``MiddleReturn.vary_target
+  proofChain env ``MiddleReturn.parts_split ``MiddleReturn.parts_sum
+  proofChain env ``MiddleReturn.normalize_image ``MiddleReturn.normalize
+  proofChain env ``MiddleReturn.normalize_image ``MiddleReturn.unit_on_projector
+  proofChain env ``MiddleReturn.normalize_image ``MiddleReturn.unit_ker
+  proofChain env ``MiddleReturn.normalize_image ``MiddleReturn.invertible_of_sides
+  proofChain env ``MiddleReturn.vary_target ``MiddleReturn.widen
+  proofChain env ``MiddleReturn.vary_target ``MiddleReturn.unit_on_projector
+  proofChain env ``MiddleReturn.vary_target ``MiddleReturn.recover
+  proofChain env ``MiddleReturn.vary_target ``MiddleReturn.reflect_corner
+  proofChain env ``MiddleReturn.vary_target ``MiddleReturn.exchange
+  proofChain env ``MiddleReturn.vary_target ``MiddleReturn.in_range
+  proofChain env ``MiddleReturn.vary_target ``MiddleReturn.repair
+  proofChain env ``MiddleReturn.vary_target ``MiddleReturn.lift_product
+  proofChain env ``MiddleReturn.vary_target ``MiddleReturn.clip_left
+  proofChain env ``MiddleReturn.vary_target ``MiddleReturn.clip_right
+  proofChain env ``MiddleReturn.test_large ``MiddleReturn.sign_ker
+  proofChain env ``MiddleReturn.test_large ``MiddleReturn.surface_ker
+  proofChain env ``MiddleReturn.test_large ``MiddleReturn.perturbed_ker
+  proofChain env ``MiddleReturn.test_large ``MiddleReturn.powers_inj
+  proofChain env ``MiddleReturn.test_large ``MiddleReturn.scalar_ker
+  proofChain env ``MiddleReturn.test_large ``MiddleReturn.dual_ker
+  proofChain env ``MiddleReturn.test_large ``MiddleReturn.diagonal_ker
+  proofChain env ``MiddleReturn.test_large ``MiddleReturn.unit_ker
+  proofChain env ``MiddleReturn.test_large ``MiddleReturn.pencil_at
+  proofChain env ``MiddleReturn.test_large ``MiddleReturn.test_all
+  proofChain env ``MiddleReturn.summand ``MiddleReturn.cut_left
+  proofChain env ``MiddleReturn.summand ``MiddleReturn.cut_idem
