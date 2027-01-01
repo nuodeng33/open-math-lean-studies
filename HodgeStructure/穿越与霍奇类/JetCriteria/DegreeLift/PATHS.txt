@@ -1,0 +1,58 @@
+import DegreeLiftAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["DegreeLift."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``DegreeLift.not_conjecture41 ``DegreeLift.no_finite_fibres
+  proofChain env ``DegreeLift.not_conjecture41 ``DegreeLift.witness_family
+  proofChain env ``DegreeLift.not_conjecture41 ``DegreeLift.alpha_balanced
+  proofChain env ``DegreeLift.not_conjecture41 ``DegreeLift.alpha_hodge
+  proofChain env ``DegreeLift.not_conjecture41 ``DegreeLift.alpha_odd
+  proofChain env ``DegreeLift.not_conjecture41 ``DegreeLift.pass_linear
+  proofChain env ``DegreeLift.not_conjecture41 ``DegreeLift.pass_standard_word
+  proofChain env ``DegreeLift.not_conjecture41 ``DegreeLift.marked_unique
+  proofChain env ``DegreeLift.not_conjecture41 ``DegreeLift.marked_triple
+  proofChain env ``DegreeLift.not_conjecture41 ``DegreeLift.mark_unit
+  proofChain env ``DegreeLift.not_conjecture41 ``DegreeLift.mark_origin
+  proofChain env ``DegreeLift.not_conjecture41 ``DegreeLift.alpha_three
+  proofChain env ``DegreeLift.not_conjecture41 ``DegreeLift.minimum_spec
+  proofChain env ``DegreeLift.not_conjecture41 ``DegreeLift.lift_letter
+  proofChain env ``DegreeLift.unbounded_exceptional ``DegreeLift.alpha_exceptional
+  proofChain env ``DegreeLift.unbounded_exceptional ``DegreeLift.alpha_le_three
+  proofChain env ``DegreeLift.alpha_lift_exact ``DegreeLift.pass_usual_any
+  proofChain env ``DegreeLift.alpha_lift_exact ``DegreeLift.periodic_standard
+  proofChain env ``DegreeLift.alpha_lift_exact ``DegreeLift.hodge_periodic
+  proofChain env ``DegreeLift.alpha_lift_exact ``DegreeLift.periodic_multiple
+  proofChain env ``DegreeLift.alpha_lift_exact ``DegreeLift.short_linear
+  proofChain env ``DegreeLift.alpha_lift_exact ``DegreeLift.root_weights
+  proofChain env ``DegreeLift.exact_min_on_multiples ``DegreeLift.general_lower
+  proofChain env ``DegreeLift.exact_min_on_multiples ``DegreeLift.of_short_at
+  proofChain env ``DegreeLift.exact_min_on_multiples ``DegreeLift.periodic_standard
+  proofChain env ``DegreeLift.exact_min_on_multiples ``DegreeLift.alpha_level_exact
+  proofChain env ``DegreeLift.exact_min_on_multiples ``DegreeLift.alpha_odd
+  proofChain env ``DegreeLift.exact_min_on_multiples ``DegreeLift.alpha_hodge
+  proofChain env ``DegreeLift.exact_min_on_multiples ``DegreeLift.count_all
