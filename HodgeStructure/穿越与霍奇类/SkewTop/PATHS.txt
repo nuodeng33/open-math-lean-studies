@@ -1,0 +1,94 @@
+import SkewTopFinal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SkewTop."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SkewTop.lands ``SkewTop.diagonal
+  proofChain env ``SkewTop.project_read ``SkewTop.vanish
+  proofChain env ``SkewTop.remaining_skew ``SkewTop.lands
+  proofChain env ``SkewTop.remaining_skew ``SkewTop.project_read
+  proofChain env ``SkewTop.cell_test ``SkewTop.diagonal
+  proofChain env ``SkewTop.no_cross ``SkewTop.vanish
+  proofChain env ``SkewTop.prolong ``SkewTop.cell_test
+  proofChain env ``SkewTop.prolong ``SkewTop.after
+  proofChain env ``SkewTop.prolong ``SkewTop.at_first
+  proofChain env ``SkewTop.prolong ``SkewTop.no_cross
+  proofChain env ``SkewTop.frame ``SkewTop.prolong
+  proofChain env ``SkewTop.frame ``SkewTop.remaining_skew
+  proofChain env ``SkewTop.frame ``SkewTop.choose_pair
+  proofChain env ``SkewTop.frame ``SkewTop.room
+  proofChain env ``SkewTop.unique ``SkewTop.off
+  proofChain env ``SkewTop.fiber ``SkewTop.off
+  proofChain env ``SkewTop.fiber ``SkewTop.on
+  proofChain env ``SkewTop.fiber ``SkewTop.both
+  proofChain env ``SkewTop.fiber_surj ``SkewTop.fiber
+  proofChain env ``SkewTop.all_recipes ``SkewTop.fiber_surj
+  proofChain env ``SkewTop.all_recipes ``SkewTop.fiber
+  proofChain env ``SkewTop.sign_wire ``SkewTop.even_base
+  proofChain env ``SkewTop.word_weight ``SkewTop.sign_wire
+  proofChain env ``SkewTop.word_weight ``SkewTop.sign_single
+  proofChain env ``SkewTop.paired ``SkewTop.word_weight
+  proofChain env ``SkewTop.paired ``SkewTop.signed_square
+  proofChain env ``SkewTop.total_recipes ``SkewTop.separated
+  proofChain env ``SkewTop.total_recipes ``SkewTop.unique
+  proofChain env ``SkewTop.total_recipes ``SkewTop.all_recipes
+  proofChain env ``SkewTop.measure ``SkewTop.total_recipes
+  proofChain env ``SkewTop.measure ``SkewTop.recipe_size
+  proofChain env ``SkewTop.measure ``SkewTop.paired
+  proofChain env ``SkewTop.term_exists ``SkewTop.measure
+  proofChain env ``SkewTop.term_exists ``SkewTop.frame
+  proofChain env ``SkewTop.redirect ``SkewTop.signed_product
+  proofChain env ``SkewTop.redirect ``SkewTop.signed_square
+  proofChain env ``SkewTop.permuted ``SkewTop.redirect
+  proofChain env ``SkewTop.vanishes ``SkewTop.permuted
+  proofChain env ``SkewTop.add_at ``SkewTop.single_update
+  proofChain env ``SkewTop.scale_at ``SkewTop.single_update
+  proofChain env ``SkewTop.alternating ``SkewTop.permuted
+  proofChain env ``SkewTop.alternating ``SkewTop.evaluated
+  proofChain env ``SkewTop.nonzero ``SkewTop.term_exists
+  proofChain env ``SkewTop.nonzero ``SkewTop.evaluated
+  proofChain env ``SkewTop.graph ``SkewTop.nonzero
+  proofChain env ``SkewTop.graph ``SkewTop.evaluated
+  proofChain env ``SkewTop.graph ``SkewTop.quarter
+  proofChain env ``SkewTop.graph ``SkewTop.permuted
+  proofChain env ``SkewTop.graph ``SkewTop.vanishes
+  proofChain env ``SkewTop.reflection ``SkewTop.graph
+  proofChain env ``SkewTop.reflection ``SkewTop.quarter
+  proofChain env ``SkewTop.reflection ``SkewTop.term_exists
+  proofChain env ``SkewTop.reflection ``SkewTop.nonzero
+  proofChain env ``SkewTop.reflection ``SkewTop.measure
+  proofChain env ``SkewTop.reflection ``SkewTop.total_recipes
+  proofChain env ``SkewTop.reflection ``SkewTop.paired
+  proofChain env ``SkewTop.reflection ``SkewTop.word_weight
+  proofChain env ``SkewTop.reflection ``SkewTop.sign_wire
+  proofChain env ``SkewTop.reflection ``SkewTop.all_recipes
+  proofChain env ``SkewTop.reflection ``SkewTop.unique
+  proofChain env ``SkewTop.reflection ``SkewTop.fiber_surj
+  proofChain env ``SkewTop.reflection ``SkewTop.frame
+  proofChain env ``SkewTop.reflection ``SkewTop.remaining_skew
+  proofChain env ``SkewTop.reflection ``SkewTop.project_read
+  proofChain env ``SkewTop.reflection ``SkewTop.room

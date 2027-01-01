@@ -1,0 +1,49 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+RootLiftBase d39eb61090c404a93c0655ea192f00bb6f78b346fc92f6826281e8227a893734
+RootLiftLow 1493f270fcc0f14eecffd53329f86e5805acc0834e1f1d926b0ff2950516a077
+RootLiftHigh 4b3738394054feb085957762c183d836200d2ce4b97b4255ddd0f24eac10b3c6
+RootLiftFibre 70958438196954a3b69d776af0575e261d92ed9831f9734104a5ef38b288fb1f
+RootLiftRead f04cbe0a445e7e83390c283c4e7699f25e2261a3d535ac8e56e32ccc620d518c
+RootLiftScale 2d428b9ba97cf42bdf91299f92799369eb5017e303a26bc17a446f711f394f1c
+RootLiftTail a8dc5a96b13110d20f18a369925425078c9b97a0014b7c51bbd572be61c8da62
+RootLiftAudit bebb2d581f3abb3193d6cffed59a7d17cd27bc07478ad79ca3b530baecd0db03
+'KSRootLift.left_zero' depends on axioms: [propext]
+'KSRootLift.right_zero' depends on axioms: [propext]
+'KSRootLift.one_step' depends on axioms: [propext]
+'KSRootLift.power' depends on axioms: [propext]
+'KSRootLift.climb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootLift.high_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootLift.flat' depends on axioms: [propext]
+'KSRootLift.cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootLift.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootLift.centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootLift.readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootLift.closed_step' depends on axioms: [propext, Quot.sound]
+'KSRootLift.next_closed' depends on axioms: [propext, Quot.sound]
+'KSRootLift.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootLift.escalate' depends on axioms: [propext, Quot.sound]
+'KSRootLift.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 16 declarations
+Clean build PASS (local files)
+Inspector 77522443308440005d301300cea449c80b6b998cb9f5d682c89394404896fb72
+KSRootLift.readback -> KSRootLift.identify -> KSRootLift.left_zero
+KSRootLift.readback -> KSRootLift.identify -> KSRootLift.right_zero
+KSRootLift.readback -> KSRootLift.power -> KSRootLift.one_step
+KSRootLift.readback -> KSRootLift.power
+KSRootLift.readback -> KSRootLift.centre -> KSRootLift.high_zero -> KSRootLift.climb
+KSRootLift.readback -> KSRootLift.centre -> KSRootLift.high_zero
+KSRootLift.readback -> KSRootLift.flat
+KSRootLift.readback -> KSRootLift.cosets
+KSRootLift.readback -> KSRootLift.identify
+KSRootLift.readback -> KSRootLift.centre
+KSRootLift.eliminate -> KSRootLift.backward -> KSRootLift.closed_step
+KSRootLift.eliminate -> KSRootLift.backward -> KSRootLift.next_closed
+KSRootLift.eliminate -> KSRootLift.backward
+KSRootLift.eliminate -> KSRootLift.escalate
+Proof term paths PASS: 14
+Local module replay PASS 8
+leanchecker --fresh RootLiftAudit
+replaying RootLiftAudit with --fresh
+Kernel replay PASS

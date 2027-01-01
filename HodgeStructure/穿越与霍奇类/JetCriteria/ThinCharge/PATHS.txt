@@ -1,0 +1,84 @@
+import ThinChargeAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ThinCharge."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.automatic
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.factor_capacity
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.of_split
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.graded_power
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.inner_exists
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.through
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.Moves.sum
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.Moves.kr
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.Moves.adj
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.moves_id
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.Moves.mul
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.join_proj
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.join_dd
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.join_pd
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.join_dp
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.join_ps
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.basis_pure
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.pure_move
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.shift_pow
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.inject_below
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.all_powers
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.from_odd
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.first
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.no_negative
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.normalized
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.odd_inner
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.sign_moves
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.sign_self
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.sign_invol
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.sign_odd
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.empty_good
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.good_power
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.signed_step
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.signed_adjoint
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.residual_size
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.orthogonal_sum
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.complement_rank
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.local_size
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.rank_sum_bound
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.columns
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.pairing
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.ghost_rank
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.gram_split
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.closed_rank
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.adjoint_test
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.neg_kr
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.kr_neg
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.join_ss
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.join_star
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.join_sd
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.join_sh
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.join_adjoint
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.join_split
+  proofChain env ``ThinCharge.Packet.from_lef ``ThinCharge.Packet.join_good
+  proofChain env ``ThinCharge.Packet.pair_odd ``ThinCharge.Packet.adjoint_test

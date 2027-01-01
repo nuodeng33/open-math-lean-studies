@@ -1,0 +1,70 @@
+import VolumeWreathAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["VolumeWreath."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``VolumeWreath.Palette.next_min ``VolumeWreath.Palette.floor_cap
+  proofChain env ``VolumeWreath.Palette.next_min ``VolumeWreath.Palette.split
+  proofChain env ``VolumeWreath.Palette.next_min ``VolumeWreath.Palette.away
+  proofChain env ``VolumeWreath.Palette.next_min ``VolumeWreath.Palette.cap
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.only_bottom
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.volume_only
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.room
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.total_even
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.top_parity
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.RealForm.even
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.RealForm.split_weight
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.RealForm.floor_fixed
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.RealForm.parity
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.slots
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.scale
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.read_total
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.once
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.strict
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.copies
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.isolate
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.transfer
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.on_floor
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.at_term
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.above
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.entry_cost
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.at_lift
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.lift_only
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.fill
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.lift_self
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.lift_weight
+  proofChain env ``VolumeWreath.Palette.main ``VolumeWreath.Palette.no_early
+  proofChain env ``VolumeWreath.Palette.pair_lower ``VolumeWreath.Palette.untouched
+  proofChain env ``VolumeWreath.Palette.pair_lower ``VolumeWreath.Palette.descend
+  proofChain env ``VolumeWreath.Palette.pair_lower ``VolumeWreath.Palette.constant_on_grade
+  proofChain env ``VolumeWreath.Palette.pair_lower ``VolumeWreath.Palette.Motion.stable
+  proofChain env ``VolumeWreath.Palette.pair_lower ``VolumeWreath.Palette.Motion.equivariant
+  proofChain env ``VolumeWreath.Palette.pair_lower ``VolumeWreath.Palette.Motion.pay_move
+  proofChain env ``VolumeWreath.Palette.pair_lower ``VolumeWreath.Palette.Motion.reverseInv
+  proofChain env ``VolumeWreath.Palette.pair_lower ``VolumeWreath.Palette.once
+  proofChain env ``VolumeWreath.Palette.pair_lower ``VolumeWreath.Palette.strict
+  proofChain env ``VolumeWreath.peel ``VolumeWreath.peel_moment
+  proofChain env ``VolumeWreath.peel ``VolumeWreath.variance_term

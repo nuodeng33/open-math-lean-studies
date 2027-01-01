@@ -1,0 +1,155 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+VolumeWreathBase a098ea5b25290587392acbdbd750fa7e0b20e941e947f0e232df91ca2a122c9f
+VolumeWreathFloor c4bef1378910967af5fd21ee84cfba4d1e8caa95b6bb9b8df8095bbd1536df9a
+VolumeWreathInsert 1598eedbf26d18af4d90b830e611ee379a0428a5eda0271f6b3588c8ecdebdba
+VolumeWreathRead 4ac3c0def17bf55933fadfe5d1772d64401456a539047d2afe2a5f35be2e0bff
+VolumeWreathTower d4157851249663491eba0615d5ce8c7bd9e0857cf77780dfa930b5a86815be75
+VolumeWreathReal 2747ce2d7bfce132fb311987260c7938cf226969289e3d0c99feaee2d2944fb1
+VolumeWreathBound 44e8d1483c9352df5c7c3e79c4395ffec6a8ea9d675e53d4a7029f8cbc25429a
+VolumeWreathMain dda54f7ec7e1840de08814589866c6c0677bc15d23b339bd4881cd499db81838
+VolumeWreathMotion e5f2caf59c87e164b491b8d5e36ebe352c13e03aec1b1c65732ea4fdb3d9e74c
+VolumeWreathParity f6ee5d5a97f69c49cfd723481baa4b369f920000d4bc7b4f8d88b5ea70083c94
+VolumeWreathPeel 7199014c6235e7d664a5e97ae202639d7570047294bb93aaa9985adb96d43f03
+VolumeWreathAudit 3ba30a758e6c024d45ea12d1d1913e9d0d315d9fad7a0846e45800a46297d02e
+'VolumeWreath.Palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.Word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.ext_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.wordFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.floor_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.next_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.volume_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.volume_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.atom_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.lift_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.lift_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.lift_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.entry_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.lift_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.atDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.at_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.at_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.no_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.on_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.RealForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.RealForm.grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.RealForm.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.RealForm.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.RealForm.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.RealForm.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.RealForm.split_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.RealForm.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.RealForm.floor_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.RealForm.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.RealForm.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.top_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.total_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.read_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.only_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.Motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.Motion.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.Motion.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.Motion.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.Motion.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.Motion.reverseInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.Motion.pay_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.Motion.move_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.Motion.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.Motion.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.Motion.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.constant_on_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.copiesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.Palette.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.variance_term' depends on axioms: [propext, Quot.sound]
+'VolumeWreath.peel_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeWreath.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 90 declarations
+Clean build PASS (local files)
+Inspector a8dba417b4afbb5654f9e8808e5011b776a042f41afba4e431f06b7d33c604ee
+VolumeWreath.Palette.next_min -> VolumeWreath.Palette.floor_cap
+VolumeWreath.Palette.next_min -> VolumeWreath.Palette.floor_cap -> VolumeWreath.Palette.split
+VolumeWreath.Palette.next_min -> VolumeWreath.Palette.floor_cap -> VolumeWreath.Palette.away
+VolumeWreath.Palette.next_min -> VolumeWreath.Palette.floor_cap -> VolumeWreath.Palette.cap
+VolumeWreath.Palette.main -> VolumeWreath.Palette.only_bottom
+VolumeWreath.Palette.main -> VolumeWreath.Palette.only_bottom -> VolumeWreath.Palette.volume_only
+VolumeWreath.Palette.main -> VolumeWreath.Palette.room
+VolumeWreath.Palette.main -> VolumeWreath.Palette.total_even
+VolumeWreath.Palette.main -> VolumeWreath.Palette.top_parity
+VolumeWreath.Palette.main -> VolumeWreath.Palette.total_even -> VolumeWreath.Palette.RealForm.even
+VolumeWreath.Palette.main -> VolumeWreath.Palette.total_even -> VolumeWreath.Palette.RealForm.even -> VolumeWreath.Palette.RealForm.split_weight
+VolumeWreath.Palette.main -> VolumeWreath.Palette.total_even -> VolumeWreath.Palette.RealForm.even -> VolumeWreath.Palette.RealForm.floor_fixed
+VolumeWreath.Palette.main -> VolumeWreath.Palette.top_parity -> VolumeWreath.Palette.RealForm.parity
+VolumeWreath.Palette.main -> VolumeWreath.Palette.slots
+VolumeWreath.Palette.main -> VolumeWreath.Palette.slots -> VolumeWreath.Palette.scale
+VolumeWreath.Palette.main -> VolumeWreath.Palette.read_total
+VolumeWreath.Palette.main -> VolumeWreath.Palette.once
+VolumeWreath.Palette.main -> VolumeWreath.Palette.strict
+VolumeWreath.Palette.main -> VolumeWreath.Palette.once -> VolumeWreath.Palette.copies
+VolumeWreath.Palette.main -> VolumeWreath.Palette.once -> VolumeWreath.Palette.copies -> VolumeWreath.Palette.isolate
+VolumeWreath.Palette.main -> VolumeWreath.Palette.once -> VolumeWreath.Palette.copies -> VolumeWreath.Palette.isolate -> VolumeWreath.Palette.transfer
+VolumeWreath.Palette.main -> VolumeWreath.Palette.once -> VolumeWreath.Palette.copies -> VolumeWreath.Palette.isolate -> VolumeWreath.Palette.on_floor
+VolumeWreath.Palette.main -> VolumeWreath.Palette.once -> VolumeWreath.Palette.copies -> VolumeWreath.Palette.isolate -> VolumeWreath.Palette.transfer -> VolumeWreath.Palette.at_term
+VolumeWreath.Palette.main -> VolumeWreath.Palette.once -> VolumeWreath.Palette.copies -> VolumeWreath.Palette.isolate -> VolumeWreath.Palette.transfer -> VolumeWreath.Palette.at_term -> VolumeWreath.Palette.above
+VolumeWreath.Palette.main -> VolumeWreath.Palette.once -> VolumeWreath.Palette.copies -> VolumeWreath.Palette.isolate -> VolumeWreath.Palette.no_early -> VolumeWreath.Palette.entry_cost
+VolumeWreath.Palette.main -> VolumeWreath.Palette.once -> VolumeWreath.Palette.copies -> VolumeWreath.Palette.isolate -> VolumeWreath.Palette.transfer -> VolumeWreath.Palette.at_term -> VolumeWreath.Palette.at_lift
+VolumeWreath.Palette.main -> VolumeWreath.Palette.once -> VolumeWreath.Palette.copies -> VolumeWreath.Palette.isolate -> VolumeWreath.Palette.transfer -> VolumeWreath.Palette.at_term -> VolumeWreath.Palette.at_lift -> VolumeWreath.Palette.lift_only
+VolumeWreath.Palette.main -> VolumeWreath.Palette.only_bottom -> VolumeWreath.Palette.volume_only -> VolumeWreath.Palette.fill
+VolumeWreath.Palette.main -> VolumeWreath.Palette.once -> VolumeWreath.Palette.copies -> VolumeWreath.Palette.isolate -> VolumeWreath.Palette.transfer -> VolumeWreath.Palette.at_term -> VolumeWreath.Palette.at_lift -> VolumeWreath.Palette.lift_self
+VolumeWreath.Palette.main -> VolumeWreath.Palette.once -> VolumeWreath.Palette.copies -> VolumeWreath.Palette.isolate -> VolumeWreath.Palette.transfer -> VolumeWreath.Palette.at_term -> VolumeWreath.Palette.at_lift -> VolumeWreath.Palette.lift_weight
+VolumeWreath.Palette.main -> VolumeWreath.Palette.once -> VolumeWreath.Palette.copies -> VolumeWreath.Palette.isolate -> VolumeWreath.Palette.no_early
+VolumeWreath.Palette.pair_lower -> VolumeWreath.Palette.untouched
+VolumeWreath.Palette.pair_lower -> VolumeWreath.Palette.descend
+VolumeWreath.Palette.pair_lower -> VolumeWreath.Palette.constant_on_grade
+VolumeWreath.Palette.pair_lower -> VolumeWreath.Palette.constant_on_grade -> VolumeWreath.Palette.Motion.stable
+VolumeWreath.Palette.pair_lower -> VolumeWreath.Palette.constant_on_grade -> VolumeWreath.Palette.Motion.stable -> VolumeWreath.Palette.Motion.equivariant
+VolumeWreath.Palette.pair_lower -> VolumeWreath.Palette.constant_on_grade -> VolumeWreath.Palette.Motion.stable -> VolumeWreath.Palette.Motion.pay_move
+VolumeWreath.Palette.pair_lower -> VolumeWreath.Palette.constant_on_grade -> VolumeWreath.Palette.Motion.stable -> VolumeWreath.Palette.Motion.equivariant -> VolumeWreath.Palette.Motion.reverseInv
+VolumeWreath.Palette.pair_lower -> VolumeWreath.Palette.once
+VolumeWreath.Palette.pair_lower -> VolumeWreath.Palette.strict
+VolumeWreath.peel -> VolumeWreath.peel_moment
+VolumeWreath.peel -> VolumeWreath.peel_moment -> VolumeWreath.variance_term
+Proof term paths PASS: 42
+Local module replay PASS 12
+leanchecker --fresh VolumeWreathAudit
+replaying VolumeWreathAudit with --fresh
+Kernel replay PASS

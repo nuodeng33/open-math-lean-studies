@@ -1,0 +1,105 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PgPacket e38f6ff13e56a245843c4d1bb15be0585fbd24c2a9c12eb8b48a6dd57bb6fa01
+PgKernel 12e73969eff27ac46271f2c8ae2b2e1cbd08ee93de51bfba5538d286afa1908c
+PgClear 1aa47afaa98907c26fb4fcb786990e625bca663afe738c9b80ce128406f1f11e
+PgCell 0007e416bd72e088a20f943377c4621f4c63ab271b1c7fcde33d967ecccf80df
+PgFrame 4c82741960a302201c0bdca5004b117d88bb4956eb7837d8a52ec733e895bc41
+PgBracket eb8ace7ccd4c009e45bee139aa2db7190353b20b0711c89cf8eaba615ce1e9d3
+PgTriple d39e304387caed9012df5e0529cda2ecce17ce91fedc1a2e7e29035bd2fcff4e
+PgGen a4204d4a662529616c1efb0d04cd9f4413eb050c1a6c4239b2ce3d60eb0f434b
+PgEdges f1e3a2b95c4b932b3ea83317535b39dc9db0b9ea346bfbc90827bc07600e40a0
+PgEnd 569a7a20f54acba3bf1eb49135fdb513425cd6f707ace21cf7d796fb347ccd47
+PgCut 8df66e1ff4cd9481a4fdc2f55644baf11729cb2fd25c5a25925278465fd67eb6
+PgWhole 78b317de3f085d24823b265f8337a7e7608c0aaa7eec19a15af2b09fb7f06c7e
+PgAudit fb4f78b738d2160182477781e6e74ddab851308787a1643d830df633bb814af6
+'Crown.Lifts' depends on axioms: [Quot.sound]
+'Crown.Lifts.mul' depends on axioms: [Quot.sound]
+'Crown.Lifts.inv' depends on axioms: [propext, Quot.sound]
+'Crown.Rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.Rest.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.Rest.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.ferry' depends on axioms: [propext, Quot.sound]
+'Crown.lift_at' depends on axioms: [propext, Quot.sound]
+'Crown.Full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.pool_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.outside_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.outside_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.more_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.tri_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.tri_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.movable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.Shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.pick_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.move' depends on axioms: [propext, Quot.sound]
+'Crown.move_apply' depends on axioms: [propext, Quot.sound]
+'Crown.move_mul' depends on axioms: [propext, Quot.sound]
+'Crown.move_one' depends on axioms: [propext, Quot.sound]
+'Crown.level' depends on axioms: [propext, Quot.sound]
+'Crown.off_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.root_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.bracket_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.tri_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.tri_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.tri_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.tri_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.tri_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.tri_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.tri_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.two_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.two_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.make_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.restrictTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.parcel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.cut_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crown.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 47 declarations
+Clean build PASS (base and local files)
+Inspector 31dccd36c4b677cce2f6de2837cf6b9924506795ee919d7e24f69a289a65b59f
+Crown.inside -> Crown.cut_full -> Crown.outside_all -> Crown.pool_normal -> Crown.Lifts.mul
+Crown.inside -> Crown.cut_full -> Crown.outside_all -> Crown.pool_normal -> Crown.Lifts.inv
+Crown.inside -> Crown.cut -> Crown.cut._proof_1 -> Crown.Rest.mul
+Crown.inside -> Crown.cut -> Crown.cut._proof_3 -> Crown.Rest.inv
+Crown.inside -> Crown.cut_full -> Crown.outside_all -> Crown.outside_step -> Crown.lift_at
+Crown.inside -> Crown.cut_full -> Crown.outside_all -> Crown.pool_normal
+Crown.inside -> Crown.cut_full -> Crown.outside_all -> Crown.outside_step
+Crown.inside -> Crown.cut_full -> Crown.outside_all
+Crown.inside -> Crown.cut_full -> Crown.more_even
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.pick_row -> Crown.localize
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.pick_row -> Crown.movable -> Crown.tri_at
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.pick_row -> Crown.movable -> Crown.tri_mem
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.pick_row -> Crown.movable
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.pick_row
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.two_shifts -> Crown.bracket_triangle -> Crown.move_apply
+Crown.inside -> Crown.pure -> Crown.level -> Crown.level._proof_1 -> Crown.move_mul
+Crown.inside -> Crown.pure -> Crown.level -> Crown.level._proof_2 -> Crown.move_one
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.two_shifts -> Crown.bracket_triangle -> Crown.outer -> Crown.off_inv
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.two_shifts -> Crown.bracket_triangle -> Crown.center -> Crown.root_inv
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.two_shifts -> Crown.bracket_triangle -> Crown.center
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.two_shifts -> Crown.bracket_triangle -> Crown.outer
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.two_shifts -> Crown.bracket_triangle
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.two_shifts -> Crown.two_parts -> Crown.tri_inv -> Crown.tri_reverse
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.two_shifts -> Crown.two_parts -> Crown.tri_span -> Crown.tri_any -> Crown.tri_turn
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.two_shifts -> Crown.two_parts -> Crown.tri_inv
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.two_shifts -> Crown.two_parts -> Crown.tri_join
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.two_shifts -> Crown.two_parts -> Crown.tri_span -> Crown.tri_any -> Crown.tri_pair
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.two_shifts -> Crown.two_parts -> Crown.tri_span -> Crown.tri_any
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.two_shifts -> Crown.two_parts -> Crown.tri_span
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.two_shifts -> Crown.two_parts
+Crown.inside -> Crown.pure -> Crown.make_frame -> Crown.two_shifts
+Crown.inside -> Crown.pure -> Crown.make_frame
+Crown.inside -> Crown.pure
+Crown.inside -> Crown.cut_full
+Proof term paths PASS: 34
+Additional module replay PASS 13
+leanchecker --fresh PgAudit
+replaying PgAudit with --fresh
+Kernel replay PASS

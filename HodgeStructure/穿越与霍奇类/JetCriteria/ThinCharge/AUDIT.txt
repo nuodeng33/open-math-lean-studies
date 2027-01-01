@@ -1,0 +1,155 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ThinChargeBase 0285e5fc0363f3315f3880eec53e4966bd50305a7b797010d9608e503803b0e1
+ThinChargeJoin aa76eebc4c39512188345097e68f206a73656be3b5aa3e564c259c8a46170fea
+ThinChargeSign ac53e7abef0346f4d4ffd3319f55895333930db7fb022143e56f9425fb3dda15
+ThinChargeSplit f6b0bbb8087158812913daa99927f224d8c674430136515f30a8585943703ebf
+ThinChargePower 5d14568206a2949962ec4d6bccf72413c112ca5364af4378fadfcfe39d2a5777
+ThinChargeRank 0601c4ccaa9d2a358c448d040337235a6ce81d4d9c5aa381ed94c1a3dfe02d98
+ThinChargeFactor 3e29f4dcf6f251e98096697d0d211ebd9def8f15bbf080ff6ba163021dbee1ea
+ThinChargeOdd 137dc600525c285cca46d97b05f78b89a94bd35af41da054ebf0ba90802ea9ca
+ThinChargeNormalize 86b9e879ff0e9300ed0942129167f1d356e340dc0ef37b19d8e20af73acb2496
+ThinChargeProjection 1cbab4e6cd8f77a7889f07652bd8b0e7d075a61dc7c1446d7a60d482b54e8e14
+ThinChargeAtom b0261760b89bbca98e5b02831689efda6b4888f7381728d36a52b4ff57e7f5b9
+ThinChargeGrade 1937877c922c469ef04258a5d96f81a2e252d225ac6846140a1916489343831d
+ThinChargeDegree 6e8ac19dca5a700217e065d55a4ba2a00751734b0a3c6ccd19e7429afe82001d
+ThinChargeParity 0f1a67dc02be22e9c6706d179eba8165e6b85deee49dbeaf59ce26f41e9c9451
+ThinChargeMain 89d5ad532c6d7d5ea141b922844b256e872f89d532324008b75cc5c1e732b53e
+ThinChargeLef 2348143ee44ba9a3daa37295dac5d565b976fe7ebea4f3ec21458bf664ee86ab
+ThinChargeNegative 4d2eb046200f0bbcc3ca371072f04fbdf0b1223927dc9c88ec8287c64bc20f26
+ThinChargeReturn d10f4d198ff7ae443e2f7aefdd55cef40019188e95544adb8ea3282f86e4746b
+ThinChargeEnd 5da270205812382a8fb42f045965b3a2feef0313558b03144f40bb43dc0eb217
+ThinChargeAudit 763fb67ff9d18334478252788bc221258b4bc28f8b14ed0a029d49d493ebe386
+'ThinCharge.Packet.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.automatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.factor_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.graded_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.from_lef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.inner_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.Moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.Moves.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.Moves.kr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.Moves.adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.moves_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.Moves.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.join_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.join_dd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.join_pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.join_dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.join_ps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.Pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.basis_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.pure_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.Lef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.shift_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.inject_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.Bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.all_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.from_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.no_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.odd_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.signOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.sign_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.sign_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.sign_invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.sign_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.empty_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.good_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.signed_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.signed_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.residual_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.orthogonal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.complement_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.local_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.rank_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.ghost_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.gram_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.closed_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.adjoint_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.pair_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.neg_kr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.kr_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.join_ss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.join_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.join_sd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.join_sh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.join_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.join_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinCharge.Packet.join_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 69 declarations
+Clean build PASS (local files)
+Inspector 1c9a5d1065ab97e48648de5967fc07e86d540de57312a77524aabb0660f8a80c
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.automatic
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.factor_capacity
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.automatic -> ThinCharge.Packet.of_split
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.graded_power
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.automatic -> ThinCharge.Packet.normalized -> ThinCharge.Packet.odd_inner -> ThinCharge.Packet.inner_exists
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.automatic -> ThinCharge.Packet.through
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.graded_power -> ThinCharge.Packet.Moves.sum
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.graded_power -> ThinCharge.Packet.Moves.kr
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.adjoint_test -> ThinCharge.Packet.Moves.adj
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.no_negative -> ThinCharge.Packet.shift_pow -> ThinCharge.Packet.moves_id
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.Moves.mul
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.good_power -> ThinCharge.Packet.join_good -> ThinCharge.Packet.join_pd -> ThinCharge.Packet.join_proj
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.good_power -> ThinCharge.Packet.join_good -> ThinCharge.Packet.join_dd
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.good_power -> ThinCharge.Packet.join_good -> ThinCharge.Packet.join_pd
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.good_power -> ThinCharge.Packet.join_good -> ThinCharge.Packet.join_dp
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.good_power -> ThinCharge.Packet.join_good -> ThinCharge.Packet.join_ps
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.no_negative -> ThinCharge.Packet.first -> ThinCharge.Packet.basis_pure
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.no_negative -> ThinCharge.Packet.pure_move
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.no_negative -> ThinCharge.Packet.shift_pow
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.no_negative -> ThinCharge.Packet.inject_below
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.no_negative -> ThinCharge.Packet.first
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.no_negative
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.automatic -> ThinCharge.Packet.normalized
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.automatic -> ThinCharge.Packet.normalized -> ThinCharge.Packet.odd_inner
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.sign_moves
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.sign_self
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.sign_invol
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.sign_odd
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.good_power -> ThinCharge.Packet.empty_good
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.good_power
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.signed_step
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.signed_adjoint
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.factor_capacity -> ThinCharge.Packet.residual_size
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.automatic -> ThinCharge.Packet.local_size -> ThinCharge.Packet.orthogonal_sum
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.automatic -> ThinCharge.Packet.local_size -> ThinCharge.Packet.complement_rank
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.automatic -> ThinCharge.Packet.local_size
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.closed_rank -> ThinCharge.Packet.rank_sum_bound
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.pairing -> ThinCharge.Packet.columns
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.pairing
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.ghost_rank
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.closed_rank -> ThinCharge.Packet.gram_split
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.closed_rank
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.adjoint_test
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.good_power -> ThinCharge.Packet.join_good -> ThinCharge.Packet.join_sd -> ThinCharge.Packet.neg_kr
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.good_power -> ThinCharge.Packet.join_good -> ThinCharge.Packet.join_sd -> ThinCharge.Packet.kr_neg
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.good_power -> ThinCharge.Packet.join_good -> ThinCharge.Packet.join_ss
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.good_power -> ThinCharge.Packet.join_good -> ThinCharge.Packet.join_star
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.good_power -> ThinCharge.Packet.join_good -> ThinCharge.Packet.join_sd
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.good_power -> ThinCharge.Packet.join_good -> ThinCharge.Packet.join_sh
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.signed_adjoint -> ThinCharge.Packet.join_adjoint
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.good_power -> ThinCharge.Packet.join_good -> ThinCharge.Packet.join_split
+ThinCharge.Packet.from_lef -> ThinCharge.Packet.from_odd -> ThinCharge.Packet.all_powers -> ThinCharge.Packet.good_power -> ThinCharge.Packet.join_good
+ThinCharge.Packet.pair_odd -> ThinCharge.Packet.adjoint_test
+Proof term paths PASS: 55
+Local module replay PASS 20
+leanchecker --fresh ThinChargeAudit
+replaying ThinChargeAudit with --fresh
+Kernel replay PASS

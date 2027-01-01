@@ -1,0 +1,43 @@
+import RootLiftAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSRootLift." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSRootLift."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSRootLift.readback ``KSRootLift.left_zero
+  proofChain env ``KSRootLift.readback ``KSRootLift.right_zero
+  proofChain env ``KSRootLift.readback ``KSRootLift.one_step
+  proofChain env ``KSRootLift.readback ``KSRootLift.power
+  proofChain env ``KSRootLift.readback ``KSRootLift.climb
+  proofChain env ``KSRootLift.readback ``KSRootLift.high_zero
+  proofChain env ``KSRootLift.readback ``KSRootLift.flat
+  proofChain env ``KSRootLift.readback ``KSRootLift.cosets
+  proofChain env ``KSRootLift.readback ``KSRootLift.identify
+  proofChain env ``KSRootLift.readback ``KSRootLift.centre
+  proofChain env ``KSRootLift.eliminate ``KSRootLift.closed_step
+  proofChain env ``KSRootLift.eliminate ``KSRootLift.next_closed
+  proofChain env ``KSRootLift.eliminate ``KSRootLift.backward
+  proofChain env ``KSRootLift.eliminate ``KSRootLift.escalate

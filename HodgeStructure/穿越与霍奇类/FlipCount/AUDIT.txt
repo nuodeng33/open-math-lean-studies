@@ -1,0 +1,117 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FlipCountShape 032d38a160bf953843208597dd96a4af8f3e63e8ff187723d607737a7ad06b22
+FlipCountOde 0c9215b119a085ef83883f137a485290dd4731e4dec15cd57ed638889dfff58e
+FlipCountCoeff 2d95b8eabf1e11f622e7b2c532d23791f00c651ac0d862225da5c522239c0f85
+FlipCountRecur 94f0f455fde22e39e9f5a78ceb39beb6fb41a053e8af384853fa6efc7c1b213a
+FlipCountIterate 622b7df9eec741574feea43da3fede8e4d5f8fc1edc112fb5fe6dc12f5d71fb6
+FlipCountResidue a5ef67db583513a0b79e3eca2b79094f15081f25dec058a5b2f6adc1c4ee4ba4
+FlipCountNonzero 81c261a8b0b0883a6cdc3ae742bde4b8fdac35142bdc752fcfcaa2cb1448e3a2
+FlipCountRange 08c4f133bbb1e001efea727190eb2a3df67416a404b68cb308fb94bab677efe2
+FlipCountSubset efdf61a4e76dd48a4bb79cbe8274d38d4501fb9855a2554c2eee431849e8cefd
+FlipCountAssemble e78d35875feb4181633779fb6e4279972c53226fd5e58de6efe5a9a9e0575e21
+FlipCountPair d5d1294d41074211091d31fc09d0e911c65a635925faa732b741eeb618c049bd
+FlipCountDouble 11e8fbcfef5c90b2ce3e40a7796fd8d3edaee4be4aab6408e0ffab6cce6e8c06
+FlipCountFinal 1ac183d63d55fd889bdcf05a73df98e1d10ccec2adaf975284036c232a16056c
+FlipCountAudit 944fb4b5b7941284b0be0faca9594432160fb7f5b490865c1be481acb4eb4d4a
+'FlipCount.factored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.next_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.actual' does not depend on any axioms
+'FlipCount.smaller' does not depend on any axioms
+'FlipCount.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.step_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.nonzero_of_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.d_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.all_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.flip_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.sg_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.signed_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.by_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.by_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.all_signed_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipCount.fin_145' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 30 declarations
+Clean build PASS (local files)
+Inspector 8677118deaf50ff7099f5bdd06a5a7231620730e8806b68606f25071e35d9fe9
+FlipCount.fin_145 -> FlipCount.all_signed_sums
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.coord
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.coord -> FlipCount.exchange
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.coord -> FlipCount.exchange -> FlipCount.total
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.coord -> FlipCount.pairing
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.coord -> FlipCount.pairing -> FlipCount.by_sign
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.coord -> FlipCount.pairing -> FlipCount.by_size
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.coord -> FlipCount.pairing -> FlipCount.by_size -> FlipCount.signed_term
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.coord -> FlipCount.pairing -> FlipCount.by_size -> FlipCount.signed_term -> FlipCount.sg_prod
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.pass
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.actual
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.pass -> FlipCount.nonzero_of_residue
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.pass -> FlipCount.smaller
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.pass -> FlipCount.extract
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.pass -> FlipCount.residue
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.pass -> FlipCount.residue -> FlipCount.step_cast
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.pass -> FlipCount.residue -> FlipCount.recurrence
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.pass -> FlipCount.residue -> FlipCount.recurrence -> FlipCount.next_coeff
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.start
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.start -> FlipCount.initial
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.start -> FlipCount.initial -> FlipCount.one
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.start -> FlipCount.initial -> FlipCount.zero
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.start -> FlipCount.initial -> FlipCount.one -> FlipCount.identity
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.start -> FlipCount.initial -> FlipCount.one -> FlipCount.identity -> FlipCount.scalar
+FlipCount.fin_145 -> FlipCount.all_signed_sums -> FlipCount.comparison -> FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.start -> FlipCount.initial -> FlipCount.one -> FlipCount.identity -> FlipCount.scalar -> FlipCount.factored
+FlipCount.coord -> FlipCount.exchange
+FlipCount.coord -> FlipCount.exchange -> FlipCount.total
+FlipCount.coord -> FlipCount.pairing
+FlipCount.coord -> FlipCount.pairing -> FlipCount.by_sign
+FlipCount.coord -> FlipCount.pairing -> FlipCount.by_size
+FlipCount.coord -> FlipCount.pairing -> FlipCount.by_size -> FlipCount.signed_term
+FlipCount.coord -> FlipCount.pairing -> FlipCount.by_size -> FlipCount.signed_term -> FlipCount.sg_prod
+FlipCount.flip_count -> FlipCount.all_coeff
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.pass
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.actual
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.pass -> FlipCount.nonzero_of_residue
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.pass -> FlipCount.smaller
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.pass -> FlipCount.extract
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.pass -> FlipCount.residue
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.pass -> FlipCount.residue -> FlipCount.step_cast
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.pass -> FlipCount.residue -> FlipCount.recurrence
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.pass -> FlipCount.residue -> FlipCount.recurrence -> FlipCount.next_coeff
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.start
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.start -> FlipCount.initial
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.start -> FlipCount.initial -> FlipCount.one
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.start -> FlipCount.initial -> FlipCount.zero
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.start -> FlipCount.initial -> FlipCount.one -> FlipCount.identity
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.start -> FlipCount.initial -> FlipCount.one -> FlipCount.identity -> FlipCount.scalar
+FlipCount.flip_count -> FlipCount.all_coeff -> FlipCount.d_ne_zero -> FlipCount.start -> FlipCount.initial -> FlipCount.one -> FlipCount.identity -> FlipCount.scalar -> FlipCount.factored
+FlipCount.residue -> FlipCount.step_cast
+FlipCount.residue -> FlipCount.recurrence
+FlipCount.residue -> FlipCount.recurrence -> FlipCount.next_coeff
+FlipCount.residue -> FlipCount.recurrence -> FlipCount.next_coeff -> FlipCount.identity -> FlipCount.scalar -> FlipCount.factored
+FlipCount.pass -> FlipCount.nonzero_of_residue
+FlipCount.pass -> FlipCount.smaller
+FlipCount.pass -> FlipCount.extract
+FlipCount.pass -> FlipCount.residue
+Proof term paths PASS: 62
+Local module replay PASS 14
+leanchecker --fresh FlipCountAudit
+replaying FlipCountAudit with --fresh
+Kernel replay PASS

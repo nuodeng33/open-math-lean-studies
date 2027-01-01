@@ -1,0 +1,32 @@
+import FlipCountFinal
+
+#print axioms FlipCount.factored
+#print axioms FlipCount.zero
+#print axioms FlipCount.scalar
+#print axioms FlipCount.identity
+#print axioms FlipCount.one
+#print axioms FlipCount.next_coeff
+#print axioms FlipCount.initial
+#print axioms FlipCount.recurrence
+#print axioms FlipCount.actual
+#print axioms FlipCount.smaller
+#print axioms FlipCount.extract
+#print axioms FlipCount.step_cast
+#print axioms FlipCount.start
+#print axioms FlipCount.residue
+#print axioms FlipCount.nonzero_of_residue
+#print axioms FlipCount.pass
+#print axioms FlipCount.d_ne_zero
+#print axioms FlipCount.all_coeff
+#print axioms FlipCount.flip_count
+#print axioms FlipCount.sg_prod
+#print axioms FlipCount.signed_term
+#print axioms FlipCount.by_size
+#print axioms FlipCount.by_sign
+#print axioms FlipCount.pairing
+#print axioms FlipCount.total
+#print axioms FlipCount.exchange
+#print axioms FlipCount.coord
+#print axioms FlipCount.comparison
+#print axioms FlipCount.all_signed_sums
+#print axioms FlipCount.fin_145

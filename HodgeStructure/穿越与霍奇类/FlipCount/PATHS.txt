@@ -1,0 +1,91 @@
+import FlipCountFinal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FlipCount."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FlipCount.fin_145 ``FlipCount.all_signed_sums
+  proofChain env ``FlipCount.fin_145 ``FlipCount.comparison
+  proofChain env ``FlipCount.fin_145 ``FlipCount.coord
+  proofChain env ``FlipCount.fin_145 ``FlipCount.exchange
+  proofChain env ``FlipCount.fin_145 ``FlipCount.total
+  proofChain env ``FlipCount.fin_145 ``FlipCount.pairing
+  proofChain env ``FlipCount.fin_145 ``FlipCount.by_sign
+  proofChain env ``FlipCount.fin_145 ``FlipCount.by_size
+  proofChain env ``FlipCount.fin_145 ``FlipCount.signed_term
+  proofChain env ``FlipCount.fin_145 ``FlipCount.sg_prod
+  proofChain env ``FlipCount.fin_145 ``FlipCount.flip_count
+  proofChain env ``FlipCount.fin_145 ``FlipCount.all_coeff
+  proofChain env ``FlipCount.fin_145 ``FlipCount.d_ne_zero
+  proofChain env ``FlipCount.fin_145 ``FlipCount.pass
+  proofChain env ``FlipCount.fin_145 ``FlipCount.actual
+  proofChain env ``FlipCount.fin_145 ``FlipCount.nonzero_of_residue
+  proofChain env ``FlipCount.fin_145 ``FlipCount.smaller
+  proofChain env ``FlipCount.fin_145 ``FlipCount.extract
+  proofChain env ``FlipCount.fin_145 ``FlipCount.residue
+  proofChain env ``FlipCount.fin_145 ``FlipCount.step_cast
+  proofChain env ``FlipCount.fin_145 ``FlipCount.recurrence
+  proofChain env ``FlipCount.fin_145 ``FlipCount.next_coeff
+  proofChain env ``FlipCount.fin_145 ``FlipCount.start
+  proofChain env ``FlipCount.fin_145 ``FlipCount.initial
+  proofChain env ``FlipCount.fin_145 ``FlipCount.one
+  proofChain env ``FlipCount.fin_145 ``FlipCount.zero
+  proofChain env ``FlipCount.fin_145 ``FlipCount.identity
+  proofChain env ``FlipCount.fin_145 ``FlipCount.scalar
+  proofChain env ``FlipCount.fin_145 ``FlipCount.factored
+  proofChain env ``FlipCount.coord ``FlipCount.exchange
+  proofChain env ``FlipCount.coord ``FlipCount.total
+  proofChain env ``FlipCount.coord ``FlipCount.pairing
+  proofChain env ``FlipCount.coord ``FlipCount.by_sign
+  proofChain env ``FlipCount.coord ``FlipCount.by_size
+  proofChain env ``FlipCount.coord ``FlipCount.signed_term
+  proofChain env ``FlipCount.coord ``FlipCount.sg_prod
+  proofChain env ``FlipCount.flip_count ``FlipCount.all_coeff
+  proofChain env ``FlipCount.flip_count ``FlipCount.d_ne_zero
+  proofChain env ``FlipCount.flip_count ``FlipCount.pass
+  proofChain env ``FlipCount.flip_count ``FlipCount.actual
+  proofChain env ``FlipCount.flip_count ``FlipCount.nonzero_of_residue
+  proofChain env ``FlipCount.flip_count ``FlipCount.smaller
+  proofChain env ``FlipCount.flip_count ``FlipCount.extract
+  proofChain env ``FlipCount.flip_count ``FlipCount.residue
+  proofChain env ``FlipCount.flip_count ``FlipCount.step_cast
+  proofChain env ``FlipCount.flip_count ``FlipCount.recurrence
+  proofChain env ``FlipCount.flip_count ``FlipCount.next_coeff
+  proofChain env ``FlipCount.flip_count ``FlipCount.start
+  proofChain env ``FlipCount.flip_count ``FlipCount.initial
+  proofChain env ``FlipCount.flip_count ``FlipCount.one
+  proofChain env ``FlipCount.flip_count ``FlipCount.zero
+  proofChain env ``FlipCount.flip_count ``FlipCount.identity
+  proofChain env ``FlipCount.flip_count ``FlipCount.scalar
+  proofChain env ``FlipCount.flip_count ``FlipCount.factored
+  proofChain env ``FlipCount.residue ``FlipCount.step_cast
+  proofChain env ``FlipCount.residue ``FlipCount.recurrence
+  proofChain env ``FlipCount.residue ``FlipCount.next_coeff
+  proofChain env ``FlipCount.residue ``FlipCount.factored
+  proofChain env ``FlipCount.pass ``FlipCount.nonzero_of_residue
+  proofChain env ``FlipCount.pass ``FlipCount.smaller
+  proofChain env ``FlipCount.pass ``FlipCount.extract
+  proofChain env ``FlipCount.pass ``FlipCount.residue

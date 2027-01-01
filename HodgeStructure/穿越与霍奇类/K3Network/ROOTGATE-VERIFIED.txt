@@ -1,0 +1,49 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+RootGateTest 9570f7928b9e6dbcb132e22d82dc0ad4d7e6a15b354dc0f0632378a7f8a187ee
+RootGateBlock 1cba0843f8131d1cb68874beb0906b4021635bfec370d4fe0ff1b0b273864f97
+RootGateRoot 93a3a7d330124116fea750343fafa399cafb0ab8cf5e9c4a07c807e190c827cc
+RootGateFull 8b04c136b2d8dff055a113b194d44dc293c8ebbf07700bbe1074dda71a4bb5ab
+RootGateTwist 6f19d380b486347ace84d80666283128a1eb9d359dfd298fb79873beb9904c08
+RootGateSplit d5ef43f285a0b481a8d718d91191e91362aaef132b4a7223f0141d8dc5b5ea88
+RootGateLower e7939e30994895f16aad2f480f09bcdf8f4629f2004eea8572ef8c5c80fb67f4
+RootGateAudit 7219d4559ac916e8ecce75f8f7997bf92dd7e5012eee98e7d5a32f16d7ca4c8a
+'KSRootGate.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootGate.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootGate.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootGate.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootGate.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootGate.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootGate.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootGate.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootGate.line_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootGate.retag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootGate.hop_zero' depends on axioms: [propext, Quot.sound]
+'KSRootGate.project_onto' depends on axioms: [propext, Quot.sound]
+'KSRootGate.project_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootGate.split_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootGate.subzero' depends on axioms: [propext, Quot.sound]
+'KSRootGate.same_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRootGate.folded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 17 declarations
+Clean build PASS (local files)
+Inspector 7d6943581920d5ce8a8d49598102a2a029636ba3f024d60a687aec0d56d8c822
+KSRootGate.reflected -> KSRootGate.normalize -> KSRootGate.coefficients
+KSRootGate.reflected -> KSRootGate.normalize
+KSRootGate.reflected -> KSRootGate.extend
+KSRootGate.reflected -> KSRootGate.back -> KSRootGate.moves
+KSRootGate.reflected -> KSRootGate.back
+KSRootGate.reflected -> KSRootGate.update
+KSRootGate.reflected -> KSRootGate.output
+KSRootGate.retag -> KSRootGate.line_choice
+KSRootGate.split_layer -> KSRootGate.hop_zero
+KSRootGate.split_layer -> KSRootGate.project_onto
+KSRootGate.split_layer -> KSRootGate.project_exact
+KSRootGate.folded -> KSRootGate.subzero
+KSRootGate.folded -> KSRootGate.same_top
+Proof term paths PASS: 13
+Local module replay PASS 8
+leanchecker --fresh RootGateAudit
+replaying RootGateAudit with --fresh
+Kernel replay PASS
