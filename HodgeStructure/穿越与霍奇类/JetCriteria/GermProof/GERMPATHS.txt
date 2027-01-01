@@ -1,0 +1,56 @@
+import GermAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Germ"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Germ.Chart.Link.universal ``Germ.elementary
+  proofChain env ``Germ.Chart.Link.universal ``Germ.derivatives
+  proofChain env ``Germ.Chart.Link.universal ``Germ.scale_step
+  proofChain env ``Germ.Chart.Link.universal ``Germ.expand
+  proofChain env ``Germ.Chart.Link.universal ``Germ.regular
+  proofChain env ``Germ.Chart.Link.universal ``Germ.compose
+  proofChain env ``Germ.Chart.Link.universal ``Germ.recover_order
+  proofChain env ``Germ.Chart.Link.universal ``Germ.compare_order
+  proofChain env ``Germ.Chart.Link.universal ``Germ.unit_of_order
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Chart.available
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Chart.Pull.reverse
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Chart.Pull.below
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Chart.Pull.same
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Chart.graph_zero
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Chart.Pull.identical
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Chart.Pull.onGraph
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Chart.Pull.unitGraph
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Chart.Pull.single
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Cubic.additive
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Cubic.log_lift
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Chart.Terms.comparison
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Chart.Terms.disappears
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Chart.Terms.toPull
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Jord.triangular
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Jord.short
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Jord.normal
+  proofChain env ``Germ.Chart.Link.universal ``Germ.Chart.Link.link_pull

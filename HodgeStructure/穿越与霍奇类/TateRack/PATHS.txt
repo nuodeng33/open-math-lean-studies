@@ -1,0 +1,88 @@
+import TateRackEnd
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["TateRack."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``TateRack.standard_form ``TateRack.first_two
+  proofChain env ``TateRack.enough ``TateRack.standard_form
+  proofChain env ``TateRack.half_size ``TateRack.enough
+  proofChain env ``TateRack.allocate ``TateRack.start_count
+  proofChain env ``TateRack.disjoint ``TateRack.allocate
+  proofChain env ``TateRack.scaled ``TateRack.scale_formula
+  proofChain env ``TateRack.safe ``TateRack.scaled
+  proofChain env ``TateRack.safe ``TateRack.half_size
+  proofChain env ``TateRack.uniform_capacity ``TateRack.pair_full
+  proofChain env ``TateRack.uniform_capacity ``TateRack.safe
+  proofChain env ``TateRack.separate_outputs ``TateRack.disjoint
+  proofChain env ``TateRack.separate_outputs ``TateRack.uniform_capacity
+  proofChain env ``TateRack.total_moment ``TateRack.shifted
+  proofChain env ``TateRack.total_moment ``TateRack.binomial
+  proofChain env ``TateRack.cap_moment ``TateRack.positive_mass
+  proofChain env ``TateRack.cap_moment ``TateRack.total_moment
+  proofChain env ``TateRack.split_half ``TateRack.split_bound
+  proofChain env ``TateRack.prefix_bound ``TateRack.cap_moment
+  proofChain env ``TateRack.prefix_bound ``TateRack.split_half
+  proofChain env ``TateRack.prefix_bound ``TateRack.binomial
+  proofChain env ``TateRack.assigned ``TateRack.prefix_bound
+  proofChain env ``TateRack.assigned ``TateRack.separate_outputs
+  proofChain env ``TateRack.weighted ``TateRack.choose_two_real
+  proofChain env ``TateRack.weighted ``TateRack.assigned
+  proofChain env ``TateRack.twice ``TateRack.thick
+  proofChain env ``TateRack.comparison ``TateRack.twice
+  proofChain env ``TateRack.local_ratio ``TateRack.comparison
+  proofChain env ``TateRack.local_ratio ``TateRack.peel
+  proofChain env ``TateRack.local_ratio ``TateRack.weighted
+  proofChain env ``TateRack.uniform_lower ``TateRack.local_ratio
+  proofChain env ``TateRack.every_cut ``TateRack.uniform_lower
+  proofChain env ``TateRack.every_cut ``TateRack.scaled_fit
+  proofChain env ``TateRack.mean ``TateRack.total
+  proofChain env ``TateRack.mean ``TateRack.stay_shift
+  proofChain env ``TateRack.larges ``TateRack.total
+  proofChain env ``TateRack.larges ``TateRack.mean
+  proofChain env ``TateRack.larges ``TateRack.split_half
+  proofChain env ``TateRack.per_row ``TateRack.every_cut
+  proofChain env ``TateRack.full ``TateRack.larges
+  proofChain env ``TateRack.full ``TateRack.per_row
+  proofChain env ``TateRack.realize ``TateRack.full
+  proofChain env ``TateRack.realize ``TateRack.separate_outputs
+  proofChain env ``TateRack.realize ``TateRack.allocate
+  proofChain env ``TateRack.realize ``TateRack.same_degree
+  proofChain env ``TateRack.realize ``TateRack.uniform_capacity
+  proofChain env ``TateRack.realize ``TateRack.scaled_fit
+  proofChain env ``TateRack.realize ``TateRack.uniform_lower
+  proofChain env ``TateRack.realize ``TateRack.weighted
+  proofChain env ``TateRack.realize ``TateRack.prefix_bound
+  proofChain env ``TateRack.realize ``TateRack.total_moment
+  proofChain env ``TateRack.realize ``TateRack.standard_form
+  proofChain env ``TateRack.realize ``TateRack.first_two
+  proofChain env ``TateRack.realize ``TateRack.scale_formula
+  proofChain env ``TateRack.realize ``TateRack.comparison
+  proofChain env ``TateRack.realize ``TateRack.thick
+  proofChain env ``TateRack.realize ``TateRack.split_bound
+  proofChain env ``TateRack.realize ``TateRack.mean
+  proofChain env ``TateRack.realize ``TateRack.start_count
+  proofChain env ``TateRack.realize ``TateRack.disjoint

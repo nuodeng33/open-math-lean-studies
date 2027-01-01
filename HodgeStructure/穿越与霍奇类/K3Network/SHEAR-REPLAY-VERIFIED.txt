@@ -1,0 +1,52 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+ShearTurn 4349b5bacf96034b7ba299db815543fe34eeded367dfbf30bf1f121d9462681e
+ShearLift e28b2c1bc0f859d320b0e123a620addcc3f3a82e3c91ab5892374c6ed87242e0
+ShearSlots 8fca015e4fd63604c898d84d810d7681b63219a25571dad536dac9004ee673e8
+ShearPath bd3fdcfad64cc0c9a9e068d40a74c27bd4fbdfdcc9bf70425e9847e22aa7a6d9
+ShearSquare eac3da406a8f0a4ef5d1b5449a2a133f5cb600695387c8e04576bae8b8b43b00
+ShearThree 52e319e968b9b6390c62a66725264ada2ed5b137706e1b4a9284dfc8994b1228
+ShearUnion 3d03320d49814c455dca07e68d71ea8fbe9a3b94c13e451eaef748bbdb935948
+ShearAudit b473e585ea614a16acb3c7d373a40de05435907bb1a9afbbe606f987ac317a86
+'KSShear.asymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShear.candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShear.chooseBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShear.twist_inj' depends on axioms: [propext, Quot.sound]
+'KSShear.marked' depends on axioms: [propext]
+'KSShear.bridge_inj' depends on axioms: [propext, Quot.sound]
+'KSShear.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShear.slot_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShear.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShear.noBackTerm' depends on axioms: [propext]
+'KSShear.uniqueTerm' depends on axioms: [propext]
+'KSShear.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShear.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShear.paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShear.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShear.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSShear.assigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 17 declarations
+Clean build PASS (local files)
+Inspector fa920c229db031da282995d290dbdd2be2f04d993042ffc7b40f3337b52de9be
+KSShear.assigned -> KSShear.batch -> KSShear.asymm
+KSShear.assigned -> KSShear.batch -> KSShear.select -> KSShear.chooseBridge -> KSShear.candidates
+KSShear.assigned -> KSShear.batch -> KSShear.select -> KSShear.chooseBridge
+KSShear.assigned -> KSShear.batch -> KSShear.bridge_inj -> KSShear.twist_inj
+KSShear.assigned -> KSShear.batch -> KSShear.marked
+KSShear.assigned -> KSShear.batch -> KSShear.bridge_inj
+KSShear.assigned -> KSShear.batch -> KSShear.select
+KSShear.assigned -> KSShear.batch -> KSShear.slot_inj
+KSShear.assigned -> KSShear.batch
+KSShear.assigned -> KSShear.correction -> KSShear.noBackTerm
+KSShear.assigned -> KSShear.correction -> KSShear.uniqueTerm
+KSShear.assigned -> KSShear.correction
+KSShear.assigned -> KSShear.cycles -> KSShear.three -> KSShear.paint -> KSShear.spare
+KSShear.assigned -> KSShear.cycles -> KSShear.three -> KSShear.paint
+KSShear.assigned -> KSShear.cycles -> KSShear.three
+KSShear.assigned -> KSShear.cycles
+Proof term paths PASS: 16
+Local module replay PASS 8
+leanchecker --fresh ShearAudit
+replaying ShearAudit with --fresh
+Kernel replay PASS

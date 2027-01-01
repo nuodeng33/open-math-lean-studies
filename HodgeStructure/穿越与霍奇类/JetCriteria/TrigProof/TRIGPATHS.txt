@@ -1,0 +1,56 @@
+import TrigAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Trig"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Trig.hesse_coupling ``Trig.cyclo_cube
+  proofChain env ``Trig.hesse_coupling ``Trig.cyclo_pair
+  proofChain env ``Trig.hesse_coupling ``Trig.norm_expand
+  proofChain env ``Trig.hesse_coupling ``Trig.constant_product
+  proofChain env ``Trig.hesse_coupling ``Trig.factor_cube
+  proofChain env ``Trig.hesse_coupling ``Trig.fourier
+  proofChain env ``Trig.hesse_coupling ``Trig.First.product
+  proofChain env ``Trig.hesse_coupling ``Trig.First.plane
+  proofChain env ``Trig.hesse_coupling ``Trig.First.normalized
+  proofChain env ``Trig.hesse_coupling ``Trig.First.maps
+  proofChain env ``Trig.hesse_coupling ``Trig.Second.radical
+  proofChain env ``Trig.hesse_coupling ``Trig.Second.cubic
+  proofChain env ``Trig.hesse_coupling ``Trig.Second.maps
+  proofChain env ``Trig.hesse_coupling ``Trig.Second.difference
+  proofChain env ``Trig.legendre_coupling ``Trig.Points.denominator
+  proofChain env ``Trig.legendre_coupling ``Trig.Points.nonzero
+  proofChain env ``Trig.legendre_coupling ``Trig.Points.cross
+  proofChain env ``Trig.legendre_coupling ``Trig.Points.chart_left
+  proofChain env ``Trig.legendre_coupling ``Trig.Points.chart_right
+  proofChain env ``Trig.legendre_coupling ``Trig.Points.left
+  proofChain env ``Trig.legendre_coupling ``Trig.Points.right
+  proofChain env ``Trig.legendre_coupling ``Trig.Points.maps
+  proofChain env ``Trig.legendre_coupling ``Trig.Surface.rad
+  proofChain env ``Trig.legendre_coupling ``Trig.Surface.branch
+  proofChain env ``Trig.legendre_coupling ``Trig.Surface.maps
+  proofChain env ``Trig.legendre_coupling ``Trig.Surface.tangent
+  proofChain env ``Trig.legendre_coupling ``Trig.Points.tangent
+  proofChain env ``Trig.hesse_coupling ``Trig.Source.scale

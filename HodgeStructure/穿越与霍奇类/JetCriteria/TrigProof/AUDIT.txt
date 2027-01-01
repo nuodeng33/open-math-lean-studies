@@ -1,0 +1,78 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TrigHesse d7367926c74f256ec3363eccaa9990a6e0d9e1b9e036e234f22a92f28e9a5346
+TrigFirst 714b54b80643c59ca03032aefbb27aa84ff603419f8883ab1e9419030b6d2163
+TrigSecond 52fb4aa7696bea1449babd1dcf9a30ce559f63443faaaa90c0e1c4e7769daccb
+TrigLegendre d9d934bf2e168f968fc19e388a97a240a37d448b19a849a853e214ec102b6081
+TrigSurface 1dc56157119256fb39987175e6e4b271a0f410803241343d366be47e080045dc
+TrigBuild d476c2fa6c7ebf14bcfe7d06b470614be0f8b5838b13a801fbe9b84a13ac0201
+TrigCorrespond b35ddc557e084b9f936df2b3d33280a2fe14e293933f7096759218cf0c1306ca
+TrigAudit b9c0a9ba75f182f743ce7b8a26ad194af5b67696b97a5b776610125020fb4142
+'Trig.cyclo_cube' depends on axioms: [propext, Quot.sound]
+'Trig.cyclo_pair' depends on axioms: [propext, Quot.sound]
+'Trig.norm_expand' depends on axioms: [propext, Quot.sound]
+'Trig.constant_product' depends on axioms: [propext, Quot.sound]
+'Trig.factor_cube' depends on axioms: [propext, Quot.sound]
+'Trig.fourier' depends on axioms: [propext, Quot.sound]
+'Trig.First.product' depends on axioms: [propext, Quot.sound]
+'Trig.First.plane' depends on axioms: [propext, Quot.sound]
+'Trig.First.normalized' depends on axioms: [propext, Quot.sound]
+'Trig.First.maps' depends on axioms: [propext, Quot.sound]
+'Trig.Second.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Second.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Second.maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Second.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Points.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Points.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Points.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Points.chart_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Points.chart_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Points.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Points.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Points.maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Surface.rad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Surface.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Surface.maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Surface.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Points.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.Source.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.hesse_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trig.legendre_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 30 declarations
+Clean build PASS (local files)
+Inspector 452b2b20e50ba6825ff22ddb0f09b69f631d0bbfa3aeccd9f7977d0dc66d3e14
+Trig.hesse_coupling -> Trig.First.maps -> Trig.First.product -> Trig.constant_product -> Trig.cyclo_cube
+Trig.hesse_coupling -> Trig.First.maps -> Trig.First.product -> Trig.constant_product -> Trig.norm_expand -> Trig.cyclo_pair
+Trig.hesse_coupling -> Trig.First.maps -> Trig.First.product -> Trig.constant_product -> Trig.norm_expand
+Trig.hesse_coupling -> Trig.First.maps -> Trig.First.product -> Trig.constant_product
+Trig.hesse_coupling -> Trig.First.maps -> Trig.First.normalized -> Trig.First.plane -> Trig.fourier -> Trig.factor_cube
+Trig.hesse_coupling -> Trig.First.maps -> Trig.First.normalized -> Trig.First.plane -> Trig.fourier
+Trig.hesse_coupling -> Trig.First.maps -> Trig.First.product
+Trig.hesse_coupling -> Trig.First.maps -> Trig.First.normalized -> Trig.First.plane
+Trig.hesse_coupling -> Trig.First.maps -> Trig.First.normalized
+Trig.hesse_coupling -> Trig.First.maps
+Trig.hesse_coupling -> Trig.Second.maps -> Trig.Second.cubic -> Trig.Second.radical
+Trig.hesse_coupling -> Trig.Second.maps -> Trig.Second.cubic
+Trig.hesse_coupling -> Trig.Second.maps
+Trig.hesse_coupling -> Trig.Second.difference
+Trig.legendre_coupling -> Trig.Points.maps -> Trig.Points.denominator
+Trig.legendre_coupling -> Trig.Points.maps -> Trig.Points.nonzero
+Trig.legendre_coupling -> Trig.Points.maps -> Trig.Points.right -> Trig.Points.cross
+Trig.legendre_coupling -> Trig.Points.maps -> Trig.Points.left -> Trig.Points.chart_left
+Trig.legendre_coupling -> Trig.Points.maps -> Trig.Points.right -> Trig.Points.chart_right
+Trig.legendre_coupling -> Trig.Points.maps -> Trig.Points.left
+Trig.legendre_coupling -> Trig.Points.maps -> Trig.Points.right
+Trig.legendre_coupling -> Trig.Points.maps
+Trig.legendre_coupling -> Trig.Surface.tangent -> Trig.Surface.rad
+Trig.legendre_coupling -> Trig.Surface.maps -> Trig.Surface.branch
+Trig.legendre_coupling -> Trig.Surface.maps
+Trig.legendre_coupling -> Trig.Surface.tangent
+Trig.legendre_coupling -> Trig.Points.tangent
+Trig.hesse_coupling -> Trig.Source.chart -> Trig.Source.chart._proof_1 -> Trig.Source.scale
+Proof term paths PASS: 28
+Local module replay PASS 8
+leanchecker --fresh TrigAudit
+replaying TrigAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3027

@@ -1,0 +1,142 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+EdgeCodeParity 4859a1d47fd6015ac7c5f2d5ea33e11ebc01ff00ada244963c59e9acfae0096e
+EdgeCodeGenerate c4982446ca7147c6aca3f816350dceab6be47ff519ff02410c31b7fc92755455
+EdgeCodeSpan 0b003e5fd05afc931cfacfb2ec44291c9180520ec79b9c0ed43fcbcd488dd61d
+EdgeCodeBudget ddf4fc94a7623b44f55c025af8e593da20aae9161aa1eabd7c66e07ea057b202
+EdgeCodePaths 9603da7defab497ddc041a9d9d525daaf019cd5fb6ce7410000acc885b1d1712
+EdgeCodeCycle 29f79dae62e04ab833fb3d0ed6f373c4d60cfd49e397e182f444309560e73911
+EdgeCodeCubic d9fe4fd9fe2c63245425679e0d64d04152e430d90e1f6c5e9aafa72ecd31cd60
+EdgeCodeThreshold 767f0690fccb3d0e1891c63389bd5bbe0313bf27901838c6da27a986ba0f2444
+EdgeCodeShift 42998b771a5df2a9bb936aabf001d7d0a99f56088a725a1d94fcec86f6e40ee5
+EdgeCodeDegree 9a9dec8ee810cda407529059246195b9c6c60947eb80fb0031e7af09d3eea52c
+EdgeCodeWindow 0c6753171cd86e3dd47ccdec02e75664ea33f85490c02728a26f1c2d68b08aab
+EdgeCodeDimension 519f28d15716f82cba9555c3599f908eb45587ee91818934dfb1653f10e1c38f
+EdgeCodeFinal c3db6ba6ef7fd649c4b822e71ec799d18dd034b502743df62c4fa908fdba395a
+EdgeCodeAudit 0328a1bc25c2a07fce9067942caed600150e2478d06d56874b3bc711fa2547ec
+'EdgeCode.two_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.pair_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.parity_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.parity_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.half_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.remove_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.unit_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.from_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.same_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.generator_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.floor_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.all_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.strict_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.ones_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.around' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.cycle_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.half_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.opposite_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.distinguished' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.bit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.minimal_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.minimum_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.floor_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.unique_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.pad_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.pad_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.all_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.floor_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.exact_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.parity_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.mixed_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.single_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.two_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.one_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.one_list_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.three_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.volume_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeCode.first_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 51 declarations
+Clean build PASS (local files)
+Inspector 98803d9aa9fb0cf46088ddff401eae556a592acabddaf181f909dd0e59c7ea75
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.constants -> EdgeCode.two_cases
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.strict_budget -> EdgeCode.exact_budget -> EdgeCode.forward -> EdgeCode.remove_pair -> EdgeCode.pair_cancel
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.strict_budget -> EdgeCode.exact_budget -> EdgeCode.forward -> EdgeCode.parity_sum
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.strict_budget -> EdgeCode.exact_budget -> EdgeCode.parity_lift
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.strict_budget -> EdgeCode.exact_budget -> EdgeCode.criterion -> EdgeCode.same_class -> EdgeCode.half_counts
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.strict_budget -> EdgeCode.exact_budget -> EdgeCode.forward -> EdgeCode.remove_pair
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.strict_budget -> EdgeCode.exact_budget -> EdgeCode.forward -> EdgeCode.reduction
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.strict_budget -> EdgeCode.exact_budget -> EdgeCode.forward
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.strict_budget -> EdgeCode.exact_budget -> EdgeCode.criterion -> EdgeCode.from_span -> EdgeCode.unit_word
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.strict_budget -> EdgeCode.exact_budget -> EdgeCode.criterion -> EdgeCode.from_span
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.strict_budget -> EdgeCode.exact_budget -> EdgeCode.criterion -> EdgeCode.same_class
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.strict_budget -> EdgeCode.exact_budget -> EdgeCode.criterion
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.all_slots -> EdgeCode.generator_ok
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.strict_budget -> EdgeCode.exact_budget
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.all_slots -> EdgeCode.floor_cost
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.all_slots
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.strict_budget
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.constants -> EdgeCode.propagation
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.constants
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp -> EdgeCode.ones_cost
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.sharp
+EdgeCode.matching -> EdgeCode.cycle_budget -> EdgeCode.around
+EdgeCode.matching -> EdgeCode.cycle_budget
+EdgeCode.matching -> EdgeCode.opposite_pair
+EdgeCode.first_window -> EdgeCode.volume_graph
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.distinguished
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.distinguished -> EdgeCode.around
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.distinguished -> EdgeCode.half_edge
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.exact_first -> EdgeCode.unique_counts -> EdgeCode.occupied -> EdgeCode.propagation
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.exposed -> EdgeCode.minimal_input -> EdgeCode.bit_one
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.exact_first -> EdgeCode.unique_counts -> EdgeCode.occupied
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.exposed -> EdgeCode.minimal_input
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.single_window -> EdgeCode.minimum_size
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.exposed -> EdgeCode.floor_vertices
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.exact_first -> EdgeCode.unique_counts
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.exposed
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.single_window -> EdgeCode.endpoints -> EdgeCode.pad_max
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.single_window -> EdgeCode.all_degrees -> EdgeCode.pad_all
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.single_window -> EdgeCode.endpoints
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.single_window -> EdgeCode.all_degrees
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.single_window -> EdgeCode.ready
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.single_window -> EdgeCode.floor_slots
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.exact_first
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.single_window -> EdgeCode.parity_ok
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.mixed_window
+EdgeCode.first_window -> EdgeCode.volume_graph -> EdgeCode.single_window
+EdgeCode.three_marks -> EdgeCode.two_lists -> EdgeCode.core
+EdgeCode.three_marks -> EdgeCode.one_list
+EdgeCode.three_marks -> EdgeCode.two_lists
+EdgeCode.one_list_ratio -> EdgeCode.one_list -> EdgeCode.core
+EdgeCode.one_list_ratio -> EdgeCode.one_list
+EdgeCode.exact_first -> EdgeCode.unique_counts -> EdgeCode.occupied -> EdgeCode.propagation
+EdgeCode.exact_first -> EdgeCode.unique_counts -> EdgeCode.occupied
+EdgeCode.exact_first -> EdgeCode.unique_counts -> EdgeCode.occupied -> EdgeCode.bit_one
+EdgeCode.exact_first -> EdgeCode.unique_counts
+EdgeCode.exact_first -> EdgeCode.floor_slots -> EdgeCode.floor_vertices
+EdgeCode.exact_first -> EdgeCode.floor_slots
+EdgeCode.single_window -> EdgeCode.ready
+EdgeCode.single_window -> EdgeCode.ready -> EdgeCode.minimal_input
+EdgeCode.single_window -> EdgeCode.minimum_size
+EdgeCode.single_window -> EdgeCode.all_degrees
+EdgeCode.single_window -> EdgeCode.all_degrees -> EdgeCode.pad_all
+EdgeCode.single_window -> EdgeCode.endpoints
+EdgeCode.single_window -> EdgeCode.endpoints -> EdgeCode.pad_max
+EdgeCode.single_window -> EdgeCode.floor_slots
+EdgeCode.single_window -> EdgeCode.floor_slots -> EdgeCode.floor_vertices
+Proof term paths PASS: 66
+Local module replay PASS 14
+leanchecker --fresh EdgeCodeAudit
+replaying EdgeCodeAudit with --fresh
+Kernel replay PASS

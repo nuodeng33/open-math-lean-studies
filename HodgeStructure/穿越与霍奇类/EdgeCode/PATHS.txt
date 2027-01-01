@@ -1,0 +1,95 @@
+import EdgeCodeFinal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["EdgeCode."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``EdgeCode.matching ``EdgeCode.two_cases
+  proofChain env ``EdgeCode.matching ``EdgeCode.pair_cancel
+  proofChain env ``EdgeCode.matching ``EdgeCode.parity_sum
+  proofChain env ``EdgeCode.matching ``EdgeCode.parity_lift
+  proofChain env ``EdgeCode.matching ``EdgeCode.half_counts
+  proofChain env ``EdgeCode.matching ``EdgeCode.remove_pair
+  proofChain env ``EdgeCode.matching ``EdgeCode.reduction
+  proofChain env ``EdgeCode.matching ``EdgeCode.forward
+  proofChain env ``EdgeCode.matching ``EdgeCode.unit_word
+  proofChain env ``EdgeCode.matching ``EdgeCode.from_span
+  proofChain env ``EdgeCode.matching ``EdgeCode.same_class
+  proofChain env ``EdgeCode.matching ``EdgeCode.criterion
+  proofChain env ``EdgeCode.matching ``EdgeCode.generator_ok
+  proofChain env ``EdgeCode.matching ``EdgeCode.exact_budget
+  proofChain env ``EdgeCode.matching ``EdgeCode.floor_cost
+  proofChain env ``EdgeCode.matching ``EdgeCode.all_slots
+  proofChain env ``EdgeCode.matching ``EdgeCode.strict_budget
+  proofChain env ``EdgeCode.matching ``EdgeCode.propagation
+  proofChain env ``EdgeCode.matching ``EdgeCode.constants
+  proofChain env ``EdgeCode.matching ``EdgeCode.ones_cost
+  proofChain env ``EdgeCode.matching ``EdgeCode.sharp
+  proofChain env ``EdgeCode.matching ``EdgeCode.around
+  proofChain env ``EdgeCode.matching ``EdgeCode.cycle_budget
+  proofChain env ``EdgeCode.matching ``EdgeCode.opposite_pair
+  proofChain env ``EdgeCode.first_window ``EdgeCode.volume_graph
+  proofChain env ``EdgeCode.first_window ``EdgeCode.distinguished
+  proofChain env ``EdgeCode.first_window ``EdgeCode.around
+  proofChain env ``EdgeCode.first_window ``EdgeCode.half_edge
+  proofChain env ``EdgeCode.first_window ``EdgeCode.propagation
+  proofChain env ``EdgeCode.first_window ``EdgeCode.bit_one
+  proofChain env ``EdgeCode.first_window ``EdgeCode.occupied
+  proofChain env ``EdgeCode.first_window ``EdgeCode.minimal_input
+  proofChain env ``EdgeCode.first_window ``EdgeCode.minimum_size
+  proofChain env ``EdgeCode.first_window ``EdgeCode.floor_vertices
+  proofChain env ``EdgeCode.first_window ``EdgeCode.unique_counts
+  proofChain env ``EdgeCode.first_window ``EdgeCode.exposed
+  proofChain env ``EdgeCode.first_window ``EdgeCode.pad_max
+  proofChain env ``EdgeCode.first_window ``EdgeCode.pad_all
+  proofChain env ``EdgeCode.first_window ``EdgeCode.endpoints
+  proofChain env ``EdgeCode.first_window ``EdgeCode.all_degrees
+  proofChain env ``EdgeCode.first_window ``EdgeCode.ready
+  proofChain env ``EdgeCode.first_window ``EdgeCode.floor_slots
+  proofChain env ``EdgeCode.first_window ``EdgeCode.exact_first
+  proofChain env ``EdgeCode.first_window ``EdgeCode.parity_ok
+  proofChain env ``EdgeCode.first_window ``EdgeCode.mixed_window
+  proofChain env ``EdgeCode.first_window ``EdgeCode.single_window
+  proofChain env ``EdgeCode.three_marks ``EdgeCode.core
+  proofChain env ``EdgeCode.three_marks ``EdgeCode.one_list
+  proofChain env ``EdgeCode.three_marks ``EdgeCode.two_lists
+  proofChain env ``EdgeCode.one_list_ratio ``EdgeCode.core
+  proofChain env ``EdgeCode.one_list_ratio ``EdgeCode.one_list
+  proofChain env ``EdgeCode.exact_first ``EdgeCode.propagation
+  proofChain env ``EdgeCode.exact_first ``EdgeCode.occupied
+  proofChain env ``EdgeCode.exact_first ``EdgeCode.bit_one
+  proofChain env ``EdgeCode.exact_first ``EdgeCode.unique_counts
+  proofChain env ``EdgeCode.exact_first ``EdgeCode.floor_vertices
+  proofChain env ``EdgeCode.exact_first ``EdgeCode.floor_slots
+  proofChain env ``EdgeCode.single_window ``EdgeCode.ready
+  proofChain env ``EdgeCode.single_window ``EdgeCode.minimal_input
+  proofChain env ``EdgeCode.single_window ``EdgeCode.minimum_size
+  proofChain env ``EdgeCode.single_window ``EdgeCode.all_degrees
+  proofChain env ``EdgeCode.single_window ``EdgeCode.pad_all
+  proofChain env ``EdgeCode.single_window ``EdgeCode.endpoints
+  proofChain env ``EdgeCode.single_window ``EdgeCode.pad_max
+  proofChain env ``EdgeCode.single_window ``EdgeCode.floor_slots
+  proofChain env ``EdgeCode.single_window ``EdgeCode.floor_vertices

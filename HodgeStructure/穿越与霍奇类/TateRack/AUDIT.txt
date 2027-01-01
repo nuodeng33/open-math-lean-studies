@@ -1,0 +1,126 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TateRackCount 2c35a94a3de5e4e8c8bf819139ac5cf2b8cb3821512fce5d30a8837c9166fc6b
+TateRackRatio e8015675ba43abccab87c73d6d86eaf478b22b2392568450b074a96f5157e96f
+TateRackInjection d012e49cfae4c25962ee7762688acfefa736535490c7e53d3dec76e49238722b
+TateRackScale 0859dd9e0f85cb6b5fe869d4d0b619832fc243ff338a63ffef4d0376e6755be2
+TateRackSlots c1d1539ae3e939b8825afb240ff07f4440256df93043c3bff9177c477ef87763
+TateRackWeight cd8ce4eff0804042efc4a98dca0e0e47c7177b9096908dddc2b12f8a7466752f
+TateRackSum 4792d7d5d3a0d8d7189ed9567b4a95ec9673865a402971fc3a816341ce07a593
+TateRackMoment 38fa5be3ac81f271a3afb557377c7db0a6fb0c3634af28d8aa68ac8b264463c2
+TateRackMedian 9c0ad9129e3a1165e6fd5c515015882f7778f2302bd7c5e93ccb33b7efee9b5a
+TateRackFirst 9e6b982cefc02069b78d65f5b899fc9c5220f02793f08476d6c928b641ab408a
+TateRackLower 53573c178776ad0bb65d9cf0781499946abace1eacb381fffbc9d5e85dcc4f12
+TateRackRatioMass 6ce53083177400935ee45a8468fccf2149bf6d2635cfddba3f6c4f5ab42f2fdc
+TateRackUniform ed73f8f1092611059a120a8fc5e48f69562efa4e3a90c44fbf409b829753f7b0
+TateRackBlocks 63923f2ccc5839c6c255a0282b90a2b1f2bb9dbfdab3d50cb2a15f70bf3c5a31
+TateRackEnd 409629b31579839b5df26ba73e90fd0962b415fbd83d6121960ae1d3e3273cc5
+TateRackAudit cd4973c1aa398c600504a517c09549ea334e7c972fefd4c7a82cc0f087665e49
+'TateRack.first_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.standard_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.half_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.pair_full' depends on axioms: [propext]
+'TateRack.start_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.scale_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.uniform_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.separate_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.same_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.positive_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.total_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.cap_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.split_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.assigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.choose_two_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.thick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.local_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.scaled_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.every_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.stay_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.larges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.per_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateRack.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 40 declarations
+Clean build PASS (local files)
+Inspector 4cdd60a2c063e74514dc0a5cfd2f6be5e0d6cd5dc06d988cdd6354716a696a16
+TateRack.standard_form -> TateRack.first_two
+TateRack.enough -> TateRack.standard_form
+TateRack.half_size -> TateRack.enough
+TateRack.allocate -> TateRack.start_count
+TateRack.disjoint -> TateRack.allocate
+TateRack.scaled -> TateRack.scale_formula
+TateRack.safe -> TateRack.scaled
+TateRack.safe -> TateRack.half_size
+TateRack.uniform_capacity -> TateRack.pair_full
+TateRack.uniform_capacity -> TateRack.safe
+TateRack.separate_outputs -> TateRack.disjoint
+TateRack.separate_outputs -> TateRack.uniform_capacity
+TateRack.total_moment -> TateRack.shifted
+TateRack.total_moment -> TateRack.binomial
+TateRack.cap_moment -> TateRack.positive_mass
+TateRack.cap_moment -> TateRack.total_moment
+TateRack.split_half -> TateRack.split_bound
+TateRack.prefix_bound -> TateRack.cap_moment
+TateRack.prefix_bound -> TateRack.split_half
+TateRack.prefix_bound -> TateRack.binomial
+TateRack.assigned -> TateRack.prefix_bound
+TateRack.assigned -> TateRack.separate_outputs
+TateRack.weighted -> TateRack.choose_two_real
+TateRack.weighted -> TateRack.assigned
+TateRack.twice -> TateRack.thick
+TateRack.comparison -> TateRack.twice
+TateRack.local_ratio -> TateRack.comparison
+TateRack.local_ratio -> TateRack.peel
+TateRack.local_ratio -> TateRack.weighted
+TateRack.uniform_lower -> TateRack.local_ratio
+TateRack.every_cut -> TateRack.uniform_lower
+TateRack.every_cut -> TateRack.scaled_fit
+TateRack.mean -> TateRack.total
+TateRack.mean -> TateRack.stay_shift
+TateRack.larges -> TateRack.total
+TateRack.larges -> TateRack.mean
+TateRack.larges -> TateRack.split_half
+TateRack.per_row -> TateRack.every_cut
+TateRack.full -> TateRack.larges
+TateRack.full -> TateRack.per_row
+TateRack.realize -> TateRack.full
+TateRack.realize -> TateRack.separate_outputs
+TateRack.realize -> TateRack.allocate
+TateRack.realize -> TateRack.same_degree
+TateRack.realize -> TateRack.uniform_capacity
+TateRack.realize -> TateRack.scaled_fit
+TateRack.realize -> TateRack.full -> TateRack.per_row -> TateRack.every_cut -> TateRack.uniform_lower
+TateRack.realize -> TateRack.full -> TateRack.per_row -> TateRack.every_cut -> TateRack.uniform_lower -> TateRack.local_ratio -> TateRack.weighted
+TateRack.realize -> TateRack.full -> TateRack.per_row -> TateRack.every_cut -> TateRack.uniform_lower -> TateRack.local_ratio -> TateRack.weighted -> TateRack.assigned -> TateRack.prefix_bound
+TateRack.realize -> TateRack.full -> TateRack.per_row -> TateRack.every_cut -> TateRack.uniform_lower -> TateRack.local_ratio -> TateRack.weighted -> TateRack.assigned -> TateRack.prefix_bound -> TateRack.cap_moment -> TateRack.total_moment
+TateRack.realize -> TateRack.uniform_capacity -> TateRack.safe -> TateRack.half_size -> TateRack.enough -> TateRack.standard_form
+TateRack.realize -> TateRack.uniform_capacity -> TateRack.safe -> TateRack.half_size -> TateRack.enough -> TateRack.standard_form -> TateRack.first_two
+TateRack.realize -> TateRack.uniform_capacity -> TateRack.safe -> TateRack.scaled -> TateRack.scale_formula
+TateRack.realize -> TateRack.full -> TateRack.per_row -> TateRack.every_cut -> TateRack.uniform_lower -> TateRack.local_ratio -> TateRack.comparison
+TateRack.realize -> TateRack.full -> TateRack.per_row -> TateRack.every_cut -> TateRack.uniform_lower -> TateRack.local_ratio -> TateRack.comparison -> TateRack.twice -> TateRack.thick
+TateRack.realize -> TateRack.full -> TateRack.larges -> TateRack.split_half -> TateRack.split_bound
+TateRack.realize -> TateRack.full -> TateRack.larges -> TateRack.mean
+TateRack.realize -> TateRack.allocate -> TateRack.start_count
+TateRack.realize -> TateRack.separate_outputs -> TateRack.disjoint
+Proof term paths PASS: 59
+Local module replay PASS 16
+leanchecker --fresh TateRackAudit
+replaying TateRackAudit with --fresh
+Kernel replay PASS

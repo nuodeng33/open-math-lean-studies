@@ -1,0 +1,76 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+GermPos 27dbd1a5556f54213f8814d90c36de42cc17a5babb6c89fc841051905bbb5e87
+GermTaylor 280d75a377ea237e2cb2fa846bd0013031f185e5fd68419fbf070b2b1f0ef56a
+GermInverse af1f23ef8bfa0c523e8aa4378e0135429b0c85632214756998112c54280f82c0
+GermParams 2bf24873b9c7a5f023b8b987d78c1a9327fa773c648d63c989cdb376f7d49a41
+GermGraph e7d1f34da9a029925515a1ab8b45cbbab270a3a299d922332f72af508b7fe47f
+GermLog 6365b4b4d9b287a9e7e74a546e263a7aa7e0dbee8d825100ab0e647306b64a9b
+GermJordan 08aac42e2efc3ccd61191baeb8c4740ec12206e4455ceac1cd1a142078c3bcea
+GermLink ba30ee1ab660ad1c91dc50394412281b4f1dbd22967cdfaddf9ebf60cf5012dc
+GermAudit a936845917dbed208d88ca6ab3ecd5c217d1b7aa20c32f1389be3fac8ecd655c
+'Germ.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.scale_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.recover_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.compare_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.unit_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Chart.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Chart.Pull.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Chart.Pull.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Chart.Pull.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Chart.graph_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Chart.Pull.identical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Chart.Pull.onGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Chart.Pull.unitGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Chart.Pull.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Cubic.additive' depends on axioms: [propext, Quot.sound]
+'Germ.Cubic.log_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Chart.Terms.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Chart.Terms.disappears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Chart.Terms.toPull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Jord.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Jord.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Jord.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Chart.Link.link_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Germ.Chart.Link.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 28 declarations
+Clean build PASS (local files)
+Inspector 8bb0d6ff30e7d6ada6b84cefef8d8a71fc4c9b4ac813acdd74f8097630dd5066
+Germ.Chart.Link.universal -> Germ.Chart.graph_zero -> Germ.Chart.available -> Germ.regular -> Germ.derivatives -> Germ.elementary
+Germ.Chart.Link.universal -> Germ.Chart.graph_zero -> Germ.Chart.available -> Germ.regular -> Germ.derivatives
+Germ.Chart.Link.universal -> Germ.Chart.graph_zero -> Germ.Chart.available -> Germ.regular -> Germ.expand -> Germ.scale_step
+Germ.Chart.Link.universal -> Germ.Chart.graph_zero -> Germ.Chart.available -> Germ.regular -> Germ.expand
+Germ.Chart.Link.universal -> Germ.Chart.graph_zero -> Germ.Chart.available -> Germ.regular
+Germ.Chart.Link.universal -> Germ.Chart.Pull.single -> Germ.compose
+Germ.Chart.Link.universal -> Germ.Chart.Pull.single -> Germ.Chart.Pull.same -> Germ.Chart.Pull.below -> Germ.compare_order -> Germ.recover_order
+Germ.Chart.Link.universal -> Germ.Chart.Pull.single -> Germ.Chart.Pull.same -> Germ.Chart.Pull.below -> Germ.compare_order
+Germ.Chart.Link.universal -> Germ.Chart.Pull.single -> Germ.Chart.Pull.unitGraph -> Germ.unit_of_order
+Germ.Chart.Link.universal -> Germ.Chart.graph_zero -> Germ.Chart.available
+Germ.Chart.Link.universal -> Germ.Chart.Pull.single -> Germ.Chart.Pull.same -> Germ.Chart.Pull.reverse
+Germ.Chart.Link.universal -> Germ.Chart.Pull.single -> Germ.Chart.Pull.same -> Germ.Chart.Pull.below
+Germ.Chart.Link.universal -> Germ.Chart.Pull.single -> Germ.Chart.Pull.same
+Germ.Chart.Link.universal -> Germ.Chart.graph_zero
+Germ.Chart.Link.universal -> Germ.Chart.Pull.single -> Germ.Chart.Pull.onGraph -> Germ.Chart.Pull.identical
+Germ.Chart.Link.universal -> Germ.Chart.Pull.single -> Germ.Chart.Pull.onGraph
+Germ.Chart.Link.universal -> Germ.Chart.Pull.single -> Germ.Chart.Pull.unitGraph
+Germ.Chart.Link.universal -> Germ.Chart.Pull.single
+Germ.Chart.Link.universal -> Germ.Chart.Link.link_pull -> Germ.Chart.Terms.toPull -> Germ.Chart.Terms.comparison -> Germ.Cubic.additive
+Germ.Chart.Link.universal -> Germ.Chart.Link.link_pull -> Germ.Chart.Terms.toPull -> Germ.Chart.Terms.comparison -> Germ.Cubic.log_lift
+Germ.Chart.Link.universal -> Germ.Chart.Link.link_pull -> Germ.Chart.Terms.toPull -> Germ.Chart.Terms.comparison
+Germ.Chart.Link.universal -> Germ.Chart.Link.link_pull -> Germ.Chart.Terms.toPull -> Germ.Chart.Terms.disappears
+Germ.Chart.Link.universal -> Germ.Chart.Link.link_pull -> Germ.Chart.Terms.toPull
+Germ.Chart.Link.universal -> Germ.Chart.Link.link_pull -> Germ.Jord.normal -> Germ.Jord.short -> Germ.Jord.triangular
+Germ.Chart.Link.universal -> Germ.Chart.Link.link_pull -> Germ.Jord.normal -> Germ.Jord.short
+Germ.Chart.Link.universal -> Germ.Chart.Link.link_pull -> Germ.Jord.normal
+Germ.Chart.Link.universal -> Germ.Chart.Link.link_pull
+Proof term paths PASS: 27
+Local module replay PASS 9
+leanchecker --fresh GermAudit
+replaying GermAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3631
