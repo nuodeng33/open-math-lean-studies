@@ -904,6 +904,11 @@ open Lean
 #print axioms LogRank.Grove.all_actions
 #print axioms LogRank.Grove.Strong.small
 
+#print axioms LogRank.Willow.leading
+#print axioms LogRank.Willow.price
+#print axioms LogRank.Willow.factors_growth
+#print axioms LogRank.Equinox.large_minor
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -11911,7 +11916,83 @@ private def checkList30 : List (Name × List Name) := [
   (``LogRank.Grove.Strong.small, [
     ``LogRank.Grove.action_mul,
     ``LogRank.Grove.separate,
-    ``LogRank.Moment.test_mass])]
+    ``LogRank.Moment.test_mass]),
+  (``LogRank.Willow.leading, [
+    ``LogRank.Willow.digits,
+    ``LogRank.Willow.scaled,
+    ``LogRank.Willow.span_of_root,
+    ``LogRank.Willow.discrete,
+    ``LogRank.Willow.every,
+    ``LogRank.Willow.ready,
+    ``LogRank.Willow.iterate,
+    ``LogRank.Willow.advance,
+    ``LogRank.Willow.Span.budget,
+    ``LogRank.CanopyEasy.restricted_levels,
+    ``LogRank.Frost.passes,
+    ``LogRank.RillRun.refit,
+    ``LogRank.RillRun.Run.schedule,
+    ``LogRank.Square.Fast.Brook.Rill.window_inverse]),
+  (``LogRank.Willow.price, [
+    ``LogRank.Willow.leading,
+    ``LogRank.Willow.digits,
+    ``LogRank.Willow.scaled,
+    ``LogRank.Willow.span_of_root,
+    ``LogRank.Willow.discrete,
+    ``LogRank.Willow.every,
+    ``LogRank.Willow.ready,
+    ``LogRank.Willow.iterate,
+    ``LogRank.Willow.advance,
+    ``LogRank.Willow.Span.budget,
+    ``LogRank.CanopyEasy.restricted_levels,
+    ``LogRank.Frost.passes,
+    ``LogRank.RillRun.refit,
+    ``LogRank.RillRun.Run.schedule,
+    ``LogRank.Square.Fast.Brook.Rill.window_inverse,
+    ``LogRank.Willow.affordable]),
+  (``LogRank.Willow.factors_growth, [
+    ``LogRank.Willow.leading,
+    ``LogRank.Willow.digits,
+    ``LogRank.Willow.scaled,
+    ``LogRank.Willow.span_of_root,
+    ``LogRank.Willow.discrete,
+    ``LogRank.Willow.every,
+    ``LogRank.Willow.ready,
+    ``LogRank.Willow.iterate,
+    ``LogRank.Willow.advance,
+    ``LogRank.Willow.Span.budget,
+    ``LogRank.CanopyEasy.restricted_levels,
+    ``LogRank.Frost.passes,
+    ``LogRank.RillRun.refit,
+    ``LogRank.RillRun.Run.schedule,
+    ``LogRank.Square.Fast.Brook.Rill.window_inverse,
+    ``LogRank.Willow.supported_of_factors,
+    ``LogRank.Willow.growth_all,
+    ``LogRank.Willow.growth,
+    ``LogRank.Willow.ratio,
+    ``LogRank.Willow.absorb]),
+  (``LogRank.Equinox.large_minor, [
+    ``LogRank.Willow.leading,
+    ``LogRank.Willow.digits,
+    ``LogRank.Willow.scaled,
+    ``LogRank.Willow.span_of_root,
+    ``LogRank.Willow.discrete,
+    ``LogRank.Willow.every,
+    ``LogRank.Willow.ready,
+    ``LogRank.Willow.iterate,
+    ``LogRank.Willow.advance,
+    ``LogRank.Willow.Span.budget,
+    ``LogRank.CanopyEasy.restricted_levels,
+    ``LogRank.Frost.passes,
+    ``LogRank.RillRun.refit,
+    ``LogRank.RillRun.Run.schedule,
+    ``LogRank.Square.Fast.Brook.Rill.window_inverse,
+    ``LogRank.Equinox.by_minors,
+    ``LogRank.Equinox.by_nuclear,
+    ``LogRank.Equinox.Cap.affordable,
+    ``LogRank.Equinox.cap_of_minors,
+    ``LogRank.Volume.Minors.trace,
+    ``LogRank.Volume.clip,
+    ``LogRank.Angle.nuclear_factors])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26, checkList27, checkList28, checkList29, checkList30].flatten
@@ -12171,6 +12252,11 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
 
   if [``LogRank.Grove.hard, ``LogRank.Grove.all_actions].contains root then
     for prior in [``LogRank.Canopy.hard_table, ``LogRank.Canopy.forced, ``LogRank.FacetFlow.directional, ``LogRank.CanopyFree.products, ``LogRank.Canopy.dense_products, ``LogRank.PaneScale.scale, ``LogRank.Frost.crossed_contraction_supported, ``LogRank.RillRun.standard_bound_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Willow.price, ``LogRank.Willow.factors_growth, ``LogRank.Equinox.large_minor].contains root then
+    for prior in [``LogRank.Canopy.hard_table, ``LogRank.Grove.hard, ``LogRank.RillRun.standard_bound_all, ``LogRank.RillRun.unrestricted, ``LogRank.RillRun.leading, ``LogRank.FrostRun.rank_bound, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
       if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
       logInfo m!"EXCLUDES {root} -> {prior}"
   for dep in deps do

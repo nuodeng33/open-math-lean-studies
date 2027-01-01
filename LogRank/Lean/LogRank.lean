@@ -158,3 +158,5 @@ public import LogRank.Canopy
 public import LogRank.CanopyCenter
 public import LogRank.CanopyFree
 public import LogRank.Grove
+public import LogRank.Willow
+public import LogRank.EquinoxTrace

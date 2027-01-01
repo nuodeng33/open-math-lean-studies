@@ -824,6 +824,10 @@ For an earlier full replay see commit c884ba03d.
 'LogRank.Grove.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Grove.all_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Grove.Strong.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Willow.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Willow.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Willow.factors_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Equinox.large_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4634,6 +4638,21 @@ MODULE LogRank.GroveStrong
 MODULE LogRank.GroveSmall
 MODULE LogRank.GroveCost
 MODULE LogRank.Grove
+MODULE LogRank.WillowDigits
+MODULE LogRank.WillowWidth
+MODULE LogRank.WillowRoot
+MODULE LogRank.WillowSteps
+MODULE LogRank.WillowReady
+MODULE LogRank.WillowAffordable
+MODULE LogRank.WillowPieces
+MODULE LogRank.WillowDiscrete
+MODULE LogRank.WillowScale
+MODULE LogRank.WillowLeading
+MODULE LogRank.WillowGeneral
+MODULE LogRank.WillowRatio
+MODULE LogRank.Willow
+MODULE LogRank.EquinoxAffordable
+MODULE LogRank.EquinoxTrace
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -15936,4 +15955,97 @@ PROOF LogRank.Grove.all_actions -> LogRank.Grove.gram
 PROOF LogRank.Grove.Strong.small -> LogRank.Grove.action_mul
 PROOF LogRank.Grove.Strong.small -> LogRank.Grove.separate
 PROOF LogRank.Grove.Strong.small -> LogRank.Moment.test_mass
-PASS 3811 modules, 31284 declarations, 24885 theorem constants
+PROOF LogRank.Willow.leading -> LogRank.Willow.digits
+PROOF LogRank.Willow.leading -> LogRank.Willow.scaled
+PROOF LogRank.Willow.leading -> LogRank.Willow.span_of_root
+PROOF LogRank.Willow.leading -> LogRank.Willow.discrete
+PROOF LogRank.Willow.leading -> LogRank.Willow.every
+PROOF LogRank.Willow.leading -> LogRank.Willow.ready
+PROOF LogRank.Willow.leading -> LogRank.Willow.iterate
+PROOF LogRank.Willow.leading -> LogRank.Willow.advance
+PROOF LogRank.Willow.leading -> LogRank.Willow.Span.budget
+PROOF LogRank.Willow.leading -> LogRank.CanopyEasy.restricted_levels
+PROOF LogRank.Willow.leading -> LogRank.Frost.passes
+PROOF LogRank.Willow.leading -> LogRank.RillRun.refit
+PROOF LogRank.Willow.leading -> LogRank.RillRun.Run.schedule
+PROOF LogRank.Willow.leading -> LogRank.Square.Fast.Brook.Rill.window_inverse
+EXCLUDES LogRank.Willow.price -> LogRank.Canopy.hard_table
+EXCLUDES LogRank.Willow.price -> LogRank.Grove.hard
+EXCLUDES LogRank.Willow.price -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Willow.price -> LogRank.RillRun.unrestricted
+EXCLUDES LogRank.Willow.price -> LogRank.RillRun.leading
+EXCLUDES LogRank.Willow.price -> LogRank.FrostRun.rank_bound
+EXCLUDES LogRank.Willow.price -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Willow.price -> LogRank.Willow.leading
+PROOF LogRank.Willow.price -> LogRank.Willow.digits
+PROOF LogRank.Willow.price -> LogRank.Willow.scaled
+PROOF LogRank.Willow.price -> LogRank.Willow.span_of_root
+PROOF LogRank.Willow.price -> LogRank.Willow.discrete
+PROOF LogRank.Willow.price -> LogRank.Willow.every
+PROOF LogRank.Willow.price -> LogRank.Willow.ready
+PROOF LogRank.Willow.price -> LogRank.Willow.iterate
+PROOF LogRank.Willow.price -> LogRank.Willow.advance
+PROOF LogRank.Willow.price -> LogRank.Willow.Span.budget
+PROOF LogRank.Willow.price -> LogRank.CanopyEasy.restricted_levels
+PROOF LogRank.Willow.price -> LogRank.Frost.passes
+PROOF LogRank.Willow.price -> LogRank.RillRun.refit
+PROOF LogRank.Willow.price -> LogRank.RillRun.Run.schedule
+PROOF LogRank.Willow.price -> LogRank.Square.Fast.Brook.Rill.window_inverse
+PROOF LogRank.Willow.price -> LogRank.Willow.affordable
+EXCLUDES LogRank.Willow.factors_growth -> LogRank.Canopy.hard_table
+EXCLUDES LogRank.Willow.factors_growth -> LogRank.Grove.hard
+EXCLUDES LogRank.Willow.factors_growth -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Willow.factors_growth -> LogRank.RillRun.unrestricted
+EXCLUDES LogRank.Willow.factors_growth -> LogRank.RillRun.leading
+EXCLUDES LogRank.Willow.factors_growth -> LogRank.FrostRun.rank_bound
+EXCLUDES LogRank.Willow.factors_growth -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Willow.factors_growth -> LogRank.Willow.leading
+PROOF LogRank.Willow.factors_growth -> LogRank.Willow.digits
+PROOF LogRank.Willow.factors_growth -> LogRank.Willow.scaled
+PROOF LogRank.Willow.factors_growth -> LogRank.Willow.span_of_root
+PROOF LogRank.Willow.factors_growth -> LogRank.Willow.discrete
+PROOF LogRank.Willow.factors_growth -> LogRank.Willow.every
+PROOF LogRank.Willow.factors_growth -> LogRank.Willow.ready
+PROOF LogRank.Willow.factors_growth -> LogRank.Willow.iterate
+PROOF LogRank.Willow.factors_growth -> LogRank.Willow.advance
+PROOF LogRank.Willow.factors_growth -> LogRank.Willow.Span.budget
+PROOF LogRank.Willow.factors_growth -> LogRank.CanopyEasy.restricted_levels
+PROOF LogRank.Willow.factors_growth -> LogRank.Frost.passes
+PROOF LogRank.Willow.factors_growth -> LogRank.RillRun.refit
+PROOF LogRank.Willow.factors_growth -> LogRank.RillRun.Run.schedule
+PROOF LogRank.Willow.factors_growth -> LogRank.Square.Fast.Brook.Rill.window_inverse
+PROOF LogRank.Willow.factors_growth -> LogRank.Willow.supported_of_factors
+PROOF LogRank.Willow.factors_growth -> LogRank.Willow.growth_all
+PROOF LogRank.Willow.factors_growth -> LogRank.Willow.growth
+PROOF LogRank.Willow.factors_growth -> LogRank.Willow.ratio
+PROOF LogRank.Willow.factors_growth -> LogRank.Willow.absorb
+EXCLUDES LogRank.Equinox.large_minor -> LogRank.Canopy.hard_table
+EXCLUDES LogRank.Equinox.large_minor -> LogRank.Grove.hard
+EXCLUDES LogRank.Equinox.large_minor -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Equinox.large_minor -> LogRank.RillRun.unrestricted
+EXCLUDES LogRank.Equinox.large_minor -> LogRank.RillRun.leading
+EXCLUDES LogRank.Equinox.large_minor -> LogRank.FrostRun.rank_bound
+EXCLUDES LogRank.Equinox.large_minor -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Equinox.large_minor -> LogRank.Willow.leading
+PROOF LogRank.Equinox.large_minor -> LogRank.Willow.digits
+PROOF LogRank.Equinox.large_minor -> LogRank.Willow.scaled
+PROOF LogRank.Equinox.large_minor -> LogRank.Willow.span_of_root
+PROOF LogRank.Equinox.large_minor -> LogRank.Willow.discrete
+PROOF LogRank.Equinox.large_minor -> LogRank.Willow.every
+PROOF LogRank.Equinox.large_minor -> LogRank.Willow.ready
+PROOF LogRank.Equinox.large_minor -> LogRank.Willow.iterate
+PROOF LogRank.Equinox.large_minor -> LogRank.Willow.advance
+PROOF LogRank.Equinox.large_minor -> LogRank.Willow.Span.budget
+PROOF LogRank.Equinox.large_minor -> LogRank.CanopyEasy.restricted_levels
+PROOF LogRank.Equinox.large_minor -> LogRank.Frost.passes
+PROOF LogRank.Equinox.large_minor -> LogRank.RillRun.refit
+PROOF LogRank.Equinox.large_minor -> LogRank.RillRun.Run.schedule
+PROOF LogRank.Equinox.large_minor -> LogRank.Square.Fast.Brook.Rill.window_inverse
+PROOF LogRank.Equinox.large_minor -> LogRank.Equinox.by_minors
+PROOF LogRank.Equinox.large_minor -> LogRank.Equinox.by_nuclear
+PROOF LogRank.Equinox.large_minor -> LogRank.Equinox.Cap.affordable
+PROOF LogRank.Equinox.large_minor -> LogRank.Equinox.cap_of_minors
+PROOF LogRank.Equinox.large_minor -> LogRank.Volume.Minors.trace
+PROOF LogRank.Equinox.large_minor -> LogRank.Volume.clip
+PROOF LogRank.Equinox.large_minor -> LogRank.Angle.nuclear_factors
+PASS 3826 modules, 31399 declarations, 24986 theorem constants

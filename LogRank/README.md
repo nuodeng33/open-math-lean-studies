@@ -36,6 +36,21 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Separate the rank from the cost of a factorization
+
+[Willow.leading](Lean/LogRank/WillowLeading.lean) gives a communication bound with two parameters. Let $r$ bound the ordinary real rank of the bit matrix. Suppose every nonempty subtable has a further restriction retaining at least half the labels on each side, on which the **exact sign table** factors as inner products of vectors with row norms at most one and column norms at most $A\ge 0$. Each restriction may choose its own factors. Write $R=2+\ln(1+r)$ and $T=2+\ln(1+A^2)$. For every $c>\sqrt8$ there is a constant $C_c$ independent of both parameters and the input sets such that
+
+$$
+ \ln(D(f)+1)\le C_c\sqrt R+c\sqrt{T\ln T}.
+$$
+
+* [Willow.price](Lean/LogRank/Willow.lean) applies to one global factorization. [Willow.factors](Lean/LogRank/WillowGeneral.lean) allows the two domains and the factor space to be indexed in different universes. [Willow.growth](Lean/LogRank/Willow.lean) gives every coefficient strictly above $\sqrt{8\theta}$ in front of $\sqrt{\ln r\,\ln\ln r}$ if $A^2\le M r^\theta$ for fixed $M,\theta\ge0$ and sufficiently large $r$.
+* [Equinox.by_nuclear](Lean/LogRank/EquinoxTrace.lean) allows $A=2\Gamma$ where every actual nonempty sign submatrix has nuclear norm at most $\Gamma$ times the square root of its area. This uses [clipping on the two sets of labels](Lean/LogRank/EquinoxAffordable.lean).
+* [Equinox.by_minors](Lean/LogRank/EquinoxTrace.lean) allows $A=16L\,\mathrm{height}(r+1)$ when each positive-order square sign minor of order $j$ has absolute determinant at most $L^j$, $L>0$. [Equinox.large_minor](Lean/LogRank/EquinoxTrace.lean) gives injective row and column indices witnessing a violation whenever the corresponding communication bound fails.
+
+The [step](Lean/LogRank/WillowSteps.lean) and [scale choice](Lean/LogRank/WillowScale.lean) pay for the span of the tests independently of the precision of the physical iteration. In particular the result gives $\exp(O(\sqrt{\ln r}))$ bits when $\ln(2+\Gamma)=O(\ln r/\ln\ln r)$. The bound $\Gamma\le\sqrt{r+1}$ from rank alone still gives the earlier order in the worst case.
+
+
 ### Simultaneous tensor estimates at a polynomial threshold
 
 [Grove.hard](Lean/LogRank/Grove.lean) starts with any finite Boolean table of ordinary real rank at most $r$. Put $h=\lfloor\log_2 r\rfloor+1$ for positive rank and $h=1$ for $r=0$. Choose integers $a\ge0$, $d\ge2$, and put $t=(a+3)h$. If
