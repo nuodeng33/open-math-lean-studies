@@ -1,0 +1,58 @@
+import LbCode
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["LabelBudget."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``LabelBudget.threshold ``LabelBudget.tri_zero
+  proofChain env ``LabelBudget.threshold ``LabelBudget.tri_step
+  proofChain env ``LabelBudget.threshold ``LabelBudget.twice
+  proofChain env ``LabelBudget.threshold ``LabelBudget.tri_le
+  proofChain env ``LabelBudget.threshold ``LabelBudget.dense
+  proofChain env ``LabelBudget.threshold ``LabelBudget.tangent
+  proofChain env ``LabelBudget.threshold ``LabelBudget.load
+  proofChain env ``LabelBudget.threshold ``LabelBudget.lane_max
+  proofChain env ``LabelBudget.threshold ``LabelBudget.format
+  proofChain env ``LabelBudget.threshold ``LabelBudget.price_id
+  proofChain env ``LabelBudget.threshold ``LabelBudget.local_bound
+  proofChain env ``LabelBudget.threshold ``LabelBudget.minimum
+  proofChain env ``LabelBudget.threshold ``LabelBudget.attained
+  proofChain env ``LabelBudget.threshold ``LabelBudget.room
+  proofChain env ``LabelBudget.threshold ``LabelBudget.fill
+  proofChain env ``LabelBudget.threshold ``LabelBudget.necessary
+  proofChain env ``LabelBudget.threshold ``LabelBudget.sufficient
+  proofChain env ``LabelBudget.inherit_cost ``LabelBudget.necessary
+  proofChain env ``LabelBudget.inherit_cost ``LabelBudget.sufficient
+  proofChain env ``LabelBudget.inherit_cost ``LabelBudget.lower_sum
+  proofChain env ``LabelBudget.inherit_cost ``LabelBudget.cheaper
+  proofChain env ``LabelBudget.rank21 ``LabelBudget.one_slot
+  proofChain env ``LabelBudget.rank21 ``LabelBudget.threshold
+  proofChain env ``LabelBudget.seven_hits ``LabelBudget.threshold
+  proofChain env ``LabelBudget.seven_below ``LabelBudget.necessary
+  proofChain env ``LabelBudget.full_sign ``LabelBudget.all_even
+  proofChain env ``LabelBudget.full_sign ``LabelBudget.sign_window
+  proofChain env ``LabelBudget.full_sign ``LabelBudget.fill
+  proofChain env ``LabelBudget.first_sign ``LabelBudget.sign_window
+  proofChain env ``LabelBudget.first_sign ``LabelBudget.total_bound

@@ -1,0 +1,29 @@
+import BerylFinal
+
+#print axioms KSBeryl.sum_poly
+#print axioms KSBeryl.sum_window
+#print axioms KSBeryl.mass
+#print axioms KSBeryl.inside
+#print axioms KSBeryl.cut
+#print axioms KSBeryl.slope
+#print axioms KSBeryl.row_product
+#print axioms KSBeryl.signs
+#print axioms KSBeryl.forbid_equal
+#print axioms KSBeryl.two_pairs
+#print axioms KSBeryl.ramification
+#print axioms KSBeryl.slope_scale
+#print axioms KSBeryl.spin_scale
+#print axioms KSBeryl.wedge_limit
+#print axioms KSBeryl.spin_limit
+#print axioms KSBeryl.price_grain
+#print axioms KSBeryl.price_row
+#print axioms KSBeryl.rank_row
+#print axioms KSBeryl.sum_square
+#print axioms KSBeryl.sum_price
+#print axioms KSBeryl.start
+#print axioms KSBeryl.sixteen
+#print axioms KSBeryl.wedge
+#print axioms KSBeryl.spinor
+#print axioms KSBeryl.no_wedge
+#print axioms KSBeryl.no_spin
+#print axioms KSBeryl.exclusion

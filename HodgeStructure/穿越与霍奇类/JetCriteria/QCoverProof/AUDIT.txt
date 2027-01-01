@@ -1,0 +1,71 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+QCoverCut ca35b57b277219aa7c8fd72b6d0c0031ac17dba6b0c2aa495f1e220486dc207d
+QCoverPartition b4d0c102406ae12aed9b16d5abecb4d4fdfa725d0f8b49628b4b392d3462517c
+QCoverData 3544620fae1163a56f1b6367ba4f70a89227b57480a04a78c1f084b8d6ffb3f6
+QCoverForm 94c640b4fcf4902fdbfa764d8c1457a30e4e5d350ed1de2c853d7459f18e3d3f
+QCoverMatrix ec1bf427aaa36dde92eb97c58b6dd341e21ed246dabfba3a2d77d5aa7d360a38
+QCoverGrid 82926073089ba3c8d3caaa707c56a97cc0c542c3fceb8940c71fdfde49bacda7
+QCoverPull 73fa29a585c70f061184b9614f05b72d73ba3ec330e1f5834de9cf4568ce4b1f
+QCoverOutput 9986d236bf9de4e80f52c3f0d681c284e61bf1bc7b476c5ea258bbbde0595895
+QCoverAudit 5b103b7e064b7c0c55ebc3304137fc2cd09bcaad2787a9963f12c89e4a3f70a1
+'QCover.blockBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.oddSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.pRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.sectionP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.crossP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.hasVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.bRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.swapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.equivP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.fullMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.orbitEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.port' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 26 declarations
+Clean build PASS (local files)
+Inspector bd196f3854856dffbcb43d7d588f96416d890a1234fc714b90c8ee42ceb8485a
+QCover.oddSlot -> QCover.incidence -> QCover.pairs -> QCover.blockBound
+QCover.oddSlot -> QCover.incidence -> QCover.pairs
+QCover.oddSlot -> QCover.incidence
+QCover.Data.port -> QCover.Data.sectionP -> QCover.Data.first -> QCover.Data.member
+QCover.Data.port -> QCover.Data.sectionP -> QCover.Data.first
+QCover.Data.port -> QCover.Data.crossP -> QCover.Data.second
+QCover.Data.port -> QCover.Data.sectionP -> QCover.Data.pRule
+QCover.Data.port -> QCover.Data.sectionP
+QCover.Data.port -> QCover.Data.crossP
+QCover.Data.port -> QCover.Data.hasVector -> QCover.Data.recover
+QCover.Data.port -> QCover.Data.hasVector
+QCover.Data.port -> QCover.Data.swapped -> QCover.Data.bRule
+QCover.Data.port -> QCover.Data.swapped
+QCover.Data.port -> QCover.Data.separated -> QCover.Data.isotropic
+QCover.Data.port -> QCover.Data.separated
+QCover.Data.port -> QCover.Data.isometry
+QCover.Data.port -> QCover.Data.three -> QCover.Data.equivP
+QCover.Data.port -> QCover.Data.fullMatrix -> QCover.Data.line
+QCover.Data.port -> QCover.Data.fullMatrix -> QCover.Data.table
+QCover.Data.port -> QCover.Data.fullMatrix
+QCover.Data.port -> QCover.Data.three -> QCover.Data.compress -> QCover.Data.orbitEval
+QCover.Data.port -> QCover.Data.three -> QCover.Data.compress
+QCover.Data.port -> QCover.Data.three -> QCover.Data.evaluate
+QCover.Data.port -> QCover.Data.three
+Proof term paths PASS: 24
+Local module replay PASS 9
+leanchecker --fresh QCoverAudit
+replaying QCoverAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3677

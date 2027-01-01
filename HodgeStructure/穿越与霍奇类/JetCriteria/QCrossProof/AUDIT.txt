@@ -1,0 +1,49 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+QCoverData 3544620fae1163a56f1b6367ba4f70a89227b57480a04a78c1f084b8d6ffb3f6
+QCoverForm 94c640b4fcf4902fdbfa764d8c1457a30e4e5d350ed1de2c853d7459f18e3d3f
+QCoverMatrix ec1bf427aaa36dde92eb97c58b6dd341e21ed246dabfba3a2d77d5aa7d360a38
+QCoverGrid 82926073089ba3c8d3caaa707c56a97cc0c542c3fceb8940c71fdfde49bacda7
+QCoverPull 73fa29a585c70f061184b9614f05b72d73ba3ec330e1f5834de9cf4568ce4b1f
+QCoverOutput 9986d236bf9de4e80f52c3f0d681c284e61bf1bc7b476c5ea258bbbde0595895
+QuadForceForm 164f851403a1a664087f10366c151e1a1e3035a5601ab720978903cc88583b17
+QuadForcePair 2692a50e23c2ed900f5714ed3a4ef93909d48d24049456cc8f7911b82270a07d
+QuadForceOperator 48d2ecb8503bde488be6b45aaf554913d1a6b4ae56d59b87659b06f813cb5c4e
+QuadForceEquivariant 2a930dc55f23d7e057709c2738ee6efef22b0e485a2cd8cf0bff04403ae8d789
+QuadForceTest 11b01eb164ebeb1f94971ff39e95bf97ecaa5b53b1363da41b2230599bfc43c1
+QuadForceValues ec70aee9a460c661b627938c7cc630356d87c78575f33a93bdc46412d28cc5c7
+QuadForceScalar 3cac8443a453793b94cecea6eca68bf1d59ab282678dc4540ac9001b54bf4850
+QuadForceFrame df59c505afe0e33f17369c16bb36e8aafbfc23c19f86c41b26c1b01e7a95abdc
+QuadForceSpan fc1d8a1340996f9931419c99ec8f03217a88806fef0c85cca74f5212096f4a30
+QuadForceApply 1e7d36511365740e66b65d644b0866dffd7be72ae05ffac2c2acff72cb7dbf79
+QuadForceInvariant 6853bb581f3513e7c0b1719fa297a6190571acd09b9612253d1a09e879152900
+QuadForceTrace c4f9c89adc52bfa501630a928a6e8baf43995dee5dadc60e6fc86f418dbbb738
+QuadForceContract 04539a45d2551e602a9ba9f3aefc1ee206a070bd2bf089366f35aab33e6c7f82
+QuadForceBilinear f13757eff0130d8d86e67b8baaf3a3894bf1950d2e0302be0bd46dccf10d148c
+QuadForceTwo 81620db223fc62717455aedbfd604b121e1145fb9f6a73f62c77337f98b1fa3f
+QuadForceIrreducible f95cb8f88b0310460b382a2cf35c180816a758331fd8f9a6d6244f56c2dbfa33
+QuadForceMain f41e5b55a56677095abae49b8ebb7a5bead729d9d6da4dead55c13d6843a51a0
+QCoverToQuad 05746080ccf0d1ad3a3d481fcb0299130914dfca58330e250747ac9c7e7a1cbd
+QCrossAudit d9d81c7216ccc960ff36be542a52a3ce45638d72c0685186d6061b1fdce227d7
+'QCover.Data.passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCover.Data.port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.four_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 4 declarations
+Clean build PASS (local files)
+Inspector 91cd97df0c1f53bbd1e831757352d5987f311f7556ce9d2346ea6a4e73fbb260
+QCover.Data.full -> QCover.Data.passage
+QCover.Data.full -> QCover.Data.passage -> QCover.Data.three
+QCover.Data.full -> QCover.Data.passage -> QCover.Data.three -> QCover.Data.compress
+QCover.Data.full -> QCover.Data.passage -> QCover.Data.isometry
+QCover.Data.full -> QuadForce.four_forces
+QCover.Data.full -> QuadForce.four_forces -> QuadForce.positive
+QCover.Data.full -> QuadForce.four_forces -> QuadForce.stable_full
+QCover.Data.full -> QuadForce.four_forces -> QuadForce.commutant
+Proof term paths PASS: 8
+Local module replay PASS 25
+leanchecker --fresh QCrossAudit
+replaying QCrossAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3677

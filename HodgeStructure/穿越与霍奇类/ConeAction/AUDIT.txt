@@ -1,0 +1,167 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ConeActionForms ae1a2003136e2ebf785c79e52a8f4dc24bfbac23b1673a9d149179fe3ecf57e5
+ConeActionWeights 186991ca4a3b6e3a518eae85caa033424b07bfa5b3f0d0573655c8a44ad6b9a4
+ConeActionMeasure 2401f0c6ef804d99bb91eee319bcc9789812a1ef77cf7aa02c6c74a33ef30bde
+ConeActionEnds f794db8172e98f3ebccc6eb449520b40142c48e4fbe1c534697b85e4dcbd062e
+ConeActionWalk 17fdd84c357de0bab30eb966f126282fb37f2f87c6b55d5db7c83b90cff5ff27
+ConeActionTrees e88f3fe88113bed05d43f46a370eca44a07840dbadcce576c7ae92f85719ff67
+ConeActionCount 0f6c47c91dd85e5365ee4fde45b48aa09da01dff00b0520fcdcb06dfab6e6ca4
+ConeActionBounds 2ec48eb26c3dd3663000bd546148246d98399e3d36b2a581b8b4d1f952b4eefc
+ConeActionWords ef9a994a392bbd3f39de5f5dfd482265eb1b0f47d417e8d2023446fd89bea35c
+ConeActionError c83e59b686797c28e88f7cf90068dd1c9fb480a692d95307ebd976776899d5d0
+ConeActionFilter 59a8a8dcb7decf275230be37df45c39e538b3ea312d1dc848f77858f4a207258
+ConeActionEvaluate 30d8aa99d472bd57cec86da0e890a13e90d213218755f9b0bbd0c506d7f848e5
+ConeActionCert fdcdac67f96b05cd12e048948f8f179500e221c7d78b156e1e9106a79d5353ea
+ConeActionApproximate 08e7b33816e53c8eb779270eb906a75bf27e3739331b5df0971435dd55f089f8
+ConeActionNonzero 5ac2c783839dc94ec7f163208285ac22d332820b9ec37f6356c5a46723050513
+ConeActionMain e9fe348f81f7c247a643959691c4ffe8116e1f1355f89b6fef8dad66940c8139
+ConeActionAudit 027afb121ece7355cd900685e7d81b9a7d0333cd2a1dc20cece7a81d502daefa
+'ConeAction.reeb_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.semipos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.strict_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.loss_ge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.active_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.integrated_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.integrated_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.integrated_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.turn_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.zero_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.cons_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.pair_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.piece_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.piece_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.walk_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.walk_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.signed_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.area_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.area_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.silent_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.isolated_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.no_common_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.unit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.one_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.parity_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.energy_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.balance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.two_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.signed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.split_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.weight_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.word_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.word_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.error_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.exit_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.local_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.zero_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.unit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.unit_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.series_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.pow_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.product_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.poly_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.unit_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.bezout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.use_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.term_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.forced_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.above_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAction.single_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 66 declarations
+Clean build PASS (local files)
+Inspector 86974646f7c166c3cf0d70d3ecdde71db0e3d119ed00cabdca8c3a1ed61df255
+ConeAction.forced_deficit -> ConeAction.bezout -> ConeAction.unit_span
+ConeAction.forced_deficit -> ConeAction.bezout
+ConeAction.forced_deficit -> ConeAction.bounded
+ConeAction.forced_deficit -> ConeAction.threshold
+ConeAction.forced_deficit -> ConeAction.obstruction
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.required
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.required -> ConeAction.use_certificate
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.required -> ConeAction.use_certificate -> ConeAction.unit_limit
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.required -> ConeAction.use_certificate -> ConeAction.mult
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.required -> ConeAction.use_certificate -> ConeAction.sum_bound
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.required -> ConeAction.series_bound
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.required -> ConeAction.use_certificate -> ConeAction.poly_lower
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.required -> ConeAction.use_certificate -> ConeAction.poly_lower -> ConeAction.product_lower
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.required -> ConeAction.use_certificate -> ConeAction.poly_lower -> ConeAction.product_lower -> ConeAction.pow_lower
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.exit_weight
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.local_weight
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.exit_weight -> ConeAction.error_weight
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.exit_weight -> ConeAction.error_weight -> ConeAction.budget
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.exit_weight -> ConeAction.error_weight -> ConeAction.budget -> ConeAction.weight_add
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.exit_weight -> ConeAction.error_weight -> ConeAction.budget -> ConeAction.word_lower
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.exit_weight -> ConeAction.word_nn
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.exit_weight -> ConeAction.error_weight -> ConeAction.split_inputs
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.exit_weight -> ConeAction.error_weight -> ConeAction.split_inputs -> ConeAction.silent_inputs
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.local_weight -> ConeAction.energy_nn
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.exit_weight -> ConeAction.error_weight -> ConeAction.signed_gap -> ConeAction.two_costs
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.exit_weight -> ConeAction.error_weight -> ConeAction.signed_gap -> ConeAction.two_costs -> ConeAction.balance_identity
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.exit_weight -> ConeAction.error_weight -> ConeAction.signed_gap
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.local_weight -> ConeAction.area_ge
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.local_weight -> ConeAction.area_ge -> ConeAction.signed_balance
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.exit_weight -> ConeAction.error_weight -> ConeAction.split_inputs -> ConeAction.reversal
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.exit_weight -> ConeAction.error_weight -> ConeAction.split_inputs -> ConeAction.join
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.exit_weight -> ConeAction.turn_neg
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.local_weight -> ConeAction.area_ge -> ConeAction.signed_balance -> ConeAction.pair_off
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.local_weight -> ConeAction.area_ge -> ConeAction.signed_balance -> ConeAction.cons_charge
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.local_weight -> ConeAction.area_ge -> ConeAction.walk_ge
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.local_weight -> ConeAction.area_ge -> ConeAction.walk_ge -> ConeAction.piece_ge
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.local_weight -> ConeAction.area_ge -> ConeAction.walk_ge -> ConeAction.piece_ge -> ConeAction.integrated_ge
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.local_weight -> ConeAction.area_ge -> ConeAction.walk_ge -> ConeAction.piece_ge -> ConeAction.integrated_ge -> ConeAction.integrated_loss
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.local_weight -> ConeAction.area_ge -> ConeAction.walk_ge -> ConeAction.piece_ge -> ConeAction.integrated_ge -> ConeAction.loss_ge_zero -> ConeAction.semipos -> ConeAction.comparison
+ConeAction.forced_deficit -> ConeAction.obstruction -> ConeAction.term_filter -> ConeAction.local_weight -> ConeAction.area_ge -> ConeAction.walk_ge -> ConeAction.piece_ge -> ConeAction.integrated_ge -> ConeAction.loss_ge_zero -> ConeAction.semipos
+ConeAction.single_limit -> ConeAction.one_chord
+ConeAction.single_limit -> ConeAction.one_chord -> ConeAction.unit_count
+ConeAction.single_limit -> ConeAction.one_chord -> ConeAction.no_common_divisor
+ConeAction.single_limit -> ConeAction.parity_transfer
+ConeAction.single_limit -> ConeAction.above_series
+ConeAction.single_limit -> ConeAction.isolated_output
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.silent_inputs
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_gt
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_ge
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_gt -> ConeAction.walk_gt
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_ge -> ConeAction.walk_ge
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_ge -> ConeAction.walk_ge -> ConeAction.more
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_ge -> ConeAction.walk_ge -> ConeAction.route
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_ge -> ConeAction.walk_ge -> ConeAction.piece_ge
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_gt -> ConeAction.walk_gt -> ConeAction.piece_gt
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_ge -> ConeAction.walk_ge -> ConeAction.piece_ge -> ConeAction.integrated_ge
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_gt -> ConeAction.walk_gt -> ConeAction.piece_gt -> ConeAction.integrated_gt
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_ge -> ConeAction.walk_ge -> ConeAction.piece_ge -> ConeAction.integrated_ge -> ConeAction.loss_ge_zero
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_gt -> ConeAction.walk_gt -> ConeAction.piece_gt -> ConeAction.integrated_gt -> ConeAction.active_subset
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_ge -> ConeAction.walk_ge -> ConeAction.piece_ge -> ConeAction.integrated_ge -> ConeAction.integrated_loss
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_ge -> ConeAction.walk_ge -> ConeAction.piece_ge -> ConeAction.integrated_ge -> ConeAction.loss_ge_zero -> ConeAction.semipos
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_gt -> ConeAction.walk_gt -> ConeAction.piece_gt -> ConeAction.integrated_gt -> ConeAction.active_subset -> ConeAction.strict_exit
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_ge -> ConeAction.walk_ge -> ConeAction.piece_ge -> ConeAction.integrated_ge -> ConeAction.loss_ge_zero -> ConeAction.semipos -> ConeAction.comparison
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_ge -> ConeAction.signed_balance
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_ge -> ConeAction.signed_balance -> ConeAction.reversal -> ConeAction.turn_neg
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_ge -> ConeAction.signed_balance -> ConeAction.reversal
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_ge -> ConeAction.signed_balance -> ConeAction.pair_off -> ConeAction.join
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.area_ge -> ConeAction.signed_balance -> ConeAction.pair_off
+ConeAction.single_limit -> ConeAction.isolated_output -> ConeAction.silent_inputs -> ConeAction.cons_charge
+ConeAction.adapted -> ConeAction.reeb_plane
+ConeAction.obstruction -> ConeAction.required -> ConeAction.use_certificate
+ConeAction.obstruction -> ConeAction.term_filter
+Proof term paths PASS: 73
+Local module replay PASS 17
+leanchecker --fresh ConeActionAudit
+replaying ConeActionAudit with --fresh
+Kernel replay PASS

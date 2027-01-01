@@ -1,0 +1,72 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+BerylWindow b46ba462eacef76372ee05baa6b7ae6d312830c2a76722eaeb16fa4f852a0ed5
+BerylSlope ddf35203697f0aa0c18bb6e2e908957864277c01427b531a49168eccaf4ebdce
+BerylParity 2baa267d2546b0ecc14212434768922b2b156f0f5bf1e2d902619849ec6addc1
+BerylRatio 098c9544fd8ab76653c2767c6092fcd90bad89a5b6ceda62b3f084487c767729
+BerylGrades 50f03a82cd95f98d4450cc59411b36266d2f93ab88986c50b27c5608c3db33d5
+BerylGrowth 184a446c4aebb13d4b569fdbd3bdf02815acd5155843712e2eb6c69c6d835a96
+BerylFinal fa9bc940c8323a965784c14bd76441349fa2fb082a42527a0a9820046ef249b8
+BerylAudit b68999c2b329440fee15a31e6aa887e8e7220b42d1d4427d4288b649d74ba75c
+'KSBeryl.sum_poly' depends on axioms: [propext, Quot.sound]
+'KSBeryl.sum_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.row_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.forbid_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.two_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.ramification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.slope_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.spin_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.wedge_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.spin_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.price_grain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.price_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.rank_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.sum_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.sum_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.spinor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.no_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.no_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBeryl.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 27 declarations
+Clean build PASS (local files)
+Inspector 36f504cc23a85f39e942b42eac7b4f52d7aee23c5fd19a987f5e0fbd2ffdfe02
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.slope -> KSBeryl.mass -> KSBeryl.sum_window -> KSBeryl.sum_poly
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.slope -> KSBeryl.mass -> KSBeryl.sum_window
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.slope -> KSBeryl.mass
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.slope -> KSBeryl.cut -> KSBeryl.inside
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.slope -> KSBeryl.cut
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.slope
+KSBeryl.exclusion -> KSBeryl.two_pairs -> KSBeryl.signs -> KSBeryl.row_product
+KSBeryl.exclusion -> KSBeryl.two_pairs -> KSBeryl.signs
+KSBeryl.exclusion -> KSBeryl.two_pairs -> KSBeryl.forbid_equal
+KSBeryl.exclusion -> KSBeryl.two_pairs
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.ramification
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.slope_scale
+KSBeryl.exclusion -> KSBeryl.no_spin -> KSBeryl.spin_scale
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.wedge_limit
+KSBeryl.exclusion -> KSBeryl.no_spin -> KSBeryl.spin_limit
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.sum_square -> KSBeryl.price_row -> KSBeryl.price_grain
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.sum_square -> KSBeryl.price_row
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.sum_price -> KSBeryl.rank_row
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.sum_square
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.sum_price
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.wedge -> KSBeryl.sixteen -> KSBeryl.start
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.wedge -> KSBeryl.sixteen
+KSBeryl.exclusion -> KSBeryl.no_wedge -> KSBeryl.wedge
+KSBeryl.exclusion -> KSBeryl.no_spin -> KSBeryl.spinor
+KSBeryl.exclusion -> KSBeryl.no_wedge
+KSBeryl.exclusion -> KSBeryl.no_spin
+Proof term paths PASS: 26
+Local module replay PASS 8
+leanchecker --fresh BerylAudit
+replaying BerylAudit with --fresh
+Kernel replay PASS

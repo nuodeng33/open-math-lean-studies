@@ -1,0 +1,53 @@
+import QCoverAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["QCover"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``QCover.oddSlot ``QCover.blockBound
+  proofChain env ``QCover.oddSlot ``QCover.pairs
+  proofChain env ``QCover.oddSlot ``QCover.incidence
+  proofChain env ``QCover.Data.port ``QCover.Data.member
+  proofChain env ``QCover.Data.port ``QCover.Data.first
+  proofChain env ``QCover.Data.port ``QCover.Data.second
+  proofChain env ``QCover.Data.port ``QCover.Data.pRule
+  proofChain env ``QCover.Data.port ``QCover.Data.sectionP
+  proofChain env ``QCover.Data.port ``QCover.Data.crossP
+  proofChain env ``QCover.Data.port ``QCover.Data.recover
+  proofChain env ``QCover.Data.port ``QCover.Data.hasVector
+  proofChain env ``QCover.Data.port ``QCover.Data.bRule
+  proofChain env ``QCover.Data.port ``QCover.Data.swapped
+  proofChain env ``QCover.Data.port ``QCover.Data.isotropic
+  proofChain env ``QCover.Data.port ``QCover.Data.separated
+  proofChain env ``QCover.Data.port ``QCover.Data.isometry
+  proofChain env ``QCover.Data.port ``QCover.Data.equivP
+  proofChain env ``QCover.Data.port ``QCover.Data.line
+  proofChain env ``QCover.Data.port ``QCover.Data.table
+  proofChain env ``QCover.Data.port ``QCover.Data.fullMatrix
+  proofChain env ``QCover.Data.port ``QCover.Data.orbitEval
+  proofChain env ``QCover.Data.port ``QCover.Data.compress
+  proofChain env ``QCover.Data.port ``QCover.Data.evaluate
+  proofChain env ``QCover.Data.port ``QCover.Data.three

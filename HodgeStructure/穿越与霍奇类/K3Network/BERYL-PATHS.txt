@@ -1,0 +1,55 @@
+import BerylAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSBeryl." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSBeryl."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.sum_poly
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.sum_window
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.mass
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.inside
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.cut
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.slope
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.row_product
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.signs
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.forbid_equal
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.two_pairs
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.ramification
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.slope_scale
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.spin_scale
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.wedge_limit
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.spin_limit
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.price_grain
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.price_row
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.rank_row
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.sum_square
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.sum_price
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.start
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.sixteen
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.wedge
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.spinor
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.no_wedge
+  proofChain env ``KSBeryl.exclusion ``KSBeryl.no_spin

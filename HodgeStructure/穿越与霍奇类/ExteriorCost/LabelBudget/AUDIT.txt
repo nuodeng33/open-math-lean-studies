@@ -1,0 +1,88 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+LbLabels 7005c51057abf5c51a1de137553e207a2730cc7996e8b02530cf8db1f66c1a8b
+LbBudget 77d2c02fd233a2795fa7c649ead9eb18d2da9e5bf7df512d77b2ba31e137c13e
+LbPad b682c1d2897f1716286d89b61451920a8c49d50ae4b83ee14b7e9627fa7f90bf
+LbCriterion 91b976ccbae9db021fedb9e3ecbf5c49c833605cb0862c69b28358b682f750f3
+LbTransfer c91d25d37bc2034dda88abffbdd408361bff09a1e9caf9c6d249d19872201e94
+LbCode b87eb7924e8ac2ed516c751dc6e4933abf0cfe525363e63f28a040e4139755e3
+LbAudit 04c3d96adc918170f78195355a0b342fb5a6894a2042221bb03c729ceaae6d1c
+'LabelBudget.weight' depends on axioms: [propext, Quot.sound]
+'LabelBudget.tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.tri_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.tri_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.tri_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.lane' does not depend on any axioms
+'LabelBudget.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.price_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.format' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.lane_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.capacity' does not depend on any axioms
+'LabelBudget.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.lower_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.cheaper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.inherit_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.one_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.rank21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.seven_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.seven_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.orthogonal' depends on axioms: [propext, Quot.sound]
+'LabelBudget.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.signRealizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.sign_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.all_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.first_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelBudget.full_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 40 declarations
+Clean build PASS (base and local files)
+Inspector 3f90fbeb1941c3f17fb711f30d8552c5578da6920090320513c549120cedf7bc
+LabelBudget.threshold -> LabelBudget.necessary -> LabelBudget.dense -> LabelBudget.tri_zero
+LabelBudget.threshold -> LabelBudget.necessary -> LabelBudget.dense -> LabelBudget.tri_step
+LabelBudget.threshold -> LabelBudget.necessary -> LabelBudget.room -> LabelBudget.twice
+LabelBudget.threshold -> LabelBudget.necessary -> LabelBudget.room -> LabelBudget.tri_le
+LabelBudget.threshold -> LabelBudget.necessary -> LabelBudget.dense
+LabelBudget.threshold -> LabelBudget.necessary -> LabelBudget.minimum -> LabelBudget.local_bound -> LabelBudget.tangent
+LabelBudget.threshold -> LabelBudget.sufficient -> LabelBudget.load
+LabelBudget.threshold -> LabelBudget.sufficient -> LabelBudget.lane_max
+LabelBudget.threshold -> LabelBudget.sufficient -> LabelBudget.attained -> LabelBudget.format
+LabelBudget.threshold -> LabelBudget.necessary -> LabelBudget.minimum -> LabelBudget.price_id
+LabelBudget.threshold -> LabelBudget.necessary -> LabelBudget.minimum -> LabelBudget.local_bound
+LabelBudget.threshold -> LabelBudget.necessary -> LabelBudget.minimum
+LabelBudget.threshold -> LabelBudget.sufficient -> LabelBudget.attained
+LabelBudget.threshold -> LabelBudget.necessary -> LabelBudget.room
+LabelBudget.threshold -> LabelBudget.sufficient -> LabelBudget.fill
+LabelBudget.threshold -> LabelBudget.necessary
+LabelBudget.threshold -> LabelBudget.sufficient
+LabelBudget.inherit_cost -> LabelBudget.necessary
+LabelBudget.inherit_cost -> LabelBudget.sufficient
+LabelBudget.inherit_cost -> LabelBudget.cheaper -> LabelBudget.lower_sum
+LabelBudget.inherit_cost -> LabelBudget.cheaper
+LabelBudget.rank21 -> LabelBudget.one_slot
+LabelBudget.rank21 -> LabelBudget.one_slot -> LabelBudget.threshold
+LabelBudget.seven_hits -> LabelBudget.threshold
+LabelBudget.seven_below -> LabelBudget.necessary
+LabelBudget.full_sign -> LabelBudget.all_even
+LabelBudget.full_sign -> LabelBudget.sign_window
+LabelBudget.full_sign -> LabelBudget.sign_window -> LabelBudget.fill
+LabelBudget.first_sign -> LabelBudget.sign_window
+LabelBudget.first_sign -> LabelBudget.total_bound
+Proof term paths PASS: 30
+Additional module replay PASS 7
+leanchecker --fresh LbAudit
+replaying LbAudit with --fresh
+Kernel replay PASS

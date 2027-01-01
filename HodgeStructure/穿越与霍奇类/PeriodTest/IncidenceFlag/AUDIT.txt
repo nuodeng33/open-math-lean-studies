@@ -1,0 +1,92 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+IncidenceFlagWord 37c96efda0cd9bffbf02dc0a3c63809fcfa6105f06dbbfc679b8596dd11959c1
+IncidenceFlagForm ac99b609b2e2446e67516306e2a6fc1df6d53bdf146a4828b7aa4a326fac40d6
+IncidenceFlagContract 000ff60155535b1c6083d232869be4779ce61ad9086bfa6b60c9a874d9b31360
+IncidenceFlagFaces 5058ca06b8179841e7382dab73feeea7caa95464cc5ee17a50aad2200b773240
+IncidenceFlagResolution b48a29a38e02ffa5b276fa0e634ff72bf9f5787220b6ae03a4a82dd36245fb4d
+IncidenceFlagLift 4cc53bb207fbb6ab272650e0e74654e64727b408a2fc8e7c265ddfd9d62487ca
+IncidenceFlagEven 3a041c5af988c0318fa64b6133a666b7cee4562a82f6d8a01a2d1d31c543d607
+IncidenceFlagAudit 2c0d900bdaa0b790e2096fc71b31e3df4dfa53f2bfa45438378f74fa25013c89
+'IncidenceFlag.wedgeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.diff_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.diff_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.Form' depends on axioms: [propext]
+'IncidenceFlag.map_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.insert_form' depends on axioms: [propext]
+'IncidenceFlag.diff_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.diff_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.scalar_shift_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.zero_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.contract_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.Faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.Fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.fits_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.via_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.shift_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.shift_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.diff_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.Section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.acyclic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.acyclic_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.seed' depends on axioms: [propext]
+'IncidenceFlag.seed_form' depends on axioms: [propext]
+'IncidenceFlag.empty_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.empty_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.nonempty_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.initial_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.signed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.table_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceFlag.diagonal_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 39 declarations
+Clean build PASS (local files)
+Inspector c03fcf48a8d18c8c3ef8a580471eb64b69488826574706154a2f1f553dc86689
+IncidenceFlag.nonempty_exact -> IncidenceFlag.differential -> IncidenceFlag.wedgeD
+IncidenceFlag.nonempty_exact -> IncidenceFlag.acyclic_succ -> IncidenceFlag.contract_word -> IncidenceFlag.natural
+IncidenceFlag.nonempty_exact -> IncidenceFlag.chain -> IncidenceFlag.diff_sq -> IncidenceFlag.diff_sub
+IncidenceFlag.nonempty_exact -> IncidenceFlag.chain -> IncidenceFlag.diff_sq
+IncidenceFlag.nonempty_exact -> IncidenceFlag.Section -> IncidenceFlag.Form
+IncidenceFlag.nonempty_exact -> IncidenceFlag.acyclic_succ -> IncidenceFlag.map_form
+IncidenceFlag.nonempty_exact -> IncidenceFlag.acyclic_succ -> IncidenceFlag.contract_word -> IncidenceFlag.insert_form
+IncidenceFlag.nonempty_exact -> IncidenceFlag.chain -> IncidenceFlag.diff_form -> IncidenceFlag.diff_neg
+IncidenceFlag.nonempty_exact -> IncidenceFlag.chain -> IncidenceFlag.diff_form
+IncidenceFlag.nonempty_exact -> IncidenceFlag.acyclic_succ -> IncidenceFlag.scalar_shift_unit
+IncidenceFlag.initial_kernel -> IncidenceFlag.acyclic_zero -> IncidenceFlag.zero_word
+IncidenceFlag.nonempty_exact -> IncidenceFlag.acyclic_succ -> IncidenceFlag.contract_word
+IncidenceFlag.nonempty_exact -> IncidenceFlag.Faces
+IncidenceFlag.nonempty_exact -> IncidenceFlag.differential -> IncidenceFlag.shifted
+IncidenceFlag.nonempty_exact -> IncidenceFlag.Section -> IncidenceFlag.Fits
+IncidenceFlag.nonempty_exact -> IncidenceFlag.acyclic_succ -> IncidenceFlag.expand
+IncidenceFlag.nonempty_exact -> IncidenceFlag.acyclic_succ -> IncidenceFlag.fits_expand
+IncidenceFlag.nonempty_exact -> IncidenceFlag.acyclic_succ -> IncidenceFlag.via_top
+IncidenceFlag.nonempty_exact -> IncidenceFlag.acyclic_succ -> IncidenceFlag.shift_commute
+IncidenceFlag.nonempty_exact -> IncidenceFlag.acyclic_succ -> IncidenceFlag.diff_expand -> IncidenceFlag.shift_natural
+IncidenceFlag.nonempty_exact -> IncidenceFlag.differential
+IncidenceFlag.nonempty_exact -> IncidenceFlag.acyclic_succ -> IncidenceFlag.diff_expand
+IncidenceFlag.nonempty_exact -> IncidenceFlag.Section
+IncidenceFlag.nonempty_exact -> IncidenceFlag.chain
+IncidenceFlag.initial_kernel -> IncidenceFlag.acyclic_zero
+IncidenceFlag.nonempty_exact -> IncidenceFlag.acyclic_succ
+IncidenceFlag.empty_zero -> IncidenceFlag.seed
+IncidenceFlag.empty_zero -> IncidenceFlag.seed_form
+IncidenceFlag.empty_zero -> IncidenceFlag.empty_next
+IncidenceFlag.lift -> IncidenceFlag.correction
+IncidenceFlag.diagonal_boundary -> IncidenceFlag.tables -> IncidenceFlag.signed
+IncidenceFlag.diagonal_boundary -> IncidenceFlag.tables
+IncidenceFlag.diagonal_boundary -> IncidenceFlag.table_zero -> IncidenceFlag.signed_sum
+IncidenceFlag.diagonal_boundary -> IncidenceFlag.table_zero
+Proof term paths PASS: 34
+Local module replay PASS 8
+leanchecker --fresh IncidenceFlagAudit
+replaying IncidenceFlagAudit with --fresh
+Kernel replay PASS

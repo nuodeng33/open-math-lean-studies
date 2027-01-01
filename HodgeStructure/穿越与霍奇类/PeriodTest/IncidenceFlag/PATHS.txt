@@ -1,0 +1,62 @@
+import IncidenceFlagAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["IncidenceFlag."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.wedgeD
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.natural
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.diff_sub
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.diff_sq
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.Form
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.map_form
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.insert_form
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.diff_neg
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.diff_form
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.scalar_shift_unit
+  proofChain env ``IncidenceFlag.initial_kernel ``IncidenceFlag.zero_word
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.contract_word
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.Faces
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.shifted
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.Fits
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.expand
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.fits_expand
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.via_top
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.shift_commute
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.shift_natural
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.differential
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.diff_expand
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.Section
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.chain
+  proofChain env ``IncidenceFlag.initial_kernel ``IncidenceFlag.acyclic_zero
+  proofChain env ``IncidenceFlag.nonempty_exact ``IncidenceFlag.acyclic_succ
+  proofChain env ``IncidenceFlag.empty_zero ``IncidenceFlag.seed
+  proofChain env ``IncidenceFlag.empty_zero ``IncidenceFlag.seed_form
+  proofChain env ``IncidenceFlag.empty_zero ``IncidenceFlag.empty_next
+  proofChain env ``IncidenceFlag.lift ``IncidenceFlag.correction
+  proofChain env ``IncidenceFlag.diagonal_boundary ``IncidenceFlag.signed
+  proofChain env ``IncidenceFlag.diagonal_boundary ``IncidenceFlag.tables
+  proofChain env ``IncidenceFlag.diagonal_boundary ``IncidenceFlag.signed_sum
+  proofChain env ``IncidenceFlag.diagonal_boundary ``IncidenceFlag.table_zero

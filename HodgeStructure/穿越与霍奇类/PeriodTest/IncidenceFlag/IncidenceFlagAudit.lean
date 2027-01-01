@@ -1,0 +1,42 @@
+import IncidenceFlagLift
+import IncidenceFlagEven
+
+#print axioms IncidenceFlag.wedgeD
+#print axioms IncidenceFlag.natural
+#print axioms IncidenceFlag.diff_sub
+#print axioms IncidenceFlag.diff_sq
+#print axioms IncidenceFlag.Form
+#print axioms IncidenceFlag.map_form
+#print axioms IncidenceFlag.insert_form
+#print axioms IncidenceFlag.diff_neg
+#print axioms IncidenceFlag.diff_form
+#print axioms IncidenceFlag.scalar_shift_unit
+#print axioms IncidenceFlag.zero_word
+#print axioms IncidenceFlag.contract_word
+#print axioms IncidenceFlag.Faces
+#print axioms IncidenceFlag.shifted
+#print axioms IncidenceFlag.Fits
+#print axioms IncidenceFlag.expand
+#print axioms IncidenceFlag.fits_expand
+#print axioms IncidenceFlag.via_top
+#print axioms IncidenceFlag.shift_commute
+#print axioms IncidenceFlag.shift_natural
+#print axioms IncidenceFlag.differential
+#print axioms IncidenceFlag.diff_expand
+#print axioms IncidenceFlag.Section
+#print axioms IncidenceFlag.chain
+#print axioms IncidenceFlag.acyclic_zero
+#print axioms IncidenceFlag.acyclic_succ
+#print axioms IncidenceFlag.seed
+#print axioms IncidenceFlag.seed_form
+#print axioms IncidenceFlag.empty_next
+#print axioms IncidenceFlag.empty_zero
+#print axioms IncidenceFlag.nonempty_exact
+#print axioms IncidenceFlag.initial_kernel
+#print axioms IncidenceFlag.correction
+#print axioms IncidenceFlag.lift
+#print axioms IncidenceFlag.signed
+#print axioms IncidenceFlag.tables
+#print axioms IncidenceFlag.signed_sum
+#print axioms IncidenceFlag.table_zero
+#print axioms IncidenceFlag.diagonal_boundary

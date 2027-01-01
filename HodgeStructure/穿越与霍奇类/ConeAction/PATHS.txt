@@ -1,0 +1,102 @@
+import ConeActionMain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ConeAction."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.unit_span
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.bezout
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.bounded
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.threshold
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.obstruction
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.required
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.use_certificate
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.unit_limit
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.mult
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.sum_bound
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.series_bound
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.poly_lower
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.product_lower
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.pow_lower
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.term_filter
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.exit_weight
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.local_weight
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.error_weight
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.budget
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.weight_add
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.word_lower
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.word_nn
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.split_inputs
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.silent_inputs
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.energy_nn
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.two_costs
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.balance_identity
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.signed_gap
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.area_ge
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.signed_balance
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.reversal
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.join
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.turn_neg
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.pair_off
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.cons_charge
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.walk_ge
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.piece_ge
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.integrated_ge
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.integrated_loss
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.comparison
+  proofChain env ``ConeAction.forced_deficit ``ConeAction.semipos
+  proofChain env ``ConeAction.single_limit ``ConeAction.one_chord
+  proofChain env ``ConeAction.single_limit ``ConeAction.unit_count
+  proofChain env ``ConeAction.single_limit ``ConeAction.no_common_divisor
+  proofChain env ``ConeAction.single_limit ``ConeAction.parity_transfer
+  proofChain env ``ConeAction.single_limit ``ConeAction.above_series
+  proofChain env ``ConeAction.single_limit ``ConeAction.isolated_output
+  proofChain env ``ConeAction.single_limit ``ConeAction.silent_inputs
+  proofChain env ``ConeAction.single_limit ``ConeAction.area_gt
+  proofChain env ``ConeAction.single_limit ``ConeAction.area_ge
+  proofChain env ``ConeAction.single_limit ``ConeAction.walk_gt
+  proofChain env ``ConeAction.single_limit ``ConeAction.walk_ge
+  proofChain env ``ConeAction.single_limit ``ConeAction.more
+  proofChain env ``ConeAction.single_limit ``ConeAction.route
+  proofChain env ``ConeAction.single_limit ``ConeAction.piece_ge
+  proofChain env ``ConeAction.single_limit ``ConeAction.piece_gt
+  proofChain env ``ConeAction.single_limit ``ConeAction.integrated_ge
+  proofChain env ``ConeAction.single_limit ``ConeAction.integrated_gt
+  proofChain env ``ConeAction.single_limit ``ConeAction.loss_ge_zero
+  proofChain env ``ConeAction.single_limit ``ConeAction.active_subset
+  proofChain env ``ConeAction.single_limit ``ConeAction.integrated_loss
+  proofChain env ``ConeAction.single_limit ``ConeAction.semipos
+  proofChain env ``ConeAction.single_limit ``ConeAction.strict_exit
+  proofChain env ``ConeAction.single_limit ``ConeAction.comparison
+  proofChain env ``ConeAction.single_limit ``ConeAction.signed_balance
+  proofChain env ``ConeAction.single_limit ``ConeAction.turn_neg
+  proofChain env ``ConeAction.single_limit ``ConeAction.reversal
+  proofChain env ``ConeAction.single_limit ``ConeAction.join
+  proofChain env ``ConeAction.single_limit ``ConeAction.pair_off
+  proofChain env ``ConeAction.single_limit ``ConeAction.cons_charge
+  proofChain env ``ConeAction.adapted ``ConeAction.reeb_plane
+  proofChain env ``ConeAction.obstruction ``ConeAction.use_certificate
+  proofChain env ``ConeAction.obstruction ``ConeAction.term_filter
