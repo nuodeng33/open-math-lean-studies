@@ -157,3 +157,4 @@ public import LogRank.FacetFlowJoint
 public import LogRank.Canopy
 public import LogRank.CanopyCenter
 public import LogRank.CanopyFree
+public import LogRank.Grove

@@ -36,6 +36,29 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Simultaneous tensor estimates at a polynomial threshold
+
+[Grove.hard](Lean/LogRank/Grove.lean) starts with any finite Boolean table of ordinary real rank at most $r$. Put $h=\lfloor\log_2 r\rfloor+1$ for positive rank and $h=1$ for $r=0$. Choose integers $a\ge0$, $d\ge2$, and put $t=(a+3)h$. If
+
+$$
+ D(f)>8192\,d^2(a+3)h^3 ,
+$$
+
+there is a restriction by injections with a [selection](Lean/LogRank/CanopySelect.lean) at price $L=512d^2t$, dimension at most $r+1$, amplitude $(r+1)^{-1/2}\le c<1/(8d^2)$ and relative area at least $(r+1)^{-L/2}$ inside the restriction. The **same two lists** satisfy the following bound at length $m=\lceil t/\ln d\rceil$.
+
+For every real linear map $Q:H^{\otimes m}\otimes J\to Z$ on either list, discard at most a fraction $(r+1)^{-a-2}$ of its labels. Write $Q_i(v)=Q(x_{i_1}\otimes\cdots\otimes x_{i_m}\otimes v)$. For every ordered tuple of retained labels, including repeated entries,
+
+$$
+ \|Q_i\|_F^2\le (r+1)^{-a-2}\|Q\|_F^2 .
+$$
+
+The choice of retained labels may depend on $Q$. There are no bounds on the finite auxiliary and output dimensions or on the operator norm. The conclusion controls all auxiliary coordinates together. For $a=2000$ it [implies the earlier response criterion](Lean/LogRank/GroveSmall.lean) with the new length. Fixed $d$ gives logarithmic length and a cubic threshold. Taking $d=h+1$ gives length $O_a(h/\ln(h+1))$ at a quintic threshold.
+
+[The full auxiliary estimate](Lean/LogRank/GroveMass.lean) uses just the fraction $\epsilon$ of labels with absolute inner product above $\eta$ against each individual member of the unit-ball list. For any positive integer $b$ it removes at most $bm\epsilon$ of the list and bounds the squared response ratio by $1/b+\eta^m$. [Greedy deletion](Lean/LogRank/GroveStep.lean) would otherwise give $b$ violating witnesses with pairwise correlations at most $\eta^m$. [Their total energy](Lean/LogRank/GroveBessel.lean) contradicts the violations. This argument uses the one-coordinate tails and bypasses the dimensional restrictions of the short-product argument.
+
+This is a structural implication for high communication. It leaves open whether the simultaneous estimates exclude such tables.
+
+
 ### One subtable for all scales and later tensor tests
 
 [Canopy.select](Lean/LogRank/CanopySelect.lean) applies to every nonempty finite Boolean table of ordinary real rank at most $r$. For every $L>0$ there is a nonempty $U\times T$ with relative area at least $(r+1)^{-L/2}$ and unit-ball vectors in dimension at most $r+1$ satisfying

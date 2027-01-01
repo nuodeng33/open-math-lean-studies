@@ -821,6 +821,9 @@ For an earlier full replay see commit c884ba03d.
 'LogRank.Canopy.center' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.CanopyFree.both' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.CanopyFree.split_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Grove.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Grove.all_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Grove.Strong.small' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4616,6 +4619,21 @@ MODULE LogRank.CanopyFreeProducts
 MODULE LogRank.CanopyFreeReserve
 MODULE LogRank.CanopyFreeDense
 MODULE LogRank.CanopyFree
+MODULE LogRank.GroveGram
+MODULE LogRank.GroveBessel
+MODULE LogRank.GroveStep
+MODULE LogRank.GroveCut
+MODULE LogRank.GroveRemove
+MODULE LogRank.GroveDot
+MODULE LogRank.GroveTuples
+MODULE LogRank.GroveShape
+MODULE LogRank.GroveMass
+MODULE LogRank.GroveTail
+MODULE LogRank.GroveLength
+MODULE LogRank.GroveStrong
+MODULE LogRank.GroveSmall
+MODULE LogRank.GroveCost
+MODULE LogRank.Grove
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -15862,4 +15880,60 @@ PROOF LogRank.CanopyFree.split_sharp -> LogRank.CanopyFree.special_spectrum
 PROOF LogRank.CanopyFree.split_sharp -> LogRank.CanopyFree.restore
 PROOF LogRank.CanopyFree.split_sharp -> LogRank.CanopyFree.observed
 PROOF LogRank.CanopyFree.split_sharp -> LogRank.FacetFlow.directional
-PASS 3796 modules, 31211 declarations, 24834 theorem constants
+EXCLUDES LogRank.Grove.hard -> LogRank.Canopy.hard_table
+EXCLUDES LogRank.Grove.hard -> LogRank.Canopy.forced
+EXCLUDES LogRank.Grove.hard -> LogRank.FacetFlow.directional
+EXCLUDES LogRank.Grove.hard -> LogRank.CanopyFree.products
+EXCLUDES LogRank.Grove.hard -> LogRank.Canopy.dense_products
+EXCLUDES LogRank.Grove.hard -> LogRank.PaneScale.scale
+EXCLUDES LogRank.Grove.hard -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Grove.hard -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Grove.hard -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Grove.hard -> LogRank.Grove.protocol_price
+PROOF LogRank.Grove.hard -> LogRank.Grove.total_bits
+PROOF LogRank.Grove.hard -> LogRank.Grove.separated
+PROOF LogRank.Grove.hard -> LogRank.CanopyEasy.force
+PROOF LogRank.Grove.hard -> LogRank.CanopyEasy.restricted_levels
+PROOF LogRank.Grove.hard -> LogRank.Canopy.select
+PROOF LogRank.Grove.hard -> LogRank.Canopy.Stable.spread
+PROOF LogRank.Grove.hard -> LogRank.CanopyWash.wash_half
+PROOF LogRank.Grove.hard -> LogRank.Grove.strengthen
+PROOF LogRank.Grove.hard -> LogRank.Grove.rate_compare
+PROOF LogRank.Grove.hard -> LogRank.Grove.steps_bounds
+PROOF LogRank.Grove.hard -> LogRank.Grove.raw_loss
+PROOF LogRank.Grove.hard -> LogRank.Grove.all_actions
+PROOF LogRank.Grove.hard -> LogRank.Grove.factors_mass
+PROOF LogRank.Grove.hard -> LogRank.Grove.action_mass
+PROOF LogRank.Grove.hard -> LogRank.Grove.all_tuples
+PROOF LogRank.Grove.hard -> LogRank.Grove.product_cuts
+PROOF LogRank.Grove.hard -> LogRank.Grove.remove
+PROOF LogRank.Grove.hard -> LogRank.Grove.product_dot
+PROOF LogRank.Grove.hard -> LogRank.Grove.cut
+PROOF LogRank.Grove.hard -> LogRank.Grove.grow
+PROOF LogRank.Grove.hard -> LogRank.Grove.energy
+PROOF LogRank.Grove.hard -> LogRank.Grove.row_energy
+PROOF LogRank.Grove.hard -> LogRank.Grove.gram
+EXCLUDES LogRank.Grove.all_actions -> LogRank.Canopy.hard_table
+EXCLUDES LogRank.Grove.all_actions -> LogRank.Canopy.forced
+EXCLUDES LogRank.Grove.all_actions -> LogRank.FacetFlow.directional
+EXCLUDES LogRank.Grove.all_actions -> LogRank.CanopyFree.products
+EXCLUDES LogRank.Grove.all_actions -> LogRank.Canopy.dense_products
+EXCLUDES LogRank.Grove.all_actions -> LogRank.PaneScale.scale
+EXCLUDES LogRank.Grove.all_actions -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Grove.all_actions -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Grove.all_actions -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Grove.all_actions -> LogRank.Grove.factors_mass
+PROOF LogRank.Grove.all_actions -> LogRank.Grove.action_mass
+PROOF LogRank.Grove.all_actions -> LogRank.Grove.all_tuples
+PROOF LogRank.Grove.all_actions -> LogRank.Grove.product_cuts
+PROOF LogRank.Grove.all_actions -> LogRank.Grove.remove
+PROOF LogRank.Grove.all_actions -> LogRank.Grove.product_dot
+PROOF LogRank.Grove.all_actions -> LogRank.Grove.cut
+PROOF LogRank.Grove.all_actions -> LogRank.Grove.grow
+PROOF LogRank.Grove.all_actions -> LogRank.Grove.energy
+PROOF LogRank.Grove.all_actions -> LogRank.Grove.row_energy
+PROOF LogRank.Grove.all_actions -> LogRank.Grove.gram
+PROOF LogRank.Grove.Strong.small -> LogRank.Grove.action_mul
+PROOF LogRank.Grove.Strong.small -> LogRank.Grove.separate
+PROOF LogRank.Grove.Strong.small -> LogRank.Moment.test_mass
+PASS 3811 modules, 31284 declarations, 24885 theorem constants

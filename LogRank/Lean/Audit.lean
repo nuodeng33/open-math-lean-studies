@@ -900,6 +900,10 @@ open Lean
 #print axioms LogRank.CanopyFree.both
 #print axioms LogRank.CanopyFree.split_sharp
 
+#print axioms LogRank.Grove.hard
+#print axioms LogRank.Grove.all_actions
+#print axioms LogRank.Grove.Strong.small
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -11866,7 +11870,48 @@ private def checkList30 : List (Name × List Name) := [
     ``LogRank.CanopyFree.special_spectrum,
     ``LogRank.CanopyFree.restore,
     ``LogRank.CanopyFree.observed,
-    ``LogRank.FacetFlow.directional])]
+    ``LogRank.FacetFlow.directional]),
+  (``LogRank.Grove.hard, [
+    ``LogRank.Grove.protocol_price,
+    ``LogRank.Grove.total_bits,
+    ``LogRank.Grove.separated,
+    ``LogRank.CanopyEasy.force,
+    ``LogRank.CanopyEasy.restricted_levels,
+    ``LogRank.Canopy.select,
+    ``LogRank.Canopy.Stable.spread,
+    ``LogRank.CanopyWash.wash_half,
+    ``LogRank.Grove.strengthen,
+    ``LogRank.Grove.rate_compare,
+    ``LogRank.Grove.steps_bounds,
+    ``LogRank.Grove.raw_loss,
+    ``LogRank.Grove.all_actions,
+    ``LogRank.Grove.factors_mass,
+    ``LogRank.Grove.action_mass,
+    ``LogRank.Grove.all_tuples,
+    ``LogRank.Grove.product_cuts,
+    ``LogRank.Grove.remove,
+    ``LogRank.Grove.product_dot,
+    ``LogRank.Grove.cut,
+    ``LogRank.Grove.grow,
+    ``LogRank.Grove.energy,
+    ``LogRank.Grove.row_energy,
+    ``LogRank.Grove.gram]),
+  (``LogRank.Grove.all_actions, [
+    ``LogRank.Grove.factors_mass,
+    ``LogRank.Grove.action_mass,
+    ``LogRank.Grove.all_tuples,
+    ``LogRank.Grove.product_cuts,
+    ``LogRank.Grove.remove,
+    ``LogRank.Grove.product_dot,
+    ``LogRank.Grove.cut,
+    ``LogRank.Grove.grow,
+    ``LogRank.Grove.energy,
+    ``LogRank.Grove.row_energy,
+    ``LogRank.Grove.gram]),
+  (``LogRank.Grove.Strong.small, [
+    ``LogRank.Grove.action_mul,
+    ``LogRank.Grove.separate,
+    ``LogRank.Moment.test_mass])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26, checkList27, checkList28, checkList29, checkList30].flatten
@@ -12121,6 +12166,11 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
 
   if [``LogRank.Canopy.hard_table, ``LogRank.Canopy.select].contains root then
     for prior in [``LogRank.Frost.crossed_contraction_supported, ``LogRank.RillRun.standard_bound_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Grove.hard, ``LogRank.Grove.all_actions].contains root then
+    for prior in [``LogRank.Canopy.hard_table, ``LogRank.Canopy.forced, ``LogRank.FacetFlow.directional, ``LogRank.CanopyFree.products, ``LogRank.Canopy.dense_products, ``LogRank.PaneScale.scale, ``LogRank.Frost.crossed_contraction_supported, ``LogRank.RillRun.standard_bound_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
       if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
       logInfo m!"EXCLUDES {root} -> {prior}"
   for dep in deps do
