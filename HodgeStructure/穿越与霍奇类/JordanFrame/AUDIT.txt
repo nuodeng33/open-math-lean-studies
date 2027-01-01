@@ -1,0 +1,186 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+JordanFrameGraph 0fe37b0ca12ed71cba777c8c4476fda191216e2f9f1d507a0df08ce968d0767a
+JordanFrameStep d1659c3f37db0309e15b1941d2b73d95759782c9982fc3a1d43c208a7217c594
+JordanFrameBridge f908ac093961fb79e6fe88b4c8e533e6a403ff3276c64721d6dc282a3f1626f5
+JordanFrameHarness 0aadcc1e6ed40a804220cac4550881b94e94f6e7105e4e64bcb2b57ca0d00365
+JordanFrameTrace da8c40f8e3b56c0cbf4db31e691720a527d78ded0e9bb33cf0b344933f540887
+JordanFrameEdge 56e60d32e1abc8a2052ee3d76d2cb3ab35293e58dd381d75224b23b0fc5547de
+JordanFrameLevel e78a13cfe18f23da9830aa41797037c9bc81d4a1ca90342a6089257bab5eee74
+JordanFrameDegree ec944cfea7733bd472cc958d8be9418a4474f0f01759dfbc65d52d218e803119
+JordanFrameCount 7e13c14f842fddbcfd221d6cc065f442b4a2008ce22882a883b6477e77cb94f5
+JordanFrameMinimum 33489d8747f72db18bac83ace497e4fddd98fc6f9abfa48a332de771e3db2849
+JordanFrameBound 4ee89c6db22c8a3bb6e25bbfae81273b649bd7e1b2552993fdbab909e03ee4b4
+JordanFrameFactor fdcfa33ab42999cc2f2f24d3afc33708157402d6b4df3689ca6c97540b064000
+JordanFrameStalk 3c879d03f6a401ea35e420aba197927b865f3bbe7344697de9075786f34249bd
+JordanFrameActive 8859029bec6b85590ada5f50cff946d495d0d06776e86e2a9a758777f92e53b3
+JordanFrameFace 108eff0b145726bae9c082e676f8fca44623fc87532550932c3d689a81007cf0
+JordanFrameTerm 2f96005a55f869fdc7118e4def6564961660849f8650ded5284bae472d70d3c4
+JordanFrameSupport 28f0b56eb360711628f4e90c03c898ec0b25ad8f06fe9969506c3625bfb81f4f
+JordanFrameAudit 517a9601cbbb75a85c931672d027db0127c4ea3cec5f70dd4ecadffd3dbce145
+'JordanFrame.entry' depends on axioms: [Quot.sound]
+'JordanFrame.chain_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.chain_eq' depends on axioms: [propext, Quot.sound]
+'JordanFrame.chain_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.chain_id' depends on axioms: [propext, Quot.sound]
+'JordanFrame.move_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.back_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.move_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.move_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.go_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.rev_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.edge_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.commute_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.split_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.left_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.right_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.bridge_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.bridge_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.edge_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.edge_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.factor_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.no_square' does not depend on any axioms
+'JordanFrame.expand_pair' depends on axioms: [propext]
+'JordanFrame.jet_power' depends on axioms: [propext]
+'JordanFrame.deriv_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.jet_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.pair_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.inner_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.max_iff_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.critical_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.hidden_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.rem_bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.block_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.linear_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.price_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.inertia' depends on axioms: [propext]
+'JordanFrame.orbit_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.cube_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.partial_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.trace_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.root_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.padded' depends on axioms: [propext]
+'JordanFrame.through_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.one_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.slot_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.product_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.chosen_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.chain_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.return_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.pulse_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.pulse_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.deriv_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.trigger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.nonzero_trigger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.plus_score' depends on axioms: [propext, Quot.sound]
+'JordanFrame.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.steep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.get_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.peak_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.peak_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.only_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.get_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.no_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JordanFrame.missing_trigger' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 73 declarations
+Clean build PASS (local files)
+Inspector 856ae9101d2bf7ff747188e9bacf841e7a741a87357cc48d2687b9fa82899129
+JordanFrame.pair_all -> JordanFrame.cube
+JordanFrame.pair_all -> JordanFrame.bridge_trace
+JordanFrame.pair_all -> JordanFrame.commute_base
+JordanFrame.pair_all -> JordanFrame.factor_case
+JordanFrame.pair_all -> JordanFrame.jet_vanish
+JordanFrame.pair_all -> JordanFrame.bridge_term
+JordanFrame.pair_all -> JordanFrame.move_zero
+JordanFrame.pair_all -> JordanFrame.move_zero -> JordanFrame.move_power
+JordanFrame.pair_all -> JordanFrame.cube -> JordanFrame.chain_law
+JordanFrame.pair_all -> JordanFrame.cube -> JordanFrame.chain_empty
+JordanFrame.pair_all -> JordanFrame.factor_case -> JordanFrame.left_split
+JordanFrame.pair_all -> JordanFrame.factor_case -> JordanFrame.right_split
+JordanFrame.pair_all -> JordanFrame.factor_case -> JordanFrame.left_split -> JordanFrame.split_cases
+JordanFrame.pair_all -> JordanFrame.expand_pair -> JordanFrame.no_square
+JordanFrame.pair_all -> JordanFrame.expand_pair
+JordanFrame.pair_all -> JordanFrame.jet_vanish -> JordanFrame.jet_power
+JordanFrame.pair_all -> JordanFrame.jet_vanish -> JordanFrame.deriv_tail
+JordanFrame.pair_all -> JordanFrame.bridge_trace -> JordanFrame.rev_safe
+JordanFrame.pair_all -> JordanFrame.cube -> JordanFrame.go_safe
+JordanFrame.pair_all -> JordanFrame.factor_case -> JordanFrame.right_split -> JordanFrame.back_safe
+JordanFrame.pair_all -> JordanFrame.bridge_term -> JordanFrame.move_safe
+JordanFrame.pair_all -> JordanFrame.commute_base -> JordanFrame.chain_eq
+JordanFrame.pair_all -> JordanFrame.move_zero -> JordanFrame.move_power -> JordanFrame.chain_id
+JordanFrame.pair_all -> JordanFrame.bridge_trace -> JordanFrame.entry
+JordanFrame.inner_all -> JordanFrame.jet_vanish
+JordanFrame.inner_all -> JordanFrame.edge_term
+JordanFrame.inner_all -> JordanFrame.edge_trace
+JordanFrame.inner_all -> JordanFrame.move_zero -> JordanFrame.move_power
+JordanFrame.inner_all -> JordanFrame.move_zero
+JordanFrame.inner_all -> JordanFrame.edge_trace -> JordanFrame.chain_law
+JordanFrame.inner_all -> JordanFrame.move_zero -> JordanFrame.chain_empty
+JordanFrame.inner_all -> JordanFrame.edge_term -> JordanFrame.move_safe
+JordanFrame.inner_all -> JordanFrame.edge_trace -> JordanFrame.edge_safe
+JordanFrame.inner_all -> JordanFrame.jet_vanish -> JordanFrame.jet_power -> JordanFrame.expand_pair -> JordanFrame.no_square
+JordanFrame.inner_all -> JordanFrame.jet_vanish -> JordanFrame.jet_power -> JordanFrame.expand_pair
+JordanFrame.inner_all -> JordanFrame.jet_vanish -> JordanFrame.jet_power
+JordanFrame.inner_all -> JordanFrame.jet_vanish -> JordanFrame.deriv_tail
+JordanFrame.inner_all -> JordanFrame.move_zero -> JordanFrame.move_power -> JordanFrame.chain_eq
+JordanFrame.inner_all -> JordanFrame.move_zero -> JordanFrame.chain_empty -> JordanFrame.entry
+JordanFrame.price_rank -> JordanFrame.price_bound
+JordanFrame.price_rank -> JordanFrame.price_bound -> JordanFrame.block_length
+JordanFrame.price_rank -> JordanFrame.price_bound -> JordanFrame.block_length -> JordanFrame.rem_bonus
+JordanFrame.square -> JordanFrame.linear_min
+JordanFrame.cube_rank -> JordanFrame.orbit_round
+JordanFrame.cube_rank -> JordanFrame.linear_min
+JordanFrame.chosen_product -> JordanFrame.complementary
+JordanFrame.chosen_product -> JordanFrame.extra
+JordanFrame.chosen_product -> JordanFrame.product_total
+JordanFrame.nonzero_trigger -> JordanFrame.trace_nonzero
+JordanFrame.nonzero_trigger -> JordanFrame.trace_nonzero -> JordanFrame.partial_nonzero
+JordanFrame.nonzero_trigger -> JordanFrame.trigger
+JordanFrame.nonzero_trigger -> JordanFrame.trigger -> JordanFrame.deriv_trace
+JordanFrame.nonzero_trigger -> JordanFrame.trigger -> JordanFrame.pulse_unit
+JordanFrame.nonzero_trigger -> JordanFrame.trigger -> JordanFrame.pulse_unit -> JordanFrame.pulse_safe
+JordanFrame.nonzero_trigger -> JordanFrame.trigger -> JordanFrame.pulse_unit -> JordanFrame.chain_law
+JordanFrame.nonzero_trigger -> JordanFrame.trigger -> JordanFrame.pulse_unit -> JordanFrame.move_power
+JordanFrame.nonzero_trigger -> JordanFrame.trigger -> JordanFrame.pulse_unit -> JordanFrame.move_power -> JordanFrame.chain_eq
+JordanFrame.nonzero_trigger -> JordanFrame.trigger -> JordanFrame.pulse_unit -> JordanFrame.move_power -> JordanFrame.chain_id
+JordanFrame.nonzero_trigger -> JordanFrame.trigger -> JordanFrame.pulse_unit -> JordanFrame.move_power -> JordanFrame.move_safe
+JordanFrame.nonzero_trigger -> JordanFrame.trigger -> JordanFrame.pulse_unit -> JordanFrame.entry
+JordanFrame.missing_trigger -> JordanFrame.no_slope
+JordanFrame.missing_trigger -> JordanFrame.no_slope -> JordanFrame.get_product
+JordanFrame.missing_trigger -> JordanFrame.no_slope -> JordanFrame.get_product -> JordanFrame.only_pair
+JordanFrame.missing_trigger -> JordanFrame.no_slope -> JordanFrame.peak_lt
+JordanFrame.missing_trigger -> JordanFrame.no_slope -> JordanFrame.peak_lt -> JordanFrame.steep
+JordanFrame.missing_trigger -> JordanFrame.no_slope -> JordanFrame.peak_lt -> JordanFrame.peak_nonneg
+JordanFrame.missing_trigger -> JordanFrame.no_slope -> JordanFrame.get_peak
+JordanFrame.missing_trigger -> JordanFrame.no_slope -> JordanFrame.peak_lt -> JordanFrame.high
+JordanFrame.missing_trigger -> JordanFrame.no_slope -> JordanFrame.exposed
+JordanFrame.missing_trigger -> JordanFrame.no_slope -> JordanFrame.peak_lt -> JordanFrame.separates
+JordanFrame.missing_trigger -> JordanFrame.no_slope -> JordanFrame.get_product -> JordanFrame.only_pair -> JordanFrame.plus_score
+JordanFrame.no_slope -> JordanFrame.get_product
+JordanFrame.no_slope -> JordanFrame.get_product -> JordanFrame.only_pair
+JordanFrame.no_slope -> JordanFrame.peak_lt
+JordanFrame.no_slope -> JordanFrame.peak_lt -> JordanFrame.steep
+JordanFrame.no_slope -> JordanFrame.peak_lt -> JordanFrame.peak_nonneg
+JordanFrame.no_slope -> JordanFrame.get_peak
+JordanFrame.no_slope -> JordanFrame.peak_lt -> JordanFrame.high
+JordanFrame.no_slope -> JordanFrame.exposed
+JordanFrame.no_slope -> JordanFrame.peak_lt -> JordanFrame.separates
+JordanFrame.no_slope -> JordanFrame.get_product -> JordanFrame.only_pair -> JordanFrame.plus_score
+JordanFrame.get_product -> JordanFrame.only_pair
+JordanFrame.get_product -> JordanFrame.only_pair -> JordanFrame.separates
+JordanFrame.get_product -> JordanFrame.only_pair -> JordanFrame.plus_score
+Proof term paths PASS: 84
+Local module replay PASS 18
+leanchecker --fresh JordanFrameAudit
+replaying JordanFrameAudit with --fresh
+Kernel replay PASS

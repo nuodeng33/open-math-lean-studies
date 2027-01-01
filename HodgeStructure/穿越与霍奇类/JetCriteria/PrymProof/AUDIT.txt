@@ -1,0 +1,47 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PrymEuler 5c5298f34633f4ac9df1486894b8e127b5421d07ceb1644cfffb50debb0b45bd
+PrymBlow b0f9732befd25a1451c065966aa3e291b179f8c25d5100f379cf37e3c0e4d7a6
+PrymCounts 4b20081a742796b5b9a37932b54e26d62105de40796f86930df915031d48da69
+PrymLift 6303cf73abf3d6e147459d1ce57850ea379d37b0dfe1abf699d301cf83e8a691
+PrymSplit 4050720fc3e557aed7fcc072be19bde91d9a935e84671ae0e875bfb76ca52aa2
+PrymAudit 8c87fac488fd7dde992c2c1e0cfd1ba3bd3a4d345ef7c725fb198addbbdb8c8b
+'PrymEuler.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymEuler.exactOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymEuler.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymEuler.forcedOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymBlow.positiveCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymBlow.twoSections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymBlow.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymCounts.localCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymCounts.singularOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymCounts.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymLift.twoSides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymLift.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymLift.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymSplit.twoPairs' depends on axioms: [propext]
+'PrymSplit.fourCosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrymSplit.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 16 declarations
+Clean build PASS (local files)
+Inspector 10f8ce45aeafdfee68408a0926b382261c460d0117af530c46f765d39bdb980c
+PrymCounts.glue -> PrymBlow.sharp -> PrymEuler.lower -> PrymEuler.six
+PrymCounts.glue -> PrymBlow.sharp -> PrymEuler.forcedOrders -> PrymEuler.exactOrder
+PrymCounts.glue -> PrymBlow.sharp -> PrymEuler.lower
+PrymCounts.glue -> PrymBlow.sharp -> PrymEuler.forcedOrders
+PrymCounts.glue -> PrymBlow.sharp -> PrymBlow.positiveCount
+PrymCounts.glue -> PrymBlow.sharp -> PrymBlow.twoSections
+PrymCounts.glue -> PrymBlow.sharp
+PrymCounts.glue -> PrymCounts.localCost
+PrymCounts.glue -> PrymCounts.singularOrbit
+PrymLift.connected -> PrymLift.twoSides
+PrymLift.connected -> PrymLift.branch
+PrymSplit.factors -> PrymSplit.fourCosets -> PrymSplit.twoPairs
+PrymSplit.factors -> PrymSplit.fourCosets
+Proof term paths PASS: 13
+Local module replay PASS 6
+leanchecker --fresh PrymAudit
+replaying PrymAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 2297

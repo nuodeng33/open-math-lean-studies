@@ -1,0 +1,113 @@
+import JordanFrameSupport
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["JordanFrame."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.cube
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.bridge_trace
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.commute_base
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.factor_case
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.jet_vanish
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.bridge_term
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.move_zero
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.move_power
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.chain_law
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.chain_empty
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.left_split
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.right_split
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.split_cases
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.no_square
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.expand_pair
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.jet_power
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.deriv_tail
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.rev_safe
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.go_safe
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.back_safe
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.move_safe
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.chain_eq
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.chain_id
+  proofChain env ``JordanFrame.pair_all ``JordanFrame.entry
+  proofChain env ``JordanFrame.inner_all ``JordanFrame.jet_vanish
+  proofChain env ``JordanFrame.inner_all ``JordanFrame.edge_term
+  proofChain env ``JordanFrame.inner_all ``JordanFrame.edge_trace
+  proofChain env ``JordanFrame.inner_all ``JordanFrame.move_power
+  proofChain env ``JordanFrame.inner_all ``JordanFrame.move_zero
+  proofChain env ``JordanFrame.inner_all ``JordanFrame.chain_law
+  proofChain env ``JordanFrame.inner_all ``JordanFrame.chain_empty
+  proofChain env ``JordanFrame.inner_all ``JordanFrame.move_safe
+  proofChain env ``JordanFrame.inner_all ``JordanFrame.edge_safe
+  proofChain env ``JordanFrame.inner_all ``JordanFrame.no_square
+  proofChain env ``JordanFrame.inner_all ``JordanFrame.expand_pair
+  proofChain env ``JordanFrame.inner_all ``JordanFrame.jet_power
+  proofChain env ``JordanFrame.inner_all ``JordanFrame.deriv_tail
+  proofChain env ``JordanFrame.inner_all ``JordanFrame.chain_eq
+  proofChain env ``JordanFrame.inner_all ``JordanFrame.entry
+  proofChain env ``JordanFrame.price_rank ``JordanFrame.price_bound
+  proofChain env ``JordanFrame.price_rank ``JordanFrame.block_length
+  proofChain env ``JordanFrame.price_rank ``JordanFrame.rem_bonus
+  proofChain env ``JordanFrame.square ``JordanFrame.linear_min
+  proofChain env ``JordanFrame.cube_rank ``JordanFrame.orbit_round
+  proofChain env ``JordanFrame.cube_rank ``JordanFrame.linear_min
+  proofChain env ``JordanFrame.chosen_product ``JordanFrame.complementary
+  proofChain env ``JordanFrame.chosen_product ``JordanFrame.extra
+  proofChain env ``JordanFrame.chosen_product ``JordanFrame.product_total
+  proofChain env ``JordanFrame.nonzero_trigger ``JordanFrame.trace_nonzero
+  proofChain env ``JordanFrame.nonzero_trigger ``JordanFrame.partial_nonzero
+  proofChain env ``JordanFrame.nonzero_trigger ``JordanFrame.trigger
+  proofChain env ``JordanFrame.nonzero_trigger ``JordanFrame.deriv_trace
+  proofChain env ``JordanFrame.nonzero_trigger ``JordanFrame.pulse_unit
+  proofChain env ``JordanFrame.nonzero_trigger ``JordanFrame.pulse_safe
+  proofChain env ``JordanFrame.nonzero_trigger ``JordanFrame.chain_law
+  proofChain env ``JordanFrame.nonzero_trigger ``JordanFrame.move_power
+  proofChain env ``JordanFrame.nonzero_trigger ``JordanFrame.chain_eq
+  proofChain env ``JordanFrame.nonzero_trigger ``JordanFrame.chain_id
+  proofChain env ``JordanFrame.nonzero_trigger ``JordanFrame.move_safe
+  proofChain env ``JordanFrame.nonzero_trigger ``JordanFrame.entry
+  proofChain env ``JordanFrame.missing_trigger ``JordanFrame.no_slope
+  proofChain env ``JordanFrame.missing_trigger ``JordanFrame.get_product
+  proofChain env ``JordanFrame.missing_trigger ``JordanFrame.only_pair
+  proofChain env ``JordanFrame.missing_trigger ``JordanFrame.peak_lt
+  proofChain env ``JordanFrame.missing_trigger ``JordanFrame.steep
+  proofChain env ``JordanFrame.missing_trigger ``JordanFrame.peak_nonneg
+  proofChain env ``JordanFrame.missing_trigger ``JordanFrame.get_peak
+  proofChain env ``JordanFrame.missing_trigger ``JordanFrame.high
+  proofChain env ``JordanFrame.missing_trigger ``JordanFrame.exposed
+  proofChain env ``JordanFrame.missing_trigger ``JordanFrame.separates
+  proofChain env ``JordanFrame.missing_trigger ``JordanFrame.plus_score
+  proofChain env ``JordanFrame.no_slope ``JordanFrame.get_product
+  proofChain env ``JordanFrame.no_slope ``JordanFrame.only_pair
+  proofChain env ``JordanFrame.no_slope ``JordanFrame.peak_lt
+  proofChain env ``JordanFrame.no_slope ``JordanFrame.steep
+  proofChain env ``JordanFrame.no_slope ``JordanFrame.peak_nonneg
+  proofChain env ``JordanFrame.no_slope ``JordanFrame.get_peak
+  proofChain env ``JordanFrame.no_slope ``JordanFrame.high
+  proofChain env ``JordanFrame.no_slope ``JordanFrame.exposed
+  proofChain env ``JordanFrame.no_slope ``JordanFrame.separates
+  proofChain env ``JordanFrame.no_slope ``JordanFrame.plus_score
+  proofChain env ``JordanFrame.get_product ``JordanFrame.only_pair
+  proofChain env ``JordanFrame.get_product ``JordanFrame.separates
+  proofChain env ``JordanFrame.get_product ``JordanFrame.plus_score

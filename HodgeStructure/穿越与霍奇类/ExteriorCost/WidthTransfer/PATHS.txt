@@ -1,0 +1,51 @@
+import WidthFit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["WidthTransfer."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``WidthTransfer.exact_level ``WidthTransfer.lengths
+  proofChain env ``WidthTransfer.exact_level ``WidthTransfer.split
+  proofChain env ``WidthTransfer.exact_level ``WidthTransfer.blocks
+  proofChain env ``WidthTransfer.exact_level ``WidthTransfer.shorter
+  proofChain env ``WidthTransfer.exact_level ``WidthTransfer.packed
+  proofChain env ``WidthTransfer.exact_level ``WidthTransfer.separate
+  proofChain env ``WidthTransfer.exact_level ``WidthTransfer.residue
+  proofChain env ``WidthTransfer.degree_separate ``WidthTransfer.subgroup
+  proofChain env ``WidthTransfer.degree_separate ``WidthTransfer.group_limit
+  proofChain env ``WidthTransfer.retain ``WidthTransfer.common
+  proofChain env ``WidthTransfer.retain ``WidthTransfer.cross
+  proofChain env ``WidthTransfer.retain ``WidthTransfer.high_enough
+  proofChain env ``WidthTransfer.retain ``WidthTransfer.high_vanish
+  proofChain env ``WidthTransfer.retain ``WidthTransfer.lengths
+  proofChain env ``WidthTransfer.retain ``WidthTransfer.split
+  proofChain env ``WidthTransfer.assemble ``WidthTransfer.effective
+  proofChain env ``WidthTransfer.assemble ``WidthTransfer.terminal
+  proofChain env ``WidthTransfer.assemble ``WidthTransfer.lengths
+  proofChain env ``WidthTransfer.assemble ``WidthTransfer.split
+  proofChain env ``WidthTransfer.assemble ``WidthTransfer.companion
+  proofChain env ``WidthTransfer.assemble ``WidthTransfer.carry
+  proofChain env ``WidthTransfer.assemble ``WidthTransfer.recenter
+  proofChain env ``WidthTransfer.first ``WidthTransfer.vanishing

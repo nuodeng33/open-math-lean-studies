@@ -1,0 +1,55 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+GroupLength f13ea837c916c7f38c705f4c3077b863177b85c945e35727f20be9d2ed792e8a
+GroupParity 9b08faea2a753a257aa9b8ae8cc87f3ce2cdba53d0b3acf765893cd10acf0e63
+GroupSwap a5f7404a86a352d3419b96190107d445f2939cb5029aa42e9a0dec747d34a388
+GroupVolume 8284616360b3d3f53cdba6f41cd2766f1510a603e91b7848842ec8e001fd938b
+GroupRoot 1721e541b0c6e07f2a131ad438a014bf601cad450204624073c3f2cc659cf883
+GroupAugment 2083d150572737c4c7b8ae521b238bdc7d32225ad4e28b36e6a9a1f8df042bb4
+GroupAudit 9ef3099a412ed4c95fc10cdf43ee4bba77bb93e7678ff6eebbd54d623c81bd0b
+'KSGroups.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.support_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.parity_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.parity_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.scaled_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.parity_generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.same_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.two_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.swap_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.rigid_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.one_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.signed_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.edge_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.all_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSGroups.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 21 declarations
+Clean build PASS (local files)
+Inspector 0b572f9d4989772ba90fd664fc8d6aca2191cbf0ec38ec15b1899d9f38b26dc8
+KSGroups.support_length -> KSGroups.forced
+KSGroups.support_length -> KSGroups.residual
+KSGroups.support_length -> KSGroups.forced -> KSGroups.estimate
+KSGroups.one_group -> KSGroups.swap_patch
+KSGroups.one_group -> KSGroups.rigid_update
+KSGroups.two_orbits -> KSGroups.same_orbit
+KSGroups.two_orbits -> KSGroups.parity_unit
+KSGroups.two_orbits -> KSGroups.parity_generate
+KSGroups.two_orbits -> KSGroups.parity_zero
+KSGroups.two_orbits -> KSGroups.parity_generate -> KSGroups.scaled_pair
+KSGroups.primitive -> KSGroups.volume
+KSGroups.primitive -> KSGroups.volume -> KSGroups.signed_row
+KSGroups.generate -> KSGroups.adjacent -> KSGroups.roots
+KSGroups.generate -> KSGroups.adjacent
+KSGroups.generate -> KSGroups.all_edges
+KSGroups.generate -> KSGroups.all_edges -> KSGroups.edge_shift
+Proof term paths PASS: 16
+Local module replay PASS 7
+leanchecker --fresh GroupAudit
+replaying GroupAudit with --fresh
+Kernel replay PASS

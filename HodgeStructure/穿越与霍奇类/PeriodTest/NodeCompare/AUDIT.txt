@@ -1,0 +1,110 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+NCBlock 6d607d8c73f73fba365e893bb073bcbc55611a7051c1e03a4343d8224badfae8
+NCAdapt fa08b39ff19016b0b585a3f5c3d383beb690483f6a5daf04445069e0df2d5f65
+NCFactors 706b2f735483223285803d65cc5e6b48bde224306659783b7cd9a56966219ea3
+NCRank cc9c9d26c941c44cdbd90747d5fd429aa16ec7395fee2376da9522c6daeead00
+NCSpecial 093844c2f16b79002d812e3e06e0ae869ea54a1af60e099b44e7c9b4dc084a78
+NCAudit 3c5d384c0a88c17a1456bd10ba4754c070f24e3cb6f4b80b9ad10347578ab375
+'NodeCompare.Block' does not depend on any axioms
+'NodeCompare.D' depends on axioms: [propext, Quot.sound]
+'NodeCompare.W' depends on axioms: [propext, Quot.sound]
+'NodeCompare.upper' depends on axioms: [propext, Quot.sound]
+'NodeCompare.diagSum' depends on axioms: [propext]
+'NodeCompare.block_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.dw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.tr_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.linProd' does not depend on any axioms
+'NodeCompare.dpow' does not depend on any axioms
+'NodeCompare.upper_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.diag_add' depends on axioms: [propext]
+'NodeCompare.diag_neg' depends on axioms: [propext]
+'NodeCompare.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.inverse' depends on axioms: [propext]
+'NodeCompare.jump' depends on axioms: [propext]
+'NodeCompare.coeff' does not depend on any axioms
+'NodeCompare.reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.linPow' does not depend on any axioms
+'NodeCompare.expand' depends on axioms: [propext]
+'NodeCompare.reesData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.rees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.contracting' depends on axioms: [propext, Quot.sound]
+'NodeCompare.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.straighten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.rectified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.upper_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.firstDiff' does not depend on any axioms
+'NodeCompare.secondDiff' does not depend on any axioms
+'NodeCompare.power_rule' depends on axioms: [propext]
+'NodeCompare.split_diff' depends on axioms: [propext]
+'NodeCompare.scaled_diff' depends on axioms: [propext]
+'NodeCompare.vanishing' depends on axioms: [propext]
+'NodeCompare.factor' depends on axioms: [propext]
+'NodeCompare.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.exactSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.rk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.onto_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.lowerRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.twoSequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.kernel_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeCompare.specialRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 48 declarations
+Clean build PASS (local files)
+Inspector 7ab74aca6ae70f9b6aa5d5b88aa60d560dc3ee18091cb98463cbe505e0a3224e
+NodeCompare.comparison -> NodeCompare.Block
+NodeCompare.comparison -> NodeCompare.D
+NodeCompare.comparison -> NodeCompare.rees -> NodeCompare.W
+NodeCompare.comparison -> NodeCompare.upper
+NodeCompare.comparison -> NodeCompare.reesData -> NodeCompare.diagSum
+NodeCompare.comparison -> NodeCompare.rees -> NodeCompare.reader -> NodeCompare.upper_pow -> NodeCompare.block_mul
+NodeCompare.comparison -> NodeCompare.rees -> NodeCompare.normal -> NodeCompare.normal._simp_1_2 -> NodeCompare.dw
+NodeCompare.comparison -> NodeCompare.rees -> NodeCompare.reader -> NodeCompare.tr_one
+NodeCompare.comparison -> NodeCompare.linProd
+NodeCompare.comparison -> NodeCompare.rees -> NodeCompare.dpow
+NodeCompare.comparison -> NodeCompare.rees -> NodeCompare.reader -> NodeCompare.upper_pow
+NodeCompare.comparison -> NodeCompare.rees -> NodeCompare.reader -> NodeCompare.diag_add
+NodeCompare.comparison -> NodeCompare.rees -> NodeCompare.reader -> NodeCompare.diag_neg
+NodeCompare.comparison -> NodeCompare.rees -> NodeCompare.normal
+NodeCompare.comparison -> NodeCompare.inverse
+NodeCompare.comparison -> NodeCompare.rees -> NodeCompare.reader -> NodeCompare.jump
+NodeCompare.comparison -> NodeCompare.rees -> NodeCompare.coeff
+NodeCompare.comparison -> NodeCompare.rees -> NodeCompare.reader
+NodeCompare.comparison -> NodeCompare.reesData -> NodeCompare.linPow
+NodeCompare.comparison -> NodeCompare.rees -> NodeCompare.expand
+NodeCompare.comparison -> NodeCompare.reesData
+NodeCompare.comparison -> NodeCompare.rees
+NodeCompare.comparison -> NodeCompare.contracting
+NodeCompare.comparison -> NodeCompare.rectified -> NodeCompare.straighten -> NodeCompare.contract
+NodeCompare.comparison -> NodeCompare.rectified -> NodeCompare.straighten
+NodeCompare.comparison -> NodeCompare.rectified
+NodeCompare.comparison -> NodeCompare.upper_form
+NodeCompare.comparison -> NodeCompare.relations
+NodeCompare.critical -> NodeCompare.factor -> NodeCompare.firstDiff
+NodeCompare.critical -> NodeCompare.secondDiff
+NodeCompare.critical -> NodeCompare.factor -> NodeCompare.power_rule
+NodeCompare.critical -> NodeCompare.factor -> NodeCompare.split_diff
+NodeCompare.critical -> NodeCompare.factor -> NodeCompare.scaled_diff
+NodeCompare.critical -> NodeCompare.factor -> NodeCompare.vanishing
+NodeCompare.critical -> NodeCompare.factor
+NodeCompare.critical -> NodeCompare.special
+NodeCompare.critical -> NodeCompare.twoSequences -> NodeCompare.exactSide
+NodeCompare.critical -> NodeCompare.lowerRanks -> NodeCompare.rk
+NodeCompare.critical -> NodeCompare.kernel_pair -> NodeCompare.complementary
+NodeCompare.critical -> NodeCompare.kernel_pair -> NodeCompare.onto_side
+NodeCompare.critical -> NodeCompare.lowerRanks
+NodeCompare.critical -> NodeCompare.twoSequences
+NodeCompare.critical -> NodeCompare.kernel_pair
+NodeCompare.specialRanks -> NodeCompare.drop -> NodeCompare.loss
+NodeCompare.specialRanks -> NodeCompare.drop
+Proof term paths PASS: 45
+Local module replay PASS 6
+leanchecker --fresh NCAudit
+replaying NCAudit with --fresh
+Kernel replay PASS

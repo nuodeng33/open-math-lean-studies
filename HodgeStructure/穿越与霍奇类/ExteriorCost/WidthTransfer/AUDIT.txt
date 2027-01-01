@@ -1,0 +1,79 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+WidthLevel bfdf3bf202781a750508038789747da68e6a6d15e780b6386b3dffeb5a55fa09
+WidthKeep c2eccb6976b9aababe822acd5738ee604b996f4d0abcaecf87c068785e46b718
+WidthCompanion 36fb662ae39243bb01f431883d582e8f34cfecdbc0622c9dd91474a690e219a6
+WidthTail 80b71da37b4e1e0a1d5c83c28eef5308151b36f705cba09b236db98ab12c28c8
+WidthFit 24d356b74bb11a91183d3286920b4438542e58f5d07983c860abea4950f9be01
+WidthAudit 6f70bf28596242d0cfc1880b68b00ec9bfaf91771be9ba5335c4818ebff63352
+'WidthTransfer.cut' does not depend on any axioms
+'WidthTransfer.rem' does not depend on any axioms
+'WidthTransfer.width' does not depend on any axioms
+'WidthTransfer.high' does not depend on any axioms
+'WidthTransfer.cost' does not depend on any axioms
+'WidthTransfer.tail' does not depend on any axioms
+'WidthTransfer.lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthTransfer.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthTransfer.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthTransfer.high_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthTransfer.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthTransfer.residue' depends on axioms: [propext]
+'WidthTransfer.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthTransfer.high_vanish' depends on axioms: [propext]
+'WidthTransfer.cross' depends on axioms: [propext]
+'WidthTransfer.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthTransfer.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthTransfer.lengthAt' does not depend on any axioms
+'WidthTransfer.total' does not depend on any axioms
+'WidthTransfer.follow' does not depend on any axioms
+'WidthTransfer.firstRows' does not depend on any axioms
+'WidthTransfer.lastRow' does not depend on any axioms
+'WidthTransfer.poly' does not depend on any axioms
+'WidthTransfer.decode' depends on axioms: [propext, Quot.sound]
+'WidthTransfer.encode' depends on axioms: [propext, Quot.sound]
+'WidthTransfer.recenter' depends on axioms: [propext, Quot.sound]
+'WidthTransfer.carry' depends on axioms: [propext, Quot.sound]
+'WidthTransfer.companion' depends on axioms: [propext, Quot.sound]
+'WidthTransfer.effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthTransfer.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthTransfer.vanishing' depends on axioms: [propext]
+'WidthTransfer.first' depends on axioms: [propext]
+'WidthTransfer.stride' does not depend on any axioms
+'WidthTransfer.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthTransfer.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthTransfer.group_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthTransfer.subgroup' depends on axioms: [propext]
+'WidthTransfer.degree_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthTransfer.exact_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 39 declarations
+Clean build PASS (base and local files)
+Inspector 2486a9a5df61ebcef45c8fe101887750b692c9805c23ff572932246b0e7289cf
+WidthTransfer.exact_level -> WidthTransfer.lengths
+WidthTransfer.exact_level -> WidthTransfer.split
+WidthTransfer.exact_level -> WidthTransfer.blocks
+WidthTransfer.exact_level -> WidthTransfer.blocks -> WidthTransfer.shorter
+WidthTransfer.exact_level -> WidthTransfer.blocks -> WidthTransfer.packed
+WidthTransfer.exact_level -> WidthTransfer.separate
+WidthTransfer.exact_level -> WidthTransfer.separate -> WidthTransfer.residue
+WidthTransfer.degree_separate -> WidthTransfer.subgroup
+WidthTransfer.degree_separate -> WidthTransfer.group_limit
+WidthTransfer.retain -> WidthTransfer.common
+WidthTransfer.retain -> WidthTransfer.common -> WidthTransfer.cross
+WidthTransfer.retain -> WidthTransfer.high_enough
+WidthTransfer.retain -> WidthTransfer.common -> WidthTransfer.cross -> WidthTransfer.high_vanish
+WidthTransfer.retain -> WidthTransfer.lengths
+WidthTransfer.retain -> WidthTransfer.high_enough -> WidthTransfer.split
+WidthTransfer.assemble -> WidthTransfer.effective
+WidthTransfer.assemble -> WidthTransfer.terminal
+WidthTransfer.assemble -> WidthTransfer.lengths
+WidthTransfer.assemble -> WidthTransfer.terminal -> WidthTransfer.split
+WidthTransfer.assemble -> WidthTransfer.companion
+WidthTransfer.assemble -> WidthTransfer.companion -> WidthTransfer.carry
+WidthTransfer.assemble -> WidthTransfer.companion -> WidthTransfer.recenter
+WidthTransfer.first -> WidthTransfer.vanishing
+Proof term paths PASS: 23
+Additional module replay PASS 6
+leanchecker --fresh WidthAudit
+replaying WidthAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,44 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SeamColumn 948fdc772415d61158f1ae98b5082bb1ff84246bb958fd081ae6289194ac43fd
+SeamTraceMatrix ed9d80f2c79f785646a5a429e0b71fe8eb5e8b5e35b7be87c40b185358bd9da8
+SeamPencil 74ade157d2ee6e82e0e1a1eb9b2839a3897adb059159204496350e128492b4b0
+SeamAudit e228dce39503d679fd559fb328af33517fe92ce5486f2456a82fcc5ceaea6aee
+'SeamTrace.tot' does not depend on any axioms
+'SeamTrace.toe' does not depend on any axioms
+'SeamTrace.first' does not depend on any axioms
+'SeamTrace.tot_plus' depends on axioms: [propext]
+'SeamTrace.tot_zero' depends on axioms: [propext]
+'SeamTrace.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeamTrace.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeamTrace.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeamTrace.seam' does not depend on any axioms
+'SeamTrace.col' does not depend on any axioms
+'SeamTrace.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeamTrace.sum_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeamTrace.before_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeamTrace.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeamTrace.successor' does not depend on any axioms
+'SeamTrace.viable' does not depend on any axioms
+'SeamTrace.descent' does not depend on any axioms
+'SeamTrace.tail_forever' does not depend on any axioms
+'SeamTrace.solve' depends on axioms: [Classical.choice]
+'SeamTrace.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 20 declarations
+Clean build PASS (base and local files)
+Inspector 63e50fb1d88b423bb5b77ec3dc57c8fbfaff6356cc0576a279ba9c29968b10c2
+SeamTrace.formula -> SeamTrace.before_last
+SeamTrace.formula -> SeamTrace.sum_col
+SeamTrace.formula -> SeamTrace.sum_col -> SeamTrace.diagonal
+SeamTrace.formula -> SeamTrace.sum_col -> SeamTrace.extra
+SeamTrace.formula -> SeamTrace.sum_col -> SeamTrace.diagonal -> SeamTrace.entry
+SeamTrace.formula -> SeamTrace.sum_col -> SeamTrace.diagonal -> SeamTrace.point
+SeamTrace.formula -> SeamTrace.sum_col -> SeamTrace.tot_plus
+SeamTrace.formula -> SeamTrace.before_last -> SeamTrace.tot_zero
+SeamTrace.solve -> SeamTrace.tail_forever
+Proof term paths PASS: 9
+Additional module replay PASS 4
+leanchecker --fresh SeamAudit
+replaying SeamAudit with --fresh
+Kernel replay PASS

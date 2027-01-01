@@ -1,0 +1,133 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CFSeven 9ab0fbee6b4ad2e66a3b3f911410c9b023bb416c803b4c6cc71be1dc9e5ffb07
+CFBody 3c6a4618b5792b853120e59a2e88c5bb92de22844abaf9a2cde7fe9814f0f9cb
+CFDual b23909b9c8869c7e50b77f385fca3b0c4cfa81c7ce341f94d5890b6eaafd661c
+CFPower 0257a26aa9e4fe50e191af7b39cabc9cb1702435a1558d09a2f3ef1a344d8f70
+CFObserver d564233df91b17b31ebfb9487e3a390edb9ac1d108a80db636d51f78d7b77278
+CFRelations e259f81af35b330eaaa424575ae923265b6baa0ce77e061ae75e6f2a8fedb161
+CFAudit 1cd0bd63887a631c015d99283ecc59c0a55565887fc6f9ac224bd793cd45e61e
+'ChainFill.V' does not depend on any axioms
+'ChainFill.A' depends on axioms: [propext]
+'ChainFill.v' depends on axioms: [propext]
+'ChainFill.b' depends on axioms: [propext]
+'ChainFill.d' depends on axioms: [propext]
+'ChainFill.g' depends on axioms: [propext]
+'ChainFill.h' depends on axioms: [propext]
+'ChainFill.first' depends on axioms: [propext]
+'ChainFill.last' depends on axioms: [propext]
+'ChainFill.D_rel' depends on axioms: [propext]
+'ChainFill.G_rel' depends on axioms: [propext]
+'ChainFill.pair' depends on axioms: [propext]
+'ChainFill.seven' depends on axioms: [propext, Quot.sound]
+'ChainFill.primary' depends on axioms: [propext]
+'ChainFill.secondary' depends on axioms: [propext]
+'ChainFill.tracePair' depends on axioms: [propext]
+'ChainFill.trace' depends on axioms: [propext]
+'ChainFill.Body' does not depend on any axioms
+'ChainFill.n' depends on axioms: [propext]
+'ChainFill.W' depends on axioms: [propext]
+'ChainFill.D' depends on axioms: [propext]
+'ChainFill.H' depends on axioms: [propext]
+'ChainFill.n_add' depends on axioms: [propext, Quot.sound]
+'ChainFill.nW' depends on axioms: [propext, Quot.sound]
+'ChainFill.Dn' depends on axioms: [propext, Quot.sound]
+'ChainFill.rel' depends on axioms: [propext, Quot.sound]
+'ChainFill.finite_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainFill.n_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainFill.W_zero' depends on axioms: [propext, Quot.sound]
+'ChainFill.W_add' depends on axioms: [propext, Quot.sound]
+'ChainFill.dual' does not depend on any axioms
+'ChainFill.triangular' depends on axioms: [propext, Quot.sound]
+'ChainFill.first_entry' depends on axioms: [propext, Quot.sound]
+'ChainFill.second_entry' depends on axioms: [propext, Quot.sound]
+'ChainFill.deformed_W' depends on axioms: [propext, Quot.sound]
+'ChainFill.deformed_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainFill.commute' depends on axioms: [propext, Quot.sound]
+'ChainFill.stencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainFill.fill' does not depend on any axioms
+'ChainFill.iterate_one' depends on axioms: [propext, Quot.sound]
+'ChainFill.iterate_two' depends on axioms: [propext, Quot.sound]
+'ChainFill.whole' depends on axioms: [propext, Quot.sound]
+'ChainFill.reduced' depends on axioms: [propext, Quot.sound]
+'ChainFill.obs' depends on axioms: [propext]
+'ChainFill.err' does not depend on any axioms
+'ChainFill.lower' does not depend on any axioms
+'ChainFill.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainFill.trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainFill.collapse' depends on axioms: [propext, Quot.sound]
+'ChainFill.front' depends on axioms: [propext]
+'ChainFill.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainFill.stabilized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainFill.ell' does not depend on any axioms
+'ChainFill.em' does not depend on any axioms
+'ChainFill.through' depends on axioms: [propext]
+'ChainFill.ell_transfer' depends on axioms: [propext]
+'ChainFill.em_transfer' depends on axioms: [propext]
+'ChainFill.short' depends on axioms: [propext]
+'ChainFill.long' depends on axioms: [propext]
+'ChainFill.syzygy' depends on axioms: [propext]
+Axiom audit PASS: 60 declarations
+Clean build PASS (local files)
+Inspector 396ae16ccc4fb23032cb5f0eb596c0cfea8fb184c3d40874dbdc944a6bdbd3f9
+ChainFill.stencil -> ChainFill.V
+ChainFill.stencil -> ChainFill.W -> ChainFill.A
+ChainFill.stencil -> ChainFill.W -> ChainFill.last -> ChainFill.v
+ChainFill.stencil -> ChainFill.trace -> ChainFill.b
+ChainFill.stencil -> ChainFill.trace -> ChainFill.d
+ChainFill.stencil -> ChainFill.D -> ChainFill.g
+ChainFill.stencil -> ChainFill.H -> ChainFill.h
+ChainFill.stencil -> ChainFill.D -> ChainFill.first
+ChainFill.stencil -> ChainFill.W -> ChainFill.last
+ChainFill.stencil -> ChainFill.commute -> ChainFill.rel -> ChainFill.D_rel
+ChainFill.stencil -> ChainFill.commute -> ChainFill.rel -> ChainFill.G_rel
+ChainFill.stencil -> ChainFill.deformed_W -> ChainFill.W_zero -> ChainFill.pair
+ChainFill.stencil -> ChainFill.deformed_W -> ChainFill.W_zero -> ChainFill.seven
+ChainFill.stencil -> ChainFill.tracePair -> ChainFill.primary
+ChainFill.stencil -> ChainFill.tracePair -> ChainFill.secondary
+ChainFill.stencil -> ChainFill.tracePair
+ChainFill.stencil -> ChainFill.trace
+ChainFill.stencil -> ChainFill.Body
+ChainFill.stencil -> ChainFill.n
+ChainFill.stencil -> ChainFill.W
+ChainFill.stencil -> ChainFill.D
+ChainFill.stencil -> ChainFill.H
+ChainFill.stencil -> ChainFill.commute -> ChainFill.n_add
+ChainFill.stencil -> ChainFill.commute -> ChainFill.nW
+ChainFill.stencil -> ChainFill.deformed_n -> ChainFill.Dn
+ChainFill.stencil -> ChainFill.commute -> ChainFill.rel
+ChainFill.stencil -> ChainFill.deformed_n -> ChainFill.n_zero -> ChainFill.finite_power
+ChainFill.stencil -> ChainFill.deformed_n -> ChainFill.n_zero
+ChainFill.stencil -> ChainFill.deformed_W -> ChainFill.W_zero
+ChainFill.stencil -> ChainFill.commute -> ChainFill.W_add
+ChainFill.stencil -> ChainFill.dual
+ChainFill.stencil -> ChainFill.deformed_n -> ChainFill.triangular
+ChainFill.stencil -> ChainFill.deformed_W -> ChainFill.first_entry
+ChainFill.stencil -> ChainFill.deformed_W -> ChainFill.second_entry
+ChainFill.stencil -> ChainFill.deformed_W
+ChainFill.stencil -> ChainFill.deformed_n
+ChainFill.stencil -> ChainFill.commute
+ChainFill.whole -> ChainFill.fill
+ChainFill.reduced -> ChainFill.iterate_one
+ChainFill.whole -> ChainFill.iterate_two
+ChainFill.stabilized -> ChainFill.obs
+ChainFill.stabilized -> ChainFill.err
+ChainFill.stabilized -> ChainFill.lower
+ChainFill.stabilized -> ChainFill.trajectory -> ChainFill.difference
+ChainFill.stabilized -> ChainFill.trajectory
+ChainFill.stabilized -> ChainFill.collapse
+ChainFill.stabilized -> ChainFill.front
+ChainFill.stabilized -> ChainFill.shifted
+ChainFill.syzygy -> ChainFill.ell
+ChainFill.syzygy -> ChainFill.em
+ChainFill.syzygy -> ChainFill.long -> ChainFill.through
+ChainFill.syzygy -> ChainFill.short -> ChainFill.ell_transfer
+ChainFill.syzygy -> ChainFill.long -> ChainFill.em_transfer
+ChainFill.syzygy -> ChainFill.short
+ChainFill.syzygy -> ChainFill.long
+Proof term paths PASS: 55
+Local module replay PASS 7
+leanchecker --fresh CFAudit
+replaying CFAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,84 @@
+import CFObserver
+import CFRelations
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ChainFill."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ChainFill.stencil ``ChainFill.V
+  proofChain env ``ChainFill.stencil ``ChainFill.A
+  proofChain env ``ChainFill.stencil ``ChainFill.v
+  proofChain env ``ChainFill.stencil ``ChainFill.b
+  proofChain env ``ChainFill.stencil ``ChainFill.d
+  proofChain env ``ChainFill.stencil ``ChainFill.g
+  proofChain env ``ChainFill.stencil ``ChainFill.h
+  proofChain env ``ChainFill.stencil ``ChainFill.first
+  proofChain env ``ChainFill.stencil ``ChainFill.last
+  proofChain env ``ChainFill.stencil ``ChainFill.D_rel
+  proofChain env ``ChainFill.stencil ``ChainFill.G_rel
+  proofChain env ``ChainFill.stencil ``ChainFill.pair
+  proofChain env ``ChainFill.stencil ``ChainFill.seven
+  proofChain env ``ChainFill.stencil ``ChainFill.primary
+  proofChain env ``ChainFill.stencil ``ChainFill.secondary
+  proofChain env ``ChainFill.stencil ``ChainFill.tracePair
+  proofChain env ``ChainFill.stencil ``ChainFill.trace
+  proofChain env ``ChainFill.stencil ``ChainFill.Body
+  proofChain env ``ChainFill.stencil ``ChainFill.n
+  proofChain env ``ChainFill.stencil ``ChainFill.W
+  proofChain env ``ChainFill.stencil ``ChainFill.D
+  proofChain env ``ChainFill.stencil ``ChainFill.H
+  proofChain env ``ChainFill.stencil ``ChainFill.n_add
+  proofChain env ``ChainFill.stencil ``ChainFill.nW
+  proofChain env ``ChainFill.stencil ``ChainFill.Dn
+  proofChain env ``ChainFill.stencil ``ChainFill.rel
+  proofChain env ``ChainFill.stencil ``ChainFill.finite_power
+  proofChain env ``ChainFill.stencil ``ChainFill.n_zero
+  proofChain env ``ChainFill.stencil ``ChainFill.W_zero
+  proofChain env ``ChainFill.stencil ``ChainFill.W_add
+  proofChain env ``ChainFill.stencil ``ChainFill.dual
+  proofChain env ``ChainFill.stencil ``ChainFill.triangular
+  proofChain env ``ChainFill.stencil ``ChainFill.first_entry
+  proofChain env ``ChainFill.stencil ``ChainFill.second_entry
+  proofChain env ``ChainFill.stencil ``ChainFill.deformed_W
+  proofChain env ``ChainFill.stencil ``ChainFill.deformed_n
+  proofChain env ``ChainFill.stencil ``ChainFill.commute
+  proofChain env ``ChainFill.whole ``ChainFill.fill
+  proofChain env ``ChainFill.reduced ``ChainFill.iterate_one
+  proofChain env ``ChainFill.whole ``ChainFill.iterate_two
+  proofChain env ``ChainFill.stabilized ``ChainFill.obs
+  proofChain env ``ChainFill.stabilized ``ChainFill.err
+  proofChain env ``ChainFill.stabilized ``ChainFill.lower
+  proofChain env ``ChainFill.stabilized ``ChainFill.difference
+  proofChain env ``ChainFill.stabilized ``ChainFill.trajectory
+  proofChain env ``ChainFill.stabilized ``ChainFill.collapse
+  proofChain env ``ChainFill.stabilized ``ChainFill.front
+  proofChain env ``ChainFill.stabilized ``ChainFill.shifted
+  proofChain env ``ChainFill.syzygy ``ChainFill.ell
+  proofChain env ``ChainFill.syzygy ``ChainFill.em
+  proofChain env ``ChainFill.syzygy ``ChainFill.through
+  proofChain env ``ChainFill.syzygy ``ChainFill.ell_transfer
+  proofChain env ``ChainFill.syzygy ``ChainFill.em_transfer
+  proofChain env ``ChainFill.syzygy ``ChainFill.short
+  proofChain env ``ChainFill.syzygy ``ChainFill.long
