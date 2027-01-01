@@ -1,0 +1,46 @@
+import OddPassAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSOdd." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSOdd."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSOdd.one_pass ``KSOdd.scale
+  proofChain env ``KSOdd.one_pass ``KSOdd.merge
+  proofChain env ``KSOdd.one_pass ``KSOdd.invert
+  proofChain env ``KSOdd.one_pass ``KSOdd.generator
+  proofChain env ``KSOdd.one_pass ``KSOdd.koszul
+  proofChain env ``KSOdd.one_pass ``KSOdd.skew_zero
+  proofChain env ``KSOdd.one_pass ``KSOdd.sum_adjust
+  proofChain env ``KSOdd.one_pass ``KSOdd.near_adjust
+  proofChain env ``KSOdd.one_pass ``KSOdd.shrink
+  proofChain env ``KSOdd.one_pass ``KSOdd.prepare
+  proofChain env ``KSOdd.one_pass ``KSOdd.normalize
+  proofChain env ``KSOdd.one_pass ``KSOdd.residue
+  proofChain env ``KSOdd.one_pass ``KSOdd.necessary
+  proofChain env ``KSOdd.one_pass ``KSOdd.shift_unit
+  proofChain env ``KSOdd.one_pass ``KSOdd.step
+  proofChain env ``KSOdd.one_pass ``KSOdd.fill
+  proofChain env ``KSOdd.one_pass ``KSOdd.sufficient

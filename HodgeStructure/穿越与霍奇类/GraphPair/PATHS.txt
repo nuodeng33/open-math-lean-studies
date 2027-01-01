@@ -1,0 +1,77 @@
+import GraphPairGeneral
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["GraphPair."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``GraphPair.all_scales ``GraphPair.both_eq
+  proofChain env ``GraphPair.all_scales ``GraphPair.plane_skew
+  proofChain env ``GraphPair.all_scales ``GraphPair.plane_square
+  proofChain env ``GraphPair.all_scales ``GraphPair.slide_eq
+  proofChain env ``GraphPair.all_scales ``GraphPair.slide_sim
+  proofChain env ``GraphPair.all_scales ``GraphPair.slide_diff
+  proofChain env ``GraphPair.all_scales ``GraphPair.plane_pair
+  proofChain env ``GraphPair.all_scales ``GraphPair.cm_pair
+  proofChain env ``GraphPair.all_scales ``GraphPair.change_eq
+  proofChain env ``GraphPair.all_scales ``GraphPair.change_sim
+  proofChain env ``GraphPair.all_scales ``GraphPair.gap_eq
+  proofChain env ``GraphPair.all_scales ``GraphPair.changes
+  proofChain env ``GraphPair.all_scales ``GraphPair.vanishes
+  proofChain env ``GraphPair.all_scales ``GraphPair.range_eq
+  proofChain env ``GraphPair.all_scales ``GraphPair.gap_rank
+  proofChain env ``GraphPair.all_scales ``GraphPair.turn_eq
+  proofChain env ``GraphPair.all_scales ``GraphPair.turn_skew
+  proofChain env ``GraphPair.all_scales ``GraphPair.turn_square
+  proofChain env ``GraphPair.all_scales ``GraphPair.good_of_slides
+  proofChain env ``GraphPair.all_scales ``GraphPair.double_dimension
+  proofChain env ``GraphPair.all_scales ``GraphPair.double_case
+  proofChain env ``GraphPair.all_scales ``GraphPair.four
+  proofChain env ``GraphPair.all_scales ``GraphPair.eight
+  proofChain env ``GraphPair.weighted_pair ``GraphPair.slide_sim
+  proofChain env ``GraphPair.weighted_pair ``GraphPair.slide_diff
+  proofChain env ``GraphPair.weighted_pair ``GraphPair.plane_skew
+  proofChain env ``GraphPair.weighted_pair ``GraphPair.plane_square
+  proofChain env ``GraphPair.weighted_pair ``GraphPair.slide_eq
+  proofChain env ``GraphPair.four ``GraphPair.good_of_slides
+  proofChain env ``GraphPair.four ``GraphPair.cm_pair
+  proofChain env ``GraphPair.four ``GraphPair.gap_rank
+  proofChain env ``GraphPair.four ``GraphPair.changes
+  proofChain env ``GraphPair.four ``GraphPair.vanishes
+  proofChain env ``GraphPair.four ``GraphPair.slide_sim
+  proofChain env ``GraphPair.four ``GraphPair.plane_skew
+  proofChain env ``GraphPair.eight ``GraphPair.turn_skew
+  proofChain env ``GraphPair.eight ``GraphPair.turn_square
+  proofChain env ``GraphPair.eight ``GraphPair.turn_eq
+  proofChain env ``GraphPair.eight ``GraphPair.double_dimension
+  proofChain env ``GraphPair.eight ``GraphPair.double_case
+  proofChain env ``GraphPair.eight ``GraphPair.cm_pair
+  proofChain env ``GraphPair.eight ``GraphPair.change_sim
+  proofChain env ``GraphPair.eight ``GraphPair.gap_rank
+  proofChain env ``GraphPair.good_of_slides ``GraphPair.vanishes
+  proofChain env ``GraphPair.good_of_slides ``GraphPair.changes
+  proofChain env ``GraphPair.good_of_slides ``GraphPair.slide_diff
+  proofChain env ``GraphPair.good_of_slides ``GraphPair.range_eq
+  proofChain env ``GraphPair.good_of_slides ``GraphPair.gap_rank

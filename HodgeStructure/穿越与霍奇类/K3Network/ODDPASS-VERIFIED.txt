@@ -1,0 +1,53 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+OddPassBasics e1e5676cea64420a5a3433f7b73637edac8f9dd643945a12a808062605bf26cd
+OddPassKos f89af7f9b1946c9f3094b4ca522119249aef5328125368b2fc95bf48322f6654
+OddPassChange f3ee0c9e7d95dfe172724d18b2173b4e8a4cc4a77a8ebdc70bd690b851b5be3c
+OddPassRecover a1c5c091dce0e0158ff70f81de640181f3f9c55feeb495778e4fabc591cbb9aa
+OddPassFill 7fa53a17a3d4aab371bf3b1b0fbd6f6de9f852835057dad2f3ffd62e3448d072
+OddPassMain f508b6c8cfc56162269d71dd04c4e970c84bcbda0565e5de2f19855c67476eb4
+OddPassAudit 3210915a82f104a4889d4ef006ed51bdfd68fe7fab959f2c2110878c8b48c9a0
+'KSOdd.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSOdd.merge' depends on axioms: [propext, Quot.sound]
+'KSOdd.invert' depends on axioms: [propext]
+'KSOdd.generator' depends on axioms: [propext, Quot.sound]
+'KSOdd.koszul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSOdd.skew_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSOdd.sum_adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSOdd.near_adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSOdd.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSOdd.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSOdd.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSOdd.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSOdd.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSOdd.shift_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSOdd.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSOdd.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSOdd.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSOdd.one_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 18 declarations
+Clean build PASS (local files)
+Inspector f1eee8483bf0b2e10ed3fa7d7373a11936f78a60e4cd620a93963d45c431ed54
+KSOdd.one_pass -> KSOdd.sufficient -> KSOdd.scale
+KSOdd.one_pass -> KSOdd.sufficient -> KSOdd.merge
+KSOdd.one_pass -> KSOdd.necessary -> KSOdd.normalize -> KSOdd.invert
+KSOdd.one_pass -> KSOdd.necessary -> KSOdd.prepare -> KSOdd.generator
+KSOdd.one_pass -> KSOdd.necessary -> KSOdd.prepare -> KSOdd.koszul
+KSOdd.one_pass -> KSOdd.sufficient -> KSOdd.sum_adjust -> KSOdd.skew_zero
+KSOdd.one_pass -> KSOdd.sufficient -> KSOdd.sum_adjust
+KSOdd.one_pass -> KSOdd.sufficient -> KSOdd.near_adjust
+KSOdd.one_pass -> KSOdd.necessary -> KSOdd.shrink
+KSOdd.one_pass -> KSOdd.necessary -> KSOdd.prepare
+KSOdd.one_pass -> KSOdd.necessary -> KSOdd.normalize
+KSOdd.one_pass -> KSOdd.necessary -> KSOdd.residue
+KSOdd.one_pass -> KSOdd.necessary
+KSOdd.one_pass -> KSOdd.sufficient -> KSOdd.fill -> KSOdd.shift_unit
+KSOdd.one_pass -> KSOdd.sufficient -> KSOdd.fill -> KSOdd.step
+KSOdd.one_pass -> KSOdd.sufficient -> KSOdd.fill
+KSOdd.one_pass -> KSOdd.sufficient
+Proof term paths PASS: 17
+Local module replay PASS 7
+leanchecker --fresh OddPassAudit
+replaying OddPassAudit with --fresh
+Kernel replay PASS

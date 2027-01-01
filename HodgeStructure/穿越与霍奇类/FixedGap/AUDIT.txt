@@ -1,0 +1,147 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FixedGapBase 248a49f8dcde6cb8274f8d7b643b077d2ec9c2ef0e3950e020f90e8b9f56d33d
+FixedGapPivot ce5f9e40b720e7f9c341436a920bf40e1ef004b96a35048cc745e3d96721e208
+FixedGapCut 8a247e67ba3350a192d583a0e252be8c228085fd66e7e8b252b4aa1594143963
+FixedGapSmall c985e1dafae5e5ea6ed00e9ecdf50a82783db93dc3e552ec3e09e2020e228b2c
+FixedGapBlock 0c300998f0298c69dce7e5abab55ea0cf59dc28c6b75bb644103b53085fe8458
+FixedGapSquare dc80a3c6c24452d4c55154db1ff1dc151969bd7f2c9095b8329fe431105151c6
+FixedGapSign 302cedd5affee694fbeb26cf7bc20b3a846e09c432b4d1b4f83b17cd05258ae7
+FixedGapOrder a90ba741463b9f9042af393182508e2b0679742078a6e3c55c0722b7fa444a52
+FixedGapVolume 1eff0527b1cee693c08b40e3036ec27c4a6d0eadfaf9c8527304fcfd9b4280cc
+FixedGapGap c631c57b9e3e49b2d8eb075c3b12ad1a83743d2ce09ff3d79db7b549023f7c1f
+FixedGapOdd 210c1df34d0485c7cbf2b1f17133f0823bf509fdd3a050d2c236f4713cd41c64
+FixedGapPower 40154985000d3f516d720328a3bde0b28e4a2267f51bad6df46d5d49e5bc440c
+FixedGapFactor 25254fc4a978fce9d6d9c90951f0b8d914a0102bebed4e2228cadb0d9af522f5
+FixedGapArithmetic 3387b2f20e80acfa19f238d4a3b74315093687425f998e218406e29e9fa27649
+FixedGapMultiplicity 192bc0d088b2c7598f9e50f2e33761cd3b56497b6010776438edfe45e0ceffcf
+FixedGapMaps a6c7a905d189d53db79bf077af23069d0925a4ce42584d760689df1b3c466881
+FixedGapPair 9f94ee6ea7c8ceb161d06b14a06794b55fee5720fb93b437080633e8cc19ec69
+FixedGapProducts e368fc7b390e659e876020809e26bb3032ed6f38c73d0af106aa283b679fc4cd
+FixedGapLocus 7c930bca3097bf2eac6996c2fcad084cf29f85a3c32621bbde655e7265102cfa
+FixedGapActs 079eb08cc5d62f2b55c4e50ec69af4af7503e65872a31b57f5673b8a1b64aa78
+FixedGapWords aa172f3ad747aeb4d5aa6449c9beb4e2ca944fef173182074353ff7c735783ab
+FixedGapAssemble ec0b0cbccd34abd14eb9f6d51f3655ac82d497d0a6d2b22ebe8d827cd94cdb61
+FixedGapFinal 82a81025c6f19064393cce8426e542b9447b3c2559ecc44ebed85795617087c2
+FixedGapAudit 4faa253b24351a22f21ecbe6e66a0d9bdbb0b24a2820ef8fa3d972ba20356c0b
+'FixedGap.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.inverse_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.small_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.drop_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.square_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.product_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.even_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.sign_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.square_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.nonzero_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.half_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.extract_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.only_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.odd_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.polarized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.finite_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.multiple_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.cross_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.cross_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.stable_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.smaller_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.smaller_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.smaller_tot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.eigendata' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.gram_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.spectral_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.fixed_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedGap.fixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 40 declarations
+Clean build PASS (local files)
+Inspector 5eba8119c5a4c4f5b55c2d5f24f6bf7895f84339da51ce5b88e2eb94ba50eb1c
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.even_square -> FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction -> FixedGap.pivot -> FixedGap.diagonal
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.even_square -> FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction -> FixedGap.drop_pair -> FixedGap.smaller -> FixedGap.inverse_skew
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.even_square -> FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction -> FixedGap.pivot
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.even_square -> FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction -> FixedGap.drop_pair -> FixedGap.small_det
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.even_square -> FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction -> FixedGap.drop_pair -> FixedGap.blocks
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.even_square -> FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction -> FixedGap.drop_pair -> FixedGap.smaller
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.even_square -> FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction -> FixedGap.drop_pair
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.even_square -> FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.even_square -> FixedGap.square_even -> FixedGap.descent
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.even_square -> FixedGap.square_even
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.even_square -> FixedGap.product_alt
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.even_square
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.sign_of_square
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.square_det
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.nonzero_det
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.half_power
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.extract_one
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.only_two
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.polarized
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.power -> FixedGap.identity
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.power
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.parameter
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.multiple_four
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.eigendata -> FixedGap.cross_adj
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.eigendata -> FixedGap.stable_pair -> FixedGap.expansion
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.eigendata -> FixedGap.cross_prod
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.eigendata -> FixedGap.stable_pair
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.eigendata -> FixedGap.smaller_adj -> FixedGap.stays
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.eigendata -> FixedGap.smaller_adj
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.eigendata -> FixedGap.smaller_prod
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.eigendata -> FixedGap.smaller_tot
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.eigendata
+FixedGap.fixed_gap -> FixedGap.spectral_rank -> FixedGap.gram_symm
+FixedGap.fixed_gap -> FixedGap.spectral_rank
+FixedGap.fixed_gap -> FixedGap.fixed_diff
+FixedGap.square_even -> FixedGap.descent
+FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction
+FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction -> FixedGap.pivot
+FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction -> FixedGap.drop_pair
+FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction -> FixedGap.drop_pair -> FixedGap.small_det
+FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction -> FixedGap.pivot -> FixedGap.diagonal
+FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction -> FixedGap.drop_pair -> FixedGap.smaller
+FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction -> FixedGap.drop_pair -> FixedGap.smaller -> FixedGap.inverse_skew
+FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction -> FixedGap.drop_pair -> FixedGap.blocks
+FixedGap.spectral_rank -> FixedGap.multiple_four
+FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor
+FixedGap.spectral_rank -> FixedGap.eigendata
+FixedGap.spectral_rank -> FixedGap.eigendata -> FixedGap.stable_pair
+FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.parameter
+FixedGap.spectral_rank -> FixedGap.eigendata -> FixedGap.smaller_adj
+FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume
+FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.even_square -> FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction
+FixedGap.spectral_rank -> FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.even_square -> FixedGap.square_even -> FixedGap.descent -> FixedGap.reduction -> FixedGap.drop_pair -> FixedGap.smaller -> FixedGap.inverse_skew
+FixedGap.eigendata -> FixedGap.smaller_tot
+FixedGap.eigendata -> FixedGap.smaller_adj
+FixedGap.eigendata -> FixedGap.smaller_adj -> FixedGap.stays
+FixedGap.eigendata -> FixedGap.smaller_prod
+FixedGap.eigendata -> FixedGap.stable_pair
+FixedGap.eigendata -> FixedGap.cross_prod
+FixedGap.eigendata -> FixedGap.cross_adj
+FixedGap.eigendata -> FixedGap.stable_pair -> FixedGap.expansion
+FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor
+FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume
+FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test
+FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.only_two
+FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.extract_one
+FixedGap.multiple_four -> FixedGap.finite_exception
+FixedGap.multiple_four -> FixedGap.finite_exception -> FixedGap.factor -> FixedGap.odd_test -> FixedGap.volume -> FixedGap.even_square -> FixedGap.square_even
+Proof term paths PASS: 72
+Local module replay PASS 24
+leanchecker --fresh FixedGapAudit
+replaying FixedGapAudit with --fresh
+Kernel replay PASS

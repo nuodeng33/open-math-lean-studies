@@ -1,0 +1,102 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+GraphPairBase 0b845c339af393c7e3e76d463e17bc838968267925de30961280013be10fecb9
+GraphPairPlane a1a433e5759e8a5e13c341530f648e59e07393dbf0dc15b4cb6c47b1f048dbb6
+GraphPairGram 87ca82b0ca538a73916fe2242f0e961417dc1d143b2947eab3fefc402d61d230
+GraphPairUnit a6c35853323d1cd712abf9fb11cbb01fe29ae4a21b057539315a195e816da46f
+GraphPairFour 44a53731802e7fc1f23eb8da5ebe985ce31e54777a23a8319a8b2278a8e59e20
+GraphPairMove 7743cf1b7464bf11461b0591f2640164005071595939d9a5a231cdab8ff2c612
+GraphPairDifference 2d224ca0d556bf345a09e7b0e70e869ca5dc776f1b9e6707f31936f62d1005f5
+GraphPairKernel 6dbf82519db3c96d66af801dab909a21921d33dbadde6e16cde4ac5813e31d4f
+GraphPairRotation 9ac4081b0050a308d5d9143ba9540a538e8f24dd6ad482848bf86f275e87054a
+GraphPairTransport 6324d112d45e7df968adad95bf77e31de2907b8f61616a07da0047ba6dabe3d2
+GraphPairRank bd3483306274e536a16009e88bf0a3c450d8a15542dccd8200ebbe7e7163a104
+GraphPairPair 13d4e283e4ac92d526468d8ce37b1260a18fc0826bcdfab5456a37382bda9e93
+GraphPairEight 195c2a41e11be4116227975e05a9e0a091ae128cf7f1416b23fe9cf46d7997c0
+GraphPairGeneral 716f639807c2044e8eb58598c614526dbfb75785d091a6d15e37393fb0c873eb
+GraphPairAudit 0782b1ae734ee94aa33ed7bd746561e8da3ddd5a4d4f6a32dcd23f7b0565747f
+'GraphPair.both_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.form_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.plane_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.plane_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.plane_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.slide_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.slide_sim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.slide_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.plane_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.cm_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.change_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.change_sim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.gap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.range_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.gap_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.turn_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.turn_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.turn_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.good_of_slides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.both_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.double_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.double_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPair.weighted_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 28 declarations
+Clean build PASS (local files)
+Inspector 2025cc0e6a74cdfe1d6c87051c626f2b81092ee7be0d9360aaaeb5df6c223fdf
+GraphPair.all_scales -> GraphPair.eight -> GraphPair.turn_skew -> GraphPair.both_eq
+GraphPair.all_scales -> GraphPair.four -> GraphPair.double_case -> GraphPair.cm_pair -> GraphPair.plane_pair -> GraphPair.plane_skew
+GraphPair.all_scales -> GraphPair.four -> GraphPair.double_case -> GraphPair.cm_pair -> GraphPair.plane_pair -> GraphPair.plane_square
+GraphPair.all_scales -> GraphPair.four -> GraphPair.double_case -> GraphPair.changes -> GraphPair.slide_diff -> GraphPair.slide_eq
+GraphPair.all_scales -> GraphPair.four -> GraphPair.double_case -> GraphPair.cm_pair -> GraphPair.plane_pair -> GraphPair.slide_sim
+GraphPair.all_scales -> GraphPair.four -> GraphPair.double_case -> GraphPair.changes -> GraphPair.slide_diff
+GraphPair.all_scales -> GraphPair.four -> GraphPair.double_case -> GraphPair.cm_pair -> GraphPair.plane_pair
+GraphPair.all_scales -> GraphPair.four -> GraphPair.double_case -> GraphPair.cm_pair
+GraphPair.all_scales -> GraphPair.four -> GraphPair.double_case -> GraphPair.changes -> GraphPair.change_eq
+GraphPair.all_scales -> GraphPair.four -> GraphPair.double_case -> GraphPair.good_of_slides -> GraphPair.change_sim
+GraphPair.all_scales -> GraphPair.four -> GraphPair.double_case -> GraphPair.changes -> GraphPair.gap_eq
+GraphPair.all_scales -> GraphPair.four -> GraphPair.double_case -> GraphPair.changes
+GraphPair.all_scales -> GraphPair.four -> GraphPair.double_case -> GraphPair.good_of_slides -> GraphPair.vanishes
+GraphPair.all_scales -> GraphPair.four -> GraphPair.double_case -> GraphPair.gap_rank -> GraphPair.range_eq
+GraphPair.all_scales -> GraphPair.four -> GraphPair.double_case -> GraphPair.gap_rank
+GraphPair.all_scales -> GraphPair.eight -> GraphPair.turn_skew -> GraphPair.turn_eq
+GraphPair.all_scales -> GraphPair.eight -> GraphPair.turn_skew
+GraphPair.all_scales -> GraphPair.eight -> GraphPair.turn_square
+GraphPair.all_scales -> GraphPair.four -> GraphPair.double_case -> GraphPair.good_of_slides
+GraphPair.all_scales -> GraphPair.eight -> GraphPair.double_dimension
+GraphPair.all_scales -> GraphPair.four -> GraphPair.double_case
+GraphPair.all_scales -> GraphPair.four
+GraphPair.all_scales -> GraphPair.eight
+GraphPair.weighted_pair -> GraphPair.slide_sim
+GraphPair.weighted_pair -> GraphPair.slide_diff
+GraphPair.weighted_pair -> GraphPair.plane_skew
+GraphPair.weighted_pair -> GraphPair.plane_square
+GraphPair.weighted_pair -> GraphPair.slide_diff -> GraphPair.slide_eq
+GraphPair.four -> GraphPair.double_case -> GraphPair.good_of_slides
+GraphPair.four -> GraphPair.double_case -> GraphPair.cm_pair
+GraphPair.four -> GraphPair.double_case -> GraphPair.gap_rank
+GraphPair.four -> GraphPair.double_case -> GraphPair.changes
+GraphPair.four -> GraphPair.double_case -> GraphPair.good_of_slides -> GraphPair.vanishes
+GraphPair.four -> GraphPair.double_case -> GraphPair.cm_pair -> GraphPair.plane_pair -> GraphPair.slide_sim
+GraphPair.four -> GraphPair.double_case -> GraphPair.cm_pair -> GraphPair.plane_pair -> GraphPair.plane_skew
+GraphPair.eight -> GraphPair.turn_skew
+GraphPair.eight -> GraphPair.turn_square
+GraphPair.eight -> GraphPair.turn_skew -> GraphPair.turn_eq
+GraphPair.eight -> GraphPair.double_dimension
+GraphPair.eight -> GraphPair.double_case
+GraphPair.eight -> GraphPair.double_case -> GraphPair.cm_pair
+GraphPair.eight -> GraphPair.double_case -> GraphPair.good_of_slides -> GraphPair.change_sim
+GraphPair.eight -> GraphPair.double_case -> GraphPair.gap_rank
+GraphPair.good_of_slides -> GraphPair.vanishes
+GraphPair.good_of_slides -> GraphPair.changes
+GraphPair.good_of_slides -> GraphPair.changes -> GraphPair.slide_diff
+GraphPair.good_of_slides -> GraphPair.gap_rank -> GraphPair.range_eq
+GraphPair.good_of_slides -> GraphPair.gap_rank
+Proof term paths PASS: 48
+Local module replay PASS 15
+leanchecker --fresh GraphPairAudit
+replaying GraphPairAudit with --fresh
+Kernel replay PASS

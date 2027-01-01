@@ -1,0 +1,65 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PlaneData 13a2f80ab5a91a69fdc28761995f6a126c90cd1d3ce7f62b047e374e7a900b8f
+PlaneAction 53e74dc8f3349ba35c9d9a79be6b60c0b3c7000e4c0daeb102b5790b0f0ff134
+PlaneRing 1cedcdac11e16e3b3161deea5409207a499611d98ed1661ef4c30e5a2a32ea54
+PlaneRead 4012f64a2aa7399373d2dff7474951d5a91e7ec5f10c114b7f084ca339182704
+PlaneMain da5c15eb7a7e5d1715308c8c5777ca139d5e32714c76e7ad6d5ec8f1d66bece7
+PlaneAudit e7471f6270ef60c2ee759aff276249f51ed55b640542ed5d3791cbcd301ba338
+'Plane.trace_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.kill_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.read_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.flip_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.read_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.reverse_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.neg_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.fixes_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.trace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.scalar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.flip_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.flip_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.positive_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.foot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.on_known' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.slot_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.variation_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.ring_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 24 declarations
+Clean build PASS (local files)
+Inspector 8548721e020b22c70316496fd84466cb5a05ccc8b2c2d3a65b0886d53ad4ecbd
+Plane.ring_reflection -> Plane.fixes_unit -> Plane.kill_one -> Plane.trace_slot
+Plane.ring_reflection -> Plane.fixes_unit -> Plane.kill_one
+Plane.ring_reflection -> Plane.flip_product -> Plane.read_product
+Plane.ring_reflection -> Plane.twice -> Plane.flip_eq
+Plane.ring_reflection -> Plane.twice -> Plane.read_flip
+Plane.ring_reflection -> Plane.twice
+Plane.ring_reflection -> Plane.neg_space -> Plane.reverse_image
+Plane.ring_reflection -> Plane.fixed
+Plane.ring_reflection -> Plane.neg_space
+Plane.ring_reflection -> Plane.fixes_unit
+Plane.ring_reflection -> Plane.flip_pair -> Plane.trace_eq
+Plane.ring_reflection -> Plane.flip_product -> Plane.scalar_eq
+Plane.ring_reflection -> Plane.flip_product
+Plane.ring_reflection -> Plane.flip_pair
+Plane.ring_reflection -> Plane.positive_product
+Plane.ring_reflection -> Plane.graph -> Plane.foot
+Plane.ring_reflection -> Plane.realized -> Plane.transfer -> Plane.on_known
+Plane.ring_reflection -> Plane.realized -> Plane.transfer -> Plane.scaled
+Plane.ring_reflection -> Plane.realized -> Plane.transfer
+Plane.ring_reflection -> Plane.realized
+Plane.ring_reflection -> Plane.variation_rank -> Plane.slot_injective
+Plane.ring_reflection -> Plane.variation_rank -> Plane.variation
+Plane.ring_reflection -> Plane.variation_rank
+Proof term paths PASS: 23
+Local module replay PASS 6
+leanchecker --fresh PlaneAudit
+replaying PlaneAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3656

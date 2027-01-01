@@ -1,0 +1,30 @@
+import GraphPairGeneral
+
+#print axioms GraphPair.both_eq
+#print axioms GraphPair.form_eq
+#print axioms GraphPair.plane_eq
+#print axioms GraphPair.plane_skew
+#print axioms GraphPair.plane_square
+#print axioms GraphPair.slide_eq
+#print axioms GraphPair.slide_sim
+#print axioms GraphPair.slide_diff
+#print axioms GraphPair.plane_pair
+#print axioms GraphPair.cm_pair
+#print axioms GraphPair.change_eq
+#print axioms GraphPair.change_sim
+#print axioms GraphPair.gap_eq
+#print axioms GraphPair.changes
+#print axioms GraphPair.vanishes
+#print axioms GraphPair.range_eq
+#print axioms GraphPair.gap_rank
+#print axioms GraphPair.turn_eq
+#print axioms GraphPair.turn_skew
+#print axioms GraphPair.turn_square
+#print axioms GraphPair.good_of_slides
+#print axioms GraphPair.both_rank
+#print axioms GraphPair.double_dimension
+#print axioms GraphPair.double_case
+#print axioms GraphPair.four
+#print axioms GraphPair.eight
+#print axioms GraphPair.all_scales
+#print axioms GraphPair.weighted_pair

@@ -1,0 +1,101 @@
+import FixedGapFinal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FixedGap."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.diagonal
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.inverse_skew
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.pivot
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.small_det
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.blocks
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.smaller
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.drop_pair
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.reduction
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.descent
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.square_even
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.product_alt
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.even_square
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.sign_of_square
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.square_det
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.nonzero_det
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.half_power
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.volume
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.extract_one
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.only_two
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.odd_test
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.polarized
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.identity
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.power
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.factor
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.parameter
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.finite_exception
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.multiple_four
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.cross_adj
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.expansion
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.cross_prod
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.stable_pair
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.stays
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.smaller_adj
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.smaller_prod
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.smaller_tot
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.eigendata
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.gram_symm
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.spectral_rank
+  proofChain env ``FixedGap.fixed_gap ``FixedGap.fixed_diff
+  proofChain env ``FixedGap.square_even ``FixedGap.descent
+  proofChain env ``FixedGap.square_even ``FixedGap.reduction
+  proofChain env ``FixedGap.square_even ``FixedGap.pivot
+  proofChain env ``FixedGap.square_even ``FixedGap.drop_pair
+  proofChain env ``FixedGap.square_even ``FixedGap.small_det
+  proofChain env ``FixedGap.square_even ``FixedGap.diagonal
+  proofChain env ``FixedGap.square_even ``FixedGap.smaller
+  proofChain env ``FixedGap.square_even ``FixedGap.inverse_skew
+  proofChain env ``FixedGap.square_even ``FixedGap.blocks
+  proofChain env ``FixedGap.spectral_rank ``FixedGap.multiple_four
+  proofChain env ``FixedGap.spectral_rank ``FixedGap.factor
+  proofChain env ``FixedGap.spectral_rank ``FixedGap.eigendata
+  proofChain env ``FixedGap.spectral_rank ``FixedGap.stable_pair
+  proofChain env ``FixedGap.spectral_rank ``FixedGap.parameter
+  proofChain env ``FixedGap.spectral_rank ``FixedGap.smaller_adj
+  proofChain env ``FixedGap.spectral_rank ``FixedGap.volume
+  proofChain env ``FixedGap.spectral_rank ``FixedGap.reduction
+  proofChain env ``FixedGap.spectral_rank ``FixedGap.inverse_skew
+  proofChain env ``FixedGap.eigendata ``FixedGap.smaller_tot
+  proofChain env ``FixedGap.eigendata ``FixedGap.smaller_adj
+  proofChain env ``FixedGap.eigendata ``FixedGap.stays
+  proofChain env ``FixedGap.eigendata ``FixedGap.smaller_prod
+  proofChain env ``FixedGap.eigendata ``FixedGap.stable_pair
+  proofChain env ``FixedGap.eigendata ``FixedGap.cross_prod
+  proofChain env ``FixedGap.eigendata ``FixedGap.cross_adj
+  proofChain env ``FixedGap.eigendata ``FixedGap.expansion
+  proofChain env ``FixedGap.multiple_four ``FixedGap.factor
+  proofChain env ``FixedGap.multiple_four ``FixedGap.volume
+  proofChain env ``FixedGap.multiple_four ``FixedGap.odd_test
+  proofChain env ``FixedGap.multiple_four ``FixedGap.only_two
+  proofChain env ``FixedGap.multiple_four ``FixedGap.extract_one
+  proofChain env ``FixedGap.multiple_four ``FixedGap.finite_exception
+  proofChain env ``FixedGap.multiple_four ``FixedGap.square_even

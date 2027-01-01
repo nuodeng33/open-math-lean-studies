@@ -1,0 +1,51 @@
+import PlaneAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Plane"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Plane.ring_reflection ``Plane.trace_slot
+  proofChain env ``Plane.ring_reflection ``Plane.kill_one
+  proofChain env ``Plane.ring_reflection ``Plane.read_product
+  proofChain env ``Plane.ring_reflection ``Plane.flip_eq
+  proofChain env ``Plane.ring_reflection ``Plane.read_flip
+  proofChain env ``Plane.ring_reflection ``Plane.twice
+  proofChain env ``Plane.ring_reflection ``Plane.reverse_image
+  proofChain env ``Plane.ring_reflection ``Plane.fixed
+  proofChain env ``Plane.ring_reflection ``Plane.neg_space
+  proofChain env ``Plane.ring_reflection ``Plane.fixes_unit
+  proofChain env ``Plane.ring_reflection ``Plane.trace_eq
+  proofChain env ``Plane.ring_reflection ``Plane.scalar_eq
+  proofChain env ``Plane.ring_reflection ``Plane.flip_product
+  proofChain env ``Plane.ring_reflection ``Plane.flip_pair
+  proofChain env ``Plane.ring_reflection ``Plane.positive_product
+  proofChain env ``Plane.ring_reflection ``Plane.foot
+  proofChain env ``Plane.ring_reflection ``Plane.on_known
+  proofChain env ``Plane.ring_reflection ``Plane.scaled
+  proofChain env ``Plane.ring_reflection ``Plane.transfer
+  proofChain env ``Plane.ring_reflection ``Plane.realized
+  proofChain env ``Plane.ring_reflection ``Plane.slot_injective
+  proofChain env ``Plane.ring_reflection ``Plane.variation
+  proofChain env ``Plane.ring_reflection ``Plane.variation_rank
