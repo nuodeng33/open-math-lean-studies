@@ -148,3 +148,4 @@ public import LogRank.ArcRunLeading
 public import LogRank.BrookRank
 public import LogRank.BasinRank
 public import LogRank.VineyardAlternative
+public import LogRank.FrostRank

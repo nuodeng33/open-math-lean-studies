@@ -36,6 +36,23 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Regularizing the detector before averaging
+
+[FrostRun.rank_bound and FrostRun.unrestricted](Lean/LogRank/FrostRank.lean) give an unconditional bound for all sufficiently large $r$. For $J=2+\ln(1+r)$, every finite Boolean table of real 0/1 rank at most $r$ satisfies
+
+$$
+ \ln(D+1)\le\frac{16386}{\sqrt{32504000}}\sqrt{J\ln J}
+ \le \frac{23}{8}\sqrt{J\ln J}.
+$$
+
+This lowers the [previous coefficient](Lean/LogRank/BasinRunLeading.lean) from below $3.04$ to below $2.875$. The growth order remains the same.
+
+* For precision $t^{-d}$ the [uniform crossed estimate](Lean/LogRank/FrostSupport.lean) keeps the squared probe scale $4t^{4d+30}$ and reduces the log loss for a list of rank at most $R$ from $t^{6d+32}\ln(R+1)$ to $t^{4d+8}\ln(R+1)$. The [base condition](Lean/LogRank/FrostScale.lean) is stronger. The retained population and probe are fixed before the two testing maps are chosen.
+* For a fixed right input $w$, a [least-squares split](Lean/LogRank/FrostWitness.lean) gives $v=x+y$ outside a small exceptional set. The squared length of $y$ is at most $t^{-4}$, and the squared response to $x\otimes w$ is at most $t^{-2d-12}$. The split may depend on $w$.
+* Regularize the [matching detector](Lean/LogRank/FrostShrink.lean) once for all pairs. The [paired fit](Lean/LogRank/FrostFit.lean) uses the input itself as a witness. In the expansion over subsets of positions, [many copies](Lean/LogRank/FrostPower.lean) of $y$ make the input small by contractivity. With few such copies, [enough tests](Lean/LogRank/FrostMixed.lean) still act on $x$. This gives the [independent bound](Lean/LogRank/FrostStage.lean) for the same map. [Rank descent](Lean/LogRank/FrostContradiction.lean) runs with $b$ where $t=b^{8d}$.
+* The [schedule](Lean/LogRank/FrostRunSchedule.lean) spends $32p$ stages at each level from 6 through 253, followed by 3760 stages at level one. The [discrete bound](Lean/LogRank/FrostRunDiscrete.lean) admits $r+1\le B^{16252928p}$ at communication cost $B^{16386}$ under the large-parameter conditions. [Rounding](Lean/LogRank/FrostRunRound.lean) and the [coefficient estimate](Lean/LogRank/FrostRunLeading.lean) give the statement above. The proof reuses the earlier spectral inverse, with the former communication bounds excluded by the dependency audit.
+
+
 ### One choice of rows before choosing centers and side information
 
 [Vineyard.from_rank](Lean/LogRank/VineyardReadouts.lean) starts with any finite nonempty Boolean table of ordinary real 0/1 rank at most $k$. Write $r=k+3$, fix the polynomial degree cap $d$, and take $0<\theta\le1/8$, $r\theta^4\ge36$ and an integer $n$ with $n\theta^4\ge9$. Put $\delta=\theta^{4d+4}/(64r)$ and $F=(2/\delta)^n$.
