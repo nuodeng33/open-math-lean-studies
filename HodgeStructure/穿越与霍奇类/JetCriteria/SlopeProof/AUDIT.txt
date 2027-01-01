@@ -1,0 +1,55 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SlopePhase 7203d2cffb21d2e9232b2fb6676bd5875cd219229d0560aa3b2dc1d408708b4c
+SlopeTrace 1f7a94146cd3fde142f27a7a50fdda3b575f771571906ad54d102390c2b61a9e
+SlopeNorm 17a61d354f163df4bbcdb6078263d28d3625d9bea35b12e228ec9b9a26213e75
+SlopeCycle 420e62f09dd4df92ced95f9a95e86a4eb55eca301ec9a98ff85b451118be6eae
+SlopeStep 8947919abfb5ab1ad3fbf8b8f5b8ddcbcca1bdf52c1c12ebff0db518ba39d3c1
+SlopePack 3828cdeddd6e539feb8bd59bcd5d275dfa2c5cb72cf5ae90e698d7ab975a820f
+SlopePair b80424397b21f704e234af1af6cd0db6a24153bdec083d2e03187b5ab66fbeed
+SlopeAudit 9800ebf4b55403ef3a06c503aba37fd6f14252bc507c3106e54d1f48bb4114d4
+'SlopePhase.oneSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopePhase.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopePhase.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeTrace.killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeTrace.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeTrace.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeNorm.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeNorm.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeCycle.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeCycle.twoCosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeCycle.allCosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeStep.Data.oneStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopeStep.Data.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopePack.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopePack.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopePack.merged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopePair.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopePair.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopePair.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopePair.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 20 declarations
+Clean build PASS (local files)
+Inspector 01d002b24f8a96ae317725eeae16c022aab0b1af51413a520acc2edeb04a0765
+SlopePhase.detects -> SlopePhase.excess -> SlopePhase.oneSlot
+SlopePhase.detects -> SlopePhase.excess
+SlopeTrace.factor -> SlopeTrace.killed
+SlopeTrace.factor -> SlopeTrace.isolate
+SlopeCycle.allCosts -> SlopeCycle.detect -> SlopeNorm.unit -> SlopeNorm.box
+SlopeCycle.allCosts -> SlopeCycle.detect -> SlopeNorm.unit
+SlopeCycle.allCosts -> SlopeCycle.detect
+SlopeCycle.allCosts -> SlopeCycle.twoCosts
+SlopePack.merged -> SlopeStep.Data.terminal -> SlopeStep.Data.oneStep
+SlopePack.merged -> SlopeStep.Data.terminal
+SlopePack.merged -> SlopePack.decay -> SlopePack.absorb
+SlopePack.merged -> SlopePack.decay
+SlopePair.geometric -> SlopePair.price -> SlopePair.small -> SlopePair.shrink
+SlopePair.geometric -> SlopePair.price -> SlopePair.small
+SlopePair.geometric -> SlopePair.price
+Proof term paths PASS: 15
+Local module replay PASS 8
+leanchecker --fresh SlopeAudit
+replaying SlopeAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3131

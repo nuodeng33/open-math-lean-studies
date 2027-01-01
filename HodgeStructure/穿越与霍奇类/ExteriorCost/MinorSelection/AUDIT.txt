@@ -1,0 +1,87 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+MinorSpread 1e3ecd4385730bb812efd638f041affda804a9f04c111fcda59cab53ee9daae0
+MinorCurves eb61e4c8e108d6dec9d235313cae0bc015204fe336bd9410ffc92a08f0a893e5
+MinorGreedy 04d1cc48057fe04d01391bcb2e2535350c4fe6fe221d0232f9b574e87dc9f880
+MinorCost 170ea676f4affdb9ed85273e27718550bddbbd4116f71994dd0055b3922abc29
+MinorAudit 36a0c3295d2ac128079c1a299b1dce524b73ab23161b2cbe7ae33bfd7a1edadd
+'MinorSelection.Seq' does not depend on any axioms
+'MinorSelection.total' does not depend on any axioms
+'MinorSelection.summation' depends on axioms: [propext, Quot.sound]
+'MinorSelection.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.spread' does not depend on any axioms
+'MinorSelection.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.abrupt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.double_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.cap' does not depend on any axioms
+'MinorSelection.level' does not depend on any axioms
+'MinorSelection.tri' does not depend on any axioms
+'MinorSelection.cap_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.tri_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.Slots' does not depend on any axioms
+'MinorSelection.fold_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.fold_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.active_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.dimension_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.Profile' does not depend on any axioms
+'MinorSelection.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.PencilInput' does not depend on any axioms
+'MinorSelection.meeting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.sheets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.quadric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.pos' does not depend on any axioms
+'MinorSelection.neg' does not depend on any axioms
+'MinorSelection.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.nonneg_sum' depends on axioms: [propext]
+'MinorSelection.quadratic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.both_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.half_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.hilbert_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.Path' does not depend on any axioms
+'MinorSelection.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.clearance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorSelection.Slots.sum' does not depend on any axioms
+'MinorSelection.Slots.cost' does not depend on any axioms
+'MinorSelection.Slots.range' does not depend on any axioms
+'MinorSelection.Slots.active' does not depend on any axioms
+'MinorSelection.Slots.dimension' does not depend on any axioms
+Axiom audit PASS: 46 declarations
+Clean build PASS (base and local files)
+Inspector c34a6b79ca2c6de797da4840d007397c29191c3829a69b69a43ea44acb1eaf21
+MinorSelection.quadric -> MinorSelection.meeting -> MinorSelection.greedy
+MinorSelection.quadric -> MinorSelection.meeting
+MinorSelection.quadric -> MinorSelection.sheets
+MinorSelection.quadric -> MinorSelection.sheets -> MinorSelection.double_cover
+MinorSelection.quadric -> MinorSelection.meeting -> MinorSelection.pencil
+MinorSelection.quadric -> MinorSelection.meeting -> MinorSelection.pencil -> MinorSelection.abrupt
+MinorSelection.quadric -> MinorSelection.meeting -> MinorSelection.pencil -> MinorSelection.abrupt -> MinorSelection.rounding
+MinorSelection.quadric -> MinorSelection.meeting -> MinorSelection.pencil -> MinorSelection.prefix_bound
+MinorSelection.quadric -> MinorSelection.meeting -> MinorSelection.pencil -> MinorSelection.prefix_bound -> MinorSelection.summation
+MinorSelection.quadric -> MinorSelection.meeting -> MinorSelection.greedy -> MinorSelection.dimension_sum
+MinorSelection.quadric -> MinorSelection.meeting -> MinorSelection.greedy -> MinorSelection.active_sum
+MinorSelection.quadric -> MinorSelection.meeting -> MinorSelection.greedy -> MinorSelection.dimension_sum -> MinorSelection.series
+MinorSelection.quadric -> MinorSelection.meeting -> MinorSelection.greedy -> MinorSelection.dimension_sum -> MinorSelection.series -> MinorSelection.tri_step
+MinorSelection.quadric -> MinorSelection.meeting -> MinorSelection.greedy -> MinorSelection.active_sum -> MinorSelection.count
+MinorSelection.quadric -> MinorSelection.meeting -> MinorSelection.greedy -> MinorSelection.active_sum -> MinorSelection.count -> MinorSelection.cap_step
+MinorSelection.quadric -> MinorSelection.meeting -> MinorSelection.greedy -> MinorSelection.sum_le
+MinorSelection.quadric -> MinorSelection.meeting -> MinorSelection.greedy -> MinorSelection.fold_add
+MinorSelection.quadric -> MinorSelection.meeting -> MinorSelection.greedy -> MinorSelection.fold_sub
+MinorSelection.on_line -> MinorSelection.greedy
+MinorSelection.clearance -> MinorSelection.backward
+MinorSelection.growth -> MinorSelection.half_square
+MinorSelection.growth -> MinorSelection.half_square -> MinorSelection.both_signs
+MinorSelection.growth -> MinorSelection.half_square -> MinorSelection.signed
+MinorSelection.growth -> MinorSelection.half_square -> MinorSelection.quadratic_sum
+MinorSelection.growth -> MinorSelection.half_square -> MinorSelection.quadratic_sum -> MinorSelection.nonneg_sum
+Proof term paths PASS: 25
+Additional module replay PASS 5
+leanchecker --fresh MinorAudit
+replaying MinorAudit with --fresh
+Kernel replay PASS

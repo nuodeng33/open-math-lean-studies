@@ -1,0 +1,29 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+WordPrice 8826f0172ea7b1f0f8907b573f1dce1f280caea966964ed7e1be8ddeb3626060
+WordChoice 5b43e2280de692ce95829fed1123ebfd1c2ea6ebf95c1193cf6830fe7301da10
+ChoiceAudit f441af372ed64ebf850434173f4e569b0842ce42da8c5f72b8517eb446b77e3f
+'KSPrice.oneLetter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrice.totalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrice.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrice.injBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrice.blockPick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrice.worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrice.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrice.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 8 declarations
+Clean build PASS (local files)
+Inspector 72b87503cebfc18d84e61f07f34be2b46d98795ef17d368564ea00269f4617c2
+KSPrice.cost -> KSPrice.best -> KSPrice.rare -> KSPrice.totalCount -> KSPrice.oneLetter
+KSPrice.cost -> KSPrice.best -> KSPrice.rare -> KSPrice.totalCount
+KSPrice.cost -> KSPrice.best -> KSPrice.rare
+KSPrice.cost -> KSPrice.worst -> KSPrice.injBlock
+KSPrice.cost -> KSPrice.worst -> KSPrice.blockPick
+KSPrice.cost -> KSPrice.worst
+KSPrice.cost -> KSPrice.best
+Proof term paths PASS: 7
+Local module replay PASS 3
+leanchecker --fresh ChoiceAudit
+replaying ChoiceAudit with --fresh
+Kernel replay PASS

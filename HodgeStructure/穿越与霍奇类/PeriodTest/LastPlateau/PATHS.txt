@@ -1,0 +1,51 @@
+import LPMain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["LastPlateau."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``LastPlateau.geometric ``LastPlateau.cubic
+  proofChain env ``LastPlateau.geometric ``LastPlateau.high_start
+  proofChain env ``LastPlateau.geometric ``LastPlateau.improve
+  proofChain env ``LastPlateau.geometric ``LastPlateau.plateau_loss
+  proofChain env ``LastPlateau.geometric ``LastPlateau.wide
+  proofChain env ``LastPlateau.geometric ``LastPlateau.sharp_tail
+  proofChain env ``LastPlateau.geometric ``LastPlateau.sharp
+  proofChain env ``LastPlateau.geometric ``LastPlateau.mass
+  proofChain env ``LastPlateau.geometric ``LastPlateau.moment
+  proofChain env ``LastPlateau.geometric ``LastPlateau.mass_next
+  proofChain env ``LastPlateau.geometric ``LastPlateau.moment_next
+  proofChain env ``LastPlateau.geometric ``LastPlateau.split
+  proofChain env ``LastPlateau.geometric ``LastPlateau.fall
+  proofChain env ``LastPlateau.geometric ``LastPlateau.ramp
+  proofChain env ``LastPlateau.geometric ``LastPlateau.front
+  proofChain env ``LastPlateau.geometric ``LastPlateau.Stable
+  proofChain env ``LastPlateau.geometric ``LastPlateau.Hit
+  proofChain env ``LastPlateau.geometric ``LastPlateau.descend
+  proofChain env ``LastPlateau.geometric ``LastPlateau.strict_drop
+  proofChain env ``LastPlateau.geometric ``LastPlateau.witness
+  proofChain env ``LastPlateau.geometric ``LastPlateau.last_hit
+  proofChain env ``LastPlateau.geometric ``LastPlateau.partition
+  proofChain env ``LastPlateau.geometric ``LastPlateau.envelope

@@ -1,0 +1,56 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ThickSignal d327552e0102d9323425ed990b40c4b4c7599f2e34ca749b178f76680ac0620e
+ThickTransfer 60be18ba353da33a361fb27cd37b1ec4acc664528da3bdbc996b8dd31af233b1
+ThickUpper f611b51c49ece66672445347dd9481553a7bce36e942c90141d659b4a71a6cf9
+ThickLower ba2b65c5f9ed28e2001958f600fdf76351d7948dd65dd3bcfa75affb042e4afb
+ThickMass 42a91564f4df34f647321476d8cb2600ee54450fb803c122e2b93f1fe716fc9a
+ThickWinner 5274dfae44ba66c9617f37a76d2cd6a93a51aeb492e92304b77c564576a0fb3c
+ThickBalance 3b75d2ad877d41da4997339eaec50ed172a228ca8092e2f97eab214287af7f63
+ThickAudit 3bae5a840501aed17ee879cdcc94807132d610b41c9b872eedb5c8ea801e20bb
+'ThickSignal.double' depends on axioms: [propext]
+'ThickSignal.carry' depends on axioms: [propext]
+'ThickSignal.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickTransfer.lift' does not depend on any axioms
+'ThickTransfer.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickUpper.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickUpper.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickUpper.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickUpper.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickLower.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickLower.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickLower.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickMass.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickMass.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickMass.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWinner.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWinner.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWinner.winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickBalance.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickBalance.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 20 declarations
+Clean build PASS (local files)
+Inspector bf0d2a969ccd77e27d1bc318f507e8c48fd325f80443369364b834ae3ea0b7c4
+ThickWinner.winner -> ThickSignal.branch -> ThickSignal.carry -> ThickSignal.double
+ThickWinner.winner -> ThickSignal.branch -> ThickSignal.carry
+ThickWinner.winner -> ThickSignal.branch
+ThickTransfer.locate -> ThickTransfer.lift
+ThickWinner.winner -> ThickMass.mass -> ThickMass.compare -> ThickUpper.cost -> ThickUpper.top -> ThickUpper.tail -> ThickUpper.block
+ThickWinner.winner -> ThickMass.mass -> ThickMass.compare -> ThickUpper.cost -> ThickUpper.top -> ThickUpper.tail
+ThickWinner.winner -> ThickMass.mass -> ThickMass.compare -> ThickUpper.cost -> ThickUpper.top
+ThickWinner.winner -> ThickMass.mass -> ThickMass.compare -> ThickUpper.cost
+ThickWinner.winner -> ThickMass.mass -> ThickMass.compare -> ThickLower.total -> ThickLower.single -> ThickLower.slide
+ThickWinner.winner -> ThickMass.mass -> ThickMass.compare -> ThickLower.total -> ThickLower.single
+ThickWinner.winner -> ThickMass.mass -> ThickMass.compare -> ThickLower.total
+ThickWinner.winner -> ThickMass.mass -> ThickMass.compare
+ThickWinner.winner -> ThickMass.mass -> ThickMass.cap
+ThickWinner.winner -> ThickMass.mass
+ThickWinner.winner -> ThickWinner.separate
+ThickBalance.force -> ThickBalance.capacity
+Proof term paths PASS: 16
+Local module replay PASS 8
+leanchecker --fresh ThickAudit
+replaying ThickAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3189

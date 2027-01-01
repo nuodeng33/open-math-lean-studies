@@ -1,0 +1,40 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+MixedPrice 5ee15e8325719b233d8e7e2b6a5200f447afbce20744400df9062b0b668bbe0a
+MixedColumn beacceb01c3c7a78f1118f0458b4e44866182467d57a5f3e89446b362e204f98
+MixedFrame 6c1c7301eebe10b0f73d55f068260bcb2b51739742e6626d2acf44153c51134c
+MixedAudit fe58cd111287022c0885870308dbb3742b4eea9ce32223a2bd8ef84a6d2bb618
+'KSMixed.Ordered.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMixed.Ordered.fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMixed.Ordered.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMixed.Ordered.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMixed.exactDiagonal' depends on axioms: [propext]
+'KSMixed.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMixed.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMixed.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMixed.Ordered.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMixed.Ordered.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMixed.Ordered.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMixed.Ordered.unitCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMixed.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 13 declarations
+Clean build PASS (local files)
+Inspector 89dc3afc0e6541a51dbfe8d5233e2b557d74336f577a24b4e86dfcafd5be43b2
+KSMixed.simultaneous -> KSMixed.Ordered.fit -> KSMixed.Ordered.rise
+KSMixed.simultaneous -> KSMixed.Ordered.fit -> KSMixed.Ordered.fall
+KSMixed.simultaneous -> KSMixed.Ordered.fit
+KSMixed.simultaneous -> KSMixed.Ordered.same
+KSMixed.simultaneous -> KSMixed.exactDiagonal
+KSMixed.simultaneous -> KSMixed.Ordered.maximal -> KSMixed.bound
+KSMixed.simultaneous -> KSMixed.priced
+KSMixed.simultaneous -> KSMixed.minimal
+KSMixed.simultaneous -> KSMixed.Ordered.maximal
+KSMixed.simultaneous -> KSMixed.Ordered.leading -> KSMixed.Ordered.last
+KSMixed.simultaneous -> KSMixed.Ordered.leading
+KSMixed.simultaneous -> KSMixed.Ordered.unitCoefficient
+Proof term paths PASS: 12
+Local module replay PASS 4
+leanchecker --fresh MixedAudit
+replaying MixedAudit with --fresh
+Kernel replay PASS

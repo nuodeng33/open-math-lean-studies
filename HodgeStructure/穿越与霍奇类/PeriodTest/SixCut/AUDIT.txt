@@ -1,0 +1,47 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SCEdges e00da7d08d9b57d75a05e7b4051b75f7f1651d7f67169e1d63d4f9c651d93495
+SCNumerical 628529f6eb5a2d710e6f235c45025e60a9de59319a927a4e466a8539f0090e4a
+SCClassify abeae81aed9cdf3ca2d8658056a57109c8614afb6910f30d5acc807552e642ae
+SCAudit 405e3e40205957a0881884935eabbdb8139bce9fed5c9eaaeacf8ce8a6548436
+'SixCut.Slot' does not depend on any axioms
+'SixCut.bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixCut.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixCut.bit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixCut.cut_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixCut.cut_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixCut.square_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixCut.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixCut.bound_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixCut.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixCut.zero_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixCut.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixCut.oddSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixCut.odd_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixCut.edge_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixCut.vertex_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixCut.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 17 declarations
+Clean build PASS (local files)
+Inspector fce5f3ad4de02bbb1ec9613edc61f57c19e63b89c26e51ca794c7f1bdb25fa3e
+SixCut.classify -> SixCut.cut -> SixCut.bit
+SixCut.classify -> SixCut.cut
+SixCut.classify -> SixCut.vertex_parity -> SixCut.bit_sum
+SixCut.classify -> SixCut.totals -> SixCut.cut_sum
+SixCut.classify -> SixCut.totals -> SixCut.cut_bit
+SixCut.classify -> SixCut.totals -> SixCut.square_bounds
+SixCut.classify -> SixCut.totals
+SixCut.classify -> SixCut.bound_a
+SixCut.classify -> SixCut.eliminate
+SixCut.classify -> SixCut.equality -> SixCut.zero_entries
+SixCut.classify -> SixCut.equality
+SixCut.classify -> SixCut.oddSet
+SixCut.classify -> SixCut.edge_parity -> SixCut.odd_decomp
+SixCut.classify -> SixCut.edge_parity
+SixCut.classify -> SixCut.vertex_parity
+Proof term paths PASS: 15
+Local module replay PASS 4
+leanchecker --fresh SCAudit
+replaying SCAudit with --fresh
+Kernel replay PASS

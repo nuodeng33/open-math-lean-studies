@@ -1,0 +1,43 @@
+import SCClassify
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SixCut."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SixCut.classify ``SixCut.bit
+  proofChain env ``SixCut.classify ``SixCut.cut
+  proofChain env ``SixCut.classify ``SixCut.bit_sum
+  proofChain env ``SixCut.classify ``SixCut.cut_sum
+  proofChain env ``SixCut.classify ``SixCut.cut_bit
+  proofChain env ``SixCut.classify ``SixCut.square_bounds
+  proofChain env ``SixCut.classify ``SixCut.totals
+  proofChain env ``SixCut.classify ``SixCut.bound_a
+  proofChain env ``SixCut.classify ``SixCut.eliminate
+  proofChain env ``SixCut.classify ``SixCut.zero_entries
+  proofChain env ``SixCut.classify ``SixCut.equality
+  proofChain env ``SixCut.classify ``SixCut.oddSet
+  proofChain env ``SixCut.classify ``SixCut.odd_decomp
+  proofChain env ``SixCut.classify ``SixCut.edge_parity
+  proofChain env ``SixCut.classify ``SixCut.vertex_parity

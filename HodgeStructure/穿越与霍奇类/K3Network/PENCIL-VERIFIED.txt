@@ -1,0 +1,64 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+PencilRank 237fe0745817442430f9874a710497257e001846b3ffab9b8bde7c3530e7adc3
+PencilGrid bf5de2db24315eff7187ce9f69e427599b8507d753061ddb5e008b254812b236
+PencilTangent 4281ec730aea0cc7364fee27658c184d96517374634775745f5c43a68364b9ce
+PencilLaurent ce35589ed55f57528c03840dd8181b0098d30e0bb91e01fd2818325871934f6e
+PencilWitness bf6ae23aee74d210236eb79d1c64de9a3a6755a360964e4cc90f4e90db2e42c4
+PencilQuotient 684ad3afd8b710cab90e26272ed87e3712ba3d8993bb5f41aedecb342f0f20a0
+PencilAudit 831513bc4b64fa66e860b8f56ef3dd6bee8c9749f983e14e1017ed43fbbe13b5
+'KSPencil.sum_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.dot_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.pick_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.gridRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.gridRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.jacRight' depends on axioms: [propext, Classical.choice]
+'KSPencil.tangentRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.negUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.riseStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.riseUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.oddSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.matchPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.readMon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPencil.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 23 declarations
+Clean build PASS (local files)
+Inspector 1a84e79eb814afb44c1f39604402f4032ddbc3cc14460e29c32022ad0b22639c
+KSPencil.gridRank -> KSPencil.independent -> KSPencil.dot_sum -> KSPencil.sum_split
+KSPencil.gridRank -> KSPencil.independent -> KSPencil.dot_sum
+KSPencil.gridRank -> KSPencil.independent -> KSPencil.pick_single
+KSPencil.gridRank -> KSPencil.independent
+KSPencil.gridRank -> KSPencil.gridRight
+KSPencil.tangentRank -> KSPencil.independent -> KSPencil.dot_sum -> KSPencil.sum_split
+KSPencil.tangentRank -> KSPencil.independent -> KSPencil.dot_sum
+KSPencil.tangentRank -> KSPencil.independent -> KSPencil.pick_single
+KSPencil.tangentRank -> KSPencil.independent
+KSPencil.tangentRank -> KSPencil.jacRight
+KSPencil.survives -> KSPencil.vanishing -> KSPencil.probe -> KSPencil.riseUnit -> KSPencil.negUnit
+KSPencil.survives -> KSPencil.vanishing -> KSPencil.probe -> KSPencil.relation -> KSPencil.riseStep
+KSPencil.survives -> KSPencil.vanishing -> KSPencil.probe -> KSPencil.riseUnit
+KSPencil.survives -> KSPencil.vanishing -> KSPencil.probe -> KSPencil.relation
+KSPencil.survives -> KSPencil.vanishing -> KSPencil.probe -> KSPencil.left
+KSPencil.survives -> KSPencil.vanishing -> KSPencil.probe -> KSPencil.right
+KSPencil.survives -> KSPencil.normalized
+KSPencil.survives -> KSPencil.vanishing -> KSPencil.probe -> KSPencil.valid -> KSPencil.oddSafe
+KSPencil.survives -> KSPencil.vanishing -> KSPencil.probe -> KSPencil.valid
+KSPencil.survives -> KSPencil.vanishing -> KSPencil.probe -> KSPencil.matchPowers
+KSPencil.survives -> KSPencil.vanishing -> KSPencil.probe
+KSPencil.survives -> KSPencil.readMon
+KSPencil.survives -> KSPencil.vanishing
+Proof term paths PASS: 23
+Local module replay PASS 7
+leanchecker --fresh PencilAudit
+replaying PencilAudit with --fresh
+Kernel replay PASS

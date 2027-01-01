@@ -1,0 +1,57 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PoleBand b8018ca870950dca90c273e9327cfe2b36f7a113f51477b3153926695fc7e9eb
+PoleGrid 6eb2e96025673381bb7193461fa746bbd859f551a04a9c3a341777c343812327
+PoleCech f8f503f61f9f36f8314ba67ad50a7ddadef65087226b7b9bfcd596f54147f4cd
+PoleNorm a8031d8c163e354ef8c3e9dda9c2aa6203be019e12e3bb3f2de74cc910f02fba
+PoleBlock 23dad94f1508da06f62c828f94cc54de1574fde6c180596120c6e13b920f999c
+PoleRead 1008186aba135eec224f93dbefa7e408f4ff0c7e5f221d20497008ce8b1e9c20
+PoleAudit 40e5251dcec91753d0b11425e6b27843eb1f464026fd0db133cfba945570a6de
+'PoleBand.Band.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleBand.Band.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleBand.Band.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleBand.Band.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleBand.Band.surviving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleGrid.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleGrid.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleGrid.filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleGrid.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleGrid.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleCech.tetra' depends on axioms: [propext]
+'PoleCech.face' depends on axioms: [propext]
+'PoleCech.vertical' depends on axioms: [propext]
+'PoleCech.change' depends on axioms: [propext]
+'PoleCech.data' depends on axioms: [propext]
+'PoleNorm.halve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleNorm.convert4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleNorm.norms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleBlock.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleBlock.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRead.Proof.select' depends on axioms: [propext]
+'PoleRead.Proof.support_of_cancel' depends on axioms: [propext]
+'PoleRead.Proof.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 23 declarations
+Clean build PASS (local files)
+Inspector d303fca2a237fbe56fdc4ad105f715183825efaef5efb49c5dfeaf9fe52ca979
+PoleGrid.order -> PoleBand.Band.shift
+PoleGrid.order -> PoleBand.Band.endpoint
+PoleGrid.above -> PoleBand.Band.tail
+PoleGrid.order -> PoleBand.Band.split
+PoleGrid.boundary -> PoleBand.Band.surviving
+PoleCech.data -> PoleCech.tetra
+PoleCech.data -> PoleCech.face
+PoleCech.data -> PoleCech.vertical
+PoleCech.data -> PoleCech.change
+PoleBlock.block -> PoleBlock.pair -> PoleNorm.norms -> PoleNorm.convert4 -> PoleNorm.halve
+PoleBlock.block -> PoleBlock.pair -> PoleNorm.norms -> PoleNorm.convert4
+PoleBlock.block -> PoleBlock.pair -> PoleNorm.norms
+PoleBlock.block -> PoleBlock.pair
+PoleRead.Proof.combine -> PoleRead.Proof.support_of_cancel -> PoleRead.Proof.select
+PoleRead.Proof.combine -> PoleRead.Proof.support_of_cancel
+Proof term paths PASS: 15
+Local module replay PASS 7
+leanchecker --fresh PoleAudit
+replaying PoleAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3892

@@ -1,0 +1,63 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+LPEnvelope 848dc94d73431f7514b9e78515d8fc5964fc666431382b97399056b66b90ed11
+LPSums 42aab78e3bd7df108f43c33c744d0599e50aceec6c376fc486b800af274d67df
+LPChoice a12459100057cc79ffa1e875b2787cb776bb414fe6647623df4e6cb7f731c4e3
+LPMain a9c8d2b3533582eff59c4e9d61c4439ca530e3ee1caf61342717fddef90da264
+LPAudit 88c1c0cd62fcc3fc37e655c31bc9620984b5ca89a9687267440871d70465c3d6
+'LastPlateau.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.high_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.plateau_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.sharp_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.mass_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.moment_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.ramp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.Stable' does not depend on any axioms
+'LastPlateau.Hit' does not depend on any axioms
+'LastPlateau.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.strict_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.last_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastPlateau.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 24 declarations
+Clean build PASS (local files)
+Inspector b0b9154611657f2efa871eb8bc32bf31f628d49ef8e30c28b6293d39b22188db
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.wide -> LastPlateau.cubic
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.witness -> LastPlateau.high_start
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.wide -> LastPlateau.improve
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.wide -> LastPlateau.plateau_loss
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.wide
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.sharp -> LastPlateau.sharp_tail
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.sharp
+LastPlateau.geometric -> LastPlateau.mass
+LastPlateau.geometric -> LastPlateau.moment
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.front -> LastPlateau.mass_next
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.front -> LastPlateau.moment_next
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.split
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.fall
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.witness -> LastPlateau.ramp
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.front
+LastPlateau.geometric -> LastPlateau.Stable
+LastPlateau.geometric -> LastPlateau.Hit
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.partition -> LastPlateau.descend
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.witness -> LastPlateau.strict_drop
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.witness
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.last_hit
+LastPlateau.geometric -> LastPlateau.envelope -> LastPlateau.partition
+LastPlateau.geometric -> LastPlateau.envelope
+Proof term paths PASS: 23
+Local module replay PASS 5
+leanchecker --fresh LPAudit
+replaying LPAudit with --fresh
+Kernel replay PASS

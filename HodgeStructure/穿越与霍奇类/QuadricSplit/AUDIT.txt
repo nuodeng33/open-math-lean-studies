@@ -1,0 +1,141 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+QuadricSplitPlane 128d0802f721177528a8098695b3c2ac7b044fb480aae48c728ace527c66686b
+QuadricSplitVolume a5e754e6246f5ce3a9f2a6ba61eff688f03c332a0240ffa349a7410209b3f96d
+QuadricSplitLast 147a3fb55a90ae7c624cb89d43a66d39d676dd3c56a957fd2933dc1316246606
+QuadricSplitOrder ac61c2a5069fe5cdd5fcfe981a5c56896c615b08b1b9a56fbf537d2acfeb3688
+QuadricSplitProjectors 444cf32bedb6522dc192a2401e6ca12557134504fb6746f98dd1da8b95c3cbe9
+QuadricSplitLift 4b998f3db600743be279bf8a8b072cd907840da313218339016ae948750e3a41
+QuadricSplitSegment 54df4ec6c1ffd158d9c75e6f5970e64f50fbc6b7822cd98064d1e516f61a2c04
+QuadricSplitTest 956ea128c76765fd98ad4f7c38d0e532dc44bfb4d59794ef6045b3ff0a84ea9b
+QuadricSplitExact e934e981fd844a2911955a4ffdf8ebe1ed4365743c97ed14fdd6ddc8f04c3fa5
+QuadricSplitDepth 2aed7145a56aa586fe4df4ee81b1b3c899ca7efd31f15b06115f7050dcfa55ee
+QuadricSplitAudit 53b1c288c357473a1b1b3f51b9148b021e8e262be5a41226cb67b3462213c585
+'QuadricSplit.flip_anti' depends on axioms: [propext]
+'QuadricSplit.anti_mul' depends on axioms: [propext]
+'QuadricSplit.anti_left' depends on axioms: [propext]
+'QuadricSplit.anti_right' depends on axioms: [propext]
+'QuadricSplit.plane_square' depends on axioms: [propext]
+'QuadricSplit.plane_both' depends on axioms: [propext]
+'QuadricSplit.plane_commute' depends on axioms: [propext]
+'QuadricSplit.first_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.normal_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.volume_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.volume_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.residue_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.residue_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.residue_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.residue_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.order_two' depends on axioms: [propext]
+'QuadricSplit.next_square' does not depend on any axioms
+'QuadricSplit.all_orders' does not depend on any axioms
+'QuadricSplit.polarize' depends on axioms: [propext]
+'QuadricSplit.scaling_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.scaling_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.projector_pair' depends on axioms: [propext]
+'QuadricSplit.projector_eigen' does not depend on any axioms
+'QuadricSplit.projector_commutes' depends on axioms: [propext]
+'QuadricSplit.projector_idem' does not depend on any axioms
+'QuadricSplit.projector_zero' depends on axioms: [propext]
+'QuadricSplit.clipped_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.coefficient_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.total_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.total_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.cycle_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.cycle_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.cycle_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.exact_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.contract_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.contract_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.detect_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.boundary_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.iff_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.limit_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.three_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.hit_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.vanishing_Cech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.local_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.generic_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.long_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.shift_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricSplit.final_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 50 declarations
+Clean build PASS (local files)
+Inspector a6f6e0d068f02318aa9ec720c59ac5a09d55684571fe845f2bdfbf11104180aa
+QuadricSplit.plane_square -> QuadricSplit.flip_anti
+QuadricSplit.plane_both -> QuadricSplit.anti_left
+QuadricSplit.plane_both -> QuadricSplit.anti_right
+QuadricSplit.plane_both -> QuadricSplit.flip_anti
+QuadricSplit.plane_commute -> QuadricSplit.anti_mul
+QuadricSplit.normal_volume -> QuadricSplit.plane_commute
+QuadricSplit.volume_square -> QuadricSplit.normal_volume
+QuadricSplit.volume_square -> QuadricSplit.plane_square
+QuadricSplit.volume_anti -> QuadricSplit.normal_volume
+QuadricSplit.volume_anti -> QuadricSplit.plane_both
+QuadricSplit.volume_anti -> QuadricSplit.anti_left
+QuadricSplit.volume_anti -> QuadricSplit.anti_right
+QuadricSplit.volume_anti -> QuadricSplit.plane_commute
+QuadricSplit.residue_commutes -> QuadricSplit.normal_volume
+QuadricSplit.residue_commutes -> QuadricSplit.volume_anti
+QuadricSplit.residue_commutes -> QuadricSplit.anti_mul
+QuadricSplit.residue_reconstruct -> QuadricSplit.volume_square
+QuadricSplit.residue_square -> QuadricSplit.normal_volume
+QuadricSplit.residue_square -> QuadricSplit.volume_square
+QuadricSplit.residue_root -> QuadricSplit.residue_square
+QuadricSplit.all_orders -> QuadricSplit.next_square
+QuadricSplit.scaling_two -> QuadricSplit.order_two
+QuadricSplit.scaling_two -> QuadricSplit.first_square
+QuadricSplit.scaling_two -> QuadricSplit.volume_anti
+QuadricSplit.scaling_third -> QuadricSplit.scaling_two
+QuadricSplit.scaling_third -> QuadricSplit.volume_square
+QuadricSplit.projector_idem -> QuadricSplit.projector_eigen
+QuadricSplit.projector_zero -> QuadricSplit.projector_eigen
+QuadricSplit.clipped_third -> QuadricSplit.residue_root
+QuadricSplit.clipped_third -> QuadricSplit.next_square
+QuadricSplit.clipped_third -> QuadricSplit.projector_pair
+QuadricSplit.clipped_third -> QuadricSplit.projector_idem
+QuadricSplit.clipped_third -> QuadricSplit.projector_eigen
+QuadricSplit.clipped_third -> QuadricSplit.projector_zero
+QuadricSplit.clipped_third -> QuadricSplit.projector_commutes
+QuadricSplit.clipped_third -> QuadricSplit.residue_commutes
+QuadricSplit.clipped_third -> QuadricSplit.residue_reconstruct
+QuadricSplit.clipped_third -> QuadricSplit.residue_commutes -> QuadricSplit.volume_anti
+QuadricSplit.clipped_third -> QuadricSplit.residue_reconstruct -> QuadricSplit.volume_square
+QuadricSplit.clipped_third -> QuadricSplit.residue_commutes -> QuadricSplit.normal_volume
+QuadricSplit.clipped_third -> QuadricSplit.residue_reconstruct -> QuadricSplit.volume_square -> QuadricSplit.plane_square
+QuadricSplit.clipped_third -> QuadricSplit.residue_commutes -> QuadricSplit.volume_anti -> QuadricSplit.plane_both
+QuadricSplit.coefficient_extension -> QuadricSplit.descend
+QuadricSplit.total_square -> QuadricSplit.total_tmul
+QuadricSplit.cycle_origin -> QuadricSplit.total_tmul
+QuadricSplit.cycle_closed -> QuadricSplit.total_square
+QuadricSplit.cycle_closed -> QuadricSplit.cycle_origin
+QuadricSplit.exact_origin -> QuadricSplit.total_tmul
+QuadricSplit.contract_chain -> QuadricSplit.contract_pure
+QuadricSplit.contract_chain -> QuadricSplit.total_tmul
+QuadricSplit.detect_cycle -> QuadricSplit.contract_chain
+QuadricSplit.detect_cycle -> QuadricSplit.contract_pure
+QuadricSplit.boundary_lift -> QuadricSplit.total_tmul
+QuadricSplit.exact_test -> QuadricSplit.cycle_terms
+QuadricSplit.exact_test -> QuadricSplit.cycle_closed
+QuadricSplit.exact_test -> QuadricSplit.cycle_closed -> QuadricSplit.total_square
+QuadricSplit.exact_test -> QuadricSplit.cycle_closed -> QuadricSplit.cycle_origin
+QuadricSplit.exact_test -> QuadricSplit.boundary_lift
+QuadricSplit.exact_test -> QuadricSplit.detect_cycle
+QuadricSplit.exact_test -> QuadricSplit.detect_cycle -> QuadricSplit.contract_chain
+QuadricSplit.exact_test -> QuadricSplit.detect_cycle -> QuadricSplit.contract_pure
+QuadricSplit.limit_index -> QuadricSplit.iff_visible
+QuadricSplit.local_depth -> QuadricSplit.hit_depth
+QuadricSplit.generic_case -> QuadricSplit.three_index
+QuadricSplit.long_case -> QuadricSplit.three_index
+QuadricSplit.shift_index -> QuadricSplit.limit_index
+QuadricSplit.final_jump -> QuadricSplit.shift_index
+QuadricSplit.final_jump -> QuadricSplit.shift_index -> QuadricSplit.limit_index
+QuadricSplit.final_jump -> QuadricSplit.iff_visible
+Proof term paths PASS: 69
+Local module replay PASS 11
+leanchecker --fresh QuadricSplitAudit
+replaying QuadricSplitAudit with --fresh
+Kernel replay PASS

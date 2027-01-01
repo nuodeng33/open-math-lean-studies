@@ -1,0 +1,53 @@
+import MinorCost
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["MinorSelection."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``MinorSelection.quadric ``MinorSelection.greedy
+  proofChain env ``MinorSelection.quadric ``MinorSelection.meeting
+  proofChain env ``MinorSelection.quadric ``MinorSelection.sheets
+  proofChain env ``MinorSelection.quadric ``MinorSelection.double_cover
+  proofChain env ``MinorSelection.quadric ``MinorSelection.pencil
+  proofChain env ``MinorSelection.quadric ``MinorSelection.abrupt
+  proofChain env ``MinorSelection.quadric ``MinorSelection.rounding
+  proofChain env ``MinorSelection.quadric ``MinorSelection.prefix_bound
+  proofChain env ``MinorSelection.quadric ``MinorSelection.summation
+  proofChain env ``MinorSelection.quadric ``MinorSelection.dimension_sum
+  proofChain env ``MinorSelection.quadric ``MinorSelection.active_sum
+  proofChain env ``MinorSelection.quadric ``MinorSelection.series
+  proofChain env ``MinorSelection.quadric ``MinorSelection.tri_step
+  proofChain env ``MinorSelection.quadric ``MinorSelection.count
+  proofChain env ``MinorSelection.quadric ``MinorSelection.cap_step
+  proofChain env ``MinorSelection.quadric ``MinorSelection.sum_le
+  proofChain env ``MinorSelection.quadric ``MinorSelection.fold_add
+  proofChain env ``MinorSelection.quadric ``MinorSelection.fold_sub
+  proofChain env ``MinorSelection.on_line ``MinorSelection.greedy
+  proofChain env ``MinorSelection.clearance ``MinorSelection.backward
+  proofChain env ``MinorSelection.growth ``MinorSelection.half_square
+  proofChain env ``MinorSelection.growth ``MinorSelection.both_signs
+  proofChain env ``MinorSelection.growth ``MinorSelection.signed
+  proofChain env ``MinorSelection.growth ``MinorSelection.quadratic_sum
+  proofChain env ``MinorSelection.growth ``MinorSelection.nonneg_sum

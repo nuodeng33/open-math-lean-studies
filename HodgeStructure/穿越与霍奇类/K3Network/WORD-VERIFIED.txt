@@ -1,0 +1,36 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+WordPrice 8826f0172ea7b1f0f8907b573f1dce1f280caea966964ed7e1be8ddeb3626060
+WordLayer 803aef65ad08c169dc2b5b3aa17d168578ace11575b06d6f1590096ab4a84952
+WordSharp a1a8280948021076a95814186d1f6700c9e980db1ee3e2229e14dfe61745f482
+WordAudit 6bde745171d138435b1902bff3d691255875dee5e4fb784c33fa5a98613b171e
+'KSPrice.oneLetter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrice.totalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrice.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrice.entryCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrice.outputCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrice.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrice.rowIntegral' depends on axioms: [propext]
+'KSPrice.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrice.leadingUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrice.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrice.subtractIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 11 declarations
+Clean build PASS (local files)
+Inspector 50555032a77f6c772f5a1cd52ef48c45336255173919776d39f4629c3a127e09
+KSPrice.sharp -> KSPrice.uniform -> KSPrice.common -> KSPrice.rare -> KSPrice.totalCount -> KSPrice.oneLetter
+KSPrice.sharp -> KSPrice.uniform -> KSPrice.common -> KSPrice.rare -> KSPrice.totalCount
+KSPrice.sharp -> KSPrice.uniform -> KSPrice.common -> KSPrice.rare
+KSPrice.sharp -> KSPrice.uniform -> KSPrice.common -> KSPrice.outputCost -> KSPrice.entryCost
+KSPrice.sharp -> KSPrice.uniform -> KSPrice.common -> KSPrice.outputCost
+KSPrice.sharp -> KSPrice.uniform -> KSPrice.common
+KSPrice.sharp -> KSPrice.uniform -> KSPrice.rowIntegral
+KSPrice.sharp -> KSPrice.uniform
+KSPrice.sharp -> KSPrice.leadingUnit
+KSPrice.subtractIntegral -> KSPrice.leadingUnit
+Proof term paths PASS: 10
+Local module replay PASS 4
+leanchecker --fresh WordAudit
+replaying WordAudit with --fresh
+Kernel replay PASS

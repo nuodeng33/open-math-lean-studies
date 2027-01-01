@@ -1,0 +1,98 @@
+import QuadricSplitDepth
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["QuadricSplit."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``QuadricSplit.plane_square ``QuadricSplit.flip_anti
+  proofChain env ``QuadricSplit.plane_both ``QuadricSplit.anti_left
+  proofChain env ``QuadricSplit.plane_both ``QuadricSplit.anti_right
+  proofChain env ``QuadricSplit.plane_both ``QuadricSplit.flip_anti
+  proofChain env ``QuadricSplit.plane_commute ``QuadricSplit.anti_mul
+  proofChain env ``QuadricSplit.normal_volume ``QuadricSplit.plane_commute
+  proofChain env ``QuadricSplit.volume_square ``QuadricSplit.normal_volume
+  proofChain env ``QuadricSplit.volume_square ``QuadricSplit.plane_square
+  proofChain env ``QuadricSplit.volume_anti ``QuadricSplit.normal_volume
+  proofChain env ``QuadricSplit.volume_anti ``QuadricSplit.plane_both
+  proofChain env ``QuadricSplit.volume_anti ``QuadricSplit.anti_left
+  proofChain env ``QuadricSplit.volume_anti ``QuadricSplit.anti_right
+  proofChain env ``QuadricSplit.volume_anti ``QuadricSplit.plane_commute
+  proofChain env ``QuadricSplit.residue_commutes ``QuadricSplit.normal_volume
+  proofChain env ``QuadricSplit.residue_commutes ``QuadricSplit.volume_anti
+  proofChain env ``QuadricSplit.residue_commutes ``QuadricSplit.anti_mul
+  proofChain env ``QuadricSplit.residue_reconstruct ``QuadricSplit.volume_square
+  proofChain env ``QuadricSplit.residue_square ``QuadricSplit.normal_volume
+  proofChain env ``QuadricSplit.residue_square ``QuadricSplit.volume_square
+  proofChain env ``QuadricSplit.residue_root ``QuadricSplit.residue_square
+  proofChain env ``QuadricSplit.all_orders ``QuadricSplit.next_square
+  proofChain env ``QuadricSplit.scaling_two ``QuadricSplit.order_two
+  proofChain env ``QuadricSplit.scaling_two ``QuadricSplit.first_square
+  proofChain env ``QuadricSplit.scaling_two ``QuadricSplit.volume_anti
+  proofChain env ``QuadricSplit.scaling_third ``QuadricSplit.scaling_two
+  proofChain env ``QuadricSplit.scaling_third ``QuadricSplit.volume_square
+  proofChain env ``QuadricSplit.projector_idem ``QuadricSplit.projector_eigen
+  proofChain env ``QuadricSplit.projector_zero ``QuadricSplit.projector_eigen
+  proofChain env ``QuadricSplit.clipped_third ``QuadricSplit.residue_root
+  proofChain env ``QuadricSplit.clipped_third ``QuadricSplit.next_square
+  proofChain env ``QuadricSplit.clipped_third ``QuadricSplit.projector_pair
+  proofChain env ``QuadricSplit.clipped_third ``QuadricSplit.projector_idem
+  proofChain env ``QuadricSplit.clipped_third ``QuadricSplit.projector_eigen
+  proofChain env ``QuadricSplit.clipped_third ``QuadricSplit.projector_zero
+  proofChain env ``QuadricSplit.clipped_third ``QuadricSplit.projector_commutes
+  proofChain env ``QuadricSplit.clipped_third ``QuadricSplit.residue_commutes
+  proofChain env ``QuadricSplit.clipped_third ``QuadricSplit.residue_reconstruct
+  proofChain env ``QuadricSplit.clipped_third ``QuadricSplit.volume_anti
+  proofChain env ``QuadricSplit.clipped_third ``QuadricSplit.volume_square
+  proofChain env ``QuadricSplit.clipped_third ``QuadricSplit.normal_volume
+  proofChain env ``QuadricSplit.clipped_third ``QuadricSplit.plane_square
+  proofChain env ``QuadricSplit.clipped_third ``QuadricSplit.plane_both
+  proofChain env ``QuadricSplit.coefficient_extension ``QuadricSplit.descend
+  proofChain env ``QuadricSplit.total_square ``QuadricSplit.total_tmul
+  proofChain env ``QuadricSplit.cycle_origin ``QuadricSplit.total_tmul
+  proofChain env ``QuadricSplit.cycle_closed ``QuadricSplit.total_square
+  proofChain env ``QuadricSplit.cycle_closed ``QuadricSplit.cycle_origin
+  proofChain env ``QuadricSplit.exact_origin ``QuadricSplit.total_tmul
+  proofChain env ``QuadricSplit.contract_chain ``QuadricSplit.contract_pure
+  proofChain env ``QuadricSplit.contract_chain ``QuadricSplit.total_tmul
+  proofChain env ``QuadricSplit.detect_cycle ``QuadricSplit.contract_chain
+  proofChain env ``QuadricSplit.detect_cycle ``QuadricSplit.contract_pure
+  proofChain env ``QuadricSplit.boundary_lift ``QuadricSplit.total_tmul
+  proofChain env ``QuadricSplit.exact_test ``QuadricSplit.cycle_terms
+  proofChain env ``QuadricSplit.exact_test ``QuadricSplit.cycle_closed
+  proofChain env ``QuadricSplit.exact_test ``QuadricSplit.total_square
+  proofChain env ``QuadricSplit.exact_test ``QuadricSplit.cycle_origin
+  proofChain env ``QuadricSplit.exact_test ``QuadricSplit.boundary_lift
+  proofChain env ``QuadricSplit.exact_test ``QuadricSplit.detect_cycle
+  proofChain env ``QuadricSplit.exact_test ``QuadricSplit.contract_chain
+  proofChain env ``QuadricSplit.exact_test ``QuadricSplit.contract_pure
+  proofChain env ``QuadricSplit.limit_index ``QuadricSplit.iff_visible
+  proofChain env ``QuadricSplit.local_depth ``QuadricSplit.hit_depth
+  proofChain env ``QuadricSplit.generic_case ``QuadricSplit.three_index
+  proofChain env ``QuadricSplit.long_case ``QuadricSplit.three_index
+  proofChain env ``QuadricSplit.shift_index ``QuadricSplit.limit_index
+  proofChain env ``QuadricSplit.final_jump ``QuadricSplit.shift_index
+  proofChain env ``QuadricSplit.final_jump ``QuadricSplit.limit_index
+  proofChain env ``QuadricSplit.final_jump ``QuadricSplit.iff_visible

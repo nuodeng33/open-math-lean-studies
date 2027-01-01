@@ -1,0 +1,46 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FFMinor 9829e75c0d7b41777341c036f774e9cd3991ea3bef8af565049a9f9ae268dafb
+FFChoice f573effa2d5c1e51bcaaa01323509ffa46612b81699e785119792cb80ced0ea2
+FFBound a3f6e4b96152e4184886e0fdf577e693f61c3b30a0f1342c67ca770b42133573
+FFAudit 92a6abf7cfd64e0b4ce4aac8739782c2a74ce44f4c4ac06400e0d0da793d2c71
+'FourFlips.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFlips.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFlips.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFlips.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFlips.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFlips.Slot' does not depend on any axioms
+'FourFlips.State' does not depend on any axioms
+'FourFlips.flip' does not depend on any axioms
+'FourFlips.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFlips.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFlips.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFlips.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFlips.reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFlips.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFlips.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFlips.terminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourFlips.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 17 declarations
+Clean build PASS (local files)
+Inspector 064786da7b508d8bfe9569a7d5fb3f9d811199ab612ca6746df1497540e3778a
+FourFlips.main -> FourFlips.exceptional -> FourFlips.line
+FourFlips.main -> FourFlips.exceptional -> FourFlips.flat
+FourFlips.main -> FourFlips.terminate -> FourFlips.escape -> FourFlips.exchange -> FourFlips.perturb
+FourFlips.main -> FourFlips.terminate -> FourFlips.escape -> FourFlips.exchange -> FourFlips.common
+FourFlips.main -> FourFlips.terminate -> FourFlips.escape -> FourFlips.exchange
+FourFlips.main -> FourFlips.ordinary -> FourFlips.flip
+FourFlips.main -> FourFlips.ordinary
+FourFlips.main -> FourFlips.terminate -> FourFlips.drop
+FourFlips.main -> FourFlips.exceptional
+FourFlips.main -> FourFlips.terminate -> FourFlips.escape
+FourFlips.main -> FourFlips.reachable
+FourFlips.main -> FourFlips.terminate -> FourFlips.stay
+FourFlips.main -> FourFlips.terminate -> FourFlips.move
+FourFlips.main -> FourFlips.terminate
+Proof term paths PASS: 14
+Local module replay PASS 4
+leanchecker --fresh FFAudit
+replaying FFAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,52 @@
+import PencilAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSPencil." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSPencil."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSPencil.gridRank ``KSPencil.sum_split
+  proofChain env ``KSPencil.gridRank ``KSPencil.dot_sum
+  proofChain env ``KSPencil.gridRank ``KSPencil.pick_single
+  proofChain env ``KSPencil.gridRank ``KSPencil.independent
+  proofChain env ``KSPencil.gridRank ``KSPencil.gridRight
+  proofChain env ``KSPencil.tangentRank ``KSPencil.sum_split
+  proofChain env ``KSPencil.tangentRank ``KSPencil.dot_sum
+  proofChain env ``KSPencil.tangentRank ``KSPencil.pick_single
+  proofChain env ``KSPencil.tangentRank ``KSPencil.independent
+  proofChain env ``KSPencil.tangentRank ``KSPencil.jacRight
+  proofChain env ``KSPencil.survives ``KSPencil.negUnit
+  proofChain env ``KSPencil.survives ``KSPencil.riseStep
+  proofChain env ``KSPencil.survives ``KSPencil.riseUnit
+  proofChain env ``KSPencil.survives ``KSPencil.relation
+  proofChain env ``KSPencil.survives ``KSPencil.left
+  proofChain env ``KSPencil.survives ``KSPencil.right
+  proofChain env ``KSPencil.survives ``KSPencil.normalized
+  proofChain env ``KSPencil.survives ``KSPencil.oddSafe
+  proofChain env ``KSPencil.survives ``KSPencil.valid
+  proofChain env ``KSPencil.survives ``KSPencil.matchPowers
+  proofChain env ``KSPencil.survives ``KSPencil.probe
+  proofChain env ``KSPencil.survives ``KSPencil.readMon
+  proofChain env ``KSPencil.survives ``KSPencil.vanishing

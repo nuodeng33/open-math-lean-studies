@@ -1,0 +1,45 @@
+import ThickAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Thick"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ThickWinner.winner ``ThickSignal.double
+  proofChain env ``ThickWinner.winner ``ThickSignal.carry
+  proofChain env ``ThickWinner.winner ``ThickSignal.branch
+  proofChain env ``ThickTransfer.locate ``ThickTransfer.lift
+  proofChain env ``ThickWinner.winner ``ThickUpper.block
+  proofChain env ``ThickWinner.winner ``ThickUpper.tail
+  proofChain env ``ThickWinner.winner ``ThickUpper.top
+  proofChain env ``ThickWinner.winner ``ThickUpper.cost
+  proofChain env ``ThickWinner.winner ``ThickLower.slide
+  proofChain env ``ThickWinner.winner ``ThickLower.single
+  proofChain env ``ThickWinner.winner ``ThickLower.total
+  proofChain env ``ThickWinner.winner ``ThickMass.compare
+  proofChain env ``ThickWinner.winner ``ThickMass.cap
+  proofChain env ``ThickWinner.winner ``ThickMass.mass
+  proofChain env ``ThickWinner.winner ``ThickWinner.separate
+  proofChain env ``ThickBalance.force ``ThickBalance.capacity
