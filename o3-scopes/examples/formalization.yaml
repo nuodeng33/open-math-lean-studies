@@ -1,7 +1,7 @@
 version: "v0.4"
 project:
   name: "Identifiability and sample complexity of nonnegative dictionary learning: matched examples"
-  description: "Four pairs of nonnegative dictionary systems with matched aggregate statistics and distinct recovery or merging behavior."
+  description: "Four noiseless examples with unit coefficients compare population optima. The triangle and two-atom pairs match absolute Gram matrices. The planes and antipodes match inclusion probabilities, conditional solo rates and maximum conditional co-occurrence. These statistics alone cannot determine recovery in the respective pairs."
   authors:
     - name: "Minrui Xu"
       orcid: "0009-0004-9123-7093"
@@ -25,7 +25,7 @@ related_formalizations:
     relationship: "adapts"
     note: "Pinned December 16 Lean 4.24 formalization of the v1 mathematics, associated with newer reproduction DOI 10.5281/zenodo.25295554. Exact upstream ZIP SHA256: 069306ccb994e318c8c2a401630c4f0d4af4c290612d8c78b8145f7d20df62de. This port uses Lean 4.37.0-rc1."
 status:
-  scope: "16 original §4 endpoints for the four matched examples, including their physical-model realization and reported exact comparison margins."
+  scope: "16 original §4 statements covering the sparse realization, matched statistics, exact recovery, recovery obstructions, nearby live atoms, live merges and their exclusion, and a lower bound on the triangle loss comparison. The triangle, planes and antipodes use 0 < λ ≤ 1/2. The two-atom example uses λ = 4/5."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -39,4 +39,4 @@ fidelity:
   divergences: "These examples show the stated statistics cannot distinguish the exhibited cases and do not extend the failure to arbitrary statistics. The separate statement-only Challenge is not imported by the Solution. This entry does not claim the scopes of the companion Comparator configurations."
 review:
   status: "author-verified"
-  notes: "Local from-source Lean verification of the original 83 targets and exact type comparison to the disjoint Challenge selections. Official Comparator preflight is not yet claimed."
+  notes: "Local from-source Lean verification of the original 83 targets and exact type comparison to the disjoint Challenge selections."

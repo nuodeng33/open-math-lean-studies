@@ -148,9 +148,16 @@ def wedge (u v : Dir E) (δ : ℝ) : Set E :=
 def Q (u v w : Dir E) (ε δ : ℝ) :=
   max (Metric.infDist (w:E) (wedge u v δ) - ε)
     (max (⟪(w:E),(u:E)⟫ - 1 + δ) (⟪(w:E),(v:E)⟫ - 1 + δ))
+/-- The tolerance ε bounds distance to a combination of u and v. The margin δ
+is a lower bound on each coefficient and on each deficit from alignment with w.
+At δ = ε = 0 even w = u qualifies, using coefficients 1 and 0. A positive δ
+requires both coefficients to be positive and excludes w = u and w = v. -/
 def Merges (u v w : Dir E) (ε δ : ℝ) :=
   (∃ a b : ℝ, δ ≤ a ∧ δ ≤ b ∧ dist (w:E) (a • (u:E) + b • (v:E)) ≤ ε) ∧
     ⟪(w:E),(u:E)⟫ ≤ 1 - δ ∧ ⟪(w:E),(v:E)⟫ ≤ 1 - δ
+/-- One learned slot meets the merge conditions for two distinct reference indices.
+On a measurable set of positive measure, every observation has some minimizing
+code with positive weight on that slot. This includes the zero-margin case above. -/
 def LiveMerge (lam : ℝ) (μ : Measure E) (V U : Dict E m) (ε δ : ℝ) :=
   ∃ j, Live lam μ U j ∧ ∃ i k, i < k ∧ Merges (V i) (V k) (U j) ε δ
 end
