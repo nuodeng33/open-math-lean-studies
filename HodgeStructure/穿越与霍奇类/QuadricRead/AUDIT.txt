@@ -1,0 +1,165 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+QuadricReadTensor 7026a0b25ae70b642b20548ba4329dbc92c7e74ac7a7b0ca2364e37c467bf648
+QuadricReadColumn 819b1f3ea1cfebcc317aaf927988a533f9928c6b5213df0a510266e73faea3ed
+QuadricReadQuotient 74825f5046d210a18f00e23251be937772d933a764e34ad9ad2fb56d1a754727
+QuadricReadPick 3acb040efa52c5d9b6da53416c4e3b7f2f768cc739cd8c784d3a3c1498281ece
+QuadricReadIntegral 7d974f298559faec6ff82c04a5f86673ad5ad447d04421e4aaaba3bf799c280e
+QuadricReadSection f49d2f676f0cb145ac0c0c0f76f4f453a5bc4cbafa6d8b50c76ccb989d338ac8
+QuadricReadDirect f0bfca107e63dcde33790030d0152d778e7c6a04d34ffed0f61e132632b9259c
+QuadricReadStable 1b09f63c3189d234974d972def314e4e168030b8c65078c795e088eebf8a04c9
+QuadricReadRow 6816f597c2fbbe428297dba717eeb8a66f7554a2d6b07f88e36caf9f2141eebb
+QuadricReadEnergy c3309de560fc1001257cdde504876fbfad0cfefee386e26b4323d72196985eae
+QuadricReadConic 396fed00c767062bc471465f5e8fc17b284379d52cc7cc337eccda4ffab8a262
+QuadricReadDrop 5a7c483941c8c56858762c96482b1e91e84335c6a3217bcae2460fa612bb7e82
+QuadricReadFlag 81b6065d889f79636e21cdb29082148424990a2b07f40b540bdbf55c08c2979a
+QuadricReadAudit 8453319a8032883e3fbbf8e0386541f7255f72815fa6aa38288241d8ecff2e43
+'QuadricRead.coeff_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.coeff_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.coeff_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.coeff_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.top_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.top_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.top_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.top_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.read_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.section_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.split_cohomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.extend_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.coeff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.has_retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.same_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.diff_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.ch_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.double_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.double_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.diff_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.diff_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.diff_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.quarter_quadruple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.into_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.into_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.into_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.into_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.integral_summand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.steps_succ' depends on axioms: [propext, Quot.sound]
+'QuadricRead.steps_onto' depends on axioms: [propext, Quot.sound]
+'QuadricRead.stable_kernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.steps_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.all_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.all_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.stable_quotients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.sum_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.energy_add' depends on axioms: [propext]
+'QuadricRead.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.balanced_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.erase_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.mass_step' depends on axioms: [propext]
+'QuadricRead.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.single_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.mass_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.conic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.accum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.zero_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.front_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.corner_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.all_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.surface_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.surface_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.surface_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.three_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.three_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.resolution_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadricRead.lower_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 59 declarations
+Clean build PASS (local files)
+Inspector 7de0ab64933cdf20a34f27255c9a62a330b8ff27a151aedce5e4cb40b96e1224
+QuadricRead.coeff_value -> QuadricRead.coeff_lift
+QuadricRead.coeff_value -> QuadricRead.coeff_boundary
+QuadricRead.coeff_value -> QuadricRead.coeff_lift -> QuadricRead.coeff_pure
+QuadricRead.top_boundary -> QuadricRead.coeff_value
+QuadricRead.top_detect -> QuadricRead.top_exact
+QuadricRead.top_detect -> QuadricRead.top_boundary
+QuadricRead.top_detect -> QuadricRead.coeff_pure
+QuadricRead.read_section -> QuadricRead.coeff_pure
+QuadricRead.section_closed -> QuadricRead.top_closed
+QuadricRead.split_cohomology -> QuadricRead.read_section
+QuadricRead.split_cohomology -> QuadricRead.read_section -> QuadricRead.coeff_pure
+QuadricRead.coeff_exists -> QuadricRead.extend_coeff
+QuadricRead.has_retraction -> QuadricRead.coeff_exists
+QuadricRead.has_retraction -> QuadricRead.split_cohomology
+QuadricRead.survives -> QuadricRead.has_retraction
+QuadricRead.survives -> QuadricRead.has_retraction -> QuadricRead.split_cohomology -> QuadricRead.read_section
+QuadricRead.ch_preimage -> QuadricRead.diff_lifts
+QuadricRead.double_eq -> QuadricRead.same_diff
+QuadricRead.double_eq -> QuadricRead.ch_preimage
+QuadricRead.negative -> QuadricRead.double_eq
+QuadricRead.double_formula -> QuadricRead.double_eq
+QuadricRead.double_formula -> QuadricRead.ch_preimage
+QuadricRead.diff_natural -> QuadricRead.double_eq
+QuadricRead.diff_natural -> QuadricRead.ch_preimage
+QuadricRead.diff_twist -> QuadricRead.double_eq
+QuadricRead.diff_twist -> QuadricRead.same_diff
+QuadricRead.diff_reduced -> QuadricRead.double_eq
+QuadricRead.into_character -> QuadricRead.double_formula
+QuadricRead.into_character -> QuadricRead.quarter_quadruple
+QuadricRead.into_sign -> QuadricRead.negative
+QuadricRead.into_zero -> QuadricRead.diff_reduced
+QuadricRead.into_natural -> QuadricRead.diff_natural
+QuadricRead.integral_summand -> QuadricRead.has_retraction
+QuadricRead.integral_summand -> QuadricRead.has_retraction -> QuadricRead.coeff_exists
+QuadricRead.integral_summand -> QuadricRead.has_retraction -> QuadricRead.split_cohomology -> QuadricRead.read_section
+QuadricRead.integral_summand -> QuadricRead.into_character
+QuadricRead.integral_summand -> QuadricRead.diff_twist
+QuadricRead.integral_summand -> QuadricRead.diff_twist -> QuadricRead.same_diff
+QuadricRead.integral_summand -> QuadricRead.diff_twist -> QuadricRead.ch_preimage -> QuadricRead.diff_lifts
+QuadricRead.integral_summand -> QuadricRead.into_character -> QuadricRead.quarter_quadruple
+QuadricRead.integral_summand -> QuadricRead.into_sign -> QuadricRead.negative
+QuadricRead.steps_stable -> QuadricRead.steps_onto
+QuadricRead.steps_stable -> QuadricRead.stable_kernels
+QuadricRead.steps_stable -> QuadricRead.steps_succ
+QuadricRead.all_steps -> QuadricRead.steps_stable
+QuadricRead.all_onto -> QuadricRead.all_steps
+QuadricRead.stable_quotients -> QuadricRead.all_onto
+QuadricRead.stable_quotients -> QuadricRead.all_onto -> QuadricRead.all_steps -> QuadricRead.steps_stable -> QuadricRead.stable_kernels
+QuadricRead.stable_quotients -> QuadricRead.all_onto -> QuadricRead.all_steps -> QuadricRead.steps_stable -> QuadricRead.steps_onto
+QuadricRead.energy_bound -> QuadricRead.energy_add
+QuadricRead.balanced_bound -> QuadricRead.sum_signed
+QuadricRead.balanced_bound -> QuadricRead.energy_bound
+QuadricRead.erase_small -> QuadricRead.energy_add
+QuadricRead.single_balance -> QuadricRead.account
+QuadricRead.single_balance -> QuadricRead.mass_step
+QuadricRead.conic_bound -> QuadricRead.single_balance
+QuadricRead.conic_bound -> QuadricRead.mass_add
+QuadricRead.all_cost -> QuadricRead.front_bound
+QuadricRead.all_cost -> QuadricRead.corner_cost
+QuadricRead.surface_limit -> QuadricRead.accum
+QuadricRead.surface_limit -> QuadricRead.conic_bound
+QuadricRead.surface_clear -> QuadricRead.surface_limit
+QuadricRead.surface_clear -> QuadricRead.zero_from
+QuadricRead.surface_sum -> QuadricRead.all_cost
+QuadricRead.surface_sum -> QuadricRead.surface_limit
+QuadricRead.three_limit -> QuadricRead.surface_sum
+QuadricRead.three_limit -> QuadricRead.accum
+QuadricRead.three_clear -> QuadricRead.three_limit
+QuadricRead.three_clear -> QuadricRead.zero_from
+QuadricRead.resolution_clear -> QuadricRead.three_clear
+QuadricRead.resolution_clear -> QuadricRead.surface_clear
+QuadricRead.resolution_clear -> QuadricRead.three_clear -> QuadricRead.three_limit -> QuadricRead.accum
+QuadricRead.resolution_clear -> QuadricRead.three_clear -> QuadricRead.three_limit -> QuadricRead.surface_sum -> QuadricRead.all_cost
+QuadricRead.resolution_clear -> QuadricRead.three_clear -> QuadricRead.three_limit -> QuadricRead.surface_sum -> QuadricRead.all_cost -> QuadricRead.front_bound
+QuadricRead.resolution_clear -> QuadricRead.three_clear -> QuadricRead.three_limit -> QuadricRead.surface_sum -> QuadricRead.all_cost -> QuadricRead.corner_cost
+QuadricRead.resolution_clear -> QuadricRead.surface_clear -> QuadricRead.surface_limit -> QuadricRead.conic_bound
+QuadricRead.resolution_clear -> QuadricRead.surface_clear -> QuadricRead.surface_limit -> QuadricRead.conic_bound -> QuadricRead.single_balance
+QuadricRead.resolution_clear -> QuadricRead.surface_clear -> QuadricRead.surface_limit -> QuadricRead.conic_bound -> QuadricRead.single_balance -> QuadricRead.account
+QuadricRead.lower_cost -> QuadricRead.balanced_bound
+QuadricRead.lower_cost -> QuadricRead.balanced_bound -> QuadricRead.energy_bound
+QuadricRead.lower_cost -> QuadricRead.balanced_bound -> QuadricRead.sum_signed
+Proof term paths PASS: 81
+Local module replay PASS 14
+leanchecker --fresh QuadricReadAudit
+replaying QuadricReadAudit with --fresh
+Kernel replay PASS

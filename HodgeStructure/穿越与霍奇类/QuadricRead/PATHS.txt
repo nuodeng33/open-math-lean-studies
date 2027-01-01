@@ -1,0 +1,110 @@
+import QuadricReadFlag
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["QuadricRead."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``QuadricRead.coeff_value ``QuadricRead.coeff_lift
+  proofChain env ``QuadricRead.coeff_value ``QuadricRead.coeff_boundary
+  proofChain env ``QuadricRead.coeff_value ``QuadricRead.coeff_pure
+  proofChain env ``QuadricRead.top_boundary ``QuadricRead.coeff_value
+  proofChain env ``QuadricRead.top_detect ``QuadricRead.top_exact
+  proofChain env ``QuadricRead.top_detect ``QuadricRead.top_boundary
+  proofChain env ``QuadricRead.top_detect ``QuadricRead.coeff_pure
+  proofChain env ``QuadricRead.read_section ``QuadricRead.coeff_pure
+  proofChain env ``QuadricRead.section_closed ``QuadricRead.top_closed
+  proofChain env ``QuadricRead.split_cohomology ``QuadricRead.read_section
+  proofChain env ``QuadricRead.split_cohomology ``QuadricRead.coeff_pure
+  proofChain env ``QuadricRead.coeff_exists ``QuadricRead.extend_coeff
+  proofChain env ``QuadricRead.has_retraction ``QuadricRead.coeff_exists
+  proofChain env ``QuadricRead.has_retraction ``QuadricRead.split_cohomology
+  proofChain env ``QuadricRead.survives ``QuadricRead.has_retraction
+  proofChain env ``QuadricRead.survives ``QuadricRead.read_section
+  proofChain env ``QuadricRead.ch_preimage ``QuadricRead.diff_lifts
+  proofChain env ``QuadricRead.double_eq ``QuadricRead.same_diff
+  proofChain env ``QuadricRead.double_eq ``QuadricRead.ch_preimage
+  proofChain env ``QuadricRead.negative ``QuadricRead.double_eq
+  proofChain env ``QuadricRead.double_formula ``QuadricRead.double_eq
+  proofChain env ``QuadricRead.double_formula ``QuadricRead.ch_preimage
+  proofChain env ``QuadricRead.diff_natural ``QuadricRead.double_eq
+  proofChain env ``QuadricRead.diff_natural ``QuadricRead.ch_preimage
+  proofChain env ``QuadricRead.diff_twist ``QuadricRead.double_eq
+  proofChain env ``QuadricRead.diff_twist ``QuadricRead.same_diff
+  proofChain env ``QuadricRead.diff_reduced ``QuadricRead.double_eq
+  proofChain env ``QuadricRead.into_character ``QuadricRead.double_formula
+  proofChain env ``QuadricRead.into_character ``QuadricRead.quarter_quadruple
+  proofChain env ``QuadricRead.into_sign ``QuadricRead.negative
+  proofChain env ``QuadricRead.into_zero ``QuadricRead.diff_reduced
+  proofChain env ``QuadricRead.into_natural ``QuadricRead.diff_natural
+  proofChain env ``QuadricRead.integral_summand ``QuadricRead.has_retraction
+  proofChain env ``QuadricRead.integral_summand ``QuadricRead.coeff_exists
+  proofChain env ``QuadricRead.integral_summand ``QuadricRead.read_section
+  proofChain env ``QuadricRead.integral_summand ``QuadricRead.into_character
+  proofChain env ``QuadricRead.integral_summand ``QuadricRead.diff_twist
+  proofChain env ``QuadricRead.integral_summand ``QuadricRead.same_diff
+  proofChain env ``QuadricRead.integral_summand ``QuadricRead.diff_lifts
+  proofChain env ``QuadricRead.integral_summand ``QuadricRead.quarter_quadruple
+  proofChain env ``QuadricRead.integral_summand ``QuadricRead.negative
+  proofChain env ``QuadricRead.steps_stable ``QuadricRead.steps_onto
+  proofChain env ``QuadricRead.steps_stable ``QuadricRead.stable_kernels
+  proofChain env ``QuadricRead.steps_stable ``QuadricRead.steps_succ
+  proofChain env ``QuadricRead.all_steps ``QuadricRead.steps_stable
+  proofChain env ``QuadricRead.all_onto ``QuadricRead.all_steps
+  proofChain env ``QuadricRead.stable_quotients ``QuadricRead.all_onto
+  proofChain env ``QuadricRead.stable_quotients ``QuadricRead.stable_kernels
+  proofChain env ``QuadricRead.stable_quotients ``QuadricRead.steps_onto
+  proofChain env ``QuadricRead.energy_bound ``QuadricRead.energy_add
+  proofChain env ``QuadricRead.balanced_bound ``QuadricRead.sum_signed
+  proofChain env ``QuadricRead.balanced_bound ``QuadricRead.energy_bound
+  proofChain env ``QuadricRead.erase_small ``QuadricRead.energy_add
+  proofChain env ``QuadricRead.single_balance ``QuadricRead.account
+  proofChain env ``QuadricRead.single_balance ``QuadricRead.mass_step
+  proofChain env ``QuadricRead.conic_bound ``QuadricRead.single_balance
+  proofChain env ``QuadricRead.conic_bound ``QuadricRead.mass_add
+  proofChain env ``QuadricRead.all_cost ``QuadricRead.front_bound
+  proofChain env ``QuadricRead.all_cost ``QuadricRead.corner_cost
+  proofChain env ``QuadricRead.surface_limit ``QuadricRead.accum
+  proofChain env ``QuadricRead.surface_limit ``QuadricRead.conic_bound
+  proofChain env ``QuadricRead.surface_clear ``QuadricRead.surface_limit
+  proofChain env ``QuadricRead.surface_clear ``QuadricRead.zero_from
+  proofChain env ``QuadricRead.surface_sum ``QuadricRead.all_cost
+  proofChain env ``QuadricRead.surface_sum ``QuadricRead.surface_limit
+  proofChain env ``QuadricRead.three_limit ``QuadricRead.surface_sum
+  proofChain env ``QuadricRead.three_limit ``QuadricRead.accum
+  proofChain env ``QuadricRead.three_clear ``QuadricRead.three_limit
+  proofChain env ``QuadricRead.three_clear ``QuadricRead.zero_from
+  proofChain env ``QuadricRead.resolution_clear ``QuadricRead.three_clear
+  proofChain env ``QuadricRead.resolution_clear ``QuadricRead.surface_clear
+  proofChain env ``QuadricRead.resolution_clear ``QuadricRead.accum
+  proofChain env ``QuadricRead.resolution_clear ``QuadricRead.all_cost
+  proofChain env ``QuadricRead.resolution_clear ``QuadricRead.front_bound
+  proofChain env ``QuadricRead.resolution_clear ``QuadricRead.corner_cost
+  proofChain env ``QuadricRead.resolution_clear ``QuadricRead.conic_bound
+  proofChain env ``QuadricRead.resolution_clear ``QuadricRead.single_balance
+  proofChain env ``QuadricRead.resolution_clear ``QuadricRead.account
+  proofChain env ``QuadricRead.lower_cost ``QuadricRead.balanced_bound
+  proofChain env ``QuadricRead.lower_cost ``QuadricRead.energy_bound
+  proofChain env ``QuadricRead.lower_cost ``QuadricRead.sum_signed
