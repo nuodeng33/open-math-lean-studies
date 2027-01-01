@@ -1,0 +1,36 @@
+import TenRoot
+
+#print axioms FermatSigns.mass
+#print axioms FermatSigns.change
+#print axioms FermatSigns.spanTwo
+#print axioms FermatSigns.parity
+#print axioms FermatSigns.one_span
+#print axioms FermatSigns.sum_span
+#print axioms FermatSigns.circle
+#print axioms FermatSigns.no_short_circle
+#print axioms FermatSigns.ones
+#print axioms FermatSigns.swap
+#print axioms FermatSigns.xor_parity
+#print axioms FermatSigns.odd_column
+#print axioms FermatSigns.eliminate_seven
+#print axioms FermatSigns.testSign
+#print axioms FermatSigns.test_pair
+#print axioms FermatSigns.counts
+#print axioms FermatSigns.grid_seven
+#print axioms FermatSigns.mark
+#print axioms FermatSigns.occupied
+#print axioms FermatSigns.mark_anti
+#print axioms FermatSigns.signs_change
+#print axioms FermatSigns.eliminate_seventeen
+#print axioms FermatSigns.uniform
+#print axioms FermatSigns.total
+#print axioms FermatSigns.const_five
+#print axioms FermatSigns.two_laps
+#print axioms FermatSigns.eliminate_eleven
+#print axioms FermatSigns.eliminate_thirteen
+#print axioms FermatSigns.separated
+#print axioms FermatSigns.roots_seventy
+#print axioms FermatSigns.roots_first
+#print axioms FermatSigns.roots_second
+#print axioms FermatSigns.productN
+#print axioms FermatSigns.multiplicities

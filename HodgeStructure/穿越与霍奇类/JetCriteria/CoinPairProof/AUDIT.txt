@@ -1,0 +1,56 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CoinWord 0038596e6c39541ae966f0e92d795576fb664d5ecffa0974d31b548935b5533b
+CoinRule 7561a45587ded12cf6f975d30b67867443f5bcdc80509d2c46572057cb61e017
+CoinFamily fbed7ed1159c4b376111b3d336fb62ad5917afd6154420406f9cf968aca8fa9a
+CoinSixtyEight d49874f83882caf2c62d912f08583be561bab2f7aac38ae407783732cfa71c8c
+CoinBridge 4cb08f6770dc778785d85d4c1551b8fe0c19234d045fcb4a8d0ecf3e54b39871
+CoinPairAudit 0aaa72675e98abf5595dcd60dbc6a60375cca0a8f882fc9c6057553b267c6415
+'CoinWord.concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinWord.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinRule.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinRule.bit' does not depend on any axioms
+'CoinRule.spreadZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinRule.permSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinRule.madeZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinRule.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinFamily.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinSixtyEight.tag' does not depend on any axioms
+'CoinSixtyEight.leftCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinSixtyEight.rightCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinSixtyEight.conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinBridge.tag204' does not depend on any axioms
+'CoinBridge.blocked204' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinBridge.insPerm' does not depend on any axioms
+'CoinBridge.sortedPerm' does not depend on any axioms
+'CoinBridge.identity204' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinBridge.addList' depends on axioms: [propext]
+'CoinBridge.eraseList' depends on axioms: [propext]
+'CoinBridge.transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 21 declarations
+Clean build PASS (local files)
+Inspector 85a0546ad6ee56b79c5e1927291db3443633caf5435ac5f3dc66ea791bafc8c8
+CoinSixtyEight.conclusion -> CoinRule.excluded -> CoinRule.madeZero -> CoinWord.concat
+CoinSixtyEight.conclusion -> CoinRule.excluded -> CoinRule.madeZero -> CoinRule.opposite
+CoinSixtyEight.conclusion -> CoinRule.excluded -> CoinRule.madeZero -> CoinRule.spreadZero -> CoinRule.bit
+CoinSixtyEight.conclusion -> CoinRule.excluded -> CoinRule.madeZero -> CoinRule.spreadZero
+CoinSixtyEight.conclusion -> CoinRule.excluded -> CoinRule.madeZero -> CoinRule.permSum
+CoinSixtyEight.conclusion -> CoinRule.excluded -> CoinRule.madeZero
+CoinSixtyEight.conclusion -> CoinRule.excluded
+CoinSixtyEight.conclusion -> CoinSixtyEight.tag
+CoinSixtyEight.conclusion -> CoinSixtyEight.leftCheck
+CoinSixtyEight.conclusion -> CoinSixtyEight.rightCheck
+CoinBridge.transfers -> CoinBridge.blocked204 -> CoinBridge.tag204
+CoinBridge.transfers -> CoinBridge.blocked204
+CoinBridge.transfers -> CoinBridge.identity204 -> CoinBridge.sortedPerm -> CoinBridge.insPerm
+CoinBridge.transfers -> CoinBridge.identity204 -> CoinBridge.sortedPerm
+CoinBridge.transfers -> CoinBridge.identity204
+CoinBridge.transfers -> CoinBridge.addList
+CoinBridge.transfers -> CoinBridge.eraseList
+Proof term paths PASS: 17
+Local module replay PASS 6
+leanchecker --fresh CoinPairAudit
+replaying CoinPairAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 2300

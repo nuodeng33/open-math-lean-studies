@@ -1,0 +1,40 @@
+import TenRoot
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FermatSigns."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FermatSigns.eliminate_seventeen ``FermatSigns.no_short_circle
+  proofChain env ``FermatSigns.eliminate_seventeen ``FermatSigns.mark_anti
+  proofChain env ``FermatSigns.eliminate_seventeen ``FermatSigns.signs_change
+  proofChain env ``FermatSigns.eliminate_seventeen ``FermatSigns.parity
+  proofChain env ``FermatSigns.eliminate_seventeen ``FermatSigns.sum_span
+  proofChain env ``FermatSigns.eliminate_seventeen ``FermatSigns.one_span
+  proofChain env ``FermatSigns.grid_seven ``FermatSigns.counts
+  proofChain env ``FermatSigns.grid_seven ``FermatSigns.eliminate_seven
+  proofChain env ``FermatSigns.grid_seven ``FermatSigns.odd_column
+  proofChain env ``FermatSigns.grid_seven ``FermatSigns.xor_parity
+  proofChain env ``FermatSigns.eliminate_eleven ``FermatSigns.uniform
+  proofChain env ``FermatSigns.eliminate_eleven ``FermatSigns.two_laps

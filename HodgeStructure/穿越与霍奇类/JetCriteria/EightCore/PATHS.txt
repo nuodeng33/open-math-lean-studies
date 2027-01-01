@@ -1,0 +1,167 @@
+import EightCoreAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["EightCore."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block0
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block1
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block2
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block3
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block4
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block5
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block6
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block7
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block8
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block9
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block10
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block11
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block12
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block13
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block14
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block15
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block16
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block17
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block18
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block19
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block20
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block21
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block22
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block23
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block24
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block25
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block26
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block27
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block28
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block29
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block30
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block31
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block32
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block33
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block34
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block35
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block36
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block37
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block38
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block39
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block40
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block41
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block42
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block43
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block44
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block45
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block46
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block47
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block48
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block49
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block50
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block51
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block52
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block53
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block54
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block55
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block56
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block57
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block58
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block59
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block60
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block61
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block62
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block63
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block64
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block65
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block66
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block67
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block68
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block69
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block70
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block71
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block72
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block73
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block74
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block75
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block76
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block77
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block78
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block79
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block80
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block81
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block82
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block83
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block84
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block85
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block86
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block87
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block88
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block89
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block90
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block91
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block92
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block93
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block94
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block95
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block96
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block97
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block98
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block99
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block100
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block101
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block102
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block103
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block104
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block105
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block106
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block107
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block108
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block109
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block110
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block111
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block112
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block113
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block114
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block115
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block116
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block117
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block118
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block119
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block120
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block121
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block122
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block123
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block124
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block125
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block126
+  proofChain env ``EightCore.normalized_minimum ``EightCore.block127
+  proofChain env ``EightCore.normalized_pair ``EightCore.short_pairs
+  proofChain env ``EightCore.normalized_pair ``EightCore.residue_pos
+  proofChain env ``EightCore.normalized_opposite ``EightCore.short_joint
+  proofChain env ``EightCore.normalized_double ``EightCore.short_joint
+  proofChain env ``EightCore.normalized_average ``EightCore.one_slot_control
+  proofChain env ``EightCore.normalized_three ``EightCore.residue_change
+  proofChain env ``EightCore.normalized_minimum ``EightCore.label_residue
+  proofChain env ``EightCore.normalized_pair ``EightCore.index_short
+  proofChain env ``EightCore.normalized_double ``EightCore.total_change
+  proofChain env ``EightCore.normalized_opposite ``EightCore.total_change

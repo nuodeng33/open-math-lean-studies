@@ -1,0 +1,65 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TenSign 2192b14faa14eb9f11fc998fc45521d1eeb47c53c80b3d75000e116e9f748f2c
+TenCircle 18263c6de4d60a66df8f9580c9f4c82c9f899ca8528bf43c0c173be698ee1589
+TenSeven 960d27a7822b71a1b2aea95b8a3f8f86bdf491f22189ac0dae4859ff50313656
+TenGrid 61d04338e9e7ada57d8689faa5b91998af6ca986d79c885a0084e819bbd51219
+TenRows 7d11a478238a4f719304c34bf2426adbf9c9791068054968fda936c861dab880
+TenFour c100773fc0233723ea462f3e1ee3e65049e0d3cbda452865de2474b99502f581
+TenRoot e35efc193088046ebcbf751794a92577b58e560c5673213bfffe4f92b5be67f9
+TenAudit c929c9a598b171f006b8a4690e91072b4f5697f8fd0a2766af0804f3f2831811
+'FermatSigns.mass' does not depend on any axioms
+'FermatSigns.change' does not depend on any axioms
+'FermatSigns.spanTwo' does not depend on any axioms
+'FermatSigns.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.one_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.sum_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.no_short_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.ones' does not depend on any axioms
+'FermatSigns.swap' does not depend on any axioms
+'FermatSigns.xor_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.odd_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.eliminate_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.testSign' does not depend on any axioms
+'FermatSigns.test_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.grid_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.mark' does not depend on any axioms
+'FermatSigns.occupied' does not depend on any axioms
+'FermatSigns.mark_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.signs_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.eliminate_seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.total' does not depend on any axioms
+'FermatSigns.const_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.two_laps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.eliminate_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.eliminate_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.separated' does not depend on any axioms
+'FermatSigns.roots_seventy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.roots_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.roots_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatSigns.productN' does not depend on any axioms
+'FermatSigns.multiplicities' does not depend on any axioms
+Axiom audit PASS: 34 declarations
+Clean build PASS (base and local files)
+Inspector 971ea7e16eee103d00d64e33be839ed1dd0ac4f6b0c3050053ec131c078c2a03
+FermatSigns.eliminate_seventeen -> FermatSigns.no_short_circle
+FermatSigns.eliminate_seventeen -> FermatSigns.mark_anti
+FermatSigns.eliminate_seventeen -> FermatSigns.signs_change
+FermatSigns.eliminate_seventeen -> FermatSigns.no_short_circle -> FermatSigns.circle -> FermatSigns.parity
+FermatSigns.eliminate_seventeen -> FermatSigns.no_short_circle -> FermatSigns.circle -> FermatSigns.sum_span
+FermatSigns.eliminate_seventeen -> FermatSigns.no_short_circle -> FermatSigns.circle -> FermatSigns.sum_span -> FermatSigns.one_span
+FermatSigns.grid_seven -> FermatSigns.counts
+FermatSigns.grid_seven -> FermatSigns.eliminate_seven
+FermatSigns.grid_seven -> FermatSigns.eliminate_seven -> FermatSigns.odd_column
+FermatSigns.grid_seven -> FermatSigns.eliminate_seven -> FermatSigns.odd_column -> FermatSigns.xor_parity
+FermatSigns.eliminate_eleven -> FermatSigns.uniform
+FermatSigns.eliminate_eleven -> FermatSigns.two_laps
+Proof term paths PASS: 12
+Additional module replay PASS 8
+leanchecker --fresh TenAudit
+replaying TenAudit with --fresh
+Kernel replay PASS
