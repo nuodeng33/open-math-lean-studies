@@ -1,0 +1,109 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CaSlots 22528c0ec3a8a4547de733efa299a92c03319eb91b08f5feab1dc573cec0a961
+CaSwap 1537e81429f78251eb623cd5d9b3a01eb1454b1eb1087e0ed1dd83df87755b21
+CaErase 1951b274323b91c51ddfcc1792f2e9776900befbd3a5df1602b39a5853e93f51
+CaCofactor c0ffd9d901ffd3018613eee3534112b988311c7485a3ebf3d3facd9c9d67ba83
+CaAnti 672e1270ed0d6fe8e4317fc02f3c2ead8858c39faafd2fadcf33b0e4980f2512
+CaExpand 43ddb45d2fd983782adf496ef1b8790fdf991d9e85ba7267198d8e3b3590fca8
+CaFunctional f5dce8dd35b4b765a581c3d5c1ee41d396b2e097282630c33ad46cc40a4b3dbf
+CaRead 68450e29432f528065bdb01eeb738602afda66c2aacbc5e5a57421badbe6146a
+CaUnits 7df14e8e757d8a5232ca933a9163c2c3b1a3a688cd9fd781379d8a89e22d80b8
+CaPacked ed6cc92ab7c0591d9c14c5c09c48a9d26b55c323cdeee6b45c483b9c2fb922f1
+CaFormula 16528098e1b1f0f9d4f996dc78b34bf2be647f39b7781a6b8ba708607289f746
+CaSplit 852fe5e8bc5cd39a2a33deeef2d6bfdb3dc2e36a61c537221947f5847332fbdf
+CaScale 49f7c31a1b6616a23d56427d0bd6bfedccbf5215cae285098d49088e80059431
+CaTop 9a8020aaa28aba9fc4b5e8bfb87f35513c0f23da561ee5eb0de2c44fe4655d00
+CaTransport af8a16d530756fe5f27abf95dabfad890084d6791f2aa032ade55cd443c83817
+CaBasis 0d69e3441bf36ab103d79173cc203eda03cd27d511806c184761233a25448c7c
+CaSeries 8f4426806427323c4a9135e107f9cb851ac3f8a4ee7523a6154b1cb7b25ecc54
+CaExact 003093fca418d07d004988ab7065296ad2702498c9ef770132cc8224f5345d1d
+CaAudit 2c6d4362b7addec2b08276b9d42d5fa6a046e3df9ad0236133d422c006b0ca7f
+'CanonicalRows.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.slots_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.slots_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.Data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.slots_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.slots_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.letters_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.letters_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.points_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.odd_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.pf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.scalar_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.odd_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.slots_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.total_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.minor_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.Reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.measure_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.read_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.slots_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.slots_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.point_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.packed_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.minor_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.minor_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.pf_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.minor_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.pf_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.Model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.Pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.pair_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.pf_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.Term' does not depend on any axioms
+'CanonicalRows.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalRows.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 48 declarations
+Clean build PASS (base and local files)
+Inspector c30211c8a39c0762087c88267dfaf3299abce21471f9e2a0a94b209668faaa48
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.read_slots -> CanonicalRows.letters_nil -> CanonicalRows.slots_nil
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.packed_slots -> CanonicalRows.slots_tail -> CanonicalRows.slots_cons
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.packed_slots -> CanonicalRows.point_power -> CanonicalRows.slots_point -> CanonicalRows.slots_swap
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.packed_slots -> CanonicalRows.point_power -> CanonicalRows.slots_point
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.read_slots -> CanonicalRows.letters_nil
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.read_slots -> CanonicalRows.measure_step -> CanonicalRows.collision -> CanonicalRows.letters_cons
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.read_slots -> CanonicalRows.measure_step -> CanonicalRows.collision -> CanonicalRows.points_expand
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.read_slots -> CanonicalRows.measure_step -> CanonicalRows.collision -> CanonicalRows.odd_drop
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.read_slots -> CanonicalRows.scalar_minor
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.read_slots -> CanonicalRows.measure_step -> CanonicalRows.collision -> CanonicalRows.odd_minor
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.read_slots -> CanonicalRows.measure_step -> CanonicalRows.collision -> CanonicalRows.slots_neg
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.read_slots -> CanonicalRows.measure_step -> CanonicalRows.collision -> CanonicalRows.total_step
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.read_slots -> CanonicalRows.measure_step -> CanonicalRows.collision
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.read_slots -> CanonicalRows.minor_apply
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.read_slots -> CanonicalRows.measure_step
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.read_slots
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.packed_slots -> CanonicalRows.slots_tail -> CanonicalRows.slots_units
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.packed_slots -> CanonicalRows.slots_tail
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.packed_slots -> CanonicalRows.point_power
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula -> CanonicalRows.packed_slots
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute -> CanonicalRows.formula
+CanonicalRows.canonical -> CanonicalRows.pf_one -> CanonicalRows.minor_zero
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.pf_split -> CanonicalRows.minor_split
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.pf_split
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.pf_scale -> CanonicalRows.minor_scale
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.pf_scale
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport -> CanonicalRows.compute
+CanonicalRows.canonical -> CanonicalRows.contract -> CanonicalRows.transport
+CanonicalRows.canonical -> CanonicalRows.pair_length
+CanonicalRows.canonical -> CanonicalRows.pf_one
+CanonicalRows.canonical -> CanonicalRows.contract
+Proof term paths PASS: 31
+Additional module replay PASS 19
+leanchecker --fresh CaAudit
+replaying CaAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,45 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+OrderReadCore 76fb17b0988523f8f38ede685b52668cd1eb1bf1e653273935ed8ef3cd51079b
+OrderReadTrace a25c5b5e2f69fda2c3087be9737f56c3406d024e99eecb4b7671442d7c47d047
+OrderReadBlocks 77c4a74626e2438f8cdd5b9d4afe297efc19323cf98e03b3b3a7601a9de0920e
+OrderReadMain cf335a2e08e1c869a6d56dbe164e4e5cbbda226156174e2a37601bd718b60659
+OrderReadAudit ab81496e807561da9d8eef0dd918c378a46fe4bcf4e332b7b5c488a2cbe1948f
+'OrderRead.fixed_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderRead.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderRead.same_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderRead.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderRead.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderRead.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderRead.trace_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderRead.on_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderRead.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderRead.all_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderRead.marked_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderRead.preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderRead.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderRead.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderRead.by_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 15 declarations
+Clean build PASS (local files)
+Inspector 28f11d2cb775c02bbfa21a1d8c2510d68330e5b017c0119f7d03f15d6401010a
+OrderRead.price -> OrderRead.fixed_mem
+OrderRead.price -> OrderRead.both -> OrderRead.faithful
+OrderRead.price -> OrderRead.both -> OrderRead.same_columns
+OrderRead.price -> OrderRead.both
+OrderRead.price -> OrderRead.paired -> OrderRead.square
+OrderRead.price -> OrderRead.paired
+OrderRead.price -> OrderRead.trace_inj
+OrderRead.price -> OrderRead.on_cover
+OrderRead.price -> OrderRead.radical
+OrderRead.build -> OrderRead.all_image
+OrderRead.build -> OrderRead.marked_image
+OrderRead.build -> OrderRead.preserved
+OrderRead.build -> OrderRead.by_pairs
+Proof term paths PASS: 13
+Local module replay PASS 5
+leanchecker --fresh OrderReadAudit
+replaying OrderReadAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3813

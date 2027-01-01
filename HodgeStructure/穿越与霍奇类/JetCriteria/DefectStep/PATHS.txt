@@ -1,0 +1,63 @@
+import DefectStepAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["DefectStep."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``DefectStep.Model.full_iff ``DefectStep.Model.full_to_vanish
+  proofChain env ``DefectStep.Model.full_iff ``DefectStep.Model.relation
+  proofChain env ``DefectStep.Model.full_iff ``DefectStep.Model.descent
+  proofChain env ``DefectStep.Model.full_iff ``DefectStep.Model.from_special
+  proofChain env ``DefectStep.Model.full_iff ``DefectStep.Model.in_betti
+  proofChain env ``DefectStep.Model.full_iff ``DefectStep.Model.restriction_zero
+  proofChain env ``DefectStep.Model.full_iff ``DefectStep.Model.algebraic_iff
+  proofChain env ``DefectStep.Tower.full_recover ``DefectStep.Model.full_to_vanish
+  proofChain env ``DefectStep.Tower.full_recover ``DefectStep.Tower.recover
+  proofChain env ``DefectStep.Tower.full_recover ``DefectStep.Tower.at_top
+  proofChain env ``DefectStep.Tower.full_recover ``DefectStep.raise_step
+  proofChain env ``DefectStep.Tower.full_recover ``DefectStep.Line.rule
+  proofChain env ``DefectStep.Tower.full_recover ``DefectStep.Line.first
+  proofChain env ``DefectStep.Tower.full_recover ``DefectStep.Line.second
+  proofChain env ``DefectStep.Tower.full_recover ``DefectStep.Model.from_special
+  proofChain env ``DefectStep.Tower.full_recover ``DefectStep.Model.algebraic_iff
+  proofChain env ``DefectStep.Tower.full_recover ``DefectStep.Model.restriction_zero
+  proofChain env ``DefectStep.Tower.full_recover ``DefectStep.Model.in_betti
+  proofChain env ``DefectStep.Tower.full_recover ``DefectStep.Graded.all_steps
+  proofChain env ``DefectStep.Tower.full_recover ``DefectStep.Graded.fill
+  proofChain env ``DefectStep.Tower.full_recover ``DefectStep.Graded.shifted
+  proofChain env ``DefectStep.Tower.witness ``DefectStep.Tower.recover
+  proofChain env ``DefectStep.Tower.witness ``DefectStep.Tower.at_top
+  proofChain env ``DefectStep.Tower.witness ``DefectStep.raise_step
+  proofChain env ``DefectStep.Tower.witness ``DefectStep.Line.rule
+  proofChain env ``DefectStep.Tower.witness ``DefectStep.Line.first
+  proofChain env ``DefectStep.Tower.witness ``DefectStep.Line.second
+  proofChain env ``DefectStep.Tower.witness ``DefectStep.Model.from_special
+  proofChain env ``DefectStep.Tower.witness ``DefectStep.Model.algebraic_iff
+  proofChain env ``DefectStep.Tower.witness ``DefectStep.Model.restriction_zero
+  proofChain env ``DefectStep.Tower.witness ``DefectStep.Model.in_betti
+  proofChain env ``DefectStep.Tower.witness ``DefectStep.Graded.all_steps
+  proofChain env ``DefectStep.Tower.witness ``DefectStep.Graded.fill
+  proofChain env ``DefectStep.Tower.witness ``DefectStep.Graded.shifted

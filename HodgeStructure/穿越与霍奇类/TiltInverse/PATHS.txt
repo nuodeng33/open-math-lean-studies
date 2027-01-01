@@ -1,0 +1,142 @@
+import TiltInverseComplete
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["TiltInverse."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``TiltInverse.single_class ``TiltInverse.third_lowers
+  proofChain env ``TiltInverse.single_class ``TiltInverse.triple_chain
+  proofChain env ``TiltInverse.single_class ``TiltInverse.obtain_inverse
+  proofChain env ``TiltInverse.single_class ``TiltInverse.low_inverse
+  proofChain env ``TiltInverse.single_class ``TiltInverse.poly_inverse
+  proofChain env ``TiltInverse.single_class ``TiltInverse.on_span
+  proofChain env ``TiltInverse.single_class ``TiltInverse.interpolate
+  proofChain env ``TiltInverse.single_class ``TiltInverse.improve_mem
+  proofChain env ``TiltInverse.single_class ``TiltInverse.keep
+  proofChain env ``TiltInverse.single_class ``TiltInverse.add_new
+  proofChain env ``TiltInverse.single_class ``TiltInverse.eigen
+  proofChain env ``TiltInverse.single_class ``TiltInverse.many_steps
+  proofChain env ``TiltInverse.single_class ``TiltInverse.also_high
+  proofChain env ``TiltInverse.single_class ``TiltInverse.force_step
+  proofChain env ``TiltInverse.single_class ``TiltInverse.force
+  proofChain env ``TiltInverse.single_class ``TiltInverse.difference
+  proofChain env ``TiltInverse.single_class ``TiltInverse.observed
+  proofChain env ``TiltInverse.single_class ``TiltInverse.unique_chain
+  proofChain env ``TiltInverse.single_class ``TiltInverse.scaled_sees
+  proofChain env ``TiltInverse.single_class ``TiltInverse.scaled_power
+  proofChain env ``TiltInverse.single_class ``TiltInverse.first_zero
+  proofChain env ``TiltInverse.single_class ``TiltInverse.next_zero
+  proofChain env ``TiltInverse.single_class ``TiltInverse.expand
+  proofChain env ``TiltInverse.single_class ``TiltInverse.diff_geometric
+  proofChain env ``TiltInverse.single_class ``TiltInverse.upper_zero
+  proofChain env ``TiltInverse.single_class ``TiltInverse.upper_out
+  proofChain env ``TiltInverse.single_class ``TiltInverse.predicted_zero
+  proofChain env ``TiltInverse.single_class ``TiltInverse.predicted_one
+  proofChain env ``TiltInverse.single_class ``TiltInverse.reference
+  proofChain env ``TiltInverse.single_class ``TiltInverse.predicted_shift
+  proofChain env ``TiltInverse.single_class ``TiltInverse.start
+  proofChain env ``TiltInverse.single_class ``TiltInverse.finish
+  proofChain env ``TiltInverse.single_class ``TiltInverse.step
+  proofChain env ``TiltInverse.single_class ``TiltInverse.raw
+  proofChain env ``TiltInverse.single_class ``TiltInverse.denom
+  proofChain env ``TiltInverse.single_class ``TiltInverse.different
+  proofChain env ``TiltInverse.single_class ``TiltInverse.every_step
+  proofChain env ``TiltInverse.single_class ``TiltInverse.third_raw
+  proofChain env ``TiltInverse.single_class ``TiltInverse.triple_size
+  proofChain env ``TiltInverse.single_class ``TiltInverse.boundary_ineq
+  proofChain env ``TiltInverse.single_class ``TiltInverse.if_zero
+  proofChain env ``TiltInverse.single_class ``TiltInverse.reversed_top
+  proofChain env ``TiltInverse.single_class ``TiltInverse.q_three
+  proofChain env ``TiltInverse.single_class ``TiltInverse.good_tilt
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.two_classes
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.good_tilt
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.reverse_relation
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.combined
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.all_chains
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.swap_step
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.swap_coeff
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.safe_inv
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.adj_step
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.down_square
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.with_adj
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.obtain_inverse
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.low_inverse
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.poly_inverse
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.on_span
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.interpolate
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.improve_mem
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.keep
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.add_new
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.eigen
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.many_steps
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.also_high
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.force_step
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.force
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.difference
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.observed
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.unique_chain
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.scaled_sees
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.scaled_power
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.first_zero
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.next_zero
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.expand
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.diff_geometric
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.upper_zero
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.upper_out
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.predicted_zero
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.predicted_one
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.reference
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.predicted_shift
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.start
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.finish
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.step
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.raw
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.denom
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.different
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.positive
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.one_weight
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.both
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.two_gaps
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.if_zero
+  proofChain env ``TiltInverse.every_tilt ``TiltInverse.reversed_top
+  proofChain env ``TiltInverse.inverse_three ``TiltInverse.triple_chain
+  proofChain env ``TiltInverse.inverse_three ``TiltInverse.every_step
+  proofChain env ``TiltInverse.inverse_three ``TiltInverse.third_raw
+  proofChain env ``TiltInverse.inverse_three ``TiltInverse.boundary_ineq
+  proofChain env ``TiltInverse.inverse_three ``TiltInverse.obtain_inverse
+  proofChain env ``TiltInverse.inverse_tilt ``TiltInverse.all_chains
+  proofChain env ``TiltInverse.inverse_tilt ``TiltInverse.positive
+  proofChain env ``TiltInverse.inverse_tilt ``TiltInverse.one_weight
+  proofChain env ``TiltInverse.inverse_tilt ``TiltInverse.obtain_inverse
+  proofChain env ``TiltInverse.fixed_recursion ``TiltInverse.q_three
+  proofChain env ``TiltInverse.fixed_recursion ``TiltInverse.step
+  proofChain env ``TiltInverse.fixed_recursion ``TiltInverse.raw
+  proofChain env ``TiltInverse.fixed_recursion ``TiltInverse.denom
+  proofChain env ``TiltInverse.positive_tilt ``TiltInverse.positive
+  proofChain env ``TiltInverse.positive_tilt ``TiltInverse.good_tilt
+  proofChain env ``TiltInverse.positive_tilt ``TiltInverse.one_weight
+  proofChain env ``TiltInverse.positive_tilt ``TiltInverse.both
+  proofChain env ``TiltInverse.positive_tilt ``TiltInverse.two_gaps

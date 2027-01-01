@@ -1,0 +1,90 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+DefectStepBase d39287984c115f0298721ef10daa2faf8e65be5ddebd92217b762ccd983e55d4
+DefectStepLift a0b4d8382001e942443f322241772a79ffdc2f6c6351a8ab1e82a1bdff37e0d9
+DefectStepFull a11c91cd8a8df06580b720731ccf16f32e8f39f33b7d1a573bb2eab51f59dd45
+DefectStepLine 3ec4c013f6ad2549d3fee4af1b223b689936fe66675faa546c52463e3b486071
+DefectStepRaise 0f0d6c6bf3f5a5d355839c1e90d03ec0457afd0098ec20f77651c97e3b23525f
+DefectStepDescend ae98e5d195451edffd9fff945320a0503bd6c21d901f078892f49b8395e59dfc
+DefectStepMain 22ed23ea175e956ef56ba44dcd5b9418649725e2f9260e7ddd43a93986e872cd
+DefectStepAudit ef88adf47da842fb7ada8a3c1ccfc343768ba85383645c72dd25149c12d896ef
+'DefectStep.Graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Graded.OneStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Graded.Top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Graded.Hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Model.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Model.InBetti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Model.InAlgebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Model.Vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Model.Full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Model.Geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Model.full_to_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Model.restriction_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Model.in_betti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Model.algebraic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Model.from_special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Model.LiftAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Model.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Model.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Model.full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Line.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Line.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Line.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.raise_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Tower.Range' does not depend on any axioms
+'DefectStep.Tower.Conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Tower.Test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Tower.at_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Graded.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Graded.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Graded.Bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Graded.all_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Tower.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Tower.full_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefectStep.Tower.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 37 declarations
+Clean build PASS (local files)
+Inspector e9680fa6664f8a4e825e0ac2b3b87201a35e523b0ab68d1acac4af5977551c87
+DefectStep.Model.full_iff -> DefectStep.Model.full_to_vanish
+DefectStep.Model.full_iff -> DefectStep.Model.relation
+DefectStep.Model.full_iff -> DefectStep.Model.descent
+DefectStep.Model.full_iff -> DefectStep.Model.descent -> DefectStep.Model.from_special
+DefectStep.Model.full_iff -> DefectStep.Model.descent -> DefectStep.Model.from_special -> DefectStep.Model.in_betti
+DefectStep.Model.full_iff -> DefectStep.Model.descent -> DefectStep.Model.restriction_zero
+DefectStep.Model.full_iff -> DefectStep.Model.descent -> DefectStep.Model.from_special -> DefectStep.Model.algebraic_iff
+DefectStep.Tower.full_recover -> DefectStep.Model.full_to_vanish
+DefectStep.Tower.full_recover -> DefectStep.Tower.recover
+DefectStep.Tower.full_recover -> DefectStep.Tower.recover -> DefectStep.Tower.at_top
+DefectStep.Tower.full_recover -> DefectStep.Tower.recover -> DefectStep.Tower.at_top -> DefectStep.raise_step
+DefectStep.Tower.full_recover -> DefectStep.Tower.recover -> DefectStep.Tower.at_top -> DefectStep.raise_step -> DefectStep.Line.rule
+DefectStep.Tower.full_recover -> DefectStep.Tower.recover -> DefectStep.Tower.at_top -> DefectStep.raise_step -> DefectStep.Line.rule -> DefectStep.Line.first
+DefectStep.Tower.full_recover -> DefectStep.Tower.recover -> DefectStep.Tower.at_top -> DefectStep.raise_step -> DefectStep.Line.rule -> DefectStep.Line.second
+DefectStep.Tower.full_recover -> DefectStep.Tower.recover -> DefectStep.Tower.at_top -> DefectStep.Model.from_special
+DefectStep.Tower.full_recover -> DefectStep.Tower.recover -> DefectStep.Tower.at_top -> DefectStep.Model.from_special -> DefectStep.Model.algebraic_iff
+DefectStep.Tower.full_recover -> DefectStep.Tower.recover -> DefectStep.Tower.at_top -> DefectStep.Model.from_special -> DefectStep.Model.algebraic_iff -> DefectStep.Model.restriction_zero
+DefectStep.Tower.full_recover -> DefectStep.Tower.recover -> DefectStep.Tower.at_top -> DefectStep.Model.from_special -> DefectStep.Model.in_betti
+DefectStep.Tower.full_recover -> DefectStep.Tower.recover -> DefectStep.Graded.all_steps
+DefectStep.Tower.full_recover -> DefectStep.Tower.recover -> DefectStep.Graded.all_steps -> DefectStep.Graded.fill
+DefectStep.Tower.full_recover -> DefectStep.Tower.recover -> DefectStep.Graded.all_steps -> DefectStep.Graded.fill -> DefectStep.Graded.shifted
+DefectStep.Tower.witness -> DefectStep.Tower.recover
+DefectStep.Tower.witness -> DefectStep.Tower.recover -> DefectStep.Tower.at_top
+DefectStep.Tower.witness -> DefectStep.Tower.recover -> DefectStep.Tower.at_top -> DefectStep.raise_step
+DefectStep.Tower.witness -> DefectStep.Tower.recover -> DefectStep.Tower.at_top -> DefectStep.raise_step -> DefectStep.Line.rule
+DefectStep.Tower.witness -> DefectStep.Tower.recover -> DefectStep.Tower.at_top -> DefectStep.raise_step -> DefectStep.Line.rule -> DefectStep.Line.first
+DefectStep.Tower.witness -> DefectStep.Tower.recover -> DefectStep.Tower.at_top -> DefectStep.raise_step -> DefectStep.Line.rule -> DefectStep.Line.second
+DefectStep.Tower.witness -> DefectStep.Tower.recover -> DefectStep.Tower.at_top -> DefectStep.Model.from_special
+DefectStep.Tower.witness -> DefectStep.Tower.recover -> DefectStep.Tower.at_top -> DefectStep.Model.from_special -> DefectStep.Model.algebraic_iff
+DefectStep.Tower.witness -> DefectStep.Tower.recover -> DefectStep.Tower.at_top -> DefectStep.Model.from_special -> DefectStep.Model.algebraic_iff -> DefectStep.Model.restriction_zero
+DefectStep.Tower.witness -> DefectStep.Tower.recover -> DefectStep.Tower.at_top -> DefectStep.Model.from_special -> DefectStep.Model.in_betti
+DefectStep.Tower.witness -> DefectStep.Tower.recover -> DefectStep.Graded.all_steps
+DefectStep.Tower.witness -> DefectStep.Tower.recover -> DefectStep.Graded.all_steps -> DefectStep.Graded.fill
+DefectStep.Tower.witness -> DefectStep.Tower.recover -> DefectStep.Graded.all_steps -> DefectStep.Graded.fill -> DefectStep.Graded.shifted
+Proof term paths PASS: 34
+Local module replay PASS 8
+leanchecker --fresh DefectStepAudit
+replaying DefectStepAudit with --fresh
+Kernel replay PASS

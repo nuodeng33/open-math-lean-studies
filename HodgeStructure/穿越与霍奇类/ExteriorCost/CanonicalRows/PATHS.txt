@@ -1,0 +1,59 @@
+import CaExact
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["CanonicalRows."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.slots_nil
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.slots_cons
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.slots_swap
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.slots_point
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.letters_nil
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.letters_cons
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.points_expand
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.odd_drop
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.scalar_minor
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.odd_minor
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.slots_neg
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.total_step
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.collision
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.minor_apply
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.measure_step
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.read_slots
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.slots_units
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.slots_tail
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.point_power
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.packed_slots
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.formula
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.minor_zero
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.minor_split
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.pf_split
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.minor_scale
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.pf_scale
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.compute
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.transport
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.pair_length
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.pf_one
+  proofChain env ``CanonicalRows.canonical ``CanonicalRows.contract
