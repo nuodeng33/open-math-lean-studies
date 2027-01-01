@@ -1,0 +1,100 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FilteredFormBase 53b6e3f01978dd9e8c8332dab2652626995296e5ca4e642d0eea0d38c3fb18f5
+FilteredFormSplit ef71c4f66f8c53b79f3039fab6e40aad8cbbd1639223c3b085e4fbd005bce4fb
+FilteredFormPull dd2e9ae35ef7719d5f3ca08373d99c7e1f13240a7052dc63c887578a8ae234fa
+FilteredFormLevel 958cdb2ecceb8f2939e6f8f8c1c91bba36b183efd5ccad94a257c9edfc0a74f2
+FilteredFormDescend 7c0fc8e15330c419620f5a3d399b79570200ae1b57afdf39ed68f2d059c6ad33
+FilteredFormStrict 2b1843448a6952d5ca72ab0da2bdb2ea666b306c51d01248acb2d765b96964a1
+FilteredFormIteration a00d4f4d40e0b4434676a6e478ddd5a542088d113ed2437f5c62a78b1123baf0
+FilteredFormVanishing a833291bbe0bb216b15494098ee9c26ab5ae4fcbcfee5b1823f6c0f693aa48ad
+FilteredFormVertex 7ac33565c1a7c7f79d468dce2a55c349fa795b846b99377449ebc74b831425ce
+FilteredFormLift e6415445e619113c65923ed8e4a72a4c78cc1743ee630a8947df06df1511df99
+FilteredFormTuple 0083d911a05c949dc3c57cbedfcd5399e9414ac3c2605b84f26878518a112ba2
+FilteredFormTotal ec2163464e5897522fe0df9222b32f2c7ad698334d3d519cf82b5701e73b3c02
+FilteredFormEntry 2abd76bb830adb9edf13499cbe701a9c7dadbf71e819dd7022a3d686b320f53f
+FilteredFormProduct 42e50e84f8071e509482b6e9ede5bcbb7fe572054af6a5c842aea798fa937794
+FilteredFormChain e865696ecaca5ffa752101e7b2aab5aff84f249f316c1aa4f4a77d5ea5c5dfac
+FilteredFormEnd 010cf50ea62a3b0bec66328c131b5f6eca54f4be1bd08ad12b514047396f6131
+FilteredFormFinal 0b0d8153aedf88a36d778eb10ae2d358ac171cdcd8c003d4db150eff565dadba
+FilteredFormAudit e3fea7a50a695b2c665ffcc1458b916653f8d59b77ecef8a426bd56005540c8e
+'FilteredForm.split_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.upper_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.full_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.zero_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.lift_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.test_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.power_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.against' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.dual_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.lift_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.lift_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.tuple_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.tuple_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.wt_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilteredForm.tensor_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 26 declarations
+Clean build PASS (local files)
+Inspector fa1da54e465d8f879b8d643c345d16f4ee61c7ce2baae27054d56fa9553f0159
+FilteredForm.against -> FilteredForm.power_zero -> FilteredForm.steps -> FilteredForm.descends -> FilteredForm.upper_lift -> FilteredForm.representatives -> FilteredForm.split_form
+FilteredForm.against -> FilteredForm.power_zero -> FilteredForm.steps -> FilteredForm.descends -> FilteredForm.upper_lift -> FilteredForm.representatives
+FilteredForm.against -> FilteredForm.power_zero -> FilteredForm.zero_end -> FilteredForm.member
+FilteredForm.against -> FilteredForm.power_zero -> FilteredForm.steps -> FilteredForm.descends -> FilteredForm.upper_lift
+FilteredForm.against -> FilteredForm.power_zero -> FilteredForm.full_start
+FilteredForm.against -> FilteredForm.power_zero -> FilteredForm.zero_end
+FilteredForm.against -> FilteredForm.power_zero -> FilteredForm.steps -> FilteredForm.descends -> FilteredForm.test_zero -> FilteredForm.lift_pair
+FilteredForm.against -> FilteredForm.power_zero -> FilteredForm.steps -> FilteredForm.descends -> FilteredForm.test_zero
+FilteredForm.against -> FilteredForm.power_zero -> FilteredForm.steps -> FilteredForm.descends
+FilteredForm.against -> FilteredForm.power_zero -> FilteredForm.steps
+FilteredForm.against -> FilteredForm.power_zero
+FilteredForm.tensor_nilpotent -> FilteredForm.words
+FilteredForm.tensor_nilpotent -> FilteredForm.words -> FilteredForm.deadline
+FilteredForm.tensor_nilpotent -> FilteredForm.words -> FilteredForm.deadline -> FilteredForm.height
+FilteredForm.tensor_nilpotent -> FilteredForm.words -> FilteredForm.deadline -> FilteredForm.wt_range
+FilteredForm.tensor_nilpotent -> FilteredForm.words -> FilteredForm.deadline -> FilteredForm.height -> FilteredForm.factor
+FilteredForm.tensor_nilpotent -> FilteredForm.words -> FilteredForm.rises
+FilteredForm.tensor_nilpotent -> FilteredForm.words -> FilteredForm.rises -> FilteredForm.weight_sum
+FilteredForm.tensor_nilpotent -> FilteredForm.words -> FilteredForm.rises -> FilteredForm.tuple_second
+FilteredForm.tensor_nilpotent -> FilteredForm.words -> FilteredForm.rises -> FilteredForm.tuple_first
+FilteredForm.tensor_nilpotent -> FilteredForm.words -> FilteredForm.rises -> FilteredForm.tuple_first -> FilteredForm.lift_first
+FilteredForm.tensor_nilpotent -> FilteredForm.words -> FilteredForm.rises -> FilteredForm.tuple_second -> FilteredForm.lift_second
+FilteredForm.tensor_nilpotent -> FilteredForm.words -> FilteredForm.rises -> FilteredForm.tuple_second -> FilteredForm.lift_second -> FilteredForm.dual_level
+FilteredForm.tensor_nilpotent -> FilteredForm.words -> FilteredForm.rises -> FilteredForm.tuple_second -> FilteredForm.lift_second -> FilteredForm.dual_level -> FilteredForm.exact_test
+FilteredForm.tensor_nilpotent -> FilteredForm.words -> FilteredForm.rises -> FilteredForm.tuple_second -> FilteredForm.lift_second -> FilteredForm.dual_level -> FilteredForm.exact_test -> FilteredForm.upper_lift
+FilteredForm.tensor_nilpotent -> FilteredForm.words -> FilteredForm.rises -> FilteredForm.tuple_first -> FilteredForm.lift_first -> FilteredForm.member
+FilteredForm.tensor_nilpotent -> FilteredForm.words -> FilteredForm.rises -> FilteredForm.tuple_second -> FilteredForm.lift_second -> FilteredForm.dual_level -> FilteredForm.exact_test -> FilteredForm.upper_lift -> FilteredForm.representatives
+FilteredForm.tensor_nilpotent -> FilteredForm.words -> FilteredForm.rises -> FilteredForm.tuple_second -> FilteredForm.lift_second -> FilteredForm.dual_level -> FilteredForm.exact_test -> FilteredForm.upper_lift -> FilteredForm.representatives -> FilteredForm.split_form
+FilteredForm.power_zero -> FilteredForm.steps
+FilteredForm.power_zero -> FilteredForm.zero_end
+FilteredForm.power_zero -> FilteredForm.steps -> FilteredForm.descends
+FilteredForm.power_zero -> FilteredForm.steps -> FilteredForm.descends -> FilteredForm.test_zero
+FilteredForm.power_zero -> FilteredForm.steps -> FilteredForm.descends -> FilteredForm.test_zero -> FilteredForm.lift_pair
+FilteredForm.power_zero -> FilteredForm.full_start
+FilteredForm.power_zero -> FilteredForm.steps -> FilteredForm.descends -> FilteredForm.upper_lift
+FilteredForm.power_zero -> FilteredForm.steps -> FilteredForm.descends -> FilteredForm.upper_lift -> FilteredForm.representatives
+FilteredForm.power_zero -> FilteredForm.steps -> FilteredForm.descends -> FilteredForm.upper_lift -> FilteredForm.representatives -> FilteredForm.split_form
+FilteredForm.words -> FilteredForm.rises
+FilteredForm.words -> FilteredForm.deadline -> FilteredForm.height
+FilteredForm.words -> FilteredForm.rises -> FilteredForm.weight_sum
+FilteredForm.words -> FilteredForm.deadline -> FilteredForm.wt_range
+FilteredForm.words -> FilteredForm.rises -> FilteredForm.tuple_second -> FilteredForm.lift_second
+FilteredForm.words -> FilteredForm.rises -> FilteredForm.tuple_second -> FilteredForm.lift_second -> FilteredForm.dual_level -> FilteredForm.exact_test -> FilteredForm.upper_lift -> FilteredForm.representatives -> FilteredForm.split_form
+FilteredForm.words -> FilteredForm.deadline -> FilteredForm.height -> FilteredForm.factor
+FilteredForm.words -> FilteredForm.rises -> FilteredForm.tuple_first -> FilteredForm.lift_first -> FilteredForm.member
+Proof term paths PASS: 45
+Local module replay PASS 18
+leanchecker --fresh FilteredFormAudit
+replaying FilteredFormAudit with --fresh
+Kernel replay PASS

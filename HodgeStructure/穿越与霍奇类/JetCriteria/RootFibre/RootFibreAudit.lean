@@ -1,0 +1,29 @@
+import RootFibreMain
+
+#print axioms RootFibre.q
+#print axioms RootFibre.On
+#print axioms RootFibre.dx
+#print axioms RootFibre.dy
+#print axioms RootFibre.da
+#print axioms RootFibre.db
+#print axioms RootFibre.square
+#print axioms RootFibre.land
+#print axioms RootFibre.quad_nonzero
+#print axioms RootFibre.first_nonzero
+#print axioms RootFibre.slope
+#print axioms RootFibre.tangentX
+#print axioms RootFibre.minusTangentY
+#print axioms RootFibre.tangent_eq
+#print axioms RootFibre.x_composed
+#print axioms RootFibre.y_composed
+#print axioms RootFibre.splitB
+#print axioms RootFibre.twistD
+#print axioms RootFibre.coefficients
+#print axioms RootFibre.scales
+#print axioms RootFibre.turnD
+#print axioms RootFibre.turnScale
+#print axioms RootFibre.Twice
+#print axioms RootFibre.twice_of_turn
+#print axioms RootFibre.turnA
+#print axioms RootFibre.turnB
+#print axioms RootFibre.quartic_twist

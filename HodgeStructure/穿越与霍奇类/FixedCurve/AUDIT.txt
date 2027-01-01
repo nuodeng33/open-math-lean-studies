@@ -1,0 +1,119 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FixedCurveBase 3a08e4fc4a599a6678659e2c8926004506fba740e9dbaf2fe48b0526c1688e3b
+FixedCurveConic 8cdf118d76e6fb881443cb6d5360f9e0faec1a1a66c104b17144e87d9b58c17b
+FixedCurveCurve 0aa26f215c5f6256ac7418fd613c5381567c298b6da23a8c34a7b0fddba25db3
+FixedCurveOpposite 3795eb3e03eebf5c070fad40762acc228a534e855f421523e0efab411ad9ab35
+FixedCurveBlow d6613e5aa8a34fd0cec98e3cc81adc1d116dfa8dbb856a55105306d22704f05b
+FixedCurveBoth adc00ca33ab205967b3d44e555e2035f9227999098174b1698c26be57ba8d4ff
+FixedCurveReturn 7cdc9388dac6c1f1c02ea601b1c81864857d294b9fb314a1b5270a9c0358adeb
+FixedCurveAdmissible 7cda408a741e624e47a208d8eb51599b21307f4655d15c9d4e564d5dc66f2d84
+FixedCurveCycle 967ddf348624fa024022eb0caef3d232fe9bb4815094e2f3eac6f806edf22aa1
+FixedCurveInject 7cf373d69807503b75731eab947942469b4a643d019f5f1ea8663a1d704ef86d
+FixedCurveTests 3d61bb1f512072f10c3e7efd8ca8e17754cec6bd8c4c74a846a01573c4a97cac
+FixedCurveGenerate 284e603b2a5fe42725831468a48017cd5dc262a13b205559492747cdb231178c
+FixedCurveMain 97c6d7d18a4474e782e6015c6e07c9fcb05257a803fd69d63d9051bbe44b0642
+FixedCurveAdjoint adc8d9e12f6bdf439e5ca78d974fa6487473684de3f9f459dd53d40ccb155b76
+FixedCurvePush 920e4ff9297f5e1e3b58d9144839c95b90ab5a09fc94f7de3a735a449fad3b54
+FixedCurveCompare eafee5ef48cff185bbb7afbfffa876e09792cbe82eaf0f4a886ded06ec682de0
+FixedCurveComplete af8fe3ff7067fba6a27947b572c859a224c18bcc4435b81daec4c0806d7c2d82
+FixedCurveDetect 5f10077cea1cf6e721dc4dac78d695d6ef283480eaf6f72e4a5ab28144ee30b1
+FixedCurveAudit f4d9e7efdd85175ba650f2282c44793ca6a6d9f31497f3ab3c14f9b9bb854ca5
+'FixedCurve.line_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.eta_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.no_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.neg_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.fixes_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.retraces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.two_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.read_send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.send_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.linear_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.sends_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.recovers_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.difference_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.preimage_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.recover_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.zero_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.exact_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.dual_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.dual_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.adj_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.adj_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.adj_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.adj_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.compare_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.recover_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.original_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.detection_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.new_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCurve.exists_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 35 declarations
+Clean build PASS (local files)
+Inspector c308a7c98f2d44f32c78598ae5129b3c845a4be59e40effaeb545937945e0280
+FixedCurve.original_defect -> FixedCurve.dual_quotient
+FixedCurve.original_defect -> FixedCurve.dual_quotient -> FixedCurve.dual_image
+FixedCurve.original_defect -> FixedCurve.dual_quotient -> FixedCurve.dual_image -> FixedCurve.exact_failure
+FixedCurve.original_defect -> FixedCurve.dual_quotient -> FixedCurve.dual_image -> FixedCurve.missed
+FixedCurve.original_defect -> FixedCurve.dual_quotient -> FixedCurve.dual_image -> FixedCurve.missed -> FixedCurve.zero_test
+FixedCurve.original_defect -> FixedCurve.dual_quotient -> FixedCurve.dual_image -> FixedCurve.missed -> FixedCurve.zero_test -> FixedCurve.vanishes
+FixedCurve.original_defect -> FixedCurve.dual_quotient -> FixedCurve.dual_image -> FixedCurve.exact_failure -> FixedCurve.sends_cycles
+FixedCurve.original_defect -> FixedCurve.dual_quotient -> FixedCurve.dual_image -> FixedCurve.missed -> FixedCurve.recovers_cycles
+FixedCurve.original_defect -> FixedCurve.dual_quotient -> FixedCurve.dual_image -> FixedCurve.exact_failure -> FixedCurve.read_send
+FixedCurve.original_defect -> FixedCurve.dual_quotient -> FixedCurve.dual_image -> FixedCurve.exact_failure -> FixedCurve.read_send -> FixedCurve.two_coeff
+FixedCurve.original_defect -> FixedCurve.dual_quotient -> FixedCurve.dual_image -> FixedCurve.exact_failure -> FixedCurve.read_send -> FixedCurve.two_coeff -> FixedCurve.retraces
+FixedCurve.original_defect -> FixedCurve.dual_quotient -> FixedCurve.dual_image -> FixedCurve.exact_failure -> FixedCurve.read_send -> FixedCurve.two_coeff -> FixedCurve.fixes_pair
+FixedCurve.original_defect -> FixedCurve.dual_quotient -> FixedCurve.dual_image -> FixedCurve.exact_failure -> FixedCurve.read_send -> FixedCurve.two_coeff -> FixedCurve.fixes_pair -> FixedCurve.neg_eta
+FixedCurve.original_defect -> FixedCurve.dual_quotient -> FixedCurve.dual_image -> FixedCurve.exact_failure -> FixedCurve.read_send -> FixedCurve.two_coeff -> FixedCurve.eta_pair
+FixedCurve.original_defect -> FixedCurve.dual_quotient -> FixedCurve.dual_image -> FixedCurve.exact_failure -> FixedCurve.read_send -> FixedCurve.two_coeff -> FixedCurve.line_pair
+FixedCurve.original_defect -> FixedCurve.compare_forms
+FixedCurve.original_defect -> FixedCurve.compare_forms -> FixedCurve.adj_pair
+FixedCurve.original_defect -> FixedCurve.compare_forms -> FixedCurve.adj_pair -> FixedCurve.adj_eta
+FixedCurve.original_defect -> FixedCurve.compare_forms -> FixedCurve.adj_pair -> FixedCurve.adj_line
+FixedCurve.original_defect -> FixedCurve.compare_forms -> FixedCurve.adj_pair -> FixedCurve.adj_cover
+FixedCurve.detection_iff -> FixedCurve.recover_source
+FixedCurve.detection_iff -> FixedCurve.recover_source -> FixedCurve.enough
+FixedCurve.detection_iff -> FixedCurve.exact_failure -> FixedCurve.missed
+FixedCurve.detection_iff -> FixedCurve.exact_failure
+FixedCurve.detection_iff -> FixedCurve.compare_forms
+FixedCurve.detection_iff -> FixedCurve.exact_failure -> FixedCurve.read_send
+FixedCurve.detection_iff -> FixedCurve.exact_failure -> FixedCurve.read_send -> FixedCurve.two_coeff -> FixedCurve.retraces
+FixedCurve.detection_iff -> FixedCurve.exact_failure -> FixedCurve.read_send -> FixedCurve.two_coeff -> FixedCurve.fixes_pair
+FixedCurve.detection_iff -> FixedCurve.exact_failure -> FixedCurve.read_send -> FixedCurve.two_coeff -> FixedCurve.eta_pair
+FixedCurve.detection_iff -> FixedCurve.exact_failure -> FixedCurve.read_send -> FixedCurve.two_coeff -> FixedCurve.line_pair
+FixedCurve.detection_iff -> FixedCurve.compare_forms -> FixedCurve.adj_pair
+FixedCurve.new_direction -> FixedCurve.recovers_cycles
+FixedCurve.new_direction -> FixedCurve.adj_pair
+FixedCurve.new_direction -> FixedCurve.adj_pair -> FixedCurve.adj_eta
+FixedCurve.new_direction -> FixedCurve.adj_pair -> FixedCurve.adj_line
+FixedCurve.new_direction -> FixedCurve.adj_pair -> FixedCurve.adj_cover
+FixedCurve.exists_kernel -> FixedCurve.recover_source
+FixedCurve.exists_kernel -> FixedCurve.vanishes
+FixedCurve.exists_kernel -> FixedCurve.recover_source -> FixedCurve.enough
+FixedCurve.exists_kernel -> FixedCurve.recover_source -> FixedCurve.enough -> FixedCurve.missed -> FixedCurve.zero_test
+FixedCurve.exists_kernel -> FixedCurve.recover_source -> FixedCurve.enough -> FixedCurve.missed -> FixedCurve.recovers_cycles
+FixedCurve.exists_kernel -> FixedCurve.recover_source -> FixedCurve.compare_forms -> FixedCurve.adj_pair
+FixedCurve.multiplier -> FixedCurve.read_send
+FixedCurve.multiplier -> FixedCurve.adj_pair
+FixedCurve.multiplier -> FixedCurve.read_send -> FixedCurve.two_coeff -> FixedCurve.eta_pair
+FixedCurve.multiplier -> FixedCurve.read_send -> FixedCurve.two_coeff -> FixedCurve.line_pair
+FixedCurve.linear_split -> FixedCurve.read_send
+FixedCurve.linear_split -> FixedCurve.read_send -> FixedCurve.two_coeff
+FixedCurve.linear_split -> FixedCurve.read_send -> FixedCurve.two_coeff -> FixedCurve.retraces
+FixedCurve.preimage_cycles -> FixedCurve.cycle_iff
+FixedCurve.preimage_cycles -> FixedCurve.cycle_iff -> FixedCurve.sends_cycles
+FixedCurve.preimage_cycles -> FixedCurve.cycle_iff -> FixedCurve.recovers_cycles
+FixedCurve.difference_iff -> FixedCurve.cycle_iff
+FixedCurve.difference_iff -> FixedCurve.cycle_iff -> FixedCurve.read_send
+Proof term paths PASS: 54
+Local module replay PASS 19
+leanchecker --fresh FixedCurveAudit
+replaying FixedCurveAudit with --fresh
+Kernel replay PASS

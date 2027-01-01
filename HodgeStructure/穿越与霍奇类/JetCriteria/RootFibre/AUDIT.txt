@@ -1,0 +1,59 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+RootFibreBase 94045bab2080adb5a63afd6e686ffac9a49298bae0d709d82f6ef013ecc7b6fe
+RootFibreTangent 9015e9b70a44beef97cd13af371f5093261420a3f838afa3b9e526ef51a70cfc
+RootFibreSecond 1f6b8f083639c3bb55c686ed5c632d7cbc80e946848bca189b2c3896b9550943
+RootFibreScale 562a103b4d6e1c7064158d2d2b20547afdc9aacc14f2e96b610a4db625753671
+RootFibreTwice 843d040d73216cedba74e19d0f37255067f17b63f2327043cd3bcb6887ee870d
+RootFibreMain a3f09e173157500ea46b27e855eb6c02012fcfd8b8b0c682fcb81d18196b12fc
+RootFibreAudit 47f554a4fa5d0608e7ea3cc380cb4bf355decd77098ecee82c68c7377cf51ac3
+'RootFibre.q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.On' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.dx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.dy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.da' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.db' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.land' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.quad_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.first_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.tangentX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.minusTangentY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.tangent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.x_composed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.y_composed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.splitB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.twistD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.turnD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.turnScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.Twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.twice_of_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.turnA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.turnB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootFibre.quartic_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 27 declarations
+Clean build PASS (local files)
+Inspector 6dfa92b84da32816ba68b6384754cddf488c3d5bf66e26f952935ae60eb65c15
+RootFibre.quartic_twist -> RootFibre.twice_of_turn -> RootFibre.land -> RootFibre.square
+RootFibre.quartic_twist -> RootFibre.twice_of_turn -> RootFibre.land
+RootFibre.quartic_twist -> RootFibre.twice_of_turn -> RootFibre.first_nonzero -> RootFibre.quad_nonzero
+RootFibre.quartic_twist -> RootFibre.twice_of_turn -> RootFibre.first_nonzero
+RootFibre.quartic_twist -> RootFibre.twice_of_turn -> RootFibre.x_composed -> RootFibre.tangent_eq
+RootFibre.quartic_twist -> RootFibre.twice_of_turn -> RootFibre.x_composed
+RootFibre.quartic_twist -> RootFibre.twice_of_turn -> RootFibre.y_composed
+RootFibre.quartic_twist -> RootFibre.twice_of_turn -> RootFibre.coefficients
+RootFibre.quartic_twist -> RootFibre.twice_of_turn -> RootFibre.scales
+RootFibre.quartic_twist -> RootFibre.turnA -> RootFibre.turnD
+RootFibre.quartic_twist -> RootFibre.turnA -> RootFibre.turnScale
+RootFibre.quartic_twist -> RootFibre.twice_of_turn
+RootFibre.quartic_twist -> RootFibre.turnA
+RootFibre.quartic_twist -> RootFibre.turnB
+Proof term paths PASS: 14
+Local module replay PASS 7
+leanchecker --fresh RootFibreAudit
+replaying RootFibreAudit with --fresh
+Kernel replay PASS

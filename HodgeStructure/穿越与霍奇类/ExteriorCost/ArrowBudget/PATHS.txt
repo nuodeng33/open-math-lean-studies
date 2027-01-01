@@ -1,0 +1,63 @@
+import AbBounds
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ArrowBudget."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.points
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.repro
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.expand
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.test
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.local_eq
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.account
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.clean
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.price
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.lower
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.mass_repeat
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.mass_add
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.four
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.marks
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.gval
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.mature
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.rows
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.build
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.size
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.tight
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.unique_count
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.equality
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.arithmetic
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.safe
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.two
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.rigidity
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.half_zero
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.plus_zero
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.weighted_count
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.root_count
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.ledger
+  proofChain env ``ArrowBudget.optimum ``ArrowBudget.prepared
+  proofChain env ``ArrowBudget.sextic_spectrum ``ArrowBudget.spectrum
+  proofChain env ``ArrowBudget.sextic_spectrum ``ArrowBudget.allowed
+  proofChain env ``ArrowBudget.sextic ``ArrowBudget.ledger
+  proofChain env ``ArrowBudget.forced ``ArrowBudget.order

@@ -1,0 +1,46 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SeamChain b83d8842e91e926a3b1a16b9a14e34143eddcb537d5795bff12d69c845e03f10
+SeamDrop f36a93a16cc0147e93ea85bdab249dd73e10dc3a07ab15f6496daf3cd3141197
+SeamKeys c4fad9038f9d1ecc4d60744967fb8660e8778f5dc995be1ade25f21d0643bcb0
+SeamAll 40c4257943371467016056a57ff616b7f384d0ca8c9e217b400ceca4dd42bfa3
+SeamAudit ef6af791c9d401167bd8d4e80a24d71ae3efaf51eb461e5f073b5616a9131096
+'Seam.opposite' depends on axioms: [propext]
+'Seam.common' depends on axioms: [propext]
+'Seam.cut_eq' depends on axioms: [propext]
+'Seam.propagated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.down_two' does not depend on any axioms
+'Seam.peel' does not depend on any axioms
+'Seam.reduce_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.drop_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.roll' does not depend on any axioms
+'Seam.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.bound_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.every_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.sparse_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 15 declarations
+Clean build PASS (local files)
+Inspector 0a24dba6e316c9477dc3dd90d19d4deec6345610d2fb3f6d1fed05cfe1e8d59c
+Seam.sparse_transfer -> Seam.every_length -> Seam.extract -> Seam.reach -> Seam.propagated -> Seam.cut_eq -> Seam.opposite
+Seam.sparse_transfer -> Seam.every_length -> Seam.extract -> Seam.reach -> Seam.propagated -> Seam.cut_eq -> Seam.common
+Seam.sparse_transfer -> Seam.every_length -> Seam.extract -> Seam.reach -> Seam.propagated -> Seam.cut_eq
+Seam.sparse_transfer -> Seam.every_length -> Seam.extract -> Seam.reach -> Seam.propagated
+Seam.sparse_transfer -> Seam.every_length -> Seam.extract -> Seam.reach
+Seam.sparse_transfer -> Seam.every_length -> Seam.extract -> Seam.reduce_count -> Seam.peel -> Seam.down_two
+Seam.sparse_transfer -> Seam.every_length -> Seam.extract -> Seam.reduce_count -> Seam.peel
+Seam.sparse_transfer -> Seam.every_length -> Seam.extract -> Seam.reduce_count
+Seam.sparse_transfer -> Seam.every_length -> Seam.shape -> Seam.drop_front
+Seam.sparse_transfer -> Seam.every_length -> Seam.shape -> Seam.roll
+Seam.sparse_transfer -> Seam.every_length -> Seam.extract
+Seam.sparse_transfer -> Seam.every_length -> Seam.shape
+Seam.sparse_transfer -> Seam.every_length -> Seam.bound_list
+Seam.sparse_transfer -> Seam.every_length
+Proof term paths PASS: 14
+Local module replay PASS 5
+leanchecker --fresh SeamAudit
+replaying SeamAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 2807

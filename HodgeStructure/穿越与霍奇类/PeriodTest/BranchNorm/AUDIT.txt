@@ -1,0 +1,38 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+BranchNormMove 55925b78d1337522bc70585789014782c61283292cec2e98946479b040f8b9b9
+BranchNormBlock f0417ce029ce8dd4fea536eb35b96dcbe42a5791ea8073fa90be9161564c2b45
+BranchNormProduct 75bd80b9d4d4b467f1466d7fa1c1a0530764515ed0c5c98eb1f72ed370646742
+BranchNormMain 68e6821b109f3498fa3c10b1caf8d5ca38cf2fce880d15f5389a77929dc60b94
+BranchNormSplit 6702c124ce300c2a0c651fa3a926b6592defe6512cf62158e72fea8921e3bfc3
+BranchNormAudit 23795cc9de0704561fba6e3bd6cad744af350f8f34634d7ca2b0f4c24c16aa2c
+'BranchNorm.near_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchNorm.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchNorm.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchNorm.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchNorm.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchNorm.corrected_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchNorm.local_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchNorm.add_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchNorm.row_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchNorm.split_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchNorm.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 11 declarations
+Clean build PASS (local files)
+Inspector a71fc5e53fa313798395e5a452ed8ac3edbd0cc12f260e8771dce75459d8a2b2
+BranchNorm.local_lift -> BranchNorm.scaled -> BranchNorm.near_unit
+BranchNorm.local_lift -> BranchNorm.block -> BranchNorm.move
+BranchNorm.local_lift -> BranchNorm.block
+BranchNorm.local_lift -> BranchNorm.normalize
+BranchNorm.local_lift -> BranchNorm.scaled
+BranchNorm.local_lift -> BranchNorm.corrected_product
+BranchNorm.adjust -> BranchNorm.add_unit
+BranchNorm.adjust -> BranchNorm.row_witness
+BranchNorm.adjust -> BranchNorm.split_change
+BranchNorm.adjust -> BranchNorm.add_unit -> BranchNorm.near_unit
+Proof term paths PASS: 10
+Local module replay PASS 6
+leanchecker --fresh BranchNormAudit
+replaying BranchNormAudit with --fresh
+Kernel replay PASS

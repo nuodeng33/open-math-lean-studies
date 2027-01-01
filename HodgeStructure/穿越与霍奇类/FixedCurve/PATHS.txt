@@ -1,0 +1,83 @@
+import FixedCurveDetect
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FixedCurve."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.dual_quotient
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.dual_image
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.exact_failure
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.missed
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.zero_test
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.vanishes
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.sends_cycles
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.recovers_cycles
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.read_send
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.two_coeff
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.retraces
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.fixes_pair
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.neg_eta
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.eta_pair
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.line_pair
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.compare_forms
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.adj_pair
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.adj_eta
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.adj_line
+  proofChain env ``FixedCurve.original_defect ``FixedCurve.adj_cover
+  proofChain env ``FixedCurve.detection_iff ``FixedCurve.recover_source
+  proofChain env ``FixedCurve.detection_iff ``FixedCurve.enough
+  proofChain env ``FixedCurve.detection_iff ``FixedCurve.missed
+  proofChain env ``FixedCurve.detection_iff ``FixedCurve.exact_failure
+  proofChain env ``FixedCurve.detection_iff ``FixedCurve.compare_forms
+  proofChain env ``FixedCurve.detection_iff ``FixedCurve.read_send
+  proofChain env ``FixedCurve.detection_iff ``FixedCurve.retraces
+  proofChain env ``FixedCurve.detection_iff ``FixedCurve.fixes_pair
+  proofChain env ``FixedCurve.detection_iff ``FixedCurve.eta_pair
+  proofChain env ``FixedCurve.detection_iff ``FixedCurve.line_pair
+  proofChain env ``FixedCurve.detection_iff ``FixedCurve.adj_pair
+  proofChain env ``FixedCurve.new_direction ``FixedCurve.recovers_cycles
+  proofChain env ``FixedCurve.new_direction ``FixedCurve.adj_pair
+  proofChain env ``FixedCurve.new_direction ``FixedCurve.adj_eta
+  proofChain env ``FixedCurve.new_direction ``FixedCurve.adj_line
+  proofChain env ``FixedCurve.new_direction ``FixedCurve.adj_cover
+  proofChain env ``FixedCurve.exists_kernel ``FixedCurve.recover_source
+  proofChain env ``FixedCurve.exists_kernel ``FixedCurve.vanishes
+  proofChain env ``FixedCurve.exists_kernel ``FixedCurve.enough
+  proofChain env ``FixedCurve.exists_kernel ``FixedCurve.zero_test
+  proofChain env ``FixedCurve.exists_kernel ``FixedCurve.recovers_cycles
+  proofChain env ``FixedCurve.exists_kernel ``FixedCurve.adj_pair
+  proofChain env ``FixedCurve.multiplier ``FixedCurve.read_send
+  proofChain env ``FixedCurve.multiplier ``FixedCurve.adj_pair
+  proofChain env ``FixedCurve.multiplier ``FixedCurve.eta_pair
+  proofChain env ``FixedCurve.multiplier ``FixedCurve.line_pair
+  proofChain env ``FixedCurve.linear_split ``FixedCurve.read_send
+  proofChain env ``FixedCurve.linear_split ``FixedCurve.two_coeff
+  proofChain env ``FixedCurve.linear_split ``FixedCurve.retraces
+  proofChain env ``FixedCurve.preimage_cycles ``FixedCurve.cycle_iff
+  proofChain env ``FixedCurve.preimage_cycles ``FixedCurve.sends_cycles
+  proofChain env ``FixedCurve.preimage_cycles ``FixedCurve.recovers_cycles
+  proofChain env ``FixedCurve.difference_iff ``FixedCurve.cycle_iff
+  proofChain env ``FixedCurve.difference_iff ``FixedCurve.read_send

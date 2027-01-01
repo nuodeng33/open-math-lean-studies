@@ -1,0 +1,131 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+AbFlows 3134f27e97955198c72f7f4cdd039844368eb0e5c89481d4303cbf88b41528fa
+AbTests bbd5f0331f4ac110461c1ea3d09d959c52ea10ab6e8fe78d644fdc0c333b766e
+AbPrice b569949b6d95b88d5b044ebdfad4910a6aea3cfd369a1a36d8695c60c6c95dc0
+AbFill 623f6454c705a264cb9d3a1ff6d631ebfb416e5d8bb5cb0095340f358111d0b1
+AbFixed 0968db7d801c53d749cef7e8ba7e9db73f9659fcd01f3d28441f8521c4b335bb
+AbFamily 851569b635972604acd87861426cd42ebfeabe5dd17c92347a32cff0e74a97a0
+AbFermat 40a9f7effdf361f58d78ae1015140b4c6319e7e4880dbedb90f287ea598c58ee
+AbSharp 608dfb0e3eb9ee05e64619ab9b1c5bcc25cf4ee9918ae956e7f5bd74d677c647
+AbBounds 6377d23a344183744ea3d72bd3299c9a0c4ccb4aa41e60ff7ac8c2144cbc9dd5
+AbAudit d8376b0fcc9dddf718a8841d281efee879d3af66cefad0cb86fd0aec586f0f57
+'ArrowBudget.Step' does not depend on any axioms
+'ArrowBudget.Table' does not depend on any axioms
+'ArrowBudget.degree' does not depend on any axioms
+'ArrowBudget.flow' does not depend on any axioms
+'ArrowBudget.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.mass' depends on axioms: [propext]
+'ArrowBudget.mass_cons' depends on axioms: [propext]
+'ArrowBudget.mass_zero' depends on axioms: [propext]
+'ArrowBudget.mass_add' depends on axioms: [propext]
+'ArrowBudget.mass_repeat' depends on axioms: [propext]
+'ArrowBudget.pt' does not depend on any axioms
+'ArrowBudget.Nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.Fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.repro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.local_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.gval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.mature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.qtr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.tag' does not depend on any axioms
+'ArrowBudget.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.unique_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.rank' does not depend on any axioms
+'ArrowBudget.odd' does not depend on any axioms
+'ArrowBudget.side' does not depend on any axioms
+'ArrowBudget.other' does not depend on any axioms
+'ArrowBudget.hodge' does not depend on any axioms
+'ArrowBudget.skip' does not depend on any axioms
+'ArrowBudget.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.wedge' does not depend on any axioms
+'ArrowBudget.half' does not depend on any axioms
+'ArrowBudget.twos' does not depend on any axioms
+'ArrowBudget.pairs' does not depend on any axioms
+'ArrowBudget.critical' does not depend on any axioms
+'ArrowBudget.half_zero' depends on axioms: [propext, Quot.sound]
+'ArrowBudget.plus_zero' depends on axioms: [propext, Quot.sound]
+'ArrowBudget.weighted_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.root_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.sextic_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.sextic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.modelH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArrowBudget.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 75 declarations
+Clean build PASS (base and local files)
+Inspector fefc7ca0cf32114502bf36c9036b3829d14f5961b29459c20bffd202880dbaf3
+ArrowBudget.optimum -> ArrowBudget.lower -> ArrowBudget.price -> ArrowBudget.test -> ArrowBudget.points
+ArrowBudget.optimum -> ArrowBudget.lower -> ArrowBudget.price -> ArrowBudget.test -> ArrowBudget.repro
+ArrowBudget.optimum -> ArrowBudget.lower -> ArrowBudget.price -> ArrowBudget.test -> ArrowBudget.expand
+ArrowBudget.optimum -> ArrowBudget.lower -> ArrowBudget.price -> ArrowBudget.test
+ArrowBudget.optimum -> ArrowBudget.lower -> ArrowBudget.price -> ArrowBudget.account -> ArrowBudget.local_eq
+ArrowBudget.optimum -> ArrowBudget.lower -> ArrowBudget.price -> ArrowBudget.account
+ArrowBudget.optimum -> ArrowBudget.lower -> ArrowBudget.clean
+ArrowBudget.optimum -> ArrowBudget.lower -> ArrowBudget.price
+ArrowBudget.optimum -> ArrowBudget.lower
+ArrowBudget.optimum -> ArrowBudget.prepared -> ArrowBudget.build -> ArrowBudget.mature -> ArrowBudget.mass_repeat
+ArrowBudget.optimum -> ArrowBudget.prepared -> ArrowBudget.build -> ArrowBudget.mature -> ArrowBudget.mass_add
+ArrowBudget.optimum -> ArrowBudget.prepared -> ArrowBudget.build -> ArrowBudget.marks -> ArrowBudget.four
+ArrowBudget.optimum -> ArrowBudget.prepared -> ArrowBudget.build -> ArrowBudget.marks
+ArrowBudget.optimum -> ArrowBudget.prepared -> ArrowBudget.build -> ArrowBudget.mature -> ArrowBudget.gval
+ArrowBudget.optimum -> ArrowBudget.prepared -> ArrowBudget.build -> ArrowBudget.mature
+ArrowBudget.optimum -> ArrowBudget.prepared -> ArrowBudget.build -> ArrowBudget.rows
+ArrowBudget.optimum -> ArrowBudget.prepared -> ArrowBudget.build
+ArrowBudget.optimum -> ArrowBudget.prepared -> ArrowBudget.size
+ArrowBudget.optimum -> ArrowBudget.ledger -> ArrowBudget.rigidity -> ArrowBudget.equality -> ArrowBudget.tight
+ArrowBudget.optimum -> ArrowBudget.ledger -> ArrowBudget.rigidity -> ArrowBudget.equality -> ArrowBudget.unique_count
+ArrowBudget.optimum -> ArrowBudget.ledger -> ArrowBudget.rigidity -> ArrowBudget.equality
+ArrowBudget.optimum -> ArrowBudget.arithmetic
+ArrowBudget.optimum -> ArrowBudget.prepared -> ArrowBudget.safe
+ArrowBudget.optimum -> ArrowBudget.ledger -> ArrowBudget.rigidity -> ArrowBudget.two
+ArrowBudget.optimum -> ArrowBudget.ledger -> ArrowBudget.rigidity
+ArrowBudget.optimum -> ArrowBudget.ledger -> ArrowBudget.half_zero
+ArrowBudget.optimum -> ArrowBudget.ledger -> ArrowBudget.weighted_count -> ArrowBudget.plus_zero
+ArrowBudget.optimum -> ArrowBudget.ledger -> ArrowBudget.weighted_count
+ArrowBudget.optimum -> ArrowBudget.ledger -> ArrowBudget.root_count
+ArrowBudget.optimum -> ArrowBudget.ledger
+ArrowBudget.optimum -> ArrowBudget.prepared
+ArrowBudget.sextic_spectrum -> ArrowBudget.allowed -> ArrowBudget.spectrum
+ArrowBudget.sextic_spectrum -> ArrowBudget.allowed
+ArrowBudget.sextic -> ArrowBudget.ledger
+ArrowBudget.forced -> ArrowBudget.order
+Proof term paths PASS: 35
+Additional module replay PASS 10
+leanchecker --fresh AbAudit
+replaying AbAudit with --fresh
+Kernel replay PASS

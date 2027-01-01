@@ -1,0 +1,37 @@
+import FixedCurveDetect
+
+#print axioms FixedCurve.line_pair
+#print axioms FixedCurve.eta_pair
+#print axioms FixedCurve.no_axes
+#print axioms FixedCurve.neg_eta
+#print axioms FixedCurve.fixes_pair
+#print axioms FixedCurve.retraces
+#print axioms FixedCurve.two_coeff
+#print axioms FixedCurve.read_send
+#print axioms FixedCurve.send_inj
+#print axioms FixedCurve.linear_split
+#print axioms FixedCurve.sends_cycles
+#print axioms FixedCurve.recovers_cycles
+#print axioms FixedCurve.cycle_iff
+#print axioms FixedCurve.difference_iff
+#print axioms FixedCurve.preimage_cycles
+#print axioms FixedCurve.recover_all
+#print axioms FixedCurve.vanishes
+#print axioms FixedCurve.zero_test
+#print axioms FixedCurve.missed
+#print axioms FixedCurve.exact_failure
+#print axioms FixedCurve.dual_image
+#print axioms FixedCurve.dual_quotient
+#print axioms FixedCurve.enough
+#print axioms FixedCurve.product
+#print axioms FixedCurve.adj_eta
+#print axioms FixedCurve.adj_line
+#print axioms FixedCurve.adj_cover
+#print axioms FixedCurve.adj_pair
+#print axioms FixedCurve.compare_forms
+#print axioms FixedCurve.multiplier
+#print axioms FixedCurve.recover_source
+#print axioms FixedCurve.original_defect
+#print axioms FixedCurve.detection_iff
+#print axioms FixedCurve.new_direction
+#print axioms FixedCurve.exists_kernel
