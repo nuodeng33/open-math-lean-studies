@@ -1,0 +1,204 @@
+import LiftWitnessMain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    match info with
+    | .thmInfo _ | .defnInfo _ => pure ()
+    | _ => continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["LiftWitness."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``LiftWitness.split ``LiftWitness.read_forget
+  proofChain env ``LiftWitness.split ``LiftWitness.ambiguity_mod
+  proofChain env ``LiftWitness.split ``LiftWitness.fibre
+  proofChain env ``LiftWitness.split ``LiftWitness.residual_eq
+  proofChain env ``LiftWitness.split ``LiftWitness.ambiguity
+  proofChain env ``LiftWitness.split ``LiftWitness.restore_read
+  proofChain env ``LiftWitness.split ``LiftWitness.read_restore
+  proofChain env ``LiftWitness.split ``LiftWitness.residual_ker
+  proofChain env ``LiftWitness.identify ``LiftWitness.torsion_parts
+  proofChain env ``LiftWitness.identify ``LiftWitness.split
+  proofChain env ``LiftWitness.identify ``LiftWitness.ambiguity
+  proofChain env ``LiftWitness.identify ``LiftWitness.killed
+  proofChain env ``LiftWitness.identify ``LiftWitness.emit_iff
+  proofChain env ``LiftWitness.bijective ``LiftWitness.total
+  proofChain env ``LiftWitness.bijective ``LiftWitness.reduce_inj
+  proofChain env ``LiftWitness.bijective ``LiftWitness.emit_iff
+  proofChain env ``LiftWitness.bijective ``LiftWitness.reduce_mk
+  proofChain env ``LiftWitness.silent_pair ``LiftWitness.bijective
+  proofChain env ``LiftWitness.silent_pair ``LiftWitness.total
+  proofChain env ``LiftWitness.silent_pair ``LiftWitness.no_other_low
+  proofChain env ``LiftWitness.silent_pair ``LiftWitness.rest_iff
+  proofChain env ``LiftWitness.silent_pair ``LiftWitness.rest_forget
+  proofChain env ``LiftWitness.silent_pair ``LiftWitness.residual_apply
+  proofChain env ``LiftWitness.silent_pair ``LiftWitness.no_low
+  proofChain env ``LiftWitness.silent_pair ``LiftWitness.distinct_scale
+  proofChain env ``LiftWitness.silent_pair ``LiftWitness.step_emit
+  proofChain env ``LiftWitness.silent_pair ``LiftWitness.rest_step
+  proofChain env ``LiftWitness.silent_pair ``LiftWitness.ambiguity_mod
+  proofChain env ``LiftWitness.all_steps ``LiftWitness.finite_tail
+  proofChain env ``LiftWitness.all_steps ``LiftWitness.no_other_repeat
+  proofChain env ``LiftWitness.all_steps ``LiftWitness.no_repeat
+  proofChain env ``LiftWitness.all_steps ``LiftWitness.step_congr
+  proofChain env ``LiftWitness.all_steps ``LiftWitness.rest_history
+  proofChain env ``LiftWitness.all_steps ``LiftWitness.rest_step
+  proofChain env ``LiftWitness.all_steps ``LiftWitness.rest_iff
+  proofChain env ``LiftWitness.all_steps ``LiftWitness.rest_probed
+  proofChain env ``LiftWitness.all_steps ``LiftWitness.raw_iter
+  proofChain env ``LiftWitness.all_steps ``LiftWitness.repeated
+  proofChain env ``LiftWitness.all_steps ``LiftWitness.killed
+  proofChain env ``LiftWitness.all_steps ``LiftWitness.emit_iff
+  proofChain env ``LiftWitness.all_steps ``LiftWitness.identify
+  proofChain env ``LiftWitness.all_steps ``LiftWitness.torsion_parts
+  proofChain env ``LiftWitness.all_steps ``LiftWitness.split
+  proofChain env ``LiftWitness.all_steps ``LiftWitness.ambiguity
+  proofChain env ``LiftWitness.repeat_exact ``LiftWitness.raw_iter
+  proofChain env ``LiftWitness.repeat_exact ``LiftWitness.step_emit
+  proofChain env ``LiftWitness.repeat_exact ``LiftWitness.killed
+  proofChain env ``LiftWitness.repeat_exact ``LiftWitness.emit_iff
+  proofChain env ``LiftWitness.equal_step ``LiftWitness.path
+  proofChain env ``LiftWitness.equal_step ``LiftWitness.raw_iter
+  proofChain env ``LiftWitness.equal_step ``LiftWitness.emit_iff
+  proofChain env ``LiftWitness.general_input ``LiftWitness.few_iff
+  proofChain env ``LiftWitness.general_input ``LiftWitness.collision_kills
+  proofChain env ``LiftWitness.general_input ``LiftWitness.collision_low
+  proofChain env ``LiftWitness.general_input ``LiftWitness.read_iter
+  proofChain env ``LiftWitness.general_input ``LiftWitness.raw_iter
+  proofChain env ``LiftWitness.general_input ``LiftWitness.distinct_scale
+  proofChain env ``LiftWitness.general_input ``LiftWitness.finite_steps
+  proofChain env ``LiftWitness.general_input ``LiftWitness.low_torsion
+  proofChain env ``LiftWitness.general_input ``LiftWitness.repeated
+  proofChain env ``LiftWitness.general_input ``LiftWitness.projected
+  proofChain env ``LiftWitness.general_input ``LiftWitness.killed
+  proofChain env ``LiftWitness.general_input ``LiftWitness.emit_iff
+  proofChain env ``LiftWitness.fixed_input ``LiftWitness.finite_criterion
+  proofChain env ``LiftWitness.fixed_input ``LiftWitness.torsion
+  proofChain env ``LiftWitness.fixed_input ``LiftWitness.killed
+  proofChain env ``LiftWitness.fixed_input ``LiftWitness.emit_iff
+  proofChain env ``LiftWitness.fixed_input ``LiftWitness.few_iff
+  proofChain env ``LiftWitness.fixed_input ``LiftWitness.collision_kills
+  proofChain env ``LiftWitness.fixed_input ``LiftWitness.collision_low
+  proofChain env ``LiftWitness.fixed_input ``LiftWitness.read_iter
+  proofChain env ``LiftWitness.fixed_input ``LiftWitness.finite_steps
+  proofChain env ``LiftWitness.fixed_input ``LiftWitness.raw_iter
+  proofChain env ``LiftWitness.fixed_input ``LiftWitness.seq_step
+  proofChain env ``LiftWitness.fixed_input ``LiftWitness.low_torsion
+  proofChain env ``LiftWitness.fixed_input ``LiftWitness.repeated
+  proofChain env ``LiftWitness.exact_repeat ``LiftWitness.collision_kills
+  proofChain env ``LiftWitness.exact_repeat ``LiftWitness.read_iter
+  proofChain env ``LiftWitness.exact_repeat ``LiftWitness.collision_low
+  proofChain env ``LiftWitness.exact_repeat ``LiftWitness.killed
+  proofChain env ``LiftWitness.exact_repeat ``LiftWitness.emit_iff
+  proofChain env ``LiftWitness.exact_repeat ``LiftWitness.low_torsion
+  proofChain env ``LiftWitness.least_layer ``LiftWitness.sharp
+  proofChain env ``LiftWitness.least_layer ``LiftWitness.before
+  proofChain env ``LiftWitness.least_layer ``LiftWitness.witness
+  proofChain env ``LiftWitness.least_layer ``LiftWitness.between
+  proofChain env ``LiftWitness.least_layer ``LiftWitness.cutoff
+  proofChain env ``LiftWitness.least_layer ``LiftWitness.upper
+  proofChain env ``LiftWitness.least_layer ``LiftWitness.keep
+  proofChain env ``LiftWitness.least_layer ``LiftWitness.reaches
+  proofChain env ``LiftWitness.least_layer ``LiftWitness.tower_flat
+  proofChain env ``LiftWitness.least_layer ``LiftWitness.silent
+  proofChain env ``LiftWitness.least_layer ``LiftWitness.further
+  proofChain env ``LiftWitness.least_layer ``LiftWitness.proper
+  proofChain env ``LiftWitness.least_layer ``LiftWitness.later_zero
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.first_least
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.first_bound
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.first_nonzero
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.settled_iff
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.room
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.keep_slot
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.only_here
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.owns
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.further
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.proper
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.keep
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.arbitrary_limit
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.series_head
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.head_series
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.compatible_series
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.tower_flat
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.silent
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.cutoff
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.upper
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.series_value
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.series_high
+  proofChain env ``LiftWitness.continuous_level ``LiftWitness.at_zero
+  proofChain env ``LiftWitness.compare_bijective ``LiftWitness.compare_mk
+  proofChain env ``LiftWitness.compare_bijective ``LiftWitness.all_quotients
+  proofChain env ``LiftWitness.compare_bijective ``LiftWitness.subtract
+  proofChain env ``LiftWitness.compare_bijective ``LiftWitness.support
+  proofChain env ``LiftWitness.compare_bijective ``LiftWitness.expand_all
+  proofChain env ``LiftWitness.compare_bijective ``LiftWitness.detect
+  proofChain env ``LiftWitness.trace_collapse ``LiftWitness.same_read
+  proofChain env ``LiftWitness.trace_collapse ``LiftWitness.subtract
+  proofChain env ``LiftWitness.trace_collapse ``LiftWitness.support
+  proofChain env ``LiftWitness.trace_collapse ``LiftWitness.expand_all
+  proofChain env ``LiftWitness.bridge_bijective ``LiftWitness.collect_onto
+  proofChain env ``LiftWitness.bridge_bijective ``LiftWitness.first_iff
+  proofChain env ``LiftWitness.bridge_bijective ``LiftWitness.no_other_low
+  proofChain env ``LiftWitness.bridge_bijective ``LiftWitness.no_low
+  proofChain env ``LiftWitness.bridge_bijective ``LiftWitness.rest_iff
+  proofChain env ``LiftWitness.bridge_bijective ``LiftWitness.rest_probed
+  proofChain env ``LiftWitness.bridge_bijective ``LiftWitness.step_emit
+  proofChain env ``LiftWitness.bridge_bijective ``LiftWitness.rest_step
+  proofChain env ``LiftWitness.bridge_bijective ``LiftWitness.collect_zero
+  proofChain env ``LiftWitness.bridge_bijective ``LiftWitness.simultaneous
+  proofChain env ``LiftWitness.bridge_bijective ``LiftWitness.weak_zero
+  proofChain env ``LiftWitness.bridge_bijective ``LiftWitness.emit_iff
+  proofChain env ``LiftWitness.bridge_bijective ``LiftWitness.support
+  proofChain env ``LiftWitness.bridge_bijective ``LiftWitness.expand_all
+  proofChain env ``LiftWitness.bridge_bijective ``LiftWitness.detect
+  proofChain env ``LiftWitness.bridge_bijective ``LiftWitness.bridge_mk
+  proofChain env ``LiftWitness.each_coeff ``LiftWitness.simultaneous
+  proofChain env ``LiftWitness.each_coeff ``LiftWitness.weak_zero
+  proofChain env ``LiftWitness.each_coeff ``LiftWitness.coeff_formula
+  proofChain env ``LiftWitness.each_coeff ``LiftWitness.emit_iff
+  proofChain env ``LiftWitness.each_coeff ``LiftWitness.support
+  proofChain env ``LiftWitness.each_coeff ``LiftWitness.expand_all
+  proofChain env ``LiftWitness.geometric_series ``LiftWitness.simultaneous
+  proofChain env ``LiftWitness.geometric_series ``LiftWitness.weak_zero
+  proofChain env ``LiftWitness.geometric_series ``LiftWitness.emit_iff
+  proofChain env ``LiftWitness.geometric_series ``LiftWitness.support
+  proofChain env ``LiftWitness.geometric_series ``LiftWitness.expand_all
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.lower_room
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.two_left
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.distinguishes
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.nonvanish
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.top_value
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.all_lengths
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.every_sum
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.every_word
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.inside_all
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.cancel_total
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.alternating
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.head_count
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.pairs_count
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.two_even
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.two_last
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.one_even
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.one_odd
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.two_more
+  proofChain env ``LiftWitness.three_terms ``LiftWitness.even_pow
