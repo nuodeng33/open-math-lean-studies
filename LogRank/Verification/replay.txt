@@ -828,6 +828,8 @@ For an earlier full replay see commit c884ba03d.
 'LogRank.Willow.price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Willow.factors_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Equinox.large_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Equinox.ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Equinox.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4653,6 +4655,25 @@ MODULE LogRank.WillowRatio
 MODULE LogRank.Willow
 MODULE LogRank.EquinoxAffordable
 MODULE LogRank.EquinoxTrace
+MODULE LogRank.EquinoxPolar
+MODULE LogRank.EquinoxEqual
+MODULE LogRank.EquinoxValue
+MODULE LogRank.EquinoxPick
+MODULE LogRank.EquinoxLayer
+MODULE LogRank.EquinoxAlign
+MODULE LogRank.EquinoxExpand
+MODULE LogRank.EquinoxObtain
+MODULE LogRank.EquinoxLower
+MODULE LogRank.EquinoxBound
+MODULE LogRank.EquinoxMeasure
+MODULE LogRank.EquinoxPurity
+MODULE LogRank.EquinoxTail
+MODULE LogRank.EquinoxTied
+MODULE LogRank.Equinox
+MODULE LogRank.EquinoxLocal
+MODULE LogRank.EquinoxSides
+MODULE LogRank.EquinoxPrice
+MODULE LogRank.EquinoxForce
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -16048,4 +16069,62 @@ PROOF LogRank.Equinox.large_minor -> LogRank.Equinox.cap_of_minors
 PROOF LogRank.Equinox.large_minor -> LogRank.Volume.Minors.trace
 PROOF LogRank.Equinox.large_minor -> LogRank.Volume.clip
 PROOF LogRank.Equinox.large_minor -> LogRank.Angle.nuclear_factors
-PASS 3826 modules, 31399 declarations, 24986 theorem constants
+EXCLUDES LogRank.Equinox.ranked -> LogRank.Canopy.hard_table
+EXCLUDES LogRank.Equinox.ranked -> LogRank.Canopy.select
+EXCLUDES LogRank.Equinox.ranked -> LogRank.Grove.hard
+EXCLUDES LogRank.Equinox.ranked -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Equinox.ranked -> LogRank.FrostRun.rank_bound
+EXCLUDES LogRank.Equinox.ranked -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Equinox.ranked -> LogRank.Equinox.peak
+PROOF LogRank.Equinox.ranked -> LogRank.Equinox.obtain_lists
+PROOF LogRank.Equinox.ranked -> LogRank.Equinox.Aligned.same
+PROOF LogRank.Equinox.ranked -> LogRank.Equinox.Aligned.purity
+PROOF LogRank.Equinox.ranked -> LogRank.Equinox.Aligned.axis
+PROOF LogRank.Equinox.ranked -> LogRank.Equinox.Aligned.left_cap
+PROOF LogRank.Equinox.ranked -> LogRank.Equinox.Aligned.left_lower
+PROOF LogRank.Equinox.ranked -> LogRank.Equinox.Aligned.cover
+PROOF LogRank.Equinox.ranked -> LogRank.Equinox.Aligned.measure
+PROOF LogRank.Equinox.ranked -> LogRank.Equinox.Peak.relative
+PROOF LogRank.Equinox.ranked -> LogRank.Equinox.equal_grams
+PROOF LogRank.Equinox.ranked -> LogRank.Equinox.distance
+PROOF LogRank.Equinox.ranked -> LogRank.Equinox.half_distance
+PROOF LogRank.Equinox.ranked -> LogRank.Equinox.nuclear_scale
+PROOF LogRank.Equinox.ranked -> LogRank.Angle.polar_test_exists
+PROOF LogRank.Equinox.ranked -> LogRank.Angle.nuclear_factors
+PROOF LogRank.Equinox.ranked -> LogRank.Equinox.Peak.loss
+PROOF LogRank.Equinox.ranked -> LogRank.Equinox.tie
+EXCLUDES LogRank.Equinox.forced -> LogRank.Canopy.hard_table
+EXCLUDES LogRank.Equinox.forced -> LogRank.Canopy.select
+EXCLUDES LogRank.Equinox.forced -> LogRank.Grove.hard
+EXCLUDES LogRank.Equinox.forced -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Equinox.forced -> LogRank.FrostRun.rank_bound
+EXCLUDES LogRank.Equinox.forced -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.peak
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.obtain_lists
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.Aligned.same
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.Aligned.purity
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.Aligned.axis
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.Aligned.left_cap
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.Aligned.left_lower
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.Aligned.cover
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.Aligned.measure
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.Peak.relative
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.equal_grams
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.distance
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.half_distance
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.nuclear_scale
+PROOF LogRank.Equinox.forced -> LogRank.Angle.polar_test_exists
+PROOF LogRank.Equinox.forced -> LogRank.Angle.nuclear_factors
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.Peak.loss
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.tie
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.ranked
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.restrict
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.selected_sides
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.Resistant.pull
+PROOF LogRank.Equinox.forced -> LogRank.Equinox.Tied.price
+PROOF LogRank.Equinox.forced -> LogRank.Volume.Each.cost
+PROOF LogRank.Equinox.forced -> LogRank.Willow.leading
+PROOF LogRank.Equinox.forced -> LogRank.Willow.advance
+PROOF LogRank.Equinox.forced -> LogRank.Willow.Span.budget
+PROOF LogRank.Equinox.forced -> LogRank.RillRun.refit
+PASS 3845 modules, 31507 declarations, 25067 theorem constants

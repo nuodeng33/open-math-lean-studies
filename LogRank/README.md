@@ -36,6 +36,31 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### A balanced restriction that retains communication hardness
+
+[Equinox.ranked](Lean/LogRank/Equinox.lean) starts with any nonempty finite bit table of ordinary real rank at most $r$ and any $L>0$. For a nonempty restriction $U\times T$, let $\nu(U,T)=\|S_{U,T}\|_*/\sqrt{|U||T|}$ for the sign table $S$. Choose a [maximizer](Lean/LogRank/EquinoxPick.lean) of $\ln(|U||T|)-L\ln\nu(U,T)$ and write $\nu=\nu(U,T)$. The negative log relative area is at most $L(\tfrac12\ln(r+1)-\ln\nu)$.
+
+The [two lists](Lean/LogRank/EquinoxTied.lean) in dimension at most $r+1$ have exact pairings $\langle x_i,y_j\rangle=S_{ij}/\nu$. Each list has mean squared norm one and **every** squared norm is at most $1+2/L$. Their second moments coincide. Each row has mean squared inner product $\nu^{-2}$ with its own list, and the same holds on the column side.
+
+For a contraction $D$, write $q_V(D)$ for the root mean square of $\|Dx_i\|$ on $V$ and use the same notation on the column list. The common measurement $q_U(D)=q_T(D)$ works for every later choice of $D$, with no Frobenius limit. For all nonempty $V\subseteq U$, $W\subseteq T$,
+
+$$
+ |q_V(D)-q_W(D)|^2
+ \le \frac{4+2\ln(|U||T|/(|V||W|))}{L}.
+$$
+
+Each [one-sided tail](Lean/LogRank/EquinoxTail.lean) of $\|Dx_i\|$ or $\|Dy_j\|$ at distance $b>0$ from the common measurement is at most $\exp(2-Lb^2/2)$. All averages use the uniform law on the indicated labels.
+
+[Equinox.forced](Lean/LogRank/EquinoxForce.lean) combines this selection with the actual protocol bound. Fix $c>\sqrt8$, $L\ge2$, $h=\mathrm{height}(r)$ and natural numbers $a,b,m$ with $a\ge Lh$. If
+
+$$
+ D(f)>h(a+b+m+1+h)+3,
+$$
+
+then on an injective restriction there is a selection as above for which **every** further subtable retaining at least a $2^{-b}$ fraction on each side costs more than $m$ bits. Its own $\nu$ satisfies
+$\ln(m+1)<C_c\sqrt{2+\ln(1+r)}+c\sqrt{T_0\ln T_0}$ with $T_0=2+\ln(1+4\nu^2)$. The area bound is relative to the injective restriction. The argument uses [a full factorization of the selected table](Lean/LogRank/EquinoxPrice.lean), with no additional removal of rows or columns. It does not exclude this case.
+
+
 ### Separate the rank from the cost of a factorization
 
 [Willow.leading](Lean/LogRank/WillowLeading.lean) gives a communication bound with two parameters. Let $r$ bound the ordinary real rank of the bit matrix. Suppose every nonempty subtable has a further restriction retaining at least half the labels on each side, on which the **exact sign table** factors as inner products of vectors with row norms at most one and column norms at most $A\ge 0$. Each restriction may choose its own factors. Write $R=2+\ln(1+r)$ and $T=2+\ln(1+A^2)$. For every $c>\sqrt8$ there is a constant $C_c$ independent of both parameters and the input sets such that

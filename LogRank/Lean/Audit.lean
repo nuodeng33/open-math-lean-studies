@@ -909,6 +909,9 @@ open Lean
 #print axioms LogRank.Willow.factors_growth
 #print axioms LogRank.Equinox.large_minor
 
+#print axioms LogRank.Equinox.ranked
+#print axioms LogRank.Equinox.forced
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -11992,7 +11995,55 @@ private def checkList30 : List (Name × List Name) := [
     ``LogRank.Equinox.cap_of_minors,
     ``LogRank.Volume.Minors.trace,
     ``LogRank.Volume.clip,
-    ``LogRank.Angle.nuclear_factors])]
+    ``LogRank.Angle.nuclear_factors]),
+  (``LogRank.Equinox.ranked, [
+    ``LogRank.Equinox.peak,
+    ``LogRank.Equinox.obtain_lists,
+    ``LogRank.Equinox.Aligned.same,
+    ``LogRank.Equinox.Aligned.purity,
+    ``LogRank.Equinox.Aligned.axis,
+    ``LogRank.Equinox.Aligned.left_cap,
+    ``LogRank.Equinox.Aligned.left_lower,
+    ``LogRank.Equinox.Aligned.cover,
+    ``LogRank.Equinox.Aligned.measure,
+    ``LogRank.Equinox.Peak.relative,
+    ``LogRank.Equinox.equal_grams,
+    ``LogRank.Equinox.distance,
+    ``LogRank.Equinox.half_distance,
+    ``LogRank.Equinox.nuclear_scale,
+    ``LogRank.Angle.polar_test_exists,
+    ``LogRank.Angle.nuclear_factors,
+    ``LogRank.Equinox.Peak.loss,
+    ``LogRank.Equinox.tie]),
+  (``LogRank.Equinox.forced, [
+    ``LogRank.Equinox.peak,
+    ``LogRank.Equinox.obtain_lists,
+    ``LogRank.Equinox.Aligned.same,
+    ``LogRank.Equinox.Aligned.purity,
+    ``LogRank.Equinox.Aligned.axis,
+    ``LogRank.Equinox.Aligned.left_cap,
+    ``LogRank.Equinox.Aligned.left_lower,
+    ``LogRank.Equinox.Aligned.cover,
+    ``LogRank.Equinox.Aligned.measure,
+    ``LogRank.Equinox.Peak.relative,
+    ``LogRank.Equinox.equal_grams,
+    ``LogRank.Equinox.distance,
+    ``LogRank.Equinox.half_distance,
+    ``LogRank.Equinox.nuclear_scale,
+    ``LogRank.Angle.polar_test_exists,
+    ``LogRank.Angle.nuclear_factors,
+    ``LogRank.Equinox.Peak.loss,
+    ``LogRank.Equinox.tie,
+    ``LogRank.Equinox.ranked,
+    ``LogRank.Equinox.restrict,
+    ``LogRank.Equinox.selected_sides,
+    ``LogRank.Equinox.Resistant.pull,
+    ``LogRank.Equinox.Tied.price,
+    ``LogRank.Volume.Each.cost,
+    ``LogRank.Willow.leading,
+    ``LogRank.Willow.advance,
+    ``LogRank.Willow.Span.budget,
+    ``LogRank.RillRun.refit])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26, checkList27, checkList28, checkList29, checkList30].flatten
@@ -12257,6 +12308,11 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
 
   if [``LogRank.Willow.price, ``LogRank.Willow.factors_growth, ``LogRank.Equinox.large_minor].contains root then
     for prior in [``LogRank.Canopy.hard_table, ``LogRank.Grove.hard, ``LogRank.RillRun.standard_bound_all, ``LogRank.RillRun.unrestricted, ``LogRank.RillRun.leading, ``LogRank.FrostRun.rank_bound, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Equinox.ranked, ``LogRank.Equinox.forced].contains root then
+    for prior in [``LogRank.Canopy.hard_table, ``LogRank.Canopy.select, ``LogRank.Grove.hard, ``LogRank.RillRun.standard_bound_all, ``LogRank.FrostRun.rank_bound, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
       if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
       logInfo m!"EXCLUDES {root} -> {prior}"
   for dep in deps do
