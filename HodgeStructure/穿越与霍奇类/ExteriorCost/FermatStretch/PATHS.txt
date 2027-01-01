@@ -1,0 +1,35 @@
+import StThree
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FermatStretch."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FermatStretch.separation ``FermatStretch.one_block
+  proofChain env ``FermatStretch.residue ``FermatStretch.numbers
+  proofChain env ``FermatStretch.at_three ``FermatStretch.all_edges
+  proofChain env ``FermatStretch.at_three ``FermatStretch.weighted
+  proofChain env ``FermatStretch.at_three ``FermatStretch.elimination
+  proofChain env ``FermatStretch.at_three ``FermatStretch.seam
+  proofChain env ``FermatStretch.at_three ``FermatStretch.edge

@@ -1,0 +1,109 @@
+import NodeSlantRecover
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["NodeSlant."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``NodeSlant.recover ``NodeSlant.Letter
+  proofChain env ``NodeSlant.recover ``NodeSlant.Word
+  proofChain env ``NodeSlant.recover ``NodeSlant.Tensor
+  proofChain env ``NodeSlant.recover ``NodeSlant.e
+  proofChain env ``NodeSlant.recover ``NodeSlant.f
+  proofChain env ``NodeSlant.recover ``NodeSlant.setTwo
+  proofChain env ``NodeSlant.recover ``NodeSlant.Harmonic
+  proofChain env ``NodeSlant.recover ``NodeSlant.row
+  proofChain env ``NodeSlant.recover ``NodeSlant.raiseOne
+  proofChain env ``NodeSlant.recover ``NodeSlant.raiseSym
+  proofChain env ``NodeSlant.recover ``NodeSlant.flipAt
+  proofChain env ``NodeSlant.recover ``NodeSlant.sum_at
+  proofChain env ``NodeSlant.recover ``NodeSlant.sum_two
+  proofChain env ``NodeSlant.recover ``NodeSlant.row_pair
+  proofChain env ``NodeSlant.recover ``NodeSlant.sum_ijw
+  proofChain env ``NodeSlant.recover ``NodeSlant.rowSum
+  proofChain env ``NodeSlant.recover ``NodeSlant.sum_swap_two
+  proofChain env ``NodeSlant.recover ``NodeSlant.row_square
+  proofChain env ``NodeSlant.recover ``NodeSlant.diag_term
+  proofChain env ``NodeSlant.recover ``NodeSlant.rowSum_nonneg
+  proofChain env ``NodeSlant.recover ``NodeSlant.sum_rows
+  proofChain env ``NodeSlant.recover ``NodeSlant.rows_zero
+  proofChain env ``NodeSlant.recover ``NodeSlant.vanish_at_f
+  proofChain env ``NodeSlant.recover ``NodeSlant.traceAt
+  proofChain env ``NodeSlant.recover ``NodeSlant.trace_row
+  proofChain env ``NodeSlant.recover ``NodeSlant.trace_raiseOne
+  proofChain env ``NodeSlant.recover ``NodeSlant.harmonic_raise
+  proofChain env ``NodeSlant.recover ``NodeSlant.height
+  proofChain env ``NodeSlant.recover ``NodeSlant.Capped
+  proofChain env ``NodeSlant.recover ``NodeSlant.height_le
+  proofChain env ``NodeSlant.recover ``NodeSlant.height_up
+  proofChain env ``NodeSlant.recover ``NodeSlant.cap_single
+  proofChain env ``NodeSlant.recover ``NodeSlant.cap_raise
+  proofChain env ``NodeSlant.recover ``NodeSlant.test
+  proofChain env ``NodeSlant.recover ``NodeSlant.Silent
+  proofChain env ``NodeSlant.recover ``NodeSlant.at_zero
+  proofChain env ``NodeSlant.recover ``NodeSlant.silent_raise
+  proofChain env ``NodeSlant.recover ``NodeSlant.separate_cap
+  proofChain env ``NodeSlant.recover ``NodeSlant.separate
+  proofChain env ``NodeSlant.recover ``NodeSlant.PolyTensor
+  proofChain env ``NodeSlant.recover ``NodeSlant.pRow
+  proofChain env ``NodeSlant.recover ``NodeSlant.pRaise
+  proofChain env ``NodeSlant.recover ``NodeSlant.evalAt
+  proofChain env ``NodeSlant.recover ``NodeSlant.termAt
+  proofChain env ``NodeSlant.recover ``NodeSlant.Bound
+  proofChain env ``NodeSlant.recover ``NodeSlant.pRow_bound
+  proofChain env ``NodeSlant.recover ``NodeSlant.pRaise_bound
+  proofChain env ``NodeSlant.recover ``NodeSlant.pRaise_eval
+  proofChain env ``NodeSlant.recover ``NodeSlant.pRaise_term
+  proofChain env ``NodeSlant.recover ``NodeSlant.pTest
+  proofChain env ``NodeSlant.recover ``NodeSlant.pTest_bound
+  proofChain env ``NodeSlant.recover ``NodeSlant.pTest_eval
+  proofChain env ``NodeSlant.recover ``NodeSlant.pTest_term
+  proofChain env ``NodeSlant.recover ``NodeSlant.layers
+  proofChain env ``NodeSlant.recover ``NodeSlant.layers_bound
+  proofChain env ``NodeSlant.recover ``NodeSlant.term_zero
+  proofChain env ``NodeSlant.recover ``NodeSlant.term_one
+  proofChain env ``NodeSlant.recover ``NodeSlant.shear
+  proofChain env ``NodeSlant.recover ``NodeSlant.shear_bound
+  proofChain env ``NodeSlant.recover ``NodeSlant.shear_term
+  proofChain env ``NodeSlant.recover ``NodeSlant.tag
+  proofChain env ``NodeSlant.recover ``NodeSlant.entry
+  proofChain env ``NodeSlant.recover ``NodeSlant.coefficient
+  proofChain env ``NodeSlant.recover ``NodeSlant.coefficient_nil
+  proofChain env ``NodeSlant.recover ``NodeSlant.act_nil
+  proofChain env ``NodeSlant.recover ``NodeSlant.coefficient_step
+  proofChain env ``NodeSlant.recover ``NodeSlant.eval_action
+  proofChain env ``NodeSlant.recover ``NodeSlant.act
+  proofChain env ``NodeSlant.recover ``NodeSlant.shear_eval
+  proofChain env ``NodeSlant.recover ``NodeSlant.form
+  proofChain env ``NodeSlant.recover ``NodeSlant.entry_e
+  proofChain env ``NodeSlant.recover ``NodeSlant.entry_f
+  proofChain env ``NodeSlant.recover ``NodeSlant.symplectic
+  proofChain env ``NodeSlant.recover ``NodeSlant.Probe
+  proofChain env ``NodeSlant.recover ``NodeSlant.value
+  proofChain env ``NodeSlant.recover ``NodeSlant.query
+  proofChain env ``NodeSlant.recover ``NodeSlant.Miss
+  proofChain env ``NodeSlant.recover ``NodeSlant.value_inj
+  proofChain env ``NodeSlant.recover ``NodeSlant.miss_step
+  proofChain env ``NodeSlant.recover ``NodeSlant.sample
+  proofChain env ``NodeSlant.recover ``NodeSlant.miss_silent

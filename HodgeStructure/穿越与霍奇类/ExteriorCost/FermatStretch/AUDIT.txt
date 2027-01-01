@@ -1,0 +1,41 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+StCollapse 0f05c78d7cf50408936976070cc54a96a9f4cb86f49162ce0c22ae2134050ea5
+StDegree 4daf6585db7baf62a16f1ef1c6327dfb1e6eacd1800237ba416e23c7f3c49f9d
+StEdge 9746d03da9e49b47aecd5859f2416d3662f7a856846be63e36b60751b668f725
+StThree 3b12dd9b2c87aacf87960124b934c1f50cd2d1ec5b22245251ac8dc0dac36f22
+StAudit 0739c78007cf6bc4e3db81301b0971a8315333de40b9a9f4bbb48ff94c1bf29a
+'FermatStretch.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatStretch.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatStretch.fac' does not depend on any axioms
+'FermatStretch.group' does not depend on any axioms
+'FermatStretch.numbers' does not depend on any axioms
+'FermatStretch.residue' depends on axioms: [propext]
+'FermatStretch.Edge' does not depend on any axioms
+'FermatStretch.edgeP' does not depend on any axioms
+'FermatStretch.edgeQ' does not depend on any axioms
+'FermatStretch.edgeM' does not depend on any axioms
+'FermatStretch.cross' does not depend on any axioms
+'FermatStretch.edge' depends on axioms: [propext]
+'FermatStretch.accum' does not depend on any axioms
+'FermatStretch.seam' depends on axioms: [propext]
+'FermatStretch.elimination' depends on axioms: [propext]
+'FermatStretch.weighted' depends on axioms: [propext]
+'FermatStretch.all_edges' depends on axioms: [propext]
+'FermatStretch.at_three' depends on axioms: [propext, Quot.sound]
+Axiom audit PASS: 18 declarations
+Clean build PASS (base and local files)
+Inspector 01c00c4e8bd2e91adee15d5846e1db9580320ec95cc952873aa7734ac2fbb24f
+FermatStretch.separation -> FermatStretch.one_block
+FermatStretch.residue -> FermatStretch.numbers
+FermatStretch.at_three -> FermatStretch.all_edges
+FermatStretch.at_three -> FermatStretch.all_edges -> FermatStretch.weighted
+FermatStretch.at_three -> FermatStretch.elimination
+FermatStretch.at_three -> FermatStretch.elimination -> FermatStretch.seam
+FermatStretch.at_three -> FermatStretch.elimination -> FermatStretch.seam -> FermatStretch.edge
+Proof term paths PASS: 7
+Additional module replay PASS 5
+leanchecker --fresh StAudit
+replaying StAudit with --fresh
+Kernel replay PASS

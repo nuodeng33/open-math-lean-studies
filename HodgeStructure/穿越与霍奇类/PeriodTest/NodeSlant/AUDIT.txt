@@ -1,0 +1,186 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+NodeSlantWords 641b36e93412e99e83b0d158a6380cb0652c3726d179a5d7090bc15a374706dd
+NodeSlantPair 3e8ea4c096b7653fb3684edf92d33c823d0f20dfcace8b2e30a1c486f6790269
+NodeSlantVanish 78e283697054211bc10db2eb5f020a40ad152e3782e6b9f427cb7c3d21362f51
+NodeSlantTrace 776c243d20be8a1b2006b59845ae1168523a1bf7fbea8d124eedfbdb3805bcc5
+NodeSlantDegree bcf199ff4bb4254168e82225a97ed39d143529b8d00ec805ef216f9a23b2c7c1
+NodeSlantModel c7256797e2a23f9d79f6758737306f8f21208d8aa98bb3bdc6ca4e750382fec2
+NodeSlantPoly c6ed2ad3525eaca26a299fe55931d9d491e23d6a6acec987d7b1f194ec2f4073
+NodeSlantShear a1e442759c7bb89f498e4e6368815a868f097cda40f22d3e8d0b755a4b17e06a
+NodeSlantAction f1ff5238934ba246c68bb04ab9b908d9851b9f922f7395de5a7333e9925e75d0
+NodeSlantForm dee3c56d8f19e05c6e2813e559943ec478f4e67ad3d795424f13427ec2528650
+NodeSlantRecover 1ad00cd02553916bd0b1a5818558f642ef6a362cce82c4ca677697c9e6dea8a5
+NodeSlantAudit bfb1412a74424be296982afc2e879efa5295e55b2d9b259e526163541103072e
+'NodeSlant.Letter' does not depend on any axioms
+'NodeSlant.Word' does not depend on any axioms
+'NodeSlant.Tensor' does not depend on any axioms
+'NodeSlant.e' does not depend on any axioms
+'NodeSlant.f' does not depend on any axioms
+'NodeSlant.setTwo' does not depend on any axioms
+'NodeSlant.Harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.raiseOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.raiseSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.flipAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.sum_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.sum_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.row_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.sum_ijw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.rowSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.sum_swap_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.row_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.diag_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.rowSum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.sum_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.rows_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.vanish_at_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.traceAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.trace_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.trace_raiseOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.harmonic_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.Capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.height_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.height_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.cap_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.cap_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.Silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.silent_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.separate_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.PolyTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.pRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.pRaise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.evalAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.termAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.Bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.pRow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.pRaise_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.pRaise_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.pRaise_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.pTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.pTest_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.pTest_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.pTest_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.layers_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.term_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.shear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.shear_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.coefficient_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.act_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.coefficient_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.eval_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.shear_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.entry_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.entry_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.Probe' does not depend on any axioms
+'NodeSlant.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.Miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.value_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.miss_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.miss_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeSlant.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 82 declarations
+Clean build PASS (local files)
+Inspector 9176a32d2bfaa994ceb13c561d172c9f2dcf433df8be3d9495078b50fe927681
+NodeSlant.recover -> NodeSlant.Letter
+NodeSlant.recover -> NodeSlant.Word
+NodeSlant.recover -> NodeSlant.Tensor
+NodeSlant.recover -> NodeSlant.e
+NodeSlant.recover -> NodeSlant.f
+NodeSlant.recover -> NodeSlant.Harmonic -> NodeSlant.setTwo
+NodeSlant.recover -> NodeSlant.Harmonic
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.vanish_at_f -> NodeSlant.row
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.raiseSym -> NodeSlant.raiseOne
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.raiseSym
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.vanish_at_f -> NodeSlant.rows_zero -> NodeSlant.rowSum_nonneg -> NodeSlant.row_square -> NodeSlant.sum_two -> NodeSlant.sum_at -> NodeSlant.flipAt
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.vanish_at_f -> NodeSlant.rows_zero -> NodeSlant.rowSum_nonneg -> NodeSlant.row_square -> NodeSlant.sum_two -> NodeSlant.sum_at
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.vanish_at_f -> NodeSlant.rows_zero -> NodeSlant.rowSum_nonneg -> NodeSlant.row_square -> NodeSlant.sum_two
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.vanish_at_f -> NodeSlant.rows_zero -> NodeSlant.rowSum_nonneg -> NodeSlant.row_square -> NodeSlant.row_pair
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.vanish_at_f -> NodeSlant.rows_zero -> NodeSlant.sum_rows -> NodeSlant.sum_ijw
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.vanish_at_f -> NodeSlant.rows_zero -> NodeSlant.rowSum
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.vanish_at_f -> NodeSlant.rows_zero -> NodeSlant.sum_rows -> NodeSlant.sum_swap_two
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.vanish_at_f -> NodeSlant.rows_zero -> NodeSlant.rowSum_nonneg -> NodeSlant.row_square
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.vanish_at_f -> NodeSlant.diag_term
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.vanish_at_f -> NodeSlant.rows_zero -> NodeSlant.rowSum_nonneg
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.vanish_at_f -> NodeSlant.rows_zero -> NodeSlant.sum_rows
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.vanish_at_f -> NodeSlant.rows_zero
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.vanish_at_f
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.harmonic_raise -> NodeSlant.traceAt
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.harmonic_raise -> NodeSlant.trace_raiseOne -> NodeSlant.trace_row
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.harmonic_raise -> NodeSlant.trace_raiseOne
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.harmonic_raise
+NodeSlant.recover -> NodeSlant.height
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.Capped
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.height_le
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.cap_raise -> NodeSlant.cap_single -> NodeSlant.height_up
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.cap_raise -> NodeSlant.cap_single
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.cap_raise
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.test
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.Silent
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.at_zero
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap -> NodeSlant.silent_raise
+NodeSlant.recover -> NodeSlant.separate -> NodeSlant.separate_cap
+NodeSlant.recover -> NodeSlant.separate
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.PolyTensor
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.pTest -> NodeSlant.pRaise -> NodeSlant.pRow
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.pTest -> NodeSlant.pRaise
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.evalAt
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.termAt
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.pTest_bound -> NodeSlant.Bound
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.pTest_bound -> NodeSlant.pRaise_bound -> NodeSlant.pRow_bound
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.pTest_bound -> NodeSlant.pRaise_bound
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.pTest_eval -> NodeSlant.pRaise_eval
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.pTest_term -> NodeSlant.pRaise_term
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.pTest
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.pTest_bound
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.pTest_eval
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.pTest_term
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.shear -> NodeSlant.layers
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.shear_bound -> NodeSlant.layers_bound
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.shear_term -> NodeSlant.term_one -> NodeSlant.term_zero
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.shear_term -> NodeSlant.term_one
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.shear
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.shear_bound
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.shear_term
+NodeSlant.recover -> NodeSlant.entry -> NodeSlant.tag
+NodeSlant.recover -> NodeSlant.entry
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.shear_eval -> NodeSlant.coefficient
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.shear_eval -> NodeSlant.eval_action -> NodeSlant.act_nil -> NodeSlant.coefficient_nil
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.shear_eval -> NodeSlant.eval_action -> NodeSlant.act_nil
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.shear_eval -> NodeSlant.eval_action -> NodeSlant.coefficient_step
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.shear_eval -> NodeSlant.eval_action
+NodeSlant.recover -> NodeSlant.query -> NodeSlant.act
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.shear_eval
+NodeSlant.recover -> NodeSlant.form
+NodeSlant.recover -> NodeSlant.symplectic -> NodeSlant.entry_e
+NodeSlant.recover -> NodeSlant.symplectic -> NodeSlant.entry_f
+NodeSlant.recover -> NodeSlant.symplectic
+NodeSlant.recover -> NodeSlant.Probe
+NodeSlant.recover -> NodeSlant.value
+NodeSlant.recover -> NodeSlant.query
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.Miss
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample -> NodeSlant.value_inj
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.miss_step
+NodeSlant.recover -> NodeSlant.miss_silent -> NodeSlant.sample
+NodeSlant.recover -> NodeSlant.miss_silent
+Proof term paths PASS: 81
+Local module replay PASS 12
+leanchecker --fresh NodeSlantAudit
+replaying NodeSlantAudit with --fresh
+Kernel replay PASS

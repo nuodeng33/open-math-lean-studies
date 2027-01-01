@@ -1,0 +1,66 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+GateBudget 3a05891e393782890d54f8b9e4c9faba8610756d879779357b2db41c80adfdb6
+GateRank adcf57a926521a76b382216dc106add91473242b67c115e977037796ea0b947c
+GatePlan 814edf09c3e711b1f7723eac0915469ddaecfdcf691871ddf565c0124fc6ef2c
+GatePivot 2125ca134a1f167acbc696329c512798caeb318845cbc5509cb11b54d98fd130
+GateSolve 25aedab8f1d1e36ceb6bdbf6dba68c7aa282a19dd088e1392903acdd9b8902c8
+GateFree f20b2e0bd3283208dbf9b40ec0e50c17e2b58c16a05eea44312cc3b587098533
+GateBridge 31671edbe64552a8049f89e72b0c5bd39aba9e38bb99ac9fbff4fae141104a1f
+GateAudit 4bcd942d4c8c9c83114d7d4f9c062a8cbc4e41adfaf4d73c26c1843fc350056a
+'Gate.spendMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.refill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.widthZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.widthAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.lineWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.lossZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.lossAntitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.lossReduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.lossAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.noIncrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.iffTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.extendThrough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.uncapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.Data.flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.Data.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.Data.assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.Data.exactLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 24 declarations
+Clean build PASS (local files)
+Inspector 3d1f35c3a1dfabb6fe687166dad2af85b39e79ad70e800803318bc2f27aa528b
+Gate.iffTest -> Gate.solve -> Gate.spendMono
+Gate.iffTest -> Gate.solve -> Gate.next -> Gate.first
+Gate.iffTest -> Gate.complete -> Gate.lower -> Gate.refill
+Gate.iffTest -> Gate.solve -> Gate.widthZero
+Gate.iffTest -> Gate.complete -> Gate.lower -> Gate.widthAdd
+Gate.iffTest -> Gate.complete -> Gate.lower -> Gate.lineWidth
+Gate.iffTest -> Gate.solve -> Gate.reduce
+Gate.iffTest -> Gate.complete -> Gate.lower -> Gate.lossZero
+Gate.iffTest -> Gate.solve -> Gate.next -> Gate.lossAntitone
+Gate.iffTest -> Gate.solve -> Gate.next -> Gate.lossReduce
+Gate.iffTest -> Gate.complete -> Gate.lower -> Gate.lossAdd
+Gate.iffTest -> Gate.complete -> Gate.lower
+Gate.iffTest -> Gate.solve -> Gate.pivot
+Gate.iffTest -> Gate.solve -> Gate.next -> Gate.noIncrease
+Gate.iffTest -> Gate.solve -> Gate.next
+Gate.iffTest -> Gate.solve
+Gate.iffTest -> Gate.complete
+Gate.Data.exactLift -> Gate.Data.assembled -> Gate.extendThrough
+Gate.Data.exactLift -> Gate.uncapped
+Gate.Data.exactLift -> Gate.Data.flags
+Gate.Data.exactLift -> Gate.Data.forced
+Gate.Data.exactLift -> Gate.Data.assembled
+Proof term paths PASS: 22
+Local module replay PASS 8
+leanchecker --fresh GateAudit
+replaying GateAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3656

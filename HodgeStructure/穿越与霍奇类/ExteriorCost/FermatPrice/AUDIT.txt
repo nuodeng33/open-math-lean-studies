@@ -1,0 +1,69 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PcPower d2981c557e7959e2f96c754563e2776ad2f3e0ee0fcde2d82ed2d79d0c126b94
+PcComplement 19939254fb855226001e6939b9c3486f0ba17c9bdf8eb54c9e5db27d13532fa4
+PcFamily a2c61169a3619d20fa2a046c00923911eeb964086de4da9a59585604b6f73d95
+PcBellman aaf97e2a716ac475be10117fb3c22357254113e54d0081622ed27a29de0c9e36
+PcWeights 0d8512d0ea494788129d023e3c4ac362e3d67494f6d2e6603027675d6c8f3cdc
+PcKey 759a650af0a966e299699e311d9002526ed28475a835c26d2bdbe7cc78f56c1c
+PcAudit 7ff116c32dc50628ef2f101c3923834228dbb5cd7a095b454127f86f5115c3a7
+'FermatPrice.floor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.pack_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.supplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.floor_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.mandatory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.five' depends on axioms: [propext]
+'FermatPrice.potential' depends on axioms: [propext]
+'FermatPrice.oneA' depends on axioms: [propext]
+'FermatPrice.oneW' depends on axioms: [propext]
+'FermatPrice.one_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.keyA' depends on axioms: [propext]
+'FermatPrice.keyW' depends on axioms: [propext]
+'FermatPrice.key_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.twoA' depends on axioms: [propext]
+'FermatPrice.twoW' depends on axioms: [propext]
+'FermatPrice.two_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.threeA' depends on axioms: [propext]
+'FermatPrice.threeW' depends on axioms: [propext]
+'FermatPrice.three_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.fourA' depends on axioms: [propext]
+'FermatPrice.fourW' depends on axioms: [propext]
+'FermatPrice.four_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.RootTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.four_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatPrice.key_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 35 declarations
+Clean build PASS (base and local files)
+Inspector 9f71a3b0d806967684b4d40ff29efa38c1376d689b68c05c3bfccc0e76da7700
+FermatPrice.four_excluded -> FermatPrice.one_price
+FermatPrice.four_excluded -> FermatPrice.two_price
+FermatPrice.four_excluded -> FermatPrice.three_price
+FermatPrice.four_excluded -> FermatPrice.four_price
+FermatPrice.four_excluded -> FermatPrice.impossible
+FermatPrice.key_required -> FermatPrice.key_price
+FermatPrice.key_required -> FermatPrice.mandatory
+FermatPrice.key_required -> FermatPrice.mandatory -> FermatPrice.floor_fit
+FermatPrice.key_required -> FermatPrice.mandatory -> FermatPrice.supplement
+FermatPrice.key_required -> FermatPrice.mandatory -> FermatPrice.lower
+FermatPrice.key_required -> FermatPrice.mandatory -> FermatPrice.priced -> FermatPrice.shells
+FermatPrice.key_required -> FermatPrice.mandatory -> FermatPrice.floor_bound
+FermatPrice.key_required -> FermatPrice.mandatory -> FermatPrice.priced
+FermatPrice.key_required -> FermatPrice.key_price -> FermatPrice.bound
+FermatPrice.key_required -> FermatPrice.key_price -> FermatPrice.bound -> FermatPrice.bellman
+FermatPrice.key_required -> FermatPrice.key_price -> FermatPrice.bound -> FermatPrice.bellman -> FermatPrice.remove
+Proof term paths PASS: 16
+Additional module replay PASS 7
+leanchecker --fresh PcAudit
+replaying PcAudit with --fresh
+Kernel replay PASS

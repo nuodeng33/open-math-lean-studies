@@ -1,0 +1,53 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+BridgePair 77e2a54708a154db01e88a74679e85d490ed023d1d9efd1a9d05febc54d23fb0
+BridgeMany 7f09f6eeaca82c36f2b4a1cd365a0be4847e44929ac3bb62de46c62002875c5d
+BridgeAdjust f898cb4c4904af700c3ff7aec830c54fbcc58379b2fac2e270e06705518895a9
+BridgeAmbient aca0b39b6a8f12d05feb104eadd0026584dc6c3322df6c55c13963f6657dc760
+BridgeSeam 22107d6975f39bdc52db63de4695dad8bd79bce7c9231cb441821e501717212c
+BridgeCharts 831b38461edbe68d13f96e2cd25457640eb4e56d08cb85e6b1485c939c80d652
+BridgeNode 6acf8922dc3a17af2da322a8286c88c7e31fa2a00bb06edf1abc3fb7cd1e6063
+BridgeAudit 1b726c89056f6870c3739a6da7d579aa5e78b52771b554c08f2d1995bb94247c
+'KSBridge.near_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBridge.unit_inverse' does not depend on any axioms
+'KSBridge.one_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBridge.many_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBridge.unit_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBridge.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBridge.update_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBridge.update_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBridge.ambient_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBridge.blocks' depends on axioms: [propext, Quot.sound]
+'KSBridge.pos_frame' depends on axioms: [propext, Quot.sound]
+'KSBridge.neg_frame' depends on axioms: [propext, Quot.sound]
+'KSBridge.cleared' depends on axioms: [propext, Quot.sound]
+'KSBridge.on_overlap' depends on axioms: [propext, Quot.sound]
+'KSBridge.actual_charts' depends on axioms: [propext, Quot.sound]
+'KSBridge.node_defect' depends on axioms: [propext, Quot.sound]
+'KSBridge.node_diagonal' depends on axioms: [propext, Quot.sound]
+'KSBridge.node_projection' depends on axioms: [propext, Quot.sound]
+'KSBridge.shift_center' depends on axioms: [propext, Quot.sound]
+'KSBridge.split_center' depends on axioms: [propext, Quot.sound]
+Axiom audit PASS: 20 declarations
+Clean build PASS (local files)
+Inspector 6c78b8e3f98a08747186beec91f9c4ad24d67bf609163bbf23d04cb0d508302b
+KSBridge.ambient_update -> KSBridge.near_one
+KSBridge.ambient_update -> KSBridge.unit_inverse
+KSBridge.ambient_update -> KSBridge.adjust -> KSBridge.many_pairs -> KSBridge.one_pair
+KSBridge.ambient_update -> KSBridge.adjust -> KSBridge.many_pairs
+KSBridge.ambient_update -> KSBridge.unit_prod
+KSBridge.ambient_update -> KSBridge.adjust
+KSBridge.ambient_update -> KSBridge.update_prod
+KSBridge.ambient_update -> KSBridge.update_sum
+KSBridge.actual_charts -> KSBridge.blocks
+KSBridge.actual_charts -> KSBridge.pos_frame
+KSBridge.actual_charts -> KSBridge.neg_frame
+KSBridge.actual_charts -> KSBridge.cleared
+KSBridge.node_diagonal -> KSBridge.node_defect
+KSBridge.split_center -> KSBridge.shift_center
+Proof term paths PASS: 14
+Local module replay PASS 8
+leanchecker --fresh BridgeAudit
+replaying BridgeAudit with --fresh
+Kernel replay PASS

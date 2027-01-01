@@ -1,0 +1,33 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TriCore c27550aa76ed0ac9f4d68bc58ea2e3f46c4ff906e60c588a0478d1a2ae062955
+TriFull decb97c5f33e4be4ad312d25d20e64e4b5b286af7273ee1d55b73b6708d17af2
+TriPair dcad15902fc04b8d7ba13e3247ee483477acd873391488e74928ba222eb7748b
+TriAudit 57e6867c676af08b5ce9641ef63051dc2b904a6ec8e47ebaf7c41c197b3ffabd
+'FermatTriples.profile' does not depend on any axioms
+'FermatTriples.pack' does not depend on any axioms
+'FermatTriples.digit' does not depend on any axioms
+'FermatTriples.first' does not depend on any axioms
+'FermatTriples.piece' does not depend on any axioms
+'FermatTriples.test' does not depend on any axioms
+'FermatTriples.test_dec' does not depend on any axioms
+'FermatTriples.valid' does not depend on any axioms
+'FermatTriples.valid_dec' does not depend on any axioms
+'FermatTriples.all_valid' does not depend on any axioms
+'FermatTriples.equal_pack' does not depend on any axioms
+'FermatTriples.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTriples.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTriples.contradiction_at_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 14 declarations
+Clean build PASS (base and local files)
+Inspector 075756882e9f2d9241aec9da2216266ce451acd7a07d96b6567cb095694ccf8c
+FermatTriples.contradiction_at_five -> FermatTriples.common
+FermatTriples.contradiction_at_five -> FermatTriples.common -> FermatTriples.sample
+FermatTriples.contradiction_at_five -> FermatTriples.common -> FermatTriples.equal_pack
+FermatTriples.contradiction_at_five -> FermatTriples.common -> FermatTriples.sample -> FermatTriples.all_valid
+Proof term paths PASS: 4
+Additional module replay PASS 4
+leanchecker --fresh TriAudit
+replaying TriAudit with --fresh
+Kernel replay PASS

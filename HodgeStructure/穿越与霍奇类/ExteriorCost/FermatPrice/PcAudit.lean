@@ -1,0 +1,37 @@
+import PcKey
+
+#print axioms FermatPrice.floor_bound
+#print axioms FermatPrice.shells
+#print axioms FermatPrice.priced
+#print axioms FermatPrice.dot
+#print axioms FermatPrice.packed
+#print axioms FermatPrice.pack_dot
+#print axioms FermatPrice.supplement
+#print axioms FermatPrice.floor_fit
+#print axioms FermatPrice.lower
+#print axioms FermatPrice.mandatory
+#print axioms FermatPrice.remove
+#print axioms FermatPrice.bellman
+#print axioms FermatPrice.bound
+#print axioms FermatPrice.five
+#print axioms FermatPrice.potential
+#print axioms FermatPrice.oneA
+#print axioms FermatPrice.oneW
+#print axioms FermatPrice.one_price
+#print axioms FermatPrice.keyA
+#print axioms FermatPrice.keyW
+#print axioms FermatPrice.key_price
+#print axioms FermatPrice.twoA
+#print axioms FermatPrice.twoW
+#print axioms FermatPrice.two_price
+#print axioms FermatPrice.threeA
+#print axioms FermatPrice.threeW
+#print axioms FermatPrice.three_price
+#print axioms FermatPrice.fourA
+#print axioms FermatPrice.fourW
+#print axioms FermatPrice.four_price
+#print axioms FermatPrice.totals
+#print axioms FermatPrice.RootTable
+#print axioms FermatPrice.impossible
+#print axioms FermatPrice.four_excluded
+#print axioms FermatPrice.key_required

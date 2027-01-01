@@ -1,0 +1,159 @@
+import EllipticGateMain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["EllipticGate.","SupportChoice.","StructureCompetition."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``EllipticGate.graph ``EllipticGate.reconstruct
+  proofChain env ``EllipticGate.graph ``EllipticGate.own
+  proofChain env ``EllipticGate.graph ``EllipticGate.seen
+  proofChain env ``EllipticGate.kernel_eq ``EllipticGate.pair_iff
+  proofChain env ``EllipticGate.kernel_eq ``EllipticGate.pure
+  proofChain env ``EllipticGate.kernel_eq ``EllipticGate.complete
+  proofChain env ``EllipticGate.kernel_eq ``EllipticGate.erase
+  proofChain env ``EllipticGate.kernel_eq ``EllipticGate.twice
+  proofChain env ``EllipticGate.kernel_eq ``EllipticGate.graph
+  proofChain env ``EllipticGate.kernel_eq ``EllipticGate.own
+  proofChain env ``EllipticGate.no_exchange ``EllipticGate.total_zero
+  proofChain env ``EllipticGate.no_exchange ``EllipticGate.select
+  proofChain env ``EllipticGate.no_exchange ``EllipticGate.pure
+  proofChain env ``EllipticGate.no_exchange ``EllipticGate.foreign
+  proofChain env ``EllipticGate.coefficient ``EllipticGate.select
+  proofChain env ``EllipticGate.coefficient ``EllipticGate.pure
+  proofChain env ``EllipticGate.blocks_unique ``EllipticGate.splits
+  proofChain env ``EllipticGate.blocks_unique ``EllipticGate.no_exchange
+  proofChain env ``EllipticGate.disjoint_aux ``EllipticGate.erase_one
+  proofChain env ``EllipticGate.disjoint_aux ``EllipticGate.invisible
+  proofChain env ``EllipticGate.disjoint_aux ``EllipticGate.foreign
+  proofChain env ``EllipticGate.matrix_test ``EllipticGate.two
+  proofChain env ``EllipticGate.matrix_test ``EllipticGate.foreign
+  proofChain env ``EllipticGate.matrix_test ``EllipticGate.pure
+  proofChain env ``EllipticGate.matrix_test ``EllipticGate.erase
+  proofChain env ``EllipticGate.matrix_test ``EllipticGate.twice
+  proofChain env ``EllipticGate.matrix_test ``EllipticGate.graph
+  proofChain env ``EllipticGate.matrix_test ``EllipticGate.seen
+  proofChain env ``EllipticGate.one ``EllipticGate.inside
+  proofChain env ``EllipticGate.one ``EllipticGate.erase_one
+  proofChain env ``EllipticGate.single_zero ``EllipticGate.test_absent
+  proofChain env ``EllipticGate.single_zero ``EllipticGate.invisible
+  proofChain env ``EllipticGate.single_zero ``EllipticGate.erase_one
+  proofChain env ``EllipticGate.faithfulness ``EllipticGate.recover_plan
+  proofChain env ``EllipticGate.faithfulness ``EllipticGate.single_zero
+  proofChain env ``EllipticGate.faithfulness ``EllipticGate.growing
+  proofChain env ``EllipticGate.faithfulness ``EllipticGate.part
+  proofChain env ``EllipticGate.stable_iff ``EllipticGate.unique_open
+  proofChain env ``EllipticGate.stable_iff ``EllipticGate.cannot_gain
+  proofChain env ``EllipticGate.stable_iff ``EllipticGate.recover_plan
+  proofChain env ``EllipticGate.stable_iff ``EllipticGate.upper_hits
+  proofChain env ``EllipticGate.stable_iff ``SupportChoice.open_forces
+  proofChain env ``EllipticGate.stable_iff ``SupportChoice.clean_robust
+  proofChain env ``EllipticGate.robust_iff ``EllipticGate.unique_open
+  proofChain env ``EllipticGate.robust_iff ``EllipticGate.decisive_robust
+  proofChain env ``EllipticGate.inevitable ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``EllipticGate.inevitable ``SupportChoice.stable_score
+  proofChain env ``EllipticGate.inevitable ``SupportChoice.robust_score
+  proofChain env ``EllipticGate.inevitable ``EllipticGate.nonempty_core
+  proofChain env ``EllipticGate.inevitable ``EllipticGate.finite_response
+  proofChain env ``EllipticGate.inevitable ``EllipticGate.upper_response
+  proofChain env ``EllipticGate.all_menus ``StructureCompetition.W_le_of_domination
+  proofChain env ``EllipticGate.all_menus ``EllipticGate.cofinal
+  proofChain env ``EllipticGate.all_menus ``EllipticGate.growing
+  proofChain env ``EllipticGate.sharp ``EllipticGate.exact_off
+  proofChain env ``EllipticGate.sharp ``EllipticGate.light
+  proofChain env ``EllipticGate.sharp ``EllipticGate.sphere_ne
+  proofChain env ``EllipticGate.sharp ``EllipticGate.equal_signal
+  proofChain env ``EllipticGate.sharp ``EllipticGate.radius_anti
+  proofChain env ``EllipticGate.equal_menus ``EllipticGate.missing_zero
+  proofChain env ``EllipticGate.equal_menus ``EllipticGate.realized
+  proofChain env ``EllipticGate.equal_menus ``EllipticGate.shatter
+  proofChain env ``EllipticGate.every_price ``EllipticGate.inevitable
+  proofChain env ``EllipticGate.every_price ``EllipticGate.score_formula
+  proofChain env ``EllipticGate.every_price ``EllipticGate.sharp
+  proofChain env ``EllipticGate.every_price ``EllipticGate.all_menus
+  proofChain env ``EllipticGate.every_price ``EllipticGate.equal_menus
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.seen
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.own
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.reconstruct
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.graph
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.foreign
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.twice
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.erase
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.complete
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.pure
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.pair_iff
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.total_zero
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.inside
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.erase_one
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.invisible
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.two
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.part
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.growing
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.test_absent
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.single_zero
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.recover_plan
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.faithfulness
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.finite_response
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.upper_hits
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.upper_response
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.cannot_gain
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.unique_open
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.decisive_robust
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.robust_iff
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.stable_iff
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.same_loci
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.nonempty_core
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.inevitable
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.always_extend
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.cofinal
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.all_menus
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.exact_off
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.radius_anti
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.equal_signal
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.light
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.sphere_compact
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.sphere_ne
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.sharp
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.missing_zero
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.shatter
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.realized
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.equal_menus
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.survives
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.score_formula
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.base_scores
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.every_price
+  proofChain env ``EllipticGate.joint_price ``EllipticGate.strict_delta
+  proofChain env ``EllipticGate.joint_price ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``EllipticGate.joint_price ``SupportChoice.stable_score
+  proofChain env ``EllipticGate.joint_price ``SupportChoice.robust_score
+  proofChain env ``EllipticGate.joint_price ``SupportChoice.open_forces
+  proofChain env ``EllipticGate.joint_price ``SupportChoice.clean_robust
+  proofChain env ``EllipticGate.joint_price ``StructureCompetition.W_le_of_domination
+  proofChain env ``EllipticGate.covector_base ``EllipticGate.base_scores
+  proofChain env ``EllipticGate.covector_base ``EllipticGate.hyper_omits
+  proofChain env ``EllipticGate.covector_base ``EllipticGate.hyper_closed
+  proofChain env ``EllipticGate.covector_base ``EllipticGate.missed
+  proofChain env ``EllipticGate.covector_base ``EllipticGate.reached
+  proofChain env ``EllipticGate.covector_base ``StructureCompetition.theorem1_simultaneous_minimum
