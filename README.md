@@ -6,7 +6,7 @@ $n$-gon requires at least $\sqrt{8n}-3$ inequalities. These two statements
 determine the order of the worst case. The argument concerns the plane and leaves
 the optimal constants undetermined.
 
-The links below point to the 43 proofs in [the comparator list](comparator.json).
+The links below point to the 43 proofs in [the comparator list](comparator.polygonxc.json).
 The [independent Challenge](statement/PolygonXCPalomarChallenge.lean) gives
 their precise statements and definitions.
 
