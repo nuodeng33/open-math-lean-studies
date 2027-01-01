@@ -1,0 +1,149 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PowerSlotsMoment 18bcaff3ba671b4739d140692485d3ee96612030a16cf7e080ce6b510fa1fab3
+PowerSlotsBasis fe0aa41fbd2633e7b0aca874508c7647f975082173fbb4a647ee82c8a7f8b838
+PowerSlotsWeights 5363a7ad754590449c72f2fd2ed0829f03445c3b69f635f4fd5518dc892d3fe4
+PowerSlotsOffset 4c1e2058330fe5eb4fc0004182616240b16227b0a960f1a78edfd5d6bac8d7e6
+PowerSlotsStretch d89fc1fd80d822542d9ff50243ef2e3576a5717af2a2e5be3fc662c6a126cb37
+PowerSlotsPositive a8d6fee5534e02fdedac844867236941a9c9cf5f597c9b8301ab4f3dd39387da
+PowerSlotsSchedule 21aeeec229976920973880dbc0eed75aab16114d7dfbe3628d9075cb2b651856
+PowerSlotsPowers 7f92bb0dfca128986aed7adc13585cad3bb6ea41a9369edbdb2c102a521ea454
+PowerSlotsCollect 52e97b1ccc1e20bd8b820843976a8be294f040bbe5cd26da51bfc3166096cc07
+PowerSlotsBalance 7e01cad908fe3c921cd42f5f87799af3917b595f8010bb225e21ef32628eb923
+PowerSlotsCounts 5a0a97b99db237d9f4f5a2fe1e40929e416fc48afbc2e050555a8ad076c67d9a
+PowerSlotsTable 04b9d0dd8087c8636c5ed0ac2555a7e91a6d1c0d557d6ca71ebd74ced299ae96
+PowerSlotsKernel 13b8ce337d99bcdde3037e5bcef20ee388f9ff27697147712b50c105cbd5317d
+PowerSlotsGraphs 10db71b2910d9d86a95e7ec22ab2d8ee5480efa81acc85511471d7bd62b1e117
+PowerSlotsScalar fd474a7bd28d9b104aaeeb43b72db57ef48ad14b64e7b6e4a706bcfdf77d8044
+PowerSlotsSeparate e90f303ccffd4db69b17d29d550eedf24062b850f78e343e61977e238efc6fb3
+PowerSlotsTest af73ea55ea46c176c7baeb027cee0b5f949ae863e5dbf0f58181eb7e807b5419
+PowerSlotsChern 5d519875b4ca9a810b018ecbde0555cc65ac0d010df9f8452e17bcbe1d515ddb
+PowerSlotsCombine d9e5dec654a9960aa76a47a2adb6e989303aefe3fab09e7343311a6a035e9fd5
+PowerSlotsAudit 56e541ab243704a801ea4a4e27231ec40742a10b7f44243029385b2605be9027
+'PowerSlots.table_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.whole_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.whole_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.whole_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.whole_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.nat_of_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.shift_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.small_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.small_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.large_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.large_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.intercepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.first_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.expand_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.split_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.zero_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.scale_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.steer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.high_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.add_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.affine_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.term_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.counts_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.uniform_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.positive_offsets' does not depend on any axioms
+'PowerSlots.one_offset' does not depend on any axioms
+'PowerSlots.degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.unit_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.sum_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.keeps_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.graph_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.graph_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.axis_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.graph_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.cut_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.cut_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.cuts_to_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.distinct_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.ray_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.all_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.complementary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.subtract_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlots.rank_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 49 declarations
+Clean build PASS (local files)
+Inspector c3a672ccd1897aa7e397257686792be396bdf1ebdf948219c9d6b75933af6be4
+PowerSlots.solve -> PowerSlots.table_injective
+PowerSlots.denominator -> PowerSlots.whole_mul
+PowerSlots.denominator -> PowerSlots.whole_nat
+PowerSlots.shift_moments -> PowerSlots.solve
+PowerSlots.shift_moments -> PowerSlots.whole_sum
+PowerSlots.shift_moments -> PowerSlots.denominator
+PowerSlots.shift_moments -> PowerSlots.whole_mul
+PowerSlots.large_inj -> PowerSlots.small_inj
+PowerSlots.large_pos -> PowerSlots.small_pos
+PowerSlots.intercepts -> PowerSlots.shift_moments
+PowerSlots.intercepts -> PowerSlots.small_inj
+PowerSlots.intercepts -> PowerSlots.small_pos
+PowerSlots.first_slope -> PowerSlots.small_pos
+PowerSlots.zero_left -> PowerSlots.split_moment
+PowerSlots.steer -> PowerSlots.solve
+PowerSlots.steer -> PowerSlots.expand_gap
+PowerSlots.steer -> PowerSlots.split_moment
+PowerSlots.steer -> PowerSlots.large_inj
+PowerSlots.steer -> PowerSlots.large_pos
+PowerSlots.prepare -> PowerSlots.first_slope
+PowerSlots.prepare -> PowerSlots.intercepts
+PowerSlots.prepare -> PowerSlots.steer
+PowerSlots.prepare -> PowerSlots.zero_left
+PowerSlots.prepare -> PowerSlots.high_zero
+PowerSlots.prepare -> PowerSlots.scale_start
+PowerSlots.expansion -> PowerSlots.add_terms
+PowerSlots.exact_cost -> PowerSlots.term_pair
+PowerSlots.exact_cost -> PowerSlots.expansion
+PowerSlots.exact_cost -> PowerSlots.affine_cost
+PowerSlots.counts_exist -> PowerSlots.expand_gap
+PowerSlots.counts_exist -> PowerSlots.whole_add
+PowerSlots.counts_exist -> PowerSlots.whole_mul
+PowerSlots.counts_exist -> PowerSlots.denominator
+PowerSlots.counts_exist -> PowerSlots.nat_of_whole
+PowerSlots.restore -> PowerSlots.exact_cost
+PowerSlots.uniform_slots -> PowerSlots.prepare
+PowerSlots.uniform_slots -> PowerSlots.counts_exist
+PowerSlots.uniform_slots -> PowerSlots.restore
+PowerSlots.degrees -> PowerSlots.uniform_slots
+PowerSlots.degrees -> PowerSlots.positive_offsets
+PowerSlots.degrees -> PowerSlots.one_offset
+PowerSlots.graph_pair -> PowerSlots.keeps_split
+PowerSlots.graph_cross -> PowerSlots.graph_pair
+PowerSlots.axis_scaled -> PowerSlots.graph_cross
+PowerSlots.graph_scalar -> PowerSlots.axis_scaled
+PowerSlots.graph_scalar -> PowerSlots.sum_units
+PowerSlots.graph_scalar -> PowerSlots.graph_cross
+PowerSlots.cuts_to_graph -> PowerSlots.cut_kernel
+PowerSlots.distinct_scalar -> PowerSlots.graph_scalar
+PowerSlots.distinct_scalar -> PowerSlots.unit_value
+PowerSlots.all_cuts -> PowerSlots.ray_zero
+PowerSlots.all_cuts -> PowerSlots.cuts_to_graph
+PowerSlots.all_cuts -> PowerSlots.distinct_scalar
+PowerSlots.all_cuts -> PowerSlots.graph_scalar
+PowerSlots.subtract_slots -> PowerSlots.complementary_count
+PowerSlots.rank_slots -> PowerSlots.all_cuts
+PowerSlots.rank_slots -> PowerSlots.degrees
+PowerSlots.rank_slots -> PowerSlots.subtract_slots
+PowerSlots.rank_slots -> PowerSlots.cut_onto
+PowerSlots.rank_slots -> PowerSlots.degrees -> PowerSlots.uniform_slots -> PowerSlots.prepare -> PowerSlots.steer -> PowerSlots.solve -> PowerSlots.table_injective
+PowerSlots.rank_slots -> PowerSlots.degrees -> PowerSlots.uniform_slots -> PowerSlots.counts_exist -> PowerSlots.denominator
+PowerSlots.rank_slots -> PowerSlots.degrees -> PowerSlots.uniform_slots -> PowerSlots.prepare -> PowerSlots.intercepts -> PowerSlots.shift_moments
+PowerSlots.rank_slots -> PowerSlots.degrees -> PowerSlots.uniform_slots -> PowerSlots.counts_exist -> PowerSlots.expand_gap
+PowerSlots.rank_slots -> PowerSlots.degrees -> PowerSlots.uniform_slots -> PowerSlots.restore -> PowerSlots.exact_cost
+PowerSlots.rank_slots -> PowerSlots.degrees -> PowerSlots.uniform_slots -> PowerSlots.counts_exist
+PowerSlots.rank_slots -> PowerSlots.degrees -> PowerSlots.uniform_slots -> PowerSlots.prepare -> PowerSlots.intercepts -> PowerSlots.shift_moments -> PowerSlots.whole_sum
+PowerSlots.rank_slots -> PowerSlots.degrees -> PowerSlots.uniform_slots -> PowerSlots.restore -> PowerSlots.exact_cost -> PowerSlots.affine_cost
+PowerSlots.rank_slots -> PowerSlots.all_cuts -> PowerSlots.graph_scalar -> PowerSlots.graph_cross -> PowerSlots.graph_pair
+PowerSlots.rank_slots -> PowerSlots.all_cuts -> PowerSlots.distinct_scalar -> PowerSlots.unit_value
+Proof term paths PASS: 69
+Local module replay PASS 20
+leanchecker --fresh PowerSlotsAudit
+replaying PowerSlotsAudit with --fresh
+Kernel replay PASS

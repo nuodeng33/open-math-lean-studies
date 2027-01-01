@@ -1,0 +1,53 @@
+import SixSlope
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SixStep."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SixStep.obstruction ``SixStep.force
+  proofChain env ``SixStep.obstruction ``SixStep.compare
+  proofChain env ``SixStep.obstruction ``SixStep.cutoff
+  proofChain env ``SixStep.obstruction ``SixStep.commute_shift
+  proofChain env ``SixStep.obstruction ``SixStep.preserves
+  proofChain env ``SixStep.obstruction ``SixStep.travels
+  proofChain env ``SixStep.obstruction ``SixStep.advance
+  proofChain env ``SixStep.obstruction ``SixStep.above
+  proofChain env ``SixStep.obstruction ``SixStep.read_shift
+  proofChain env ``SixStep.pair_gen ``SixStep.walk_add
+  proofChain env ``SixStep.pair_gen ``SixStep.walk_two
+  proofChain env ``SixStep.pair_gen ``SixStep.read_shift
+  proofChain env ``SixStep.pair_gen ``SixStep.advance
+  proofChain env ``SixStep.pair_gen ``SixStep.above
+  proofChain env ``SixStep.end_gen ``SixStep.walk_two
+  proofChain env ``SixStep.end_gen ``SixStep.read_shift
+  proofChain env ``SixStep.group_drop ``SixStep.strict_group
+  proofChain env ``SixStep.group_drop ``SixStep.group_lt
+  proofChain env ``SixStep.group_drop ``SixStep.group_six
+  proofChain env ``SixStep.group_drop ``SixStep.lower
+  proofChain env ``SixStep.group_drop ``SixStep.near_trace
+  proofChain env ``SixStep.group_drop ``SixStep.low_diff
+  proofChain env ``SixStep.group_drop ``SixStep.low_mul
+  proofChain env ``SixStep.group_drop ``SixStep.low_add
+  proofChain env ``SixStep.group_drop ``SixStep.low_pow

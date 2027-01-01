@@ -1,0 +1,98 @@
+import PowerSlotsCombine
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PowerSlots."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PowerSlots.solve ``PowerSlots.table_injective
+  proofChain env ``PowerSlots.denominator ``PowerSlots.whole_mul
+  proofChain env ``PowerSlots.denominator ``PowerSlots.whole_nat
+  proofChain env ``PowerSlots.shift_moments ``PowerSlots.solve
+  proofChain env ``PowerSlots.shift_moments ``PowerSlots.whole_sum
+  proofChain env ``PowerSlots.shift_moments ``PowerSlots.denominator
+  proofChain env ``PowerSlots.shift_moments ``PowerSlots.whole_mul
+  proofChain env ``PowerSlots.large_inj ``PowerSlots.small_inj
+  proofChain env ``PowerSlots.large_pos ``PowerSlots.small_pos
+  proofChain env ``PowerSlots.intercepts ``PowerSlots.shift_moments
+  proofChain env ``PowerSlots.intercepts ``PowerSlots.small_inj
+  proofChain env ``PowerSlots.intercepts ``PowerSlots.small_pos
+  proofChain env ``PowerSlots.first_slope ``PowerSlots.small_pos
+  proofChain env ``PowerSlots.zero_left ``PowerSlots.split_moment
+  proofChain env ``PowerSlots.steer ``PowerSlots.solve
+  proofChain env ``PowerSlots.steer ``PowerSlots.expand_gap
+  proofChain env ``PowerSlots.steer ``PowerSlots.split_moment
+  proofChain env ``PowerSlots.steer ``PowerSlots.large_inj
+  proofChain env ``PowerSlots.steer ``PowerSlots.large_pos
+  proofChain env ``PowerSlots.prepare ``PowerSlots.first_slope
+  proofChain env ``PowerSlots.prepare ``PowerSlots.intercepts
+  proofChain env ``PowerSlots.prepare ``PowerSlots.steer
+  proofChain env ``PowerSlots.prepare ``PowerSlots.zero_left
+  proofChain env ``PowerSlots.prepare ``PowerSlots.high_zero
+  proofChain env ``PowerSlots.prepare ``PowerSlots.scale_start
+  proofChain env ``PowerSlots.expansion ``PowerSlots.add_terms
+  proofChain env ``PowerSlots.exact_cost ``PowerSlots.term_pair
+  proofChain env ``PowerSlots.exact_cost ``PowerSlots.expansion
+  proofChain env ``PowerSlots.exact_cost ``PowerSlots.affine_cost
+  proofChain env ``PowerSlots.counts_exist ``PowerSlots.expand_gap
+  proofChain env ``PowerSlots.counts_exist ``PowerSlots.whole_add
+  proofChain env ``PowerSlots.counts_exist ``PowerSlots.whole_mul
+  proofChain env ``PowerSlots.counts_exist ``PowerSlots.denominator
+  proofChain env ``PowerSlots.counts_exist ``PowerSlots.nat_of_whole
+  proofChain env ``PowerSlots.restore ``PowerSlots.exact_cost
+  proofChain env ``PowerSlots.uniform_slots ``PowerSlots.prepare
+  proofChain env ``PowerSlots.uniform_slots ``PowerSlots.counts_exist
+  proofChain env ``PowerSlots.uniform_slots ``PowerSlots.restore
+  proofChain env ``PowerSlots.degrees ``PowerSlots.uniform_slots
+  proofChain env ``PowerSlots.degrees ``PowerSlots.positive_offsets
+  proofChain env ``PowerSlots.degrees ``PowerSlots.one_offset
+  proofChain env ``PowerSlots.graph_pair ``PowerSlots.keeps_split
+  proofChain env ``PowerSlots.graph_cross ``PowerSlots.graph_pair
+  proofChain env ``PowerSlots.axis_scaled ``PowerSlots.graph_cross
+  proofChain env ``PowerSlots.graph_scalar ``PowerSlots.axis_scaled
+  proofChain env ``PowerSlots.graph_scalar ``PowerSlots.sum_units
+  proofChain env ``PowerSlots.graph_scalar ``PowerSlots.graph_cross
+  proofChain env ``PowerSlots.cuts_to_graph ``PowerSlots.cut_kernel
+  proofChain env ``PowerSlots.distinct_scalar ``PowerSlots.graph_scalar
+  proofChain env ``PowerSlots.distinct_scalar ``PowerSlots.unit_value
+  proofChain env ``PowerSlots.all_cuts ``PowerSlots.ray_zero
+  proofChain env ``PowerSlots.all_cuts ``PowerSlots.cuts_to_graph
+  proofChain env ``PowerSlots.all_cuts ``PowerSlots.distinct_scalar
+  proofChain env ``PowerSlots.all_cuts ``PowerSlots.graph_scalar
+  proofChain env ``PowerSlots.subtract_slots ``PowerSlots.complementary_count
+  proofChain env ``PowerSlots.rank_slots ``PowerSlots.all_cuts
+  proofChain env ``PowerSlots.rank_slots ``PowerSlots.degrees
+  proofChain env ``PowerSlots.rank_slots ``PowerSlots.subtract_slots
+  proofChain env ``PowerSlots.rank_slots ``PowerSlots.cut_onto
+  proofChain env ``PowerSlots.rank_slots ``PowerSlots.table_injective
+  proofChain env ``PowerSlots.rank_slots ``PowerSlots.denominator
+  proofChain env ``PowerSlots.rank_slots ``PowerSlots.shift_moments
+  proofChain env ``PowerSlots.rank_slots ``PowerSlots.expand_gap
+  proofChain env ``PowerSlots.rank_slots ``PowerSlots.exact_cost
+  proofChain env ``PowerSlots.rank_slots ``PowerSlots.counts_exist
+  proofChain env ``PowerSlots.rank_slots ``PowerSlots.whole_sum
+  proofChain env ``PowerSlots.rank_slots ``PowerSlots.affine_cost
+  proofChain env ``PowerSlots.rank_slots ``PowerSlots.graph_pair
+  proofChain env ``PowerSlots.rank_slots ``PowerSlots.unit_value

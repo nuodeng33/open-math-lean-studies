@@ -1,0 +1,103 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ContactBase 1792e60e2747c2af0dfb3b1a103193a475588733b93c26d72884e62dc7e9100e
+ContactStep eedf55bc6cee9f9c1e7936362b6ad6c790b9d9604c285f4c204f3f61edbbb8cd
+ContactSlots dffa397e39308fd0b51e88b04d2727b55378cae92e633fbe3390455a81de60d5
+ContactEdge b6293c7102a46407da942079aa232719377fe5e01e4f49d6f51fa58e50cfb978
+ContactBalance dfcf497c7cc3cbf76441d8d5c116f39d4c02b6aa96a460ba6ec07d7ff6de7a7d
+ContactProduct 4e2b8c742ac173d31be945be5247700526953df7b29711f797e942a0c7080e9e
+ContactGate c31630d69e2a38f67347b4911fd1a5b7fdee28f86d7e981d0dd18f6c63d3ddd3
+ContactTrace fa153d293dc9916e34b3cb13961b7906fabab38e2091f11bb0f80d2245012fea
+ContactRead 3cba483e9ca39648669169e3d0b91490688f14203b5668cd70f59cf1aa09cc2a
+ContactAudit f66028f47d725968fa336fccbebc6ecff269de8209492d969309d4fd4910f2a2
+'TwinContact.Cell' does not depend on any axioms
+'TwinContact.level' does not depend on any axioms
+'TwinContact.diagY' depends on axioms: [propext, Quot.sound]
+'TwinContact.leftQ' depends on axioms: [propext, Quot.sound]
+'TwinContact.rightP' depends on axioms: [propext, Quot.sound]
+'TwinContact.diagD' depends on axioms: [propext, Quot.sound]
+'TwinContact.turn' depends on axioms: [propext, Quot.sound]
+'TwinContact.turn_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.turn_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.trace_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.square_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.ascend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.switching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.Big' does not depend on any axioms
+'TwinContact.slots' depends on axioms: [Quot.sound]
+'TwinContact.down' depends on axioms: [Quot.sound]
+'TwinContact.up' depends on axioms: [Quot.sound]
+'TwinContact.down_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.down_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.slot_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.mul_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.at_slot' depends on axioms: [Quot.sound]
+'TwinContact.links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.link_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.link_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.incoming' depends on axioms: [propext, Quot.sound]
+'TwinContact.outgoing' depends on axioms: [propext, Quot.sound]
+'TwinContact.calc_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.calc_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.balance_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.thick_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.branch' depends on axioms: [propext, Quot.sound]
+'TwinContact.arrow' depends on axioms: [propext, Quot.sound]
+'TwinContact.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.branch_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.dies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.bigTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.trace_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.trace_YD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.trace_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.trace_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.trace_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinContact.stationary' depends on axioms: [propext, Quot.sound]
+Axiom audit PASS: 51 declarations
+Clean build PASS (base and local files)
+Inspector 49d1679a320e469254e464e6d7dde11f636b1382f2904f3257c791913b83a13b
+TwinContact.presentation -> TwinContact.branch_square
+TwinContact.presentation -> TwinContact.branch_square -> TwinContact.thick_square
+TwinContact.presentation -> TwinContact.branch_square -> TwinContact.thick_square -> TwinContact.square_y
+TwinContact.presentation -> TwinContact.branch_square -> TwinContact.link_left
+TwinContact.presentation -> TwinContact.commute
+TwinContact.presentation -> TwinContact.commute -> TwinContact.link_right
+TwinContact.presentation -> TwinContact.commute -> TwinContact.balance_full
+TwinContact.presentation -> TwinContact.commute -> TwinContact.balance_full -> TwinContact.balance
+TwinContact.presentation -> TwinContact.commute -> TwinContact.balance_full -> TwinContact.calc_in
+TwinContact.presentation -> TwinContact.commute -> TwinContact.balance_full -> TwinContact.calc_out
+TwinContact.presentation -> TwinContact.commute -> TwinContact.balance_full -> TwinContact.calc_in -> TwinContact.turn_in
+TwinContact.presentation -> TwinContact.commute -> TwinContact.balance_full -> TwinContact.calc_out -> TwinContact.turn_out
+TwinContact.presentation -> TwinContact.branch_square -> TwinContact.link_left -> TwinContact.links
+TwinContact.presentation -> TwinContact.branch_square -> TwinContact.link_left -> TwinContact.links -> TwinContact.ascend
+TwinContact.presentation -> TwinContact.branch_square -> TwinContact.link_left -> TwinContact.links -> TwinContact.switching
+TwinContact.presentation -> TwinContact.branch_square -> TwinContact.link_left -> TwinContact.links -> TwinContact.descend
+TwinContact.presentation -> TwinContact.dies
+TwinContact.presentation -> TwinContact.dies -> TwinContact.gate
+TwinContact.presentation -> TwinContact.dies -> TwinContact.gate -> TwinContact.thin
+TwinContact.presentation -> TwinContact.trace_arrow
+TwinContact.presentation -> TwinContact.trace_main
+TwinContact.presentation -> TwinContact.trace_main -> TwinContact.trace_step
+TwinContact.presentation -> TwinContact.trace_main -> TwinContact.trace_step -> TwinContact.trace_YD
+TwinContact.presentation -> TwinContact.trace_arrow -> TwinContact.trace_D
+TwinContact.presentation -> TwinContact.trace_main -> TwinContact.trace_step -> TwinContact.trace_turn
+TwinContact.presentation -> TwinContact.dies -> TwinContact.gate -> TwinContact.down_right
+TwinContact.presentation -> TwinContact.commute -> TwinContact.balance_full -> TwinContact.calc_out -> TwinContact.down_left
+TwinContact.presentation -> TwinContact.branch_square -> TwinContact.link_left -> TwinContact.mul_slot
+TwinContact.presentation -> TwinContact.branch_square -> TwinContact.link_left -> TwinContact.slot_mul
+TwinContact.presentation -> TwinContact.trace_arrow -> TwinContact.at_slot
+TwinContact.presentation -> TwinContact.branch_square -> TwinContact.dual
+Proof term paths PASS: 31
+Additional module replay PASS 10
+leanchecker --fresh ContactAudit
+replaying ContactAudit with --fresh
+Kernel replay PASS

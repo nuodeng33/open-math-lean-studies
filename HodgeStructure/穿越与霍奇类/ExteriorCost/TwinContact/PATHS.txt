@@ -1,0 +1,59 @@
+import ContactRead
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["TwinContact."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``TwinContact.presentation ``TwinContact.branch_square
+  proofChain env ``TwinContact.presentation ``TwinContact.thick_square
+  proofChain env ``TwinContact.presentation ``TwinContact.square_y
+  proofChain env ``TwinContact.presentation ``TwinContact.link_left
+  proofChain env ``TwinContact.presentation ``TwinContact.commute
+  proofChain env ``TwinContact.presentation ``TwinContact.link_right
+  proofChain env ``TwinContact.presentation ``TwinContact.balance_full
+  proofChain env ``TwinContact.presentation ``TwinContact.balance
+  proofChain env ``TwinContact.presentation ``TwinContact.calc_in
+  proofChain env ``TwinContact.presentation ``TwinContact.calc_out
+  proofChain env ``TwinContact.presentation ``TwinContact.turn_in
+  proofChain env ``TwinContact.presentation ``TwinContact.turn_out
+  proofChain env ``TwinContact.presentation ``TwinContact.links
+  proofChain env ``TwinContact.presentation ``TwinContact.ascend
+  proofChain env ``TwinContact.presentation ``TwinContact.switching
+  proofChain env ``TwinContact.presentation ``TwinContact.descend
+  proofChain env ``TwinContact.presentation ``TwinContact.dies
+  proofChain env ``TwinContact.presentation ``TwinContact.gate
+  proofChain env ``TwinContact.presentation ``TwinContact.thin
+  proofChain env ``TwinContact.presentation ``TwinContact.trace_arrow
+  proofChain env ``TwinContact.presentation ``TwinContact.trace_main
+  proofChain env ``TwinContact.presentation ``TwinContact.trace_step
+  proofChain env ``TwinContact.presentation ``TwinContact.trace_YD
+  proofChain env ``TwinContact.presentation ``TwinContact.trace_D
+  proofChain env ``TwinContact.presentation ``TwinContact.trace_turn
+  proofChain env ``TwinContact.presentation ``TwinContact.down_right
+  proofChain env ``TwinContact.presentation ``TwinContact.down_left
+  proofChain env ``TwinContact.presentation ``TwinContact.mul_slot
+  proofChain env ``TwinContact.presentation ``TwinContact.slot_mul
+  proofChain env ``TwinContact.presentation ``TwinContact.at_slot
+  proofChain env ``TwinContact.presentation ``TwinContact.dual

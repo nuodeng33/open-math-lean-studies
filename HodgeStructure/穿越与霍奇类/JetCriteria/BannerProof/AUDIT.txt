@@ -1,0 +1,63 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+BannerBudget 1edf5c71bb089e00ab4af7275d23f30cb2d7eefaa5be6a98a58925bd760d3797
+BannerPairs 6de293fb95a5d2a3022e0c5d38b47947fd1d72db872d8f99edbdffcd1a59b10e
+BannerFlip b2a4cf35019cee867d7b9a01ae2610c89a75122c46c0ba65310c7030cf87b1cb
+BannerRank 68fb8da9f289b6fec2e9477a4a4cf539b0819a11b0d11f8f7ee75412c8a88aa0
+BannerCount bfa358649a747951274465866de75858c39697da5f41be7bea9d8b82ca6be201
+BannerPoly 094d04aa5b89e2c7d839da8b4b0dbeff45154e6e5a6e38c02738b9cb015a4af3
+BannerNode 69740d3c5fa507cbad9dc6b01e2323d43f6e18eb6243908fe837d8b5722d56cc
+BannerDeck dc27b9f61f1902d9283dfadf15f113563ae428a5925a187600c6ba0073e05c0c
+BannerAudit a327177103154ff7632c19751f0aa308de5b63b70deb7076214d26ea823892a5
+'BannerBudget.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BannerBudget.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BannerBudget.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BannerBudget.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BannerPairs.Basis.pullOne' depends on axioms: [propext, Quot.sound]
+'BannerPairs.Basis.pullTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BannerFlip.Signs.invariant' depends on axioms: [propext, Quot.sound]
+'BannerFlip.Signs.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BannerFlip.Signs.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BannerFlip.Signs.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BannerRank.three' depends on axioms: [propext]
+'BannerRank.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BannerCount.powers' does not depend on any axioms
+'BannerCount.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BannerPoly.formula' depends on axioms: [propext]
+'BannerPoly.syzygy' depends on axioms: [propext, Quot.sound]
+'BannerPoly.square' depends on axioms: [propext, Quot.sound]
+'BannerPoly.both' depends on axioms: [propext, Quot.sound]
+'BannerNode.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BannerNode.unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BannerNode.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BannerNode.vanish' depends on axioms: [propext, Quot.sound]
+'BannerNode.transform' depends on axioms: [propext, Quot.sound]
+'BannerDeck.remove' depends on axioms: [propext]
+'BannerDeck.full' depends on axioms: [propext]
+'BannerDeck.route' depends on axioms: [propext]
+Axiom audit PASS: 26 declarations
+Clean build PASS (local files)
+Inspector 296b3f110e87ef84ba2388202d1eb96bf5a8a8bed8c11eacb8787a3478bf67ab
+BannerBudget.lower -> BannerBudget.combined -> BannerBudget.joint -> BannerBudget.residual
+BannerBudget.lower -> BannerBudget.combined -> BannerBudget.joint
+BannerBudget.lower -> BannerBudget.combined
+BannerRank.eliminate -> BannerFlip.Signs.joint -> BannerFlip.Signs.lift -> BannerPairs.Basis.pullTwo -> BannerPairs.Basis.pullOne
+BannerRank.eliminate -> BannerFlip.Signs.joint -> BannerFlip.Signs.lift -> BannerPairs.Basis.pullTwo
+BannerRank.eliminate -> BannerFlip.Signs.joint -> BannerFlip.Signs.lift -> BannerFlip.Signs.invariant
+BannerRank.eliminate -> BannerFlip.Signs.joint -> BannerFlip.Signs.lift -> BannerFlip.Signs.transport
+BannerRank.eliminate -> BannerFlip.Signs.joint -> BannerFlip.Signs.lift
+BannerRank.eliminate -> BannerFlip.Signs.joint
+BannerRank.eliminate -> BannerRank.three
+BannerCount.recovered -> BannerCount.powers
+BannerPoly.both -> BannerPoly.syzygy
+BannerPoly.both -> BannerPoly.square
+BannerNode.twice -> BannerNode.unstable
+BannerDeck.route -> BannerDeck.full -> BannerDeck.remove
+BannerDeck.route -> BannerDeck.full
+Proof term paths PASS: 16
+Local module replay PASS 9
+leanchecker --fresh BannerAudit
+replaying BannerAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 2983

@@ -1,0 +1,83 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SixRead 13d9110fbf34672897b9a3996391f1bf886de807adee77e44b650cbdf3905e1a
+SixLine f2775958025e271fdc1a3b47932f8ea1928f12362eb076b87580bb01f343c6dc
+SixForce 6fb12c2532dbe4c8556b4dd83ddd2702033d0c9e45b509ae7270b3af3fbad8ef
+SixHead a5cdae5bb5b30d99996d0c27dac782029e02666f9af73f27ee8cadd5f6d5f759
+SixObstruction 0d4b45e018eb9584a956bbc44c918ed48c4d6e66f7ac32a8a93b3e4f1b3079dc
+SixBands 7531a015ae86b5b425a7af5a03aa868336b3ab2974adfde87587a8e555edd8ba
+SixGroups 104ca10cc2689a4100ebb137b0e5577d07e3c8539e7e1a61d27138caee95e396
+SixSlope d86a01f2b184501d95bf81b8d82ee1603e1895f9759b6dd63b64bcb13b0b077c
+SixAudit 75031a91018443bcf46a08fdedabc4e3a6ecc56a8efa9933d63fa15e90f7ca70
+'SixStep.walk' does not depend on any axioms
+'SixStep.Read' depends on axioms: [propext]
+'SixStep.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.travels' does not depend on any axioms
+'SixStep.commute_shift' depends on axioms: [propext]
+'SixStep.preserves' depends on axioms: [propext]
+'SixStep.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.joint' depends on axioms: [propext]
+'SixStep.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.heads' depends on axioms: [propext]
+'SixStep.read_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.walk_add' depends on axioms: [propext]
+'SixStep.walk_two' does not depend on any axioms
+'SixStep.Basis' depends on axioms: [propext]
+'SixStep.pair_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.end_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.Block' does not depend on any axioms
+'SixStep.Low' does not depend on any axioms
+'SixStep.low_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.low_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.low_add' does not depend on any axioms
+'SixStep.low_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.near' does not depend on any axioms
+'SixStep.near_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.group_lt' depends on axioms: [propext]
+'SixStep.group_six' depends on axioms: [propext]
+'SixStep.strict' does not depend on any axioms
+'SixStep.keeps' does not depend on any axioms
+'SixStep.strict_group' depends on axioms: [propext]
+'SixStep.group_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.six_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixStep.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 38 declarations
+Clean build PASS (base and local files)
+Inspector a0d3da19814d12d518b6a268899a96d6dde13be005bad23bd64bd9180e145380
+SixStep.obstruction -> SixStep.force
+SixStep.obstruction -> SixStep.force -> SixStep.compare
+SixStep.obstruction -> SixStep.force -> SixStep.compare -> SixStep.cutoff
+SixStep.obstruction -> SixStep.force -> SixStep.compare -> SixStep.commute_shift
+SixStep.obstruction -> SixStep.force -> SixStep.compare -> SixStep.preserves
+SixStep.obstruction -> SixStep.force -> SixStep.compare -> SixStep.preserves -> SixStep.travels
+SixStep.obstruction -> SixStep.read_shift -> SixStep.advance
+SixStep.obstruction -> SixStep.read_shift -> SixStep.above
+SixStep.obstruction -> SixStep.read_shift
+SixStep.pair_gen -> SixStep.walk_add
+SixStep.pair_gen -> SixStep.walk_two
+SixStep.pair_gen -> SixStep.read_shift
+SixStep.pair_gen -> SixStep.read_shift -> SixStep.advance
+SixStep.pair_gen -> SixStep.read_shift -> SixStep.above
+SixStep.end_gen -> SixStep.walk_two
+SixStep.end_gen -> SixStep.read_shift
+SixStep.group_drop -> SixStep.strict_group
+SixStep.group_drop -> SixStep.group_lt
+SixStep.group_drop -> SixStep.group_six
+SixStep.group_drop -> SixStep.lower
+SixStep.group_drop -> SixStep.lower -> SixStep.near_trace
+SixStep.group_drop -> SixStep.lower -> SixStep.low_diff
+SixStep.group_drop -> SixStep.low_pow -> SixStep.low_mul
+SixStep.group_drop -> SixStep.lower -> SixStep.low_diff -> SixStep.low_add
+SixStep.group_drop -> SixStep.low_pow
+Proof term paths PASS: 25
+Additional module replay PASS 9
+leanchecker --fresh SixAudit
+replaying SixAudit with --fresh
+Kernel replay PASS
