@@ -36,6 +36,16 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Prescribed directions and asymmetric powers
+
+[The matching step](Lean/LogRank/SlalomStep.lean) reuses a single left register through a block. [Separate costs for the two registers](Lean/LogRank/Slalom.lean) allow the price on the right to come either from the span of the responses or from the Frobenius norm of the test. For an integer $k\ge0$, [symmetrizing the left tensor power](Lean/LogRank/SlalomBoost.lean) increases the permitted operator norm of the witness from $2$ to $\sqrt{3k+4}$. In the width condition the left rank exponent $E$ becomes $E(k+1)$.
+
+* The [supported probe](Lean/LogRank/GlideAim.lean) is chosen before the contractions $Q,S$. Under its rank, scale and probe hypotheses, at least half the selected indices obey $\|B_i^*v_i\|\le\max(t^{-d},\|B_i\|_{\rm op}/\sqrt{3k+4})$, where $B_i=A_i S^*$ and the unit directions $v_i$ were specified in advance.
+* [The family version](Lean/LogRank/GlideAimFamily.lean) gives this estimate on the same half for every covered unit direction $v=F_i z$ with $\|z\|\le t^a$. The maps $F_i$ may be arbitrary subject to the mass and column span budgets. [For square maps on a space of bounded dimension](Lean/LogRank/GlideAimDim.lean) the matrices $A_i$ themselves can be supplied after the probe. The surviving half may depend on these choices.
+
+This control of prescribed directions does not by itself bound the response of the whole matrix or improve the general communication estimate.
+
+
 ### Cost of the crossed test at a prescribed matrix rank
 
 The rank of a list is the dimension of its linear span. The rank $m$ of an individual test matrix is a separate parameter. Write $\tau>0$ for the desired operator norm threshold, and $W$ for the squared probe scale. The allowed squared response in each fixed right direction is $1/W$.

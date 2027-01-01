@@ -880,6 +880,13 @@ open Lean
 #print axioms LogRank.Aim.crossed_contraction_supported
 #print axioms LogRank.Lens.no_tests
 
+#print axioms LogRank.Slalom.no_tests
+#print axioms LogRank.Slalom.no_tests_swap
+#print axioms LogRank.Slalom.no_tests_power
+#print axioms LogRank.GlideAim.crossed_contraction_supported
+#print axioms LogRank.GlideAim.in_dimension
+#print axioms LogRank.GlideAim.Escape.level
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -11490,7 +11497,124 @@ private def checkList30 : List (Name × List Name) := [
     ``LogRank.Lens.independent,
     ``LogRank.Lens.paired_fit,
     ``LogRank.Lens.copies_bound,
-    ``LogRank.Lens.remainder_mass_le])]
+    ``LogRank.Lens.remainder_mass_le]),
+  (``LogRank.Slalom.no_tests, [
+    ``LogRank.Slalom.impossible,
+    ``LogRank.Slalom.impossible_mass,
+    ``LogRank.Slalom.impossible_priced,
+    ``LogRank.Slalom.impossible_of_price,
+    ``LogRank.Slalom.rank_obstruction,
+    ``LogRank.Slalom.step,
+    ``LogRank.Slalom.bank_drop,
+    ``LogRank.Slalom.recover,
+    ``LogRank.Slalom.read_loss,
+    ``LogRank.Slalom.run_mass,
+    ``LogRank.Slalom.run_mass_succ,
+    ``LogRank.Slalom.descent,
+    ``LogRank.Slalom.obstruction,
+    ``LogRank.Slalom.stages,
+    ``LogRank.Slalom.stage,
+    ``LogRank.Slalom.generated,
+    ``LogRank.Slalom.bank_mean,
+    ``LogRank.Slalom.joint_toll,
+    ``LogRank.Slalom.power_step]),
+  (``LogRank.Slalom.no_tests_swap, [
+    ``LogRank.Slalom.impossible_swap,
+    ``LogRank.Slalom.impossible_mass_swap,
+    ``LogRank.Slalom.impossible_priced_swap,
+    ``LogRank.Slalom.step,
+    ``LogRank.Slalom.bank_drop,
+    ``LogRank.Slalom.recover,
+    ``LogRank.Slalom.read_loss,
+    ``LogRank.Slalom.run_mass,
+    ``LogRank.Slalom.run_mass_succ,
+    ``LogRank.Slalom.descent,
+    ``LogRank.Slalom.obstruction,
+    ``LogRank.Slalom.stages,
+    ``LogRank.Slalom.stage,
+    ``LogRank.Slalom.generated,
+    ``LogRank.Slalom.bank_mean,
+    ``LogRank.Slalom.joint_toll,
+    ``LogRank.Slalom.power_step]),
+  (``LogRank.Slalom.no_tests_power, [
+    ``LogRank.Slalom.no_tests,
+    ``LogRank.Slalom.amplify_short,
+    ``LogRank.Slalom.amplify_action,
+    ``LogRank.Slalom.amplify_lift,
+    ``LogRank.Slalom.lift_short,
+    ``LogRank.Slalom.lift_test,
+    ``LogRank.Slalom.shuffle_position_en,
+    ``LogRank.Slalom.step,
+    ``LogRank.Slalom.bank_drop,
+    ``LogRank.Slalom.recover,
+    ``LogRank.Slalom.read_loss,
+    ``LogRank.Slalom.run_mass,
+    ``LogRank.Slalom.run_mass_succ,
+    ``LogRank.Slalom.descent,
+    ``LogRank.Slalom.obstruction,
+    ``LogRank.Slalom.stages,
+    ``LogRank.Slalom.stage,
+    ``LogRank.Slalom.generated,
+    ``LogRank.Slalom.bank_mean,
+    ``LogRank.Slalom.joint_toll,
+    ``LogRank.Slalom.power_step]),
+  (``LogRank.GlideAim.crossed_contraction_supported, [
+    ``LogRank.GlideAim.prepare,
+    ``LogRank.GlideAim.crossed_contraction_cut,
+    ``LogRank.GlideAim.crossed_contraction_rank,
+    ``LogRank.GlideAim.good_half,
+    ``LogRank.GlideAim.normalize,
+    ``LogRank.Slalom.no_tests_power,
+    ``LogRank.Slalom.amplify_short,
+    ``LogRank.Slalom.amplify_action,
+    ``LogRank.Slalom.amplify_lift,
+    ``LogRank.Slalom.lift_short,
+    ``LogRank.Slalom.lift_test,
+    ``LogRank.Slalom.shuffle_position_en,
+    ``LogRank.Slalom.step,
+    ``LogRank.Slalom.bank_drop,
+    ``LogRank.Slalom.recover,
+    ``LogRank.Slalom.read_loss,
+    ``LogRank.Slalom.run_mass,
+    ``LogRank.Slalom.run_mass_succ,
+    ``LogRank.Slalom.descent,
+    ``LogRank.Slalom.obstruction,
+    ``LogRank.Slalom.stages,
+    ``LogRank.Slalom.stage,
+    ``LogRank.Slalom.generated,
+    ``LogRank.Slalom.bank_mean,
+    ``LogRank.Slalom.joint_toll,
+    ``LogRank.Slalom.power_step]),
+  (``LogRank.GlideAim.in_dimension, [
+    ``LogRank.GlideAim.nonlinear,
+    ``LogRank.GlideAim.Right.of_post,
+    ``LogRank.GlideAim.select,
+    ``LogRank.GlideAim.no_tests_flex,
+    ``LogRank.GlideAim.compress,
+    ``LogRank.GlideAim.family_tail,
+    ``LogRank.Slalom.amplify_short,
+    ``LogRank.Slalom.amplify_action,
+    ``LogRank.Slalom.amplify_lift,
+    ``LogRank.Slalom.lift_short,
+    ``LogRank.Slalom.lift_test,
+    ``LogRank.Slalom.shuffle_position_en,
+    ``LogRank.Slalom.step,
+    ``LogRank.Slalom.bank_drop,
+    ``LogRank.Slalom.recover,
+    ``LogRank.Slalom.read_loss,
+    ``LogRank.Slalom.run_mass,
+    ``LogRank.Slalom.run_mass_succ,
+    ``LogRank.Slalom.descent,
+    ``LogRank.Slalom.obstruction,
+    ``LogRank.Slalom.stages,
+    ``LogRank.Slalom.stage,
+    ``LogRank.Slalom.generated,
+    ``LogRank.Slalom.bank_mean,
+    ``LogRank.Slalom.joint_toll,
+    ``LogRank.Slalom.power_step,
+    ``LogRank.Jet.rank_regular]),
+  (``LogRank.GlideAim.Escape.level, [
+    ``LogRank.GlideAim.Good.level_le])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26, checkList27, checkList28, checkList29, checkList30].flatten
@@ -11730,6 +11854,11 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
 
   if [``LogRank.Sieve.low_rank, ``LogRank.Sieve.in_subspaces, ``LogRank.Sieve.single_iff, ``LogRank.Sieve.quartic_iff, ``LogRank.Sieve.sharp, ``LogRank.Sieve.strict, ``LogRank.Aim.crossed_contraction_supported, ``LogRank.Lens.no_tests].contains root then
     for prior in [``LogRank.Frost.crossed_contraction_supported, ``LogRank.MatchScale.crossed_contraction_supported, ``LogRank.RillRun.standard_bound_all, ``LogRank.RillRun.unrestricted, ``LogRank.RillRun.before, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Slalom.no_tests, ``LogRank.Slalom.no_tests_swap, ``LogRank.Slalom.no_tests_power, ``LogRank.GlideAim.crossed_contraction_supported, ``LogRank.GlideAim.in_dimension].contains root then
+    for prior in [``LogRank.Frost.crossed_contraction_supported, ``LogRank.RillRun.standard_bound_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
       if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
       logInfo m!"EXCLUDES {root} -> {prior}"
   for dep in deps do

@@ -804,6 +804,12 @@ For an earlier full replay see commit c884ba03d.
 'LogRank.Sieve.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Aim.crossed_contraction_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Lens.no_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Slalom.no_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Slalom.no_tests_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Slalom.no_tests_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.GlideAim.crossed_contraction_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.GlideAim.in_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.GlideAim.Escape.level' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4373,6 +4379,46 @@ MODULE LogRank.SieveBoundary
 MODULE LogRank.SieveQuartic
 MODULE LogRank.SieveLedger
 MODULE LogRank.SieveSharp
+MODULE LogRank.SlalomCore
+MODULE LogRank.SlalomFilter
+MODULE LogRank.SlalomCut
+MODULE LogRank.SlalomRun
+MODULE LogRank.SlalomRead
+MODULE LogRank.SlalomLoss
+MODULE LogRank.SlalomExit
+MODULE LogRank.SlalomStep
+MODULE LogRank.SlalomPower
+MODULE LogRank.SlalomPrice
+MODULE LogRank.SlalomError
+MODULE LogRank.SlalomDescent
+MODULE LogRank.SlalomRank
+MODULE LogRank.SlalomLens
+MODULE LogRank.SlalomAsymmetric
+MODULE LogRank.SlalomGenerate
+MODULE LogRank.SlalomModels
+MODULE LogRank.SlalomMass
+MODULE LogRank.SlalomRoom
+MODULE LogRank.SlalomResponse
+MODULE LogRank.Slalom
+MODULE LogRank.SlalomPositions
+MODULE LogRank.SlalomLift
+MODULE LogRank.SlalomLiftRead
+MODULE LogRank.SlalomAmplify
+MODULE LogRank.SlalomBoost
+MODULE LogRank.GlideAimBase
+MODULE LogRank.GlideAimTail
+MODULE LogRank.GlideAimPrepare
+MODULE LogRank.GlideAimHalf
+MODULE LogRank.GlideAimRank
+MODULE LogRank.GlideAimCut
+MODULE LogRank.GlideAim
+MODULE LogRank.GlideAimMass
+MODULE LogRank.GlideAimGram
+MODULE LogRank.GlideAimSections
+MODULE LogRank.GlideAimPrice
+MODULE LogRank.GlideAimSelect
+MODULE LogRank.GlideAimFamily
+MODULE LogRank.GlideAimDim
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -15250,4 +15296,130 @@ PROOF LogRank.Lens.no_tests -> LogRank.Lens.independent
 PROOF LogRank.Lens.no_tests -> LogRank.Lens.paired_fit
 PROOF LogRank.Lens.no_tests -> LogRank.Lens.copies_bound
 PROOF LogRank.Lens.no_tests -> LogRank.Lens.remainder_mass_le
-PASS 3570 modules, 29675 declarations, 23617 theorem constants
+EXCLUDES LogRank.Slalom.no_tests -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Slalom.no_tests -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Slalom.no_tests -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.impossible
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.impossible_mass
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.impossible_priced
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.impossible_of_price
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.rank_obstruction
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.step
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.bank_drop
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.recover
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.read_loss
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.run_mass
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.run_mass_succ
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.descent
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.obstruction
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.stages
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.stage
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.generated
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.bank_mean
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.joint_toll
+PROOF LogRank.Slalom.no_tests -> LogRank.Slalom.power_step
+EXCLUDES LogRank.Slalom.no_tests_swap -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Slalom.no_tests_swap -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Slalom.no_tests_swap -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.impossible_swap
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.impossible_mass_swap
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.impossible_priced_swap
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.step
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.bank_drop
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.recover
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.read_loss
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.run_mass
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.run_mass_succ
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.descent
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.obstruction
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.stages
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.stage
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.generated
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.bank_mean
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.joint_toll
+PROOF LogRank.Slalom.no_tests_swap -> LogRank.Slalom.power_step
+EXCLUDES LogRank.Slalom.no_tests_power -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Slalom.no_tests_power -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Slalom.no_tests_power -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.no_tests
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.amplify_short
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.amplify_action
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.amplify_lift
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.lift_short
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.lift_test
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.shuffle_position_en
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.step
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.bank_drop
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.recover
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.read_loss
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.run_mass
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.run_mass_succ
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.descent
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.obstruction
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.stages
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.stage
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.generated
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.bank_mean
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.joint_toll
+PROOF LogRank.Slalom.no_tests_power -> LogRank.Slalom.power_step
+EXCLUDES LogRank.GlideAim.crossed_contraction_supported -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.GlideAim.crossed_contraction_supported -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.GlideAim.crossed_contraction_supported -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.GlideAim.prepare
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.GlideAim.crossed_contraction_cut
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.GlideAim.crossed_contraction_rank
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.GlideAim.good_half
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.GlideAim.normalize
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.no_tests_power
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.amplify_short
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.amplify_action
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.amplify_lift
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.lift_short
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.lift_test
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.shuffle_position_en
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.step
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.bank_drop
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.recover
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.read_loss
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.run_mass
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.run_mass_succ
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.descent
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.obstruction
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.stages
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.stage
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.generated
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.bank_mean
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.joint_toll
+PROOF LogRank.GlideAim.crossed_contraction_supported -> LogRank.Slalom.power_step
+EXCLUDES LogRank.GlideAim.in_dimension -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.GlideAim.in_dimension -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.GlideAim.in_dimension -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.GlideAim.in_dimension -> LogRank.GlideAim.nonlinear
+PROOF LogRank.GlideAim.in_dimension -> LogRank.GlideAim.Right.of_post
+PROOF LogRank.GlideAim.in_dimension -> LogRank.GlideAim.select
+PROOF LogRank.GlideAim.in_dimension -> LogRank.GlideAim.no_tests_flex
+PROOF LogRank.GlideAim.in_dimension -> LogRank.GlideAim.compress
+PROOF LogRank.GlideAim.in_dimension -> LogRank.GlideAim.family_tail
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.amplify_short
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.amplify_action
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.amplify_lift
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.lift_short
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.lift_test
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.shuffle_position_en
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.step
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.bank_drop
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.recover
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.read_loss
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.run_mass
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.run_mass_succ
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.descent
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.obstruction
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.stages
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.stage
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.generated
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.bank_mean
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.joint_toll
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.power_step
+PROOF LogRank.GlideAim.in_dimension -> LogRank.Jet.rank_regular
+PROOF LogRank.GlideAim.Escape.level -> LogRank.GlideAim.Good.level_le
+PASS 3610 modules, 29946 declarations, 23835 theorem constants
