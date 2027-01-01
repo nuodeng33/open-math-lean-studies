@@ -1,0 +1,72 @@
+import ObEnd
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FullRows."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FullRows.actual ``FullRows.route
+  proofChain env ``FullRows.actual ``FullRows.change
+  proofChain env ``FullRows.actual ``FullRows.difference
+  proofChain env ``FullRows.actual ``FullRows.count_two
+  proofChain env ``FullRows.actual ``FullRows.nonempty
+  proofChain env ``FullRows.actual ``FullRows.lower
+  proofChain env ``FullRows.actual ``FullRows.marked
+  proofChain env ``FullRows.actual ``FullRows.toggle_inv
+  proofChain env ``FullRows.actual ``FullRows.product_sign
+  proofChain env ``FullRows.actual ``FullRows.zero_inner
+  proofChain env ``FullRows.actual ``FullRows.unit_sign
+  proofChain env ``FullRows.actual ``FullRows.zero_sign
+  proofChain env ``FullRows.actual ``FullRows.num_marks
+  proofChain env ``FullRows.actual ``FullRows.incidence
+  proofChain env ``FullRows.actual ``FullRows.omit_off
+  proofChain env ``FullRows.actual ``FullRows.col_weight
+  proofChain env ``FullRows.actual ``FullRows.gram
+  proofChain env ``FullRows.actual ``FullRows.rows
+  proofChain env ``FullRows.actual ``FullRows.total_front
+  proofChain env ``FullRows.actual ``FullRows.combined
+  proofChain env ``FullRows.actual ``FullRows.c_next
+  proofChain env ``FullRows.actual ``FullRows.c_total
+  proofChain env ``FullRows.actual ``FullRows.exact_mask
+  proofChain env ``FullRows.actual ``FullRows.size_exact
+  proofChain env ``FullRows.actual ``FullRows.kernel
+  proofChain env ``FullRows.actual ``FullRows.value_split
+  proofChain env ``FullRows.actual ``FullRows.mass_split
+  proofChain env ``FullRows.actual ``FullRows.front_split
+  proofChain env ``FullRows.actual ``FullRows.price_split
+  proofChain env ``FullRows.actual ``FullRows.mass_pos
+  proofChain env ``FullRows.actual ``FullRows.price_base
+  proofChain env ``FullRows.actual ``FullRows.mask_sub
+  proofChain env ``FullRows.actual ``FullRows.price_sub
+  proofChain env ``FullRows.actual ``FullRows.price_pos
+  proofChain env ``FullRows.actual ``FullRows.size_gap
+  proofChain env ``FullRows.actual ``FullRows.singleton
+  proofChain env ``FullRows.actual ``FullRows.bounds
+  proofChain env ``FullRows.actual ``FullRows.size_sub
+  proofChain env ``FullRows.actual ``FullRows.score_sub
+  proofChain env ``FullRows.actual ``FullRows.cap_sum
+  proofChain env ``FullRows.actual ``FullRows.cap_cost
+  proofChain env ``FullRows.actual ``FullRows.realize
+  proofChain env ``FullRows.actual ``FullRows.formula
+  proofChain env ``FullRows.actual ``FullRows.solve

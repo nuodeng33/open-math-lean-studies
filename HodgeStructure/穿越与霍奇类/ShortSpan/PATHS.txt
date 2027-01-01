@@ -1,0 +1,75 @@
+import ShortSpanFinal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ShortSpan."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.select_rows
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.select_columns
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.read
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.sub_read
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.rank_balance
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.full_test
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.inside
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.point_nn
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.diff_bound
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.read_bound
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.recover
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.decode
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.box_bound
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.smaller
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.count_gap
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.small_gap
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.lift_integral
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.lift_remainder
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.remainder_bound
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.saturated
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.reindex
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.full_stable
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.short_stable
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.small_stable
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.quotient_rank
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.detected
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.locus
+  proofChain env ``ShortSpan.integral_orbit ``ShortSpan.cost_one
+  proofChain env ``ShortSpan.count_gap ``ShortSpan.point_nn
+  proofChain env ``ShortSpan.count_gap ``ShortSpan.read_bound
+  proofChain env ``ShortSpan.count_gap ``ShortSpan.diff_bound
+  proofChain env ``ShortSpan.count_gap ``ShortSpan.recover
+  proofChain env ``ShortSpan.count_gap ``ShortSpan.decode
+  proofChain env ``ShortSpan.count_gap ``ShortSpan.select_rows
+  proofChain env ``ShortSpan.count_gap ``ShortSpan.select_columns
+  proofChain env ``ShortSpan.count_gap ``ShortSpan.sub_read
+  proofChain env ``ShortSpan.count_gap ``ShortSpan.full_test
+  proofChain env ``ShortSpan.count_gap ``ShortSpan.rank_balance
+  proofChain env ``ShortSpan.saturated ``ShortSpan.lift_integral
+  proofChain env ``ShortSpan.saturated ``ShortSpan.lift_remainder
+  proofChain env ``ShortSpan.saturated ``ShortSpan.remainder_bound
+  proofChain env ``ShortSpan.detected ``ShortSpan.reindex
+  proofChain env ``ShortSpan.detected ``ShortSpan.small_stable
+  proofChain env ``ShortSpan.detected ``ShortSpan.short_stable
+  proofChain env ``ShortSpan.detected ``ShortSpan.full_stable
+  proofChain env ``ShortSpan.detected ``ShortSpan.quotient_rank

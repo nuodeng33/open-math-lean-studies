@@ -1,0 +1,49 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+MosaicCharacter df2c389e3a9bee3ac3f00a3fd367aabfc1a7cd2ddd33de2067abe61d76371bd7
+MosaicFrame 51ee58aa2970ab3cddb06ac6f3a762b4807255e533aae9100ca21c9cb3b0b941
+MosaicColour 81706d93ec4425ca79fb1b813a2b6f5a6436b60baa7591683607d03195071a0f
+MosaicStar b6335357f4ab6bd5064c6eaa587ef7268860a12e0a06004cfadf4085c9533ecd
+MosaicNormalize fc7059ba2a921e6f06da9f4959acafad487fb929c77b8e6b892df54b1456f4ef
+MosaicBound 989467c66ce9d81c51c9b5574a7895c6b111be11a21b1ba32c07d55a75ab2cdc
+MosaicCode 017f2faf695015e7cafc3e5a2fdb28635c4b2030f343cfdf031d399220f8206d
+MosaicAudit f6d313f455321422c6a74957d6193227aba923486221b959b84abe501cbc7824
+'KSMosaic.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMosaic.characters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMosaic.dual_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMosaic.dual_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMosaic.tile_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMosaic.colours_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMosaic.tile_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMosaic.colours_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMosaic.star_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMosaic.star_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMosaic.add_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMosaic.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMosaic.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMosaic.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMosaic.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSMosaic.paired_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 16 declarations
+Clean build PASS (local files)
+Inspector 5b24d6ed156528c5888b6b4b25e74fcb42f508596c07372ebf801757c6ca91ad
+KSMosaic.equation -> KSMosaic.part -> KSMosaic.rightOrbit -> KSMosaic.rightOrbit._proof_1 -> KSMosaic.star_right -> KSMosaic.dual_right -> KSMosaic.characters -> KSMosaic.geometric
+KSMosaic.equation -> KSMosaic.part -> KSMosaic.rightOrbit -> KSMosaic.rightOrbit._proof_1 -> KSMosaic.star_right -> KSMosaic.dual_right -> KSMosaic.characters
+KSMosaic.equation -> KSMosaic.part -> KSMosaic.leftAtom -> KSMosaic.leftAtom._proof_1 -> KSMosaic.star_left -> KSMosaic.dual_left
+KSMosaic.equation -> KSMosaic.part -> KSMosaic.rightOrbit -> KSMosaic.rightOrbit._proof_1 -> KSMosaic.star_right -> KSMosaic.dual_right
+KSMosaic.equation -> KSMosaic.part -> KSMosaic.leftColours -> KSMosaic.leftColours._proof_1 -> KSMosaic.colours_left -> KSMosaic.tile_pair
+KSMosaic.equation -> KSMosaic.part -> KSMosaic.leftColours -> KSMosaic.leftColours._proof_1 -> KSMosaic.colours_left
+KSMosaic.equation -> KSMosaic.part -> KSMosaic.rightColours -> KSMosaic.rightColours._proof_1 -> KSMosaic.colours_right -> KSMosaic.tile_swap
+KSMosaic.equation -> KSMosaic.part -> KSMosaic.rightColours -> KSMosaic.rightColours._proof_1 -> KSMosaic.colours_right
+KSMosaic.equation -> KSMosaic.part -> KSMosaic.leftAtom -> KSMosaic.leftAtom._proof_1 -> KSMosaic.star_left
+KSMosaic.equation -> KSMosaic.part -> KSMosaic.rightOrbit -> KSMosaic.rightOrbit._proof_1 -> KSMosaic.star_right
+KSMosaic.equation -> KSMosaic.add_table
+KSMosaic.paired_scales -> KSMosaic.weighted -> KSMosaic.balanced
+KSMosaic.paired_scales -> KSMosaic.weighted
+KSMosaic.paired_scales -> KSMosaic.reciprocal
+Proof term paths PASS: 14
+Local module replay PASS 8
+leanchecker --fresh MosaicAudit
+replaying MosaicAudit with --fresh
+Kernel replay PASS

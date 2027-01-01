@@ -1,0 +1,98 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ShortSpanChoose 7a192f2443bf676307135fda9b806c1adb1e5fb4691588f351b2ebb8e6e917bb
+ShortSpanRead 39293af44684a0e2d65d77325ae79017cfc72d2eebdd832f7cd7abc9c1f36fea
+ShortSpanSpace d9d041c6a5717e4ed6bce19754db316d9c600fae6ed76abe3b1c4cfdf6adc62b
+ShortSpanBox 6b4d0396c0d826521c2ac86116bea151bd03c5cb8195c082cfe73823d4338e32
+ShortSpanKernel 9d7d50c3a85539373382855555a8106d61be90ba4555d9f9b461a0943c4fa7b1
+ShortSpanCost f8911f47a22bfe8d30b821a2c5608f1b3f75b2746d4a96a6654edbe504c7d55f
+ShortSpanIntegers cd6df50d18815b43f1dd21f193b7fe32c7e2bd2be55192e22846ca634be43376
+ShortSpanSaturate d3239406ed81eec1b6ce035353eb440f7905cb001a9d17510249af5199d7ad10
+ShortSpanSmall 95e03af511bea32b168aa43e1049e48cb0ec3dae214f61f7d5b20be73079b312
+ShortSpanJoint 6c51ff7555d89e0d0cac6f7876d7813c4c9c31d00578fefb583cd533994c288e
+ShortSpanFinal 1dc8aa7c290ed16c53674d15c6d2156d5a4e4ee4b9eec4ffe0e726824cb53824
+ShortSpanAudit c490b115413db3ecd758c3c83b29db4db72e0f1e4776e28c6a0424cd34e26820
+'ShortSpan.select_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.select_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.sub_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.rank_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.full_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.point_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.diff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.read_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.box_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.count_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.small_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.lift_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.lift_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.full_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.short_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.small_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.quotient_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.locus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.cost_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpan.integral_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 29 declarations
+Clean build PASS (local files)
+Inspector 1bf784050430957ad7aead0a718233f694d984a43e6402d95318b330742c074a
+ShortSpan.integral_orbit -> ShortSpan.small_gap -> ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.select_rows
+ShortSpan.integral_orbit -> ShortSpan.small_gap -> ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.select_columns
+ShortSpan.integral_orbit -> ShortSpan.locus -> ShortSpan.read
+ShortSpan.integral_orbit -> ShortSpan.small_gap -> ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.decode -> ShortSpan.sub_read
+ShortSpan.integral_orbit -> ShortSpan.small_gap -> ShortSpan.rank_balance
+ShortSpan.integral_orbit -> ShortSpan.locus -> ShortSpan.full_test
+ShortSpan.integral_orbit -> ShortSpan.detected -> ShortSpan.inside
+ShortSpan.integral_orbit -> ShortSpan.small_gap -> ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.decode -> ShortSpan.read_bound -> ShortSpan.point_nn
+ShortSpan.integral_orbit -> ShortSpan.small_gap -> ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.decode -> ShortSpan.diff_bound
+ShortSpan.integral_orbit -> ShortSpan.small_gap -> ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.decode -> ShortSpan.read_bound
+ShortSpan.integral_orbit -> ShortSpan.small_gap -> ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.decode -> ShortSpan.recover
+ShortSpan.integral_orbit -> ShortSpan.small_gap -> ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.decode
+ShortSpan.integral_orbit -> ShortSpan.small_gap -> ShortSpan.count_gap -> ShortSpan.box_bound
+ShortSpan.integral_orbit -> ShortSpan.small_gap -> ShortSpan.count_gap -> ShortSpan.smaller
+ShortSpan.integral_orbit -> ShortSpan.small_gap -> ShortSpan.count_gap
+ShortSpan.integral_orbit -> ShortSpan.small_gap
+ShortSpan.integral_orbit -> ShortSpan.saturated -> ShortSpan.lift_remainder -> ShortSpan.lift_integral
+ShortSpan.integral_orbit -> ShortSpan.saturated -> ShortSpan.lift_remainder
+ShortSpan.integral_orbit -> ShortSpan.saturated -> ShortSpan.remainder_bound
+ShortSpan.integral_orbit -> ShortSpan.saturated
+ShortSpan.integral_orbit -> ShortSpan.detected -> ShortSpan.small_stable -> ShortSpan.short_stable -> ShortSpan.full_stable -> ShortSpan.reindex
+ShortSpan.integral_orbit -> ShortSpan.detected -> ShortSpan.small_stable -> ShortSpan.short_stable -> ShortSpan.full_stable
+ShortSpan.integral_orbit -> ShortSpan.detected -> ShortSpan.small_stable -> ShortSpan.short_stable
+ShortSpan.integral_orbit -> ShortSpan.detected -> ShortSpan.small_stable
+ShortSpan.integral_orbit -> ShortSpan.detected -> ShortSpan.quotient_rank
+ShortSpan.integral_orbit -> ShortSpan.detected
+ShortSpan.integral_orbit -> ShortSpan.locus
+ShortSpan.integral_orbit -> ShortSpan.cost_one
+ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.decode -> ShortSpan.read_bound -> ShortSpan.point_nn
+ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.decode -> ShortSpan.read_bound
+ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.decode -> ShortSpan.diff_bound
+ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.decode -> ShortSpan.recover
+ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.decode
+ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.select_rows
+ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.select_columns
+ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.decode -> ShortSpan.sub_read
+ShortSpan.count_gap -> ShortSpan.box_bound -> ShortSpan.decode -> ShortSpan.full_test
+ShortSpan.count_gap -> ShortSpan.rank_balance
+ShortSpan.saturated -> ShortSpan.lift_remainder -> ShortSpan.lift_integral
+ShortSpan.saturated -> ShortSpan.lift_remainder
+ShortSpan.saturated -> ShortSpan.remainder_bound
+ShortSpan.detected -> ShortSpan.small_stable -> ShortSpan.short_stable -> ShortSpan.full_stable -> ShortSpan.reindex
+ShortSpan.detected -> ShortSpan.small_stable
+ShortSpan.detected -> ShortSpan.small_stable -> ShortSpan.short_stable
+ShortSpan.detected -> ShortSpan.small_stable -> ShortSpan.short_stable -> ShortSpan.full_stable
+ShortSpan.detected -> ShortSpan.quotient_rank
+Proof term paths PASS: 46
+Local module replay PASS 12
+leanchecker --fresh ShortSpanAudit
+replaying ShortSpanAudit with --fresh
+Kernel replay PASS

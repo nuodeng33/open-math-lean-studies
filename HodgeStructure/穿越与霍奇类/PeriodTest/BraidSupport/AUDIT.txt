@@ -1,0 +1,108 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+BraidSupportCross 8bc20d95c97e1c4450459a133fe23800dd297fdefd919a825ea057d386870512
+BraidSupportTable ef16b5ddd841a7be243c5d349aa89564a3bd56b29a1dce4d2766122391965c2b
+BraidSupportStencil 29a58413a414f4f43e0672bd158ddd854fa364f3e044339b8e512c742728ff3b
+BraidSupportGraph 7de23b857dd33a8551229bf117aa2e3f44e5dabe74b135ee09011c862322a6d5
+BraidSupportPair 2b90d5b1b19d1cde176de0026ebf5d232466ec44cd48501638312e5622308ad0
+BraidSupportBracket 77a0f79678868c702a153f5dbb44c4c7b019e086946e6c85b84de15e5cf128a3
+BraidSupportLie b1e312ecd3a7e24d52efa4d6b2eb3a72714bc1ca4824ab7cee4de255ca138b84
+BraidSupportFull 00f5d15ec1aaf6bbc6b2c7f13f49654ea9fec615ea486c49fa8b8e180b0f04c7
+BraidSupportNormal bca763266763f3ed1e1889fc05e332b67665fceabdd98544efc361a817e662c4
+BraidSupportMain 8088bf3881f9bf4caadcc26de31b0b84c6debc6cde0b8e19e1bfa7370ce864ba
+BraidSupportAudit 73f27942b7802d075640918bc1655c47068064c9d67d2eaf7db36633c8fcb37c
+'BraidSupport.conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.cross_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.cross_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.return_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.outer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.dx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.dy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.same_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.same_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.self_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.Joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.Pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.Pairing.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.span_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.E_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.F_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.F_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.F_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.bracket_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.bracket_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.Stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.along_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.all_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.all_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.spread_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.Symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.unipotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.By' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.direction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.read_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSupport.one_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 54 declarations
+Clean build PASS (local files)
+Inspector 90d952d61d08e4cd7531f845c3818229d79651bc172b82423a4a665ad174542d
+BraidSupport.outer_eq -> BraidSupport.cross_left
+BraidSupport.outer_eq -> BraidSupport.cross_right
+BraidSupport.one_moving -> BraidSupport.read_pair -> BraidSupport.clean
+BraidSupport.one_moving -> BraidSupport.recover
+BraidSupport.one_moving -> BraidSupport.self_zero -> BraidSupport.mixed
+BraidSupport.one_moving -> BraidSupport.joint -> BraidSupport.same_row
+BraidSupport.one_moving -> BraidSupport.joint -> BraidSupport.same_col
+BraidSupport.one_moving -> BraidSupport.self_zero
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.neighbor
+BraidSupport.one_moving -> BraidSupport.joint
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.scaled -> BraidSupport.Pairing.flip
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.scaled
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.incoming
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.span_directions
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.direction_eq -> BraidSupport.E_val
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.full -> BraidSupport.expansion -> BraidSupport.F_val
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.full -> BraidSupport.F_swap
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.full -> BraidSupport.all_F -> BraidSupport.F_self
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.full -> BraidSupport.all_E -> BraidSupport.along_edge -> BraidSupport.bracket_E
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.full -> BraidSupport.all_F -> BraidSupport.bracket_F
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.full -> BraidSupport.all_E -> BraidSupport.along_edge
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.full -> BraidSupport.all_E
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.full -> BraidSupport.all_F
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.full -> BraidSupport.spread_F
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.full -> BraidSupport.expansion
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.full
+BraidSupport.one_moving -> BraidSupport.unipotent
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.differential
+BraidSupport.one_moving -> BraidSupport.normal -> BraidSupport.direction_eq
+BraidSupport.one_moving -> BraidSupport.normal
+BraidSupport.one_moving -> BraidSupport.reverse
+BraidSupport.one_moving -> BraidSupport.read_pair
+Proof term paths PASS: 32
+Local module replay PASS 11
+leanchecker --fresh BraidSupportAudit
+replaying BraidSupportAudit with --fresh
+Kernel replay PASS

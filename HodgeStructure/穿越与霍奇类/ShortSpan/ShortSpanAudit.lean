@@ -1,0 +1,31 @@
+import ShortSpanFinal
+
+#print axioms ShortSpan.select_rows
+#print axioms ShortSpan.select_columns
+#print axioms ShortSpan.read
+#print axioms ShortSpan.sub_read
+#print axioms ShortSpan.rank_balance
+#print axioms ShortSpan.full_test
+#print axioms ShortSpan.inside
+#print axioms ShortSpan.point_nn
+#print axioms ShortSpan.diff_bound
+#print axioms ShortSpan.read_bound
+#print axioms ShortSpan.recover
+#print axioms ShortSpan.decode
+#print axioms ShortSpan.box_bound
+#print axioms ShortSpan.smaller
+#print axioms ShortSpan.count_gap
+#print axioms ShortSpan.small_gap
+#print axioms ShortSpan.lift_integral
+#print axioms ShortSpan.lift_remainder
+#print axioms ShortSpan.remainder_bound
+#print axioms ShortSpan.saturated
+#print axioms ShortSpan.reindex
+#print axioms ShortSpan.full_stable
+#print axioms ShortSpan.short_stable
+#print axioms ShortSpan.small_stable
+#print axioms ShortSpan.quotient_rank
+#print axioms ShortSpan.detected
+#print axioms ShortSpan.locus
+#print axioms ShortSpan.cost_one
+#print axioms ShortSpan.integral_orbit

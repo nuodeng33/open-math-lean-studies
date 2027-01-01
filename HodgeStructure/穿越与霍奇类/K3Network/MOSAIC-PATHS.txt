@@ -1,0 +1,43 @@
+import MosaicAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSMosaic." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSMosaic."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSMosaic.equation ``KSMosaic.geometric
+  proofChain env ``KSMosaic.equation ``KSMosaic.characters
+  proofChain env ``KSMosaic.equation ``KSMosaic.dual_left
+  proofChain env ``KSMosaic.equation ``KSMosaic.dual_right
+  proofChain env ``KSMosaic.equation ``KSMosaic.tile_pair
+  proofChain env ``KSMosaic.equation ``KSMosaic.colours_left
+  proofChain env ``KSMosaic.equation ``KSMosaic.tile_swap
+  proofChain env ``KSMosaic.equation ``KSMosaic.colours_right
+  proofChain env ``KSMosaic.equation ``KSMosaic.star_left
+  proofChain env ``KSMosaic.equation ``KSMosaic.star_right
+  proofChain env ``KSMosaic.equation ``KSMosaic.add_table
+  proofChain env ``KSMosaic.paired_scales ``KSMosaic.balanced
+  proofChain env ``KSMosaic.paired_scales ``KSMosaic.weighted
+  proofChain env ``KSMosaic.paired_scales ``KSMosaic.reciprocal

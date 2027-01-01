@@ -1,0 +1,60 @@
+import BraidSupportAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["BraidSupport."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``BraidSupport.outer_eq ``BraidSupport.cross_left
+  proofChain env ``BraidSupport.outer_eq ``BraidSupport.cross_right
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.clean
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.recover
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.mixed
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.same_row
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.same_col
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.self_zero
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.neighbor
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.joint
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.Pairing.flip
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.scaled
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.incoming
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.span_directions
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.E_val
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.F_val
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.F_swap
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.F_self
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.bracket_E
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.bracket_F
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.along_edge
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.all_E
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.all_F
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.spread_F
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.expansion
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.full
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.unipotent
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.differential
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.direction_eq
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.normal
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.reverse
+  proofChain env ``BraidSupport.one_moving ``BraidSupport.read_pair
