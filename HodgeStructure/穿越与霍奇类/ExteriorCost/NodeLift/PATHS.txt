@@ -1,0 +1,48 @@
+import NodeFlat
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["NodeLift."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``NodeLift.lift_det ``NodeLift.repair
+  proofChain env ``NodeLift.lift_det ``NodeLift.eliminate
+  proofChain env ``NodeLift.lift_det ``NodeLift.force_pow
+  proofChain env ``NodeLift.lift_det ``NodeLift.reduce_row
+  proofChain env ``NodeLift.lift_det ``NodeLift.map_diag
+  proofChain env ``NodeLift.lift_det ``NodeLift.scale_cancel
+  proofChain env ``NodeLift.lift_det ``NodeLift.row_identity
+  proofChain env ``NodeLift.lift_det ``NodeLift.reduce_det
+  proofChain env ``NodeLift.lift_det ``NodeLift.det_shift
+  proofChain env ``NodeLift.lift_det ``NodeLift.det_move
+  proofChain env ``NodeLift.lift_det ``NodeLift.move_insert
+  proofChain env ``NodeLift.lift_det ``NodeLift.move_same
+  proofChain env ``NodeLift.lift_det ``NodeLift.move_scale
+  proofChain env ``NodeLift.lift_det ``NodeLift.scale_step
+  proofChain env ``NodeLift.lift_det ``NodeLift.scale_det
+  proofChain env ``NodeLift.lift_det ``NodeLift.scale_prod
+  proofChain env ``NodeLift.lift_det ``NodeLift.lift_trace
+  proofChain env ``NodeLift.lift_det ``NodeLift.trace_reduction
+  proofChain env ``NodeLift.lift_det ``NodeLift.trace_span
+  proofChain env ``NodeLift.lift_det ``NodeLift.span_trace

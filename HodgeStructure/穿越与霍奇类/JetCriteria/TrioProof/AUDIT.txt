@@ -1,0 +1,104 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TrioCore 13956e86a700ee1116044c957039a9703d64f97970dc55c62365cc9a370d2103
+TrioCost 0e2fd991150bedeb274b2d9450a99ad47c6ff85cbf9dbea647b5cc097f07a604
+TrioFirst 6818ff53f631f43105b46512e68ce39636642d3ebc003a272ba44a025f1c290e
+TrioSpan 098a824994acbdc3c57640531d272dce827d3114685d463e7ee543faf4121b66
+TrioReduce b29ccd56e40a5ecde1492469b12b463d003a49a18e3a3fee9c9b32d9786d9fa5
+TrioAtom 402eee8d7ab4915275bc9a77fa9540a36030fa6837d74bde4a2cbdf46aecac1c
+TrioBox 14185fa55e8df6a91f0cfe64d40aa62ddefbdc534af509be9adbea9191b0fa07
+TrioPrune 21d3ac35f1540b99320c142ec5d4f0a7767a484237ebb0f1a36ee88a77481ba0
+TrioExternal d841762a0687f7194f67a21fa172abf023d772a401c4fc7b9c37ef0191aa10d8
+TrioThree d3bd1e3f2c8f1558119755a6d1f3d009ab7fea6eed3c25e37bbe5a04ec89fb94
+TrioAudit 3ea25d2f84da67f83c70ae1a66c6f7d74c60fd5f7c9845d047a1dd9bcbc45d22
+'TrioCore.moments' depends on axioms: [propext]
+'TrioCore.basicRelation' depends on axioms: [propext, Quot.sound]
+'TrioCore.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioCost.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioCost.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioCost.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioCost.baseCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioFirst.shortInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioFirst.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioFirst.exactMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioSpan.relU' depends on axioms: [propext, Quot.sound]
+'TrioSpan.relV' depends on axioms: [propext, Quot.sound]
+'TrioSpan.relPlus' depends on axioms: [propext]
+'TrioSpan.relTimes' depends on axioms: [propext]
+'TrioSpan.sumZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioSpan.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioReduce.carryRel' depends on axioms: [propext, Quot.sound]
+'TrioReduce.control' depends on axioms: [propext, Quot.sound]
+'TrioReduce.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioReduce.sufficesFee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioAtom.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioAtom.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioBox.expensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioBox.oneSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioBox.reverseBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioBox.upperBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioBox.wtBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioPrune.evalPut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioPrune.balPut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioPrune.evalPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioPrune.evalNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioPrune.largeSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioPrune.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioPrune.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioExternal.noCut' depends on axioms: [propext]
+'TrioExternal.costBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioExternal.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioExternal.splitAbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioExternal.lengthEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioExternal.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrioThree.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 41 declarations
+Clean build PASS (local files)
+Inspector 59a736e0129ffaf11d4505dad51634a30aec68099c83f0635210f90dbc7ed6e8
+TrioThree.thresholds -> TrioFirst.exactMin -> TrioCore.basicRelation -> TrioCore.moments
+TrioThree.thresholds -> TrioFirst.exactMin -> TrioCore.basicRelation
+TrioThree.thresholds -> TrioReduce.sufficesFee -> TrioCost.upper -> TrioCost.sandwich -> TrioCore.bounds
+TrioThree.thresholds -> TrioReduce.sufficesFee -> TrioCost.upper -> TrioCost.sandwich
+TrioThree.thresholds -> TrioReduce.sufficesFee -> TrioCost.upper
+TrioThree.thresholds -> TrioFirst.exactMin -> TrioFirst.forced -> TrioCost.tiny
+TrioThree.thresholds -> TrioFirst.exactMin -> TrioCost.baseCost
+TrioThree.thresholds -> TrioFirst.exactMin -> TrioFirst.forced -> TrioFirst.shortInt
+TrioThree.thresholds -> TrioFirst.exactMin -> TrioFirst.forced
+TrioThree.thresholds -> TrioFirst.exactMin
+TrioThree.thresholds -> TrioSpan.necessary -> TrioSpan.relU
+TrioThree.thresholds -> TrioReduce.sufficesFee -> TrioSpan.relV
+TrioThree.thresholds -> TrioReduce.sufficesFee -> TrioSpan.relPlus
+TrioThree.thresholds -> TrioReduce.sufficesFee -> TrioReduce.carryRel -> TrioSpan.relTimes
+TrioThree.thresholds -> TrioSpan.necessary -> TrioSpan.sumZero
+TrioThree.thresholds -> TrioSpan.necessary
+TrioThree.thresholds -> TrioReduce.sufficesFee -> TrioReduce.carryRel
+TrioThree.thresholds -> TrioReduce.sufficesFee -> TrioReduce.control
+TrioThree.thresholds -> TrioReduce.sufficesFee -> TrioReduce.residual
+TrioThree.thresholds -> TrioReduce.sufficesFee
+TrioThree.thresholds -> TrioExternal.costBound -> TrioBox.expensive -> TrioAtom.primitive -> TrioAtom.factors
+TrioThree.thresholds -> TrioExternal.costBound -> TrioBox.expensive -> TrioAtom.primitive
+TrioThree.thresholds -> TrioExternal.costBound -> TrioBox.expensive
+TrioThree.thresholds -> TrioExternal.assemble -> TrioExternal.assemble._unary -> TrioPrune.bounded -> TrioPrune.prune -> TrioPrune.largeSigns -> TrioBox.upperBox -> TrioBox.oneSide
+TrioThree.thresholds -> TrioExternal.assemble -> TrioExternal.assemble._unary -> TrioPrune.bounded -> TrioPrune.prune -> TrioPrune.largeSigns -> TrioBox.upperBox -> TrioBox.reverseBound
+TrioThree.thresholds -> TrioExternal.assemble -> TrioExternal.assemble._unary -> TrioPrune.bounded -> TrioPrune.prune -> TrioPrune.largeSigns -> TrioBox.upperBox
+TrioThree.thresholds -> TrioExternal.assemble -> TrioExternal.assemble._unary -> TrioPrune.bounded -> TrioPrune.prune -> TrioBox.wtBound
+TrioThree.thresholds -> TrioExternal.assemble -> TrioExternal.assemble._unary -> TrioPrune.bounded -> TrioPrune.prune -> TrioPrune.evalPut
+TrioThree.thresholds -> TrioExternal.assemble -> TrioExternal.assemble._unary -> TrioPrune.bounded -> TrioPrune.prune -> TrioPrune.balPut
+TrioThree.thresholds -> TrioExternal.assemble -> TrioExternal.assemble._unary -> TrioPrune.bounded -> TrioPrune.prune -> TrioPrune.evalPlus
+TrioThree.thresholds -> TrioExternal.assemble -> TrioExternal.assemble._unary -> TrioPrune.bounded -> TrioPrune.prune -> TrioPrune.largeSigns -> TrioPrune.evalNegative
+TrioThree.thresholds -> TrioExternal.assemble -> TrioExternal.assemble._unary -> TrioPrune.bounded -> TrioPrune.prune -> TrioPrune.largeSigns
+TrioThree.thresholds -> TrioExternal.assemble -> TrioExternal.assemble._unary -> TrioPrune.bounded -> TrioPrune.prune
+TrioThree.thresholds -> TrioExternal.assemble -> TrioExternal.assemble._unary -> TrioPrune.bounded
+TrioThree.thresholds -> TrioExternal.costBound -> TrioExternal.noCut
+TrioThree.thresholds -> TrioExternal.costBound
+TrioThree.thresholds -> TrioExternal.assemble -> TrioExternal.assemble._unary -> TrioExternal.positive
+TrioThree.thresholds -> TrioExternal.assemble -> TrioExternal.assemble._unary -> TrioExternal.lengthEq -> TrioExternal.splitAbs
+TrioThree.thresholds -> TrioExternal.assemble -> TrioExternal.assemble._unary -> TrioExternal.lengthEq
+TrioThree.thresholds -> TrioExternal.assemble
+Proof term paths PASS: 40
+Local module replay PASS 11
+leanchecker --fresh TrioAudit
+replaying TrioAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3100

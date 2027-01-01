@@ -1,0 +1,70 @@
+import SevenAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSSeven." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSSeven."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSSeven.seven ``KSSeven.invariant
+  proofChain env ``KSSeven.seven ``KSSeven.tangent
+  proofChain env ``KSSeven.seven ``KSSeven.keeps_mul
+  proofChain env ``KSSeven.seven ``KSSeven.keeps_power
+  proofChain env ``KSSeven.seven ``KSSeven.cross_trace
+  proofChain env ``KSSeven.seven ``KSSeven.cyclic_zero
+  proofChain env ``KSSeven.seven ``KSSeven.graded_zero
+  proofChain env ``KSSeven.seven ``KSSeven.power2
+  proofChain env ``KSSeven.seven ``KSSeven.power3
+  proofChain env ``KSSeven.seven ``KSSeven.power4
+  proofChain env ``KSSeven.seven ``KSSeven.power5
+  proofChain env ``KSSeven.seven ``KSSeven.power6
+  proofChain env ``KSSeven.seven ``KSSeven.power7
+  proofChain env ``KSSeven.seven ``KSSeven.moment0
+  proofChain env ``KSSeven.seven ``KSSeven.moment1
+  proofChain env ``KSSeven.seven ``KSSeven.moment2
+  proofChain env ``KSSeven.seven ``KSSeven.moment3
+  proofChain env ``KSSeven.seven ``KSSeven.moment4
+  proofChain env ``KSSeven.seven ``KSSeven.moment5
+  proofChain env ``KSSeven.seven ``KSSeven.moment6
+  proofChain env ``KSSeven.seven ``KSSeven.moment
+  proofChain env ``KSSeven.seven ``KSSeven.lift_trace
+  proofChain env ``KSSeven.seven ``KSSeven.lift_moment
+  proofChain env ``KSSeven.seven ``KSSeven.lift_invariant
+  proofChain env ``KSSeven.seven ``KSSeven.lift_tangent
+  proofChain env ``KSSeven.seven ``KSSeven.not_graded
+  proofChain env ``KSSeven.seven ``KSSeven.lift_nil
+  proofChain env ``KSSeven.seven ``KSSeven.left_test
+  proofChain env ``KSSeven.seven ``KSSeven.right_test
+  proofChain env ``KSSeven.seven ``KSSeven.chain_test
+  proofChain env ``KSSeven.seven ``KSSeven.lift_sixth
+  proofChain env ``KSSeven.seven ``KSSeven.blocks
+  proofChain env ``KSSeven.exact_power ``KSSeven.surplus_formula
+  proofChain env ``KSSeven.exact_power ``KSSeven.nil_layers
+  proofChain env ``KSSeven.exact_power ``KSSeven.truncated
+  proofChain env ``KSSeven.exact_power ``KSSeven.scaled
+  proofChain env ``KSSeven.exact_power ``KSSeven.step_prod
+  proofChain env ``KSSeven.selected ``KSSeven.moment
+  proofChain env ``KSSeven.selected ``KSSeven.moment1
+  proofChain env ``KSSeven.selected ``KSSeven.power6
+  proofChain env ``KSSeven.sixth_nonzero ``KSSeven.power2

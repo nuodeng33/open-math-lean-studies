@@ -1,0 +1,103 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+SevenData 7fb435ded1fc18ff9ba85471cc1ab6e8a04f6bad9472a3af2e5bd5a145a9d5d5
+SevenBase c78f7b7ea0c2d0ba3a50bf51573757cd612cbe70b3c212b3117d0e90a8169893
+SevenPowers 6dcd9949d366114e99f2496f56d75b788f908afc424940cdb910951fdda0b18c
+SevenMoment 734ecec5d04d47458603f5e8237a19db695a48cab497e123d17b2d321266d4ef
+SevenTransfer e0fe3f1e7f87f5ec4c084da2555c3729e6918e7d6ccc8db92d9e3f8cf561efb0
+SevenNil 67d47c5e4e7f48e2a52edca0c1015a44afd4eba48b7802022abeb25338e1804f
+SevenThick 423c1da1fa720602d8cc7b74cb6bc80ad4039d2bf577ac779b845ec781eecc87
+SevenBasis b80e767ca7e2b327b1045955c06200f8beb85dd8bfc957634848bcc0880a8ff5
+SevenAll eacffc7c17c605d8b9d6ba9d7be813abfa538ecf54fba008e426f56808a2f856
+SevenAudit a3cfd84beb99f1c712ae3f3983c03a6da9a7e120fc06143bfab8338ffd6a7b7c
+'KSSeven.invariant' depends on axioms: [propext, Quot.sound]
+'KSSeven.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.keeps_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.keeps_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.cross_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.cyclic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.graded_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.power2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.power3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.power4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.power5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.power6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.power7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.sixth_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.moment0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.moment1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.moment2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.moment3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.moment4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.moment5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.moment6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.lift_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.lift_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.lift_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.lift_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.not_graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.lift_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.surplus_formula' depends on axioms: [propext]
+'KSSeven.truncated' depends on axioms: [propext]
+'KSSeven.nil_layers' depends on axioms: [propext]
+'KSSeven.step_prod' depends on axioms: [propext, Quot.sound]
+'KSSeven.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.exact_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.left_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.right_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.chain_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.lift_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSeven.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 41 declarations
+Clean build PASS (local files)
+Inspector 3f4f5077c8d6d09e9edbaadc7baeea511ce5349fd1a7aa1df811db304ff2b0cd
+KSSeven.seven -> KSSeven.lift_invariant -> KSSeven.invariant
+KSSeven.seven -> KSSeven.lift_tangent -> KSSeven.tangent
+KSSeven.seven -> KSSeven.not_graded -> KSSeven.graded_zero -> KSSeven.keeps_mul
+KSSeven.seven -> KSSeven.not_graded -> KSSeven.graded_zero -> KSSeven.keeps_power
+KSSeven.seven -> KSSeven.not_graded -> KSSeven.graded_zero -> KSSeven.cyclic_zero -> KSSeven.cross_trace
+KSSeven.seven -> KSSeven.not_graded -> KSSeven.graded_zero -> KSSeven.cyclic_zero
+KSSeven.seven -> KSSeven.not_graded -> KSSeven.graded_zero
+KSSeven.seven -> KSSeven.lift_moment -> KSSeven.moment -> KSSeven.moment2 -> KSSeven.power2
+KSSeven.seven -> KSSeven.lift_moment -> KSSeven.moment -> KSSeven.moment3 -> KSSeven.power3
+KSSeven.seven -> KSSeven.lift_sixth -> KSSeven.power6 -> KSSeven.power5 -> KSSeven.power4
+KSSeven.seven -> KSSeven.lift_sixth -> KSSeven.power6 -> KSSeven.power5
+KSSeven.seven -> KSSeven.lift_sixth -> KSSeven.power6
+KSSeven.seven -> KSSeven.lift_nil -> KSSeven.power7
+KSSeven.seven -> KSSeven.lift_moment -> KSSeven.moment -> KSSeven.moment0
+KSSeven.seven -> KSSeven.lift_moment -> KSSeven.moment -> KSSeven.moment1
+KSSeven.seven -> KSSeven.lift_moment -> KSSeven.moment -> KSSeven.moment2
+KSSeven.seven -> KSSeven.lift_moment -> KSSeven.moment -> KSSeven.moment3
+KSSeven.seven -> KSSeven.lift_moment -> KSSeven.moment -> KSSeven.moment4
+KSSeven.seven -> KSSeven.lift_moment -> KSSeven.moment -> KSSeven.moment5
+KSSeven.seven -> KSSeven.lift_moment -> KSSeven.moment -> KSSeven.moment6
+KSSeven.seven -> KSSeven.lift_moment -> KSSeven.moment
+KSSeven.seven -> KSSeven.lift_moment -> KSSeven.lift_trace
+KSSeven.seven -> KSSeven.lift_moment
+KSSeven.seven -> KSSeven.lift_invariant
+KSSeven.seven -> KSSeven.lift_tangent
+KSSeven.seven -> KSSeven.not_graded
+KSSeven.seven -> KSSeven.lift_nil
+KSSeven.seven -> KSSeven.blocks -> KSSeven.left_test
+KSSeven.seven -> KSSeven.blocks -> KSSeven.right_test
+KSSeven.seven -> KSSeven.blocks -> KSSeven.chain_test
+KSSeven.seven -> KSSeven.lift_sixth
+KSSeven.seven -> KSSeven.blocks
+KSSeven.exact_power -> KSSeven.surplus_formula
+KSSeven.exact_power -> KSSeven.nil_layers
+KSSeven.exact_power -> KSSeven.nil_layers -> KSSeven.truncated
+KSSeven.exact_power -> KSSeven.scaled
+KSSeven.exact_power -> KSSeven.scaled -> KSSeven.step_prod
+KSSeven.selected -> KSSeven.moment
+KSSeven.selected -> KSSeven.moment -> KSSeven.moment1
+KSSeven.selected -> KSSeven.moment -> KSSeven.moment6 -> KSSeven.power6
+KSSeven.sixth_nonzero -> KSSeven.power6 -> KSSeven.power5 -> KSSeven.power4 -> KSSeven.power3 -> KSSeven.power2
+Proof term paths PASS: 41
+Local module replay PASS 10
+leanchecker --fresh SevenAudit
+replaying SevenAudit with --fresh
+Kernel replay PASS

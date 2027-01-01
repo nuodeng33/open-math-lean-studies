@@ -1,0 +1,202 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+JetLengthFiltration ee262f1c0f4233e86265bd70b82e5ceae2a6a9257fdcf20fc663f29ad1d7d7e9
+JetLengthBound 457ab4b827359193852fb894e14d81755422675087fd19d452a1189993c92f13
+JetLengthFaces 2fd47cb2543fcf0a7b3082c5a723b9fc414643ae6ead2f1733e4239e19241857
+JetLengthShift 1d25d8ba2447ca2fb3688994fc8029750f3334c8b3d39e9b1e01b75590cc011a
+JetLengthMotions e7a16b759740b4ff5c40ad21dcf1ee1b8e5d54a1b19c5f9b32c88f13a9a9c276
+JetLengthRows 3f39c8197592b387b8fe543374f01a55a18dd3bce319b5c094bf362087a3c131
+JetLengthBlend 5046f54a4999a6cb18ab27afb547d601cfb51bcf0f037897a96ad7dc5588e251
+JetLengthLaw 4b4bc76a718726fc144fc5111c278bf8cd4da4367d7af33d93632ad5161cd940
+JetLengthTriple 22152673903b78c425be763e49b8c125f9caf5e80ba6dd62eec00089feaa80ad
+JetLengthAssociative a665ac1392eef6a7c07c532f5768b97d231a99be7c8a9730541da58933d1557d
+JetLengthOperators 15db46f8c01c5b7195ac85d23108cf7838195683d4d9592261fbcd68f4be18f4
+JetLengthImage 47268dc94ff06a7f7167783011b544c499ec4430309055d72fe12619e4a406e7
+JetLengthGeneration 4a5bb629c7cfed8e380bdd38cabb92b3486648e178205ddaec47f93424cedbc0
+JetLengthEquality 0eef6273cceaa1363ac2a4be403025981cc3061882c0a607734963766a7d9a1c
+JetLengthNil 07412a85e473fa122095c743fd78793b8c0b59229516600f72e8b5f459fa9350
+JetLengthBase a83a3c18713a4f20c85b9c5f51bf6f12e326b4daa88ab8084b772da337a0eafd
+JetLengthExact e97fb5dd2589e00098646c38c1c84834ce9f615db42d05719456de99f9d04218
+JetLengthFront a975223e16ac49e2de8d1b5953c24e260d881bb5d426d9bd5a96b16121297e0a
+JetLengthWords 6de786bd412f35c0c988eb4d60af24590383f4add23b2feb024a7760d5b9a300
+JetLengthBasis 6f59a68bc73260b81755e4fe8eacd4d56389a125ba328bbc99df861eee1652d2
+JetLengthCost eecb7c84105617fb111241abcf35a4564ba43c44b228ced68ed3f86c77410312
+JetLengthSubsets 20c28f3bc5e2e23aec301d62438dd68bcaa250acad62578809101f1e13ea2162
+JetLengthExamples f4948d6ff97210b4de5430c094c1dd2bc18034227e0266d1810e393d86126880
+JetLengthAudit c3454bd6ed2aa3acdb7eecceca7dd3f524f3fd77e84ffa4ac52169fa5786d01a
+'JetLength.vanishing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.component_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.layer_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.term_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.zero_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.pure_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.pure_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.step_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.step_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.step_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.row_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.row_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.move_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.row_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.vacuum_blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.singleton_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.only_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.algebra_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.flip_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.side_by_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.blend_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.blend_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.blend_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.blend_scal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.blend_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.left_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.left_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.left_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.left_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.row_blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.row_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.row_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.closed_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.closed_blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.observe_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.observe_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.common_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.zero_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.nil_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.observe_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.observe_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.choice_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.unit_off_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.local_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.front_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.step_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.step_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.front_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.row_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.front_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.profile_tab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.tab_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.independent_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.all_present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.bounded_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.count_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetLength.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 70 declarations
+Clean build PASS (local files)
+Inspector b18db67cee511225e2fbd1736f993958dc26a2cee606f3a6736b2024e21e2926
+JetLength.term_seen -> JetLength.vanishing_iff
+JetLength.term_seen -> JetLength.layer_seen
+JetLength.telescope -> JetLength.component_eq
+JetLength.rank_bound -> JetLength.telescope
+JetLength.step_part -> JetLength.step_pure
+JetLength.row_pure -> JetLength.step_pure
+JetLength.move_word -> JetLength.pure_return
+JetLength.move_word -> JetLength.row_pure
+JetLength.row_seen -> JetLength.move_word
+JetLength.row_seen -> JetLength.zero_below
+JetLength.row_seen -> JetLength.term_seen
+JetLength.row_seen -> JetLength.pure_stop
+JetLength.lower -> JetLength.row_seen
+JetLength.lower -> JetLength.rank_bound
+JetLength.only_singletons -> JetLength.singleton_layer
+JetLength.algebra_bound -> JetLength.lower
+JetLength.algebra_bound -> JetLength.asModel -> JetLength.asModel._proof_1 -> JetLength.step_starts
+JetLength.algebra_bound -> JetLength.asModel -> JetLength.asModel._proof_2 -> JetLength.step_part
+JetLength.algebra_bound -> JetLength.asModel -> JetLength.asModel._proof_1 -> JetLength.only_singletons
+JetLength.blend_swap -> JetLength.flip_sub
+JetLength.blend_three -> JetLength.nested
+JetLength.blend_three -> JetLength.side_by_side
+JetLength.left_mul -> JetLength.blend_three
+JetLength.left_vacuum -> JetLength.vacuum_blend
+JetLength.left_recovers -> JetLength.vacuum_blend
+JetLength.left_recovers -> JetLength.blend_swap
+JetLength.left_injective -> JetLength.left_recovers
+JetLength.row_append -> JetLength.vacuum_blend
+JetLength.row_append -> JetLength.row_blend
+JetLength.row_append -> JetLength.blend_three
+JetLength.row_blend -> JetLength.row_single
+JetLength.row_blend -> JetLength.row_pure
+JetLength.row_blend -> JetLength.singleton_layer
+JetLength.closed_row -> JetLength.row_append
+JetLength.closed_row -> JetLength.row_mem
+JetLength.closed_row -> JetLength.blend_add
+JetLength.closed_row -> JetLength.blend_scal
+JetLength.closed_row -> JetLength.blend_zero
+JetLength.closed_blend -> JetLength.closed_row
+JetLength.closed_blend -> JetLength.blend_swap
+JetLength.recover -> JetLength.left_recovers
+JetLength.observe_mul -> JetLength.recover
+JetLength.observe_mul -> JetLength.left_mul
+JetLength.observe_mul -> JetLength.left_injective
+JetLength.sharp -> JetLength.recoverEquiv -> JetLength.recoverEquiv._proof_3 -> JetLength.recover
+JetLength.sharp -> JetLength.recoverEquiv -> JetLength.recoverEquiv._proof_12 -> JetLength.left_recovers
+JetLength.zero_power -> JetLength.common_base
+JetLength.zero_power -> JetLength.observe_mul
+JetLength.zero_power -> JetLength.peel
+JetLength.nil_at_zero -> JetLength.zero_power
+JetLength.nil_at_zero -> JetLength.observe_inj
+JetLength.observe_scalar -> JetLength.observe_one
+JetLength.choice_nontrivial -> JetLength.observe_one
+JetLength.unit_off_zero -> JetLength.observe_scalar
+JetLength.unit_off_zero -> JetLength.nil_at_zero
+JetLength.local_choice -> JetLength.unit_off_zero
+JetLength.local_choice -> JetLength.choice_nontrivial
+JetLength.price -> JetLength.algebra_bound
+JetLength.price -> JetLength.local_choice
+JetLength.price -> JetLength.sharp
+JetLength.price -> JetLength.realize -> JetLength.observe_mul
+JetLength.price -> JetLength.choice -> JetLength.choice._proof_3 -> JetLength.closed_blend
+JetLength.layers -> JetLength.move_word
+JetLength.layers -> JetLength.zero_below
+JetLength.layers -> JetLength.vanishing_iff
+JetLength.step_front -> JetLength.step_axis
+JetLength.front_exists -> JetLength.front_empty
+JetLength.front_exists -> JetLength.step_front
+JetLength.row_alternative -> JetLength.front_empty
+JetLength.row_alternative -> JetLength.step_front
+JetLength.front_missing -> JetLength.active_iff
+JetLength.profile_tab -> JetLength.row_alternative
+JetLength.profile_tab -> JetLength.front_missing
+JetLength.profile_tab -> JetLength.front_exists
+JetLength.profile_tab -> JetLength.row_mem
+JetLength.tab_indep -> JetLength.active_iff
+JetLength.independent_price -> JetLength.profile_tab
+JetLength.independent_price -> JetLength.tab_indep
+JetLength.independent_price -> JetLength.price
+JetLength.all_present -> JetLength.active_iff
+JetLength.simultaneous -> JetLength.independent_price
+JetLength.simultaneous -> JetLength.all_present
+JetLength.bounded_table -> JetLength.active_iff
+JetLength.at_most -> JetLength.independent_price
+JetLength.at_most -> JetLength.bounded_table
+JetLength.at_most -> JetLength.count_table
+JetLength.individual -> JetLength.at_most
+JetLength.six -> JetLength.individual
+JetLength.six -> JetLength.at_most
+JetLength.six -> JetLength.simultaneous
+JetLength.six -> JetLength.at_most -> JetLength.independent_price -> JetLength.price
+JetLength.six -> JetLength.at_most -> JetLength.independent_price -> JetLength.price -> JetLength.algebra_bound -> JetLength.lower
+JetLength.six -> JetLength.at_most -> JetLength.independent_price -> JetLength.price -> JetLength.local_choice
+JetLength.six -> JetLength.at_most -> JetLength.independent_price -> JetLength.price -> JetLength.choice -> JetLength.choice._proof_3 -> JetLength.closed_blend
+JetLength.six -> JetLength.at_most -> JetLength.independent_price -> JetLength.price -> JetLength.algebra_bound -> JetLength.lower -> JetLength.rank_bound -> JetLength.telescope -> JetLength.component_eq
+JetLength.six -> JetLength.at_most -> JetLength.independent_price -> JetLength.price -> JetLength.algebra_bound -> JetLength.asModel -> JetLength.asModel._proof_2 -> JetLength.step_part
+JetLength.six -> JetLength.at_most -> JetLength.independent_price -> JetLength.price -> JetLength.local_choice -> JetLength.unit_off_zero -> JetLength.nil_at_zero
+Proof term paths PASS: 97
+Local module replay PASS 24
+leanchecker --fresh JetLengthAudit
+replaying JetLengthAudit with --fresh
+Kernel replay PASS

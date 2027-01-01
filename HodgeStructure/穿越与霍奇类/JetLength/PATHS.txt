@@ -1,0 +1,128 @@
+import JetLengthExamples
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    match info with
+    | .thmInfo _ | .defnInfo _ => pure ()
+    | _ => continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["JetLength."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``JetLength.term_seen ``JetLength.vanishing_iff
+  proofChain env ``JetLength.term_seen ``JetLength.layer_seen
+  proofChain env ``JetLength.telescope ``JetLength.component_eq
+  proofChain env ``JetLength.rank_bound ``JetLength.telescope
+  proofChain env ``JetLength.step_part ``JetLength.step_pure
+  proofChain env ``JetLength.row_pure ``JetLength.step_pure
+  proofChain env ``JetLength.move_word ``JetLength.pure_return
+  proofChain env ``JetLength.move_word ``JetLength.row_pure
+  proofChain env ``JetLength.row_seen ``JetLength.move_word
+  proofChain env ``JetLength.row_seen ``JetLength.zero_below
+  proofChain env ``JetLength.row_seen ``JetLength.term_seen
+  proofChain env ``JetLength.row_seen ``JetLength.pure_stop
+  proofChain env ``JetLength.lower ``JetLength.row_seen
+  proofChain env ``JetLength.lower ``JetLength.rank_bound
+  proofChain env ``JetLength.only_singletons ``JetLength.singleton_layer
+  proofChain env ``JetLength.algebra_bound ``JetLength.lower
+  proofChain env ``JetLength.algebra_bound ``JetLength.step_starts
+  proofChain env ``JetLength.algebra_bound ``JetLength.step_part
+  proofChain env ``JetLength.algebra_bound ``JetLength.only_singletons
+  proofChain env ``JetLength.blend_swap ``JetLength.flip_sub
+  proofChain env ``JetLength.blend_three ``JetLength.nested
+  proofChain env ``JetLength.blend_three ``JetLength.side_by_side
+  proofChain env ``JetLength.left_mul ``JetLength.blend_three
+  proofChain env ``JetLength.left_vacuum ``JetLength.vacuum_blend
+  proofChain env ``JetLength.left_recovers ``JetLength.vacuum_blend
+  proofChain env ``JetLength.left_recovers ``JetLength.blend_swap
+  proofChain env ``JetLength.left_injective ``JetLength.left_recovers
+  proofChain env ``JetLength.row_append ``JetLength.vacuum_blend
+  proofChain env ``JetLength.row_append ``JetLength.row_blend
+  proofChain env ``JetLength.row_append ``JetLength.blend_three
+  proofChain env ``JetLength.row_blend ``JetLength.row_single
+  proofChain env ``JetLength.row_blend ``JetLength.row_pure
+  proofChain env ``JetLength.row_blend ``JetLength.singleton_layer
+  proofChain env ``JetLength.closed_row ``JetLength.row_append
+  proofChain env ``JetLength.closed_row ``JetLength.row_mem
+  proofChain env ``JetLength.closed_row ``JetLength.blend_add
+  proofChain env ``JetLength.closed_row ``JetLength.blend_scal
+  proofChain env ``JetLength.closed_row ``JetLength.blend_zero
+  proofChain env ``JetLength.closed_blend ``JetLength.closed_row
+  proofChain env ``JetLength.closed_blend ``JetLength.blend_swap
+  proofChain env ``JetLength.recover ``JetLength.left_recovers
+  proofChain env ``JetLength.observe_mul ``JetLength.recover
+  proofChain env ``JetLength.observe_mul ``JetLength.left_mul
+  proofChain env ``JetLength.observe_mul ``JetLength.left_injective
+  proofChain env ``JetLength.sharp ``JetLength.recover
+  proofChain env ``JetLength.sharp ``JetLength.left_recovers
+  proofChain env ``JetLength.zero_power ``JetLength.common_base
+  proofChain env ``JetLength.zero_power ``JetLength.observe_mul
+  proofChain env ``JetLength.zero_power ``JetLength.peel
+  proofChain env ``JetLength.nil_at_zero ``JetLength.zero_power
+  proofChain env ``JetLength.nil_at_zero ``JetLength.observe_inj
+  proofChain env ``JetLength.observe_scalar ``JetLength.observe_one
+  proofChain env ``JetLength.choice_nontrivial ``JetLength.observe_one
+  proofChain env ``JetLength.unit_off_zero ``JetLength.observe_scalar
+  proofChain env ``JetLength.unit_off_zero ``JetLength.nil_at_zero
+  proofChain env ``JetLength.local_choice ``JetLength.unit_off_zero
+  proofChain env ``JetLength.local_choice ``JetLength.choice_nontrivial
+  proofChain env ``JetLength.price ``JetLength.algebra_bound
+  proofChain env ``JetLength.price ``JetLength.local_choice
+  proofChain env ``JetLength.price ``JetLength.sharp
+  proofChain env ``JetLength.price ``JetLength.observe_mul
+  proofChain env ``JetLength.price ``JetLength.closed_blend
+  proofChain env ``JetLength.layers ``JetLength.move_word
+  proofChain env ``JetLength.layers ``JetLength.zero_below
+  proofChain env ``JetLength.layers ``JetLength.vanishing_iff
+  proofChain env ``JetLength.step_front ``JetLength.step_axis
+  proofChain env ``JetLength.front_exists ``JetLength.front_empty
+  proofChain env ``JetLength.front_exists ``JetLength.step_front
+  proofChain env ``JetLength.row_alternative ``JetLength.front_empty
+  proofChain env ``JetLength.row_alternative ``JetLength.step_front
+  proofChain env ``JetLength.front_missing ``JetLength.active_iff
+  proofChain env ``JetLength.profile_tab ``JetLength.row_alternative
+  proofChain env ``JetLength.profile_tab ``JetLength.front_missing
+  proofChain env ``JetLength.profile_tab ``JetLength.front_exists
+  proofChain env ``JetLength.profile_tab ``JetLength.row_mem
+  proofChain env ``JetLength.tab_indep ``JetLength.active_iff
+  proofChain env ``JetLength.independent_price ``JetLength.profile_tab
+  proofChain env ``JetLength.independent_price ``JetLength.tab_indep
+  proofChain env ``JetLength.independent_price ``JetLength.price
+  proofChain env ``JetLength.all_present ``JetLength.active_iff
+  proofChain env ``JetLength.simultaneous ``JetLength.independent_price
+  proofChain env ``JetLength.simultaneous ``JetLength.all_present
+  proofChain env ``JetLength.bounded_table ``JetLength.active_iff
+  proofChain env ``JetLength.at_most ``JetLength.independent_price
+  proofChain env ``JetLength.at_most ``JetLength.bounded_table
+  proofChain env ``JetLength.at_most ``JetLength.count_table
+  proofChain env ``JetLength.individual ``JetLength.at_most
+  proofChain env ``JetLength.six ``JetLength.individual
+  proofChain env ``JetLength.six ``JetLength.at_most
+  proofChain env ``JetLength.six ``JetLength.simultaneous
+  proofChain env ``JetLength.six ``JetLength.price
+  proofChain env ``JetLength.six ``JetLength.lower
+  proofChain env ``JetLength.six ``JetLength.local_choice
+  proofChain env ``JetLength.six ``JetLength.closed_blend
+  proofChain env ``JetLength.six ``JetLength.component_eq
+  proofChain env ``JetLength.six ``JetLength.step_part
+  proofChain env ``JetLength.six ``JetLength.nil_at_zero

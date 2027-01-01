@@ -1,0 +1,64 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+NodeDet faf5d76c35e92f5644f469bf4581804e5033f9de71c9184c8f02eeec4291d3bc
+NodeMove d2e928162971365bcb5e3038daa354b86b5c51d213cf8702948f915d0a37cf88
+NodeShift fff6f31991a118be13131c05d416e619a7df07e9eeae6d83a23f9b39d2dbe333
+NodeSing 1fd6bd13bf9ad4575106f2e5d98b7f9c3728e4e1752f573dcd131781a930007c
+NodeReduce b4d88f717e6c6eb516075bf24f9ffa2b22126b2d591072b161380eb1c55fab0a
+NodeCofactor fc498dbf51f5ecd72251f819eb97c823b55a304ee5d26b91030d35f3a4bf253a
+NodeRepair dc626801c43a36753f5a9bb8c6f8eca2155ad71d9401f03bb0b32a80f6a584e6
+NodeKernel 3ee714ce0fd7445ed0c797284a599f326bb927c74f3d342dde95d42e8493c2e5
+NodeFlat aeed01fe3eb83944f20fbed85d61dfd6e41338eef8ac2c2a0d30bbf4b58055e6
+NodeAudit daae06493453b2b89e73ea428f8a9c3e502a8ca1bc336aa6fdbd748f5eeb89af
+'NodeLift.scale_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.scale_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.move_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.move_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.move_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.scale_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.det_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.det_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.scale_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.reduce_det' does not depend on any axioms
+'NodeLift.row_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.map_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.reduce_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.force_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.cofactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.span_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.trace_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.trace_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.lift_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeLift.lift_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 23 declarations
+Clean build PASS (base and local files)
+Inspector d5a5c633f8a3eff370971170e903d1c8a9a44f1d2def25a48e5d2c327c62c711
+NodeLift.lift_det -> NodeLift.repair
+NodeLift.lift_det -> NodeLift.repair -> NodeLift.eliminate
+NodeLift.lift_det -> NodeLift.repair -> NodeLift.eliminate -> NodeLift.force_pow
+NodeLift.lift_det -> NodeLift.repair -> NodeLift.eliminate -> NodeLift.reduce_row
+NodeLift.lift_det -> NodeLift.repair -> NodeLift.eliminate -> NodeLift.reduce_row -> NodeLift.map_diag
+NodeLift.lift_det -> NodeLift.repair -> NodeLift.eliminate -> NodeLift.reduce_row -> NodeLift.scale_cancel
+NodeLift.lift_det -> NodeLift.repair -> NodeLift.eliminate -> NodeLift.reduce_row -> NodeLift.row_identity
+NodeLift.lift_det -> NodeLift.repair -> NodeLift.eliminate -> NodeLift.reduce_det
+NodeLift.lift_det -> NodeLift.repair -> NodeLift.det_shift
+NodeLift.lift_det -> NodeLift.repair -> NodeLift.det_shift -> NodeLift.det_move
+NodeLift.lift_det -> NodeLift.repair -> NodeLift.det_shift -> NodeLift.det_move -> NodeLift.move_insert
+NodeLift.lift_det -> NodeLift.repair -> NodeLift.det_shift -> NodeLift.det_move -> NodeLift.move_same
+NodeLift.lift_det -> NodeLift.repair -> NodeLift.det_shift -> NodeLift.det_move -> NodeLift.scale_step -> NodeLift.move_scale
+NodeLift.lift_det -> NodeLift.repair -> NodeLift.det_shift -> NodeLift.det_move -> NodeLift.scale_step
+NodeLift.lift_det -> NodeLift.repair -> NodeLift.det_shift -> NodeLift.det_move -> NodeLift.scale_step -> NodeLift.scale_det
+NodeLift.lift_det -> NodeLift.repair -> NodeLift.det_shift -> NodeLift.det_move -> NodeLift.scale_step -> NodeLift.scale_det -> NodeLift.scale_prod
+NodeLift.lift_det -> NodeLift.lift_trace
+NodeLift.lift_det -> NodeLift.lift_trace -> NodeLift.trace_reduction
+NodeLift.lift_det -> NodeLift.lift_trace -> NodeLift.trace_span
+NodeLift.lift_det -> NodeLift.repair -> NodeLift.span_trace
+Proof term paths PASS: 20
+Additional module replay PASS 10
+leanchecker --fresh NodeAudit
+replaying NodeAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,323 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FermatWordWeights 1a171409f869ade12db09ece78b4248456a08a0be6824497bacc270f4ef02d13
+FermatWordJump d61fb4c37b794bb37f07422415131fcfc15aa36e31bb8b569487f03e0b7f7b7a
+FermatWordLift fa404aba1d666ee4d55373c31f4476d8b965e4f94a7dd67acdd8122e03334c66
+FermatWordCross 53bf864f65db0427a3be338ec25af332463e35f96d65a5112d12f1805b062dbc
+FermatWordHit f77cd67d4c92115d729b8522a16ed7490955a6d956a2a4f15b309fefbcf28314
+FermatWordLine 9dd00c99f32fc17567e526831b1fa7a80fc0f717c8f38c20bcb8a049c8de0e23
+FermatWordRamanujan debbcd64a4864a46afed00d47ad4067b437fe1c685e7bf521e8a866cbb20818d
+FermatWordPhase e00774e643082beace36fd032a26e800de26956a7474cd5b4db98fdc0c6039a1
+FermatWordWaves f4069d8eeea40d76174c8694f3b15b4ec91bd69d940cc314d2d73ee460caf672
+FermatWordPeak 3cb50b4cf9810064796b5ada916a3d1167cd1e961e96ef9f4021f6f1600d5512
+FermatWordChart cf97d2ef02d9be551b3d1135afd09ec5fb49f21f98136ba2a172a9fd79f4ae3a
+FermatWordUnits 252f4e3e7c0e86ba5b87d514c8e4fa042b01c863ecb54a47b1fd33a463b12e72
+FermatWordGain edb2995fdd73b7d049fef046b1c821f17513b2c2ec18234335ab1e848e349b67
+FermatWordFreq 522dcfc6fdb024abd3dd9667cc565dee5954a0554447c1a5564ab6b882b47d9a
+FermatWordTest b2bdc7c776ecf2f7d669b20576d9efc183664bcf7bdad44c5725b516f9da196e
+FermatWordValues 2293bb7b3c5a27780cb663d45de5f65bf8c802a1ca8dca49a077b0a601817eb9
+FermatWordDrop 413f20d123ba91cbd89987631d5372b1fd0e2772ab763bba8af55e1759686bee
+FermatWordFinite 8c99ab96f09b8a9582865d89ed7dd331065907742db45062e522541c50a5a8d3
+FermatWordUniform 6b1542d710b092d4cc244ac1dc040164e4a4385fe9d281e610f4e06043de3c7e
+FermatWordRelation a8974adf550785ee8924a1840a3bea1db95efec7ce53794edc0c6d467818077e
+FermatWordAudit e6d336924bbd47ce93bad5e416195aadaaa1627f7007cedaddb42e79b0866b88
+'FermatWord.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.Distributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.Allowed' depends on axioms: [propext]
+'FermatWord.push_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.push_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.push_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.weight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.testDec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.Jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.at_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.distributed_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.primitive_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.test_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.jumps_in_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.slack_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.pair_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.all_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.zero_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.sum_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.Removable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.place_fract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.place_nz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.ConstantAge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.line_removes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.sum_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.ramanujan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.totient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.character_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.phase_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.phase_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.phase_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.phase_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.den_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.phase_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.phase_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.unit_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.phase_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.dot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.add_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.dot_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.Waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.waves_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.Waves.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.Waves.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.Waves.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.waves_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.amp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.amp_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.amp_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.amp_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.peak_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.peak_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.peak_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.peak_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.peak_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.age_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.age_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.peak_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.peak_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.ray_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.ray_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.chart_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.drop_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.Balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.unit_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.unit_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.unit_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.high_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.common_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.obstacle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.ray_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.chart_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.freq_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.freq_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.small_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.values_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.point_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.small_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.active_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.cut' does not depend on any axioms
+'FermatWord.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.row_rewrite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.cut_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.chart_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.violate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.slice_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.residue_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.Clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.point_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.clear_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.clear_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.clear_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.Raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.raw_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.finite_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.Words' does not depend on any axioms
+'FermatWord.atomAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.Deleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.residueClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.zero_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.full_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.residue_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.residue_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.deleted_of_removable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.conductor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatWord.reduced_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 146 declarations
+Clean build PASS (local files)
+Inspector d89208c60a5d0cdeab1ce5a08dee908d8e1d7b3c01e99d39c7ece95f4d7f8c6d
+FermatWord.reduced_bound -> FermatWord.Removable -> FermatWord.Distributed -> FermatWord.push
+FermatWord.reduced_bound -> FermatWord.Removable -> FermatWord.Distributed
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.jumps_in_level -> FermatWord.Allowed
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.jumps_in_level -> FermatWord.distributed_jumps -> FermatWord.expand -> FermatWord.recover -> FermatWord.push_one
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.jumps_in_level -> FermatWord.distributed_jumps -> FermatWord.at_jump -> FermatWord.weight_zero -> FermatWord.push_mul
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.jumps_in_level -> FermatWord.distributed_jumps -> FermatWord.at_jump -> FermatWord.weight_zero -> FermatWord.push_sum
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.jumps_in_level -> FermatWord.distributed_jumps -> FermatWord.weight
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.jumps_in_level -> FermatWord.distributed_jumps -> FermatWord.expand -> FermatWord.recover
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.jumps_in_level -> FermatWord.distributed_jumps -> FermatWord.at_jump -> FermatWord.weight_zero
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.jumps_in_level -> FermatWord.test
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.jumps_in_level -> FermatWord.testDec
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.jumps_in_level -> FermatWord.distributed_jumps -> FermatWord.expand
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.jumps_in_level -> FermatWord.distributed_jumps -> FermatWord.Jumps
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.jumps_in_level -> FermatWord.distributed_jumps -> FermatWord.at_jump
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.jumps_in_level -> FermatWord.distributed_jumps
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.jumps_in_level -> FermatWord.primitive_lift
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.jumps_in_level -> FermatWord.test_lift
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.jumps_in_level
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.all_cross -> FermatWord.slack
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.all_cross -> FermatWord.slack_pos
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.all_cross -> FermatWord.cross -> FermatWord.pair_cross
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.turn
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.all_cross -> FermatWord.cross
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.all_cross
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.Balanced -> FermatWord.point -> FermatWord.place
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.orient
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.hit -> FermatWord.zero_divisor
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line -> FermatWord.hit
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.sum_line
+FermatWord.reduced_bound -> FermatWord.Removable
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_value -> FermatWord.point_bound -> FermatWord.place_fract
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes -> FermatWord.place_nz
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.Balanced -> FermatWord.ConstantAge
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.line_removes
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.phase_small -> FermatWord.phase_bound -> FermatWord.unit_push -> FermatWord.phase_at -> FermatWord.ramanujan -> FermatWord.mask
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.phase_small -> FermatWord.phase_bound -> FermatWord.unit_push -> FermatWord.phase_at -> FermatWord.ramanujan -> FermatWord.sum_at
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.phase_small -> FermatWord.phase_bound -> FermatWord.unit_push -> FermatWord.phase_at -> FermatWord.ramanujan
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.phase_small -> FermatWord.totient_bound
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.high_side -> FermatWord.unit_mass -> FermatWord.character_push
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.phase
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.shifted -> FermatWord.phase_add
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.shifted -> FermatWord.phase_zero
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_range -> FermatWord.amp_range -> FermatWord.phase_norm
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_gap -> FermatWord.phase_int
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.phase_small -> FermatWord.phase_bound -> FermatWord.unit_push -> FermatWord.phase_period -> FermatWord.den_test
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.phase_small -> FermatWord.phase_bound -> FermatWord.unit_push -> FermatWord.phase_period
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.phase_small -> FermatWord.phase_bound -> FermatWord.unit_push -> FermatWord.phase_at
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.phase_small -> FermatWord.phase_bound -> FermatWord.unit_push
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.phase_small -> FermatWord.phase_bound
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.phase_small
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.dot
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.chart_line -> FermatWord.dot_add
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.Waves.mul -> FermatWord.add_dot
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.average -> FermatWord.dot_scale
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.Waves
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.waves_const -> FermatWord.atom
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.waves_const
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_poly -> FermatWord.coord -> FermatWord.Waves.add
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.Waves.mul
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_poly -> FermatWord.Waves.pow
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_poly -> FermatWord.waves_prod
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak -> FermatWord.amp
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_range -> FermatWord.amp_range
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_gap -> FermatWord.peak_top -> FermatWord.amp_top
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_poly -> FermatWord.coord -> FermatWord.amp_expand
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_poly -> FermatWord.coord
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_poly
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_gap -> FermatWord.peak_cont
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_range
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.cover -> FermatWord.peak_self
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_gap -> FermatWord.peak_top
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_gap -> FermatWord.age_closed
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_gap -> FermatWord.age_congr
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_gap -> FermatWord.peak_congr
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.peak_gap
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.ray
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.origin
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.chart
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.cover -> FermatWord.cover._simp_1_2 -> FermatWord.ray_add
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.high_side -> FermatWord.unit_chart -> FermatWord.ray_scale
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.cover -> FermatWord.chart_cont
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.cover -> FermatWord.drop_grid
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.cover
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.Balanced -> FermatWord.point
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.Balanced
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.times -> FermatWord.mult
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.times
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.high_side -> FermatWord.unit_mass
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.high_side -> FermatWord.unit_chart -> FermatWord.unit_integer
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.high_side -> FermatWord.unit_chart
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.amplification
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.gain
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.high_side
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle -> FermatWord.common_den
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.obstacle
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.row
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.shifted -> FermatWord.ray_row
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.slice_finite -> FermatWord.cut_chart -> FermatWord.chart_row
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.shifted
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.freq
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.freq_den
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.freq_dot
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq -> FermatWord.average
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_freq
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.values -> FermatWord.mass
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.values
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.values_finite
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_value -> FermatWord.point_bound
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.small_value
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.active
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.active_iff
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.slice_finite -> FermatWord.drops -> FermatWord.active_row
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.slice_finite -> FermatWord.cut
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.slice_finite -> FermatWord.shift
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.slice_finite -> FermatWord.drops
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.slice_finite -> FermatWord.cut_chart -> FermatWord.row_rewrite
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.slice_finite -> FermatWord.along
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.slice_finite -> FermatWord.cut_chart
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate -> FermatWord.chart_line
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.violate
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite -> FermatWord.slice_finite
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.residue_finite
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.Clears
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.point_clear
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.clear_family -> FermatWord.clear_dvd
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.clear_family
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform -> FermatWord.clear_word
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.uniform
+FermatWord.reduced_bound -> FermatWord.Raw
+FermatWord.reduced_bound -> FermatWord.finite_denominator -> FermatWord.raw_balance
+FermatWord.reduced_bound -> FermatWord.finite_denominator
+FermatWord.reduced_bound -> FermatWord.Deleted -> FermatWord.Words
+FermatWord.reduced_bound -> FermatWord.Deleted -> FermatWord.atomAt
+FermatWord.reduced_bound -> FermatWord.Deleted -> FermatWord.standard -> FermatWord.generators
+FermatWord.reduced_bound -> FermatWord.Deleted -> FermatWord.standard
+FermatWord.reduced_bound -> FermatWord.Deleted
+FermatWord.reduced_bound -> FermatWord.deleted_of_removable -> FermatWord.residueClass
+FermatWord.reduced_bound -> FermatWord.deleted_of_removable -> FermatWord.residue_dist -> FermatWord.zero_rule
+FermatWord.reduced_bound -> FermatWord.deleted_of_removable -> FermatWord.residue_dist -> FermatWord.full_order
+FermatWord.reduced_bound -> FermatWord.deleted_of_removable -> FermatWord.residue_odd
+FermatWord.reduced_bound -> FermatWord.deleted_of_removable -> FermatWord.residue_dist
+FermatWord.reduced_bound -> FermatWord.deleted_of_removable
+FermatWord.reduced_bound -> FermatWord.conductor
+Proof term paths PASS: 145
+Local module replay PASS 21
+leanchecker --fresh FermatWordAudit
+replaying FermatWordAudit with --fresh
+Kernel replay PASS

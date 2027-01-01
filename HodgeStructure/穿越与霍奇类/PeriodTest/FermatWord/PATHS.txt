@@ -1,0 +1,173 @@
+import FermatWordRelation
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FermatWord."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.push
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.Distributed
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.Allowed
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.push_one
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.push_mul
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.push_sum
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.weight
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.recover
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.weight_zero
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.test
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.testDec
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.expand
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.Jumps
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.at_jump
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.distributed_jumps
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.primitive_lift
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.test_lift
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.jumps_in_level
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.slack
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.slack_pos
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.pair_cross
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.turn
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.cross
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.all_cross
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.place
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.orient
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.zero_divisor
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.hit
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.sum_line
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.Removable
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.place_fract
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.place_nz
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.ConstantAge
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.line_removes
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.mask
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.sum_at
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.ramanujan
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.totient_bound
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.character_push
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.phase
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.phase_add
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.phase_zero
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.phase_norm
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.phase_int
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.den_test
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.phase_period
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.phase_at
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.unit_push
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.phase_bound
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.phase_small
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.dot
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.dot_add
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.add_dot
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.dot_scale
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.Waves
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.atom
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.waves_const
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.Waves.add
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.Waves.mul
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.Waves.pow
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.waves_prod
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.amp
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.amp_range
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.amp_top
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.amp_expand
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.coord
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.peak
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.peak_poly
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.peak_cont
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.peak_range
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.peak_self
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.peak_top
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.age_closed
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.age_congr
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.peak_congr
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.peak_gap
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.ray
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.origin
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.chart
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.ray_add
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.ray_scale
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.chart_cont
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.drop_grid
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.cover
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.point
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.Balanced
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.mult
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.times
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.unit_mass
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.unit_integer
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.unit_chart
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.amplification
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.gain
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.high_side
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.common_den
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.obstacle
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.row
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.ray_row
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.chart_row
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.shifted
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.freq
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.freq_den
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.freq_dot
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.average
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.small_freq
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.mass
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.values
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.values_finite
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.point_bound
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.small_value
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.active
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.active_iff
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.active_row
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.cut
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.shift
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.drops
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.row_rewrite
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.along
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.cut_chart
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.chart_line
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.residue
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.violate
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.slice_finite
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.residue_finite
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.Clears
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.point_clear
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.clear_dvd
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.clear_family
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.clear_word
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.uniform
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.Raw
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.raw_balance
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.finite_denominator
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.Words
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.atomAt
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.generators
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.standard
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.Deleted
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.residueClass
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.zero_rule
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.full_order
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.residue_odd
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.residue_dist
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.deleted_of_removable
+  proofChain env ``FermatWord.reduced_bound ``FermatWord.conductor
