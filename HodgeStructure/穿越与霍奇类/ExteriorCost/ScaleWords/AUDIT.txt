@@ -1,0 +1,242 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SwBase 7a95d833336d9e5ce69a31ec9b1cbdde4cdfc5b14901bddf15aa8b25cb8fe420
+SwHigh 708de8b476cc0f9b9b63153502a133b9fda23c50ee1d4083a641615e5107af5f
+SwCut 4d411d7b8b59e213aa32b781bfc7f32aec1533accd053c3155358c3f69a4df0c
+SwRoot 0ce91c7e294c7a218d30134b6ce47a3cb47be7e1e8bf50f75f7634d43ed4340b
+SwExtract 41649fd2608163a2a7e7393c2b730636d942a70281873212140e64303a1969dd
+SwTail a69b773261c9e65d7e30d64469424682fcfea03c8a46719e5f186d1c90a2bb6f
+SwPair 6c86c25d826175d00c3c624422e9b297f195ea5f059cf1d259be126c71793e14
+SwRead 36ae604f02c1762c62f233858a83b68e1b2fb3f913d0b3bbea4ff7e9c777f8b0
+SwRec a929d18259ef5544ec6198b54237df8c3e839c773341fdd5e38fec4551a778c7
+SwResult dfd8dc45c9736748293f8978b012be4fb0d116949ddeefd6cdb442cb03e4edc3
+SwLocal e668ae5bf5e99c10fc4a860dfd9905e811a883f14fdba10602686db81aef50b2
+SwSand a94b61b1ff09b743b8010000bf2538c235cdf400960186b957f5ff23fa15cb0e
+SwJordan 69e890b6c04a9c7a07bf428ef10e4e3ca7b9e916eca6a0e2ce726ad8efbcc1c1
+SwSums f94cac52235f0820da7748f26fbaea446e91753d0523b375ddfa9a90c4530533
+SwStep af679940be76e47696584058f12ac88d2da1610c543fa0dc68fe83d812697dae
+SwEven ec76059c5af89917509e704b3e070e5df4f8ff7e2cd1061f59a4dc7fb4b94de4
+SwTransfer 71d025c90d1fa6879e70c7e798734f1072a875376cc9af36b22d515232fcc7dd
+SwGenerated fc70f282261acb74c95a4dd90abc2ad6776a53c55d17dba63523e01bd7999445
+SwBridge e973e06505a1a429baeb5969abdc07ac9c02fd170105911ececd6f3cf5b25e73
+SwPoly ac990d46790c88f7e3751d50b644aa8553a7fea5bcbbd9cf0504f64d201221d6
+SwDelta 19410ed59b2b2ab54429b204f7551c0e302e461eda7ca6fe2b1054ad5217449a
+SwSample c2318286091bf16d369851a30b6f9346868f70a4e1571bb0dd0a801d8afcf137
+SwSlope ce135ed54119db4354f17806ad61aa1aa1f6d0a9be97f3c0b768167ba39bb41b
+SwPureSpan f5735dae1e9d66ebf9d567702465713418b2d82d42db5ca1c3f411a4dba8bcb3
+SwIdentities ab44b307ab8a7073aae03e7de3e864e276ddd28314001dbc87c7de5bd1074ada
+SwCorrect 67275f57b3d6156fa0fc3c8d892cc2557f374b9985c72cd87177a4ff277b9c5a
+SwPBW 88cd9ec30417dc3e98c55bd3c0393e530eff017f2484c9d881c5e50c96f2a4b5
+SwSpans b39f7479e118293208e61ba4d00de792faf01b01c4f3476ddc965688fa57d089
+SwBilinear 124b59cf0b18bd4d5a031f2a7703f9db5c44173443d66246c53981c885248b94
+SwMirror 120013988d443616c7c2664cbdc0ffa887378695c4b77428b3c96b7c1fbd1ce4
+SwParity 9a75c92d7405d8a228abd4dca4b2ea6b080c7222524e0d977332d0cd75528862
+SwAll 7cc203c1c2ae763fc42a9675cba0de9f25e1037f81de17c0dc375bf97a3c533c
+SwExact 5c723f9889681d4f8b9847cc42800009af2bbbdd33719f59072bc4d0dd83deb6
+SwAudit 83a45cf20257e382b703fa6e6e11889ff5890f50a12ed29b8a4f4e772c72551f
+'ScaleWords.ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.ad_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.ad_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.Pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.High' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.pure_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.high_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.high_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.Filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.filters_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.filters_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.filters_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.cut_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.pure_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.cut_filters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.kill_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.lift_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.Tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.tail_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.tail_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.high_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.enters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.down_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.up_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.read_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.read_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.read_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.Meeting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.meet_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.meet_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.product_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.Bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.jordan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.equal_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.SquareSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.use_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.close_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.Rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.even_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.Along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.transfer_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.collides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.FromMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.Deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.all_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.Poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.poly_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.poly_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.poly_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.poly_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.poly_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.poly_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.slope_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.slope_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.in_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.powers_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.slope_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.poly_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.swap_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.Lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.Advances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.Correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.start_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.Via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.pbw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.Mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.pal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.double_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.read_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleWords.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 104 declarations
+Clean build PASS (base and local files)
+Inspector 975a6c37b9c0444045f53010406b78e8628fe240a9310a22a5c7337e8b09fe68
+ScaleWords.symmetric -> ScaleWords.read_words
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.stage
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.stage -> ScaleWords.pivot
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.stage -> ScaleWords.pivot -> ScaleWords.slope_in
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.stage -> ScaleWords.pivot -> ScaleWords.slope_in -> ScaleWords.poly_all
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.stage -> ScaleWords.pivot -> ScaleWords.slope_in -> ScaleWords.slope_diff
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.stage -> ScaleWords.pivot -> ScaleWords.slope_in -> ScaleWords.slope_poly
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.stage -> ScaleWords.pivot -> ScaleWords.slope_in -> ScaleWords.slope_poly -> ScaleWords.poly_map
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.stage -> ScaleWords.pivot -> ScaleWords.slope_in -> ScaleWords.slope_poly -> ScaleWords.poly_add
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.stage -> ScaleWords.pivot -> ScaleWords.slope_in -> ScaleWords.slope_poly -> ScaleWords.poly_more
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.stage -> ScaleWords.pivot -> ScaleWords.slope_in -> ScaleWords.slope_poly -> ScaleWords.poly_next
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.stage -> ScaleWords.pivot -> ScaleWords.slope_in -> ScaleWords.slope_poly -> ScaleWords.poly_const
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.correct -> ScaleWords.start_correct
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.correct
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.correct -> ScaleWords.grow
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.correct -> ScaleWords.grow -> ScaleWords.correction
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.correct -> ScaleWords.start_correct -> ScaleWords.poly_zero
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.powers_mono
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.in_power
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.straight
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.reflected
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.signs
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.reflected -> ScaleWords.pal
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.pair
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.pair -> ScaleWords.flip
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.pair -> ScaleWords.even_left
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.pair -> ScaleWords.plus
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.pair -> ScaleWords.even_left -> ScaleWords.close_one
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.pair -> ScaleWords.even_left -> ScaleWords.close_one -> ScaleWords.use_squares
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.pair -> ScaleWords.plus -> ScaleWords.equal_halves
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.jordan
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.jordan -> ScaleWords.turn
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.jordan -> ScaleWords.turn -> ScaleWords.expand
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.jordan -> ScaleWords.turn -> ScaleWords.expand -> ScaleWords.wedge
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.jordan -> ScaleWords.turn -> ScaleWords.expand -> ScaleWords.vanish
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.transfer_ad
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.meet_init
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.meet_step
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.lift_low
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.lift_low -> ScaleWords.kill_high
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.lift_low -> ScaleWords.kill_high -> ScaleWords.filters_one
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.lift_low -> ScaleWords.kill_high -> ScaleWords.filters_mul
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.lift_low -> ScaleWords.kill_high -> ScaleWords.filters_comm
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.lift_low -> ScaleWords.kill_high -> ScaleWords.pure_kill
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.lift_low -> ScaleWords.kill_high -> ScaleWords.cut_filters
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.lift_low -> ScaleWords.kill_high -> ScaleWords.cut_filters -> ScaleWords.cut_apply
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.read_high
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.read_high -> ScaleWords.read_square
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.read_high -> ScaleWords.read_tail
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.read_high -> ScaleWords.read_tail -> ScaleWords.twice
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.top
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.extra
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.first
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.high_neg
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.first -> ScaleWords.tail_high
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.high_mul
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.high_mul -> ScaleWords.high_left
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.pure_mul
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.pure_mul -> ScaleWords.ad_mul
+ScaleWords.symmetric -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.high_mul -> ScaleWords.lower
+ScaleWords.separate -> ScaleWords.read_words
+ScaleWords.separate -> ScaleWords.read_words -> ScaleWords.pairs
+ScaleWords.separate -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw
+ScaleWords.separate -> ScaleWords.read_words -> ScaleWords.pairs -> ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.correct
+ScaleWords.separate -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.reflected
+ScaleWords.separate -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even
+ScaleWords.separate -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.pair -> ScaleWords.even_left
+ScaleWords.separate -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.jordan
+ScaleWords.separate -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read
+ScaleWords.separate -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge
+ScaleWords.separate -> ScaleWords.read_words -> ScaleWords.double_read -> ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge -> ScaleWords.lift_low
+ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated
+ScaleWords.all_even -> ScaleWords.pair
+ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.generated -> ScaleWords.collides -> ScaleWords.product_read -> ScaleWords.edge
+ScaleWords.all_even -> ScaleWords.rules
+ScaleWords.all_even -> ScaleWords.rules -> ScaleWords.jordan -> ScaleWords.turn -> ScaleWords.expand
+ScaleWords.seed -> ScaleWords.jordan
+ScaleWords.seed -> ScaleWords.equal_halves
+ScaleWords.seed -> ScaleWords.jordan -> ScaleWords.turn -> ScaleWords.expand
+ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.stage -> ScaleWords.pivot -> ScaleWords.slope_in -> ScaleWords.poly_all
+ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.stage -> ScaleWords.pivot -> ScaleWords.slope_in -> ScaleWords.slope_diff
+ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.stage
+ScaleWords.pbw -> ScaleWords.advance -> ScaleWords.stage -> ScaleWords.pivot
+Proof term paths PASS: 93
+Additional module replay PASS 34
+leanchecker --fresh SwAudit
+replaying SwAudit with --fresh
+Kernel replay PASS

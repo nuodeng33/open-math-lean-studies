@@ -1,0 +1,93 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+AxesBlock a524a462e9824cab9ab1672df93da8404fde1129f522ac00adab1fe3c053c143
+AxesPf a1af0c0b16110c44b15a814b81059c916afab277af186a8b075d8adaecd209a6
+AxesGap 7a98325f0e15b7597ac980f2a163271b05cae613a8d0edb0ad7f91342f4036f7
+AxesClass 018c3a78eb548aa3611d812ec083e902b7d62b29a434cec5675fd8774e97ca00
+AxesBorder c90fa6857f5678db17e24f8595a19bb67483e5044ede840afb9d9a5106632790
+AxesEven ec7ef3f06d20018ca7956ada9771e73d6677749749c18d82a7e6881d1de35787
+AxesChart abc26ba8f8885e8687c6d2dd625cdcf00b6e2518e2d2be1998e1bdc31b33c930
+AxesPower 540b8db5aa3fec900e579de5d21f5721cb7063301127a47f85c479619ba4a5f7
+AxesSpan 20139c2e5c15724ff09224bfa1f7340fbd3ce56bec1bf9bc7c5ece1d38606319
+AxesPerp 88a84364b05f38a6c6e78bfe8a2b826233d760f2a5731f1719840ea0734db98b
+AxesTables 976b2dad0e6eb7bf9698d650c22e901d3e46af960901f6a77c327fbb75780cd7
+AxesMain f43c74768e36ead78bd40607022d59d7541e9b86d96b233defdb81a8562466db
+AxesAudit 7f49d60f3c725140dd8abea8ee4257515c100ee7b76c76f927a87babb4032d12
+'KSAxes.diagZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.invSkew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.firstSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.detSquareAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.gapByInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.adjSkew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.gapSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.SameClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.sameGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.oddDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.killBorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.evenDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.unitDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.Detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.regularGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.formSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.detectChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.regularChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.plug' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.Restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.Preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.restoreChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.Stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.frameInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.kernelDim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.chartUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.Clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.Covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.Separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.forbid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAxes.noCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 41 declarations
+Clean build PASS (local files)
+Inspector a83157b9a38e8e63100b1457f655cabf67f668edf41bda118808393450662932
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.sameGap -> KSAxes.gapSquare -> KSAxes.detSquareAux -> KSAxes.diagZero
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.sameGap -> KSAxes.gapSquare -> KSAxes.detSquareAux -> KSAxes.pivot -> KSAxes.invSkew
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.sameGap -> KSAxes.gapSquare -> KSAxes.detSquareAux -> KSAxes.pivot
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.sameGap -> KSAxes.gapSquare -> KSAxes.detSquareAux -> KSAxes.firstSquare
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.sameGap -> KSAxes.gapSquare -> KSAxes.detSquareAux
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.sameGap -> KSAxes.gapSquare -> KSAxes.gapByInverse
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.regularChart -> KSAxes.regularGap -> KSAxes.adjSkew
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.sameGap -> KSAxes.gapSquare
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.sameGap -> KSAxes.cancel
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.sameGap
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.regularChart -> KSAxes.regularGap -> KSAxes.evenDet -> KSAxes.oddDet
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.regularChart -> KSAxes.regularGap -> KSAxes.evenDet -> KSAxes.killBorder
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.regularChart -> KSAxes.regularGap -> KSAxes.evenDet
+KSAxes.noCommon -> KSAxes.perp -> KSAxes.chartUnit -> KSAxes.unitDet
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.regularChart -> KSAxes.regularGap -> KSAxes.special
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.regularChart -> KSAxes.regularGap
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.formSym
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.chart
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.regularChart -> KSAxes.detectChart
+KSAxes.noCommon -> KSAxes.forbid -> KSAxes.regularChart
+KSAxes.noCommon -> KSAxes.restoreChart -> KSAxes.transport
+KSAxes.noCommon -> KSAxes.restoreChart
+KSAxes.noCommon -> KSAxes.frameInj
+KSAxes.noCommon -> KSAxes.represent
+KSAxes.noCommon -> KSAxes.kernelDim
+KSAxes.noCommon -> KSAxes.perp -> KSAxes.chartUnit
+KSAxes.noCommon -> KSAxes.perp
+KSAxes.noCommon -> KSAxes.forbid
+Proof term paths PASS: 28
+Local module replay PASS 13
+leanchecker --fresh AxesAudit
+replaying AxesAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,121 @@
+import SwExact
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ScaleWords."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.read_words
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.pairs
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.pbw
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.advance
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.stage
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.pivot
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.slope_in
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.poly_all
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.slope_diff
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.slope_poly
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.poly_map
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.poly_add
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.poly_more
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.poly_next
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.poly_const
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.start_correct
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.correct
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.grow
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.correction
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.poly_zero
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.powers_mono
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.in_power
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.double_read
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.straight
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.reflected
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.signs
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.pal
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.all_even
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.rules
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.pair
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.flip
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.even_left
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.plus
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.close_one
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.use_squares
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.equal_halves
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.jordan
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.turn
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.expand
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.wedge
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.vanish
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.generated
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.collides
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.transfer_ad
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.product_read
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.meet_init
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.meet_step
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.edge
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.lift_low
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.kill_high
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.filters_one
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.filters_mul
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.filters_comm
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.pure_kill
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.cut_filters
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.cut_apply
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.read_high
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.read_square
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.read_tail
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.twice
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.top
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.extra
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.first
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.high_neg
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.tail_high
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.high_mul
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.high_left
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.pure_mul
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.ad_mul
+  proofChain env ``ScaleWords.symmetric ``ScaleWords.lower
+  proofChain env ``ScaleWords.separate ``ScaleWords.read_words
+  proofChain env ``ScaleWords.separate ``ScaleWords.pairs
+  proofChain env ``ScaleWords.separate ``ScaleWords.pbw
+  proofChain env ``ScaleWords.separate ``ScaleWords.correct
+  proofChain env ``ScaleWords.separate ``ScaleWords.reflected
+  proofChain env ``ScaleWords.separate ``ScaleWords.all_even
+  proofChain env ``ScaleWords.separate ``ScaleWords.even_left
+  proofChain env ``ScaleWords.separate ``ScaleWords.jordan
+  proofChain env ``ScaleWords.separate ``ScaleWords.product_read
+  proofChain env ``ScaleWords.separate ``ScaleWords.edge
+  proofChain env ``ScaleWords.separate ``ScaleWords.lift_low
+  proofChain env ``ScaleWords.all_even ``ScaleWords.generated
+  proofChain env ``ScaleWords.all_even ``ScaleWords.pair
+  proofChain env ``ScaleWords.all_even ``ScaleWords.edge
+  proofChain env ``ScaleWords.all_even ``ScaleWords.rules
+  proofChain env ``ScaleWords.all_even ``ScaleWords.expand
+  proofChain env ``ScaleWords.seed ``ScaleWords.jordan
+  proofChain env ``ScaleWords.seed ``ScaleWords.equal_halves
+  proofChain env ``ScaleWords.seed ``ScaleWords.expand
+  proofChain env ``ScaleWords.pbw ``ScaleWords.poly_all
+  proofChain env ``ScaleWords.pbw ``ScaleWords.slope_diff
+  proofChain env ``ScaleWords.pbw ``ScaleWords.stage
+  proofChain env ``ScaleWords.pbw ``ScaleWords.pivot

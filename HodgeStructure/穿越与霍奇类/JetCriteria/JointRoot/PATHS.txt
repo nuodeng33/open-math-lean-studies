@@ -1,0 +1,45 @@
+import JointRootAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["JointRoot."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``JointRoot.joint ``JointRoot.split
+  proofChain env ``JointRoot.joint ``JointRoot.many
+  proofChain env ``JointRoot.joint ``JointRoot.offTriple
+  proofChain env ``JointRoot.joint ``JointRoot.liftOne
+  proofChain env ``JointRoot.joint ``JointRoot.glue
+  proofChain env ``JointRoot.joint ``JointRoot.agrees
+  proofChain env ``JointRoot.joint ``JointRoot.preserve
+  proofChain env ``JointRoot.joint ``JointRoot.withExtra
+  proofChain env ``JointRoot.joint ``JointRoot.localSolve
+  proofChain env ``JointRoot.joint ``JointRoot.overlap
+  proofChain env ``JointRoot.joint ``JointRoot.common
+  proofChain env ``JointRoot.joint ``JointRoot.assemble
+  proofChain env ``JointRoot.joint ``JointRoot.specialise
+  proofChain env ``JointRoot.joint ``JointRoot.splitQuartic
+  proofChain env ``JointRoot.joint ``JointRoot.land
+  proofChain env ``JointRoot.joint ``JointRoot.affine

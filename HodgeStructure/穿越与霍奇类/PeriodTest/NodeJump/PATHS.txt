@@ -1,0 +1,73 @@
+import NodeJumpAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["NodeJump."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``NodeJump.joint90 ``NodeJump.torsionFree
+  proofChain env ``NodeJump.joint90 ``NodeJump.miss
+  proofChain env ``NodeJump.joint90 ``NodeJump.unit_nonneg
+  proofChain env ``NodeJump.joint90 ``NodeJump.short_relation
+  proofChain env ``NodeJump.joint90 ``NodeJump.sidon
+  proofChain env ``NodeJump.joint90 ``NodeJump.iter_dim
+  proofChain env ``NodeJump.joint90 ``NodeJump.iter_rank
+  proofChain env ``NodeJump.joint90 ``NodeJump.iter_jump
+  proofChain env ``NodeJump.joint90 ``NodeJump.rank_zero
+  proofChain env ``NodeJump.joint90 ``NodeJump.rank_dual
+  proofChain env ``NodeJump.joint90 ``NodeJump.separate
+  proofChain env ``NodeJump.joint90 ``NodeJump.jump_zero
+  proofChain env ``NodeJump.joint90 ``NodeJump.pair_sep
+  proofChain env ``NodeJump.joint90 ``NodeJump.kill
+  proofChain env ``NodeJump.joint90 ``NodeJump.isolate
+  proofChain env ``NodeJump.joint90 ``NodeJump.mul_unit
+  proofChain env ``NodeJump.joint90 ``NodeJump.comm_step
+  proofChain env ``NodeJump.joint90 ``NodeJump.comm_diag
+  proofChain env ``NodeJump.joint90 ``NodeJump.fill_column
+  proofChain env ``NodeJump.joint90 ``NodeJump.all_units
+  proofChain env ``NodeJump.joint90 ``NodeJump.isolated_sl
+  proofChain env ``NodeJump.joint90 ``NodeJump.expose
+  proofChain env ``NodeJump.joint90 ``NodeJump.scalar_zero
+  proofChain env ``NodeJump.joint90 ``NodeJump.find_off
+  proofChain env ``NodeJump.joint90 ``NodeJump.spread
+  proofChain env ``NodeJump.joint90 ``NodeJump.diagonal
+  proofChain env ``NodeJump.joint90 ``NodeJump.fill_ideal
+  proofChain env ``NodeJump.joint90 ``NodeJump.reverse
+  proofChain env ``NodeJump.joint90 ``NodeJump.side_lin
+  proofChain env ``NodeJump.joint90 ``NodeJump.side_stable
+  proofChain env ``NodeJump.joint90 ``NodeJump.side_closed
+  proofChain env ``NodeJump.joint90 ``NodeJump.core_lin
+  proofChain env ``NodeJump.joint90 ``NodeJump.core_stable
+  proofChain env ``NodeJump.joint90 ``NodeJump.core_absorb
+  proofChain env ``NodeJump.joint90 ``NodeJump.core_tr
+  proofChain env ``NodeJump.joint90 ``NodeJump.other
+  proofChain env ``NodeJump.joint90 ``NodeJump.sum_mem
+  proofChain env ``NodeJump.joint90 ``NodeJump.expand
+  proofChain env ``NodeJump.joint90 ``NodeJump.row_in
+  proofChain env ``NodeJump.joint90 ``NodeJump.reconstruct
+  proofChain env ``NodeJump.joint90 ``NodeJump.span
+  proofChain env ``NodeJump.joint90 ``NodeJump.paired
+  proofChain env ``NodeJump.joint90 ``NodeJump.from_one
+  proofChain env ``NodeJump.joint90 ``NodeJump.split_lie
+  proofChain env ``NodeJump.joint90 ``NodeJump.trivial

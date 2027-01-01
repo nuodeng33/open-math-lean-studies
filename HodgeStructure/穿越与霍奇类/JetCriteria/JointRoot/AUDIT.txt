@@ -1,0 +1,57 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+JointRootBase 9174a27ccd9617f1544ef7d1cb5465b661f4b7bfc6f699f2f23781533a065d31
+JointRootLift 3a1c65ae271131f4a6a8b26b4a0d695577fa424255a941089d8af69f1de90914
+JointRootExtra 0b52f380498acee02d02aeafce10c838508556b379225ebafe0a0aa497952287
+JointRootQuartic 7cb8aabce8e71efdfe610a2a8dcd77c2ef7c34ea8f79a343ed01eaa078b0c7b3
+JointRootFibre 983d35493c3c101ca02a2ec8edaf72b61ac8b7fd38944e12342c161b3086453e
+JointRootMain 6fcee5130f905a0ccb7b2f125a6d60037d59b869de9863cd50a31fd38d128b49
+JointRootAudit 339d8ea0098f33650f30dda0e4423e6f773af4838b016793b9b0076922a3451e
+'JointRoot.Vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRoot.PairwiseOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRoot.Compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRoot.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRoot.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRoot.offTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRoot.liftOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRoot.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRoot.Fits' does not depend on any axioms
+'JointRoot.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRoot.preserve' depends on axioms: [propext]
+'JointRoot.withExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRoot.Quartic' does not depend on any axioms
+'JointRoot.localValue' does not depend on any axioms
+'JointRoot.localSolve' depends on axioms: [propext, Quot.sound]
+'JointRoot.overlap' depends on axioms: [propext, Quot.sound]
+'JointRoot.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRoot.assemble' depends on axioms: [propext, Quot.sound]
+'JointRoot.specialise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRoot.splitQuartic' depends on axioms: [propext, Quot.sound]
+'JointRoot.land' depends on axioms: [propext]
+'JointRoot.affine' depends on axioms: [propext, Quot.sound]
+'JointRoot.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 23 declarations
+Clean build PASS (local files)
+Inspector 58fb16a52a35087734ec64a52ab6edd87e4dd6fd3ee93ec7d28a7edd7f1d1911
+JointRoot.joint -> JointRoot.withExtra -> JointRoot.many -> JointRoot.split
+JointRoot.joint -> JointRoot.withExtra -> JointRoot.many
+JointRoot.joint -> JointRoot.withExtra -> JointRoot.glue -> JointRoot.liftOne -> JointRoot.offTriple
+JointRoot.joint -> JointRoot.withExtra -> JointRoot.glue -> JointRoot.liftOne
+JointRoot.joint -> JointRoot.withExtra -> JointRoot.glue
+JointRoot.joint -> JointRoot.withExtra -> JointRoot.agrees
+JointRoot.joint -> JointRoot.preserve
+JointRoot.joint -> JointRoot.withExtra
+JointRoot.joint -> JointRoot.assemble -> JointRoot.localSolve
+JointRoot.joint -> JointRoot.common -> JointRoot.overlap
+JointRoot.joint -> JointRoot.common
+JointRoot.joint -> JointRoot.assemble
+JointRoot.joint -> JointRoot.specialise
+JointRoot.joint -> JointRoot.affine -> JointRoot.splitQuartic
+JointRoot.joint -> JointRoot.affine -> JointRoot.land
+JointRoot.joint -> JointRoot.affine
+Proof term paths PASS: 16
+Local module replay PASS 7
+leanchecker --fresh JointRootAudit
+replaying JointRootAudit with --fresh
+Kernel replay PASS

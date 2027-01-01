@@ -1,0 +1,145 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PivotGateBase fd2070552b101c6a1a3fd17e05daeb4be8bb19ddec52afc954de9ab749cc9b8f
+PivotGateSum 459544dc3e54928ff68155247260738c0b42fa402213ba7d352fe98aa062f879
+PivotGateExact 7f9024eca843b8a6fb55d92506531377ddf613b93ec14f52a9d4337b5c6fa3f8
+PivotGateFactor fad5a8b1dfe9eeea1b9decdfd5a6f9f87c9c7aafb499f239bc5a4a6360b52a31
+PivotGateCorner a3d3192cc58a66d6c6a984890100d432df8197e87ca518ffd25d01f53af0e50e
+PivotGateHidden 41e9a885a0b4e816414c7229d2c97f4bb5d403816a25b50f3fe2b9045b86b9dd
+PivotGateBound 4fc3a0d16d3bb745e65b6fce7429e126ba6b8dee221d45ea77d77657763ee598
+PivotGateSplit 3b130a4dea95ecd9a5d3e6d9dbf2f28472df8aa6b67871fa4450a3c836823952
+PivotGateTrack 0297419cfc2386a8d08787ea4f0baa97089c2df176bafd5424e716101ca6b9ce
+PivotGateGate b7efe07b1ad448757d545d2dd6eea99420dc5c0fcdebccf0f2a3779be103fa5a
+PivotGateMain 1cd9d0877c04007a5ea0244410584c17f1077a45b7e36d001205b210734d1e09
+PivotGateVisible 1fc5502029181fcb02dea803a6476aa944f964074e0c27359c85a9eecf54b2b9
+PivotGateCharacter a672ec38387a65271f31d1ca0fc99ac088f065159f947061a9513eefa3c15f50
+PivotGateCompute e4c7cd32c3dae85bcba892b412ef3d1cead1801dd1df4aebb194cb61f016f81a
+PivotGateMultiply d4815bd6447df25ca1e4ae009429a273f9bebeb09a130c7428c8f2dd72887ab8
+PivotGateBad ddb89844646894051c9b110bb8d96a9a8da0dc47c051a6161b6f35d9eece762d
+PivotGateResidue 0416080139418b616f0e87b8eca33eb3c990f57b9d99a9026d88515d3ad39dce
+PivotGateRelation 1c663497c0b797376c94945e47765e0bce841e4493ec851c532ff1312303d07a
+PivotGateAudit 680797bf92b0821a941ab50cb7614e8d9ce33411460528ce2145b9e2ee869612
+'PivotGate.vanishing_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.fixed_error' does not depend on any axioms
+'PivotGate.expel' depends on axioms: [propext]
+'PivotGate.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.projected' depends on axioms: [propext]
+'PivotGate.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.insert' does not depend on any axioms
+'PivotGate.middle' does not depend on any axioms
+'PivotGate.kill_middle' does not depend on any axioms
+'PivotGate.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.good_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.boundary_acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.boundary_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.on_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.from_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.exclude_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.exclude_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.coefficient_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.coefficient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.eval_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.eval_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.eval_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.eval_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.no_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PivotGate.oblique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 36 declarations
+Clean build PASS (local files)
+Inspector 288694cd4d52a406b9a7bd4fedb0dc4fee19f1db104e65dba492275677c71d6a
+PivotGate.exclude_nil -> PivotGate.recover
+PivotGate.exclude_nil -> PivotGate.recover -> PivotGate.pass
+PivotGate.exclude_nil -> PivotGate.recover -> PivotGate.pass -> PivotGate.ends
+PivotGate.exclude_nil -> PivotGate.recover -> PivotGate.pass -> PivotGate.ends -> PivotGate.through
+PivotGate.exclude_nil -> PivotGate.recover -> PivotGate.pass -> PivotGate.ends -> PivotGate.through -> PivotGate.correct
+PivotGate.exclude_nil -> PivotGate.recover -> PivotGate.pass -> PivotGate.ends -> PivotGate.through -> PivotGate.correct -> PivotGate.expel
+PivotGate.exclude_nil -> PivotGate.recover -> PivotGate.pass -> PivotGate.ends -> PivotGate.through -> PivotGate.correct -> PivotGate.expel -> PivotGate.fixed_error
+PivotGate.exclude_nil -> PivotGate.recover -> PivotGate.pass -> PivotGate.ends -> PivotGate.through -> PivotGate.correct -> PivotGate.vanishing_sum
+PivotGate.exclude_nil -> PivotGate.recover -> PivotGate.pass -> PivotGate.ends -> PivotGate.projected
+PivotGate.exclude_nil -> PivotGate.recover -> PivotGate.pass -> PivotGate.middle
+PivotGate.exclude_nil -> PivotGate.recover -> PivotGate.pass -> PivotGate.kill_middle
+PivotGate.exclude_nil -> PivotGate.recover -> PivotGate.gate
+PivotGate.exclude_nil -> PivotGate.recover -> PivotGate.gate -> PivotGate.from_pass
+PivotGate.exclude_nil -> PivotGate.recover -> PivotGate.gate -> PivotGate.from_pass -> PivotGate.on_good
+PivotGate.exclude_nil -> PivotGate.recover -> PivotGate.gate -> PivotGate.entire
+PivotGate.exclude_nil -> PivotGate.recover -> PivotGate.gate -> PivotGate.entire -> PivotGate.boundary_acts
+PivotGate.exclude_source -> PivotGate.good_source
+PivotGate.exclude_source -> PivotGate.good_source -> PivotGate.pass
+PivotGate.exclude_source -> PivotGate.good_source -> PivotGate.pass -> PivotGate.ends
+PivotGate.exclude_source -> PivotGate.good_source -> PivotGate.pass -> PivotGate.ends -> PivotGate.through
+PivotGate.exclude_source -> PivotGate.good_source -> PivotGate.pass -> PivotGate.ends -> PivotGate.through -> PivotGate.correct
+PivotGate.exclude_source -> PivotGate.good_source -> PivotGate.pass -> PivotGate.ends -> PivotGate.through -> PivotGate.correct -> PivotGate.expel
+PivotGate.exclude_source -> PivotGate.good_source -> PivotGate.pass -> PivotGate.ends -> PivotGate.through -> PivotGate.correct -> PivotGate.expel -> PivotGate.fixed_error
+PivotGate.exclude_source -> PivotGate.good_source -> PivotGate.pass -> PivotGate.ends -> PivotGate.through -> PivotGate.correct -> PivotGate.vanishing_sum
+PivotGate.exclude_source -> PivotGate.good_source -> PivotGate.pass -> PivotGate.ends -> PivotGate.projected
+PivotGate.exclude_source -> PivotGate.good_source -> PivotGate.pass -> PivotGate.middle
+PivotGate.exclude_source -> PivotGate.good_source -> PivotGate.pass -> PivotGate.kill_middle
+PivotGate.exclude_source -> PivotGate.gate
+PivotGate.exclude_source -> PivotGate.gate -> PivotGate.from_pass
+PivotGate.exclude_source -> PivotGate.gate -> PivotGate.from_pass -> PivotGate.on_good
+PivotGate.exclude_source -> PivotGate.gate -> PivotGate.entire
+PivotGate.exclude_source -> PivotGate.gate -> PivotGate.entire -> PivotGate.boundary_acts
+PivotGate.gate -> PivotGate.from_pass
+PivotGate.gate -> PivotGate.from_pass -> PivotGate.on_good
+PivotGate.gate -> PivotGate.entire
+PivotGate.gate -> PivotGate.entire -> PivotGate.boundary_acts
+PivotGate.pass -> PivotGate.ends
+PivotGate.pass -> PivotGate.middle
+PivotGate.pass -> PivotGate.kill_middle
+PivotGate.pass -> PivotGate.ends -> PivotGate.through
+PivotGate.pass -> PivotGate.ends -> PivotGate.through -> PivotGate.correct
+PivotGate.pass -> PivotGate.ends -> PivotGate.through -> PivotGate.correct -> PivotGate.expel -> PivotGate.fixed_error
+PivotGate.pass -> PivotGate.ends -> PivotGate.through -> PivotGate.correct -> PivotGate.vanishing_sum
+PivotGate.pass -> PivotGate.ends -> PivotGate.projected
+PivotGate.oblique -> PivotGate.residue
+PivotGate.oblique -> PivotGate.residue -> PivotGate.eval_null
+PivotGate.oblique -> PivotGate.residue -> PivotGate.eval_id
+PivotGate.oblique -> PivotGate.residue -> PivotGate.eval_add
+PivotGate.oblique -> PivotGate.residue -> PivotGate.eval_mul
+PivotGate.oblique -> PivotGate.residue -> PivotGate.independent
+PivotGate.oblique -> PivotGate.residue -> PivotGate.eval_id -> PivotGate.identified
+PivotGate.oblique -> PivotGate.residue -> PivotGate.annihilate -> PivotGate.coefficient_zero
+PivotGate.oblique -> PivotGate.residue -> PivotGate.independent -> PivotGate.coefficient_eq
+PivotGate.oblique -> PivotGate.residue -> PivotGate.independent -> PivotGate.boundary_sub
+PivotGate.oblique -> PivotGate.residue -> PivotGate.annihilate -> PivotGate.boundary_acts
+PivotGate.oblique -> PivotGate.residue -> PivotGate.independent -> PivotGate.reading
+PivotGate.oblique -> PivotGate.residue -> PivotGate.annihilate
+PivotGate.residue -> PivotGate.eval_null
+PivotGate.residue -> PivotGate.eval_id
+PivotGate.residue -> PivotGate.eval_add
+PivotGate.residue -> PivotGate.eval_mul
+PivotGate.residue -> PivotGate.independent
+PivotGate.residue -> PivotGate.eval_id -> PivotGate.identified
+PivotGate.residue -> PivotGate.annihilate -> PivotGate.coefficient_zero
+PivotGate.residue -> PivotGate.independent -> PivotGate.coefficient_eq
+PivotGate.residue -> PivotGate.independent -> PivotGate.boundary_sub
+PivotGate.residue -> PivotGate.annihilate -> PivotGate.boundary_acts
+PivotGate.residue -> PivotGate.independent -> PivotGate.reading
+PivotGate.residue -> PivotGate.annihilate
+PivotGate.no_sum -> PivotGate.commutator
+PivotGate.no_sum -> PivotGate.annihilate
+PivotGate.no_sum -> PivotGate.annihilate -> PivotGate.coefficient_zero
+PivotGate.no_sum -> PivotGate.annihilate -> PivotGate.reading
+PivotGate.no_sum -> PivotGate.annihilate -> PivotGate.boundary_acts
+PivotGate.independent -> PivotGate.coefficient_eq
+PivotGate.independent -> PivotGate.coefficient_eq -> PivotGate.coefficient_zero
+PivotGate.independent -> PivotGate.boundary_sub
+PivotGate.independent -> PivotGate.boundary_sub -> PivotGate.boundary_acts
+PivotGate.independent -> PivotGate.reading
+Proof term paths PASS: 79
+Local module replay PASS 19
+leanchecker --fresh PivotGateAudit
+replaying PivotGateAudit with --fresh
+Kernel replay PASS

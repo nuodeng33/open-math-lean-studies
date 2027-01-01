@@ -1,0 +1,108 @@
+import PivotGateRelation
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PivotGate."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PivotGate.exclude_nil ``PivotGate.recover
+  proofChain env ``PivotGate.exclude_nil ``PivotGate.pass
+  proofChain env ``PivotGate.exclude_nil ``PivotGate.ends
+  proofChain env ``PivotGate.exclude_nil ``PivotGate.through
+  proofChain env ``PivotGate.exclude_nil ``PivotGate.correct
+  proofChain env ``PivotGate.exclude_nil ``PivotGate.expel
+  proofChain env ``PivotGate.exclude_nil ``PivotGate.fixed_error
+  proofChain env ``PivotGate.exclude_nil ``PivotGate.vanishing_sum
+  proofChain env ``PivotGate.exclude_nil ``PivotGate.projected
+  proofChain env ``PivotGate.exclude_nil ``PivotGate.middle
+  proofChain env ``PivotGate.exclude_nil ``PivotGate.kill_middle
+  proofChain env ``PivotGate.exclude_nil ``PivotGate.gate
+  proofChain env ``PivotGate.exclude_nil ``PivotGate.from_pass
+  proofChain env ``PivotGate.exclude_nil ``PivotGate.on_good
+  proofChain env ``PivotGate.exclude_nil ``PivotGate.entire
+  proofChain env ``PivotGate.exclude_nil ``PivotGate.boundary_acts
+  proofChain env ``PivotGate.exclude_source ``PivotGate.good_source
+  proofChain env ``PivotGate.exclude_source ``PivotGate.pass
+  proofChain env ``PivotGate.exclude_source ``PivotGate.ends
+  proofChain env ``PivotGate.exclude_source ``PivotGate.through
+  proofChain env ``PivotGate.exclude_source ``PivotGate.correct
+  proofChain env ``PivotGate.exclude_source ``PivotGate.expel
+  proofChain env ``PivotGate.exclude_source ``PivotGate.fixed_error
+  proofChain env ``PivotGate.exclude_source ``PivotGate.vanishing_sum
+  proofChain env ``PivotGate.exclude_source ``PivotGate.projected
+  proofChain env ``PivotGate.exclude_source ``PivotGate.middle
+  proofChain env ``PivotGate.exclude_source ``PivotGate.kill_middle
+  proofChain env ``PivotGate.exclude_source ``PivotGate.gate
+  proofChain env ``PivotGate.exclude_source ``PivotGate.from_pass
+  proofChain env ``PivotGate.exclude_source ``PivotGate.on_good
+  proofChain env ``PivotGate.exclude_source ``PivotGate.entire
+  proofChain env ``PivotGate.exclude_source ``PivotGate.boundary_acts
+  proofChain env ``PivotGate.gate ``PivotGate.from_pass
+  proofChain env ``PivotGate.gate ``PivotGate.on_good
+  proofChain env ``PivotGate.gate ``PivotGate.entire
+  proofChain env ``PivotGate.gate ``PivotGate.boundary_acts
+  proofChain env ``PivotGate.pass ``PivotGate.ends
+  proofChain env ``PivotGate.pass ``PivotGate.middle
+  proofChain env ``PivotGate.pass ``PivotGate.kill_middle
+  proofChain env ``PivotGate.pass ``PivotGate.through
+  proofChain env ``PivotGate.pass ``PivotGate.correct
+  proofChain env ``PivotGate.pass ``PivotGate.fixed_error
+  proofChain env ``PivotGate.pass ``PivotGate.vanishing_sum
+  proofChain env ``PivotGate.pass ``PivotGate.projected
+  proofChain env ``PivotGate.oblique ``PivotGate.residue
+  proofChain env ``PivotGate.oblique ``PivotGate.eval_null
+  proofChain env ``PivotGate.oblique ``PivotGate.eval_id
+  proofChain env ``PivotGate.oblique ``PivotGate.eval_add
+  proofChain env ``PivotGate.oblique ``PivotGate.eval_mul
+  proofChain env ``PivotGate.oblique ``PivotGate.independent
+  proofChain env ``PivotGate.oblique ``PivotGate.identified
+  proofChain env ``PivotGate.oblique ``PivotGate.coefficient_zero
+  proofChain env ``PivotGate.oblique ``PivotGate.coefficient_eq
+  proofChain env ``PivotGate.oblique ``PivotGate.boundary_sub
+  proofChain env ``PivotGate.oblique ``PivotGate.boundary_acts
+  proofChain env ``PivotGate.oblique ``PivotGate.reading
+  proofChain env ``PivotGate.oblique ``PivotGate.annihilate
+  proofChain env ``PivotGate.residue ``PivotGate.eval_null
+  proofChain env ``PivotGate.residue ``PivotGate.eval_id
+  proofChain env ``PivotGate.residue ``PivotGate.eval_add
+  proofChain env ``PivotGate.residue ``PivotGate.eval_mul
+  proofChain env ``PivotGate.residue ``PivotGate.independent
+  proofChain env ``PivotGate.residue ``PivotGate.identified
+  proofChain env ``PivotGate.residue ``PivotGate.coefficient_zero
+  proofChain env ``PivotGate.residue ``PivotGate.coefficient_eq
+  proofChain env ``PivotGate.residue ``PivotGate.boundary_sub
+  proofChain env ``PivotGate.residue ``PivotGate.boundary_acts
+  proofChain env ``PivotGate.residue ``PivotGate.reading
+  proofChain env ``PivotGate.residue ``PivotGate.annihilate
+  proofChain env ``PivotGate.no_sum ``PivotGate.commutator
+  proofChain env ``PivotGate.no_sum ``PivotGate.annihilate
+  proofChain env ``PivotGate.no_sum ``PivotGate.coefficient_zero
+  proofChain env ``PivotGate.no_sum ``PivotGate.reading
+  proofChain env ``PivotGate.no_sum ``PivotGate.boundary_acts
+  proofChain env ``PivotGate.independent ``PivotGate.coefficient_eq
+  proofChain env ``PivotGate.independent ``PivotGate.coefficient_zero
+  proofChain env ``PivotGate.independent ``PivotGate.boundary_sub
+  proofChain env ``PivotGate.independent ``PivotGate.boundary_acts
+  proofChain env ``PivotGate.independent ``PivotGate.reading
