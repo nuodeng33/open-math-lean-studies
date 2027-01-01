@@ -1,0 +1,113 @@
+import ResidueFrameTest
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ResidueFrame."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ResidueFrame.cusp_test ``ResidueFrame.cusp_square
+  proofChain env ``ResidueFrame.cusp_test ``ResidueFrame.pulse_square
+  proofChain env ``ResidueFrame.cusp_test ``ResidueFrame.pulse_cube
+  proofChain env ``ResidueFrame.cusp_test ``ResidueFrame.commutes
+  proofChain env ``ResidueFrame.cusp_test ``ResidueFrame.trace_plain
+  proofChain env ``ResidueFrame.cusp_test ``ResidueFrame.trace_pair
+  proofChain env ``ResidueFrame.test ``ResidueFrame.strip_power
+  proofChain env ``ResidueFrame.test ``ResidueFrame.strip_regular
+  proofChain env ``ResidueFrame.test ``ResidueFrame.substitution_test
+  proofChain env ``ResidueFrame.test ``ResidueFrame.mul_zero_boundary
+  proofChain env ``ResidueFrame.test ``ResidueFrame.both_orders
+  proofChain env ``ResidueFrame.test ``ResidueFrame.specialize
+  proofChain env ``ResidueFrame.test ``ResidueFrame.eval_surj
+  proofChain env ``ResidueFrame.test ``ResidueFrame.eval_kernel
+  proofChain env ``ResidueFrame.test ``ResidueFrame.comp_twists
+  proofChain env ``ResidueFrame.test ``ResidueFrame.comp_twist
+  proofChain env ``ResidueFrame.test ``ResidueFrame.comp_s
+  proofChain env ``ResidueFrame.test ``ResidueFrame.comp_act
+  proofChain env ``ResidueFrame.test ``ResidueFrame.on_act
+  proofChain env ``ResidueFrame.test ``ResidueFrame.comp_mul
+  proofChain env ``ResidueFrame.test ``ResidueFrame.comp_sub
+  proofChain env ``ResidueFrame.test ``ResidueFrame.comp_id
+  proofChain env ``ResidueFrame.test ``ResidueFrame.step_sub
+  proofChain env ``ResidueFrame.test ``ResidueFrame.exact_series
+  proofChain env ``ResidueFrame.test ``ResidueFrame.exact_quotient
+  proofChain env ``ResidueFrame.test ``ResidueFrame.first_step
+  proofChain env ``ResidueFrame.test ``ResidueFrame.fold_series
+  proofChain env ``ResidueFrame.test ``ResidueFrame.shift_inj
+  proofChain env ``ResidueFrame.test ``ResidueFrame.front
+  proofChain env ``ResidueFrame.test ``ResidueFrame.shift_sub
+  proofChain env ``ResidueFrame.test ``ResidueFrame.const_shift
+  proofChain env ``ResidueFrame.test ``ResidueFrame.eval_natural
+  proofChain env ``ResidueFrame.test ``ResidueFrame.eval_shift
+  proofChain env ``ResidueFrame.test ``ResidueFrame.constant_value
+  proofChain env ``ResidueFrame.test ``ResidueFrame.eval_zero
+  proofChain env ``ResidueFrame.test ``ResidueFrame.step_null
+  proofChain env ``ResidueFrame.test ``ResidueFrame.division
+  proofChain env ``ResidueFrame.test ``ResidueFrame.recurrence
+  proofChain env ``ResidueFrame.test ``ResidueFrame.sub_diff
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.trace_weight
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.zero_reduction
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.nil_smul
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.short_nil
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.labels_nonzero
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.labels_pow
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.labels_inj
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.short_zero
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.twist_nil
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.scale_pow
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.orbit_id
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.orbit_off
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.diagonal_forced
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.lower_zero
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.high_zero
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.diag_pow
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.block_right
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.block_left
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.block_entry
+  proofChain env ``ResidueFrame.recode ``ResidueFrame.block_diag
+  proofChain env ``ResidueFrame.twist_nil ``ResidueFrame.scale_pow
+  proofChain env ``ResidueFrame.twist_nil ``ResidueFrame.orbit_off
+  proofChain env ``ResidueFrame.twist_nil ``ResidueFrame.orbit_id
+  proofChain env ``ResidueFrame.twist_nil ``ResidueFrame.diagonal_forced
+  proofChain env ``ResidueFrame.twist_nil ``ResidueFrame.high_zero
+  proofChain env ``ResidueFrame.twist_nil ``ResidueFrame.block_left
+  proofChain env ``ResidueFrame.twist_nil ``ResidueFrame.block_right
+  proofChain env ``ResidueFrame.twist_nil ``ResidueFrame.lower_zero
+  proofChain env ``ResidueFrame.twist_nil ``ResidueFrame.diag_pow
+  proofChain env ``ResidueFrame.specialize ``ResidueFrame.step_null
+  proofChain env ``ResidueFrame.specialize ``ResidueFrame.eval_zero
+  proofChain env ``ResidueFrame.specialize ``ResidueFrame.eval_kernel
+  proofChain env ``ResidueFrame.specialize ``ResidueFrame.eval_surj
+  proofChain env ``ResidueFrame.specialize ``ResidueFrame.exact_series
+  proofChain env ``ResidueFrame.specialize ``ResidueFrame.exact_quotient
+  proofChain env ``ResidueFrame.specialize ``ResidueFrame.first_step
+  proofChain env ``ResidueFrame.specialize ``ResidueFrame.division
+  proofChain env ``ResidueFrame.specialize ``ResidueFrame.eval_natural
+  proofChain env ``ResidueFrame.specialize ``ResidueFrame.constant_value
+  proofChain env ``ResidueFrame.exponent ``ResidueFrame.depth_exact
+  proofChain env ``ResidueFrame.exponent ``ResidueFrame.depth_mono
+  proofChain env ``ResidueFrame.raise ``ResidueFrame.room
+  proofChain env ``ResidueFrame.strip_nil ``ResidueFrame.strip_power
+  proofChain env ``ResidueFrame.comp_pow ``ResidueFrame.comp_id
+  proofChain env ``ResidueFrame.comp_pow ``ResidueFrame.comp_mul

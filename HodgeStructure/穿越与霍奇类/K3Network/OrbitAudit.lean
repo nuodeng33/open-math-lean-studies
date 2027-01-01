@@ -1,0 +1,30 @@
+import OrbitFamily
+
+#print axioms KSOrbit.factor
+#print axioms KSOrbit.return_point
+#print axioms KSOrbit.kernel_all
+#print axioms KSOrbit.deg_det
+#print axioms KSOrbit.deg_product
+#print axioms KSOrbit.deg_vector
+#print axioms KSOrbit.deg_cramer
+#print axioms KSOrbit.deg_probe
+#print axioms KSOrbit.map_mm
+#print axioms KSOrbit.map_mv
+#print axioms KSOrbit.map_specialize
+#print axioms KSOrbit.witness_at
+#print axioms KSOrbit.witness_degree
+#print axioms KSOrbit.square_map
+#print axioms KSOrbit.transport
+#print axioms KSOrbit.slice_injective
+#print axioms KSOrbit.pencil_degree
+#print axioms KSOrbit.pencil_formula
+#print axioms KSOrbit.move_one
+#print axioms KSOrbit.move_all
+#print axioms KSOrbit.pencil_identity
+#print axioms KSOrbit.pencil_move
+#print axioms KSOrbit.origin
+#print axioms KSOrbit.reverse
+#print axioms KSOrbit.compose
+#print axioms KSOrbit.classify
+#print axioms KSOrbit.local_test
+#print axioms KSOrbit.constant_family

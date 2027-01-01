@@ -1,0 +1,64 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TangentBlow cf1d107670f2f1d7be541553341baff9ade959fde763bb2f1c67b0e8eb20fe3a
+TangentCover 6ed4760aadce3461020a59341895faee60e1e93bb2b1513ee51d0f9baddb3208
+TangentBlocks f409f46b0c643fa806b55c929a27054caffa59fb05d19d2a3d90009000a1277e
+TangentList 7210e1b820e202184b97138f7df9f3be44f14dbc4cbbabb4f6920229e06f8c99
+TangentOrder 0836c1686841a70240c9b3dd9ca9427293f19ac4af78a9b84154344a5be78f0d
+TangentExchange 02f90f76a7a6ccfb56494d28b7484889fb0c02ab032c45836ae2ed664f4ee845
+TangentGrid 721eee55fa469530d1f7260558520311ca7014c81e88d474c03b6a9b9d70ce28
+TangentAudit 853e3f3753f25fdebaeee940836f933c90f90dba07f9a4a4f8606fd3dd1324e2
+'TangentBlow.evenOffset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentBlow.Data.boundK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentBlow.Data.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentBlow.Data.belowNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentCover.trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentCover.fourCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentBlocks.Orbit.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentBlocks.Orbit.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentBlocks.Orbit.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentList.zeroed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentList.oneNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentList.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentOrder.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentOrder.twoChars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentOrder.onlyUnits' does not depend on any axioms
+'TangentOrder.nonabelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TangentExchange.exchange' depends on axioms: [propext]
+'TangentExchange.forward' does not depend on any axioms
+'TangentExchange.backwards' depends on axioms: [propext]
+'TangentExchange.retains' depends on axioms: [propext]
+'TangentGrid.disc' depends on axioms: [propext, Quot.sound]
+'TangentGrid.normLines' depends on axioms: [propext, Quot.sound]
+'TangentGrid.grid' depends on axioms: [propext, Quot.sound]
+'TangentGrid.scaledQuad' depends on axioms: [propext, Quot.sound]
+'TangentGrid.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 25 declarations
+Clean build PASS (local files)
+Inspector 4fca841c9c2a26e7f0324196551b635f82c9ed4b48183addb9077dc9a8bf8e50
+TangentCover.fourCases -> TangentBlow.Data.belowNine -> TangentBlow.Data.saturated -> TangentBlow.evenOffset
+TangentCover.fourCases -> TangentBlow.Data.belowNine -> TangentBlow.Data.boundK
+TangentCover.fourCases -> TangentBlow.Data.belowNine -> TangentBlow.Data.saturated
+TangentCover.fourCases -> TangentBlow.Data.belowNine
+TangentCover.fourCases -> TangentCover.trivial
+TangentOrder.nonabelian -> TangentList.oneNew -> TangentBlocks.Orbit.small -> TangentBlocks.Orbit.tiny
+TangentOrder.nonabelian -> TangentList.oneNew -> TangentBlocks.Orbit.small
+TangentOrder.nonabelian -> TangentList.oneNew -> TangentList.zeroed -> TangentBlocks.Orbit.zero
+TangentOrder.nonabelian -> TangentList.oneNew -> TangentList.zeroed
+TangentOrder.nonabelian -> TangentList.oneNew
+TangentOrder.nonabelian -> TangentList.dichotomy
+TangentOrder.nonabelian -> TangentOrder.size
+TangentOrder.nonabelian -> TangentOrder.onlyUnits
+TangentExchange.retains -> TangentExchange.backwards -> TangentExchange.exchange
+TangentExchange.retains -> TangentExchange.forward
+TangentExchange.retains -> TangentExchange.backwards
+TangentGrid.full -> TangentGrid.disc
+TangentGrid.grid -> TangentGrid.normLines
+TangentGrid.full -> TangentGrid.scaledQuad
+Proof term paths PASS: 19
+Local module replay PASS 8
+leanchecker --fresh TangentAudit
+replaying TangentAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3004

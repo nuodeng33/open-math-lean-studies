@@ -1,0 +1,189 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ResidueFrameCusp 3da23c1e0b74e5e2f473aae9f829b9d6225d59ebc78978ed4bdc1b91821fd0ce
+ResidueFramePole 1bd0515e6bb908cee1914cd13d0950ab8b832ea9f406e631e41b0166d43d1edd
+ResidueFrameSurface 4def1ca36f3d09c1f89a200c44f74445634f6638e22e0411e644ea327176399a
+ResidueFramePower a2c38fd24a24772ad258f453eb4d2f842c83c41ab13d12e76e692bf20fe9ba2d
+ResidueFrameQueue a6a582e888cf502375cc341a0014c17dbad9c571c0945f8e14850f370a9d99d5
+ResidueFrameRank 1f30052d6b565454eb1b045e663b92073754b6c72dd536cdb2ef3c9ac06d3369
+ResidueFrameSnake cb1dce21a81b70d2d79ec0c4c1c0147498c013253d3dd9d026a9fe56dc80cd05
+ResidueFrameSeries de798163574897454d54ec01998ee84ceb8d9bdf45966abfdbe9128a0b0d4050
+ResidueFrameKernel 53ca28d4386ded478fb75f6ef8a2f306c48fd32700a90b9ca3e456211afab81b
+ResidueFrameQuotient 5bd02068ea2093972c42ac77d5bad4b19427b237ee830c6804f315e433836d0b
+ResidueFrameSpecialize 8a0d1c23f9795bd1f6d52cde0a5a1dcc70f393a2d500432b285266ada3c25e60
+ResidueFrameBidiag 23c75e8fbc72e3cff5d0b7a3ab27fc9b60c27d05fb6df8fc47749ce920fd7a15
+ResidueFrameOrbit bb1ad03c4600e95110de8b9b8bda1c5789e0a124972eb2162c1d7d641a4bc10c
+ResidueFrameTwist 4d47868c5178865feb310ae8a528fe5adb192d29d98cdfa61a92614aff997af2
+ResidueFrameShort 6c54266f8f2f9219556c842ed348c0af7fa1babf31b09dd77ac871cbadbbe43a
+ResidueFrameRead afef85f14ba5d86c4bec9497bfe16f8035b8891eeb492b371574cd9cbb212c17
+ResidueFrameCost 1eaa8e2654a2cd69c59126ad6670485c4b7bfd90b326c46ed62f1e65179ed49a
+ResidueFrameStrip 705a2a5b9ad3ed930edaeb5fd6d1fa8c74c2a436aca15f6adc8ab4a194d28adf
+ResidueFrameTest 363ec8d1a6229f11ef6498dab32fc19edf1b60513a4a2734ec74b0f9a67a0f93
+ResidueFrameAudit 3c149ceaa51630ebd2d9e93a9b1a03f5c8f3bbc798044f1a153958a153bc9388
+'ResidueFrame.cusp_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.pulse_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.pulse_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.trace_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.trace_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.cusp_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.ramified_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.covariance' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.conormal' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.signal_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.characters' does not depend on any axioms
+'ResidueFrame.front' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.shift_inj' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.shift_sub' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.const_shift' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.sub_diff' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.recurrence' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.constant_value' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.eval_shift' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.eval_natural' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.step_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.fold_series' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.exact_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.exact_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.comp_mul' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.comp_id' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.comp_pow' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.step_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.comp_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.on_act' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.comp_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.comp_s' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.comp_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.comp_twists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.eval_surj' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.eval_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.both_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.mul_zero_boundary' depends on axioms: [propext, Quot.sound]
+'ResidueFrame.substitution_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.block_entry' depends on axioms: [Quot.sound]
+'ResidueFrame.block_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.block_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.block_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.lower_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.high_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.diag_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.diagonal_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.orbit_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.orbit_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.scale_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.twist_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.labels_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.labels_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.labels_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.short_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.short_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.trace_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.zero_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.nil_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.recode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.depth_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.depth_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.strip_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.strip_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.strip_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueFrame.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 74 declarations
+Clean build PASS (local files)
+Inspector b54c3ef9ee467234bed70b3c1510f3a6d8a620288ca25499beae41661faa55d7
+ResidueFrame.cusp_test -> ResidueFrame.cusp_square
+ResidueFrame.cusp_test -> ResidueFrame.pulse_cube -> ResidueFrame.pulse_square
+ResidueFrame.cusp_test -> ResidueFrame.pulse_cube
+ResidueFrame.cusp_test -> ResidueFrame.commutes
+ResidueFrame.cusp_test -> ResidueFrame.trace_plain
+ResidueFrame.cusp_test -> ResidueFrame.trace_pair
+ResidueFrame.test -> ResidueFrame.strip_regular -> ResidueFrame.strip_power
+ResidueFrame.test -> ResidueFrame.strip_regular
+ResidueFrame.test -> ResidueFrame.substitution_test
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.mul_zero_boundary
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.eval_surj
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.eval_kernel
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.comp_twists
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.comp_twists -> ResidueFrame.comp_twist
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.comp_twists -> ResidueFrame.comp_twist -> ResidueFrame.comp_s
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.comp_twists -> ResidueFrame.comp_twist -> ResidueFrame.comp_act
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.comp_twists -> ResidueFrame.comp_twist -> ResidueFrame.comp_act -> ResidueFrame.on_act
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.comp_twists -> ResidueFrame.comp_mul
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.comp_twists -> ResidueFrame.comp_twist -> ResidueFrame.comp_sub
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.comp_twists -> ResidueFrame.comp_id
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.comp_twists -> ResidueFrame.comp_twist -> ResidueFrame.comp_sub -> ResidueFrame.step_sub
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.exact_series
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.exact_quotient
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.exact_series -> ResidueFrame.first_step
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.exact_series -> ResidueFrame.fold_series
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.exact_series -> ResidueFrame.first_step -> ResidueFrame.shift_inj
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.exact_series -> ResidueFrame.first_step -> ResidueFrame.const_shift -> ResidueFrame.front
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.comp_twists -> ResidueFrame.comp_twist -> ResidueFrame.comp_sub -> ResidueFrame.shift_sub
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.exact_series -> ResidueFrame.first_step -> ResidueFrame.const_shift
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.eval_zero -> ResidueFrame.eval_natural
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.eval_zero -> ResidueFrame.eval_shift
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.eval_surj -> ResidueFrame.constant_value
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.eval_zero
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.step_null
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.eval_kernel -> ResidueFrame.division
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.eval_kernel -> ResidueFrame.division -> ResidueFrame.recurrence
+ResidueFrame.test -> ResidueFrame.substitution_test -> ResidueFrame.both_orders -> ResidueFrame.specialize -> ResidueFrame.eval_kernel -> ResidueFrame.division -> ResidueFrame.recurrence -> ResidueFrame.sub_diff
+ResidueFrame.recode -> ResidueFrame.trace_weight
+ResidueFrame.recode -> ResidueFrame.zero_reduction
+ResidueFrame.recode -> ResidueFrame.nil_smul
+ResidueFrame.recode -> ResidueFrame.short_nil
+ResidueFrame.recode -> ResidueFrame.labels_nonzero
+ResidueFrame.recode -> ResidueFrame.short_nil -> ResidueFrame.labels_pow
+ResidueFrame.recode -> ResidueFrame.short_nil -> ResidueFrame.labels_inj
+ResidueFrame.recode -> ResidueFrame.short_zero
+ResidueFrame.recode -> ResidueFrame.short_nil -> ResidueFrame.twist_nil
+ResidueFrame.recode -> ResidueFrame.short_nil -> ResidueFrame.twist_nil -> ResidueFrame.scale_pow
+ResidueFrame.recode -> ResidueFrame.short_nil -> ResidueFrame.twist_nil -> ResidueFrame.orbit_off -> ResidueFrame.orbit_id
+ResidueFrame.recode -> ResidueFrame.short_nil -> ResidueFrame.twist_nil -> ResidueFrame.orbit_off
+ResidueFrame.recode -> ResidueFrame.short_nil -> ResidueFrame.twist_nil -> ResidueFrame.orbit_off -> ResidueFrame.orbit_id -> ResidueFrame.diagonal_forced
+ResidueFrame.recode -> ResidueFrame.short_nil -> ResidueFrame.twist_nil -> ResidueFrame.orbit_off -> ResidueFrame.orbit_id -> ResidueFrame.lower_zero
+ResidueFrame.recode -> ResidueFrame.short_nil -> ResidueFrame.twist_nil -> ResidueFrame.scale_pow -> ResidueFrame.high_zero
+ResidueFrame.recode -> ResidueFrame.short_nil -> ResidueFrame.twist_nil -> ResidueFrame.orbit_off -> ResidueFrame.orbit_id -> ResidueFrame.diag_pow
+ResidueFrame.recode -> ResidueFrame.short_nil -> ResidueFrame.twist_nil -> ResidueFrame.orbit_off -> ResidueFrame.orbit_id -> ResidueFrame.diagonal_forced -> ResidueFrame.block_right
+ResidueFrame.recode -> ResidueFrame.short_nil -> ResidueFrame.twist_nil -> ResidueFrame.scale_pow -> ResidueFrame.block_left
+ResidueFrame.recode -> ResidueFrame.zero_reduction -> ResidueFrame.block_entry
+ResidueFrame.recode -> ResidueFrame.trace_weight -> ResidueFrame.block_diag
+ResidueFrame.twist_nil -> ResidueFrame.scale_pow
+ResidueFrame.twist_nil -> ResidueFrame.orbit_off
+ResidueFrame.twist_nil -> ResidueFrame.orbit_off -> ResidueFrame.orbit_id
+ResidueFrame.twist_nil -> ResidueFrame.orbit_off -> ResidueFrame.orbit_id -> ResidueFrame.diagonal_forced
+ResidueFrame.twist_nil -> ResidueFrame.scale_pow -> ResidueFrame.high_zero
+ResidueFrame.twist_nil -> ResidueFrame.scale_pow -> ResidueFrame.block_left
+ResidueFrame.twist_nil -> ResidueFrame.orbit_off -> ResidueFrame.orbit_id -> ResidueFrame.diagonal_forced -> ResidueFrame.block_right
+ResidueFrame.twist_nil -> ResidueFrame.orbit_off -> ResidueFrame.orbit_id -> ResidueFrame.lower_zero
+ResidueFrame.twist_nil -> ResidueFrame.orbit_off -> ResidueFrame.orbit_id -> ResidueFrame.diag_pow
+ResidueFrame.specialize -> ResidueFrame.step_null
+ResidueFrame.specialize -> ResidueFrame.eval_zero
+ResidueFrame.specialize -> ResidueFrame.eval_kernel
+ResidueFrame.specialize -> ResidueFrame.eval_surj
+ResidueFrame.specialize -> ResidueFrame.exact_series
+ResidueFrame.specialize -> ResidueFrame.exact_quotient
+ResidueFrame.specialize -> ResidueFrame.exact_series -> ResidueFrame.first_step
+ResidueFrame.specialize -> ResidueFrame.eval_kernel -> ResidueFrame.division
+ResidueFrame.specialize -> ResidueFrame.eval_zero -> ResidueFrame.eval_natural
+ResidueFrame.specialize -> ResidueFrame.eval_surj -> ResidueFrame.constant_value
+ResidueFrame.exponent -> ResidueFrame.depth_exact
+ResidueFrame.exponent -> ResidueFrame.depth_mono
+ResidueFrame.raise -> ResidueFrame.room
+ResidueFrame.strip_nil -> ResidueFrame.strip_power
+ResidueFrame.comp_pow -> ResidueFrame.comp_id
+ResidueFrame.comp_pow -> ResidueFrame.comp_mul
+Proof term paths PASS: 84
+Local module replay PASS 20
+leanchecker --fresh ResidueFrameAudit
+replaying ResidueFrameAudit with --fresh
+Kernel replay PASS

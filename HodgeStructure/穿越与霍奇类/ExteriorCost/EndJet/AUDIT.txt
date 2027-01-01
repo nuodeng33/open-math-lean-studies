@@ -1,0 +1,50 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+JetPairBase a510cac9f8fb5c1da7cdb809bb57d1b62555b465ef93253b12c46be3eacf75d1
+JetPairSides e55f09aaf3d82b9120a3ae2da0bfc3f4f717dc9367e68a2b4b19c135e61e00b6
+JetPairSquare 1228f30b64c4260337e1e1533e73a9279aefcbaf3e9ea7ba4333b98ad89a8a98
+JetPairAudit 1bef4709a54c023535b66643a07520d25f1ff700c49fb83fa83a88affaafd9f2
+'EndJet.Op' does not depend on any axioms
+'EndJet.State' does not depend on any axioms
+'EndJet.pureSlot' depends on axioms: [propext]
+'EndJet.emptySlot' depends on axioms: [propext]
+'EndJet.combine' depends on axioms: [propext]
+'EndJet.addSlot' does not depend on any axioms
+'EndJet.linear' depends on axioms: [propext]
+'EndJet.base' depends on axioms: [propext]
+'EndJet.first' depends on axioms: [propext]
+'EndJet.second' depends on axioms: [propext]
+'EndJet.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndJet.short_base' depends on axioms: [propext]
+'EndJet.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndJet.head_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndJet.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndJet.short_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndJet.Kills' depends on axioms: [propext]
+'EndJet.first_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndJet.base_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndJet.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndJet.second_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndJet.dual' does not depend on any axioms
+'EndJet.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndJet.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 24 declarations
+Clean build PASS (base and local files)
+Inspector 16cfa01c6324e0d07ad27a6870c08f0775c6ee5957c75dbda36bf90b1ab7c2e5
+EndJet.transfer -> EndJet.equations
+EndJet.transfer -> EndJet.equations -> EndJet.first_pair
+EndJet.transfer -> EndJet.equations -> EndJet.second_pair
+EndJet.transfer -> EndJet.equations -> EndJet.second_pair -> EndJet.forward
+EndJet.transfer -> EndJet.equations -> EndJet.second_pair -> EndJet.forward -> EndJet.base_empty
+EndJet.transfer -> EndJet.equations -> EndJet.first_pair -> EndJet.vanish
+EndJet.transfer -> EndJet.equations -> EndJet.first_pair -> EndJet.short_end
+EndJet.transfer -> EndJet.equations -> EndJet.first_pair -> EndJet.head_zero
+EndJet.transfer -> EndJet.equations -> EndJet.first_pair -> EndJet.tail
+EndJet.transfer -> EndJet.equations -> EndJet.first_pair -> EndJet.head_zero -> EndJet.basic
+EndJet.transfer -> EndJet.equations -> EndJet.first_pair -> EndJet.head_zero -> EndJet.short_base
+Proof term paths PASS: 11
+Additional module replay PASS 4
+leanchecker --fresh JetPairAudit
+replaying JetPairAudit with --fresh
+Kernel replay PASS

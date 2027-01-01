@@ -1,0 +1,63 @@
+import TwinAll
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["TwinShift."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``TwinShift.trigger ``TwinShift.all_profiles
+  proofChain env ``TwinShift.trigger ``TwinShift.Pair.swap
+  proofChain env ``TwinShift.trigger ``TwinShift.existence
+  proofChain env ``TwinShift.trigger ``TwinShift.midpoint
+  proofChain env ``TwinShift.trigger ``TwinShift.off_center
+  proofChain env ``TwinShift.trigger ``TwinShift.witness
+  proofChain env ``TwinShift.trigger ``TwinShift.elementary
+  proofChain env ``TwinShift.trigger ``TwinShift.degree_front
+  proofChain env ``TwinShift.trigger ``TwinShift.degree_back
+  proofChain env ``TwinShift.trigger ``TwinShift.signals
+  proofChain env ``TwinShift.trigger ``TwinShift.paired
+  proofChain env ``TwinShift.trigger ``TwinShift.synth
+  proofChain env ``TwinShift.trigger ``TwinShift.deg
+  proofChain env ``TwinShift.trigger ``TwinShift.sides
+  proofChain env ``TwinShift.trigger ``TwinShift.seg_nonzero
+  proofChain env ``TwinShift.trigger ``TwinShift.seg_zero
+  proofChain env ``TwinShift.trigger ``TwinShift.seg_deg
+  proofChain env ``TwinShift.trigger ``TwinShift.edge_deg
+  proofChain env ``TwinShift.trigger ``TwinShift.full_cycle
+  proofChain env ``TwinShift.trigger ``TwinShift.initial
+  proofChain env ``TwinShift.trigger ``TwinShift.periodic
+  proofChain env ``TwinShift.trigger ``TwinShift.seg_move
+  proofChain env ``TwinShift.trigger ``TwinShift.seg_cat
+  proofChain env ``TwinShift.trigger ``TwinShift.composed
+  proofChain env ``TwinShift.trigger ``TwinShift.compose
+  proofChain env ``TwinShift.trigger ``TwinShift.pulse_nonzero
+  proofChain env ``TwinShift.trigger ``TwinShift.step_nonzero
+  proofChain env ``TwinShift.trigger ``TwinShift.step_tr
+  proofChain env ``TwinShift.trigger ``TwinShift.vary_tr
+  proofChain env ``TwinShift.trigger ``TwinShift.shift_end
+  proofChain env ``TwinShift.trigger ``TwinShift.shift_pow
+  proofChain env ``TwinShift.trigger ``TwinShift.shift_pull
+  proofChain env ``TwinShift.trigger ``TwinShift.shift_zero
+  proofChain env ``TwinShift.term ``TwinShift.exp_bound
+  proofChain env ``TwinShift.term ``TwinShift.wt_le

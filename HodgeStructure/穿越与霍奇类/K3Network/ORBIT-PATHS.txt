@@ -1,0 +1,65 @@
+import OrbitAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSOrbit." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSOrbit."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSOrbit.classify ``KSOrbit.factor
+  proofChain env ``KSOrbit.classify ``KSOrbit.return_point
+  proofChain env ``KSOrbit.classify ``KSOrbit.kernel_all
+  proofChain env ``KSOrbit.classify ``KSOrbit.deg_det
+  proofChain env ``KSOrbit.classify ``KSOrbit.deg_product
+  proofChain env ``KSOrbit.classify ``KSOrbit.deg_vector
+  proofChain env ``KSOrbit.classify ``KSOrbit.deg_cramer
+  proofChain env ``KSOrbit.classify ``KSOrbit.deg_probe
+  proofChain env ``KSOrbit.classify ``KSOrbit.map_mm
+  proofChain env ``KSOrbit.classify ``KSOrbit.map_mv
+  proofChain env ``KSOrbit.classify ``KSOrbit.map_specialize
+  proofChain env ``KSOrbit.classify ``KSOrbit.witness_at
+  proofChain env ``KSOrbit.classify ``KSOrbit.witness_degree
+  proofChain env ``KSOrbit.classify ``KSOrbit.transport
+  proofChain env ``KSOrbit.classify ``KSOrbit.slice_injective
+  proofChain env ``KSOrbit.classify ``KSOrbit.pencil_degree
+  proofChain env ``KSOrbit.classify ``KSOrbit.pencil_formula
+  proofChain env ``KSOrbit.classify ``KSOrbit.move_one
+  proofChain env ``KSOrbit.classify ``KSOrbit.move_all
+  proofChain env ``KSOrbit.classify ``KSOrbit.pencil_identity
+  proofChain env ``KSOrbit.classify ``KSOrbit.pencil_move
+  proofChain env ``KSOrbit.classify ``KSOrbit.origin
+  proofChain env ``KSOrbit.classify ``KSOrbit.reverse
+  proofChain env ``KSOrbit.classify ``KSOrbit.compose
+  proofChain env ``KSOrbit.constant_family ``KSOrbit.local_test
+  proofChain env ``KSOrbit.constant_family ``KSOrbit.deg_probe
+  proofChain env ``KSOrbit.constant_family ``KSOrbit.kernel_all
+  proofChain env ``KSOrbit.constant_family ``KSOrbit.factor
+  proofChain env ``KSOrbit.constant_family ``KSOrbit.return_point
+  proofChain env ``KSOrbit.constant_family ``KSOrbit.pencil_formula
+  proofChain env ``KSOrbit.constant_family ``KSOrbit.deg_vector
+  proofChain env ``KSOrbit.constant_family ``KSOrbit.witness_at
+  proofChain env ``KSOrbit.constant_family ``KSOrbit.witness_degree
+  proofChain env ``KSOrbit.constant_family ``KSOrbit.pencil_move
+  proofChain env ``KSOrbit.constant_family ``KSOrbit.reverse
+  proofChain env ``KSOrbit.constant_family ``KSOrbit.compose
