@@ -1,0 +1,145 @@
+Monograph fe18309ba63388af480aa1ebd3190139ce9bdd05
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
+StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
+SheetMenuBase e85b0d2e9761fa8b9a78430d4b8baf064b1b69176ed0737fe1dc32cd082f5407
+SheetMenuDist 03b698fca0e2e81a03ebf83d69b4344f8d93e27f37d2388e52b8dd83857837ee
+SheetMenuLowerPair 41cf5dc9e442a6c8e1f8ab14bb5114fe1390bd2cf8852ab101e7b8223e978218
+SheetMenuChoice dcfcc392674740de042aede79af2a5bb85dd5b5c9272374c9e585632faae0388
+SheetMenuColored 366a85b2011965c9f4683843d32cb6c8890a2dce32b00ea6be2cca1cba276193
+SheetMenuGap 152f717827d783222a8c4734fd3e2e776e09790c6bd478daf6456c5ff554cfb8
+SheetMenuLimit c1a7f9747ae69012d9fe96e532c9eea0a70b835d778162aac7625d49af54b05a
+SheetMenuExact fde5368310696287312a51003866bed391d54e99b102789a908d41bc46931f24
+SheetMenuUpper f1edabc7a89a3f118d3c61d3d11833f017a814ccd81812ee4b4ad884ba89cf65
+SheetMenuTogether dac0bd048aaa256c80a50113ee2e728ff114beb60609e79fe85b47d1fd4b2c37
+SheetMenuThreshold 7ce904dcfd681662e4b36564ab568d5a8cd7abe501cb6ee697fdd03c62498243
+SheetMenuFinite 99ce6c4315b504d324079d78ffd76897ff99bb5c8f7e88f9078f21058890d6af
+SheetMenuMonograph f72bf986f88f763cb575365435e74474fee3b018f7dc5bcf8ef7b282986146e8
+SheetMenuCompact 9b39893a1ae10139e7a5067c8d0407218d193ab55eb0f2e22761dd4643fe2180
+SheetMenuSpan edef2af4e6dc0daaecdbe44aae39eb100c6ed846bc316c6b4a4f8a2e7ce6cf6b
+SheetMenuGraph ddca89f6ef07b57c1fdb2adc8526393293f89e18beeda8524aaf2be996848e3f
+SheetMenuGraphs 64d857bbb310c8a13d40ea8984b779f016a4c83dd192962220bc2f30bdeff78b
+SheetMenuForm 648045f1033154288bc99be3627cc12ff183237a575a8db1e47b284c6d03ebd4
+SheetMenuDirect 8ea1a5e7c743f6f591ee1f174b1285ef9fa02d72178a0d579817afbf2a125c48
+SheetMenuAudit feb8d84fd4fb25bf317936dc4ac209b1141c70de0285b095893423e4f195f6e7
+'SheetMenu.tests_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.tests_nonempty' does not depend on any axioms
+'SheetMenu.row_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.gap_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.zero_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.iff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.all_on_list' does not depend on any axioms
+'SheetMenu.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.menu_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.compact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.closed_adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.limit_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.row_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.row_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.form_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.form_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.universal_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheetMenu.genuine_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructureCompetition.W_inf_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructureCompetition.W_inf_le_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructureCompetition.W_le_menuErr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructureCompetition.W_set_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructureCompetition.menuPointErr_le_menuErr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructureCompetition.tendsto_W_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructureCompetition.exists_max_infDist_globalClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 38 declarations
+Clean build PASS (local files)
+Inspector f3fbefaa2c3a8696a4751130c4b80679194e1ec88edcd69f4fdbee68eec4c82a
+SheetMenu.universal_graph -> SheetMenu.menu_law
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.iff_zero
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.adaptive
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.adaptive -> SheetMenu.all_on_list
+SheetMenu.universal_graph -> SheetMenu.form_closed
+SheetMenu.universal_graph -> SheetMenu.form_nonempty
+SheetMenu.universal_graph -> SheetMenu.conflict
+SheetMenu.universal_graph -> SheetMenu.conflict -> SheetMenu.represented
+SheetMenu.universal_graph -> SheetMenu.conflict -> SheetMenu.represented -> SheetMenu.row_ordered
+SheetMenu.universal_graph -> SheetMenu.conflict -> SheetMenu.represented -> SheetMenu.row_value
+SheetMenu.universal_graph -> SheetMenu.conflict -> SheetMenu.represented -> SheetMenu.row_value -> SheetMenu.point
+SheetMenu.universal_graph -> SheetMenu.conflict -> SheetMenu.represented -> SheetMenu.skew
+SheetMenu.universal_graph -> SheetMenu.menu_law -> StructureCompetition.tendsto_W_atTop
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.adaptive -> StructureCompetition.exists_max_infDist_globalClosure
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.iff_zero -> SheetMenu.gap_exists
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.iff_zero -> SheetMenu.gap
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.iff_zero -> SheetMenu.gap -> SheetMenu.color
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.iff_zero -> SheetMenu.gap -> SheetMenu.color -> SheetMenu.selected
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.iff_zero -> SheetMenu.gap -> SheetMenu.color -> SheetMenu.split
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.iff_zero -> SheetMenu.gap -> SheetMenu.color -> SheetMenu.split -> SheetMenu.row_lt
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.iff_zero -> SheetMenu.upper
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.iff_zero -> SheetMenu.upper -> SheetMenu.classes
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.iff_zero -> SheetMenu.upper -> SheetMenu.zero_menu
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.iff_zero -> SheetMenu.upper -> SheetMenu.zero_menu -> SheetMenu.row_zero
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.tests_compact
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.tests_nonempty
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.iff_zero -> SheetMenu.upper -> StructureCompetition.W_inf_nonneg
+SheetMenu.universal_graph -> SheetMenu.menu_law -> StructureCompetition.tendsto_W_atTop -> StructureCompetition.W_le_menuErr
+SheetMenu.universal_graph -> SheetMenu.menu_law -> StructureCompetition.tendsto_W_atTop -> StructureCompetition.W_inf_le_W
+SheetMenu.universal_graph -> SheetMenu.menu_law -> StructureCompetition.tendsto_W_atTop -> StructureCompetition.menuErr_le_iff -> StructureCompetition.menuPointErr_le_menuErr
+SheetMenu.universal_graph -> SheetMenu.menu_law -> SheetMenu.iff_zero -> SheetMenu.gap -> StructureCompetition.W_set_nonempty
+SheetMenu.iff_zero -> SheetMenu.gap_exists
+SheetMenu.iff_zero -> SheetMenu.gap
+SheetMenu.iff_zero -> SheetMenu.gap -> SheetMenu.color
+SheetMenu.iff_zero -> SheetMenu.gap -> SheetMenu.color -> SheetMenu.selected
+SheetMenu.iff_zero -> SheetMenu.gap -> SheetMenu.color -> SheetMenu.split
+SheetMenu.iff_zero -> SheetMenu.gap -> SheetMenu.color -> SheetMenu.split -> SheetMenu.row_lt
+SheetMenu.iff_zero -> SheetMenu.upper
+SheetMenu.iff_zero -> SheetMenu.upper -> SheetMenu.classes
+SheetMenu.iff_zero -> SheetMenu.upper -> SheetMenu.zero_menu
+SheetMenu.iff_zero -> SheetMenu.upper -> SheetMenu.zero_menu -> SheetMenu.row_zero
+SheetMenu.iff_zero -> SheetMenu.upper -> SheetMenu.tests_compact
+SheetMenu.iff_zero -> SheetMenu.upper -> SheetMenu.tests_nonempty
+SheetMenu.iff_zero -> SheetMenu.upper -> StructureCompetition.W_inf_nonneg
+SheetMenu.iff_zero -> SheetMenu.upper -> StructureCompetition.W_le_menuErr
+SheetMenu.iff_zero -> SheetMenu.upper -> StructureCompetition.W_inf_le_W
+SheetMenu.iff_zero -> SheetMenu.gap -> SheetMenu.color -> SheetMenu.selected -> StructureCompetition.menuPointErr_le_menuErr
+SheetMenu.iff_zero -> SheetMenu.gap -> StructureCompetition.W_set_nonempty
+SheetMenu.genuine_gap -> SheetMenu.adaptive
+SheetMenu.genuine_gap -> SheetMenu.conflict
+SheetMenu.genuine_gap -> SheetMenu.conflict -> SheetMenu.represented
+SheetMenu.genuine_gap -> SheetMenu.conflict -> SheetMenu.represented -> SheetMenu.row_ordered
+SheetMenu.genuine_gap -> SheetMenu.conflict -> SheetMenu.represented -> SheetMenu.row_value
+SheetMenu.genuine_gap -> SheetMenu.conflict -> SheetMenu.represented -> SheetMenu.row_value -> SheetMenu.point
+SheetMenu.genuine_gap -> SheetMenu.gap_exists
+SheetMenu.genuine_gap -> SheetMenu.gap
+SheetMenu.genuine_gap -> SheetMenu.gap -> SheetMenu.color
+SheetMenu.genuine_gap -> SheetMenu.gap -> SheetMenu.color -> SheetMenu.selected
+SheetMenu.genuine_gap -> SheetMenu.gap -> SheetMenu.color -> SheetMenu.split
+SheetMenu.genuine_gap -> SheetMenu.gap -> SheetMenu.color -> SheetMenu.split -> SheetMenu.row_lt
+SheetMenu.genuine_gap -> SheetMenu.gap -> StructureCompetition.W_set_nonempty
+SheetMenu.genuine_gap -> SheetMenu.gap -> SheetMenu.color -> SheetMenu.selected -> StructureCompetition.menuPointErr_le_menuErr
+SheetMenu.compact_gap -> SheetMenu.gap_exists
+SheetMenu.compact_gap -> SheetMenu.gap
+SheetMenu.compact_gap -> SheetMenu.gap -> SheetMenu.color
+SheetMenu.compact_gap -> SheetMenu.gap -> SheetMenu.color -> SheetMenu.split
+SheetMenu.compact_gap -> SheetMenu.gap -> SheetMenu.color -> SheetMenu.selected
+SheetMenu.compact_gap -> SheetMenu.enlarge
+SheetMenu.compact_gap -> SheetMenu.enlarge -> StructureCompetition.W_le_menuErr
+SheetMenu.compact_gap -> SheetMenu.enlarge -> StructureCompetition.menuPointErr_le_menuErr
+SheetMenu.limit_law -> SheetMenu.closed_adaptive
+SheetMenu.limit_law -> StructureCompetition.tendsto_W_atTop
+SheetMenu.limit_law -> SheetMenu.closed_adaptive -> StructureCompetition.exists_max_infDist_globalClosure
+Proof term paths PASS: 73
+Local module replay PASS 22
+leanchecker --fresh SheetMenuAudit
+replaying SheetMenuAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,162 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PcBasic f63fc4848e4362c61f563ad7ded2767500798c41f5606c0cf05c952a84c271d1
+PcLocal e93414f6af71b32f9fcee0957bbf4b061eba28b3230e43f056cdc390374abc59
+PcRow 10f862f3c5812af079ffbf419a0f4bc4d8ef09a12e1cfb1086ae033d311e5cfd
+PcTurn 1840bb3a0920d5704a11f5a78e0baa1d14b0b335078ca5b2ff91389fdfe77b7b
+PcMeet d4299343587758bba3a091a7dbc29e903fbf0fca7bf7224a3eb6b9fcad30ced8
+PcReach ead4f0de7fd8bbe09125d7943a3098c2244e4c21cde894143144e5951afa6d27
+PcWeights cb2326076528a46517b6845e9827b67dda7c42262cbbef42db4f176112ab22b2
+PcOne a746de7a6822a5b6f95cf36a2afd5584cdb9db2517df192029ec979a6dee2d2e
+PcAdjacent 12c41bc0057bcb74c939bf65200f139df2f8d1fdd138215be102f2a3ea3dcd05
+PcColumns 4f8eb41d793e69c0197d5b58e228c5621fcb1ad796d0dab5fe0ee61b53593547
+PcChecks 7239212391993a3a87a661b7f7a5c78cc7673bcc17424d31c35d433816e843d9
+PcJoint 24eac7a4ad9a7820ffd1edc134d3d1cac2da00da1bf7dd0dbfd6bb3e2983b10f
+PcFill 2d3f2ed8658944c43a334b7f2f28439a4655a8b96a097ffc05eb21502d698d42
+PcPair ac3975588d3c61b8bb12908404bb4d5441e94f384c0037e7a21ba18836e078f0
+PcWords 16271c9622d311dfbc2de2b3f536c505199d49eff3aee9a34739f7307a338f23
+PcSigned 8278750cbda70b342ffef13e74cef82f62195ff3b7dda04c590de0d81f6beceb
+PcMixed 7d2ef08da8648075491e791422f79c52d176013247df6738aff3b55cb8972d6b
+PcDot b0ccf8e38321dcf98652f45163c6619a74104c3c8eb2924cba7d91a50f43b06e
+PcDelta a33829b00a08f16d111338ac5aafaf2e12c20b2428edeb07ce8616d3b269840b
+PcSaturate 77236cf75a85f1b580847ef2d6aa2f588a27df8285f1c9434f864f639b28c726
+PcSplit 4b2a99d11829f41bfe4a9e56cf1bc452f02805ce68e12697b182b73aad9430a2
+PcAction 63eee120ba7ba7aabd24faa46c2be6bf362377e962ce6ed08c8427ae5c746e5d
+PcReturn f2877efa3e3cd933f31bfd4768fc4f07dbe902e052a46b7882155b66a3d58fc8
+PcAudit 37c5227e57b324c00478b1e6a665ea4f37e01308d2fa76c828564b37cbf4dbe1
+'PencilChain.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.com' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.com_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.Tubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.twoSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.Here' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.Exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.Closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.Tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.unit_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.One' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.PairKeeps' does not depend on any axioms
+'PencilChain.pairSelf' does not depend on any axioms
+'PencilChain.pairLose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.insert' depends on axioms: [propext]
+'PencilChain.Chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.exact_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.eq_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.eq_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.aperture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.BasisInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.kill_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.kill_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.Acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.Signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.by_com' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.by_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.mixed_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.dot_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.dot_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.dot_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.two_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.three_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.dot_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.Isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.Stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilChain.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 69 declarations
+Clean build PASS (base and local files)
+Inspector 060a9cf440f1a17b1199402da72bb8e9031aeb0f36401bd3078af8a1961e38b6
+PencilChain.rank_one -> PencilChain.aperture
+PencilChain.rank_one -> PencilChain.actual
+PencilChain.rank_one -> PencilChain.actual -> PencilChain.pairSelf
+PencilChain.rank_one -> PencilChain.actual -> PencilChain.pairLose
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.fill
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.exact_chart
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.fill -> PencilChain.eq_sq
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.fill -> PencilChain.eq_swap
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.fill -> PencilChain.read
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.fill -> PencilChain.send
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.act
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.capture
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.capture -> PencilChain.first
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.capture -> PencilChain.unit_ne
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.capture -> PencilChain.image
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.capture -> PencilChain.image -> PencilChain.every
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.capture -> PencilChain.image -> PencilChain.fix
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.capture -> PencilChain.image -> PencilChain.eval
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.capture -> PencilChain.weight
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.act -> PencilChain.twoSteps
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.act -> PencilChain.twoSteps -> PencilChain.double
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.act -> PencilChain.start
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.act -> PencilChain.twoSteps -> PencilChain.com_sq
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.act -> PencilChain.twoSteps -> PencilChain.square
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.act -> PencilChain.twoSteps -> PencilChain.double -> PencilChain.peel
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.act -> PencilChain.twoSteps -> PencilChain.double -> PencilChain.less
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.act -> PencilChain.twoSteps -> PencilChain.double -> PencilChain.more
+PencilChain.rank_one -> PencilChain.aperture -> PencilChain.act -> PencilChain.twoSteps -> PencilChain.double -> PencilChain.peel -> PencilChain.move
+PencilChain.aperture -> PencilChain.fill
+PencilChain.aperture -> PencilChain.exact_chart
+PencilChain.aperture -> PencilChain.act
+PencilChain.aperture -> PencilChain.capture
+PencilChain.capture -> PencilChain.image
+PencilChain.capture -> PencilChain.weight
+PencilChain.act -> PencilChain.twoSteps
+PencilChain.act -> PencilChain.twoSteps -> PencilChain.com_sq
+PencilChain.mixed_path -> PencilChain.kill_ordered
+PencilChain.mixed_path -> PencilChain.kill_reverse
+PencilChain.mixed_path -> PencilChain.by_com
+PencilChain.mixed_path -> PencilChain.by_flip
+PencilChain.mixed_path -> PencilChain.shift
+PencilChain.by_flip -> PencilChain.shift
+PencilChain.third -> PencilChain.dot_one
+PencilChain.third -> PencilChain.jump
+PencilChain.third -> PencilChain.recover
+PencilChain.third -> PencilChain.carry
+PencilChain.third -> PencilChain.saturation
+PencilChain.third -> PencilChain.saturation -> PencilChain.com_sq
+PencilChain.third -> PencilChain.saturation -> PencilChain.two_delta
+PencilChain.third -> PencilChain.saturation -> PencilChain.three_delta
+PencilChain.third -> PencilChain.carry -> PencilChain.dot_apply
+PencilChain.third -> PencilChain.saturation -> PencilChain.two_delta -> PencilChain.dot_mul
+PencilChain.third -> PencilChain.saturation -> PencilChain.two_delta -> PencilChain.dot_kill
+PencilChain.saturation -> PencilChain.com_sq
+PencilChain.saturation -> PencilChain.two_delta
+PencilChain.saturation -> PencilChain.three_delta
+PencilChain.saturation -> PencilChain.two_delta -> PencilChain.dot_kill
+PencilChain.recover -> PencilChain.carry
+Proof term paths PASS: 58
+Additional module replay PASS 24
+leanchecker --fresh PcAudit
+replaying PcAudit with --fresh
+Kernel replay PASS

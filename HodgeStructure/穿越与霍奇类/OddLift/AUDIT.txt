@@ -1,0 +1,155 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+OddLiftBase a8d1474df9eb1d134f0edca11f04ddb7f152c2b50e67720a27056073084e11f3
+OddLiftNorm 1f374058dae6bea9c2a862800a289b9bf0ce05dc3162b9a99173fdbad432b464
+OddLiftMap 074ba2b95dccf118edf10173f3edfa93e93848823ae0c8a316de62dba4974dc2
+OddLiftInput a03e1045f68734b92444fbe46a6da692e3d5fd194c7c70e6cadcd536f25b0d2c
+OddLiftDual 92ce73afc0ff02e092a23e102229c2f65b689568cdb27f55d3ffcd08612ad936
+OddLiftKernel 56fd882630c0436a3a0061f6bc5797201c6b257dc5be2e5cdac831787f78beed
+OddLiftScalar 524e331111d5303b37a05e29ef52b6e14334ab4e1d1dddd0dd6c6a8203d30232
+OddLiftEigen ed94f3bcb6d68b78b699e981b77f59a34c5760d7684776da5bd163470b4615de
+OddLiftValue 5d5dc951b06fab1e5a7551e98e40a2d3aef185f4722204978fe7d98f1ff3370a
+OddLiftOdd c9aa15ad2b51cb36cfaabf4d125c2976a1b621287994217a8dfe19df00378c96
+OddLiftTensor 6f33abd04765400378fe8c91dc0dcc4e431ed304e19bf2f5ec0ec17333e34694
+OddLiftTransfer c020cafbb8363c2335c7c8ab04c53a60198ccf180b95b75960d2de0bb59951a7
+OddLiftMain a947bd73b9b6bcccd723ad08602dad7244742b5341dc10df46d9b6919dd47475
+OddLiftNormPair 196cf4ee6c68f5e590798784ccc1544297a7da2101aa46242fd3b847a7e14109
+OddLiftFinal cd6e0e68779fce1b3fd5e9358334b33b4b677c8b05f97e2962624f5f59224213
+OddLiftAudit 66df7973a4410c47b177fddd6679578c16f4c4f8dd53492577b868dee38c8c46
+'OddLift.divide_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.at_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.odd_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.map_root' does not depend on any axioms
+'OddLift.norm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.lift_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.test_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.test_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.lift_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.unique_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.power_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.cubic_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.scalar_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.scalar_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.descend_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.same_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.odd_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.same_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.tensor_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.root_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.no_odd_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.unit_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.root_after_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLift.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 31 declarations
+Clean build PASS (local files)
+Inspector f95235b774e9d401b2ca9772c48fe04299a7323dea30008db2f2537835778e73
+OddLift.obstruction -> OddLift.root_after_odd
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.line_iff
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.line_iff -> OddLift.unit_vector
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.line_iff -> OddLift.scale
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.odd_base
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.tensor_fits
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.tensor_fits -> OddLift.same_matrix
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.tensor_fits -> OddLift.same_matrix -> OddLift.same_base
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.tensor_fits -> OddLift.push
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.odd_norm
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.odd_norm -> OddLift.norm_identity
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.odd_norm -> OddLift.at_odd
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.odd_norm -> OddLift.at_odd -> OddLift.divide_odd
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value -> OddLift.power_eigen
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value -> OddLift.cubic_eigen
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value -> OddLift.preserve
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value -> OddLift.unique_scalar
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.line_iff -> OddLift.normalized
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.lift_line
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.lift_line -> OddLift.lift_vec
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.lift_line -> OddLift.test
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.lift_line -> OddLift.test_vector
+OddLift.obstruction -> OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.lift_line -> OddLift.test_entry
+OddLift.root_after_odd -> OddLift.line_iff
+OddLift.root_after_odd -> OddLift.line_iff -> OddLift.unit_vector
+OddLift.root_after_odd -> OddLift.line_iff -> OddLift.scale
+OddLift.root_after_odd -> OddLift.root_on_line
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.odd_base
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.tensor_fits
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.tensor_fits -> OddLift.same_matrix
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.tensor_fits -> OddLift.same_matrix -> OddLift.same_base
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.tensor_fits -> OddLift.push
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.odd_norm
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.odd_norm -> OddLift.norm_identity
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.odd_norm -> OddLift.at_odd
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.odd_norm -> OddLift.at_odd -> OddLift.divide_odd
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value -> OddLift.power_eigen
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value -> OddLift.cubic_eigen
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value -> OddLift.preserve
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value -> OddLift.unique_scalar
+OddLift.root_after_odd -> OddLift.line_iff -> OddLift.normalized
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.lift_line
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.lift_line -> OddLift.lift_vec
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.lift_line -> OddLift.test
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.lift_line -> OddLift.test_vector
+OddLift.root_after_odd -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.lift_line -> OddLift.test_entry
+OddLift.no_odd_lift -> OddLift.root_on_line
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.odd_base
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.tensor_fits
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.tensor_fits -> OddLift.same_matrix
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.tensor_fits -> OddLift.same_matrix -> OddLift.same_base
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.tensor_fits -> OddLift.push
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.odd_norm
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.odd_norm -> OddLift.norm_identity
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.odd_norm -> OddLift.at_odd
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.odd_norm -> OddLift.at_odd -> OddLift.divide_odd
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value -> OddLift.power_eigen
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value -> OddLift.cubic_eigen
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value -> OddLift.preserve
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value -> OddLift.unique_scalar
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.lift_line -> OddLift.normalized
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.lift_line
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.lift_line -> OddLift.lift_vec
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.lift_line -> OddLift.test
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.lift_line -> OddLift.test_vector
+OddLift.no_odd_lift -> OddLift.root_on_line -> OddLift.descend_line -> OddLift.lift_line -> OddLift.test_entry
+OddLift.descend_line -> OddLift.odd_norm
+OddLift.descend_line -> OddLift.odd_norm -> OddLift.norm_identity
+OddLift.descend_line -> OddLift.odd_norm -> OddLift.at_odd
+OddLift.descend_line -> OddLift.odd_norm -> OddLift.at_odd -> OddLift.divide_odd
+OddLift.descend_line -> OddLift.scalar_root
+OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value
+OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value -> OddLift.power_eigen
+OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value -> OddLift.cubic_eigen
+OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value -> OddLift.preserve
+OddLift.descend_line -> OddLift.scalar_root -> OddLift.scalar_value -> OddLift.unique_scalar
+OddLift.descend_line -> OddLift.lift_line -> OddLift.normalized
+OddLift.descend_line -> OddLift.lift_line
+OddLift.descend_line -> OddLift.lift_line -> OddLift.lift_vec
+OddLift.descend_line -> OddLift.lift_line -> OddLift.test
+OddLift.descend_line -> OddLift.lift_line -> OddLift.test_vector
+OddLift.descend_line -> OddLift.lift_line -> OddLift.test_entry
+OddLift.norm_iff -> OddLift.map_root
+OddLift.norm_iff -> OddLift.odd_norm
+OddLift.norm_iff -> OddLift.odd_norm -> OddLift.norm_identity
+OddLift.norm_iff -> OddLift.odd_norm -> OddLift.at_odd
+OddLift.norm_iff -> OddLift.odd_norm -> OddLift.at_odd -> OddLift.divide_odd
+Proof term paths PASS: 97
+Local module replay PASS 16
+leanchecker --fresh OddLiftAudit
+replaying OddLiftAudit with --fresh
+Kernel replay PASS

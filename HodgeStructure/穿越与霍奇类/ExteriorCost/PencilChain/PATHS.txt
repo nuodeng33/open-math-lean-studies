@@ -1,0 +1,86 @@
+import PcReturn
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PencilChain."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PencilChain.rank_one ``PencilChain.aperture
+  proofChain env ``PencilChain.rank_one ``PencilChain.actual
+  proofChain env ``PencilChain.rank_one ``PencilChain.pairSelf
+  proofChain env ``PencilChain.rank_one ``PencilChain.pairLose
+  proofChain env ``PencilChain.rank_one ``PencilChain.fill
+  proofChain env ``PencilChain.rank_one ``PencilChain.exact_chart
+  proofChain env ``PencilChain.rank_one ``PencilChain.eq_sq
+  proofChain env ``PencilChain.rank_one ``PencilChain.eq_swap
+  proofChain env ``PencilChain.rank_one ``PencilChain.read
+  proofChain env ``PencilChain.rank_one ``PencilChain.send
+  proofChain env ``PencilChain.rank_one ``PencilChain.act
+  proofChain env ``PencilChain.rank_one ``PencilChain.capture
+  proofChain env ``PencilChain.rank_one ``PencilChain.first
+  proofChain env ``PencilChain.rank_one ``PencilChain.unit_ne
+  proofChain env ``PencilChain.rank_one ``PencilChain.image
+  proofChain env ``PencilChain.rank_one ``PencilChain.every
+  proofChain env ``PencilChain.rank_one ``PencilChain.fix
+  proofChain env ``PencilChain.rank_one ``PencilChain.eval
+  proofChain env ``PencilChain.rank_one ``PencilChain.weight
+  proofChain env ``PencilChain.rank_one ``PencilChain.twoSteps
+  proofChain env ``PencilChain.rank_one ``PencilChain.double
+  proofChain env ``PencilChain.rank_one ``PencilChain.start
+  proofChain env ``PencilChain.rank_one ``PencilChain.com_sq
+  proofChain env ``PencilChain.rank_one ``PencilChain.square
+  proofChain env ``PencilChain.rank_one ``PencilChain.peel
+  proofChain env ``PencilChain.rank_one ``PencilChain.less
+  proofChain env ``PencilChain.rank_one ``PencilChain.more
+  proofChain env ``PencilChain.rank_one ``PencilChain.move
+  proofChain env ``PencilChain.aperture ``PencilChain.fill
+  proofChain env ``PencilChain.aperture ``PencilChain.exact_chart
+  proofChain env ``PencilChain.aperture ``PencilChain.act
+  proofChain env ``PencilChain.aperture ``PencilChain.capture
+  proofChain env ``PencilChain.capture ``PencilChain.image
+  proofChain env ``PencilChain.capture ``PencilChain.weight
+  proofChain env ``PencilChain.act ``PencilChain.twoSteps
+  proofChain env ``PencilChain.act ``PencilChain.com_sq
+  proofChain env ``PencilChain.mixed_path ``PencilChain.kill_ordered
+  proofChain env ``PencilChain.mixed_path ``PencilChain.kill_reverse
+  proofChain env ``PencilChain.mixed_path ``PencilChain.by_com
+  proofChain env ``PencilChain.mixed_path ``PencilChain.by_flip
+  proofChain env ``PencilChain.mixed_path ``PencilChain.shift
+  proofChain env ``PencilChain.by_flip ``PencilChain.shift
+  proofChain env ``PencilChain.third ``PencilChain.dot_one
+  proofChain env ``PencilChain.third ``PencilChain.jump
+  proofChain env ``PencilChain.third ``PencilChain.recover
+  proofChain env ``PencilChain.third ``PencilChain.carry
+  proofChain env ``PencilChain.third ``PencilChain.saturation
+  proofChain env ``PencilChain.third ``PencilChain.com_sq
+  proofChain env ``PencilChain.third ``PencilChain.two_delta
+  proofChain env ``PencilChain.third ``PencilChain.three_delta
+  proofChain env ``PencilChain.third ``PencilChain.dot_apply
+  proofChain env ``PencilChain.third ``PencilChain.dot_mul
+  proofChain env ``PencilChain.third ``PencilChain.dot_kill
+  proofChain env ``PencilChain.saturation ``PencilChain.com_sq
+  proofChain env ``PencilChain.saturation ``PencilChain.two_delta
+  proofChain env ``PencilChain.saturation ``PencilChain.three_delta
+  proofChain env ``PencilChain.saturation ``PencilChain.dot_kill
+  proofChain env ``PencilChain.recover ``PencilChain.carry

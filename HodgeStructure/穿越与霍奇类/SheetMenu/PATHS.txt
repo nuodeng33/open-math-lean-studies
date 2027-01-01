@@ -1,0 +1,102 @@
+import SheetMenuDirect
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SheetMenu.","StructureCompetition."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.menu_law
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.iff_zero
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.adaptive
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.all_on_list
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.form_closed
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.form_nonempty
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.conflict
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.represented
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.row_ordered
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.row_value
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.point
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.skew
+  proofChain env ``SheetMenu.universal_graph ``StructureCompetition.tendsto_W_atTop
+  proofChain env ``SheetMenu.universal_graph ``StructureCompetition.exists_max_infDist_globalClosure
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.gap_exists
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.gap
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.color
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.selected
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.split
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.row_lt
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.upper
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.classes
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.zero_menu
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.row_zero
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.tests_compact
+  proofChain env ``SheetMenu.universal_graph ``SheetMenu.tests_nonempty
+  proofChain env ``SheetMenu.universal_graph ``StructureCompetition.W_inf_nonneg
+  proofChain env ``SheetMenu.universal_graph ``StructureCompetition.W_le_menuErr
+  proofChain env ``SheetMenu.universal_graph ``StructureCompetition.W_inf_le_W
+  proofChain env ``SheetMenu.universal_graph ``StructureCompetition.menuPointErr_le_menuErr
+  proofChain env ``SheetMenu.universal_graph ``StructureCompetition.W_set_nonempty
+  proofChain env ``SheetMenu.iff_zero ``SheetMenu.gap_exists
+  proofChain env ``SheetMenu.iff_zero ``SheetMenu.gap
+  proofChain env ``SheetMenu.iff_zero ``SheetMenu.color
+  proofChain env ``SheetMenu.iff_zero ``SheetMenu.selected
+  proofChain env ``SheetMenu.iff_zero ``SheetMenu.split
+  proofChain env ``SheetMenu.iff_zero ``SheetMenu.row_lt
+  proofChain env ``SheetMenu.iff_zero ``SheetMenu.upper
+  proofChain env ``SheetMenu.iff_zero ``SheetMenu.classes
+  proofChain env ``SheetMenu.iff_zero ``SheetMenu.zero_menu
+  proofChain env ``SheetMenu.iff_zero ``SheetMenu.row_zero
+  proofChain env ``SheetMenu.iff_zero ``SheetMenu.tests_compact
+  proofChain env ``SheetMenu.iff_zero ``SheetMenu.tests_nonempty
+  proofChain env ``SheetMenu.iff_zero ``StructureCompetition.W_inf_nonneg
+  proofChain env ``SheetMenu.iff_zero ``StructureCompetition.W_le_menuErr
+  proofChain env ``SheetMenu.iff_zero ``StructureCompetition.W_inf_le_W
+  proofChain env ``SheetMenu.iff_zero ``StructureCompetition.menuPointErr_le_menuErr
+  proofChain env ``SheetMenu.iff_zero ``StructureCompetition.W_set_nonempty
+  proofChain env ``SheetMenu.genuine_gap ``SheetMenu.adaptive
+  proofChain env ``SheetMenu.genuine_gap ``SheetMenu.conflict
+  proofChain env ``SheetMenu.genuine_gap ``SheetMenu.represented
+  proofChain env ``SheetMenu.genuine_gap ``SheetMenu.row_ordered
+  proofChain env ``SheetMenu.genuine_gap ``SheetMenu.row_value
+  proofChain env ``SheetMenu.genuine_gap ``SheetMenu.point
+  proofChain env ``SheetMenu.genuine_gap ``SheetMenu.gap_exists
+  proofChain env ``SheetMenu.genuine_gap ``SheetMenu.gap
+  proofChain env ``SheetMenu.genuine_gap ``SheetMenu.color
+  proofChain env ``SheetMenu.genuine_gap ``SheetMenu.selected
+  proofChain env ``SheetMenu.genuine_gap ``SheetMenu.split
+  proofChain env ``SheetMenu.genuine_gap ``SheetMenu.row_lt
+  proofChain env ``SheetMenu.genuine_gap ``StructureCompetition.W_set_nonempty
+  proofChain env ``SheetMenu.genuine_gap ``StructureCompetition.menuPointErr_le_menuErr
+  proofChain env ``SheetMenu.compact_gap ``SheetMenu.gap_exists
+  proofChain env ``SheetMenu.compact_gap ``SheetMenu.gap
+  proofChain env ``SheetMenu.compact_gap ``SheetMenu.color
+  proofChain env ``SheetMenu.compact_gap ``SheetMenu.split
+  proofChain env ``SheetMenu.compact_gap ``SheetMenu.selected
+  proofChain env ``SheetMenu.compact_gap ``SheetMenu.enlarge
+  proofChain env ``SheetMenu.compact_gap ``StructureCompetition.W_le_menuErr
+  proofChain env ``SheetMenu.compact_gap ``StructureCompetition.menuPointErr_le_menuErr
+  proofChain env ``SheetMenu.limit_law ``SheetMenu.closed_adaptive
+  proofChain env ``SheetMenu.limit_law ``StructureCompetition.tendsto_W_atTop
+  proofChain env ``SheetMenu.limit_law ``StructureCompetition.exists_max_infDist_globalClosure

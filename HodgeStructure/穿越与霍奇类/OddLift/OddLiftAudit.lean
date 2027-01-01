@@ -1,0 +1,33 @@
+import OddLiftFinal
+
+#print axioms OddLift.divide_odd
+#print axioms OddLift.at_odd
+#print axioms OddLift.norm_identity
+#print axioms OddLift.odd_norm
+#print axioms OddLift.map_root
+#print axioms OddLift.norm_iff
+#print axioms OddLift.push
+#print axioms OddLift.normalized
+#print axioms OddLift.lift_vec
+#print axioms OddLift.test
+#print axioms OddLift.test_entry
+#print axioms OddLift.test_vector
+#print axioms OddLift.lift_line
+#print axioms OddLift.preserve
+#print axioms OddLift.unique_scalar
+#print axioms OddLift.power_eigen
+#print axioms OddLift.cubic_eigen
+#print axioms OddLift.scalar_value
+#print axioms OddLift.scalar_root
+#print axioms OddLift.descend_line
+#print axioms OddLift.same_base
+#print axioms OddLift.odd_base
+#print axioms OddLift.same_matrix
+#print axioms OddLift.tensor_fits
+#print axioms OddLift.root_on_line
+#print axioms OddLift.no_odd_lift
+#print axioms OddLift.unit_vector
+#print axioms OddLift.scale
+#print axioms OddLift.line_iff
+#print axioms OddLift.root_after_odd
+#print axioms OddLift.obstruction

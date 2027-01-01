@@ -1,0 +1,42 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+OrbitRankRoots eea9d23ae9e7a606a9047a6cfec264a50191d39f36ddc1772ff22913e55947c9
+OrbitRankPower 6fa90e1b83859cc0fc3ef843be78f61385ab96da918af82238f780fc952b1fec
+OrbitRankTransfer 8cff0b575978df60b80e2eaa1a3c39823190fc5875bc5c8639922ed1b2fe3d9d
+OrbitRankTop 299b4195c88f4a7cb987dbb3e6321a2390d9c61d34c2536a505f2339beee6021
+OrbitRankAudit e4b267018c9d6d727ecdbd828e7db2e8d55347769371b671d7c98bfeeea4509a
+'OrbitRank.permuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRank.augmented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRank.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRank.guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRank.descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRank.nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRank.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRank.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRank.consequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRank.through' depends on axioms: [propext, Quot.sound]
+'OrbitRank.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRank.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRank.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 13 declarations
+Clean build PASS (local files)
+Inspector 8638f8c69e17ba274840b0c76b027b2328421e73f58930a600bf1333778523fa
+OrbitRank.spectrum -> OrbitRank.edge -> OrbitRank.above -> OrbitRank.descends -> OrbitRank.guarded -> OrbitRank.permuted
+OrbitRank.spectrum -> OrbitRank.edge -> OrbitRank.above -> OrbitRank.descends -> OrbitRank.guarded -> OrbitRank.augmented
+OrbitRank.spectrum -> OrbitRank.edge -> OrbitRank.above -> OrbitRank.descends -> OrbitRank.transport
+OrbitRank.spectrum -> OrbitRank.edge -> OrbitRank.above -> OrbitRank.descends -> OrbitRank.guarded
+OrbitRank.spectrum -> OrbitRank.edge -> OrbitRank.above -> OrbitRank.descends
+OrbitRank.spectrum -> OrbitRank.edge -> OrbitRank.above -> OrbitRank.nil
+OrbitRank.spectrum -> OrbitRank.edge -> OrbitRank.above
+OrbitRank.spectrum -> OrbitRank.edge -> OrbitRank.low
+OrbitRank.spectrum -> OrbitRank.bound -> OrbitRank.consequence
+OrbitRank.spectrum -> OrbitRank.bound -> OrbitRank.through
+OrbitRank.spectrum -> OrbitRank.bound
+OrbitRank.spectrum -> OrbitRank.edge
+Proof term paths PASS: 12
+Local module replay PASS 5
+leanchecker --fresh OrbitRankAudit
+replaying OrbitRankAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3418

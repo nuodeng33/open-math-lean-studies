@@ -1,0 +1,126 @@
+import OddLiftFinal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["OddLift."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``OddLift.obstruction ``OddLift.root_after_odd
+  proofChain env ``OddLift.obstruction ``OddLift.line_iff
+  proofChain env ``OddLift.obstruction ``OddLift.unit_vector
+  proofChain env ``OddLift.obstruction ``OddLift.scale
+  proofChain env ``OddLift.obstruction ``OddLift.root_on_line
+  proofChain env ``OddLift.obstruction ``OddLift.odd_base
+  proofChain env ``OddLift.obstruction ``OddLift.tensor_fits
+  proofChain env ``OddLift.obstruction ``OddLift.same_matrix
+  proofChain env ``OddLift.obstruction ``OddLift.same_base
+  proofChain env ``OddLift.obstruction ``OddLift.push
+  proofChain env ``OddLift.obstruction ``OddLift.descend_line
+  proofChain env ``OddLift.obstruction ``OddLift.odd_norm
+  proofChain env ``OddLift.obstruction ``OddLift.norm_identity
+  proofChain env ``OddLift.obstruction ``OddLift.at_odd
+  proofChain env ``OddLift.obstruction ``OddLift.divide_odd
+  proofChain env ``OddLift.obstruction ``OddLift.scalar_root
+  proofChain env ``OddLift.obstruction ``OddLift.scalar_value
+  proofChain env ``OddLift.obstruction ``OddLift.power_eigen
+  proofChain env ``OddLift.obstruction ``OddLift.cubic_eigen
+  proofChain env ``OddLift.obstruction ``OddLift.preserve
+  proofChain env ``OddLift.obstruction ``OddLift.unique_scalar
+  proofChain env ``OddLift.obstruction ``OddLift.normalized
+  proofChain env ``OddLift.obstruction ``OddLift.lift_line
+  proofChain env ``OddLift.obstruction ``OddLift.lift_vec
+  proofChain env ``OddLift.obstruction ``OddLift.test
+  proofChain env ``OddLift.obstruction ``OddLift.test_vector
+  proofChain env ``OddLift.obstruction ``OddLift.test_entry
+  proofChain env ``OddLift.root_after_odd ``OddLift.line_iff
+  proofChain env ``OddLift.root_after_odd ``OddLift.unit_vector
+  proofChain env ``OddLift.root_after_odd ``OddLift.scale
+  proofChain env ``OddLift.root_after_odd ``OddLift.root_on_line
+  proofChain env ``OddLift.root_after_odd ``OddLift.odd_base
+  proofChain env ``OddLift.root_after_odd ``OddLift.tensor_fits
+  proofChain env ``OddLift.root_after_odd ``OddLift.same_matrix
+  proofChain env ``OddLift.root_after_odd ``OddLift.same_base
+  proofChain env ``OddLift.root_after_odd ``OddLift.push
+  proofChain env ``OddLift.root_after_odd ``OddLift.descend_line
+  proofChain env ``OddLift.root_after_odd ``OddLift.odd_norm
+  proofChain env ``OddLift.root_after_odd ``OddLift.norm_identity
+  proofChain env ``OddLift.root_after_odd ``OddLift.at_odd
+  proofChain env ``OddLift.root_after_odd ``OddLift.divide_odd
+  proofChain env ``OddLift.root_after_odd ``OddLift.scalar_root
+  proofChain env ``OddLift.root_after_odd ``OddLift.scalar_value
+  proofChain env ``OddLift.root_after_odd ``OddLift.power_eigen
+  proofChain env ``OddLift.root_after_odd ``OddLift.cubic_eigen
+  proofChain env ``OddLift.root_after_odd ``OddLift.preserve
+  proofChain env ``OddLift.root_after_odd ``OddLift.unique_scalar
+  proofChain env ``OddLift.root_after_odd ``OddLift.normalized
+  proofChain env ``OddLift.root_after_odd ``OddLift.lift_line
+  proofChain env ``OddLift.root_after_odd ``OddLift.lift_vec
+  proofChain env ``OddLift.root_after_odd ``OddLift.test
+  proofChain env ``OddLift.root_after_odd ``OddLift.test_vector
+  proofChain env ``OddLift.root_after_odd ``OddLift.test_entry
+  proofChain env ``OddLift.no_odd_lift ``OddLift.root_on_line
+  proofChain env ``OddLift.no_odd_lift ``OddLift.odd_base
+  proofChain env ``OddLift.no_odd_lift ``OddLift.tensor_fits
+  proofChain env ``OddLift.no_odd_lift ``OddLift.same_matrix
+  proofChain env ``OddLift.no_odd_lift ``OddLift.same_base
+  proofChain env ``OddLift.no_odd_lift ``OddLift.push
+  proofChain env ``OddLift.no_odd_lift ``OddLift.descend_line
+  proofChain env ``OddLift.no_odd_lift ``OddLift.odd_norm
+  proofChain env ``OddLift.no_odd_lift ``OddLift.norm_identity
+  proofChain env ``OddLift.no_odd_lift ``OddLift.at_odd
+  proofChain env ``OddLift.no_odd_lift ``OddLift.divide_odd
+  proofChain env ``OddLift.no_odd_lift ``OddLift.scalar_root
+  proofChain env ``OddLift.no_odd_lift ``OddLift.scalar_value
+  proofChain env ``OddLift.no_odd_lift ``OddLift.power_eigen
+  proofChain env ``OddLift.no_odd_lift ``OddLift.cubic_eigen
+  proofChain env ``OddLift.no_odd_lift ``OddLift.preserve
+  proofChain env ``OddLift.no_odd_lift ``OddLift.unique_scalar
+  proofChain env ``OddLift.no_odd_lift ``OddLift.normalized
+  proofChain env ``OddLift.no_odd_lift ``OddLift.lift_line
+  proofChain env ``OddLift.no_odd_lift ``OddLift.lift_vec
+  proofChain env ``OddLift.no_odd_lift ``OddLift.test
+  proofChain env ``OddLift.no_odd_lift ``OddLift.test_vector
+  proofChain env ``OddLift.no_odd_lift ``OddLift.test_entry
+  proofChain env ``OddLift.descend_line ``OddLift.odd_norm
+  proofChain env ``OddLift.descend_line ``OddLift.norm_identity
+  proofChain env ``OddLift.descend_line ``OddLift.at_odd
+  proofChain env ``OddLift.descend_line ``OddLift.divide_odd
+  proofChain env ``OddLift.descend_line ``OddLift.scalar_root
+  proofChain env ``OddLift.descend_line ``OddLift.scalar_value
+  proofChain env ``OddLift.descend_line ``OddLift.power_eigen
+  proofChain env ``OddLift.descend_line ``OddLift.cubic_eigen
+  proofChain env ``OddLift.descend_line ``OddLift.preserve
+  proofChain env ``OddLift.descend_line ``OddLift.unique_scalar
+  proofChain env ``OddLift.descend_line ``OddLift.normalized
+  proofChain env ``OddLift.descend_line ``OddLift.lift_line
+  proofChain env ``OddLift.descend_line ``OddLift.lift_vec
+  proofChain env ``OddLift.descend_line ``OddLift.test
+  proofChain env ``OddLift.descend_line ``OddLift.test_vector
+  proofChain env ``OddLift.descend_line ``OddLift.test_entry
+  proofChain env ``OddLift.norm_iff ``OddLift.map_root
+  proofChain env ``OddLift.norm_iff ``OddLift.odd_norm
+  proofChain env ``OddLift.norm_iff ``OddLift.norm_identity
+  proofChain env ``OddLift.norm_iff ``OddLift.at_odd
+  proofChain env ``OddLift.norm_iff ``OddLift.divide_odd
