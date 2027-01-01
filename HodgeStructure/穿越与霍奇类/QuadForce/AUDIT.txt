@@ -1,0 +1,139 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+QuadForceForm 164f851403a1a664087f10366c151e1a1e3035a5601ab720978903cc88583b17
+QuadForcePair 2692a50e23c2ed900f5714ed3a4ef93909d48d24049456cc8f7911b82270a07d
+QuadForceOperator 48d2ecb8503bde488be6b45aaf554913d1a6b4ae56d59b87659b06f813cb5c4e
+QuadForceEquivariant 2a930dc55f23d7e057709c2738ee6efef22b0e485a2cd8cf0bff04403ae8d789
+QuadForceTest 11b01eb164ebeb1f94971ff39e95bf97ecaa5b53b1363da41b2230599bfc43c1
+QuadForceValues ec70aee9a460c661b627938c7cc630356d87c78575f33a93bdc46412d28cc5c7
+QuadForceScalar 3cac8443a453793b94cecea6eca68bf1d59ab282678dc4540ac9001b54bf4850
+QuadForceFrame df59c505afe0e33f17369c16bb36e8aafbfc23c19f86c41b26c1b01e7a95abdc
+QuadForceSpan fc1d8a1340996f9931419c99ec8f03217a88806fef0c85cca74f5212096f4a30
+QuadForceApply 1e7d36511365740e66b65d644b0866dffd7be72ae05ffac2c2acff72cb7dbf79
+QuadForceInvariant 6853bb581f3513e7c0b1719fa297a6190571acd09b9612253d1a09e879152900
+QuadForceTrace c4f9c89adc52bfa501630a928a6e8baf43995dee5dadc60e6fc86f418dbbb738
+QuadForceContract 04539a45d2551e602a9ba9f3aefc1ee206a070bd2bf089366f35aab33e6c7f82
+QuadForceBilinear f13757eff0130d8d86e67b8baaf3a3894bf1950d2e0302be0bd46dccf10d148c
+QuadForceTwo 81620db223fc62717455aedbfd604b121e1145fb9f6a73f62c77337f98b1fa3f
+QuadForceIrreducible f95cb8f88b0310460b382a2cf35c180816a758331fd8f9a6d6244f56c2dbfa33
+QuadForceMain f41e5b55a56677095abae49b8ebb7a5bead729d9d6da4dead55c13d6843a51a0
+QuadForceAudit 2d6d3be543676711f9e29c5734b4f8c5bbc244228cba64b7c1b6ec6b6c4c4258
+'QuadForce.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.gen_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.gen_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.gen_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.gen_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.gen_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.gen_left_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.gen_right_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.gen_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.four_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.skew_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.cancel_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.common_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.common_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.dual_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.reverse_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.scalar_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.fixed_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.project_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.stable_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.can_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.full_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.trace_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.trace_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.same_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.two_of_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.not_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.infinite_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.four_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadForce.strict_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 39 declarations
+Clean build PASS (local files)
+Inspector 523852feeb8a770a24cbec21e36f9b2767e4bcd8c82c55bbeec8dc5e0cf1a617
+QuadForce.four_forces -> QuadForce.commutant -> QuadForce.detect
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.read
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.gen_value -> QuadForce.gen_at
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.gen_value
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.four_eval -> QuadForce.measured -> QuadForce.gen_transport
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.four_eval -> QuadForce.measured
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.four_eval
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.skew_sym
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.cancel_sign
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.complete -> QuadForce.dual_surjective
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.complete
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.twice -> QuadForce.reverse_frame
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.twice
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.scalar_skew
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.fixed_scalar
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.projector -> QuadForce.project_commutes
+QuadForce.four_forces -> QuadForce.stable_full -> QuadForce.projector
+QuadForce.four_forces -> QuadForce.stable_full
+QuadForce.four_forces -> QuadForce.commutant -> QuadForce.two_of_four -> QuadForce.contract -> QuadForce.full_frame
+QuadForce.four_forces -> QuadForce.commutant -> QuadForce.two_of_four -> QuadForce.contract -> QuadForce.trace_one
+QuadForce.four_forces -> QuadForce.commutant -> QuadForce.two_of_four -> QuadForce.contract -> QuadForce.trace_two
+QuadForce.four_forces -> QuadForce.commutant -> QuadForce.two_of_four -> QuadForce.contract
+QuadForce.four_forces -> QuadForce.commutant -> QuadForce.two_of_four -> QuadForce.same_expansion -> QuadForce.expanded
+QuadForce.four_forces -> QuadForce.commutant -> QuadForce.two_of_four -> QuadForce.same_expansion
+QuadForce.four_forces -> QuadForce.commutant -> QuadForce.two_of_four
+QuadForce.four_forces -> QuadForce.commutant
+QuadForce.four_forces -> QuadForce.infinite_image -> QuadForce.not_distinct
+QuadForce.four_forces -> QuadForce.infinite_image
+QuadForce.four_forces -> QuadForce.positive
+QuadForce.strict_failure -> QuadForce.stable_full
+QuadForce.strict_failure -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.twice
+QuadForce.strict_failure -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.read
+QuadForce.strict_failure -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.gen_value
+QuadForce.strict_failure -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.skew_sym
+QuadForce.strict_failure -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.complete
+QuadForce.strict_failure -> QuadForce.stable_full -> QuadForce.scalar_skew
+QuadForce.strict_failure -> QuadForce.stable_full -> QuadForce.fixed_scalar
+QuadForce.strict_failure -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.four_eval
+QuadForce.strict_failure -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.four_eval -> QuadForce.measured -> QuadForce.gen_transport
+QuadForce.strict_failure -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.four_eval -> QuadForce.measured
+QuadForce.strict_failure -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.cancel_sign
+QuadForce.strict_failure -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen
+QuadForce.strict_failure -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.gen_value -> QuadForce.gen_at
+QuadForce.strict_failure -> QuadForce.stable_full -> QuadForce.projector -> QuadForce.project_commutes
+QuadForce.strict_failure -> QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.twice -> QuadForce.reverse_frame
+QuadForce.infinite_image -> QuadForce.commutant -> QuadForce.two_of_four -> QuadForce.contract -> QuadForce.full_frame
+QuadForce.infinite_image -> QuadForce.commutant -> QuadForce.two_of_four -> QuadForce.contract -> QuadForce.trace_one
+QuadForce.infinite_image -> QuadForce.commutant -> QuadForce.two_of_four -> QuadForce.contract -> QuadForce.trace_two
+QuadForce.infinite_image -> QuadForce.commutant -> QuadForce.two_of_four -> QuadForce.contract
+QuadForce.infinite_image -> QuadForce.commutant -> QuadForce.two_of_four -> QuadForce.same_expansion
+QuadForce.infinite_image -> QuadForce.commutant -> QuadForce.two_of_four -> QuadForce.same_expansion -> QuadForce.expanded
+QuadForce.infinite_image -> QuadForce.commutant -> QuadForce.detect
+QuadForce.infinite_image -> QuadForce.commutant
+QuadForce.infinite_image -> QuadForce.commutant -> QuadForce.two_of_four
+QuadForce.infinite_image -> QuadForce.commutant -> QuadForce.two_of_four -> QuadForce.contract -> QuadForce.full_frame -> QuadForce.dual_surjective
+QuadForce.infinite_image -> QuadForce.commutant -> QuadForce.two_of_four -> QuadForce.contract -> QuadForce.trace_one -> QuadForce.reverse_frame
+QuadForce.infinite_image -> QuadForce.not_distinct
+QuadForce.stable_full -> QuadForce.projector
+QuadForce.stable_full -> QuadForce.projector -> QuadForce.project_commutes
+QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen
+QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.cancel_sign
+QuadForce.stable_full -> QuadForce.scalar_skew
+QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.twice
+QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.read -> QuadForce.detect
+QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.read
+QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.four_eval -> QuadForce.measured -> QuadForce.gen_transport
+QuadForce.stable_full -> QuadForce.scalar_skew -> QuadForce.common_gen -> QuadForce.common_value -> QuadForce.gen_value
+QuadForce.gen_skew -> QuadForce.gen_value
+QuadForce.gen_skew -> QuadForce.gen_at
+Proof term paths PASS: 71
+Local module replay PASS 18
+leanchecker --fresh QuadForceAudit
+replaying QuadForceAudit with --fresh
+Kernel replay PASS

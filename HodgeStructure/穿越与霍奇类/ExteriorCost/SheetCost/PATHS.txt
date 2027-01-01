@@ -1,0 +1,48 @@
+import ShPlanes
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Sheet."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Sheet.independent ``Sheet.gram_symm
+  proofChain env ``Sheet.independent ``Sheet.err_q
+  proofChain env ``Sheet.independent ``Sheet.err_t
+  proofChain env ``Sheet.independent ``Sheet.err_more
+  proofChain env ``Sheet.independent ``Sheet.err_root
+  proofChain env ``Sheet.independent ``Sheet.err_err
+  proofChain env ``Sheet.independent ``Sheet.loss_form
+  proofChain env ``Sheet.independent ``Sheet.loss_sign
+  proofChain env ``Sheet.independent ``Sheet.loss_pair
+  proofChain env ``Sheet.independent ``Sheet.price_eq
+  proofChain env ``Sheet.independent ``Sheet.sharp_matrix
+  proofChain env ``Sheet.independent ``Sheet.cannot_pay
+  proofChain env ``Sheet.threshold ``Sheet.row_form
+  proofChain env ``Sheet.threshold ``Sheet.row_loss
+  proofChain env ``Sheet.threshold ``Sheet.single
+  proofChain env ``Sheet.threshold ``Sheet.sharp_matrix
+  proofChain env ``Sheet.lower ``Sheet.one_slice
+  proofChain env ``Sheet.lower ``Sheet.count_eq
+  proofChain env ``Sheet.detect_plane ``Sheet.exact_plane
+  proofChain env ``Sheet.detect_plane ``Sheet.detects

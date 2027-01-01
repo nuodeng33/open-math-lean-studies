@@ -1,0 +1,76 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ShForm 6f5e97b5359138e44f6316991ff950b9482b89499e935a460afbccd36c9f8208
+ShProjection 3685a7074a9ddb4550d5447d264b8353a249d1b4fea86b1ad2d2d2a7b0ab7df0
+ShGram 6eeed1cc3947c5a86192710c4659c03f887c1044c8bc1a56aa4a7a5a3fa72a84
+ShCases 3f9ded215a545c2aa36baa766bce53a43f5988154cd850b0b44104eb8ab351e1
+ShBezout 8ca04373fb089f25b895a0a4d9ac4b22b2aed3dfeaa48d6c65edf55063a62b9e
+ShPlanes d4ab31eab807101e0631c192ee2da8d48077174b60538c896749602e9aef0f3e
+ShAudit 40da4247f90f8b9c8af6718d36c12f71ad4829d1d18cc2e9ad4da48669e6acd3
+'Sheet.Family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.gram_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.err_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.err_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.err_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.err_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.err_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.loss_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.loss_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.loss_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.sharp_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.atRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.row_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.row_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.cannot_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.one_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.no_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.pair_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.smooth_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.fibre_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.pushes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.exact_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.detect_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 38 declarations
+Clean build PASS (base and local files)
+Inspector 01a0a5a4d89db03852fdfd956dba086176f5d1e3ad774c365ad946d86ea4e6f2
+Sheet.independent -> Sheet.cannot_pay -> Sheet.sharp_matrix -> Sheet.price_eq -> Sheet.loss_pair -> Sheet.err_err -> Sheet.err_root -> Sheet.gram_symm
+Sheet.independent -> Sheet.cannot_pay -> Sheet.sharp_matrix -> Sheet.loss_sign -> Sheet.err_q
+Sheet.independent -> Sheet.cannot_pay -> Sheet.sharp_matrix -> Sheet.loss_sign -> Sheet.err_t
+Sheet.independent -> Sheet.cannot_pay -> Sheet.sharp_matrix -> Sheet.loss_sign -> Sheet.err_more
+Sheet.independent -> Sheet.cannot_pay -> Sheet.sharp_matrix -> Sheet.price_eq -> Sheet.loss_pair -> Sheet.err_err -> Sheet.err_root
+Sheet.independent -> Sheet.cannot_pay -> Sheet.sharp_matrix -> Sheet.price_eq -> Sheet.loss_pair -> Sheet.err_err
+Sheet.independent -> Sheet.cannot_pay -> Sheet.sharp_matrix -> Sheet.loss_sign -> Sheet.loss_form
+Sheet.independent -> Sheet.cannot_pay -> Sheet.sharp_matrix -> Sheet.loss_sign
+Sheet.independent -> Sheet.cannot_pay -> Sheet.sharp_matrix -> Sheet.price_eq -> Sheet.loss_pair
+Sheet.independent -> Sheet.cannot_pay -> Sheet.sharp_matrix -> Sheet.price_eq
+Sheet.independent -> Sheet.cannot_pay -> Sheet.sharp_matrix
+Sheet.independent -> Sheet.cannot_pay
+Sheet.threshold -> Sheet.single -> Sheet.row_form
+Sheet.threshold -> Sheet.single -> Sheet.row_loss
+Sheet.threshold -> Sheet.single
+Sheet.threshold -> Sheet.single -> Sheet.sharp_matrix
+Sheet.lower -> Sheet.count_eq -> Sheet.one_slice
+Sheet.lower -> Sheet.count_eq
+Sheet.detect_plane -> Sheet.exact_plane
+Sheet.detect_plane -> Sheet.detects
+Proof term paths PASS: 20
+Additional module replay PASS 7
+leanchecker --fresh ShAudit
+replaying ShAudit with --fresh
+Kernel replay PASS

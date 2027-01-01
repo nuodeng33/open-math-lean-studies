@@ -1,0 +1,50 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SphereGlueBase 6b234c7122b2706fdd3a25119faa29a613c6b16e67d4ab1c904ff0ff0533410a
+SphereGlueSquare 1f577ab36269714ad1b7dcbebc000f851cd1c17458d69b17472f28fd4719bd6c
+SphereGlueMatrix ec47759ab8185496627366e1344b9b9e00d1d66061000a039d19752a33ac3830
+SphereGlueResidue ef532d06651dcd27aa2e662d5c32430782a562aa549b557d76302c85b9e4e7e3
+SphereGlueMain 7b8ba9f62018d33f4251de300e18ce97b76456f9082c04cdb5839e5577760b47
+SphereGlueAudit afe6cf743d1a8c42f3d7244bf9eb88c6e55d615de906337d71830034361dd1db
+'SphereGlue.rows' depends on axioms: [propext, Quot.sound]
+'SphereGlue.marked' depends on axioms: [propext, Quot.sound]
+'SphereGlue.entry' depends on axioms: [propext, Quot.sound]
+'SphereGlue.marked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereGlue.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereGlue.choose_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereGlue.rows_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereGlue.square_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereGlue.lift_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereGlue.det_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereGlue.projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereGlue.off_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereGlue.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereGlue.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereGlue.idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereGlue.fixed_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereGlue.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 17 declarations
+Clean build PASS (local files)
+Inspector 00ccedd02330e78048821219f25101693b210d0984475cc80943583fa1c197b4
+SphereGlue.universal -> SphereGlue.rows
+SphereGlue.universal -> SphereGlue.marked
+SphereGlue.universal -> SphereGlue.fixed_table -> SphereGlue.rows_le -> SphereGlue.entry
+SphereGlue.universal -> SphereGlue.fixed_table -> SphereGlue.marked_iff
+SphereGlue.universal -> SphereGlue.fixed_table -> SphereGlue.equation
+SphereGlue.universal -> SphereGlue.choose_table
+SphereGlue.universal -> SphereGlue.fixed_table -> SphereGlue.rows_le
+SphereGlue.universal -> SphereGlue.fixed_table -> SphereGlue.projector -> SphereGlue.lift_matrix -> SphereGlue.square_row
+SphereGlue.universal -> SphereGlue.fixed_table -> SphereGlue.projector -> SphereGlue.lift_matrix
+SphereGlue.universal -> SphereGlue.fixed_table -> SphereGlue.projector -> SphereGlue.det_annihilates
+SphereGlue.universal -> SphereGlue.fixed_table -> SphereGlue.projector
+SphereGlue.universal -> SphereGlue.fixed_table -> SphereGlue.selection -> SphereGlue.off_center
+SphereGlue.universal -> SphereGlue.fixed_table -> SphereGlue.selection
+SphereGlue.universal -> SphereGlue.fixed_table -> SphereGlue.kernel_iff
+SphereGlue.universal -> SphereGlue.fixed_table -> SphereGlue.idempotent
+SphereGlue.universal -> SphereGlue.fixed_table
+Proof term paths PASS: 16
+Local module replay PASS 6
+leanchecker --fresh SphereGlueAudit
+replaying SphereGlueAudit with --fresh
+Kernel replay PASS

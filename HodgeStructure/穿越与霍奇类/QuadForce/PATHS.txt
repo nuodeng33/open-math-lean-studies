@@ -1,0 +1,100 @@
+import QuadForceMain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["QuadForce."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``QuadForce.four_forces ``QuadForce.detect
+  proofChain env ``QuadForce.four_forces ``QuadForce.read
+  proofChain env ``QuadForce.four_forces ``QuadForce.gen_at
+  proofChain env ``QuadForce.four_forces ``QuadForce.gen_value
+  proofChain env ``QuadForce.four_forces ``QuadForce.gen_transport
+  proofChain env ``QuadForce.four_forces ``QuadForce.measured
+  proofChain env ``QuadForce.four_forces ``QuadForce.four_eval
+  proofChain env ``QuadForce.four_forces ``QuadForce.skew_sym
+  proofChain env ``QuadForce.four_forces ``QuadForce.cancel_sign
+  proofChain env ``QuadForce.four_forces ``QuadForce.common_value
+  proofChain env ``QuadForce.four_forces ``QuadForce.common_gen
+  proofChain env ``QuadForce.four_forces ``QuadForce.dual_surjective
+  proofChain env ``QuadForce.four_forces ``QuadForce.complete
+  proofChain env ``QuadForce.four_forces ``QuadForce.reverse_frame
+  proofChain env ``QuadForce.four_forces ``QuadForce.twice
+  proofChain env ``QuadForce.four_forces ``QuadForce.scalar_skew
+  proofChain env ``QuadForce.four_forces ``QuadForce.fixed_scalar
+  proofChain env ``QuadForce.four_forces ``QuadForce.project_commutes
+  proofChain env ``QuadForce.four_forces ``QuadForce.projector
+  proofChain env ``QuadForce.four_forces ``QuadForce.stable_full
+  proofChain env ``QuadForce.four_forces ``QuadForce.full_frame
+  proofChain env ``QuadForce.four_forces ``QuadForce.trace_one
+  proofChain env ``QuadForce.four_forces ``QuadForce.trace_two
+  proofChain env ``QuadForce.four_forces ``QuadForce.contract
+  proofChain env ``QuadForce.four_forces ``QuadForce.expanded
+  proofChain env ``QuadForce.four_forces ``QuadForce.same_expansion
+  proofChain env ``QuadForce.four_forces ``QuadForce.two_of_four
+  proofChain env ``QuadForce.four_forces ``QuadForce.commutant
+  proofChain env ``QuadForce.four_forces ``QuadForce.not_distinct
+  proofChain env ``QuadForce.four_forces ``QuadForce.infinite_image
+  proofChain env ``QuadForce.four_forces ``QuadForce.positive
+  proofChain env ``QuadForce.strict_failure ``QuadForce.stable_full
+  proofChain env ``QuadForce.strict_failure ``QuadForce.twice
+  proofChain env ``QuadForce.strict_failure ``QuadForce.read
+  proofChain env ``QuadForce.strict_failure ``QuadForce.gen_value
+  proofChain env ``QuadForce.strict_failure ``QuadForce.skew_sym
+  proofChain env ``QuadForce.strict_failure ``QuadForce.complete
+  proofChain env ``QuadForce.strict_failure ``QuadForce.scalar_skew
+  proofChain env ``QuadForce.strict_failure ``QuadForce.fixed_scalar
+  proofChain env ``QuadForce.strict_failure ``QuadForce.four_eval
+  proofChain env ``QuadForce.strict_failure ``QuadForce.gen_transport
+  proofChain env ``QuadForce.strict_failure ``QuadForce.measured
+  proofChain env ``QuadForce.strict_failure ``QuadForce.cancel_sign
+  proofChain env ``QuadForce.strict_failure ``QuadForce.common_gen
+  proofChain env ``QuadForce.strict_failure ``QuadForce.gen_at
+  proofChain env ``QuadForce.strict_failure ``QuadForce.project_commutes
+  proofChain env ``QuadForce.strict_failure ``QuadForce.reverse_frame
+  proofChain env ``QuadForce.infinite_image ``QuadForce.full_frame
+  proofChain env ``QuadForce.infinite_image ``QuadForce.trace_one
+  proofChain env ``QuadForce.infinite_image ``QuadForce.trace_two
+  proofChain env ``QuadForce.infinite_image ``QuadForce.contract
+  proofChain env ``QuadForce.infinite_image ``QuadForce.same_expansion
+  proofChain env ``QuadForce.infinite_image ``QuadForce.expanded
+  proofChain env ``QuadForce.infinite_image ``QuadForce.detect
+  proofChain env ``QuadForce.infinite_image ``QuadForce.commutant
+  proofChain env ``QuadForce.infinite_image ``QuadForce.two_of_four
+  proofChain env ``QuadForce.infinite_image ``QuadForce.dual_surjective
+  proofChain env ``QuadForce.infinite_image ``QuadForce.reverse_frame
+  proofChain env ``QuadForce.infinite_image ``QuadForce.not_distinct
+  proofChain env ``QuadForce.stable_full ``QuadForce.projector
+  proofChain env ``QuadForce.stable_full ``QuadForce.project_commutes
+  proofChain env ``QuadForce.stable_full ``QuadForce.common_gen
+  proofChain env ``QuadForce.stable_full ``QuadForce.cancel_sign
+  proofChain env ``QuadForce.stable_full ``QuadForce.scalar_skew
+  proofChain env ``QuadForce.stable_full ``QuadForce.twice
+  proofChain env ``QuadForce.stable_full ``QuadForce.detect
+  proofChain env ``QuadForce.stable_full ``QuadForce.read
+  proofChain env ``QuadForce.stable_full ``QuadForce.gen_transport
+  proofChain env ``QuadForce.stable_full ``QuadForce.gen_value
+  proofChain env ``QuadForce.gen_skew ``QuadForce.gen_value
+  proofChain env ``QuadForce.gen_skew ``QuadForce.gen_at
