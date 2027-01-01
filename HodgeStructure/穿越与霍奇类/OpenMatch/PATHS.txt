@@ -1,0 +1,129 @@
+import OpenMatchReturn
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["OpenMatch."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``OpenMatch.compression ``OpenMatch.Pairs.inject
+  proofChain env ``OpenMatch.compression ``OpenMatch.Pairs.exchange
+  proofChain env ``OpenMatch.compression ``OpenMatch.dropped
+  proofChain env ``OpenMatch.compression ``OpenMatch.drop_size
+  proofChain env ``OpenMatch.compression ``OpenMatch.mate_remains
+  proofChain env ``OpenMatch.compression ``OpenMatch.drop_mates
+  proofChain env ``OpenMatch.compression ``OpenMatch.mates_left
+  proofChain env ``OpenMatch.compression ``OpenMatch.mates_right
+  proofChain env ``OpenMatch.compression ``OpenMatch.splice_x
+  proofChain env ``OpenMatch.compression ``OpenMatch.splice_y
+  proofChain env ``OpenMatch.compression ``OpenMatch.splice_keep
+  proofChain env ``OpenMatch.compression ``OpenMatch.spliced_one
+  proofChain env ``OpenMatch.compression ``OpenMatch.spliced
+  proofChain env ``OpenMatch.compression ``OpenMatch.agree_splice
+  proofChain env ``OpenMatch.compression ``OpenMatch.agree_drop
+  proofChain env ``OpenMatch.compression ``OpenMatch.painted
+  proofChain env ``OpenMatch.compression ``OpenMatch.paint_q
+  proofChain env ``OpenMatch.compression ``OpenMatch.paint_p
+  proofChain env ``OpenMatch.compression ``OpenMatch.linked_smaller
+  proofChain env ``OpenMatch.compression ``OpenMatch.linked_larger
+  proofChain env ``OpenMatch.compression ``OpenMatch.linked_splice
+  proofChain env ``OpenMatch.compression ``OpenMatch.fixed_edge
+  proofChain env ``OpenMatch.compression ``OpenMatch.not_linked
+  proofChain env ``OpenMatch.compression ``OpenMatch.two_vertices
+  proofChain env ``OpenMatch.compression ``OpenMatch.linked_two
+  proofChain env ``OpenMatch.compression ``OpenMatch.two_less
+  proofChain env ``OpenMatch.compression ``OpenMatch.hit
+  proofChain env ``OpenMatch.compression ``OpenMatch.miss
+  proofChain env ``OpenMatch.compression ``OpenMatch.bit_drop
+  proofChain env ``OpenMatch.compression ``OpenMatch.test_pair
+  proofChain env ``OpenMatch.compression ``OpenMatch.remove_hit
+  proofChain env ``OpenMatch.compression ``OpenMatch.remove_loop
+  proofChain env ``OpenMatch.compression ``OpenMatch.test_next
+  proofChain env ``OpenMatch.compression ``OpenMatch.factor_bound
+  proofChain env ``OpenMatch.compression ``OpenMatch.away_pair
+  proofChain env ``OpenMatch.compression ``OpenMatch.preserve
+  proofChain env ``OpenMatch.compression ``OpenMatch.anchored
+  proofChain env ``OpenMatch.compression ``OpenMatch.anchored_test
+  proofChain env ``OpenMatch.compression ``OpenMatch.anchored_map
+  proofChain env ``OpenMatch.compression ``OpenMatch.anchored_rank
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.Pairs.inject
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.Pairs.exchange
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.dropped
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.drop_size
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.mate_remains
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.drop_mates
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.mates_left
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.mates_right
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.splice_x
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.splice_y
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.splice_keep
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.spliced_one
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.spliced
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.agree_splice
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.agree_drop
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.painted
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.paint_q
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.paint_p
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.linked_smaller
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.linked_larger
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.linked_splice
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.fixed_edge
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.not_linked
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.two_vertices
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.linked_two
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.first_pair
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.two_less
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.hit
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.miss
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.bit_drop
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.test_pair
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.remove_hit
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.remove_loop
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.test_next
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.open_test
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.scalar_test
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.coordinates
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.factor_bound
+  proofChain env ``OpenMatch.finite_compression ``OpenMatch.required
+  proofChain env ``OpenMatch.too_small ``OpenMatch.required
+  proofChain env ``OpenMatch.too_small ``OpenMatch.coordinates
+  proofChain env ``OpenMatch.too_small ``OpenMatch.scalar_test
+  proofChain env ``OpenMatch.too_small ``OpenMatch.test_next
+  proofChain env ``OpenMatch.too_small ``OpenMatch.remove_loop
+  proofChain env ``OpenMatch.too_small ``OpenMatch.remove_hit
+  proofChain env ``OpenMatch.too_small ``OpenMatch.spliced_one
+  proofChain env ``OpenMatch.too_small ``OpenMatch.linked_smaller
+  proofChain env ``OpenMatch.too_small ``OpenMatch.linked_larger
+  proofChain env ``OpenMatch.too_small ``OpenMatch.first_pair
+  proofChain env ``OpenMatch.too_small ``OpenMatch.two_less
+  proofChain env ``OpenMatch.anchored_test ``OpenMatch.anchored
+  proofChain env ``OpenMatch.anchored_test ``OpenMatch.away_pair
+  proofChain env ``OpenMatch.anchored_test ``OpenMatch.preserve
+  proofChain env ``OpenMatch.anchored_test ``OpenMatch.splice_x
+  proofChain env ``OpenMatch.anchored_test ``OpenMatch.splice_y
+  proofChain env ``OpenMatch.anchored_test ``OpenMatch.painted
+  proofChain env ``OpenMatch.anchored_test ``OpenMatch.paint_q
+  proofChain env ``OpenMatch.anchored_test ``OpenMatch.paint_p
+  proofChain env ``OpenMatch.anchored_test ``OpenMatch.agree_splice
+  proofChain env ``OpenMatch.anchored_test ``OpenMatch.agree_drop

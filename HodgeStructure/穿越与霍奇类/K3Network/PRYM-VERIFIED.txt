@@ -1,0 +1,60 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+PrymTurn 1c7161842e247ff858af98fcb600298f709af84c23341ea5c4ef89a32ebf0ad0
+PrymDyn 66df450b34e1adca5b401574ee7e62401b0fde076e0a8b7a284d2ac89d7f73e5
+PrymRank f331b410761d061c6178d4158511b574dae35b2eb97755bb06720e0ea2ae66e9
+PrymSkew 9e6a5fb1e8d7b40dadcc9c60b116bee6211bcd5c4b9f5076ab30da3d199cd347
+PrymKernel 6ebdd5e3c7bcd7c16e51fd0b2da6d4df60df2c43773ca5aab54e07273932cfb0
+PrymThree c5a2ce55c1b888c002d941452e2caa9c12a4458b800e39523fe40e03962b3cc4
+PrymTables 25f1f2cb4921874a291dbaea85c71893d49a3a316edca09a5eeccc36effe959b
+PrymSigns 5d5bcb0ebd2c0245edd748c71b5450abeb7ec9be540ba9cc7b4a82acaf0cd0de
+PrymCharge 22c9329634d331183241f21e429a609a5854381078e8de9faa59aaafdac163bd
+PrymAudit 57f81794398891a8718e8f5e90bf524707e90c45841a97ae2454f9fa8173c09f
+'KSPrym.conjugacy' depends on axioms: [propext, Quot.sound]
+'KSPrym.preserved' depends on axioms: [propext, Quot.sound]
+'KSPrym.jump_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrym.jump_on_pair' depends on axioms: [propext]
+'KSPrym.pair_eigen' depends on axioms: [propext, Quot.sound]
+'KSPrym.full_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrym.extend_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrym.triple_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrym.short_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrym.enters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrym.extends_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrym.one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrym.both_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrym.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrym.at_minus' does not depend on any axioms
+'KSPrym.endomorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrym.kernel_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrym.no_weight_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrym.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrym.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrym.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPrym.first_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 22 declarations
+Clean build PASS (local files)
+Inspector ebe9f86698a88a2319542874f9fc0ed00c92cf324edb6e32ff76ff05fd98c445
+KSPrym.full_turn -> KSPrym.conjugacy
+KSPrym.full_turn -> KSPrym.preserved
+KSPrym.full_turn -> KSPrym.jump_image
+KSPrym.full_turn -> KSPrym.pair_eigen -> KSPrym.jump_on_pair
+KSPrym.full_turn -> KSPrym.pair_eigen
+KSPrym.both_zero -> KSPrym.one_zero -> KSPrym.short_bound -> KSPrym.extend_bound
+KSPrym.both_zero -> KSPrym.one_zero -> KSPrym.short_bound -> KSPrym.triple_inj
+KSPrym.both_zero -> KSPrym.one_zero -> KSPrym.short_bound
+KSPrym.both_zero -> KSPrym.one_zero -> KSPrym.extends_one -> KSPrym.enters
+KSPrym.both_zero -> KSPrym.one_zero -> KSPrym.extends_one
+KSPrym.both_zero -> KSPrym.one_zero
+KSPrym.sizes -> KSPrym.at_zero
+KSPrym.sizes -> KSPrym.at_minus
+KSPrym.narrow -> KSPrym.no_weight_overlap -> KSPrym.endomorphism
+KSPrym.narrow -> KSPrym.kernel_end
+KSPrym.narrow -> KSPrym.no_weight_overlap
+KSPrym.first_pair -> KSPrym.charge
+Proof term paths PASS: 17
+Local module replay PASS 10
+leanchecker --fresh PrymAudit
+replaying PrymAudit with --fresh
+Kernel replay PASS

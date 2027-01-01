@@ -1,0 +1,48 @@
+import AbelVolumeAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["AbelVolume."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``AbelVolume.indicator ``AbelVolume.SignedTail
+  proofChain env ``AbelVolume.indicator ``AbelVolume.step
+  proofChain env ``AbelVolume.indicator ``AbelVolume.second
+  proofChain env ``AbelVolume.indicator ``AbelVolume.finite_difference
+  proofChain env ``AbelVolume.indicator ``AbelVolume.at_top
+  proofChain env ``AbelVolume.indicator ``AbelVolume.first_order
+  proofChain env ``AbelVolume.indicator ``AbelVolume.constant_square
+  proofChain env ``AbelVolume.indicator ``AbelVolume.integral_action
+  proofChain env ``AbelVolume.indicator ``AbelVolume.integral_product
+  proofChain env ``AbelVolume.indicator ``AbelVolume.only_peak
+  proofChain env ``AbelVolume.indicator ``AbelVolume.inserted_tail
+  proofChain env ``AbelVolume.indicator ``AbelVolume.peak
+  proofChain env ``AbelVolume.indicator ``AbelVolume.jumps
+  proofChain env ``AbelVolume.indicator ``AbelVolume.linear_degree
+  proofChain env ``AbelVolume.indicator ``AbelVolume.linear_top
+  proofChain env ``AbelVolume.indicator ``AbelVolume.jumps_degree
+  proofChain env ``AbelVolume.indicator ``AbelVolume.jumps_top
+  proofChain env ``AbelVolume.indicator ``AbelVolume.jumps_integral
+  proofChain env ``AbelVolume.indicator ``AbelVolume.macdonald
+  proofChain env ``AbelVolume.indicator ``AbelVolume.square_zero

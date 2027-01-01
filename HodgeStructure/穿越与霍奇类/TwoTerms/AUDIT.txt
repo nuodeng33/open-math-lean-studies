@@ -1,0 +1,85 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TwoTermsBase 04e5f680a5ffdb57a0bf4c57edeec3ae6ad987f4cbbe914a75960df63c86f9c8
+TwoTermsSum 9410261c23315270d107b8871dcc2ff038db1e349ab6afa0e2a7546e33755bea
+TwoTermsLeft 9eb95f3ccd0b52e27933130dc0acbcea646c3fb13d141e5f625dc3107a281f2f
+TwoTermsShift c89daec3af353e41d5672bf545331d54d9e542920fe6d4cbca052ce78f6f2e57
+TwoTermsAffine f054ca43f2b21df7abcc4853414961fb852245d25107cfc5d870659e45cffcf6
+TwoTermsPower 7660ffa73ff30c9a527ff0b5f11222305a817f2368f9a76afebb40b1cfbeb2a9
+TwoTermsInterpolate 12e1bca37926b063433d2dfa2c78a3c7ea3b40caac975cd9bf5865745c5f8fa6
+TwoTermsIdConst b2a922f08f6191e9f7f10b5511daf98fc7d6603d34e5d3e93cf52ddf6c465409
+TwoTermsGeo 0be6d6900ac58601db15b79972abf18cf0e902b2eed7e25d68f15ac6c5b92b67
+TwoTermsDegree 1bdde7f6eabf52f3f4b52bce92f9bd7025c995247d39594d9a0d8ee49270a4e7
+TwoTermsInverse dd062b7ae875c889276bf6be9a875b15ba5530cacf4bd7271cf49d74e807976f
+TwoTermsEquation 00fb2e700b8f3c6c4fab542d65f149f6803698c5f1ce8caf52bc818c0813da59
+TwoTermsCoeff d20c8085ffea4964ee49db3c378fe311d6add1aff01b2f67fa5b4fcf74f7c5c2
+TwoTermsEnd 8104c5df3b31f478de5021085543e95e289bd38159e94d6b16633edb3d40887e
+TwoTermsFinal 9db30a2fedb07f3a9220a59c85c1f4accb3e6baa7b88718e5efe4834c8d7b25d
+TwoTermsAudit 85d74fe51648b4ddb7137d23a644188a7f9886c90b2d16010757eed1adfa1453
+'TwoTerms.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.push_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.affine_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.short_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.part_identity' depends on axioms: [propext]
+'TwoTerms.part_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.inverse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.inverse_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.dual_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.terminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerms.two_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 20 declarations
+Clean build PASS (local files)
+Inspector d8ade6bc28848783f5f6800ac2e0dcc3ff2bffa40a65d106bd817441fc5fc179
+TwoTerms.two_terms -> TwoTerms.inverse_bound -> TwoTerms.part_bound -> TwoTerms.fixed
+TwoTerms.two_terms -> TwoTerms.inverse_bound -> TwoTerms.affine -> TwoTerms.increase
+TwoTerms.two_terms -> TwoTerms.inverse_bound -> TwoTerms.part_bound -> TwoTerms.plus
+TwoTerms.two_terms -> TwoTerms.inverse_bound -> TwoTerms.affine -> TwoTerms.minus
+TwoTerms.two_terms -> TwoTerms.inverse_bound -> TwoTerms.affine -> TwoTerms.push_left
+TwoTerms.two_terms -> TwoTerms.inverse_bound -> TwoTerms.affine -> TwoTerms.shift
+TwoTerms.two_terms -> TwoTerms.inverse_bound -> TwoTerms.affine
+TwoTerms.two_terms -> TwoTerms.right_inverse -> TwoTerms.across -> TwoTerms.affine_power
+TwoTerms.two_terms -> TwoTerms.right_inverse -> TwoTerms.across -> TwoTerms.interpolate
+TwoTerms.two_terms -> TwoTerms.right_inverse -> TwoTerms.short_word
+TwoTerms.two_terms -> TwoTerms.right_inverse -> TwoTerms.across
+TwoTerms.two_terms -> TwoTerms.right_inverse -> TwoTerms.part_identity
+TwoTerms.two_terms -> TwoTerms.inverse_bound -> TwoTerms.part_bound
+TwoTerms.two_terms -> TwoTerms.inverse_bound
+TwoTerms.two_terms -> TwoTerms.right_inverse
+TwoTerms.two_terms -> TwoTerms.terminate -> TwoTerms.values -> TwoTerms.dual_rule -> TwoTerms.inverse_step
+TwoTerms.two_terms -> TwoTerms.terminate -> TwoTerms.values -> TwoTerms.dual_rule
+TwoTerms.two_terms -> TwoTerms.terminate -> TwoTerms.values
+TwoTerms.two_terms -> TwoTerms.terminate
+TwoTerms.right_inverse -> TwoTerms.short_word
+TwoTerms.right_inverse -> TwoTerms.across
+TwoTerms.right_inverse -> TwoTerms.part_identity
+TwoTerms.right_inverse -> TwoTerms.across -> TwoTerms.interpolate
+TwoTerms.right_inverse -> TwoTerms.across -> TwoTerms.affine_power
+TwoTerms.right_inverse -> TwoTerms.across -> TwoTerms.affine_power -> TwoTerms.affine -> TwoTerms.push_left
+TwoTerms.right_inverse -> TwoTerms.across -> TwoTerms.affine_power -> TwoTerms.affine -> TwoTerms.shift
+TwoTerms.right_inverse -> TwoTerms.across -> TwoTerms.affine_power -> TwoTerms.affine -> TwoTerms.minus
+TwoTerms.right_inverse -> TwoTerms.across -> TwoTerms.affine_power -> TwoTerms.fixed
+TwoTerms.right_inverse -> TwoTerms.across -> TwoTerms.affine_power -> TwoTerms.affine -> TwoTerms.increase
+TwoTerms.terminate -> TwoTerms.values
+TwoTerms.terminate -> TwoTerms.values -> TwoTerms.dual_rule
+TwoTerms.terminate -> TwoTerms.values -> TwoTerms.dual_rule -> TwoTerms.inverse_step
+TwoTerms.inverse_bound -> TwoTerms.affine
+TwoTerms.inverse_bound -> TwoTerms.affine -> TwoTerms.shift
+TwoTerms.inverse_bound -> TwoTerms.affine -> TwoTerms.push_left
+TwoTerms.inverse_bound -> TwoTerms.part_bound -> TwoTerms.plus
+TwoTerms.inverse_bound -> TwoTerms.part_bound
+TwoTerms.inverse_bound -> TwoTerms.affine -> TwoTerms.minus
+Proof term paths PASS: 38
+Local module replay PASS 16
+leanchecker --fresh TwoTermsAudit
+replaying TwoTermsAudit with --fresh
+Kernel replay PASS

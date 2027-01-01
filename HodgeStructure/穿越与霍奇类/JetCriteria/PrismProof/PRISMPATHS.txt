@@ -1,0 +1,71 @@
+import PrismAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Prism"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Prism.finite_linear_data ``Prism.level_mem
+  proofChain env ``Prism.finite_linear_data ``Prism.same_level
+  proofChain env ``Prism.finite_linear_data ``Prism.move_self
+  proofChain env ``Prism.finite_linear_data ``Prism.row_mem
+  proofChain env ``Prism.finite_linear_data ``Prism.in_chord
+  proofChain env ``Prism.finite_linear_data ``Prism.chord_levels
+  proofChain env ``Prism.finite_linear_data ``Prism.chord_stable
+  proofChain env ``Prism.finite_linear_data ``Prism.adjacent
+  proofChain env ``Prism.finite_linear_data ``Prism.braid_value
+  proofChain env ``Prism.finite_linear_data ``Prism.carry_hit
+  proofChain env ``Prism.finite_linear_data ``Prism.carry
+  proofChain env ``Prism.finite_linear_data ``Prism.everything
+  proofChain env ``Prism.finite_linear_data ``Prism.all_rows
+  proofChain env ``Prism.finite_linear_data ``Prism.irreducible
+  proofChain env ``Prism.finite_linear_data ``Prism.followed_add
+  proofChain env ``Prism.finite_linear_data ``Prism.followed_neg
+  proofChain env ``Prism.finite_linear_data ``Prism.followed_smul
+  proofChain env ``Prism.finite_linear_data ``Prism.follow_tail
+  proofChain env ``Prism.finite_linear_data ``Prism.follow_row
+  proofChain env ``Prism.finite_linear_data ``Prism.chord_closes
+  proofChain env ``Prism.finite_linear_data ``Prism.path_sub
+  proofChain env ``Prism.finite_linear_data ``Prism.choose_step
+  proofChain env ``Prism.finite_linear_data ``Prism.close_suffix
+  proofChain env ``Prism.finite_linear_data ``Prism.parabolic
+  proofChain env ``Prism.finite_linear_data ``Prism.sweep_tail
+  proofChain env ``Prism.finite_linear_data ``Prism.sweep_eq
+  proofChain env ``Prism.finite_linear_data ``Prism.path_jumps
+  proofChain env ``Prism.finite_linear_data ``Prism.projection_eq
+  proofChain env ``Prism.finite_linear_data ``Prism.infinity_on_jumps
+  proofChain env ``Prism.finite_linear_data ``Prism.closed_iff
+  proofChain env ``Prism.finite_linear_data ``Prism.full_boundary
+  proofChain env ``Prism.finite_linear_data ``Prism.embed_obstruction
+  proofChain env ``Prism.finite_linear_data ``Prism.origin_inj
+  proofChain env ``Prism.finite_linear_data ``Prism.origin_range
+  proofChain env ``Prism.finite_linear_data ``Prism.output_range
+  proofChain env ``Prism.finite_linear_data ``Prism.no_line
+  proofChain env ``Prism.finite_linear_data ``Prism.row_inj
+  proofChain env ``Prism.finite_linear_data ``Prism.displacement_eq
+  proofChain env ``Prism.finite_linear_data ``Prism.jump_range
+  proofChain env ``Prism.finite_linear_data ``Prism.jump_rank
+  proofChain env ``Prism.finite_linear_data ``Prism.double_move
+  proofChain env ``Prism.finite_linear_data ``Prism.nil_jump
+  proofChain env ``Prism.finite_linear_data ``Prism.dimension

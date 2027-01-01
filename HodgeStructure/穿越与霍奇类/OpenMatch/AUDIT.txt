@@ -1,0 +1,188 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+OpenMatchShape 4b2966ec1b8238e0af66758d6f3b3f5d77f3152bdf57c978790bc467fa37e765
+OpenMatchEdge ef71fc56c9805a76d2330a808936334d35cb16bd961e8cb8c53decece4c0620f
+OpenMatchCut 398fd877196199317e421f3e4ea519571cc3d662b732bcfe90a143dd38f50deb
+OpenMatchSplice 1d6b7b7cbb144f5ed4db7b261ae9df8f5e90edf94b80b9c38dfecae766b8c6d6
+OpenMatchAgreement 07b2bed9bdb27c842f6b8984018a36a4de2d81e51eb695ede7ef65b5525e5f65
+OpenMatchPaint 25613830bfc7bbc8625eb5dbb74a8bf7ec9eba6127ff81128db6f7d73f2651d3
+OpenMatchExtend 92ae9f3fdb76e7b6d0f4659c5711c7047a278873b83b30ebbc71f03b64b4948c
+OpenMatchRestrict 0e3a535f212fb90a1b0981bdbfdb17acf9507f18481ebeeef789386f949d5bfd
+OpenMatchConnected 99fd8d48e696634af8be80238291fcb36b0a197f9afea8311c2b9173f5384834
+OpenMatchTwo 253b3c353842d4f8c2e7fb19744c1b1b5b5a18378c6dd655ce98a8855c024c86
+OpenMatchSplit 37eb13e9d0ba2da9923bebf997a9bfab0a1d704538c159b9c9605d8e9446aa75
+OpenMatchWord 4a3a28a86c1786089d9f67e06fabd1029dc72ba92f88a07749084d87c8549f69
+OpenMatchModel 78b90c93cca7ab87454ff7a2423c3e2b8a7d9cb6fe388986a4bcd3d13f74404c
+OpenMatchLast 7f360217e6a3148396870d15ab5ae4fd75e67402e0d7bb188ee0ec68a910840a
+OpenMatchStep 4eae18d5230002a51704712c30e8bf2b7d871717635b656361f8a995b7212482
+OpenMatchInduct e7f3f671554d10003d86a703a69917c2cd2fb403b6620d8830fd126375ddb3b6
+OpenMatchProbe 4753d69b0ed989e4998d99df7b34621f32a320dc11096bc7c396cbd77348907d
+OpenMatchDual 48d0b066fdb59c1c91e6ad046beb455ce7ce69611a7cbafe2b4c813af0bb6e15
+OpenMatchRank f6eaa3b506673dbb1e12ae9a432a04b09dac8c196f4e7ab706b82260a26b1693
+OpenMatchImage 8fb848d0772239cc2cce1aabb469dbd6f8912462150373db673839131970d21e
+OpenMatchFinal 475f389b5f2c97e4d24c1b6d7e6647a69f4aa6c65819b3d023f49d1602166678
+OpenMatchAnchor 086651965144ba50727dd47a4ad6f72da5143c2b8ee34e7a1c9fa9822f55ea00
+OpenMatchPackage aaa4067f94f194afbeb89ca1ca8bfac40a438ba1574016f2200b365cb4d1f7ea
+OpenMatchLeave 26c30e54e5b042575467a3732de9721bb0fd01f7fda51b2e6af9343179065497
+OpenMatchRootTest 88e57d3d70d80de6f8dec998b436e67f47e29d453093b52254d3c6a37f9ed68e
+OpenMatchFactor a43f525c9eb0c258daa008f50c0b25554eec669b0cbc261c9dc49562d537aa87
+OpenMatchRootRank 9606a4ca64b5526ef8ff469005c050fff74724cdeeb9e4f84071f2a623f005a5
+OpenMatchReturn 95cdde3bda7a697dd8bb127a427efa235ef03b09c2757986d273f642f03917c3
+OpenMatchAudit e73d861de310bcc81db8320e82b7954c816ee5a135fd971161387a15cb49fd65
+'OpenMatch.Pairs.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.Pairs.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.dropped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.drop_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.mate_remains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.drop_mates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.mates_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.mates_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.splice_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.splice_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.splice_keep' depends on axioms: [propext]
+'OpenMatch.spliced_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.spliced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.agree_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.agree_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.painted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.paint_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.paint_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.linked_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.linked_larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.linked_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.fixed_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.not_linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.two_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.linked_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.first_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.two_less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.bit_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.test_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.remove_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.remove_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.test_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.open_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.scalar_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.too_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.finite_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.away_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.anchored_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.anchored_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.anchored_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMatch.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 48 declarations
+Clean build PASS (local files)
+Inspector cf96adfbbf4eb43e366d749642d449a95de51b490518b2ff44ffd81ccaba4e00
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.drop_mates -> OpenMatch.mate_remains -> OpenMatch.Pairs.inject
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.away_pair -> OpenMatch.Pairs.exchange
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.away_pair -> OpenMatch.dropped
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.away_pair -> OpenMatch.drop_size
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.drop_mates -> OpenMatch.mate_remains
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.drop_mates
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced -> OpenMatch.spliced_one -> OpenMatch.mates_left
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced -> OpenMatch.spliced_one -> OpenMatch.mates_right
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced -> OpenMatch.spliced_one -> OpenMatch.splice_x
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced -> OpenMatch.spliced_one -> OpenMatch.splice_y
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced -> OpenMatch.spliced_one -> OpenMatch.splice_keep
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced -> OpenMatch.spliced_one
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_larger -> OpenMatch.agree_splice
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_larger -> OpenMatch.agree_drop
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_smaller -> OpenMatch.painted
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_smaller -> OpenMatch.paint_q
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_smaller -> OpenMatch.paint_p
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_smaller
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_larger
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_loop -> OpenMatch.not_linked -> OpenMatch.fixed_edge
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_loop -> OpenMatch.not_linked
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_pair -> OpenMatch.linked_two -> OpenMatch.two_vertices
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_pair -> OpenMatch.linked_two
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.two_less
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_pair -> OpenMatch.hit
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_loop -> OpenMatch.miss
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_pair
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_loop
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.factor_bound
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.away_pair
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.preserve
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test -> OpenMatch.anchored
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map -> OpenMatch.anchored_test
+OpenMatch.compression -> OpenMatch.anchored_rank -> OpenMatch.anchored_map
+OpenMatch.compression -> OpenMatch.anchored_rank
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.drop_mates -> OpenMatch.mate_remains -> OpenMatch.Pairs.inject
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.drop_mates -> OpenMatch.mate_remains -> OpenMatch.Pairs.exchange
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.drop_mates -> OpenMatch.dropped
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.two_less -> OpenMatch.drop_size
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.drop_mates -> OpenMatch.mate_remains
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.drop_mates
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced -> OpenMatch.spliced_one -> OpenMatch.mates_left
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced -> OpenMatch.spliced_one -> OpenMatch.mates_right
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced -> OpenMatch.spliced_one -> OpenMatch.splice_x
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced -> OpenMatch.spliced_one -> OpenMatch.splice_y
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced -> OpenMatch.spliced_one -> OpenMatch.splice_keep
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced -> OpenMatch.spliced_one
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_larger -> OpenMatch.agree_splice
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_larger -> OpenMatch.agree_drop
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_smaller -> OpenMatch.painted
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_smaller -> OpenMatch.paint_q
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_smaller -> OpenMatch.paint_p
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_smaller
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_larger
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_loop -> OpenMatch.not_linked -> OpenMatch.fixed_edge
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_loop -> OpenMatch.not_linked
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_pair -> OpenMatch.linked_two -> OpenMatch.two_vertices
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_pair -> OpenMatch.linked_two
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.first_pair
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.two_less
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_pair -> OpenMatch.hit
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_loop -> OpenMatch.miss
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_pair
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_loop
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required -> OpenMatch.factor_bound
+OpenMatch.finite_compression -> OpenMatch.too_small -> OpenMatch.required
+OpenMatch.too_small -> OpenMatch.required
+OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates
+OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test
+OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next
+OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_loop
+OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit
+OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced -> OpenMatch.spliced_one
+OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_smaller
+OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_larger
+OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.first_pair
+OpenMatch.too_small -> OpenMatch.required -> OpenMatch.coordinates -> OpenMatch.scalar_test -> OpenMatch.open_test -> OpenMatch.two_less
+OpenMatch.anchored_test -> OpenMatch.anchored
+OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.away_pair
+OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.preserve
+OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced -> OpenMatch.spliced_one -> OpenMatch.splice_x
+OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.spliced -> OpenMatch.spliced_one -> OpenMatch.splice_y
+OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_smaller -> OpenMatch.painted
+OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_smaller -> OpenMatch.paint_q
+OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_smaller -> OpenMatch.paint_p
+OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_larger -> OpenMatch.agree_splice
+OpenMatch.anchored_test -> OpenMatch.anchored -> OpenMatch.test_next -> OpenMatch.remove_hit -> OpenMatch.bit_drop -> OpenMatch.linked_splice -> OpenMatch.linked_larger -> OpenMatch.agree_drop
+Proof term paths PASS: 100
+Local module replay PASS 29
+leanchecker --fresh OpenMatchAudit
+replaying OpenMatchAudit with --fresh
+Kernel replay PASS

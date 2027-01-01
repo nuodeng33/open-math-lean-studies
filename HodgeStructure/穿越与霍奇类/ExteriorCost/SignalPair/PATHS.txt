@@ -1,0 +1,65 @@
+import MoChoice
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SignalPair."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SignalPair.limit ``SignalPair.level_sum
+  proofChain env ``SignalPair.limit ``SignalPair.diff
+  proofChain env ``SignalPair.limit ``SignalPair.zero_odd
+  proofChain env ``SignalPair.limit ``SignalPair.fixed_signs
+  proofChain env ``SignalPair.limit ``SignalPair.label_sgn
+  proofChain env ``SignalPair.limit ``SignalPair.label_inj
+  proofChain env ``SignalPair.limit ``SignalPair.produce
+  proofChain env ``SignalPair.limit ``SignalPair.factor
+  proofChain env ``SignalPair.limit ``SignalPair.coverage
+  proofChain env ``SignalPair.limit ``SignalPair.tight
+  proofChain env ``SignalPair.limit ``SignalPair.parity
+  proofChain env ``SignalPair.limit ``SignalPair.upper
+  proofChain env ``SignalPair.limit ``SignalPair.necessary
+  proofChain env ``SignalPair.limit ``SignalPair.constant
+  proofChain env ``SignalPair.limit ``SignalPair.threshold
+  proofChain env ``SignalPair.limit ``SignalPair.exact_price
+  proofChain env ``SignalPair.limit ``SignalPair.raise_two
+  proofChain env ``SignalPair.limit ``SignalPair.rigid
+  proofChain env ``SignalPair.limit ``SignalPair.flipped
+  proofChain env ``SignalPair.limit ``SignalPair.kernel
+  proofChain env ``SignalPair.limit ``SignalPair.checks
+  proofChain env ``SignalPair.limit ``SignalPair.ready
+  proofChain env ``SignalPair.limit ``SignalPair.select
+  proofChain env ``SignalPair.limit ``SignalPair.bits
+  proofChain env ``SignalPair.limit ``SignalPair.plus
+  proofChain env ``SignalPair.limit ``SignalPair.extend
+  proofChain env ``SignalPair.limit ``SignalPair.available
+  proofChain env ``SignalPair.limit ``SignalPair.joint
+  proofChain env ``SignalPair.limit ``SignalPair.all_counts
+  proofChain env ``SignalPair.limit ``SignalPair.many
+  proofChain env ``SignalPair.limit ``SignalPair.cursor
+  proofChain env ``SignalPair.limit ``SignalPair.coincide
+  proofChain env ``SignalPair.ordinary ``SignalPair.basic
+  proofChain env ``SignalPair.short ``SignalPair.first_two
+  proofChain env ``SignalPair.construction ``SignalPair.raise_two
+  proofChain env ``SignalPair.construction ``SignalPair.select
+  proofChain env ``SignalPair.construction ``SignalPair.ready

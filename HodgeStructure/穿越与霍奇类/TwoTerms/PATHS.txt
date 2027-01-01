@@ -1,0 +1,67 @@
+import TwoTermsFinal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["TwoTerms."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.fixed
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.increase
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.plus
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.minus
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.push_left
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.shift
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.affine
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.affine_power
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.interpolate
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.short_word
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.across
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.part_identity
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.part_bound
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.inverse_bound
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.right_inverse
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.inverse_step
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.dual_rule
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.values
+  proofChain env ``TwoTerms.two_terms ``TwoTerms.terminate
+  proofChain env ``TwoTerms.right_inverse ``TwoTerms.short_word
+  proofChain env ``TwoTerms.right_inverse ``TwoTerms.across
+  proofChain env ``TwoTerms.right_inverse ``TwoTerms.part_identity
+  proofChain env ``TwoTerms.right_inverse ``TwoTerms.interpolate
+  proofChain env ``TwoTerms.right_inverse ``TwoTerms.affine_power
+  proofChain env ``TwoTerms.right_inverse ``TwoTerms.push_left
+  proofChain env ``TwoTerms.right_inverse ``TwoTerms.shift
+  proofChain env ``TwoTerms.right_inverse ``TwoTerms.minus
+  proofChain env ``TwoTerms.right_inverse ``TwoTerms.fixed
+  proofChain env ``TwoTerms.right_inverse ``TwoTerms.increase
+  proofChain env ``TwoTerms.terminate ``TwoTerms.values
+  proofChain env ``TwoTerms.terminate ``TwoTerms.dual_rule
+  proofChain env ``TwoTerms.terminate ``TwoTerms.inverse_step
+  proofChain env ``TwoTerms.inverse_bound ``TwoTerms.affine
+  proofChain env ``TwoTerms.inverse_bound ``TwoTerms.shift
+  proofChain env ``TwoTerms.inverse_bound ``TwoTerms.push_left
+  proofChain env ``TwoTerms.inverse_bound ``TwoTerms.plus
+  proofChain env ``TwoTerms.inverse_bound ``TwoTerms.part_bound
+  proofChain env ``TwoTerms.inverse_bound ``TwoTerms.minus

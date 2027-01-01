@@ -1,0 +1,46 @@
+import PrymAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSPrym." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSPrym."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSPrym.full_turn ``KSPrym.conjugacy
+  proofChain env ``KSPrym.full_turn ``KSPrym.preserved
+  proofChain env ``KSPrym.full_turn ``KSPrym.jump_image
+  proofChain env ``KSPrym.full_turn ``KSPrym.jump_on_pair
+  proofChain env ``KSPrym.full_turn ``KSPrym.pair_eigen
+  proofChain env ``KSPrym.both_zero ``KSPrym.extend_bound
+  proofChain env ``KSPrym.both_zero ``KSPrym.triple_inj
+  proofChain env ``KSPrym.both_zero ``KSPrym.short_bound
+  proofChain env ``KSPrym.both_zero ``KSPrym.enters
+  proofChain env ``KSPrym.both_zero ``KSPrym.extends_one
+  proofChain env ``KSPrym.both_zero ``KSPrym.one_zero
+  proofChain env ``KSPrym.sizes ``KSPrym.at_zero
+  proofChain env ``KSPrym.sizes ``KSPrym.at_minus
+  proofChain env ``KSPrym.narrow ``KSPrym.endomorphism
+  proofChain env ``KSPrym.narrow ``KSPrym.kernel_end
+  proofChain env ``KSPrym.narrow ``KSPrym.no_weight_overlap
+  proofChain env ``KSPrym.first_pair ``KSPrym.charge

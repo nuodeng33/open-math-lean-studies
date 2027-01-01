@@ -1,0 +1,58 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+AbelVolumeTail 063362a67f30e29f21837e5381d4cc1752fddcd25076959b4898a4b7c11b52bb
+AbelVolumeAction 4b34e5224f901281f5580527fc6c053ed3794451807fa5d35cbbd65635025821
+AbelVolumePeak b55fdd46de10263955c117c7717b15119f266f6963feee87b5979ad3bd41812c
+AbelVolumeJumps 8f9d27f8eb0a2f5ac5fede05c500a39c8802c9f93c60f19c8c13f62761db9d62
+AbelVolumeMain 19d4827d0ab662b8dbf64d1c3c64789bdf71d85d3018298ff3f30f0d5c9283cc
+AbelVolumeAudit 53700ed7d009abdd9302a16a5ee94948e6af1850eec60b919a2a7b3697dbf8b3
+'AbelVolume.SignedTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.finite_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.at_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.first_order' depends on axioms: [propext]
+'AbelVolume.constant_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.integral_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.integral_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.only_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.inserted_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.linear_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.linear_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.jumps_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.jumps_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.jumps_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.macdonald' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelVolume.square_zero' does not depend on any axioms
+'AbelVolume.indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 21 declarations
+Clean build PASS (local files)
+Inspector 53cba9a1c380666ed5de1f8760615239cd6d7e6aa44848d9dfeb4d724f4af9fa
+AbelVolume.indicator -> AbelVolume.SignedTail
+AbelVolume.indicator -> AbelVolume.peak -> AbelVolume.inserted_tail -> AbelVolume.at_top -> AbelVolume.finite_difference -> AbelVolume.step
+AbelVolume.indicator -> AbelVolume.peak -> AbelVolume.inserted_tail -> AbelVolume.at_top -> AbelVolume.finite_difference -> AbelVolume.second
+AbelVolume.indicator -> AbelVolume.peak -> AbelVolume.inserted_tail -> AbelVolume.at_top -> AbelVolume.finite_difference
+AbelVolume.indicator -> AbelVolume.peak -> AbelVolume.inserted_tail -> AbelVolume.at_top
+AbelVolume.indicator -> AbelVolume.peak -> AbelVolume.first_order
+AbelVolume.indicator -> AbelVolume.peak -> AbelVolume.constant_square
+AbelVolume.indicator -> AbelVolume.peak -> AbelVolume.inserted_tail -> AbelVolume.integral_action
+AbelVolume.indicator -> AbelVolume.peak -> AbelVolume.inserted_tail -> AbelVolume.integral_product
+AbelVolume.indicator -> AbelVolume.peak -> AbelVolume.only_peak
+AbelVolume.indicator -> AbelVolume.peak -> AbelVolume.inserted_tail
+AbelVolume.indicator -> AbelVolume.peak
+AbelVolume.indicator -> AbelVolume.jumps
+AbelVolume.indicator -> AbelVolume.jumps_degree -> AbelVolume.linear_degree
+AbelVolume.indicator -> AbelVolume.jumps_top -> AbelVolume.linear_top
+AbelVolume.indicator -> AbelVolume.jumps_degree
+AbelVolume.indicator -> AbelVolume.jumps_top
+AbelVolume.indicator -> AbelVolume.jumps_integral
+AbelVolume.indicator -> AbelVolume.macdonald
+AbelVolume.indicator -> AbelVolume.square_zero
+Proof term paths PASS: 20
+Local module replay PASS 6
+leanchecker --fresh AbelVolumeAudit
+replaying AbelVolumeAudit with --fresh
+Kernel replay PASS

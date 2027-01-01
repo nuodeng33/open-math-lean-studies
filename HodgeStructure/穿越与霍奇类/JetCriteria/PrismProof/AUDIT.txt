@@ -1,0 +1,110 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PrismRows d9c976309ffdf659729d9a4d7cb28827c75bd1ae1a90b6e9a8466848cf29b5c8
+PrismMotion 81b3fdc642dd5a7cf4269b996e9343b6bed576e396d3a2871d77660717cdc92c
+PrismStable 7e8eaf70427c04cae880e20a396fb95ddce777f090254f279d7d293fabcbd0d4
+PrismPath 748c8fbe42a7030e9c43988a7f5d8b1ff33fb04a7c181cb5ec123dcd784d5302
+PrismClose 08310d22abf694247994138e0dd6a6fdf7e8fd2f6b2bd73f3a3bbf43ff0ba76c
+PrismInfinity a68257ef2df863f832b6b0c66817e7ff6f570288ec8f7244c73c331f2a871e0e
+PrismBoundary 8bf9074f9bd2d24ed69c671e2f6ee010c31cb1577653301f3b137c926ae59d9c
+PrismRank 524966f961dfdb1c5e1488b237fefc6ce533b4050b2e05dfa5f636136b2476f9
+PrismLocal efe10cca48494fa462a01856b0d949c34cdd633a84c158cb993109a6772e130e
+PrismMain 8b56c6e137c967837f0f8ffd2955d9bcf264c6cd9433fb8cc691843d9c5da3a3
+PrismAudit 0defaa003b8702453b128d6da183ed8350786d596afef765d6876b9e75f544fe
+'Prism.level_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.same_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.move_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.row_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.in_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.chord_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.chord_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.braid_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.carry_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.everything' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.followed_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.followed_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.followed_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.follow_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.follow_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.chord_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.path_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.choose_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.close_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.parabolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.sweep_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.sweep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.path_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.projection_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.infinity_on_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.closed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.full_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.embed_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.origin_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.origin_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.output_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.no_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.row_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.displacement_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.jump_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.jump_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.double_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.nil_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.finite_linear_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 44 declarations
+Clean build PASS (local files)
+Inspector f4855f934c809b05f299f4149a18a9240b6d8f3033f4ec9f9e6626c47cb80b52
+Prism.finite_linear_data -> Prism.dimension -> Prism.full_boundary -> Prism.level_mem
+Prism.finite_linear_data -> Prism.double_move -> Prism.same_level
+Prism.finite_linear_data -> Prism.double_move -> Prism.move_self
+Prism.finite_linear_data -> Prism.double_move -> Prism.chord_levels -> Prism.row_mem
+Prism.finite_linear_data -> Prism.irreducible -> Prism.chord_stable -> Prism.in_chord
+Prism.finite_linear_data -> Prism.double_move -> Prism.chord_levels
+Prism.finite_linear_data -> Prism.irreducible -> Prism.chord_stable
+Prism.finite_linear_data -> Prism.braid_value -> Prism.adjacent
+Prism.finite_linear_data -> Prism.braid_value
+Prism.finite_linear_data -> Prism.irreducible -> Prism.all_rows -> Prism.carry -> Prism.carry_hit
+Prism.finite_linear_data -> Prism.irreducible -> Prism.all_rows -> Prism.carry
+Prism.finite_linear_data -> Prism.irreducible -> Prism.all_rows -> Prism.everything
+Prism.finite_linear_data -> Prism.irreducible -> Prism.all_rows
+Prism.finite_linear_data -> Prism.irreducible
+Prism.finite_linear_data -> Prism.horizon -> Prism.horizon._proof_1 -> Prism.followed_add
+Prism.finite_linear_data -> Prism.infinity_on_jumps -> Prism.projection_eq -> Prism.followed_neg
+Prism.finite_linear_data -> Prism.horizon -> Prism.horizon._proof_2 -> Prism.followed_smul
+Prism.finite_linear_data -> Prism.dimension -> Prism.output_range -> Prism.parabolic -> Prism.close_suffix -> Prism.follow_tail
+Prism.finite_linear_data -> Prism.dimension -> Prism.output_range -> Prism.parabolic -> Prism.chord_closes -> Prism.follow_row
+Prism.finite_linear_data -> Prism.dimension -> Prism.output_range -> Prism.parabolic -> Prism.chord_closes
+Prism.finite_linear_data -> Prism.dimension -> Prism.output_range -> Prism.parabolic -> Prism.close_suffix -> Prism.path_sub
+Prism.finite_linear_data -> Prism.dimension -> Prism.output_range -> Prism.parabolic -> Prism.close_suffix -> Prism.choose_step
+Prism.finite_linear_data -> Prism.dimension -> Prism.output_range -> Prism.parabolic -> Prism.close_suffix
+Prism.finite_linear_data -> Prism.dimension -> Prism.output_range -> Prism.parabolic
+Prism.finite_linear_data -> Prism.sweep_eq -> Prism.sweep_tail
+Prism.finite_linear_data -> Prism.sweep_eq
+Prism.finite_linear_data -> Prism.dimension -> Prism.full_boundary -> Prism.path_jumps
+Prism.finite_linear_data -> Prism.infinity_on_jumps -> Prism.projection_eq
+Prism.finite_linear_data -> Prism.infinity_on_jumps
+Prism.finite_linear_data -> Prism.dimension -> Prism.output_range -> Prism.closed_iff
+Prism.finite_linear_data -> Prism.dimension -> Prism.full_boundary
+Prism.finite_linear_data -> Prism.dimension -> Prism.origin_range -> Prism.embed_obstruction
+Prism.finite_linear_data -> Prism.dimension -> Prism.origin_inj
+Prism.finite_linear_data -> Prism.dimension -> Prism.origin_range
+Prism.finite_linear_data -> Prism.dimension -> Prism.output_range
+Prism.finite_linear_data -> Prism.jump_rank -> Prism.row_inj -> Prism.no_line
+Prism.finite_linear_data -> Prism.jump_rank -> Prism.row_inj
+Prism.finite_linear_data -> Prism.displacement_eq
+Prism.finite_linear_data -> Prism.jump_rank -> Prism.jump_range
+Prism.finite_linear_data -> Prism.jump_rank
+Prism.finite_linear_data -> Prism.double_move
+Prism.finite_linear_data -> Prism.nil_jump
+Prism.finite_linear_data -> Prism.dimension
+Proof term paths PASS: 43
+Local module replay PASS 11
+leanchecker --fresh PrismAudit
+replaying PrismAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3671
