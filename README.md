@@ -2,7 +2,7 @@
 
 [Minrui Xu](https://orcid.org/0009-0004-9123-7093) · [O45 preprint](https://doi.org/10.5281/zenodo.25077103) · [Original Lean sources](https://github.com/nuodeng33/open-math-lean-studies/tree/942a443e9148528cafe9153993db879b139eb929/NeuralNetworkResearch/Formal)
 
-When must every optimal dictionary recover the prescribed directions? The first theorem gives a finite decision procedure for a planar source. The second gives a fixed example in which changing the training penalty changes what can be guaranteed about **every** optimal interpreter. The [MAIS discussion](https://github.com/Math-for-AI-Safety/MAIS/issues/62#issuecomment-7606462849) supplies problem context. The two results selected in [comparator.json](comparator.json) are from the preprint linked above. Later extensions are outside this selection.
+When must every optimal dictionary recover the prescribed directions? The first theorem gives a finite decision procedure for a planar source. The second gives a fixed example in which changing the training penalty changes what can be guaranteed about **every** optimal interpreter. The [MAIS discussion](https://github.com/Math-for-AI-Safety/MAIS/issues/62#issuecomment-7606462849) supplies problem context. The two results selected in [comparator.o45.json](comparator.o45.json) are from the preprint linked above. Later extensions are outside this selection.
 
 ## 1. A decision for four signed axes
 
