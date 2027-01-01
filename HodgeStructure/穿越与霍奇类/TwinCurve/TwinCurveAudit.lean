@@ -1,0 +1,32 @@
+import TwinCurveObstruction
+
+#print axioms TwinCurve.double_eq
+#print axioms TwinCurve.lift_eq
+#print axioms TwinCurve.cube_eq
+#print axioms TwinCurve.duplicates
+#print axioms TwinCurve.exchange
+#print axioms TwinCurve.square
+#print axioms TwinCurve.inverse_comm
+#print axioms TwinCurve.inv_cube
+#print axioms TwinCurve.invert
+#print axioms TwinCurve.good_double
+#print axioms TwinCurve.shift_eq
+#print axioms TwinCurve.ker_iff
+#print axioms TwinCurve.joint_iff
+#print axioms TwinCurve.eigen_cubic
+#print axioms TwinCurve.joint_first
+#print axioms TwinCurve.shift_pair
+#print axioms TwinCurve.power_pair
+#print axioms TwinCurve.reduced_double
+#print axioms TwinCurve.annihilates
+#print axioms TwinCurve.factor_minus
+#print axioms TwinCurve.power_minus
+#print axioms TwinCurve.single_minus
+#print axioms TwinCurve.generalized
+#print axioms TwinCurve.joint_formula
+#print axioms TwinCurve.extraction
+#print axioms TwinCurve.same_dimension
+#print axioms TwinCurve.negative_size
+#print axioms TwinCurve.apart
+#print axioms TwinCurve.opposite_witness
+#print axioms TwinCurve.not_positive

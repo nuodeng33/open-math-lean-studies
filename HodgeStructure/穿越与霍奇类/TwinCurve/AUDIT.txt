@@ -1,0 +1,110 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TwinCurveBase 3758ef1003bc622439d24de2052ea86956b1f399e3b86aa863aa65684761275d
+TwinCurveCube d4a14fd13cca9143bdea148aff2f9ae6f009d78cbc725a595b9cc930c6c939d4
+TwinCurveBranch e205c27ab0a4fe9dc74871444332e8c0bfc7f600a5b0d12caabee7181216ae45
+TwinCurveInvert 1606d17f5889be3d511204b83aa70379ed19f55790fa5f74ff5d78e7bd1649f6
+TwinCurveOutput f4c4f1412a65418098b477d8a461d33b11c83840277c55041312a86f00791a99
+TwinCurveSplit f6950488095033738d9238fbc970875dc84c4103b79d3ee67f302fa516e48d65
+TwinCurveShift acaac31f4d8f1a3a865cf4458c6a6dc10390e18ba38d76bc00695697d507c8d3
+TwinCurveIterate 0a678bd6c84bd273eaec43dd8a6df21f0d7f7f273612cc3adde695cb5ec7d0bf
+TwinCurveJoint e62d9e7f75c29200e2d0781bbb01c0da4eceec7723b39858418dcd04eb397208
+TwinCurveFinite 51bc423357fa6f3535595e375fc5c3a07b80f03d6dac1d8ea5a0066c07aa0e80
+TwinCurveSign 3afed526d368d1401b5bb079165a3f0ac60905e093d09091709ed0e073cf2171
+TwinCurveObstruction 2de301a1a24b42d394b449875a3da3917405a5e98d3ee477439e51203bf10276
+TwinCurveAudit 66589980649db4b448b5efd9766f355b1db8d737fa96cabc8c94619b890a3385
+'TwinCurve.double_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.lift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.cube_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.duplicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.inverse_comm' does not depend on any axioms
+'TwinCurve.inv_cube' depends on axioms: [propext]
+'TwinCurve.invert' depends on axioms: [propext]
+'TwinCurve.good_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.shift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.ker_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.eigen_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.joint_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.shift_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.power_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.reduced_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.factor_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.power_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.single_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.generalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.joint_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.same_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.negative_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.opposite_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinCurve.not_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 30 declarations
+Clean build PASS (local files)
+Inspector b51d95037c0eaad52de93c731caa9843dd569c0e6bfc79add5fe0ee49c10a50b
+TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula
+TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.joint_first
+TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.generalized
+TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.generalized -> TwinCurve.eigen_cubic
+TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.generalized -> TwinCurve.single_minus
+TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.generalized -> TwinCurve.single_minus -> TwinCurve.power_minus
+TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.generalized -> TwinCurve.single_minus -> TwinCurve.power_minus -> TwinCurve.factor_minus
+TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.good_double
+TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.good_double -> TwinCurve.square
+TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.good_double -> TwinCurve.exchange
+TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.reduced_double
+TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.reduced_double -> TwinCurve.power_pair
+TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.reduced_double -> TwinCurve.power_pair -> TwinCurve.shift_pair
+TwinCurve.same_dimension -> TwinCurve.extraction
+TwinCurve.negative_size -> TwinCurve.same_dimension
+TwinCurve.negative_size -> TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula
+TwinCurve.negative_size -> TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.joint_first
+TwinCurve.negative_size -> TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.generalized
+TwinCurve.negative_size -> TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.generalized -> TwinCurve.eigen_cubic
+TwinCurve.negative_size -> TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.generalized -> TwinCurve.single_minus
+TwinCurve.negative_size -> TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.generalized -> TwinCurve.single_minus -> TwinCurve.power_minus
+TwinCurve.negative_size -> TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.generalized -> TwinCurve.single_minus -> TwinCurve.power_minus -> TwinCurve.factor_minus
+TwinCurve.negative_size -> TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.good_double
+TwinCurve.negative_size -> TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.good_double -> TwinCurve.square
+TwinCurve.negative_size -> TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.good_double -> TwinCurve.exchange
+TwinCurve.negative_size -> TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.reduced_double
+TwinCurve.negative_size -> TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.reduced_double -> TwinCurve.power_pair
+TwinCurve.negative_size -> TwinCurve.same_dimension -> TwinCurve.extraction -> TwinCurve.joint_formula -> TwinCurve.reduced_double -> TwinCurve.power_pair -> TwinCurve.shift_pair
+TwinCurve.apart -> TwinCurve.joint_formula
+TwinCurve.apart -> TwinCurve.joint_formula -> TwinCurve.joint_first
+TwinCurve.apart -> TwinCurve.joint_formula -> TwinCurve.generalized
+TwinCurve.apart -> TwinCurve.joint_formula -> TwinCurve.generalized -> TwinCurve.eigen_cubic
+TwinCurve.apart -> TwinCurve.joint_formula -> TwinCurve.generalized -> TwinCurve.single_minus
+TwinCurve.apart -> TwinCurve.joint_formula -> TwinCurve.generalized -> TwinCurve.single_minus -> TwinCurve.power_minus
+TwinCurve.apart -> TwinCurve.joint_formula -> TwinCurve.generalized -> TwinCurve.single_minus -> TwinCurve.power_minus -> TwinCurve.factor_minus
+TwinCurve.apart -> TwinCurve.joint_formula -> TwinCurve.good_double
+TwinCurve.apart -> TwinCurve.joint_formula -> TwinCurve.good_double -> TwinCurve.square
+TwinCurve.apart -> TwinCurve.joint_formula -> TwinCurve.good_double -> TwinCurve.exchange
+TwinCurve.apart -> TwinCurve.joint_formula -> TwinCurve.reduced_double
+TwinCurve.apart -> TwinCurve.joint_formula -> TwinCurve.reduced_double -> TwinCurve.power_pair
+TwinCurve.apart -> TwinCurve.joint_formula -> TwinCurve.reduced_double -> TwinCurve.power_pair -> TwinCurve.shift_pair
+TwinCurve.not_positive -> TwinCurve.opposite_witness
+TwinCurve.not_positive -> TwinCurve.opposite_witness -> TwinCurve.joint_first
+TwinCurve.not_positive -> TwinCurve.opposite_witness -> TwinCurve.joint_first -> TwinCurve.eigen_cubic
+TwinCurve.invert -> TwinCurve.inv_cube
+TwinCurve.invert -> TwinCurve.inverse_comm
+TwinCurve.joint_formula -> TwinCurve.good_double
+TwinCurve.joint_formula -> TwinCurve.reduced_double
+TwinCurve.joint_formula -> TwinCurve.reduced_double -> TwinCurve.power_pair
+TwinCurve.joint_formula -> TwinCurve.generalized
+TwinCurve.joint_formula -> TwinCurve.generalized -> TwinCurve.single_minus
+TwinCurve.joint_formula -> TwinCurve.generalized -> TwinCurve.single_minus -> TwinCurve.power_minus
+TwinCurve.joint_formula -> TwinCurve.generalized -> TwinCurve.single_minus -> TwinCurve.power_minus -> TwinCurve.factor_minus
+TwinCurve.joint_formula -> TwinCurve.joint_first
+TwinCurve.good_double -> TwinCurve.square
+TwinCurve.good_double -> TwinCurve.exchange
+Proof term paths PASS: 56
+Local module replay PASS 13
+leanchecker --fresh TwinCurveAudit
+replaying TwinCurveAudit with --fresh
+Kernel replay PASS

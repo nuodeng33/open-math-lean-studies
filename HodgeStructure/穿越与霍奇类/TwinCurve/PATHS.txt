@@ -1,0 +1,85 @@
+import TwinCurveObstruction
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["TwinCurve."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``TwinCurve.same_dimension ``TwinCurve.joint_formula
+  proofChain env ``TwinCurve.same_dimension ``TwinCurve.joint_first
+  proofChain env ``TwinCurve.same_dimension ``TwinCurve.generalized
+  proofChain env ``TwinCurve.same_dimension ``TwinCurve.eigen_cubic
+  proofChain env ``TwinCurve.same_dimension ``TwinCurve.single_minus
+  proofChain env ``TwinCurve.same_dimension ``TwinCurve.power_minus
+  proofChain env ``TwinCurve.same_dimension ``TwinCurve.factor_minus
+  proofChain env ``TwinCurve.same_dimension ``TwinCurve.good_double
+  proofChain env ``TwinCurve.same_dimension ``TwinCurve.square
+  proofChain env ``TwinCurve.same_dimension ``TwinCurve.exchange
+  proofChain env ``TwinCurve.same_dimension ``TwinCurve.reduced_double
+  proofChain env ``TwinCurve.same_dimension ``TwinCurve.power_pair
+  proofChain env ``TwinCurve.same_dimension ``TwinCurve.shift_pair
+  proofChain env ``TwinCurve.same_dimension ``TwinCurve.extraction
+  proofChain env ``TwinCurve.negative_size ``TwinCurve.same_dimension
+  proofChain env ``TwinCurve.negative_size ``TwinCurve.joint_formula
+  proofChain env ``TwinCurve.negative_size ``TwinCurve.joint_first
+  proofChain env ``TwinCurve.negative_size ``TwinCurve.generalized
+  proofChain env ``TwinCurve.negative_size ``TwinCurve.eigen_cubic
+  proofChain env ``TwinCurve.negative_size ``TwinCurve.single_minus
+  proofChain env ``TwinCurve.negative_size ``TwinCurve.power_minus
+  proofChain env ``TwinCurve.negative_size ``TwinCurve.factor_minus
+  proofChain env ``TwinCurve.negative_size ``TwinCurve.good_double
+  proofChain env ``TwinCurve.negative_size ``TwinCurve.square
+  proofChain env ``TwinCurve.negative_size ``TwinCurve.exchange
+  proofChain env ``TwinCurve.negative_size ``TwinCurve.reduced_double
+  proofChain env ``TwinCurve.negative_size ``TwinCurve.power_pair
+  proofChain env ``TwinCurve.negative_size ``TwinCurve.shift_pair
+  proofChain env ``TwinCurve.apart ``TwinCurve.joint_formula
+  proofChain env ``TwinCurve.apart ``TwinCurve.joint_first
+  proofChain env ``TwinCurve.apart ``TwinCurve.generalized
+  proofChain env ``TwinCurve.apart ``TwinCurve.eigen_cubic
+  proofChain env ``TwinCurve.apart ``TwinCurve.single_minus
+  proofChain env ``TwinCurve.apart ``TwinCurve.power_minus
+  proofChain env ``TwinCurve.apart ``TwinCurve.factor_minus
+  proofChain env ``TwinCurve.apart ``TwinCurve.good_double
+  proofChain env ``TwinCurve.apart ``TwinCurve.square
+  proofChain env ``TwinCurve.apart ``TwinCurve.exchange
+  proofChain env ``TwinCurve.apart ``TwinCurve.reduced_double
+  proofChain env ``TwinCurve.apart ``TwinCurve.power_pair
+  proofChain env ``TwinCurve.apart ``TwinCurve.shift_pair
+  proofChain env ``TwinCurve.not_positive ``TwinCurve.opposite_witness
+  proofChain env ``TwinCurve.not_positive ``TwinCurve.joint_first
+  proofChain env ``TwinCurve.not_positive ``TwinCurve.eigen_cubic
+  proofChain env ``TwinCurve.invert ``TwinCurve.inv_cube
+  proofChain env ``TwinCurve.invert ``TwinCurve.inverse_comm
+  proofChain env ``TwinCurve.joint_formula ``TwinCurve.good_double
+  proofChain env ``TwinCurve.joint_formula ``TwinCurve.reduced_double
+  proofChain env ``TwinCurve.joint_formula ``TwinCurve.power_pair
+  proofChain env ``TwinCurve.joint_formula ``TwinCurve.generalized
+  proofChain env ``TwinCurve.joint_formula ``TwinCurve.single_minus
+  proofChain env ``TwinCurve.joint_formula ``TwinCurve.power_minus
+  proofChain env ``TwinCurve.joint_formula ``TwinCurve.factor_minus
+  proofChain env ``TwinCurve.joint_formula ``TwinCurve.joint_first
+  proofChain env ``TwinCurve.good_double ``TwinCurve.square
+  proofChain env ``TwinCurve.good_double ``TwinCurve.exchange

@@ -1,0 +1,79 @@
+import HpPoint
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["HiggsPower."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``HiggsPower.orbit ``HiggsPower.see
+  proofChain env ``HiggsPower.orbit ``HiggsPower.arc
+  proofChain env ``HiggsPower.orbit ``HiggsPower.gap
+  proofChain env ``HiggsPower.orbit ``HiggsPower.mirror
+  proofChain env ``HiggsPower.orbit ``HiggsPower.all
+  proofChain env ``HiggsPower.orbit ``HiggsPower.base
+  proofChain env ``HiggsPower.orbit ``HiggsPower.large
+  proofChain env ``HiggsPower.orbit ``HiggsPower.step
+  proofChain env ``HiggsPower.orbit ``HiggsPower.six
+  proofChain env ``HiggsPower.orbit ``HiggsPower.five
+  proofChain env ``HiggsPower.orbit ``HiggsPower.small
+  proofChain env ``HiggsPower.orbit ``HiggsPower.mod_value
+  proofChain env ``HiggsPower.testModel ``HiggsPower.orbit
+  proofChain env ``HiggsPower.smallCover ``HiggsPower.testModel
+  proofChain env ``HiggsPower.smallCover ``HiggsPower.orbit
+  proofChain env ``HiggsPower.single ``HiggsPower.testModel
+  proofChain env ``HiggsPower.single ``HiggsPower.orbit
+  proofChain env ``HiggsPower.noPair ``HiggsPower.testModel
+  proofChain env ``HiggsPower.noPair ``HiggsPower.orbit
+  proofChain env ``HiggsPower.fromThree ``HiggsPower.row
+  proofChain env ``HiggsPower.fromThree ``HiggsPower.cone
+  proofChain env ``HiggsPower.toThree ``HiggsPower.row
+  proofChain env ``HiggsPower.toThree ``HiggsPower.cone
+  proofChain env ``HiggsPower.toThree ``HiggsPower.reverse
+  proofChain env ``HiggsPower.rayBack ``HiggsPower.toThree
+  proofChain env ``HiggsPower.rayBack ``HiggsPower.row
+  proofChain env ``HiggsPower.rayBack ``HiggsPower.cone
+  proofChain env ``HiggsPower.rayBack ``HiggsPower.reverse
+  proofChain env ``HiggsPower.rayBack ``HiggsPower.line
+  proofChain env ``HiggsPower.rayBack ``HiggsPower.expand
+  proofChain env ``HiggsPower.rayBack ``HiggsPower.rationalPoint
+  proofChain env ``HiggsPower.freshPoint ``HiggsPower.unfoldShift
+  proofChain env ``HiggsPower.fromJet ``HiggsPower.primeShift
+  proofChain env ``HiggsPower.unique ``HiggsPower.scalar
+  proofChain env ``HiggsPower.unique ``HiggsPower.resolve
+  proofChain env ``HiggsPower.signal ``HiggsPower.resolve
+  proofChain env ``HiggsPower.rotations ``HiggsPower.signal
+  proofChain env ``HiggsPower.compare ``HiggsPower.fromJet
+  proofChain env ``HiggsPower.compare ``HiggsPower.primeShift
+  proofChain env ``HiggsPower.localTest ``HiggsPower.unique
+  proofChain env ``HiggsPower.localTest ``HiggsPower.scalar
+  proofChain env ``HiggsPower.localTest ``HiggsPower.resolve
+  proofChain env ``HiggsPower.localTest ``HiggsPower.compare
+  proofChain env ``HiggsPower.localTest ``HiggsPower.primeShift
+  proofChain env ``HiggsPower.localTest ``HiggsPower.fromJet
+  proofChain env ``HiggsPower.readThree ``HiggsPower.compare
+  proofChain env ``HiggsPower.readThree ``HiggsPower.fromJet
+  proofChain env ``HiggsPower.readThree ``HiggsPower.primeShift
+  proofChain env ``HiggsPower.readThree ``HiggsPower.rotations
+  proofChain env ``HiggsPower.readThree ``HiggsPower.signal
+  proofChain env ``HiggsPower.readThree ``HiggsPower.resolve
