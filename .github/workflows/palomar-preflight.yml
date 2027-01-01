@@ -2,18 +2,18 @@ name: TR19 Palomar mechanical preflight
 on:
   push:
     branches:
-      - "palomar/tr19-20270101-r02"
+      - "palomar/tr19-isolated-20270101-r03"
 permissions:
   contents: read
 jobs:
-  full-tr19:
-    if: github.event.created == true && github.ref == 'refs/heads/palomar/tr19-20270101-r02'
+  palomar-preflight:
+    if: github.event.created == true && github.ref == 'refs/heads/palomar/tr19-isolated-20270101-r03'
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
-      request_id: tr1900027r02
+      request_id: tr1900027u03
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"comparator_config_path":"comparator.tr19.json","authorization_relationship":"I am a responsible author or maintainer"}'
