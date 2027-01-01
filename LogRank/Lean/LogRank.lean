@@ -154,3 +154,6 @@ public import LogRank.SieveSharp
 public import LogRank.GlideAimDim
 public import LogRank.FacetFlowScale
 public import LogRank.FacetFlowJoint
+public import LogRank.Canopy
+public import LogRank.CanopyCenter
+public import LogRank.CanopyFree

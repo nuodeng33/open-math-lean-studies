@@ -36,6 +36,35 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### One subtable for all scales and later tensor tests
+
+[Canopy.select](Lean/LogRank/CanopySelect.lean) applies to every nonempty finite Boolean table of ordinary real rank at most $r$. For every $L>0$ there is a nonempty $U\times T$ with relative area at least $(r+1)^{-L/2}$ and unit-ball vectors in dimension at most $r+1$ satisfying
+
+$$
+ \langle x_i,y_j\rangle=c S_{ij},\qquad c\ge (r+1)^{-1/2},
+$$
+
+where $S$ is the sign table. For every $0<\delta\le1/4$ and every contraction $A$ with $4c^2\|A\|_F^2\le\delta^2$, each of the events $\|Ax_i\|^2>4\delta$ and $\|x_i\|^2\le1-\delta$ has fraction at most $\exp(2-L\delta/16)$ on $U$. The two bounds also hold for the columns on $T$.
+
+The selection comes within one of the supremum of $L\ln c+\ln|U|+\ln|T|$ over all subtables and finite dimensional representations. [Whitening](Lean/LogRank/CanopyWashMaps.lean) on a set violating a tail bound retains at least half that set. The inverse change on the opposite side preserves all sign relations and the rescaling improves the score. The [tail estimates](Lean/LogRank/CanopySpread.lean) therefore hold simultaneously on the same two lists.
+
+[Canopy.hard_table](Lean/LogRank/Canopy.lean) gives a further necessary condition. Fix $d\ge10^6$ and $B=\exp(103\,\mathrm{factorCost}(d)\sqrt{\ln(r+1)})$. If $D(f)>B$, there is a restriction by **injections** into the original row and column sets. Inside this restriction there is a selection of relative area at least $e^{-B}$ with $L=K^{204002}$, $K\ge 2^{256}$, $4K^{27200}c^2<1$ and an integer
+
+$$
+ 1\le q\le 4002\sqrt{\ln(r+1)},\qquad r+1\le K^q.
+$$
+
+On either side, take any subsequent contraction $Q:H^{\otimes q}\otimes J\to Z$ with $\|Q\|_F^2\le(r+1)^2$, where $H$ is the factor space and $J,Z$ are arbitrary finite real Euclidean spaces. Remove a fraction at most $(r+1)^{-2000}$ of that list, once for this test. For **all** ordered tuples of remaining labels, including repetitions, and **all** auxiliary vectors of norm at most one,
+
+$$
+ \|Q(x_{i_1}\otimes\cdots\otimes x_{i_q}\otimes v)\|^2\le (r+1)^{-2000}.
+$$
+
+The retained labels can depend on $Q$. The original restriction, selection and length precede the test. [CanopyFree.both](Lean/LogRank/CanopyFree.lean) gives two product estimates without a bound on the dimension of the factor space under its scale and amplitude hypotheses. [Canopy.center](Lean/LogRank/CanopyCenter.lean) also extracts a translated list from an arbitrary finite unit-ball list.
+
+Excluding this hard case would lower the order of the general upper bound. The implication by itself leaves that case open.
+
+
 ### From fixed tests to adaptive directions
 
 [FacetFlow.uniform](Lean/LogRank/FacetFlowScale.lean) gives absolute constants $c>0$ and $N_0$. Take $N\ge N_0$ and finite real Euclidean spaces $H,L,Z$ of dimensions at most $r$ with $\ln(1+r)\le c(\ln N)^2$. Let $Q:H\otimes L\to Z$ be a contraction, and let $v_i$ be a nonempty uniform finite list in the unit ball of $H$. Suppose that **for each fixed** unit vector $w$,

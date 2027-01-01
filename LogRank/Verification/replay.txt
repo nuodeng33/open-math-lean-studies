@@ -816,6 +816,11 @@ For an earlier full replay see commit c884ba03d.
 'LogRank.FacetFlow.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.PaneScale.eventually_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.PrismSweep.crossed_contraction_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Canopy.hard_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Canopy.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Canopy.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.CanopyFree.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.CanopyFree.split_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4534,6 +4539,83 @@ MODULE LogRank.PrismSweepSupport
 MODULE LogRank.PrismSweepPrepare
 MODULE LogRank.PrismSweep
 MODULE LogRank.FacetFlowJoint
+MODULE LogRank.CanopyBase
+MODULE LogRank.CanopyOffer
+MODULE LogRank.CanopyPeak
+MODULE LogRank.CanopyCompact
+MODULE LogRank.CanopyRank
+MODULE LogRank.CanopyDecay
+MODULE LogRank.CanopyRare
+MODULE LogRank.CanopyWashBase
+MODULE LogRank.CanopyWashEnergy
+MODULE LogRank.CanopyWashSelect
+MODULE LogRank.CanopyWashScale
+MODULE LogRank.CanopyWashMaps
+MODULE LogRank.CanopyWash
+MODULE LogRank.CanopySpread
+MODULE LogRank.CanopySelect
+MODULE LogRank.CanopyStake
+MODULE LogRank.CanopyRate
+MODULE LogRank.CanopySplitGram
+MODULE LogRank.CanopySplitCut
+MODULE LogRank.CanopySplitSpectrum
+MODULE LogRank.CanopySplitProbe
+MODULE LogRank.CanopySplitMedium
+MODULE LogRank.CanopySplit
+MODULE LogRank.CanopyDeck
+MODULE LogRank.CanopySet
+MODULE LogRank.CanopyStep
+MODULE LogRank.CanopyProducts
+MODULE LogRank.CanopyTune
+MODULE LogRank.CanopyMany
+MODULE LogRank.CanopyHigh
+MODULE LogRank.CanopyDense
+MODULE LogRank.CanopyBounds
+MODULE LogRank.CanopyEasyBase
+MODULE LogRank.CanopyEasyCount
+MODULE LogRank.CanopyEasyRectangle
+MODULE LogRank.CanopyEasyRound
+MODULE LogRank.CanopyEasyReal
+MODULE LogRank.CanopyEasyBudget
+MODULE LogRank.CanopyEasySide
+MODULE LogRank.CanopyEasyBlocks
+MODULE LogRank.CanopyEasyMargin
+MODULE LogRank.CanopyEasyClean
+MODULE LogRank.CanopyEasyStrong
+MODULE LogRank.CanopyEasyLinear
+MODULE LogRank.CanopyEasyRestrictions
+MODULE LogRank.CanopyEasyPull
+MODULE LogRank.CanopyEasy
+MODULE LogRank.CanopyForce
+MODULE LogRank.CanopySmall
+MODULE LogRank.CanopyDeep
+MODULE LogRank.CanopyBits
+MODULE LogRank.CanopyPrice
+MODULE LogRank.CanopyOrder
+MODULE LogRank.CanopyLength
+MODULE LogRank.CanopyLarge
+MODULE LogRank.CanopyScale
+MODULE LogRank.CanopyTarget
+MODULE LogRank.Canopy
+MODULE LogRank.CanopyCenterLayer
+MODULE LogRank.CanopyCenterDescent
+MODULE LogRank.CanopyCenterCap
+MODULE LogRank.CanopyCenterMatrix
+MODULE LogRank.CanopyCenter
+MODULE LogRank.CanopyFreeBase
+MODULE LogRank.CanopyFreeOutput
+MODULE LogRank.CanopyFreeReduce
+MODULE LogRank.CanopyFreeObserved
+MODULE LogRank.CanopyFreeRestore
+MODULE LogRank.CanopyFreeSpectrum
+MODULE LogRank.CanopyFreeCombine
+MODULE LogRank.CanopyFreeSelection
+MODULE LogRank.CanopyFreeSplit
+MODULE LogRank.CanopyFreeRate
+MODULE LogRank.CanopyFreeProducts
+MODULE LogRank.CanopyFreeReserve
+MODULE LogRank.CanopyFreeDense
+MODULE LogRank.CanopyFree
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -15724,4 +15806,60 @@ PROOF LogRank.PrismSweep.crossed_contraction_cut -> LogRank.PrismSweep.split_fra
 PROOF LogRank.PrismSweep.crossed_contraction_cut -> LogRank.PrismLift.transfer
 PROOF LogRank.PrismSweep.crossed_contraction_cut -> LogRank.Frost.impossible
 PROOF LogRank.PrismSweep.crossed_contraction_cut -> LogRank.Frost.choose
-PASS 3719 modules, 30797 declarations, 24520 theorem constants
+EXCLUDES LogRank.Canopy.hard_table -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Canopy.hard_table -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Canopy.hard_table -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Canopy.hard_table -> LogRank.Canopy.forced
+PROOF LogRank.Canopy.hard_table -> LogRank.Canopy.choose_base
+PROOF LogRank.Canopy.hard_table -> LogRank.Canopy.protocol_or_tests
+PROOF LogRank.Canopy.hard_table -> LogRank.CanopyEasy.force
+PROOF LogRank.Canopy.hard_table -> LogRank.CanopyEasy.restricted_levels
+PROOF LogRank.Canopy.hard_table -> LogRank.Canopy.select
+PROOF LogRank.Canopy.hard_table -> LogRank.Canopy.both_rates
+PROOF LogRank.Canopy.hard_table -> LogRank.Canopy.products
+PROOF LogRank.Canopy.hard_table -> LogRank.Canopy.dense_products
+PROOF LogRank.Canopy.hard_table -> LogRank.CanopySplit.split
+PROOF LogRank.Canopy.hard_table -> LogRank.Canopy.Tested.improve
+PROOF LogRank.Canopy.hard_table -> LogRank.Canopy.test_small
+PROOF LogRank.Canopy.hard_table -> LogRank.PaneScale.scale
+PROOF LogRank.Canopy.hard_table -> LogRank.Canopy.ranked
+PROOF LogRank.Canopy.hard_table -> LogRank.Canopy.attain
+PROOF LogRank.Canopy.hard_table -> LogRank.Canopy.Stable.spread
+PROOF LogRank.Canopy.hard_table -> LogRank.Canopy.Stable.surface
+PROOF LogRank.Canopy.hard_table -> LogRank.CanopyWash.wash_half
+PROOF LogRank.Canopy.hard_table -> LogRank.CanopyWash.exists_whitening
+PROOF LogRank.Canopy.hard_table -> LogRank.CanopyWash.Whitening.select
+PROOF LogRank.Canopy.hard_table -> LogRank.Canopy.Fit.compressed
+PROOF LogRank.Canopy.hard_table -> LogRank.FacetFlow.directional
+PROOF LogRank.Canopy.hard_table -> LogRank.FacetFlow.exclude
+PROOF LogRank.Canopy.hard_table -> LogRank.Pulse.coherent
+PROOF LogRank.Canopy.hard_table -> LogRank.Lens.Left.no_tests
+EXCLUDES LogRank.Canopy.select -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Canopy.select -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Canopy.select -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Canopy.select -> LogRank.Canopy.ranked
+PROOF LogRank.Canopy.select -> LogRank.Canopy.attain
+PROOF LogRank.Canopy.select -> LogRank.Canopy.Stable.spread
+PROOF LogRank.Canopy.select -> LogRank.Canopy.Stable.surface
+PROOF LogRank.Canopy.select -> LogRank.CanopyWash.wash_half
+PROOF LogRank.Canopy.select -> LogRank.CanopyWash.exists_whitening
+PROOF LogRank.Canopy.select -> LogRank.CanopyWash.Whitening.select
+PROOF LogRank.Canopy.select -> LogRank.Canopy.Fit.compressed
+PROOF LogRank.Canopy.center -> LogRank.Canopy.Center.descend
+PROOF LogRank.Canopy.center -> LogRank.Canopy.Center.thin
+PROOF LogRank.Canopy.center -> LogRank.Canopy.Center.directional
+PROOF LogRank.CanopyFree.both -> LogRank.CanopyFree.selected
+PROOF LogRank.CanopyFree.both -> LogRank.CanopyFree.products
+PROOF LogRank.CanopyFree.both -> LogRank.CanopyFree.dense_products
+PROOF LogRank.CanopyFree.both -> LogRank.CanopyFree.observed
+PROOF LogRank.CanopyFree.both -> LogRank.CanopyFree.restore
+PROOF LogRank.CanopyFree.both -> LogRank.FacetFlow.directional
+PROOF LogRank.CanopyFree.both -> LogRank.FacetFlow.exclude
+PROOF LogRank.CanopyFree.both -> LogRank.Pulse.coherent
+PROOF LogRank.CanopyFree.both -> LogRank.Lens.Left.no_tests
+PROOF LogRank.CanopyFree.split_sharp -> LogRank.CanopyFree.selected
+PROOF LogRank.CanopyFree.split_sharp -> LogRank.CanopyFree.special_spectrum
+PROOF LogRank.CanopyFree.split_sharp -> LogRank.CanopyFree.restore
+PROOF LogRank.CanopyFree.split_sharp -> LogRank.CanopyFree.observed
+PROOF LogRank.CanopyFree.split_sharp -> LogRank.FacetFlow.directional
+PASS 3796 modules, 31211 declarations, 24834 theorem constants

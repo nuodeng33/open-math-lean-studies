@@ -894,6 +894,12 @@ open Lean
 #print axioms LogRank.PaneScale.eventually_scale
 #print axioms LogRank.PrismSweep.crossed_contraction_cut
 
+#print axioms LogRank.Canopy.hard_table
+#print axioms LogRank.Canopy.select
+#print axioms LogRank.Canopy.center
+#print axioms LogRank.CanopyFree.both
+#print axioms LogRank.CanopyFree.split_sharp
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -11805,7 +11811,62 @@ private def checkList30 : List (Name × List Name) := [
     ``LogRank.PrismSweep.split_frame,
     ``LogRank.PrismLift.transfer,
     ``LogRank.Frost.impossible,
-    ``LogRank.Frost.choose])]
+    ``LogRank.Frost.choose]),
+  (``LogRank.Canopy.hard_table, [
+    ``LogRank.Canopy.forced,
+    ``LogRank.Canopy.choose_base,
+    ``LogRank.Canopy.protocol_or_tests,
+    ``LogRank.CanopyEasy.force,
+    ``LogRank.CanopyEasy.restricted_levels,
+    ``LogRank.Canopy.select,
+    ``LogRank.Canopy.both_rates,
+    ``LogRank.Canopy.products,
+    ``LogRank.Canopy.dense_products,
+    ``LogRank.CanopySplit.split,
+    ``LogRank.Canopy.Tested.improve,
+    ``LogRank.Canopy.test_small,
+    ``LogRank.PaneScale.scale,
+    ``LogRank.Canopy.ranked,
+    ``LogRank.Canopy.attain,
+    ``LogRank.Canopy.Stable.spread,
+    ``LogRank.Canopy.Stable.surface,
+    ``LogRank.CanopyWash.wash_half,
+    ``LogRank.CanopyWash.exists_whitening,
+    ``LogRank.CanopyWash.Whitening.select,
+    ``LogRank.Canopy.Fit.compressed,
+    ``LogRank.FacetFlow.directional,
+    ``LogRank.FacetFlow.exclude,
+    ``LogRank.Pulse.coherent,
+    ``LogRank.Lens.Left.no_tests]),
+  (``LogRank.Canopy.select, [
+    ``LogRank.Canopy.ranked,
+    ``LogRank.Canopy.attain,
+    ``LogRank.Canopy.Stable.spread,
+    ``LogRank.Canopy.Stable.surface,
+    ``LogRank.CanopyWash.wash_half,
+    ``LogRank.CanopyWash.exists_whitening,
+    ``LogRank.CanopyWash.Whitening.select,
+    ``LogRank.Canopy.Fit.compressed]),
+  (``LogRank.Canopy.center, [
+    ``LogRank.Canopy.Center.descend,
+    ``LogRank.Canopy.Center.thin,
+    ``LogRank.Canopy.Center.directional]),
+  (``LogRank.CanopyFree.both, [
+    ``LogRank.CanopyFree.selected,
+    ``LogRank.CanopyFree.products,
+    ``LogRank.CanopyFree.dense_products,
+    ``LogRank.CanopyFree.observed,
+    ``LogRank.CanopyFree.restore,
+    ``LogRank.FacetFlow.directional,
+    ``LogRank.FacetFlow.exclude,
+    ``LogRank.Pulse.coherent,
+    ``LogRank.Lens.Left.no_tests]),
+  (``LogRank.CanopyFree.split_sharp, [
+    ``LogRank.CanopyFree.selected,
+    ``LogRank.CanopyFree.special_spectrum,
+    ``LogRank.CanopyFree.restore,
+    ``LogRank.CanopyFree.observed,
+    ``LogRank.FacetFlow.directional])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26, checkList27, checkList28, checkList29, checkList30].flatten
@@ -12054,6 +12115,11 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
       logInfo m!"EXCLUDES {root} -> {prior}"
 
   if [``LogRank.FacetFlow.uniform, ``LogRank.FacetFlow.lists, ``LogRank.FacetFlow.joint].contains root then
+    for prior in [``LogRank.Frost.crossed_contraction_supported, ``LogRank.RillRun.standard_bound_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Canopy.hard_table, ``LogRank.Canopy.select].contains root then
     for prior in [``LogRank.Frost.crossed_contraction_supported, ``LogRank.RillRun.standard_bound_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
       if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
       logInfo m!"EXCLUDES {root} -> {prior}"
