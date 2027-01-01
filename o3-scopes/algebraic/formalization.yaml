@@ -1,7 +1,15 @@
 version: "v0.4"
 project:
   name: "Identifiability and sample complexity of nonnegative dictionary learning: finite algebraic decisions"
-  description: "Exact recovery, merge, and minimum-value decisions for finite algebraically named input laws using quantifier elimination."
+  description: >-
+    For finite observations with a finite nonnegative measure and a strictly positive
+    coding penalty, quantifier elimination characterizes recovery and live merging
+    by all optimal dictionaries and tests attained objective values. The unnormalized
+    minimum scales with the masses. At zero mass it is zero, every dictionary is
+    optimal and no column is live. The three region tests allow real inputs.
+    Algebraic names for all observation and dictionary coordinates, masses, the
+    penalty and both tolerances yield finite decisions and an exact name for the
+    minimum.
   authors:
     - name: "Minrui Xu"
       orcid: "0009-0004-9123-7093"
@@ -25,7 +33,11 @@ related_formalizations:
     relationship: "adapts"
     note: "Pinned December 16 Lean 4.24 formalization of the v1 mathematics, associated with newer reproduction DOI 10.5281/zenodo.25295554. Exact upstream ZIP SHA256: 069306ccb994e318c8c2a401630c4f0d4af4c290612d8c78b8145f7d20df62de. This port uses Lean 4.37.0-rc1."
 status:
-  scope: "6 original §3 algebraic endpoints for recovery, merge, attained value and rational-name termination and correctness."
+  scope: >-
+    Six theorems in §3 cover real sign tests for recovery, live merging and an
+    attained objective, named-input decisions, algebraicity of the minimum and
+    termination and correctness of the search for its rational polynomial and
+    isolating interval. The sums use singleton masses without normalization.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -36,7 +48,15 @@ automation:
       tool_setup: "Pinned Lean and Mathlib source replay and statement comparison"
   notes: "AI-assisted proof development, verification and adaptation under author direction."
 fidelity:
-  divergences: "The existence and correctness statements give a proof-level finite algorithm, not runtime guarantees or an executable general root-isolation library. The separate statement-only Challenge is not imported by the Solution. This entry does not claim the scopes of the companion Comparator configurations."
+  divergences: >-
+    The hypotheses allow finite nonnegative measures of arbitrary total mass,
+    including zero. The two merge indices must differ but their vectors may
+    coincide. The margin is real. At zero margin a live copy of one reference
+    vector can qualify with weights one and zero. A positive margin forces both
+    contributions to be positive. The output theorem gives a proof-level search
+    without a runtime guarantee or a general executable isolation library.
+    The Solution does not import the independent Challenge. Two companion
+    Comparator configurations have separate scopes.
 review:
   status: "author-verified"
-  notes: "Local from-source Lean verification of the original 83 targets and exact type comparison to the disjoint Challenge selections. Official Comparator preflight is not yet claimed."
+  notes: "Local from-source Lean verification of the original 83 targets and exact type comparison to the disjoint Challenge selections. The six selected theorem statements and proof sources are unchanged."

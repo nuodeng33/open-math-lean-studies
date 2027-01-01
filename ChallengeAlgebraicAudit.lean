@@ -66,7 +66,11 @@ section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {m : ℕ} {U : Dict E m} {y : E} {z : Code m} {lam : ℝ}
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
-/-- The population coding loss integrated against the input law. -/
+/-- Integrate coding loss against the input measure. In the six finite-data
+theorems this is an unnormalized sum weighted by singleton masses. Scaling all
+masses by a nonnegative constant scales the minimum by the same factor.
+With zero measure the minimum is zero, every dictionary is optimal and no
+column is live. -/
 def objective (lam : ℝ) (μ : Measure E) (U : Dict E m) : ℝ :=
   ∫ y, loss lam y U ∂μ
 /-- Global population optimality against all dictionaries of the same width. -/
@@ -90,11 +94,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {m : ℕ} {U : Dict E m} {y : E} {z : Code m} {lam : ℝ}
 variable {u v : Dir E} {ε δ : ℝ}
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
-/-- A positive-margin two-feature mixture within tolerance, separated from each original feature. -/
+/-- A combination within distance ε. The real margin δ bounds each coefficient
+from below and both inner products with w from above by 1 - δ. Only δ > 0
+forces positive contributions and separation from both original vectors.
+At δ = ε = 0 the choice w = u, a = 1 and b = 0 qualifies. -/
 def Merges (u v w : Dir E) (ε δ : ℝ) :=
   (∃ a b : ℝ, δ ≤ a ∧ δ ≤ b ∧ dist (w:E) (a • (u:E) + b • (v:E)) ≤ ε) ∧
     ⟪(w:E),(u:E)⟫ ≤ 1 - δ ∧ ⟪(w:E),(v:E)⟫ ≤ 1 - δ
-/-- Some live column meets the merge test for two distinct target columns. -/
+/-- A live column meets the merge test for distinct indices i < k.
+The target vectors at those two indices can coincide. -/
 def LiveMerge (lam : ℝ) (μ : Measure E) (V U : Dict E m) (ε δ : ℝ) :=
   ∃ j, Live lam μ U j ∧ ∃ i k, i < k ∧ Merges (V i) (V k) (U j) ε δ
 end
@@ -650,16 +658,17 @@ def mergeP (lam : P I) (y : A → Vec I n) (p : A → P I) (V : MatrixP I n m)
     (impP (lowestP (up lam) (fun i k => up (y i k)) (fun i => up (p i)) matrixSlot (bound none))
       (mixP (up lam) (fun i k => up (y i k)) (fun i => up (p i)) (raised V)
         matrixSlot (up ε) (up δ)))
-/-- Free coordinates: every datum, probability, true column, penalty and tolerances. -/
+/-- Free coordinates for the observations, singleton masses of the finite
+nonnegative measure, reference dictionary, coding penalty and both tolerances. -/
 abbrev Input (A : Type) (n m : ℕ) := A × Fin n ⊕ A ⊕ Fin m × Fin n ⊕ Fin 3
 abbrev vars : A → Vec (Input A n m) n := fun i k => X (.inl (i,k))
 abbrev probs : A → P (Input A n m) := fun i => X (.inr (.inl i))
 abbrev features : MatrixP (Input A n m) n m := fun j k => X (.inr (.inr (.inl (j,k))))
 abbrev param (i : Fin 3) : P (Input A n m) := X (.inr (.inr (.inr i)))
-/-- Recovery formula with all law coordinates, target features and tolerances treated as inputs. -/
+/-- Recovery formula with observations, masses, reference features, penalty and tolerances as inputs. -/
 def allRecover (A : Type) [Fintype A] (n m : ℕ) : Formula (Input A n m) :=
   recoverP (param 0) vars probs features (param 1)
-/-- Live-merge formula with all law coordinates, target features and tolerances treated as inputs. -/
+/-- Live-merge formula with observations, masses, reference features, penalty and tolerances as inputs. -/
 def allMerge (A : Type) [Fintype A] (n m : ℕ) : Formula (Input A n m) :=
   mergeP (param 0) vars probs features (param 1) (param 2)
 /-- The formula declaring the distinguished real coordinate to be the attained minimum cost. -/
@@ -667,7 +676,10 @@ def attained (A : Type) [Fintype A] (n m : ℕ) : Formula (Unit ⊕ Input A n m)
   minimumP m (up (param 0)) (fun i k => up (vars i k)) (fun i => up (probs i)) (bound ())
 variable [MeasurableSpace A] [MeasurableSingletonClass A] (Y : A → R n) (ν : Measure A)
    [IsFiniteMeasure ν] (V : Dict (R n) m) {lam : ℝ} (ε δ : ℝ)
-/-- Assigns each symbolic input coordinate its original datum, probability, target feature, or scalar parameter. -/
+/-- Pack the finite data, raw singleton masses, reference columns and scalars.
+All six theorems assume a strictly positive penalty. The three region tests
+allow real inputs. The last three theorems require a valid algebraic name
+for every coordinate, including the penalty and both real tolerances. -/
 def pack (lam ε δ : ℝ) : Input A n m → ℝ :=
   Sum.elim (fun a => Y a.1 a.2)
     (Sum.elim (fun i => ν.real {i}) (Sum.elim (fun a => (V a.1 : R n) a.2) ![lam,ε,δ]))
