@@ -1,0 +1,93 @@
+import QuestAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Quest"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Quest.quotient ``Quest.board0
+  proofChain env ``Quest.quotient ``Quest.board1
+  proofChain env ``Quest.quotient ``Quest.board2
+  proofChain env ``Quest.quotient ``Quest.board3
+  proofChain env ``Quest.keyBlock ``Quest.fromTable
+  proofChain env ``Quest.excludesTwo ``Quest.thinBound
+  proofChain env ``Quest.keyBlock ``Quest.firstBound
+  proofChain env ``Quest.keyBlock ``Quest.secondBound
+  proofChain env ``Quest.exterior ``Quest.unitBound
+  proofChain env ``Quest.exterior ``Quest.tariff
+  proofChain env ``Quest.exterior ``Quest.separator
+  proofChain env ``Quest.exterior ``Quest.codeScore
+  proofChain env ``Quest.keyBlock ``Quest.normalized
+  proofChain env ``Quest.exterior ``Quest.boundRows
+  proofChain env ``Quest.exterior ``Quest.noJoint
+  proofChain env ``Quest.exterior ``Quest.repeatJ
+  proofChain env ``Quest.exterior ``Quest.scaleLimit
+  proofChain env ``Quest.exterior ``Quest.members
+  proofChain env ``Quest.exterior ``Quest.collapse
+  proofChain env ``Quest.exterior ``Quest.unpaid
+  proofChain env ``Quest.keyBlock ``Quest.firstMasks
+  proofChain env ``Quest.keyBlock ``Quest.check00
+  proofChain env ``Quest.keyBlock ``Quest.proved00
+  proofChain env ``Quest.keyBlock ``Quest.check01
+  proofChain env ``Quest.keyBlock ``Quest.proved01
+  proofChain env ``Quest.keyBlock ``Quest.check02
+  proofChain env ``Quest.keyBlock ``Quest.proved02
+  proofChain env ``Quest.keyBlock ``Quest.check03
+  proofChain env ``Quest.keyBlock ``Quest.proved03
+  proofChain env ``Quest.keyBlock ``Quest.check04
+  proofChain env ``Quest.keyBlock ``Quest.proved04
+  proofChain env ``Quest.keyBlock ``Quest.check05
+  proofChain env ``Quest.keyBlock ``Quest.proved05
+  proofChain env ``Quest.keyBlock ``Quest.check06
+  proofChain env ``Quest.keyBlock ``Quest.proved06
+  proofChain env ``Quest.keyBlock ``Quest.check07
+  proofChain env ``Quest.keyBlock ``Quest.proved07
+  proofChain env ``Quest.keyBlock ``Quest.check08
+  proofChain env ``Quest.keyBlock ``Quest.proved08
+  proofChain env ``Quest.keyBlock ``Quest.check09
+  proofChain env ``Quest.keyBlock ``Quest.proved09
+  proofChain env ``Quest.keyBlock ``Quest.check10
+  proofChain env ``Quest.keyBlock ``Quest.proved10
+  proofChain env ``Quest.keyBlock ``Quest.check11
+  proofChain env ``Quest.keyBlock ``Quest.proved11
+  proofChain env ``Quest.keyBlock ``Quest.check12
+  proofChain env ``Quest.keyBlock ``Quest.proved12
+  proofChain env ``Quest.keyBlock ``Quest.check13
+  proofChain env ``Quest.keyBlock ``Quest.proved13
+  proofChain env ``Quest.keyBlock ``Quest.check14
+  proofChain env ``Quest.keyBlock ``Quest.proved14
+  proofChain env ``Quest.keyBlock ``Quest.check15
+  proofChain env ``Quest.keyBlock ``Quest.proved15
+  proofChain env ``Quest.keyBlock ``Quest.group227
+  proofChain env ``Quest.keyBlock ``Quest.group341
+  proofChain env ``Quest.keyBlock ``Quest.group226
+  proofChain env ``Quest.keyBlock ``Quest.group340
+  proofChain env ``Quest.keyBlock ``Quest.rows
+  proofChain env ``Quest.keyBlock ``Quest.lowMask
+  proofChain env ``Quest.keyBlock ``Quest.four
+  proofChain env ``Quest.keyBlock ``Quest.identify
+  proofChain env ``Quest.quotient ``Quest.rotation
+  proofChain env ``Quest.quotient ``Quest.centered
+  proofChain env ``Quest.quotient ``Quest.small

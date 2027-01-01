@@ -1,0 +1,30 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+SpineBound 4cdc55fc986739d2fd0ae965afb10267794a4e295a92c83d17c88e01b7243e9d
+SpineNumbers 6781371b7e42b2037d2cc7a35535ddf20f2ec525a4666c97f6984f91a9d36609
+SpineRank d4d75719c77d05ef2c8a3e11005681982ec48c1ca6459aa3f3072a61d6b5e36b
+SpineAudit 0736223c0899749e6f9824100e16f7072e47b6ddabe7dd869c563a7f6fa29c25
+'KSSpine.cap' does not depend on any axioms
+'KSSpine.first_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSpine.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSpine.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSpine.numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSpine.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSpine.rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSpine.no_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 8 declarations
+Clean build PASS (local files)
+Inspector 8a44a70c83dc8af1a3ea5fdbdcc0d2afbf4e829e68ac25b07424d4c5978e09f1
+KSSpine.no_tensor -> KSSpine.listed -> KSSpine.first_factor -> KSSpine.cap
+KSSpine.no_tensor -> KSSpine.listed -> KSSpine.first_factor
+KSSpine.no_tensor -> KSSpine.listed -> KSSpine.cutoff
+KSSpine.no_tensor -> KSSpine.listed
+KSSpine.no_tensor -> KSSpine.numeric
+KSSpine.no_tensor -> KSSpine.rank_one -> KSSpine.parity
+KSSpine.no_tensor -> KSSpine.rank_one
+Proof term paths PASS: 7
+Local module replay PASS 4
+leanchecker --fresh SpineAudit
+replaying SpineAudit with --fresh
+Kernel replay PASS

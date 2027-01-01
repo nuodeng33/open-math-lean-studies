@@ -1,0 +1,56 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SlotDegree 068c6302e993372f69d979e241007d708af24c4e9d7d14caa94f81f9baf3e2f5
+SlotShape 5d34da7ce1d0903a9ce77e53907730c3587214d8e62a0c293147af46aeed9019
+SlotWindow 864805e1fbfdbe98c76a9ac32b99a722c3124883f5a6fcd62954d0ad2d8b7aa4
+SlotInverse 94401b5b238cc4c086c4a5f96c61d49df81fc4df499fba60762dc3fa37aa3f71
+SlotRange 639c3034cf8b8796c3210ac5eec202b9996bf975b177cf722bd5f4bbf3d87b43
+SlotMain 271910d0104217ce38fbfad311832c7db1c16036f27393a477dafc7a482b4465
+SlotAudit 3b414183ee4365f91bf1416ac45e39aaf6c0569602180afa6ff12ffe3fb633be
+'Slot.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.factorialRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.oddValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.oddTip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.assign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.compactDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.commonCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.edge' depends on axioms: [propext]
+'Slot.geometric' depends on axioms: [propext]
+'Slot.transfer' depends on axioms: [propext]
+'Slot.retract' depends on axioms: [propext]
+'Slot.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.capError' depends on axioms: [propext]
+'Slot.exchange' depends on axioms: [propext]
+'Slot.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 19 declarations
+Clean build PASS (local files)
+Inspector 3ef89b594aaf9541ca2793ad040336f76924b7a2e9fb1808d7c6c5469ab1124a
+Slot.joint -> Slot.commonCut -> Slot.compactDegree -> Slot.wedge -> Slot.moved
+Slot.joint -> Slot.commonCut -> Slot.compactDegree -> Slot.wedge
+Slot.joint -> Slot.commonCut -> Slot.compactDegree -> Slot.assign -> Slot.factorialRatio
+Slot.joint -> Slot.commonCut -> Slot.compactDegree -> Slot.assign -> Slot.oddTip -> Slot.oddValue -> Slot.interior
+Slot.joint -> Slot.commonCut -> Slot.compactDegree -> Slot.assign -> Slot.oddTip -> Slot.oddValue
+Slot.joint -> Slot.commonCut -> Slot.compactDegree -> Slot.assign -> Slot.oddTip
+Slot.joint -> Slot.commonCut -> Slot.compactDegree -> Slot.assign
+Slot.joint -> Slot.commonCut -> Slot.compactDegree
+Slot.joint -> Slot.commonCut -> Slot.avoid
+Slot.joint -> Slot.commonCut
+Slot.joint -> Slot.split -> Slot.retract -> Slot.edge
+Slot.joint -> Slot.split -> Slot.retract -> Slot.geometric
+Slot.joint -> Slot.split -> Slot.retract -> Slot.transfer
+Slot.joint -> Slot.split -> Slot.retract
+Slot.joint -> Slot.split -> Slot.capture
+Slot.joint -> Slot.split -> Slot.capError
+Slot.joint -> Slot.split -> Slot.exchange
+Slot.joint -> Slot.split
+Proof term paths PASS: 18
+Local module replay PASS 7
+leanchecker --fresh SlotAudit
+replaying SlotAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3759

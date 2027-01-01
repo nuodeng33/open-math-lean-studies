@@ -1,0 +1,109 @@
+import TwinRowsMain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["TwinRows."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``TwinRows.two_bases ``TwinRows.cell_iff
+  proofChain env ``TwinRows.two_bases ``TwinRows.covers
+  proofChain env ``TwinRows.two_bases ``TwinRows.first
+  proofChain env ``TwinRows.two_bases ``TwinRows.two_bool
+  proofChain env ``TwinRows.two_bases ``TwinRows.edges_apart
+  proofChain env ``TwinRows.two_bases ``TwinRows.other
+  proofChain env ``TwinRows.two_bases ``TwinRows.split_all
+  proofChain env ``TwinRows.two_bases ``TwinRows.sent
+  proofChain env ``TwinRows.two_bases ``TwinRows.enlarge_involutive
+  proofChain env ``TwinRows.two_bases ``TwinRows.split
+  proofChain env ``TwinRows.two_bases ``TwinRows.cross
+  proofChain env ``TwinRows.two_bases ``TwinRows.only_slot
+  proofChain env ``TwinRows.two_bases ``TwinRows.positions
+  proofChain env ``TwinRows.two_bases ``TwinRows.subset
+  proofChain env ``TwinRows.two_bases ``TwinRows.fits
+  proofChain env ``TwinRows.two_bases ``TwinRows.fill
+  proofChain env ``TwinRows.two_bases ``TwinRows.weighted
+  proofChain env ``TwinRows.two_bases ``TwinRows.weights_zero
+  proofChain env ``TwinRows.two_bases ``TwinRows.paired_if_zero
+  proofChain env ``TwinRows.two_bases ``TwinRows.bundled
+  proofChain env ``TwinRows.two_bases ``TwinRows.whole
+  proofChain env ``TwinRows.two_bases ``TwinRows.width
+  proofChain env ``TwinRows.two_bases ``TwinRows.sockets
+  proofChain env ``TwinRows.two_bases ``TwinRows.allocate
+  proofChain env ``TwinRows.two_bases ``TwinRows.limited
+  proofChain env ``TwinRows.two_bases ``TwinRows.bounded
+  proofChain env ``TwinRows.two_bases ``TwinRows.separate
+  proofChain env ``TwinRows.two_bases ``TwinRows.two_lists
+  proofChain env ``TwinRows.two_bases ``TwinRows.value
+  proofChain env ``TwinRows.two_bases ``TwinRows.independent
+  proofChain env ``TwinRows.two_bases ``TwinRows.spaces
+  proofChain env ``TwinRows.two_bases ``TwinRows.paired_row
+  proofChain env ``TwinRows.two_bases ``TwinRows.fibre_count
+  proofChain env ``TwinRows.two_bases ``TwinRows.sum_bound
+  proofChain env ``TwinRows.two_bases ``TwinRows.stable_part
+  proofChain env ``TwinRows.two_bases ``TwinRows.near
+  proofChain env ``TwinRows.two_bases ``TwinRows.small_time
+  proofChain env ``TwinRows.two_bases ``TwinRows.cross_pos
+  proofChain env ``TwinRows.two_bases ``TwinRows.cross_neg
+  proofChain env ``TwinRows.two_bases ``TwinRows.along
+  proofChain env ``TwinRows.two_bases ``TwinRows.stable_others
+  proofChain env ``TwinRows.two_bases ``TwinRows.normalized
+  proofChain env ``TwinRows.two_bases ``TwinRows.transverse
+  proofChain env ``TwinRows.two_bases ``TwinRows.next_safe
+  proofChain env ``TwinRows.two_bases ``TwinRows.avoid
+  proofChain env ``TwinRows.two_bases ``TwinRows.regular_jump
+  proofChain env ``TwinRows.two_bases ``TwinRows.single_jump
+  proofChain env ``TwinRows.two_bases ``TwinRows.unblocked
+  proofChain env ``TwinRows.two_bases ``TwinRows.collide
+  proofChain env ``TwinRows.two_bases ``TwinRows.net_zero
+  proofChain env ``TwinRows.two_bases ``TwinRows.copy_rows
+  proofChain env ``TwinRows.two_bases ``TwinRows.both
+  proofChain env ``TwinRows.two_bases ``TwinRows.integral_zero
+  proofChain env ``TwinRows.two_bases ``TwinRows.valid_of_point
+  proofChain env ``TwinRows.collide ``TwinRows.unblocked
+  proofChain env ``TwinRows.collide ``TwinRows.single_jump
+  proofChain env ``TwinRows.collide ``TwinRows.regular_jump
+  proofChain env ``TwinRows.collide ``TwinRows.avoid
+  proofChain env ``TwinRows.collide ``TwinRows.transverse
+  proofChain env ``TwinRows.split ``TwinRows.split_all
+  proofChain env ``TwinRows.split ``TwinRows.first
+  proofChain env ``TwinRows.split ``TwinRows.other
+  proofChain env ``TwinRows.split ``TwinRows.two_bool
+  proofChain env ``TwinRows.split ``TwinRows.sent
+  proofChain env ``TwinRows.split ``TwinRows.covers
+  proofChain env ``TwinRows.coupled ``TwinRows.disjoint_choices
+  proofChain env ``TwinRows.coupled ``TwinRows.independent
+  proofChain env ``TwinRows.coupled ``TwinRows.spaces
+  proofChain env ``TwinRows.coupled ``TwinRows.sum_bound
+  proofChain env ``TwinRows.coupled ``TwinRows.fibre_count
+  proofChain env ``TwinRows.disjoint_choices ``TwinRows.two_lists
+  proofChain env ``TwinRows.disjoint_choices ``TwinRows.allocate
+  proofChain env ``TwinRows.disjoint_choices ``TwinRows.bounded
+  proofChain env ``TwinRows.disjoint_choices ``TwinRows.split
+  proofChain env ``TwinRows.disjoint_choices ``TwinRows.width
+  proofChain env ``TwinRows.disjoint_choices ``TwinRows.positions
+  proofChain env ``TwinRows.whole ``TwinRows.bundled
+  proofChain env ``TwinRows.whole ``TwinRows.weights_zero
+  proofChain env ``TwinRows.whole ``TwinRows.fill
+  proofChain env ``TwinRows.whole ``TwinRows.only_slot

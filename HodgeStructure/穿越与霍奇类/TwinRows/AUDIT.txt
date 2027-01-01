@@ -1,0 +1,178 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TwinRowsSlots 89c5b0adfe0c584644fbe1de7b05c09ef9a4f0fb042e931744fb9c6ff44f5b86
+TwinRowsDouble 2ed43c5cb6409155250c4714977dceca04fd9f44e7b8abafc9b1933d9f71d508
+TwinRowsProject ab3e887e49464304322bf185a5f755f456c3614bb69264dc5c48ea31743a14e1
+TwinRowsFresh e78ecc6495546e71144a3e46a772998f61f0e4a5bbab47d7b3dcbcd7971b8c16
+TwinRowsBijection 52b0e16b2e06201f9501bf60de431d9f4ebb1edb657a7791e231f3f08e1233aa
+TwinRowsBalance a27ab2ad8fd4b0bf5df286264fe70e0413952a43037da041fb50984874ee4058
+TwinRowsCuts 86a21a0381f073ae8e010c92c10f0fe89e0635b07cd06281b219b0aacf585f3f
+TwinRowsSample bad529388ab904fa80aab9d1489c435e3b7195e1b73f048be63ad9fcf358a06a
+TwinRowsWeight b0255e45c2a0b96b19275ffb40e41632e8ab4dc7ed341e3bfafee8e52e298d5c
+TwinRowsGroup fb07e69e14940d2408ae9099e6048463038f46b12787ea9aa673fff4755939e4
+TwinRowsZero 1e2975e2b459736d4f8c93e5b235dda787bc2fa947a29d994b31800bd53b5687
+TwinRowsOdd d64207e0d3ce979380e8dbbd6783a9ae8d63cb0a167593ef1d740c87767960ce
+TwinRowsBound 320f88598f20f1f1f9b76de4d9e3934ee20ec3eb3f524c0f3c5655e08f260b45
+TwinRowsCapacity 9fd4383db7a42b5caad3e08845aafd369a345349aa873fea3d8dcde4d9297b85
+TwinRowsCompress 1a6a9add53f283d94c3463e1b082d7027a41498331d1a576a3143a8b322b0a66
+TwinRowsChoose 695aa590fa07e344c5b8df9dc64322d393f1dc0e6b3f583a07b5948e4d5af45f
+TwinRowsTotals 9aecfa59771cea405661cf2758d2b6097a6dfdca08c5a3b4e7f0ea02d369a85b
+TwinRowsNear e8017098d9e697a2e65c300c34c771564d001b9e6b7b1f3c8f632483359d5d60
+TwinRowsCrossing 917ce1072bc6d8f624ae3174064297acd24b0dfb1f7e0f40ed67cacbc681640c
+TwinRowsAway 5abcc89da687270a9c470959c9b3a5235ba54184e823dd245f91fa7e796f776a
+TwinRowsKernel a10f74e1d0bccd0e6023d32f7a65f7f31f8e1115ed9f2604309bb087d7414bb2
+TwinRowsTilt 2f344d04eb51b6793460511a1ec1480f664bdf7ad4794383835c99287427fa86
+TwinRowsAvoid f4c4db1c888d4c4de36cd030867088fd8c4a3d234ce89079ec7b4c544594b805
+TwinRowsUnique a4d9dc67c82215df518aca90558da51fad97506c3d272d66606fca6f342cdc50
+TwinRowsPartner efd41e340faec798cde3c21043d9591816bf656d3959923de829e7758f2b3791
+TwinRowsPair 5f1fece54fa23881911d5680e6fec36b276092b5418cb321368904f6b15d76d6
+TwinRowsReal 7e18683d6f8c9ed24d090cfe58e91a5f12fad8bc7cf52f93303e6a71e04340cd
+TwinRowsBasis adf20ae8ead3a2d4a2c262466e32184a6412acdcc0cae4c92465cfdfb13b93a6
+TwinRowsMain 53124176b837e33155845b89a2e82e2d3f2989c1237c6c7c0065010474580011
+TwinRowsAudit 4a4b8859d09a4cf709e826c38e01c6715b78830e9721df70ccbaf10c6c902146
+'TwinRows.cell_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.two_bool' depends on axioms: [propext]
+'TwinRows.edges_apart' depends on axioms: [propext]
+'TwinRows.other' depends on axioms: [propext]
+'TwinRows.split_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.sent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.enlarge_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.cross' depends on axioms: [propext]
+'TwinRows.only_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.weights_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.paired_if_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.bundled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.sockets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.two_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.spaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.disjoint_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.paired_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.fibre_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.stable_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.small_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.cross_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.cross_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.stable_others' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.next_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.regular_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.single_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.unblocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.collide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.net_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.copy_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.integral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.valid_of_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinRows.two_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 57 declarations
+Clean build PASS (local files)
+Inspector 75dd9083d513ae6dab29da6b22677ba454ff5b8814d11a011b985631cbbe5e47
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.bounded -> TwinRows.split -> TwinRows.split_all -> TwinRows.first -> TwinRows.cell_iff
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.bounded -> TwinRows.split -> TwinRows.split_all -> TwinRows.first -> TwinRows.covers
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.bounded -> TwinRows.split -> TwinRows.split_all -> TwinRows.first
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.bounded -> TwinRows.split -> TwinRows.split_all -> TwinRows.other -> TwinRows.two_bool
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.bounded -> TwinRows.split -> TwinRows.split_all -> TwinRows.other -> TwinRows.edges_apart
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.bounded -> TwinRows.split -> TwinRows.split_all -> TwinRows.other
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.bounded -> TwinRows.split -> TwinRows.split_all
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.bounded -> TwinRows.split -> TwinRows.enlarge_involutive -> TwinRows.sent
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.bounded -> TwinRows.split -> TwinRows.enlarge_involutive
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.bounded -> TwinRows.split
+TwinRows.two_bases -> TwinRows.both -> TwinRows.separate -> TwinRows.cross
+TwinRows.two_bases -> TwinRows.both -> TwinRows.separate -> TwinRows.positions -> TwinRows.only_slot
+TwinRows.two_bases -> TwinRows.both -> TwinRows.separate -> TwinRows.positions
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.width -> TwinRows.fits -> TwinRows.subset
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.width -> TwinRows.fits
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.width -> TwinRows.whole -> TwinRows.weights_zero -> TwinRows.fill
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.width -> TwinRows.whole -> TwinRows.weights_zero -> TwinRows.weighted
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.width -> TwinRows.whole -> TwinRows.weights_zero
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.width -> TwinRows.whole -> TwinRows.bundled -> TwinRows.paired_if_zero
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.width -> TwinRows.whole -> TwinRows.bundled
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.width -> TwinRows.whole
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.width
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.bounded -> TwinRows.allocate -> TwinRows.sockets
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.bounded -> TwinRows.allocate
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.bounded -> TwinRows.limited
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists -> TwinRows.bounded
+TwinRows.two_bases -> TwinRows.both -> TwinRows.separate
+TwinRows.two_bases -> TwinRows.both -> TwinRows.two_lists
+TwinRows.two_bases -> TwinRows.both -> TwinRows.value
+TwinRows.two_bases -> TwinRows.both -> TwinRows.independent
+TwinRows.two_bases -> TwinRows.both -> TwinRows.spaces
+TwinRows.two_bases -> TwinRows.both -> TwinRows.paired_row
+TwinRows.two_bases -> TwinRows.both -> TwinRows.sum_bound -> TwinRows.fibre_count
+TwinRows.two_bases -> TwinRows.both -> TwinRows.sum_bound
+TwinRows.two_bases -> TwinRows.both -> TwinRows.copy_rows -> TwinRows.collide -> TwinRows.unblocked -> TwinRows.regular_jump -> TwinRows.near -> TwinRows.stable_part
+TwinRows.two_bases -> TwinRows.both -> TwinRows.copy_rows -> TwinRows.collide -> TwinRows.unblocked -> TwinRows.regular_jump -> TwinRows.near
+TwinRows.two_bases -> TwinRows.both -> TwinRows.copy_rows -> TwinRows.collide -> TwinRows.unblocked -> TwinRows.small_time
+TwinRows.two_bases -> TwinRows.integral_zero -> TwinRows.cross_pos
+TwinRows.two_bases -> TwinRows.both -> TwinRows.copy_rows -> TwinRows.collide -> TwinRows.unblocked -> TwinRows.single_jump -> TwinRows.cross_neg
+TwinRows.two_bases -> TwinRows.both -> TwinRows.copy_rows -> TwinRows.collide -> TwinRows.unblocked -> TwinRows.regular_jump -> TwinRows.along
+TwinRows.two_bases -> TwinRows.both -> TwinRows.copy_rows -> TwinRows.collide -> TwinRows.unblocked -> TwinRows.avoid -> TwinRows.next_safe -> TwinRows.stable_others
+TwinRows.two_bases -> TwinRows.integral_zero -> TwinRows.normalized
+TwinRows.two_bases -> TwinRows.both -> TwinRows.copy_rows -> TwinRows.collide -> TwinRows.unblocked -> TwinRows.avoid -> TwinRows.next_safe -> TwinRows.transverse
+TwinRows.two_bases -> TwinRows.both -> TwinRows.copy_rows -> TwinRows.collide -> TwinRows.unblocked -> TwinRows.avoid -> TwinRows.next_safe
+TwinRows.two_bases -> TwinRows.both -> TwinRows.copy_rows -> TwinRows.collide -> TwinRows.unblocked -> TwinRows.avoid
+TwinRows.two_bases -> TwinRows.both -> TwinRows.copy_rows -> TwinRows.collide -> TwinRows.unblocked -> TwinRows.regular_jump
+TwinRows.two_bases -> TwinRows.both -> TwinRows.copy_rows -> TwinRows.collide -> TwinRows.unblocked -> TwinRows.single_jump
+TwinRows.two_bases -> TwinRows.both -> TwinRows.copy_rows -> TwinRows.collide -> TwinRows.unblocked
+TwinRows.two_bases -> TwinRows.both -> TwinRows.copy_rows -> TwinRows.collide
+TwinRows.two_bases -> TwinRows.both -> TwinRows.copy_rows -> TwinRows.net_zero
+TwinRows.two_bases -> TwinRows.both -> TwinRows.copy_rows
+TwinRows.two_bases -> TwinRows.both
+TwinRows.two_bases -> TwinRows.integral_zero
+TwinRows.two_bases -> TwinRows.valid_of_point
+TwinRows.collide -> TwinRows.unblocked
+TwinRows.collide -> TwinRows.unblocked -> TwinRows.single_jump
+TwinRows.collide -> TwinRows.unblocked -> TwinRows.regular_jump
+TwinRows.collide -> TwinRows.unblocked -> TwinRows.avoid
+TwinRows.collide -> TwinRows.unblocked -> TwinRows.avoid -> TwinRows.next_safe -> TwinRows.transverse
+TwinRows.split -> TwinRows.split_all
+TwinRows.split -> TwinRows.split_all -> TwinRows.first
+TwinRows.split -> TwinRows.split_all -> TwinRows.other
+TwinRows.split -> TwinRows.split_all -> TwinRows.other -> TwinRows.two_bool
+TwinRows.split -> TwinRows.enlarge_involutive -> TwinRows.sent
+TwinRows.split -> TwinRows.split_all -> TwinRows.first -> TwinRows.covers
+TwinRows.coupled -> TwinRows.disjoint_choices
+TwinRows.coupled -> TwinRows.disjoint_choices -> TwinRows.independent
+TwinRows.coupled -> TwinRows.disjoint_choices -> TwinRows.spaces
+TwinRows.coupled -> TwinRows.sum_bound
+TwinRows.coupled -> TwinRows.sum_bound -> TwinRows.fibre_count
+TwinRows.disjoint_choices -> TwinRows.two_lists
+TwinRows.disjoint_choices -> TwinRows.two_lists -> TwinRows.bounded -> TwinRows.allocate
+TwinRows.disjoint_choices -> TwinRows.two_lists -> TwinRows.bounded
+TwinRows.disjoint_choices -> TwinRows.two_lists -> TwinRows.bounded -> TwinRows.split
+TwinRows.disjoint_choices -> TwinRows.two_lists -> TwinRows.width
+TwinRows.disjoint_choices -> TwinRows.separate -> TwinRows.positions
+TwinRows.whole -> TwinRows.bundled
+TwinRows.whole -> TwinRows.weights_zero
+TwinRows.whole -> TwinRows.weights_zero -> TwinRows.fill
+TwinRows.whole -> TwinRows.weights_zero -> TwinRows.positions -> TwinRows.only_slot
+Proof term paths PASS: 80
+Local module replay PASS 30
+leanchecker --fresh TwinRowsAudit
+replaying TwinRowsAudit with --fresh
+Kernel replay PASS

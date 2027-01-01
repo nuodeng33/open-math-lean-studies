@@ -1,0 +1,93 @@
+import JpGeneral
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Jump."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Jump.all_lengths ``Jump.cardK
+  proofChain env ``Jump.all_lengths ``Jump.memK
+  proofChain env ``Jump.all_lengths ``Jump.zeroK
+  proofChain env ``Jump.all_lengths ``Jump.subK
+  proofChain env ``Jump.all_lengths ``Jump.injectK
+  proofChain env ``Jump.all_lengths ``Jump.permK
+  proofChain env ``Jump.all_lengths ``Jump.fill_sum
+  proofChain env ``Jump.all_lengths ``Jump.Atom.shift_mask
+  proofChain env ``Jump.all_lengths ``Jump.Atom.flip_mask
+  proofChain env ``Jump.all_lengths ``Jump.Atom.flip_cash
+  proofChain env ``Jump.all_lengths ``Jump.Atom.translate
+  proofChain env ``Jump.all_lengths ``Jump.Atom.lift_mask
+  proofChain env ``Jump.all_lengths ``Jump.Atom.lift_paid
+  proofChain env ``Jump.all_lengths ``Jump.diff_cost
+  proofChain env ``Jump.all_lengths ``Jump.shift_cost
+  proofChain env ``Jump.all_lengths ``Jump.add_cost
+  proofChain env ``Jump.all_lengths ``Jump.twice_cost
+  proofChain env ``Jump.all_lengths ``Jump.base_bound
+  proofChain env ``Jump.all_lengths ``Jump.add_rows
+  proofChain env ``Jump.all_lengths ``Jump.orbit_cost
+  proofChain env ``Jump.all_lengths ``Jump.budget_le
+  proofChain env ``Jump.all_lengths ``Jump.budget_join
+  proofChain env ``Jump.all_lengths ``Jump.budget_shift
+  proofChain env ``Jump.all_lengths ``Jump.orbit_budget
+  proofChain env ``Jump.all_lengths ``Jump.split_off
+  proofChain env ``Jump.all_lengths ``Jump.combine
+  proofChain env ``Jump.all_lengths ``Jump.free_prod
+  proofChain env ``Jump.all_lengths ``Jump.pivot
+  proofChain env ``Jump.all_lengths ``Jump.fiber_mask
+  proofChain env ``Jump.all_lengths ``Jump.fine_shift
+  proofChain env ``Jump.all_lengths ``Jump.row_mask
+  proofChain env ``Jump.all_lengths ``Jump.row_in_fine
+  proofChain env ``Jump.all_lengths ``Jump.row_sub
+  proofChain env ``Jump.all_lengths ``Jump.row_proper
+  proofChain env ``Jump.all_lengths ``Jump.row_nonempty
+  proofChain env ``Jump.all_lengths ``Jump.row_optimum
+  proofChain env ``Jump.all_lengths ``Jump.orbit_div
+  proofChain env ``Jump.all_lengths ``Jump.row_disjoint
+  proofChain env ``Jump.all_lengths ``Jump.shift_legal
+  proofChain env ``Jump.all_lengths ``Jump.Atom.cash_eq_mask
+  proofChain env ``Jump.all_lengths ``Jump.Atom.free
+  proofChain env ``Jump.all_lengths ``Jump.pay_one
+  proofChain env ``Jump.all_lengths ``Jump.rest_pos
+  proofChain env ``Jump.all_lengths ``Jump.rest_sum
+  proofChain env ``Jump.all_lengths ``Jump.rest_length
+  proofChain env ``Jump.all_lengths ``Jump.rest_masks
+  proofChain env ``Jump.all_lengths ``Jump.split_cash
+  proofChain env ``Jump.all_lengths ``Jump.shifts_cash
+  proofChain env ``Jump.all_lengths ``Jump.rest_paid
+  proofChain env ``Jump.all_lengths ``Jump.assemble
+  proofChain env ``Jump.all_lengths ``Jump.root
+  proofChain env ``Jump.all_lengths ``Jump.reduce_mask
+  proofChain env ``Jump.all_lengths ``Jump.reduce_ok
+  proofChain env ``Jump.all_lengths ``Jump.reduce_zeros
+  proofChain env ``Jump.all_lengths ``Jump.reduce_sum
+  proofChain env ``Jump.all_lengths ``Jump.descend
+  proofChain env ``Jump.all_lengths ``Jump.total
+  proofChain env ``Jump.all_lengths ``Jump.Stamp.flip_tag
+  proofChain env ``Jump.all_lengths ``Jump.Stamp.reverse
+  proofChain env ``Jump.all_lengths ``Jump.unpack
+  proofChain env ``Jump.all_lengths ``Jump.compress
+  proofChain env ``Jump.all_lengths ``Jump.dist_at
+  proofChain env ``Jump.all_lengths ``Jump.support
+  proofChain env ``Jump.all_lengths ``Jump.eval_list
+  proofChain env ``Jump.all_lengths ``Jump.Stamp.allowed

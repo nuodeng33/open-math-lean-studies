@@ -1,0 +1,193 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+JpCircle 80cb278b872be78775865c2372d6e7c2f17d0c1add00d71c65de2bc69ff85fc6
+JpAtoms 6b19902a31c86581b11bf9ea198313cce2542aa7f2c6da369fef10fe609d5c6b
+JpCost a1cd91f975920e870150d20315c0c5ba1f2e34726b2a032720013c6af5f81628
+JpBudget 98937323c14b948785e217b9ebb2e36342b704da2bcf6491b28214362026f330
+JpInduct 54ebb241bc477e9b18208033ab68c96e007eafd64af91faabdd9356b8aae4e0b
+JpPivot 80e67409bcec979594cfee0e896cbf3e52a3ed0b079ee5f69d986aaea0e80323
+JpFiber b958b15c59487634f454520aec63d4265d078b6a77d56d8fd490d0deecb79e23
+JpOrbit 77528b4b414c26cfc5482da2ec2b7afdebe1ef02499757771cd0508ac566360e
+JpShift 0b852a4e20112ade6aa251b824bee16432b9af0e0a14261b7772faf68241487c
+JpFee 0148d38e9ac41edeb13d3f81d2d139c63b0ef99edf3686da143b7b3bb2011013
+JpRemainder a2e9c97652f71d25b8ea0a818a61c3af9cadc0aad438ed2243b44c6fb727e8b5
+JpCash fbabe88fc3d48f0afb41fcbb172bed9f1f5e6ca1647ff7728791f5343fd6472c
+JpAssemble 12ab43bd0c6eb243797993dc645683368dd54426f9ba9e4381f6cce91ab83153
+JpScale 87085c13778967a75e740bf28d9d6a308ef69240b3ca1b5acfdd7a1258f73c95
+JpPass 91ac863e1acb9c2e3551972ca64b34da69c45440312e56ce93c9973783f40ea1
+JpList bd2cc5b72366f740d58c66a7a6f478e93039530f9d701cc0fe3b0d825ac00a23
+JpReading 4e72b0cfdd1c24436d3bbeba18c6217cf9a7b128979981867b6c5e6b72e86f52
+JpGeneral 14d92ebd0246e5dfc2039a433c95be87e1f49dd3a8194a3d04c32abba86c76f7
+JpAudit 9bef11053c915282142535f90923d928f3c0fc4891a1dfdbac591175e61f1f0d
+'Jump.G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.cardK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.memK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.zeroK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.subK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.injectK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.permK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.unitAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.fill_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Atom.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Atom.mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Atom.cash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Atom.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Atom.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Atom.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Atom.shift_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Atom.flip_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Atom.flip_cash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Atom.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Atom.lift_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Atom.lift_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.cost' depends on axioms: [propext]
+'Jump.diff_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.shift_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.add_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.twice_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.base_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.add_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.orbit_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.budget' depends on axioms: [propext]
+'Jump.budget_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.budget_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.budget_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.fee' depends on axioms: [propext]
+'Jump.orbit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.split_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.free_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.fiber_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.fine_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.row_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.row_in_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.row_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.row_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.row_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.row_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.orbit_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.row_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.shift_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Atom.cash_eq_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Atom.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.pay_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.rest_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.rest_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.rest_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.rest_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.split_cash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.shifts_cash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.rest_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.reduce_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.reduce_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.reduce_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.reduce_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Stamp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Stamp.tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Stamp.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Stamp.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Stamp.flip_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Stamp.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Stamp.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.dist_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.Stamp.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.eval_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 98 declarations
+Clean build PASS (base and local files)
+Inspector 3a73d1937e550648c6560cb40f0c28267d36bc3acc11f19bdbe7645a6a8fba0e
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.cardK
+Jump.all_lengths -> Jump.Stamp.allowed -> Jump.memK
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.zeroK
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.rest_sum -> Jump.row_disjoint -> Jump.subK
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.orbit_div -> Jump.injectK
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.shifts_cash -> Jump.Atom.lift_paid -> Jump.Atom.translate -> Jump.permK
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.fill_sum
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.row_optimum -> Jump.row_nonempty -> Jump.Atom.shift_mask
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.pay_one -> Jump.Atom.flip_mask
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.pay_one -> Jump.Atom.flip_cash
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.shifts_cash -> Jump.Atom.lift_paid -> Jump.Atom.translate
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.rest_paid -> Jump.rest_masks -> Jump.Atom.lift_mask
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.shifts_cash -> Jump.Atom.lift_paid
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.orbit_budget -> Jump.budget_shift -> Jump.diff_cost
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.orbit_budget -> Jump.orbit_cost -> Jump.shift_cost
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.split_off -> Jump.budget_join -> Jump.add_cost
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.orbit_budget -> Jump.orbit_cost -> Jump.base_bound -> Jump.twice_cost
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.orbit_budget -> Jump.orbit_cost -> Jump.base_bound
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.orbit_budget -> Jump.orbit_cost -> Jump.add_rows
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.orbit_budget -> Jump.orbit_cost
+Jump.all_lengths -> Jump.budget_le
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.split_off -> Jump.budget_join
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.orbit_budget -> Jump.budget_shift
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.orbit_budget
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.split_off
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.pay_one -> Jump.combine
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.pivot -> Jump.free_prod
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.pivot
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.pay_one -> Jump.row_mask -> Jump.fiber_mask
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.pay_one -> Jump.row_mask -> Jump.fine_shift
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.pay_one -> Jump.row_mask
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.row_in_fine
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.row_sub
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.row_optimum -> Jump.row_nonempty -> Jump.row_proper
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.row_optimum -> Jump.row_nonempty
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.row_optimum
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.orbit_div
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.rest_sum -> Jump.row_disjoint
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.pay_one -> Jump.shift_legal
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.Atom.cash_eq_mask
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.rest_paid -> Jump.Atom.free
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.pay_one
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.rest_pos
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.rest_sum
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.rest_length
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.rest_paid -> Jump.rest_masks
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.split_cash
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.shifts_cash
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble -> Jump.rest_paid
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.assemble
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.reduce_zeros -> Jump.root
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.reduce_zeros -> Jump.reduce_mask
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.reduce_ok
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.reduce_zeros
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend -> Jump.reduce_sum
+Jump.all_lengths -> Jump.compress -> Jump.total -> Jump.descend
+Jump.all_lengths -> Jump.compress -> Jump.total
+Jump.all_lengths -> Jump.compress -> Jump.unpack -> Jump.Stamp.reverse -> Jump.Stamp.flip_tag
+Jump.all_lengths -> Jump.compress -> Jump.unpack -> Jump.Stamp.reverse
+Jump.all_lengths -> Jump.compress -> Jump.unpack
+Jump.all_lengths -> Jump.compress
+Jump.all_lengths -> Jump.eval_list -> Jump.dist_at
+Jump.all_lengths -> Jump.support
+Jump.all_lengths -> Jump.eval_list
+Jump.all_lengths -> Jump.Stamp.allowed
+Proof term paths PASS: 65
+Additional module replay PASS 19
+leanchecker --fresh JpAudit
+replaying JpAudit with --fresh
+Kernel replay PASS
