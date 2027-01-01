@@ -1,0 +1,258 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FermatTateSign b49f7223636a41601c90940afd4c46c33fd5d4c75efa293827225049a2e62a70
+FermatTateAnchor 7804ba2802c2e33d75d6e68333fe8c4fcbb716bf2ffc9fc181e746e3ff2f43f8
+FermatTateBox 720f591b22f4b783bec85a2ca0e7fd001a97d953af95171d37027e32f5b3d309
+FermatTateSignal 3f1ba226cef0a16e9740ca70c3d83f8e0ea6bd64fd61918916703622e8a1bfc2
+FermatTatePeak 82dda86f4e822513a0059f970d48327195a776647a1b35a3faf37004c856468d
+FermatTateCaps f7698de03e7bb0b8ece3b0d4fb4b4d6adf2a7adef544a975cea28bcf38940d9c
+FermatTateFive 9d49c21b5d561693f245ca4a8a5b3d401e0a5ea3d54db8ebffe7c96e6c9e3e1f
+FermatTateTensor d40a8c6b8e378c4f3d0256c39fc579c2648b995d0d87b3e355213ef2f6c924c1
+FermatTateOrient c8c05f05faaf77408256762c40c570a22c0a6d2a29a2de94df9b1642d2cd074d
+FermatTateSeven b206fe3335fa686da263bab7ade8bee300d8ba374120032670e063bc126c9fe4
+FermatTateProfile ab69a7038ec4ab9f3372039b8808cd5b08c4970e774da42188bfda1edc98f86e
+FermatTateLarge f60e5fa8fb1f2524a7990a8c489087955b2d108c6464a12f262ae78785f7373d
+FermatTateSupport becb90d3a34d08244dda4bc888b56e23e1c86f7add1d840276caa2ae20de61b9
+FermatTateThirteen 289e489c858cdab12f79f35b97e7a09f89905a964c39505e11acfc3ce587545f
+FermatTateModel f973edd4e95da92597904de223cc1efd67ca5a0f104b9b47f74408ac23dfabc6
+FermatTateAudit a0ca09bb42f2f5a7ec5542353d6389a6081aa04b07425f6a3a821c6bd9093903
+'FermatTate.Sign' does not depend on any axioms
+'FermatTate.Sign.mul' depends on axioms: [propext, Quot.sound]
+'FermatTate.Sign.sq' depends on axioms: [propext, Quot.sound]
+'FermatTate.Sign.cancel' depends on axioms: [propext, Quot.sound]
+'FermatTate.row_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.row_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Box' does not depend on any axioms
+'FermatTate.same_flip' depends on axioms: [propext]
+'FermatTate.sign_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.sum_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.sign_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.anchor_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.norm_at_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.tray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.cell_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.square_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.grid_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.grid_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.four_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Integral.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Detect.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.row_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.pair_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.rows_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.paired_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.paired_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.paired_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Bounded' does not depend on any axioms
+'FermatTate.six_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.six_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.double5' depends on axioms: [propext]
+'FermatTate.negate5' depends on axioms: [propext]
+'FermatTate.delta5' does not depend on any axioms
+'FermatTate.diff5' depends on axioms: [propext]
+'FermatTate.transfer5' depends on axioms: [propext]
+'FermatTate.transfer5_bounded' depends on axioms: [propext]
+'FermatTate.transfer5_faithful' depends on axioms: [propext]
+'FermatTate.six_by_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.six_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.cap_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.one_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.forced_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.AtTwentyThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.exclude_twenty_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.triple5' depends on axioms: [propext]
+'FermatTate.triple5_constant' depends on axioms: [propext]
+'FermatTate.Drop5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.AtThirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.exclude_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.cut' does not depend on any axioms
+'FermatTate.prodTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.prod_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.probe_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.cut_replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.six_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.all_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.aligned_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.two_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.no_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.norm_at_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.BoxObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.exclude_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Locus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.cap_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.locus_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.locus_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.no_triple_at_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Name' depends on axioms: [propext]
+'FermatTate.small_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.upper_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.no_seven_at_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.no_four_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.at_least_seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.at_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.at_twenty_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Funnel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.big_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.large_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Labels' depends on axioms: [propext, Quot.sound]
+'FermatTate.thirteen' depends on axioms: [propext, Quot.sound]
+'FermatTate.Watch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.apex_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.apex_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.funnel_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.funnel_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.small_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.SixWordSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.apex_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.apex_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.thirteen_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.signal_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.model_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.four_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.model_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.Admissible' depends on axioms: [propext]
+'FermatTate.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.diagonal_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.model_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatTate.profile_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 116 declarations
+Clean build PASS (local files)
+Inspector c321c9a0a8cbe1edcb86782cba8095365418b5ea39640812a78b3f0f38528819
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.Oriented -> FermatTate.Sign
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.no_oriented -> FermatTate.Sign.mul
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.norm_at_box -> FermatTate.four_twenty -> FermatTate.Sign.cancel -> FermatTate.Sign.sq
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.norm_at_box -> FermatTate.four_twenty -> FermatTate.Sign.cancel
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.norm_at_box -> FermatTate.four_twenty -> FermatTate.sign_grid -> FermatTate.row_seven
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.norm_at_box -> FermatTate.four_twenty -> FermatTate.sign_grid -> FermatTate.row_five
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.BoxObstruction -> FermatTate.Box
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.norm_at_box -> FermatTate.four_twenty -> FermatTate.sign_grid -> FermatTate.same_flip
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.norm_at_box -> FermatTate.four_twenty -> FermatTate.sign_grid
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.no_oriented -> FermatTate.sum_sign
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.no_oriented -> FermatTate.norm_at_anchor -> FermatTate.anchor_signs -> FermatTate.sign_endpoint
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.no_oriented -> FermatTate.norm_at_anchor -> FermatTate.anchor_signs
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.no_oriented -> FermatTate.norm_at_anchor
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.BoxObstruction -> FermatTate.column -> FermatTate.tray
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.BoxObstruction -> FermatTate.Rectangles -> FermatTate.cell
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.BoxObstruction -> FermatTate.Rectangles
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.BoxObstruction -> FermatTate.column
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.norm_at_box -> FermatTate.four_twenty -> FermatTate.square_separation -> FermatTate.cell_differences
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.norm_at_box -> FermatTate.four_twenty -> FermatTate.square_separation
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.norm_at_box -> FermatTate.four_twenty -> FermatTate.grid_bijective
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.norm_at_box -> FermatTate.four_twenty -> FermatTate.grid_entry
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.norm_at_box -> FermatTate.four_twenty
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.Detect -> FermatTate.Integral
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_least_seventeen -> FermatTate.Detect.unit -> FermatTate.Integral.unit
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.Detect
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_least_seventeen -> FermatTate.Detect.unit
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.AtThirteen -> FermatTate.Rows
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.model_five -> FermatTate.Paired
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_thirteen -> FermatTate.exclude_thirteen -> FermatTate.rows_min -> FermatTate.row_gap
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.paired_two -> FermatTate.paired_bound -> FermatTate.pair_floor
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_thirteen -> FermatTate.exclude_thirteen -> FermatTate.rows_min
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.paired_two -> FermatTate.paired_bound
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.paired_two
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.no_seven_at_large -> FermatTate.locus_six -> FermatTate.paired_six
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_thirteen -> FermatTate.exclude_thirteen -> FermatTate.six_by_five -> FermatTate.six_bounds -> FermatTate.Bounded
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_thirteen -> FermatTate.exclude_thirteen -> FermatTate.six_by_five -> FermatTate.six_bounds
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_thirteen -> FermatTate.exclude_thirteen -> FermatTate.six_by_five -> FermatTate.six_peak
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.AtThirteen -> FermatTate.triple5 -> FermatTate.double5
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.AtThirteen -> FermatTate.triple5 -> FermatTate.negate5
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.AtThirteen -> FermatTate.triple5 -> FermatTate.delta5
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.AtThirteen -> FermatTate.Drop5 -> FermatTate.transfer5 -> FermatTate.diff5
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.AtThirteen -> FermatTate.Drop5 -> FermatTate.transfer5
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_thirteen -> FermatTate.exclude_thirteen -> FermatTate.six_by_five -> FermatTate.transfer5_bounded
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_thirteen -> FermatTate.exclude_thirteen -> FermatTate.six_by_five -> FermatTate.transfer5_faithful
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_thirteen -> FermatTate.exclude_thirteen -> FermatTate.six_by_five
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.Weight
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.no_seven_at_large -> FermatTate.six_upper
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_thirteen -> FermatTate.cap_attained
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_twenty_three -> FermatTate.exclude_twenty_three -> FermatTate.one_defect
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_twenty_three -> FermatTate.exclude_twenty_three -> FermatTate.forced_half
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.AtTwentyThree
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_twenty_three -> FermatTate.exclude_twenty_three
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.AtThirteen -> FermatTate.triple5
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_thirteen -> FermatTate.exclude_thirteen -> FermatTate.triple5_constant
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.AtThirteen -> FermatTate.Drop5
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.AtThirteen
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_thirteen -> FermatTate.exclude_thirteen
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.Oriented -> FermatTate.Probe -> FermatTate.prodTest -> FermatTate.cut
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.Oriented -> FermatTate.Probe -> FermatTate.prodTest
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.Oriented -> FermatTate.Probe
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.no_oriented -> FermatTate.all_digits -> FermatTate.prod_bound
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.no_oriented -> FermatTate.all_digits -> FermatTate.probe_pair
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.no_oriented -> FermatTate.all_digits -> FermatTate.cut_replace
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.no_oriented -> FermatTate.all_digits -> FermatTate.six_mask
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.no_oriented -> FermatTate.all_digits
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.no_oriented -> FermatTate.aligned_five
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.no_oriented -> FermatTate.two_digits
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.Oriented
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.no_oriented
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven -> FermatTate.norm_at_box
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.BoxObstruction
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven -> FermatTate.exclude_seven
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.cap
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.Tall
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile -> FermatTate.Locus
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Profile
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.model_small -> FermatTate.cap_decreases
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.no_four_five -> FermatTate.locus_two
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.no_seven_at_large -> FermatTate.locus_six
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.no_triple_at_seven
+FermatTate.profile_codes -> FermatTate.Name
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.small_name
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.big_prime -> FermatTate.upper_four
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.no_seven_at_large
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.no_four_five
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_least_seventeen
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_thirteen
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.at_twenty_three
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.Funnel
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile -> FermatTate.big_prime
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.large_profile
+FermatTate.profile_codes -> FermatTate.Labels
+FermatTate.profile_codes -> FermatTate.thirteen
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Watch
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.Triangular
+FermatTate.profile_codes -> FermatTate.SixWordSupport -> FermatTate.Boundary
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.Apex
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_exists
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.apex_profile
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.funnel_card
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large -> FermatTate.funnel_pair
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small -> FermatTate.small_pair
+FermatTate.profile_codes -> FermatTate.SixWordSupport
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_large
+FermatTate.profile_codes -> FermatTate.thirteen_support -> FermatTate.apex_small
+FermatTate.profile_codes -> FermatTate.thirteen_support
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.model_small -> FermatTate.signal_one
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.model_small
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.model_five -> FermatTate.four_rows
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.model_five
+FermatTate.profile_codes -> FermatTate.Admissible
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.diagonal
+FermatTate.profile_codes -> FermatTate.model_pair -> FermatTate.diagonal_tri
+FermatTate.profile_codes -> FermatTate.model_pair
+FermatTate.profile_codes -> FermatTate.codes
+Proof term paths PASS: 115
+Local module replay PASS 16
+leanchecker --fresh FermatTateAudit
+replaying FermatTateAudit with --fresh
+Kernel replay PASS

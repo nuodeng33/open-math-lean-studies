@@ -1,0 +1,47 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FiberTube be1a92e9a546c1a306a3dc49434d742087fb0a82c16884372064083a8b12a759
+FiberSpecial d0bd48aedace5c75f0548330f40298f3df77383d4a0a1d9bd01c9e310dc5148e
+FiberLeray 9e03e07926a6e6144d5d50e719318035af9f8fbd19189eef7b1bd40f929ed9a8
+FiberGlue 6a1a2acc92e561da3f198454e0717857b8b4379499cbfd7a92753b905e3ec13f
+FiberEdge c8a90f9f6fb80440afe88b4682fd8017568d444b870f6fc10a88577db48eaf66
+FiberLP ba861a1648c7e77b0d1b0f6070d339c28446d0c4635bf2592dcf32bd076278c5
+FiberAll e73837fd3ba2fd570406f0cd31ffa248baf493ccb2f0397180d67610eeb12466
+FiberAudit 7457417033b41f4629955eb86a2fffa36cfcf845b644a3ca9d2dd4bd36b2b199
+'FiberTransfer.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberTransfer.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberTransfer.transfer_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberTransfer.Tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberTransfer.isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberTransfer.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberTransfer.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberTransfer.lift_from_grades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberTransfer.leray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberTransfer.repaired' depends on axioms: [propext]
+'FiberTransfer.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberTransfer.lift_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberTransfer.correct_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberTransfer.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberTransfer.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberTransfer.residue_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 16 declarations
+Clean build PASS (base and local files)
+Inspector a370d192084ea73beb05dd1e4629f88be66bf576fa2e20887da24a65d378c7b4
+FiberTransfer.supported -> FiberTransfer.isotropic
+FiberTransfer.supported -> FiberTransfer.commute
+FiberTransfer.supported -> FiberTransfer.isotropic -> FiberTransfer.transfer_zero
+FiberTransfer.separated -> FiberTransfer.isotropic
+FiberTransfer.separated -> FiberTransfer.commute
+FiberTransfer.separated -> FiberTransfer.isotropic -> FiberTransfer.transfer_zero
+FiberTransfer.glue -> FiberTransfer.repaired
+FiberTransfer.glue -> FiberTransfer.leray
+FiberTransfer.glue -> FiberTransfer.leray -> FiberTransfer.lift_from_grades
+FiberTransfer.residue_edge -> FiberTransfer.correct_edge -> FiberTransfer.lift_interval
+FiberTransfer.residue_edge -> FiberTransfer.correct_edge
+FiberTransfer.residue_edge -> FiberTransfer.half
+Proof term paths PASS: 12
+Additional module replay PASS 8
+leanchecker --fresh FiberAudit
+replaying FiberAudit with --fresh
+Kernel replay PASS

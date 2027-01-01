@@ -1,0 +1,193 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+RibbonBand 341fb083ac52179c5380863df1e9eecbc29db6d9ae1f74e9e1a1dc3d98e8dcf6
+RibbonEnds f5c988cc3179f6d2fe97676c15bf1f460625dab969af5010a914621e3481e050
+RibbonCore c7efe2d9d9da8ebd353a9fd2791006061234af809f0319721bdb54cf694959e2
+RibbonSplit 9e7ef57f6b2a557b921575db6da1873f1811cf3e04315396c4c02f2c4146220d
+RibbonModel 6f6399921693d1270f379eedc55f2bb3dcfce79802a5363a73698c78c9a2afd9
+RibbonPair 5438fe0aff191eaf499121c159c71a3b2ec1e3cbee02f5a496e3f96023d4560a
+RibbonLinear e1edade76b4084c53fc975967cb187f64c4a59a8a20ad176800f72da53ef7d25
+RibbonAll 5992f5ef9fe36239b19e96851526e3b8ab0dd8c7fdaabfe904588236360880e6
+RibbonScalars b86bb53ff7e5e03cce04f07ef248cf70d9c6f2f9be751199cf4f3ac799ac7861
+RibbonGlue 4ac77fc0a9d10202ea9c4cbb34e37cd6bdb8b80e9b0ac4d3a2606fb12051a0dc
+RibbonProjector ff7c299e386a22f0f98f2614ea115606d1a95c8f3992453dff70a1e7f4f064d1
+RibbonFixed e02c586bc7e1f85393793cfa2d9dc3e6e93f63d02252a2a1201abb0af62ae74b
+RibbonResult 514521d763917976192e69a8ae5b98598165984b474b6e5f21e214c5a6a87307
+RibbonAudit 40a4198f9797fe72a32c0afe43be387c9d9edc35da9d3ba289fa548bf9f2e58a
+'KSRibbon.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRibbon.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRibbon.of_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRibbon.preserve_left' depends on axioms: [propext]
+'KSRibbon.act_left' depends on axioms: [propext]
+'KSRibbon.reverse' depends on axioms: [propext]
+'KSRibbon.b_first' depends on axioms: [propext]
+'KSRibbon.b_last' depends on axioms: [propext]
+'KSRibbon.b_ab' depends on axioms: [propext]
+'KSRibbon.orth' does not depend on any axioms
+'KSRibbon.x_b' depends on axioms: [propext]
+'KSRibbon.comm_x_a' depends on axioms: [propext]
+'KSRibbon.comm_x_b' depends on axioms: [propext]
+'KSRibbon.comm_x_c' depends on axioms: [propext]
+'KSRibbon.comm_x_y' depends on axioms: [propext]
+'KSRibbon.scalar_square' depends on axioms: [propext]
+'KSRibbon.curve' depends on axioms: [propext]
+'KSRibbon.corner' depends on axioms: [propext]
+'KSRibbon.defect_comm' depends on axioms: [propext]
+'KSRibbon.reverse_defect' depends on axioms: [propext]
+'KSRibbon.two_corners' depends on axioms: [propext]
+'KSRibbon.identity_row' depends on axioms: [propext]
+'KSRibbon.identity_left' depends on axioms: [propext]
+'KSRibbon.identity_right' does not depend on any axioms
+'KSRibbon.identity_upper' does not depend on any axioms
+'KSRibbon.identity_lower' does not depend on any axioms
+'KSRibbon.point_valid' depends on axioms: [propext]
+'KSRibbon.adjust' depends on axioms: [propext, Quot.sound]
+'KSRibbon.rotate' depends on axioms: [propext, Quot.sound]
+'KSRibbon.restore' depends on axioms: [propext, Quot.sound]
+'KSRibbon.arm_mul' depends on axioms: [propext, Quot.sound]
+'KSRibbon.square_sum' depends on axioms: [propext, Quot.sound]
+'KSRibbon.drift' depends on axioms: [propext, Quot.sound]
+'KSRibbon.geometry' depends on axioms: [propext, Quot.sound]
+'KSRibbon.squeeze' depends on axioms: [propext, Quot.sound]
+'KSRibbon.abstract_split' depends on axioms: [propext]
+'KSRibbon.delta_eq' depends on axioms: [propext, Quot.sound]
+'KSRibbon.scale_eq' depends on axioms: [propext, Quot.sound]
+'KSRibbon.center_eq' depends on axioms: [propext, Quot.sound]
+'KSRibbon.upper_eq' depends on axioms: [propext, Quot.sound]
+'KSRibbon.lower_eq' depends on axioms: [propext, Quot.sound]
+'KSRibbon.positive_square' depends on axioms: [propext, Quot.sound]
+'KSRibbon.forward' depends on axioms: [propext, Quot.sound]
+'KSRibbon.to_two' depends on axioms: [propext, Quot.sound]
+'KSRibbon.to_one' depends on axioms: [propext, Quot.sound]
+'KSRibbon.split_equiv' depends on axioms: [propext, Quot.sound]
+'KSRibbon.x_fixed' depends on axioms: [propext]
+'KSRibbon.y_fixed' depends on axioms: [propext]
+'KSRibbon.match_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRibbon.certified_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRibbon.product_low' depends on axioms: [propext, Quot.sound]
+'KSRibbon.diagonal_top' depends on axioms: [propext, Quot.sound]
+'KSRibbon.diagonal_bottom' depends on axioms: [propext, Quot.sound]
+'KSRibbon.off_right' depends on axioms: [propext, Quot.sound]
+'KSRibbon.off_left' depends on axioms: [propext, Quot.sound]
+'KSRibbon.frame_sum' depends on axioms: [propext, Quot.sound]
+'KSRibbon.lam_flip' depends on axioms: [propext, Quot.sound]
+'KSRibbon.small_side' depends on axioms: [propext, Quot.sound]
+'KSRibbon.other_side' depends on axioms: [propext, Quot.sound]
+'KSRibbon.large_side' depends on axioms: [propext, Quot.sound]
+'KSRibbon.phase_mul' depends on axioms: [propext, Quot.sound]
+'KSRibbon.phase_add' depends on axioms: [propext, Quot.sound]
+'KSRibbon.phase_one' depends on axioms: [propext, Quot.sound]
+'KSRibbon.phase_act' depends on axioms: [propext, Quot.sound]
+'KSRibbon.sat' depends on axioms: [propext, Quot.sound]
+'KSRibbon.framing' depends on axioms: [propext, Quot.sound]
+'KSRibbon.transition' depends on axioms: [propext, Quot.sound]
+'KSRibbon.opposite' depends on axioms: [propext, Quot.sound]
+'KSRibbon.phases' depends on axioms: [propext]
+'KSRibbon.opened' depends on axioms: [propext, Quot.sound]
+'KSRibbon.phase_sub' depends on axioms: [propext, Quot.sound]
+'KSRibbon.phase_smul' depends on axioms: [propext, Quot.sound]
+'KSRibbon.phase_pow' depends on axioms: [propext, Quot.sound]
+'KSRibbon.d₀_act' depends on axioms: [propext, Quot.sound]
+'KSRibbon.d₁_act' depends on axioms: [propext, Quot.sound]
+'KSRibbon.d₂_act' depends on axioms: [propext, Quot.sound]
+'KSRibbon.read_source' depends on axioms: [propext, Quot.sound]
+'KSRibbon.read_target' depends on axioms: [propext, Quot.sound]
+'KSRibbon.coincide' depends on axioms: [propext, Quot.sound]
+'KSRibbon.covector' does not depend on any axioms
+'KSRibbon.image' depends on axioms: [propext, Quot.sound]
+'KSRibbon.regular' depends on axioms: [propext, Quot.sound]
+'KSRibbon.clear_one' depends on axioms: [propext, Quot.sound]
+'KSRibbon.clear_two' depends on axioms: [propext, Quot.sound]
+'KSRibbon.local_charts' depends on axioms: [propext, Quot.sound]
+Axiom audit PASS: 85 declarations
+Clean build PASS (local files)
+Inspector f52014fe98fcb96003bbd5dc82c0a8445731343959b9ab8b5cf5973959ee1bb8
+KSRibbon.certified_band -> KSRibbon.valid -> KSRibbon.expand
+KSRibbon.certified_band -> KSRibbon.valid
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.of_valid
+KSRibbon.certified_band -> KSRibbon.preserve_left
+KSRibbon.certified_band -> KSRibbon.act_left
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.curve -> KSRibbon.reverse
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.curve -> KSRibbon.b_ab -> KSRibbon.b_first
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.curve -> KSRibbon.b_ab -> KSRibbon.b_last
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.curve -> KSRibbon.b_ab
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.curve -> KSRibbon.orth
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.curve -> KSRibbon.x_b
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.comm_x_y -> KSRibbon.comm_x_a
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.comm_x_y -> KSRibbon.comm_x_b
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.comm_x_y -> KSRibbon.comm_x_c
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.comm_x_y
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.curve -> KSRibbon.scalar_square
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.curve
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.y_fixed -> KSRibbon.corner
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.abstract_split -> KSRibbon.identity_row -> KSRibbon.defect_comm
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.abstract_split -> KSRibbon.identity_row -> KSRibbon.reverse_defect
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.abstract_split -> KSRibbon.identity_row -> KSRibbon.two_corners
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.abstract_split -> KSRibbon.identity_row
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.abstract_split -> KSRibbon.identity_left
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.abstract_split -> KSRibbon.identity_right
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.abstract_split -> KSRibbon.identity_upper
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.abstract_split -> KSRibbon.identity_lower
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.point_valid
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.adjust
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.geometry -> KSRibbon.rotate
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.geometry -> KSRibbon.restore
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.geometry -> KSRibbon.arm_mul
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.geometry -> KSRibbon.drift -> KSRibbon.square_sum
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.geometry -> KSRibbon.drift
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.geometry
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.squeeze
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.abstract_split
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.scale_eq -> KSRibbon.delta_eq
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.scale_eq
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.center_eq
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.upper_eq
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.lower_eq
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward -> KSRibbon.positive_square
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.forward
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.split_equiv -> KSRibbon.to_two
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.split_equiv -> KSRibbon.to_one
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.split_equiv
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.x_fixed
+KSRibbon.certified_band -> KSRibbon.match_band -> KSRibbon.y_fixed
+KSRibbon.certified_band -> KSRibbon.match_band
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.opened -> KSRibbon.diagonal_top -> KSRibbon.product_low
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.opened -> KSRibbon.diagonal_top
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.opened -> KSRibbon.diagonal_bottom
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.opened -> KSRibbon.off_right
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.opened -> KSRibbon.off_left
+KSRibbon.local_charts -> KSRibbon.transition -> KSRibbon.framing -> KSRibbon.frame_sum
+KSRibbon.local_charts -> KSRibbon.clear_two -> KSRibbon.lam_flip
+KSRibbon.local_charts -> KSRibbon.clear_one -> KSRibbon.small_side
+KSRibbon.local_charts -> KSRibbon.clear_two -> KSRibbon.large_side -> KSRibbon.other_side
+KSRibbon.local_charts -> KSRibbon.clear_two -> KSRibbon.large_side
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.d₁_act -> KSRibbon.phase_mul
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.d₁_act -> KSRibbon.phase_add
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.phase_one
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.read_source -> KSRibbon.phase_act
+KSRibbon.local_charts -> KSRibbon.clear_one -> KSRibbon.regular -> KSRibbon.sat
+KSRibbon.local_charts -> KSRibbon.transition -> KSRibbon.framing
+KSRibbon.local_charts -> KSRibbon.transition
+KSRibbon.local_charts -> KSRibbon.opposite
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.opened -> KSRibbon.phases
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.opened
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.phase_sub
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.d₀_act -> KSRibbon.phase_smul
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.d₀_act -> KSRibbon.phase_pow
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.d₀_act
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.d₁_act
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.d₂_act
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.read_source
+KSRibbon.local_charts -> KSRibbon.coincide -> KSRibbon.read_target
+KSRibbon.local_charts -> KSRibbon.coincide
+KSRibbon.local_charts -> KSRibbon.image -> KSRibbon.covector
+KSRibbon.local_charts -> KSRibbon.image
+KSRibbon.local_charts -> KSRibbon.clear_one -> KSRibbon.regular
+KSRibbon.local_charts -> KSRibbon.clear_one
+KSRibbon.local_charts -> KSRibbon.clear_two
+Proof term paths PASS: 83
+Local module replay PASS 14
+leanchecker --fresh RibbonAudit
+replaying RibbonAudit with --fresh
+Kernel replay PASS

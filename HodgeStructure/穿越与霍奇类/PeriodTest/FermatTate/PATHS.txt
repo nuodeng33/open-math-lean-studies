@@ -1,0 +1,143 @@
+import FermatTateModel
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FermatTate."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Sign
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Sign.mul
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Sign.sq
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Sign.cancel
+  proofChain env ``FermatTate.profile_codes ``FermatTate.row_seven
+  proofChain env ``FermatTate.profile_codes ``FermatTate.row_five
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Box
+  proofChain env ``FermatTate.profile_codes ``FermatTate.same_flip
+  proofChain env ``FermatTate.profile_codes ``FermatTate.sign_grid
+  proofChain env ``FermatTate.profile_codes ``FermatTate.sum_sign
+  proofChain env ``FermatTate.profile_codes ``FermatTate.sign_endpoint
+  proofChain env ``FermatTate.profile_codes ``FermatTate.anchor_signs
+  proofChain env ``FermatTate.profile_codes ``FermatTate.norm_at_anchor
+  proofChain env ``FermatTate.profile_codes ``FermatTate.tray
+  proofChain env ``FermatTate.profile_codes ``FermatTate.cell
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Rectangles
+  proofChain env ``FermatTate.profile_codes ``FermatTate.column
+  proofChain env ``FermatTate.profile_codes ``FermatTate.cell_differences
+  proofChain env ``FermatTate.profile_codes ``FermatTate.square_separation
+  proofChain env ``FermatTate.profile_codes ``FermatTate.grid_bijective
+  proofChain env ``FermatTate.profile_codes ``FermatTate.grid_entry
+  proofChain env ``FermatTate.profile_codes ``FermatTate.four_twenty
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Integral
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Integral.unit
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Detect
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Detect.unit
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Rows
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Paired
+  proofChain env ``FermatTate.profile_codes ``FermatTate.row_gap
+  proofChain env ``FermatTate.profile_codes ``FermatTate.pair_floor
+  proofChain env ``FermatTate.profile_codes ``FermatTate.rows_min
+  proofChain env ``FermatTate.profile_codes ``FermatTate.paired_bound
+  proofChain env ``FermatTate.profile_codes ``FermatTate.paired_two
+  proofChain env ``FermatTate.profile_codes ``FermatTate.paired_six
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Bounded
+  proofChain env ``FermatTate.profile_codes ``FermatTate.six_bounds
+  proofChain env ``FermatTate.profile_codes ``FermatTate.six_peak
+  proofChain env ``FermatTate.profile_codes ``FermatTate.double5
+  proofChain env ``FermatTate.profile_codes ``FermatTate.negate5
+  proofChain env ``FermatTate.profile_codes ``FermatTate.delta5
+  proofChain env ``FermatTate.profile_codes ``FermatTate.diff5
+  proofChain env ``FermatTate.profile_codes ``FermatTate.transfer5
+  proofChain env ``FermatTate.profile_codes ``FermatTate.transfer5_bounded
+  proofChain env ``FermatTate.profile_codes ``FermatTate.transfer5_faithful
+  proofChain env ``FermatTate.profile_codes ``FermatTate.six_by_five
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Weight
+  proofChain env ``FermatTate.profile_codes ``FermatTate.six_upper
+  proofChain env ``FermatTate.profile_codes ``FermatTate.cap_attained
+  proofChain env ``FermatTate.profile_codes ``FermatTate.one_defect
+  proofChain env ``FermatTate.profile_codes ``FermatTate.forced_half
+  proofChain env ``FermatTate.profile_codes ``FermatTate.AtTwentyThree
+  proofChain env ``FermatTate.profile_codes ``FermatTate.exclude_twenty_three
+  proofChain env ``FermatTate.profile_codes ``FermatTate.triple5
+  proofChain env ``FermatTate.profile_codes ``FermatTate.triple5_constant
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Drop5
+  proofChain env ``FermatTate.profile_codes ``FermatTate.AtThirteen
+  proofChain env ``FermatTate.profile_codes ``FermatTate.exclude_thirteen
+  proofChain env ``FermatTate.profile_codes ``FermatTate.cut
+  proofChain env ``FermatTate.profile_codes ``FermatTate.prodTest
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Probe
+  proofChain env ``FermatTate.profile_codes ``FermatTate.prod_bound
+  proofChain env ``FermatTate.profile_codes ``FermatTate.probe_pair
+  proofChain env ``FermatTate.profile_codes ``FermatTate.cut_replace
+  proofChain env ``FermatTate.profile_codes ``FermatTate.six_mask
+  proofChain env ``FermatTate.profile_codes ``FermatTate.all_digits
+  proofChain env ``FermatTate.profile_codes ``FermatTate.aligned_five
+  proofChain env ``FermatTate.profile_codes ``FermatTate.two_digits
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Oriented
+  proofChain env ``FermatTate.profile_codes ``FermatTate.no_oriented
+  proofChain env ``FermatTate.profile_codes ``FermatTate.norm_at_box
+  proofChain env ``FermatTate.profile_codes ``FermatTate.BoxObstruction
+  proofChain env ``FermatTate.profile_codes ``FermatTate.exclude_seven
+  proofChain env ``FermatTate.profile_codes ``FermatTate.cap
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Tall
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Locus
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Profile
+  proofChain env ``FermatTate.profile_codes ``FermatTate.cap_decreases
+  proofChain env ``FermatTate.profile_codes ``FermatTate.locus_two
+  proofChain env ``FermatTate.profile_codes ``FermatTate.locus_six
+  proofChain env ``FermatTate.profile_codes ``FermatTate.no_triple_at_seven
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Name
+  proofChain env ``FermatTate.profile_codes ``FermatTate.small_name
+  proofChain env ``FermatTate.profile_codes ``FermatTate.upper_four
+  proofChain env ``FermatTate.profile_codes ``FermatTate.no_seven_at_large
+  proofChain env ``FermatTate.profile_codes ``FermatTate.no_four_five
+  proofChain env ``FermatTate.profile_codes ``FermatTate.at_least_seventeen
+  proofChain env ``FermatTate.profile_codes ``FermatTate.at_thirteen
+  proofChain env ``FermatTate.profile_codes ``FermatTate.at_twenty_three
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Funnel
+  proofChain env ``FermatTate.profile_codes ``FermatTate.big_prime
+  proofChain env ``FermatTate.profile_codes ``FermatTate.large_profile
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Labels
+  proofChain env ``FermatTate.profile_codes ``FermatTate.thirteen
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Watch
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Triangular
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Boundary
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Apex
+  proofChain env ``FermatTate.profile_codes ``FermatTate.apex_exists
+  proofChain env ``FermatTate.profile_codes ``FermatTate.apex_profile
+  proofChain env ``FermatTate.profile_codes ``FermatTate.funnel_card
+  proofChain env ``FermatTate.profile_codes ``FermatTate.funnel_pair
+  proofChain env ``FermatTate.profile_codes ``FermatTate.small_pair
+  proofChain env ``FermatTate.profile_codes ``FermatTate.SixWordSupport
+  proofChain env ``FermatTate.profile_codes ``FermatTate.apex_large
+  proofChain env ``FermatTate.profile_codes ``FermatTate.apex_small
+  proofChain env ``FermatTate.profile_codes ``FermatTate.thirteen_support
+  proofChain env ``FermatTate.profile_codes ``FermatTate.signal_one
+  proofChain env ``FermatTate.profile_codes ``FermatTate.model_small
+  proofChain env ``FermatTate.profile_codes ``FermatTate.four_rows
+  proofChain env ``FermatTate.profile_codes ``FermatTate.model_five
+  proofChain env ``FermatTate.profile_codes ``FermatTate.Admissible
+  proofChain env ``FermatTate.profile_codes ``FermatTate.diagonal
+  proofChain env ``FermatTate.profile_codes ``FermatTate.diagonal_tri
+  proofChain env ``FermatTate.profile_codes ``FermatTate.model_pair
+  proofChain env ``FermatTate.profile_codes ``FermatTate.codes

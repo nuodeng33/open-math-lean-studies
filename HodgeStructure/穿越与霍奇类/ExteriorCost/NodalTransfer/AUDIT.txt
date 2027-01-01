@@ -1,0 +1,51 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+NodeBranch 459a65504bb634412d680126b876c0a3dcf7855e0aa241c91bf9c5f9814434b2
+NodeJoint 8a30bb71de1d1ef566d4ceee03ef5c4a7bf4d56a9121f44d84e6d8e937c624f7
+NodeMotion e923fddffa480f03ae668f22b5201c775c2f4379a68d6ae948c4ecb790bd8e72
+NodeMaps 7e3b10a7707366a99e974f027f3f6f4e0ff6eebf951b3f8f3bc9e8c946b6c165
+NodeEdge e98baf12a131f26d7dbc14c37e19244e2ee44488331b7f177f64b2a4d7c905f7
+NodeAll fb4ec975742283e0867ea74d6352a5a1e96051bdf68396e6de4b9596aa26de4a
+NodeAudit 38300157cffe5b50e4f0b4f06cf9372ba96cb063cbe6d628ca730371c1d4bcc8
+'NodalTransfer.xval' does not depend on any axioms
+'NodalTransfer.yval' does not depend on any axioms
+'NodalTransfer.revY' does not depend on any axioms
+'NodalTransfer.branch' depends on axioms: [propext]
+'NodalTransfer.branch_rev' depends on axioms: [propext]
+'NodalTransfer.xy_cross' depends on axioms: [propext]
+'NodalTransfer.yx_cross' depends on axioms: [propext]
+'NodalTransfer.join' depends on axioms: [propext]
+'NodalTransfer.turn' does not depend on any axioms
+'NodalTransfer.fill' depends on axioms: [propext]
+'NodalTransfer.left' does not depend on any axioms
+'NodalTransfer.edge' does not depend on any axioms
+'NodalTransfer.loc' does not depend on any axioms
+'NodalTransfer.dual' does not depend on any axioms
+'NodalTransfer.raw' does not depend on any axioms
+'NodalTransfer.loc_mul' depends on axioms: [propext, Quot.sound]
+'NodalTransfer.raw_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalTransfer.projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalTransfer.edge_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalTransfer.dual_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalTransfer.raw_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodalTransfer.conductor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 22 declarations
+Clean build PASS (base and local files)
+Inspector 1a2be640983dd37b8aac0b1de7e4e42705ea546b4a1fc039b3887c9b7d40d0f0
+NodalTransfer.fill -> NodalTransfer.join
+NodalTransfer.fill -> NodalTransfer.turn
+NodalTransfer.fill -> NodalTransfer.join -> NodalTransfer.branch
+NodalTransfer.fill -> NodalTransfer.join -> NodalTransfer.branch_rev
+NodalTransfer.fill -> NodalTransfer.join -> NodalTransfer.xy_cross
+NodalTransfer.fill -> NodalTransfer.join -> NodalTransfer.yx_cross
+NodalTransfer.conductor -> NodalTransfer.raw_kernel
+NodalTransfer.conductor -> NodalTransfer.dual_kernel
+NodalTransfer.conductor -> NodalTransfer.raw_dual
+NodalTransfer.conductor -> NodalTransfer.raw_dual -> NodalTransfer.loc_mul
+NodalTransfer.projector -> NodalTransfer.raw_dual
+Proof term paths PASS: 11
+Additional module replay PASS 7
+leanchecker --fresh NodeAudit
+replaying NodeAudit with --fresh
+Kernel replay PASS

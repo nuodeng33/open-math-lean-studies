@@ -1,0 +1,112 @@
+import RibbonAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSRibbon." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSRibbon."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.expand
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.valid
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.of_valid
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.preserve_left
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.act_left
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.reverse
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.b_first
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.b_last
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.b_ab
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.orth
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.x_b
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.comm_x_a
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.comm_x_b
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.comm_x_c
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.comm_x_y
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.scalar_square
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.curve
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.corner
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.defect_comm
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.reverse_defect
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.two_corners
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.identity_row
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.identity_left
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.identity_right
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.identity_upper
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.identity_lower
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.point_valid
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.adjust
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.rotate
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.restore
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.arm_mul
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.square_sum
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.drift
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.geometry
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.squeeze
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.abstract_split
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.delta_eq
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.scale_eq
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.center_eq
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.upper_eq
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.lower_eq
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.positive_square
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.forward
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.to_two
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.to_one
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.split_equiv
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.x_fixed
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.y_fixed
+  proofChain env ``KSRibbon.certified_band ``KSRibbon.match_band
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.product_low
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.diagonal_top
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.diagonal_bottom
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.off_right
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.off_left
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.frame_sum
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.lam_flip
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.small_side
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.other_side
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.large_side
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.phase_mul
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.phase_add
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.phase_one
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.phase_act
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.sat
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.framing
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.transition
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.opposite
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.phases
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.opened
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.phase_sub
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.phase_smul
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.phase_pow
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.d₀_act
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.d₁_act
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.d₂_act
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.read_source
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.read_target
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.coincide
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.covector
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.image
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.regular
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.clear_one
+  proofChain env ``KSRibbon.local_charts ``KSRibbon.clear_two
