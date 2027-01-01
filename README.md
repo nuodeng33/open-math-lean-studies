@@ -6,3 +6,5 @@ The independent Mathlib-only Challenge exposes 31 published-paper theorem endpoi
 Pinned Lean4.37.1, Mathlib58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf. Locally verified: 50/50 strict source modules, 31/31 standard axiom reports, full stock comparator 15,622/15,622 reachable constants, full actual proof-body axiom audit 29,434 constants, fresh independent kernel replay exit0. Independent Challenge has exactly31 intentional theorem placeholders; Solution none. This does not claim official online certification or human peer review.
 
 License: the responsible author authorized Apache-2.0 publication of this Lean adaptation, including the two shared mathematical book Lean modules. Original published paper and archive retain CC BY4.0; upstream Formal Conjectures Apache2 notices and license retained. See LICENSE-SCOPE.md.
+
+[Comparator for this result](comparator.nonrational13.json) selects the 31 named theorems.
