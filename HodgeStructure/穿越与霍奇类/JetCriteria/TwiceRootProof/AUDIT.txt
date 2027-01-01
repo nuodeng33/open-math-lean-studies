@@ -1,0 +1,36 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TwiceRootCore 67478a7611465533f78f9a820818c066bbb70143d8acf392575243c85b2fc8fe
+TwiceRootExact 9bf15d3b998463f69105fbc84aa7b00b73551e72d35de21dd8f712f6ccfb4ea2
+TwiceRootPair ba821dfd606e6ff3d2e64823107a622dfbefd4e9388923c0c48c3992d1ea3437
+TwiceRootMain e7037657eac5171401887b448e4f7fb7d693e8e1c2a0be3d8c766d6e535b0465
+TwiceRootAudit 4e3920e67bfd3728d1c4bf08ea71f6532f1a61b82208a30a015add4927c3496f
+'TwiceRoot.first_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwiceRoot.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwiceRoot.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwiceRoot.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwiceRoot.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwiceRoot.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwiceRoot.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwiceRoot.asReads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwiceRoot.two_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwiceRoot.exact_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 10 declarations
+Clean build PASS (local files)
+Inspector 3b7bd8519864824aeb5b666b88a18cbbc0d27ac6745b659901be47be97803271
+TwiceRoot.exact_read -> TwiceRoot.fill -> TwiceRoot.inject -> TwiceRoot.first_zero
+TwiceRoot.exact_read -> TwiceRoot.fill -> TwiceRoot.inject
+TwiceRoot.exact_read -> TwiceRoot.twice
+TwiceRoot.exact_read -> TwiceRoot.fill
+TwiceRoot.exact_read -> TwiceRoot.image
+TwiceRoot.exact_read -> TwiceRoot.invisible
+TwiceRoot.exact_read -> TwiceRoot.asReads -> TwiceRoot.combine
+TwiceRoot.exact_read -> TwiceRoot.asReads
+TwiceRoot.exact_read -> TwiceRoot.two_range
+Proof term paths PASS: 9
+Local module replay PASS 5
+leanchecker --fresh TwiceRootAudit
+replaying TwiceRootAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3650

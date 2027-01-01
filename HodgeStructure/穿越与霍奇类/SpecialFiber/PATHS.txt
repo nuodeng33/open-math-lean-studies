@@ -1,0 +1,93 @@
+import SpecialFiberMixed
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SpecialFiber."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SpecialFiber.act_one ``SpecialFiber.mk_ext
+  proofChain env ``SpecialFiber.act_one ``SpecialFiber.on_mk
+  proofChain env ``SpecialFiber.act_one ``SpecialFiber.equal_read
+  proofChain env ``SpecialFiber.act_add ``SpecialFiber.on_mk
+  proofChain env ``SpecialFiber.act_add ``SpecialFiber.mk_ext
+  proofChain env ``SpecialFiber.act_add ``SpecialFiber.equal_read
+  proofChain env ``SpecialFiber.act_mul ``SpecialFiber.mk_ext
+  proofChain env ``SpecialFiber.act_mul ``SpecialFiber.on_mk
+  proofChain env ``SpecialFiber.act_mul ``SpecialFiber.equal_read
+  proofChain env ``SpecialFiber.act_zero ``SpecialFiber.act_add
+  proofChain env ``SpecialFiber.unchanged ``SpecialFiber.mk_ext
+  proofChain env ``SpecialFiber.unchanged ``SpecialFiber.equal_read
+  proofChain env ``SpecialFiber.unchanged ``SpecialFiber.compute
+  proofChain env ``SpecialFiber.active ``SpecialFiber.detected_of_zero
+  proofChain env ``SpecialFiber.active ``SpecialFiber.recover_source
+  proofChain env ``SpecialFiber.active ``SpecialFiber.equal_on_small
+  proofChain env ``SpecialFiber.active ``SpecialFiber.equal_read
+  proofChain env ``SpecialFiber.blind ``SpecialFiber.inactive
+  proofChain env ``SpecialFiber.fixed ``SpecialFiber.blind
+  proofChain env ``SpecialFiber.fixed ``SpecialFiber.inactive
+  proofChain env ``SpecialFiber.read_sum ``SpecialFiber.fixed
+  proofChain env ``SpecialFiber.read_sum ``SpecialFiber.blind
+  proofChain env ``SpecialFiber.read_sum ``SpecialFiber.inactive
+  proofChain env ``SpecialFiber.read_sum ``SpecialFiber.marked_sum
+  proofChain env ``SpecialFiber.read_sum ``SpecialFiber.remain
+  proofChain env ``SpecialFiber.read_sum ``SpecialFiber.loses
+  proofChain env ``SpecialFiber.read_sum ``SpecialFiber.across
+  proofChain env ``SpecialFiber.recover_sum ``SpecialFiber.detected_of_zero
+  proofChain env ``SpecialFiber.recover_sum ``SpecialFiber.recover_source
+  proofChain env ``SpecialFiber.recover_sum ``SpecialFiber.equal_on_small
+  proofChain env ``SpecialFiber.recover_sum ``SpecialFiber.equal_read
+  proofChain env ``SpecialFiber.recover_sum ``SpecialFiber.marked_sum
+  proofChain env ``SpecialFiber.recover_sum ``SpecialFiber.remain
+  proofChain env ``SpecialFiber.recover_sum ``SpecialFiber.loses
+  proofChain env ``SpecialFiber.recover_sum ``SpecialFiber.across
+  proofChain env ``SpecialFiber.recover_sum ``SpecialFiber.on_small
+  proofChain env ``SpecialFiber.recover_sum ``SpecialFiber.compute
+  proofChain env ``SpecialFiber.recover_sum ``SpecialFiber.mk_ext
+  proofChain env ``SpecialFiber.visible_le ``SpecialFiber.entry
+  proofChain env ``SpecialFiber.full_iff ``SpecialFiber.criterion
+  proofChain env ``SpecialFiber.retract ``SpecialFiber.vanish_in
+  proofChain env ``SpecialFiber.retract ``SpecialFiber.full_iff
+  proofChain env ``SpecialFiber.retract ``SpecialFiber.criterion
+  proofChain env ``SpecialFiber.through ``SpecialFiber.via_zero
+  proofChain env ``SpecialFiber.through ``SpecialFiber.send_comp
+  proofChain env ``SpecialFiber.through ``SpecialFiber.vanish_in
+  proofChain env ``SpecialFiber.through ``SpecialFiber.full_iff
+  proofChain env ``SpecialFiber.through ``SpecialFiber.criterion
+  proofChain env ``SpecialFiber.through ``SpecialFiber.nil_projector
+  proofChain env ``SpecialFiber.faithful_in ``SpecialFiber.scaled
+  proofChain env ``SpecialFiber.faithful_in ``SpecialFiber.vanish_in
+  proofChain env ``SpecialFiber.faithful_in ``SpecialFiber.full_iff
+  proofChain env ``SpecialFiber.faithful_in ``SpecialFiber.criterion
+  proofChain env ``SpecialFiber.after_change ``SpecialFiber.scaled
+  proofChain env ``SpecialFiber.after_change ``SpecialFiber.send_comp
+  proofChain env ``SpecialFiber.pull_back ``SpecialFiber.after_change
+  proofChain env ``SpecialFiber.pull_back ``SpecialFiber.scaled
+  proofChain env ``SpecialFiber.pull_back ``SpecialFiber.through
+  proofChain env ``SpecialFiber.pull_back ``SpecialFiber.nil_projector
+  proofChain env ``SpecialFiber.pull_back ``SpecialFiber.via_zero
+  proofChain env ``SpecialFiber.pull_back ``SpecialFiber.send_comp
+  proofChain env ``SpecialFiber.pull_back ``SpecialFiber.vanish_in
+  proofChain env ``SpecialFiber.pull_back ``SpecialFiber.full_iff
+  proofChain env ``SpecialFiber.pull_back ``SpecialFiber.criterion

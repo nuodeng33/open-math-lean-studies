@@ -1,0 +1,141 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SpecialFiberBasic 4368a666c530b87ecd7691e90a5aa0eb1c70645c63a2179c190ae4f78d445d4d
+SpecialFiberMaps b63a6a3a678e1f5b9713f4f2d5b2eeed03c88ee55659dac903921536f0a3b54c
+SpecialFiberAction 37407d73f11fd51098d624dd45db01c2da9803c148dff33d5ea8dd248ac5d9dc
+SpecialFiberBlock e88ab9af992b0ba57db68443bc54e5fc5762aca96abafee736bf424806ce0c35
+SpecialFiberPair 91757574500a73ebe41925e85aac1ff43e1117b9a87aab0dd5ce754d13b2aae4
+SpecialFiberFixed 35e6ae198b355eb43516076cf6709ce21ec4273c6580068912379c692df3c7f2
+SpecialFiberHeavy f7bd40b107864527868bd088b5325ad05bdf4cb072e5156d9d8a0af6850c71b7
+SpecialFiberSingle 95bd2a92029b63a2a8398463631c6f42c02b12a08d84bdd17ece78476b7cecee
+SpecialFiberCompare 88e85eed42d5b34080cf735a8ac4a5e3a0755a0d058db2f6f9986d8a8f892fce
+SpecialFiberFactor fe6db9430dac382d15115319af0dc234f8ce79ab68f0f42bda493e14f300a51f
+SpecialFiberSelect 49ea48d3ac14a322d4ff5c1c02666e67f491c3d483c5ae36b135c9b8d6782228
+SpecialFiberPolar 71b89473baa067fde4f374956877f65880bfae433640077e85ed4275765328b6
+SpecialFiberGate 5ed1f492bde5ef6974a8a3bd0438b6df73ead71c86260f43705f101c2c6c2458
+SpecialFiberReject 7017190c9d9b09bd9875ca88519cd5beb0e70e4d3127364d2530a47af9082e11
+SpecialFiberThrough e5cea2e0970fcf366f618461d95a4167ac01351abb492661cf72dc621b23f586
+SpecialFiberWindow 90041fab24ff510b59dbe39f174a65bbf4e62570ca079c63581e8a103daa5a8f
+SpecialFiberMixed eb7e0c9b2fa08b8915298a64436f47081bc54057e3513c00ec364dc7714cbf3d
+SpecialFiberAudit 13ae7f31b2a48804d1bbbf9397f18ec18c058b5e6dbc9b9754bb2a29d3f7b7e5
+'SpecialFiber.small_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.by_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.small_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.on_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.equal_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.mk_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.act_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.act_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.act_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.act_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.on_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.equal_on_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.recover_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.test_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.detected_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.remain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.loses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.marked_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.read_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.recover_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.visible_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.to_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.to_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.send_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.send_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.send_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.through_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.zero_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.vanish_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.nil_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.via_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.faithful_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.after_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecialFiber.pull_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 48 declarations
+Clean build PASS (local files)
+Inspector a8b0132a6f00afe26b80a755471ae86fcceb4d444eb2c76a7503cc37245570a4
+SpecialFiber.act_one -> SpecialFiber.mk_ext
+SpecialFiber.act_one -> SpecialFiber.on_mk
+SpecialFiber.act_one -> SpecialFiber.equal_read
+SpecialFiber.act_add -> SpecialFiber.on_mk
+SpecialFiber.act_add -> SpecialFiber.mk_ext
+SpecialFiber.act_add -> SpecialFiber.equal_read
+SpecialFiber.act_mul -> SpecialFiber.mk_ext
+SpecialFiber.act_mul -> SpecialFiber.on_mk
+SpecialFiber.act_mul -> SpecialFiber.equal_read
+SpecialFiber.act_zero -> SpecialFiber.act_add
+SpecialFiber.unchanged -> SpecialFiber.mk_ext
+SpecialFiber.unchanged -> SpecialFiber.equal_read
+SpecialFiber.unchanged -> SpecialFiber.compute
+SpecialFiber.active -> SpecialFiber.detected_of_zero
+SpecialFiber.active -> SpecialFiber.detected_of_zero -> SpecialFiber.recover_source
+SpecialFiber.active -> SpecialFiber.detected_of_zero -> SpecialFiber.recover_source -> SpecialFiber.equal_on_small
+SpecialFiber.active -> SpecialFiber.detected_of_zero -> SpecialFiber.recover_source -> SpecialFiber.equal_on_small -> SpecialFiber.equal_read
+SpecialFiber.blind -> SpecialFiber.inactive
+SpecialFiber.fixed -> SpecialFiber.blind
+SpecialFiber.fixed -> SpecialFiber.blind -> SpecialFiber.inactive
+SpecialFiber.read_sum -> SpecialFiber.fixed
+SpecialFiber.read_sum -> SpecialFiber.fixed -> SpecialFiber.blind
+SpecialFiber.read_sum -> SpecialFiber.fixed -> SpecialFiber.blind -> SpecialFiber.inactive
+SpecialFiber.read_sum -> SpecialFiber.marked_sum
+SpecialFiber.read_sum -> SpecialFiber.marked_sum -> SpecialFiber.remain
+SpecialFiber.read_sum -> SpecialFiber.marked_sum -> SpecialFiber.loses
+SpecialFiber.read_sum -> SpecialFiber.marked_sum -> SpecialFiber.loses -> SpecialFiber.across
+SpecialFiber.recover_sum -> SpecialFiber.detected_of_zero
+SpecialFiber.recover_sum -> SpecialFiber.detected_of_zero -> SpecialFiber.recover_source
+SpecialFiber.recover_sum -> SpecialFiber.detected_of_zero -> SpecialFiber.recover_source -> SpecialFiber.equal_on_small
+SpecialFiber.recover_sum -> SpecialFiber.detected_of_zero -> SpecialFiber.recover_source -> SpecialFiber.equal_on_small -> SpecialFiber.equal_read
+SpecialFiber.recover_sum -> SpecialFiber.marked_sum
+SpecialFiber.recover_sum -> SpecialFiber.marked_sum -> SpecialFiber.remain
+SpecialFiber.recover_sum -> SpecialFiber.marked_sum -> SpecialFiber.loses
+SpecialFiber.recover_sum -> SpecialFiber.marked_sum -> SpecialFiber.loses -> SpecialFiber.across
+SpecialFiber.recover_sum -> SpecialFiber.on_small
+SpecialFiber.recover_sum -> SpecialFiber.on_small -> SpecialFiber.compute
+SpecialFiber.recover_sum -> SpecialFiber.on_small -> SpecialFiber.mk_ext
+SpecialFiber.visible_le -> SpecialFiber.entry
+SpecialFiber.full_iff -> SpecialFiber.criterion
+SpecialFiber.retract -> SpecialFiber.vanish_in
+SpecialFiber.retract -> SpecialFiber.full_iff
+SpecialFiber.retract -> SpecialFiber.full_iff -> SpecialFiber.criterion
+SpecialFiber.through -> SpecialFiber.via_zero
+SpecialFiber.through -> SpecialFiber.via_zero -> SpecialFiber.send_comp
+SpecialFiber.through -> SpecialFiber.via_zero -> SpecialFiber.vanish_in
+SpecialFiber.through -> SpecialFiber.via_zero -> SpecialFiber.vanish_in -> SpecialFiber.full_iff
+SpecialFiber.through -> SpecialFiber.via_zero -> SpecialFiber.vanish_in -> SpecialFiber.full_iff -> SpecialFiber.criterion
+SpecialFiber.through -> SpecialFiber.nil_projector
+SpecialFiber.faithful_in -> SpecialFiber.scaled
+SpecialFiber.faithful_in -> SpecialFiber.vanish_in
+SpecialFiber.faithful_in -> SpecialFiber.full_iff
+SpecialFiber.faithful_in -> SpecialFiber.full_iff -> SpecialFiber.criterion
+SpecialFiber.after_change -> SpecialFiber.scaled
+SpecialFiber.after_change -> SpecialFiber.send_comp
+SpecialFiber.pull_back -> SpecialFiber.after_change
+SpecialFiber.pull_back -> SpecialFiber.after_change -> SpecialFiber.scaled
+SpecialFiber.pull_back -> SpecialFiber.through
+SpecialFiber.pull_back -> SpecialFiber.through -> SpecialFiber.nil_projector
+SpecialFiber.pull_back -> SpecialFiber.through -> SpecialFiber.via_zero
+SpecialFiber.pull_back -> SpecialFiber.after_change -> SpecialFiber.send_comp
+SpecialFiber.pull_back -> SpecialFiber.through -> SpecialFiber.via_zero -> SpecialFiber.vanish_in
+SpecialFiber.pull_back -> SpecialFiber.through -> SpecialFiber.via_zero -> SpecialFiber.vanish_in -> SpecialFiber.full_iff
+SpecialFiber.pull_back -> SpecialFiber.through -> SpecialFiber.via_zero -> SpecialFiber.vanish_in -> SpecialFiber.full_iff -> SpecialFiber.criterion
+Proof term paths PASS: 64
+Local module replay PASS 18
+leanchecker --fresh SpecialFiberAudit
+replaying SpecialFiberAudit with --fresh
+Kernel replay PASS
