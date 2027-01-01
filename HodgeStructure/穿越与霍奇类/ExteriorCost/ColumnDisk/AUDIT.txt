@@ -1,0 +1,64 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+DiskCore 9738fbd08adeeeafb94ca1583e817efd25d5d168d6346e80e78dd9d8d3ddacbc
+DiskFilter 0af6d63cf74243e1c9bde868f4b6b39813227c7fb14244d13d3b7f00fef2d31e
+DiskExt e9509317d042fdf855e7693fbae0879adf2ccff762f0cd9d3b63858e6fd2416a
+DiskCharge aadf08686004c258c42f06abc3f897f3bb802db39454e89f4b34495ef630b608
+DiskHom 8f3f46013fdaeeaf0e5dd7e9bde792c159093e0544a539d32392eeaf6cd02734
+DiskTrace ba5324a18ebde02781a4648cb345784dd5276e9dcac8078f40ba717512927d84
+DiskSign e424a124d7a9836cb3f4da59124b3a956d7ca6e0d1286d68c2c7bfaa6d8c0797
+DiskCycle 2106a9952228deb2a359b0d97dc1b4f157b29fcb3ccadab87567027712861c80
+DiskAll a9685a746f6575173fccd95339b8739ba919870fcc63c839081f01bb216ce0dc
+DiskAudit 1359e4134f904365ab8b92f5a1ebab2ba18485e8cb466d540a7e5bdd151dceb0
+'ColumnDisk.split_total' depends on axioms: [propext]
+'ColumnDisk.undo' depends on axioms: [propext]
+'ColumnDisk.reverse_split' does not depend on any axioms
+'ColumnDisk.both' depends on axioms: [propext]
+'ColumnDisk.Filter' depends on axioms: [propext]
+'ColumnDisk.raise_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnDisk.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnDisk.raise_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnDisk.Pullback' does not depend on any axioms
+'ColumnDisk.tower' does not depend on any axioms
+'ColumnDisk.cross_tower' does not depend on any axioms
+'ColumnDisk.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnDisk.sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnDisk.full_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnDisk.min_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnDisk.image_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnDisk.one_bar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnDisk.two_mid' depends on axioms: [propext]
+'ColumnDisk.two_last' depends on axioms: [propext]
+'ColumnDisk.signUnits' does not depend on any axioms
+'ColumnDisk.sign_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnDisk.split_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnDisk.aw_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnDisk.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnDisk.merge_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnDisk.bar_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 26 declarations
+Clean build PASS (base and local files)
+Inspector 48eece135172df2c7ff465d9534e5404e6699c27252b6983806398d4269c65e8
+ColumnDisk.bar_level -> ColumnDisk.one_bar
+ColumnDisk.bar_level -> ColumnDisk.two_mid
+ColumnDisk.bar_level -> ColumnDisk.two_last
+ColumnDisk.bar_level -> ColumnDisk.merge_vec
+ColumnDisk.bar_level -> ColumnDisk.merge_vec -> ColumnDisk.merge
+ColumnDisk.bar_level -> ColumnDisk.merge_vec -> ColumnDisk.aw_sign
+ColumnDisk.bar_level -> ColumnDisk.merge_vec -> ColumnDisk.aw_sign -> ColumnDisk.split_parity
+ColumnDisk.bar_level -> ColumnDisk.merge_vec -> ColumnDisk.aw_sign -> ColumnDisk.split_parity -> ColumnDisk.sign_step
+ColumnDisk.image_equiv -> ColumnDisk.image_equiv._proof_4 -> ColumnDisk.both
+ColumnDisk.image_equiv -> ColumnDisk.image_equiv._proof_4 -> ColumnDisk.both -> ColumnDisk.undo
+ColumnDisk.image_equiv -> ColumnDisk.image_equiv._proof_4 -> ColumnDisk.both -> ColumnDisk.reverse_split
+ColumnDisk.image_equiv -> ColumnDisk.image_equiv._proof_4 -> ColumnDisk.both -> ColumnDisk.split_total
+ColumnDisk.raise_cycles -> ColumnDisk.strict
+ColumnDisk.raise_cycles -> ColumnDisk.strict -> ColumnDisk.raise_one
+ColumnDisk.min_length -> ColumnDisk.full_charge
+ColumnDisk.min_length -> ColumnDisk.full_charge -> ColumnDisk.sum_lower
+ColumnDisk.clear -> ColumnDisk.cross_tower
+Proof term paths PASS: 17
+Additional module replay PASS 10
+leanchecker --fresh DiskAudit
+replaying DiskAudit with --fresh
+Kernel replay PASS

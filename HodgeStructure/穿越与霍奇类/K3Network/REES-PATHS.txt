@@ -1,0 +1,68 @@
+import ReesAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSRees." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSRees."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSRees.local_result ``KSRees.enough
+  proofChain env ``KSRees.local_result ``KSRees.change_scalar
+  proofChain env ``KSRees.local_result ``KSRees.admits_mul
+  proofChain env ``KSRees.local_result ``KSRees.change_mul
+  proofChain env ``KSRees.local_result ``KSRees.change_trace
+  proofChain env ``KSRees.local_result ``KSRees.observed
+  proofChain env ``KSRees.local_result ``KSRees.admits_one
+  proofChain env ``KSRees.local_result ``KSRees.change_one
+  proofChain env ``KSRees.local_result ``KSRees.change_pow
+  proofChain env ``KSRees.local_result ``KSRees.formula
+  proofChain env ``KSRees.local_result ``KSRees.vanish
+  proofChain env ``KSRees.local_result ``KSRees.top_congr
+  proofChain env ``KSRees.local_result ``KSRees.square_error
+  proofChain env ``KSRees.local_result ``KSRees.observe_one
+  proofChain env ``KSRees.local_result ``KSRees.mul_join
+  proofChain env ``KSRees.local_result ``KSRees.trace_join
+  proofChain env ``KSRees.local_result ``KSRees.restrict_mul
+  proofChain env ``KSRees.local_result ``KSRees.trace_odd
+  proofChain env ``KSRees.local_result ``KSRees.restrict_square
+  proofChain env ``KSRees.local_result ``KSRees.companion_square
+  proofChain env ``KSRees.local_result ``KSRees.companion_cancel
+  proofChain env ``KSRees.local_result ``KSRees.widen_square
+  proofChain env ``KSRees.local_result ``KSRees.widen_trace
+  proofChain env ``KSRees.local_result ``KSRees.square_closes
+  proofChain env ``KSRees.local_result ``KSRees.cut
+  proofChain env ``KSRees.local_result ``KSRees.cut_lift
+  proofChain env ``KSRees.local_result ``KSRees.smith_criterion
+  proofChain env ``KSRees.local_result ``KSRees.front_sq
+  proofChain env ``KSRees.local_result ``KSRees.middle_tail
+  proofChain env ``KSRees.local_result ``KSRees.middle_lift
+  proofChain env ``KSRees.local_result ``KSRees.smith
+  proofChain env ``KSRees.change_inverse ``KSRees.change_mul
+  proofChain env ``KSRees.change_inverse ``KSRees.change_one
+  proofChain env ``KSRees.above ``KSRees.change_scalar
+  proofChain env ``KSRees.above ``KSRees.vanish
+  proofChain env ``KSRees.critical ``KSRees.change_pow
+  proofChain env ``KSRees.critical ``KSRees.formula
+  proofChain env ``KSRees.repair ``KSRees.corrected
+  proofChain env ``KSRees.double ``KSRees.corrected

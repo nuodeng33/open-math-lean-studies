@@ -1,0 +1,98 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+ReesScale 8b3fc4fd6790be999f264923825182e19448762b72d1210dd83cda9e20d0a496
+ReesPower 2d449a53ea01224945bb2eca53d0e9a28a81011ab498af79fe0c638219fb27d7
+ReesBlocks 39cb9cb89c6d7ceedf48cb0e8cd796c85f789924cfadc0ec5742f9a4dffd274a
+ReesRepair 892d28fda274244711978f9e1be56e63596d893398852b362762291a0ae0c193
+ReesCut 91f1323d757af15ba90e526dd107e20eb04d8cf1d338974f16df957f43a0bb07
+ReesSmith 304874fb49ab7dc632e2cc8810c46684822796df8c1a9c2c3627c656f8f3bd38
+ReesAll ca61cb17ddda04764a090e93f377846d514252524ab9b472927d173523197f3b
+ReesAudit b51b2af24fff1d1051c062c90ce5bbde897467aa9ed413f410f8d916456a2c21
+'KSRees.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.change_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.admits_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.change_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.change_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.admits_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.change_one' depends on axioms: [propext, Quot.sound]
+'KSRees.change_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.change_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.vanish' depends on axioms: [propext]
+'KSRees.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.top_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.square_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.observe_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.mul_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.trace_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.restrict_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.trace_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.restrict_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.companion_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.companion_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.widen_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.widen_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.square_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.cut_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.smith_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.front_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.middle_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.middle_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.local_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.trace_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSRees.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 40 declarations
+Clean build PASS (local files)
+Inspector 0df280444e2cae3f12feddff213c060c33469d5da9cebf33d594165156bbc75d
+KSRees.local_result -> KSRees.observe_one -> KSRees.enough
+KSRees.local_result -> KSRees.square_error -> KSRees.formula -> KSRees.change_scalar
+KSRees.local_result -> KSRees.square_error -> KSRees.formula -> KSRees.change_pow -> KSRees.admits_mul
+KSRees.local_result -> KSRees.observe_one -> KSRees.observed -> KSRees.change_mul
+KSRees.local_result -> KSRees.observe_one -> KSRees.observed -> KSRees.change_trace
+KSRees.local_result -> KSRees.observe_one -> KSRees.observed
+KSRees.local_result -> KSRees.square_error -> KSRees.formula -> KSRees.change_pow -> KSRees.admits_one
+KSRees.local_result -> KSRees.square_error -> KSRees.formula -> KSRees.change_pow -> KSRees.change_one
+KSRees.local_result -> KSRees.square_error -> KSRees.formula -> KSRees.change_pow
+KSRees.local_result -> KSRees.square_error -> KSRees.formula
+KSRees.local_result -> KSRees.square_closes -> KSRees.vanish
+KSRees.local_result -> KSRees.square_error -> KSRees.top_congr
+KSRees.local_result -> KSRees.square_error
+KSRees.local_result -> KSRees.observe_one
+KSRees.local_result -> KSRees.widen_square -> KSRees.mul_join
+KSRees.local_result -> KSRees.widen_trace -> KSRees.trace_join
+KSRees.local_result -> KSRees.widen_square -> KSRees.restrict_square -> KSRees.restrict_mul
+KSRees.local_result -> KSRees.widen_trace -> KSRees.trace_odd
+KSRees.local_result -> KSRees.widen_square -> KSRees.restrict_square
+KSRees.local_result -> KSRees.widen_square -> KSRees.companion_square
+KSRees.local_result -> KSRees.widen_trace -> KSRees.companion_cancel
+KSRees.local_result -> KSRees.widen_square
+KSRees.local_result -> KSRees.widen_trace
+KSRees.local_result -> KSRees.square_closes
+KSRees.local_result -> KSRees.smith -> KSRees.smith_criterion -> KSRees.cut_lift -> KSRees.cut
+KSRees.local_result -> KSRees.smith -> KSRees.smith_criterion -> KSRees.cut_lift
+KSRees.local_result -> KSRees.smith -> KSRees.smith_criterion
+KSRees.local_result -> KSRees.smith -> KSRees.front_sq
+KSRees.local_result -> KSRees.smith -> KSRees.middle_tail
+KSRees.local_result -> KSRees.smith -> KSRees.middle_lift
+KSRees.local_result -> KSRees.smith
+KSRees.change_inverse -> KSRees.change_mul
+KSRees.change_inverse -> KSRees.change_one
+KSRees.above -> KSRees.formula -> KSRees.change_scalar
+KSRees.above -> KSRees.vanish
+KSRees.critical -> KSRees.formula -> KSRees.change_pow
+KSRees.critical -> KSRees.formula
+KSRees.repair -> KSRees.corrected
+KSRees.double -> KSRees.corrected
+Proof term paths PASS: 39
+Local module replay PASS 8
+leanchecker --fresh ReesAudit
+replaying ReesAudit with --fresh
+Kernel replay PASS

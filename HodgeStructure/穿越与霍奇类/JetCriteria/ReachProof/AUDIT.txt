@@ -1,0 +1,56 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ReachFiber 866080fd673698e68497342c438e4bc3077125f5e8ea5e26cb4d6af0cca7299f
+ReachHankel f45d1de4742ffc11d8c16cd80ec4db92a1919d18a5aabfc157b1f5090e5b0e5b
+ReachCritical f575b5e397bd17f6a9f2f9d22b0cfb52e303ea7a15e14a164a484779ee44aabd
+ReachCurve 2054b56db29dd816141f8777779b76535780be0744ab4dfb4415e0abb27c4c13
+ReachNorm 69def87371f813c22b012625ea1dea97845469833c8fb2f4fea546bdfb72e824
+ReachWindow f0d120cc9d14fc14169539bc028407dad3a02819a09d02be02479cbedfd73e3e
+ReachGap 3c01b986972e302484d1493a382f839366c0a82a1ec4a8afbebb156ae0d4adda
+ReachAudit b892776368d8eca6a3fd7528a936b9ef0d333160d9356dc2fd86ff5ee8f2f48c
+'ReachFiber.entire' does not depend on any axioms
+'ReachFiber.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachFiber.noSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachFiber.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachFiber.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachFiber.fullPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachHankel.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachHankel.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachHankel.sameTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachCritical.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachCritical.gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachCurve.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachCurve.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachCurve.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachNorm.bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachNorm.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachWindow.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachWindow.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachGap.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachGap.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachGap.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachGap.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 22 declarations
+Clean build PASS (local files)
+Inspector 4d0eaf3989db47563c4fe91cfdc487804aa3df0731ed1621cd1279e9e6eba7b2
+ReachFiber.fullPrice -> ReachFiber.entire
+ReachFiber.fullPrice -> ReachFiber.noSplit -> ReachFiber.forced
+ReachFiber.fullPrice -> ReachFiber.noSplit
+ReachFiber.fullPrice -> ReachFiber.formula
+ReachFiber.fullPrice -> ReachFiber.power
+ReachHankel.sameTable -> ReachHankel.diag -> ReachHankel.slide
+ReachHankel.sameTable -> ReachHankel.diag
+ReachCritical.gauge -> ReachCritical.cancel
+ReachCurve.residual -> ReachCurve.lower
+ReachWindow.correction -> ReachNorm.adjust -> ReachNorm.bytes
+ReachWindow.correction -> ReachNorm.adjust
+ReachWindow.correction -> ReachWindow.close
+ReachGap.largest -> ReachGap.telescope
+ReachGap.unique -> ReachGap.cross
+Proof term paths PASS: 14
+Local module replay PASS 8
+leanchecker --fresh ReachAudit
+replaying ReachAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3058

@@ -1,0 +1,258 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+HodgeWindowFrame 77365643f3aee41f903c3a2c67a382e176b4d6919f68b0cbff114dd72d303c99
+HodgeWindowString f6e3d8e0e4ea401d269fcae019a7176cff8a392ad538689693238768ba175237
+HodgeWindowLower 48c93282233e14e28a6c87ff41d56baf1611eca3536b8c340529e9e7e81ca891
+HodgeWindowDifferential 4d46c93b8e77d6faf65dc88cbfa715f09edab931d0050597875de9b5784b4bf8
+HodgeWindowLift 0c0c219017d9e314685fc71cae723091da110256a055ba56b2a8d0af0225d091
+HodgeWindowExact 06adb15124bc7bd25ac95f62b05082d406a92fcec088c116129059e74592468c
+HodgeWindowCycles bd68ade6b1e38611d399a4b5eb91fec4c2aad1dd6c6844c3996ade01a0ad108f
+HodgeWindowPage 841852909eb4441a16daae576b916158c9bee3a1d4fb722571ecc65374bb25b8
+HodgeWindowFlat 6207d44fbc4fc1b2c7821eaa5fa0f237ec71997f85ed8d394c53ac7900cc826e
+HodgeWindowDescend f3016d06f4e4a8bc8682ae87badcd0592124741cf5c510cd506ddbb6681d021d
+HodgeWindowIterate aa9d95a6c624bf4c8a7ecddf91107e3d78930e1bd65b44d4cf379716853baebc
+HodgeWindowStable 5eefc6b73afbfbf5f87c6d25649cb62540f226ff8ffe7cd3033dd3d8277caeb4
+HodgeWindowChoice 047dbee7876293ab876a3b5d7160082f7f18bced631826722acb0cf78a14d67d
+HodgeWindowPair fff585be5dd5e4b48a110e34369c8a8abbc5f785f8b186c741fa7ddf0c11bded
+HodgeWindowMatrix 6fd60ba680b7d7f830394175d434cab0a9470da4ec79ec5c7e22176a12b485f7
+HodgeWindowCongruence 7cb3af1b886003ee1e2ead9fa1923127712082e178dc4bfe21634438a5624678
+HodgeWindowLevel 350d0afb7a793d4a4d08fb92d462735d36dcd17174efff550bc6df4d019b9a3f
+HodgeWindowPrime 3f027de5fa1061b9e8f59582b2de4f001c349985887ed0093f9cdbfb9988b094
+HodgeWindowOutput 456a4e235f43fdc0286e29932042b318a84b954e2c1641be203521197d6a7778
+HodgeWindowJets 67feaa0ac20f3247d5f251d588184067fa81ff921b8f18e01a31506073778b6f
+HodgeWindowRows 08f953a57df9e87ac7f1707b67f2dfb7b78c2a1f8590f660ead30b0b4466dad6
+HodgeWindowBudget 9fdfed1bc00bcbf3fea2b1741a8602cab46881a9ff3f803de62d6f4736b14e7f
+HodgeWindowAssign 3ea6d94dc28ea20fcaacfa52cd8d1bb5ba2d5130eb5d6161f5e05fce51afe937
+HodgeWindowPrice e2cff6bf30e25cd1556e68653dd33a1e562c5cd192507324261d70c87fed9935
+HodgeWindowK3 931cb906e8795f862609648c24235e1d57234a09c06f39bdd5e1a1728e1c01e7
+HodgeWindowIntegral 56baf361778baae02f3ec89c0427fd755149cc3d23886720f74974c3a289698c
+HodgeWindowAudit 9b2a0fb7ccc10201dea0c453e794d04e0841c6bf3386ec1f40d73a6543f22f04
+'HodgeWindow.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.commute' depends on axioms: [propext, Quot.sound]
+'HodgeWindow.iter_zero' depends on axioms: [propext, Quot.sound]
+'HodgeWindow.detect_early' depends on axioms: [propext, Quot.sound]
+'HodgeWindow.rise_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.kill_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.on_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.proj_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.iter_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.lift_cycle' depends on axioms: [propext, Quot.sound]
+'HodgeWindow.homogeneous_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.iter_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.detect_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.boundary_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.col_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.shift_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.second_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.all_pages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.subchain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.substart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.pay_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.fixed_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.all_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.sharp_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.optimal_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.fixed_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.repeat_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.one_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.stable_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.test_by_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.by_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.app_mul' depends on axioms: [propext, Quot.sound]
+'HodgeWindow.move' depends on axioms: [propext, Quot.sound]
+'HodgeWindow.raised' depends on axioms: [propext, Quot.sound]
+'HodgeWindow.app_add' depends on axioms: [propext, Quot.sound]
+'HodgeWindow.total_mod' depends on axioms: [propext, Quot.sound]
+'HodgeWindow.third_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.total_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.tally_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.prime_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.prime_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.level_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.finite_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.coord_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.coord_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.linear_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.second_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.pairing_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.pairing_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.slot_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.count_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.depth_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.fill_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.plain_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.common_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.detect_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.detect_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeWindow.identical_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 76 declarations
+Clean build PASS (local files)
+Inspector 493bf23148a959846ece0ba94f87cab77a7f1b197bce125354427d29c3bbfd80
+HodgeWindow.kill_low -> HodgeWindow.rise_two
+HodgeWindow.kill_low -> HodgeWindow.detect_early
+HodgeWindow.kill_low -> HodgeWindow.commute
+HodgeWindow.kill_low -> HodgeWindow.rise_two -> HodgeWindow.step
+HodgeWindow.kill_low -> HodgeWindow.iter_zero
+HodgeWindow.kill -> HodgeWindow.kill_low
+HodgeWindow.kill -> HodgeWindow.kill_low -> HodgeWindow.rise_two
+HodgeWindow.kill -> HodgeWindow.kill_low -> HodgeWindow.detect_early
+HodgeWindow.kill -> HodgeWindow.kill_low -> HodgeWindow.rise_two -> HodgeWindow.step
+HodgeWindow.second_kill -> HodgeWindow.kill
+HodgeWindow.second_kill -> HodgeWindow.kill -> HodgeWindow.kill_low
+HodgeWindow.all_pages -> HodgeWindow.second_kill
+HodgeWindow.all_pages -> HodgeWindow.second_kill -> HodgeWindow.kill
+HodgeWindow.all_pages -> HodgeWindow.second_kill -> HodgeWindow.kill -> HodgeWindow.kill_low
+HodgeWindow.all_pages -> HodgeWindow.second_kill -> HodgeWindow.kill -> HodgeWindow.kill_low -> HodgeWindow.rise_two -> HodgeWindow.step
+HodgeWindow.all_pages -> HodgeWindow.second_kill -> HodgeWindow.kill -> HodgeWindow.kill_low -> HodgeWindow.rise_two
+HodgeWindow.all_pages -> HodgeWindow.second_kill -> HodgeWindow.kill -> HodgeWindow.kill_low -> HodgeWindow.detect_early
+HodgeWindow.all_pages -> HodgeWindow.second_kill -> HodgeWindow.kill -> HodgeWindow.commute
+HodgeWindow.all_pages -> HodgeWindow.second -> HodgeWindow.second._proof_2 -> HodgeWindow.page -> HodgeWindow.page._proof_3 -> HodgeWindow.detect_class
+HodgeWindow.all_pages -> HodgeWindow.second -> HodgeWindow.second._proof_2 -> HodgeWindow.page -> HodgeWindow.page._proof_3 -> HodgeWindow.detect_class -> HodgeWindow.homogeneous_preimage
+HodgeWindow.all_pages -> HodgeWindow.second -> HodgeWindow.second._proof_2 -> HodgeWindow.page -> HodgeWindow.page._proof_3 -> HodgeWindow.detect_class -> HodgeWindow.proj_zero
+HodgeWindow.all_pages -> HodgeWindow.second -> HodgeWindow.second._proof_2 -> HodgeWindow.page -> HodgeWindow.page._proof_3 -> HodgeWindow.iter_class
+HodgeWindow.all_pages -> HodgeWindow.second -> HodgeWindow.second._proof_2 -> HodgeWindow.page -> HodgeWindow.page._proof_4 -> HodgeWindow.lift_cycle
+HodgeWindow.all_pages -> HodgeWindow.second -> HodgeWindow.shiftCoh -> HodgeWindow.shiftCoh._proof_3 -> HodgeWindow.boundary_link
+HodgeWindow.all_pages -> HodgeWindow.second -> HodgeWindow.second._proof_5 -> HodgeWindow.col_ker
+HodgeWindow.all_pages -> HodgeWindow.second -> HodgeWindow.second._proof_4 -> HodgeWindow.shift_iter
+HodgeWindow.lift_cycle -> HodgeWindow.commute
+HodgeWindow.detect_class -> HodgeWindow.homogeneous_preimage
+HodgeWindow.detect_class -> HodgeWindow.proj_zero
+HodgeWindow.detect_class -> HodgeWindow.step
+HodgeWindow.detect_class -> HodgeWindow.iter_sub
+HodgeWindow.detect_class -> HodgeWindow.commute
+HodgeWindow.col_ker -> HodgeWindow.represents
+HodgeWindow.pay_drop -> HodgeWindow.again
+HodgeWindow.pay_drop -> HodgeWindow.subchain
+HodgeWindow.fixed_step -> HodgeWindow.stop -> HodgeWindow.pay_drop
+HodgeWindow.fixed_step -> HodgeWindow.stop
+HodgeWindow.fixed_step -> HodgeWindow.stop -> HodgeWindow.pay_drop -> HodgeWindow.again
+HodgeWindow.fixed_step -> HodgeWindow.keep
+HodgeWindow.all_words -> HodgeWindow.fixed_step
+HodgeWindow.all_words -> HodgeWindow.substart
+HodgeWindow.all_words -> HodgeWindow.fixed_step -> HodgeWindow.stop
+HodgeWindow.all_words -> HodgeWindow.fixed_step -> HodgeWindow.stop -> HodgeWindow.pay_drop
+HodgeWindow.finite_test -> HodgeWindow.all_words
+HodgeWindow.finite_test -> HodgeWindow.words
+HodgeWindow.finite_test -> HodgeWindow.words -> HodgeWindow.keep
+HodgeWindow.finite_test -> HodgeWindow.all_words -> HodgeWindow.fixed_step -> HodgeWindow.stop
+HodgeWindow.finite_test -> HodgeWindow.all_words -> HodgeWindow.substart -> HodgeWindow.subchain
+HodgeWindow.sharp_stop -> HodgeWindow.retain
+HodgeWindow.sharp_stop -> HodgeWindow.pay_drop
+HodgeWindow.sharp_stop -> HodgeWindow.maximal
+HodgeWindow.sharp_stop -> HodgeWindow.substart
+HodgeWindow.sharp_stop -> HodgeWindow.retain -> HodgeWindow.all_words
+HodgeWindow.optimal_test -> HodgeWindow.sharp_stop
+HodgeWindow.optimal_test -> HodgeWindow.words
+HodgeWindow.optimal_test -> HodgeWindow.sharp_stop -> HodgeWindow.pay_drop
+HodgeWindow.optimal_test -> HodgeWindow.sharp_stop -> HodgeWindow.retain
+HodgeWindow.optimal_test -> HodgeWindow.sharp_stop -> HodgeWindow.retain -> HodgeWindow.all_words
+HodgeWindow.one_test -> HodgeWindow.fixed_mem
+HodgeWindow.one_test -> HodgeWindow.repeat_word
+HodgeWindow.one_test -> HodgeWindow.optimal_test
+HodgeWindow.one_test -> HodgeWindow.optimal_test -> HodgeWindow.sharp_stop
+HodgeWindow.one_test -> HodgeWindow.optimal_test -> HodgeWindow.sharp_stop -> HodgeWindow.pay_drop
+HodgeWindow.cert -> HodgeWindow.stable_transfer
+HodgeWindow.cert -> HodgeWindow.stable_transfer -> HodgeWindow.maximal
+HodgeWindow.cert -> HodgeWindow.retain
+HodgeWindow.cert -> HodgeWindow.retain -> HodgeWindow.all_words
+HodgeWindow.by_sum -> HodgeWindow.test_by_size
+HodgeWindow.by_sum -> HodgeWindow.test_by_size -> HodgeWindow.cert
+HodgeWindow.by_sum -> HodgeWindow.test_by_size -> HodgeWindow.cert -> HodgeWindow.stable_transfer
+HodgeWindow.by_sum -> HodgeWindow.test_by_size -> HodgeWindow.cert -> HodgeWindow.stable_transfer -> HodgeWindow.maximal
+HodgeWindow.by_sum -> HodgeWindow.fixed_step
+HodgeWindow.by_sum -> HodgeWindow.test_by_size -> HodgeWindow.one_test
+HodgeWindow.by_sum -> HodgeWindow.test_by_size -> HodgeWindow.one_test -> HodgeWindow.fixed_mem
+HodgeWindow.by_sum -> HodgeWindow.test_by_size -> HodgeWindow.one_test -> HodgeWindow.repeat_word
+HodgeWindow.by_sum -> HodgeWindow.test_by_size -> HodgeWindow.one_test -> HodgeWindow.optimal_test
+HodgeWindow.by_sum -> HodgeWindow.test_by_size -> HodgeWindow.one_test -> HodgeWindow.optimal_test -> HodgeWindow.sharp_stop
+HodgeWindow.by_sum -> HodgeWindow.test_by_size -> HodgeWindow.one_test -> HodgeWindow.optimal_test -> HodgeWindow.words
+HodgeWindow.by_sum -> HodgeWindow.fixed_step -> HodgeWindow.stop -> HodgeWindow.pay_drop -> HodgeWindow.subchain
+HodgeWindow.total_step -> HodgeWindow.total_mod
+HodgeWindow.total_step -> HodgeWindow.third_total
+HodgeWindow.total_step -> HodgeWindow.total_mod -> HodgeWindow.raised
+HodgeWindow.total_step -> HodgeWindow.total_mod -> HodgeWindow.app_add
+HodgeWindow.prime_inj -> HodgeWindow.total_step
+HodgeWindow.prime_inj -> HodgeWindow.tally_mul
+HodgeWindow.prime_inj -> HodgeWindow.total_step -> HodgeWindow.third_total
+HodgeWindow.level_three -> HodgeWindow.prime_fixed
+HodgeWindow.level_three -> HodgeWindow.prime_fixed -> HodgeWindow.prime_inj
+HodgeWindow.level_three -> HodgeWindow.raised
+HodgeWindow.level_three -> HodgeWindow.prime_fixed -> HodgeWindow.prime_inj -> HodgeWindow.total_step
+HodgeWindow.level_three -> HodgeWindow.prime_fixed -> HodgeWindow.prime_inj -> HodgeWindow.tally_mul
+HodgeWindow.level_three -> HodgeWindow.prime_fixed -> HodgeWindow.prime_inj -> HodgeWindow.total_step -> HodgeWindow.total_mod
+HodgeWindow.level_three -> HodgeWindow.prime_fixed -> HodgeWindow.prime_inj -> HodgeWindow.total_step -> HodgeWindow.third_total
+HodgeWindow.level_three -> HodgeWindow.prime_fixed -> HodgeWindow.telescope
+HodgeWindow.level_three -> HodgeWindow.move
+HodgeWindow.finite_fixed -> HodgeWindow.level_three
+HodgeWindow.finite_fixed -> HodgeWindow.level_three -> HodgeWindow.prime_fixed -> HodgeWindow.prime_inj -> HodgeWindow.tally_mul
+HodgeWindow.finite_fixed -> HodgeWindow.level_three -> HodgeWindow.prime_fixed -> HodgeWindow.prime_inj
+HodgeWindow.finite_fixed -> HodgeWindow.level_three -> HodgeWindow.prime_fixed -> HodgeWindow.prime_inj -> HodgeWindow.total_step -> HodgeWindow.third_total
+HodgeWindow.count_needed -> HodgeWindow.slot_sum
+HodgeWindow.fill_slots -> HodgeWindow.reserve
+HodgeWindow.fill_slots -> HodgeWindow.isolate
+HodgeWindow.fill_slots -> HodgeWindow.coord_sq
+HodgeWindow.fill_slots -> HodgeWindow.isolate -> HodgeWindow.coord_eval
+HodgeWindow.fill_slots -> HodgeWindow.second_slot
+HodgeWindow.exact_cost -> HodgeWindow.count_needed
+HodgeWindow.exact_cost -> HodgeWindow.depth_needed
+HodgeWindow.exact_cost -> HodgeWindow.fill_slots
+HodgeWindow.exact_cost -> HodgeWindow.fill_slots -> HodgeWindow.isolate
+HodgeWindow.exact_cost -> HodgeWindow.fill_slots -> HodgeWindow.reserve
+HodgeWindow.exact_cost -> HodgeWindow.fill_slots -> HodgeWindow.coord_sq
+HodgeWindow.exact_cost -> HodgeWindow.fill_slots -> HodgeWindow.second_slot
+HodgeWindow.nineteen -> HodgeWindow.plain_cost
+HodgeWindow.nineteen -> HodgeWindow.plain_cost -> HodgeWindow.coord_eval
+HodgeWindow.nineteen -> HodgeWindow.plain_cost -> HodgeWindow.slot_sum
+HodgeWindow.twenty -> HodgeWindow.exact_cost
+HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.count_needed
+HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.depth_needed
+HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.fill_slots
+HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.fill_slots -> HodgeWindow.reserve
+HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.fill_slots -> HodgeWindow.second_slot
+HodgeWindow.single -> HodgeWindow.common_depth
+HodgeWindow.single -> HodgeWindow.common_depth -> HodgeWindow.twenty
+HodgeWindow.single -> HodgeWindow.common_depth -> HodgeWindow.twenty -> HodgeWindow.exact_cost
+HodgeWindow.single -> HodgeWindow.common_depth -> HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.count_needed
+HodgeWindow.single -> HodgeWindow.common_depth -> HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.depth_needed
+HodgeWindow.single -> HodgeWindow.common_depth -> HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.fill_slots
+HodgeWindow.single -> HodgeWindow.common_depth -> HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.fill_slots -> HodgeWindow.isolate
+HodgeWindow.single -> HodgeWindow.common_depth -> HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.fill_slots -> HodgeWindow.reserve
+HodgeWindow.single -> HodgeWindow.common_depth -> HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.fill_slots -> HodgeWindow.isolate -> HodgeWindow.coord_eval
+HodgeWindow.single -> HodgeWindow.common_depth -> HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.fill_slots -> HodgeWindow.coord_sq
+HodgeWindow.single -> HodgeWindow.common_depth -> HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.count_needed -> HodgeWindow.slot_sum
+HodgeWindow.single -> HodgeWindow.common_depth -> HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.fill_slots -> HodgeWindow.second_slot
+HodgeWindow.single -> HodgeWindow.equalDepth -> HodgeWindow.rows -> HodgeWindow.rows._proof_1 -> HodgeWindow.pairing_add
+HodgeWindow.single -> HodgeWindow.equalDepth -> HodgeWindow.rows -> HodgeWindow.rows._proof_2 -> HodgeWindow.pairing_smul
+HodgeWindow.joint -> HodgeWindow.common_depth
+HodgeWindow.joint -> HodgeWindow.common_depth -> HodgeWindow.twenty -> HodgeWindow.exact_cost
+HodgeWindow.joint -> HodgeWindow.common_depth -> HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.count_needed
+HodgeWindow.joint -> HodgeWindow.common_depth -> HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.depth_needed
+HodgeWindow.joint -> HodgeWindow.common_depth -> HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.fill_slots
+HodgeWindow.joint -> HodgeWindow.common_depth -> HodgeWindow.twenty -> HodgeWindow.exact_cost -> HodgeWindow.fill_slots -> HodgeWindow.second_slot
+HodgeWindow.detect_grid -> HodgeWindow.detect_integer
+HodgeWindow.identical_relations -> HodgeWindow.detect_grid
+HodgeWindow.identical_relations -> HodgeWindow.detect_grid -> HodgeWindow.detect_integer
+Proof term paths PASS: 144
+Local module replay PASS 27
+leanchecker --fresh HodgeWindowAudit
+replaying HodgeWindowAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,175 @@
+import HodgeWindowIntegral
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    match info with
+    | .thmInfo _ | .defnInfo _ => pure ()
+    | _ => continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["HodgeWindow."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``HodgeWindow.kill_low ``HodgeWindow.rise_two
+  proofChain env ``HodgeWindow.kill_low ``HodgeWindow.detect_early
+  proofChain env ``HodgeWindow.kill_low ``HodgeWindow.commute
+  proofChain env ``HodgeWindow.kill_low ``HodgeWindow.step
+  proofChain env ``HodgeWindow.kill_low ``HodgeWindow.iter_zero
+  proofChain env ``HodgeWindow.kill ``HodgeWindow.kill_low
+  proofChain env ``HodgeWindow.kill ``HodgeWindow.rise_two
+  proofChain env ``HodgeWindow.kill ``HodgeWindow.detect_early
+  proofChain env ``HodgeWindow.kill ``HodgeWindow.step
+  proofChain env ``HodgeWindow.second_kill ``HodgeWindow.kill
+  proofChain env ``HodgeWindow.second_kill ``HodgeWindow.kill_low
+  proofChain env ``HodgeWindow.all_pages ``HodgeWindow.second_kill
+  proofChain env ``HodgeWindow.all_pages ``HodgeWindow.kill
+  proofChain env ``HodgeWindow.all_pages ``HodgeWindow.kill_low
+  proofChain env ``HodgeWindow.all_pages ``HodgeWindow.step
+  proofChain env ``HodgeWindow.all_pages ``HodgeWindow.rise_two
+  proofChain env ``HodgeWindow.all_pages ``HodgeWindow.detect_early
+  proofChain env ``HodgeWindow.all_pages ``HodgeWindow.commute
+  proofChain env ``HodgeWindow.all_pages ``HodgeWindow.detect_class
+  proofChain env ``HodgeWindow.all_pages ``HodgeWindow.homogeneous_preimage
+  proofChain env ``HodgeWindow.all_pages ``HodgeWindow.proj_zero
+  proofChain env ``HodgeWindow.all_pages ``HodgeWindow.iter_class
+  proofChain env ``HodgeWindow.all_pages ``HodgeWindow.lift_cycle
+  proofChain env ``HodgeWindow.all_pages ``HodgeWindow.boundary_link
+  proofChain env ``HodgeWindow.all_pages ``HodgeWindow.col_ker
+  proofChain env ``HodgeWindow.all_pages ``HodgeWindow.shift_iter
+  proofChain env ``HodgeWindow.lift_cycle ``HodgeWindow.commute
+  proofChain env ``HodgeWindow.detect_class ``HodgeWindow.homogeneous_preimage
+  proofChain env ``HodgeWindow.detect_class ``HodgeWindow.proj_zero
+  proofChain env ``HodgeWindow.detect_class ``HodgeWindow.step
+  proofChain env ``HodgeWindow.detect_class ``HodgeWindow.iter_sub
+  proofChain env ``HodgeWindow.detect_class ``HodgeWindow.commute
+  proofChain env ``HodgeWindow.col_ker ``HodgeWindow.represents
+  proofChain env ``HodgeWindow.pay_drop ``HodgeWindow.again
+  proofChain env ``HodgeWindow.pay_drop ``HodgeWindow.subchain
+  proofChain env ``HodgeWindow.fixed_step ``HodgeWindow.pay_drop
+  proofChain env ``HodgeWindow.fixed_step ``HodgeWindow.stop
+  proofChain env ``HodgeWindow.fixed_step ``HodgeWindow.again
+  proofChain env ``HodgeWindow.fixed_step ``HodgeWindow.keep
+  proofChain env ``HodgeWindow.all_words ``HodgeWindow.fixed_step
+  proofChain env ``HodgeWindow.all_words ``HodgeWindow.substart
+  proofChain env ``HodgeWindow.all_words ``HodgeWindow.stop
+  proofChain env ``HodgeWindow.all_words ``HodgeWindow.pay_drop
+  proofChain env ``HodgeWindow.finite_test ``HodgeWindow.all_words
+  proofChain env ``HodgeWindow.finite_test ``HodgeWindow.words
+  proofChain env ``HodgeWindow.finite_test ``HodgeWindow.keep
+  proofChain env ``HodgeWindow.finite_test ``HodgeWindow.stop
+  proofChain env ``HodgeWindow.finite_test ``HodgeWindow.subchain
+  proofChain env ``HodgeWindow.sharp_stop ``HodgeWindow.retain
+  proofChain env ``HodgeWindow.sharp_stop ``HodgeWindow.pay_drop
+  proofChain env ``HodgeWindow.sharp_stop ``HodgeWindow.maximal
+  proofChain env ``HodgeWindow.sharp_stop ``HodgeWindow.substart
+  proofChain env ``HodgeWindow.sharp_stop ``HodgeWindow.all_words
+  proofChain env ``HodgeWindow.optimal_test ``HodgeWindow.sharp_stop
+  proofChain env ``HodgeWindow.optimal_test ``HodgeWindow.words
+  proofChain env ``HodgeWindow.optimal_test ``HodgeWindow.pay_drop
+  proofChain env ``HodgeWindow.optimal_test ``HodgeWindow.retain
+  proofChain env ``HodgeWindow.optimal_test ``HodgeWindow.all_words
+  proofChain env ``HodgeWindow.one_test ``HodgeWindow.fixed_mem
+  proofChain env ``HodgeWindow.one_test ``HodgeWindow.repeat_word
+  proofChain env ``HodgeWindow.one_test ``HodgeWindow.optimal_test
+  proofChain env ``HodgeWindow.one_test ``HodgeWindow.sharp_stop
+  proofChain env ``HodgeWindow.one_test ``HodgeWindow.pay_drop
+  proofChain env ``HodgeWindow.cert ``HodgeWindow.stable_transfer
+  proofChain env ``HodgeWindow.cert ``HodgeWindow.maximal
+  proofChain env ``HodgeWindow.cert ``HodgeWindow.retain
+  proofChain env ``HodgeWindow.cert ``HodgeWindow.all_words
+  proofChain env ``HodgeWindow.by_sum ``HodgeWindow.test_by_size
+  proofChain env ``HodgeWindow.by_sum ``HodgeWindow.cert
+  proofChain env ``HodgeWindow.by_sum ``HodgeWindow.stable_transfer
+  proofChain env ``HodgeWindow.by_sum ``HodgeWindow.maximal
+  proofChain env ``HodgeWindow.by_sum ``HodgeWindow.fixed_step
+  proofChain env ``HodgeWindow.by_sum ``HodgeWindow.one_test
+  proofChain env ``HodgeWindow.by_sum ``HodgeWindow.fixed_mem
+  proofChain env ``HodgeWindow.by_sum ``HodgeWindow.repeat_word
+  proofChain env ``HodgeWindow.by_sum ``HodgeWindow.optimal_test
+  proofChain env ``HodgeWindow.by_sum ``HodgeWindow.sharp_stop
+  proofChain env ``HodgeWindow.by_sum ``HodgeWindow.words
+  proofChain env ``HodgeWindow.by_sum ``HodgeWindow.subchain
+  proofChain env ``HodgeWindow.total_step ``HodgeWindow.total_mod
+  proofChain env ``HodgeWindow.total_step ``HodgeWindow.third_total
+  proofChain env ``HodgeWindow.total_step ``HodgeWindow.raised
+  proofChain env ``HodgeWindow.total_step ``HodgeWindow.app_add
+  proofChain env ``HodgeWindow.prime_inj ``HodgeWindow.total_step
+  proofChain env ``HodgeWindow.prime_inj ``HodgeWindow.tally_mul
+  proofChain env ``HodgeWindow.prime_inj ``HodgeWindow.third_total
+  proofChain env ``HodgeWindow.level_three ``HodgeWindow.prime_fixed
+  proofChain env ``HodgeWindow.level_three ``HodgeWindow.prime_inj
+  proofChain env ``HodgeWindow.level_three ``HodgeWindow.raised
+  proofChain env ``HodgeWindow.level_three ``HodgeWindow.total_step
+  proofChain env ``HodgeWindow.level_three ``HodgeWindow.tally_mul
+  proofChain env ``HodgeWindow.level_three ``HodgeWindow.total_mod
+  proofChain env ``HodgeWindow.level_three ``HodgeWindow.third_total
+  proofChain env ``HodgeWindow.level_three ``HodgeWindow.telescope
+  proofChain env ``HodgeWindow.level_three ``HodgeWindow.move
+  proofChain env ``HodgeWindow.finite_fixed ``HodgeWindow.level_three
+  proofChain env ``HodgeWindow.finite_fixed ``HodgeWindow.tally_mul
+  proofChain env ``HodgeWindow.finite_fixed ``HodgeWindow.prime_inj
+  proofChain env ``HodgeWindow.finite_fixed ``HodgeWindow.third_total
+  proofChain env ``HodgeWindow.count_needed ``HodgeWindow.slot_sum
+  proofChain env ``HodgeWindow.fill_slots ``HodgeWindow.reserve
+  proofChain env ``HodgeWindow.fill_slots ``HodgeWindow.isolate
+  proofChain env ``HodgeWindow.fill_slots ``HodgeWindow.coord_sq
+  proofChain env ``HodgeWindow.fill_slots ``HodgeWindow.coord_eval
+  proofChain env ``HodgeWindow.fill_slots ``HodgeWindow.second_slot
+  proofChain env ``HodgeWindow.exact_cost ``HodgeWindow.count_needed
+  proofChain env ``HodgeWindow.exact_cost ``HodgeWindow.depth_needed
+  proofChain env ``HodgeWindow.exact_cost ``HodgeWindow.fill_slots
+  proofChain env ``HodgeWindow.exact_cost ``HodgeWindow.isolate
+  proofChain env ``HodgeWindow.exact_cost ``HodgeWindow.reserve
+  proofChain env ``HodgeWindow.exact_cost ``HodgeWindow.coord_sq
+  proofChain env ``HodgeWindow.exact_cost ``HodgeWindow.second_slot
+  proofChain env ``HodgeWindow.nineteen ``HodgeWindow.plain_cost
+  proofChain env ``HodgeWindow.nineteen ``HodgeWindow.coord_eval
+  proofChain env ``HodgeWindow.nineteen ``HodgeWindow.slot_sum
+  proofChain env ``HodgeWindow.twenty ``HodgeWindow.exact_cost
+  proofChain env ``HodgeWindow.twenty ``HodgeWindow.count_needed
+  proofChain env ``HodgeWindow.twenty ``HodgeWindow.depth_needed
+  proofChain env ``HodgeWindow.twenty ``HodgeWindow.fill_slots
+  proofChain env ``HodgeWindow.twenty ``HodgeWindow.reserve
+  proofChain env ``HodgeWindow.twenty ``HodgeWindow.second_slot
+  proofChain env ``HodgeWindow.single ``HodgeWindow.common_depth
+  proofChain env ``HodgeWindow.single ``HodgeWindow.twenty
+  proofChain env ``HodgeWindow.single ``HodgeWindow.exact_cost
+  proofChain env ``HodgeWindow.single ``HodgeWindow.count_needed
+  proofChain env ``HodgeWindow.single ``HodgeWindow.depth_needed
+  proofChain env ``HodgeWindow.single ``HodgeWindow.fill_slots
+  proofChain env ``HodgeWindow.single ``HodgeWindow.isolate
+  proofChain env ``HodgeWindow.single ``HodgeWindow.reserve
+  proofChain env ``HodgeWindow.single ``HodgeWindow.coord_eval
+  proofChain env ``HodgeWindow.single ``HodgeWindow.coord_sq
+  proofChain env ``HodgeWindow.single ``HodgeWindow.slot_sum
+  proofChain env ``HodgeWindow.single ``HodgeWindow.second_slot
+  proofChain env ``HodgeWindow.single ``HodgeWindow.pairing_add
+  proofChain env ``HodgeWindow.single ``HodgeWindow.pairing_smul
+  proofChain env ``HodgeWindow.joint ``HodgeWindow.common_depth
+  proofChain env ``HodgeWindow.joint ``HodgeWindow.exact_cost
+  proofChain env ``HodgeWindow.joint ``HodgeWindow.count_needed
+  proofChain env ``HodgeWindow.joint ``HodgeWindow.depth_needed
+  proofChain env ``HodgeWindow.joint ``HodgeWindow.fill_slots
+  proofChain env ``HodgeWindow.joint ``HodgeWindow.second_slot
+  proofChain env ``HodgeWindow.detect_grid ``HodgeWindow.detect_integer
+  proofChain env ``HodgeWindow.identical_relations ``HodgeWindow.detect_grid
+  proofChain env ``HodgeWindow.identical_relations ``HodgeWindow.detect_integer
