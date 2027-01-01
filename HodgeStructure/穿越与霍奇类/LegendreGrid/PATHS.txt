@@ -1,0 +1,118 @@
+import LegendreGridEnd
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["LegendreGrid."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.chi_zero
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.chi_one
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.sign_of
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.norm_of
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.chi_mul
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.chi_shift
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.chi_sum
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.ratio_value
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.two_sums
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.first_sign
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.second_sign
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.gram
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.grid_t
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.zero_sum
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.zero_right
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.ones_t
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.zero_left
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.rot_right
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.rot_left
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.ortho
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.commute
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.grid_sq
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.ones_sq
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.rot_ones
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.first_ones
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.first_shift
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.difference_sq
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.relation
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.floor_det
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.split_square
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.shift_cost
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.completed
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.all_det
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.dense
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.split_det
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.lower_matrix
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.cast_det
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.cast_transpose
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.cast_mul_self
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.cast_ones
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.cast_scalar
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.matrix_bound
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.volume
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.regular
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.twice
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.shifted
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.mate_col
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.pos_val
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.short_col
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.same_nat
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.top_corner
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.product_diag
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.upper_dvd
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.square_dvd
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.odd_char
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.long_price
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.determinant_test
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.some_cost
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.unique_vector
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.shortest
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.cost_growth
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.sign_back
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.sign_inj
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.entries
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.read_table
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.full_solution
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.forced_vector
+  proofChain env ``LegendreGrid.obstruction ``LegendreGrid.no_piece
+  proofChain env ``LegendreGrid.upper_dvd ``LegendreGrid.top_corner
+  proofChain env ``LegendreGrid.upper_dvd ``LegendreGrid.mate_col
+  proofChain env ``LegendreGrid.upper_dvd ``LegendreGrid.grid_sq
+  proofChain env ``LegendreGrid.upper_dvd ``LegendreGrid.rot_left
+  proofChain env ``LegendreGrid.upper_dvd ``LegendreGrid.first_shift
+  proofChain env ``LegendreGrid.upper_dvd ``LegendreGrid.difference_sq
+  proofChain env ``LegendreGrid.upper_dvd ``LegendreGrid.twice
+  proofChain env ``LegendreGrid.no_piece ``LegendreGrid.unique_vector
+  proofChain env ``LegendreGrid.no_piece ``LegendreGrid.full_solution
+  proofChain env ``LegendreGrid.no_piece ``LegendreGrid.sign_back
+  proofChain env ``LegendreGrid.no_piece ``LegendreGrid.sign_inj
+  proofChain env ``LegendreGrid.long_price ``LegendreGrid.square_dvd
+  proofChain env ``LegendreGrid.long_price ``LegendreGrid.dense
+  proofChain env ``LegendreGrid.long_price ``LegendreGrid.zero_sum
+  proofChain env ``LegendreGrid.long_price ``LegendreGrid.split_square
+  proofChain env ``LegendreGrid.long_price ``LegendreGrid.shift_cost
+  proofChain env ``LegendreGrid.long_price ``LegendreGrid.floor_det
+  proofChain env ``LegendreGrid.long_price ``LegendreGrid.cast_ones
+  proofChain env ``LegendreGrid.long_price ``LegendreGrid.completed
+  proofChain env ``LegendreGrid.long_price ``LegendreGrid.gram
+  proofChain env ``LegendreGrid.long_price ``LegendreGrid.ratio_value

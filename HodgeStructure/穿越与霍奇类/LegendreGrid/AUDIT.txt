@@ -1,0 +1,189 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+LegendreGridCharacter 6b2f4e69a3b1b4b4761b79ce54ecdee9a3f5581c19f12dab290adc77390d93ea
+LegendreGridCorrelation 35cfc8b48790f7ac264d6d475a60e61469f27bfa64d2909370d49ff6fc74f4c8
+LegendreGridSigns 332d4d95e6ad724777dfa14eb97bd58bdd2f65a050b3a7c8ee019faa77f33095
+LegendreGridCircuits e958b29ce75fbc05037a45be215bed9876f85d3dcf0ce72f4fac0b25e95cdb6b
+LegendreGridProduct db416a33d79bffc7484ccfa0b3116a6fb60f2c172880dd47f9928da05bcf4fea
+LegendreGridForm a3d76ada748c4be4a4a3dac9ee751c4919bd1bd109c7fbd9fb9cf5cd867ed9b8
+LegendreGridLower 8eeed1a4bf44c5841912d651ee3c3497eadac9b89bb702dd91444c596985bac9
+LegendreGridFixed 4dd7a34e59eab4b9136e6aaaea8d5b7aa8dba9c9ea7f32fe3675bf5f81d5134a
+LegendreGridScale 8bdd08e6bfd6f8d0eab585cff5a5c8a591202641c775e258d3c780bea213e7e0
+LegendreGridCoerce 161f4f24a5008d5b71e283565fe1e7b72477e041c495e4792b4f24dfe5b1ec15
+LegendreGridShift 3426bf9a7385f9d842c4439fb4818f74927cfc6422639cbc424c0d774adf0e71
+LegendreGridCodes b11cf1ad25667e537fceba9816b778ae6db185488946e6076f67cef0dbd13088
+LegendreGridMinors 3410c372ae9eb4458f2e74a03f59c90508bcaf7d14d931c636b4ac58eb003ddc
+LegendreGridFactor cc81c738fba00a69c26a33dc4e034c6d23ccf4280ade39ab8d389099dc5bee15
+LegendreGridPrice 15c26f338966768fe5d5422f8952dea7366d10978ef0d495575783b238d0d878
+LegendreGridWitness f5ad8fbb90a31b534c98586ca871cd6d94385edad8cb4376e362731fa255d6b2
+LegendreGridRigid 9191888535ce07ba1d039e0da6d90d0e7d8876cb9ce686634b24f0238d9a0314
+LegendreGridLetters 5f0ce1ea00c46a49ad3ab1397fa386947ef1e08a6276cb8bc987c817c220d764
+LegendreGridEnd d4b328db0e91d5c67e9458fea53ffbc6e67a030649d037804ea3bf3ec2323cf6
+LegendreGridAudit 95854149b9d27b24c62e10f9d6bed3dec671ff7d53e947334543e86c7b08fa39
+'LegendreGrid.chi_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.chi_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.sign_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.norm_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.chi_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.chi_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.chi_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.ratio_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.two_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.first_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.second_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.grid_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.zero_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.zero_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.ones_t' depends on axioms: [Quot.sound]
+'LegendreGrid.zero_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.rot_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.rot_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.grid_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.ones_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.rot_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.first_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.first_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.difference_sq' depends on axioms: [propext]
+'LegendreGrid.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.floor_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.split_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.shift_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.all_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.split_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.lower_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.cast_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.cast_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.cast_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.cast_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.cast_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.matrix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.mate_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.pos_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.short_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.same_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.top_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.product_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.upper_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.square_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.odd_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.long_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.determinant_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.some_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.unique_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.cost_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.sign_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.sign_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.read_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.full_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.forced_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.no_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreGrid.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 69 declarations
+Clean build PASS (local files)
+Inspector 9a664b8d1c98d9efc57740e4ca1da5cde571f221ca98b8e04d2d45af89398d1f
+LegendreGrid.obstruction -> LegendreGrid.entries -> LegendreGrid.first_sign -> LegendreGrid.chi_zero
+LegendreGrid.obstruction -> LegendreGrid.entries -> LegendreGrid.first_sign -> LegendreGrid.chi_one
+LegendreGrid.obstruction -> LegendreGrid.entries -> LegendreGrid.first_sign -> LegendreGrid.sign_of
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.top_corner -> LegendreGrid.mate_col -> LegendreGrid.relation -> LegendreGrid.grid_sq -> LegendreGrid.norm_of
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.dense -> LegendreGrid.gram -> LegendreGrid.two_sums -> LegendreGrid.ratio_value -> LegendreGrid.chi_mul
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.dense -> LegendreGrid.zero_right -> LegendreGrid.grid_t -> LegendreGrid.chi_shift
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.twice -> LegendreGrid.first_ones -> LegendreGrid.zero_sum -> LegendreGrid.chi_sum
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.dense -> LegendreGrid.gram -> LegendreGrid.two_sums -> LegendreGrid.ratio_value
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.dense -> LegendreGrid.gram -> LegendreGrid.two_sums
+LegendreGrid.obstruction -> LegendreGrid.entries -> LegendreGrid.first_sign
+LegendreGrid.obstruction -> LegendreGrid.entries -> LegendreGrid.second_sign
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.dense -> LegendreGrid.gram
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.dense -> LegendreGrid.zero_right -> LegendreGrid.grid_t
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.twice -> LegendreGrid.first_ones -> LegendreGrid.zero_sum
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.dense -> LegendreGrid.zero_right
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.dense -> LegendreGrid.ones_t
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.dense -> LegendreGrid.zero_left
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.top_corner -> LegendreGrid.mate_col -> LegendreGrid.rot_right
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.twice -> LegendreGrid.first_ones -> LegendreGrid.rot_ones -> LegendreGrid.rot_left
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.ortho
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.shifted -> LegendreGrid.first_shift -> LegendreGrid.commute
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.top_corner -> LegendreGrid.mate_col -> LegendreGrid.relation -> LegendreGrid.grid_sq
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.dense -> LegendreGrid.ones_sq
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.twice -> LegendreGrid.first_ones -> LegendreGrid.rot_ones
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.twice -> LegendreGrid.first_ones
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.shifted -> LegendreGrid.first_shift
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.top_corner -> LegendreGrid.mate_col -> LegendreGrid.relation -> LegendreGrid.difference_sq
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.top_corner -> LegendreGrid.mate_col -> LegendreGrid.relation
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.matrix_bound -> LegendreGrid.floor_det
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.completed -> LegendreGrid.split_square
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.completed -> LegendreGrid.shift_cost
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.completed
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.split_det -> LegendreGrid.all_det
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.dense
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.split_det
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.matrix_bound -> LegendreGrid.cast_det
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.matrix_bound -> LegendreGrid.cast_mul_self -> LegendreGrid.cast_transpose
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.matrix_bound -> LegendreGrid.cast_mul_self
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.matrix_bound -> LegendreGrid.cast_ones
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.matrix_bound -> LegendreGrid.cast_scalar
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.matrix_bound
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.volume
+LegendreGrid.obstruction -> LegendreGrid.shortest -> LegendreGrid.some_cost -> LegendreGrid.determinant_test -> LegendreGrid.regular
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.twice
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.shifted
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.top_corner -> LegendreGrid.mate_col
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.top_corner -> LegendreGrid.short_col -> LegendreGrid.pos_val
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.top_corner -> LegendreGrid.short_col
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.top_corner -> LegendreGrid.same_nat
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.top_corner
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.product_diag
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.upper_dvd
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.square_dvd
+LegendreGrid.obstruction -> LegendreGrid.long_price -> LegendreGrid.odd_char
+LegendreGrid.obstruction -> LegendreGrid.long_price
+LegendreGrid.obstruction -> LegendreGrid.shortest -> LegendreGrid.some_cost -> LegendreGrid.determinant_test
+LegendreGrid.obstruction -> LegendreGrid.shortest -> LegendreGrid.some_cost
+LegendreGrid.obstruction -> LegendreGrid.no_piece -> LegendreGrid.forced_vector -> LegendreGrid.unique_vector
+LegendreGrid.obstruction -> LegendreGrid.shortest
+LegendreGrid.obstruction -> LegendreGrid.cost_growth
+LegendreGrid.obstruction -> LegendreGrid.full_solution -> LegendreGrid.sign_back
+LegendreGrid.obstruction -> LegendreGrid.no_piece -> LegendreGrid.forced_vector -> LegendreGrid.sign_inj
+LegendreGrid.obstruction -> LegendreGrid.entries
+LegendreGrid.obstruction -> LegendreGrid.full_solution -> LegendreGrid.read_table
+LegendreGrid.obstruction -> LegendreGrid.full_solution
+LegendreGrid.obstruction -> LegendreGrid.no_piece -> LegendreGrid.forced_vector
+LegendreGrid.obstruction -> LegendreGrid.no_piece
+LegendreGrid.upper_dvd -> LegendreGrid.top_corner
+LegendreGrid.upper_dvd -> LegendreGrid.top_corner -> LegendreGrid.mate_col
+LegendreGrid.upper_dvd -> LegendreGrid.top_corner -> LegendreGrid.mate_col -> LegendreGrid.relation -> LegendreGrid.grid_sq
+LegendreGrid.upper_dvd -> LegendreGrid.twice -> LegendreGrid.first_ones -> LegendreGrid.rot_ones -> LegendreGrid.rot_left
+LegendreGrid.upper_dvd -> LegendreGrid.shifted -> LegendreGrid.first_shift
+LegendreGrid.upper_dvd -> LegendreGrid.top_corner -> LegendreGrid.mate_col -> LegendreGrid.relation -> LegendreGrid.difference_sq
+LegendreGrid.upper_dvd -> LegendreGrid.twice
+LegendreGrid.no_piece -> LegendreGrid.forced_vector -> LegendreGrid.unique_vector
+LegendreGrid.no_piece -> LegendreGrid.full_solution
+LegendreGrid.no_piece -> LegendreGrid.full_solution -> LegendreGrid.sign_back
+LegendreGrid.no_piece -> LegendreGrid.forced_vector -> LegendreGrid.sign_inj
+LegendreGrid.long_price -> LegendreGrid.square_dvd
+LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.dense
+LegendreGrid.long_price -> LegendreGrid.upper_dvd -> LegendreGrid.twice -> LegendreGrid.first_ones -> LegendreGrid.zero_sum
+LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.completed -> LegendreGrid.split_square
+LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.completed -> LegendreGrid.shift_cost
+LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.matrix_bound -> LegendreGrid.floor_det
+LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.matrix_bound -> LegendreGrid.cast_ones
+LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.completed
+LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.dense -> LegendreGrid.gram
+LegendreGrid.long_price -> LegendreGrid.volume -> LegendreGrid.lower_matrix -> LegendreGrid.dense -> LegendreGrid.gram -> LegendreGrid.two_sums -> LegendreGrid.ratio_value
+Proof term paths PASS: 89
+Local module replay PASS 20
+leanchecker --fresh LegendreGridAudit
+replaying LegendreGridAudit with --fresh
+Kernel replay PASS

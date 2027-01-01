@@ -1,0 +1,54 @@
+import MirrorAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Mirror"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Flow.power
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Flow.stationary
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Flow.cancel
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Flow.powers
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Flow.rigid
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.orders
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.cross
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.common
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Atlas.MapData.slopeNe
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Atlas.MapData.ratioNe
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Atlas.MapData.ord_slope
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Atlas.MapData.atPole
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Atlas.MapData.Match.finite
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Atlas.MapData.Match.all_orders
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Atlas.MapData.Match.pole_orders
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Atlas.MapData.Match.quotient
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Atlas.MapData.Match.flat
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Atlas.MapData.Match.rigidity
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Flow.Table.anti
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Flow.Table.next
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Flow.Table.boundary
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Flow.Table.yukawa
+  proofChain env ``Mirror.Atlas.Compare.same ``Mirror.Atlas.Compare.paired
+  proofChain env ``Mirror.Second.intertwine ``Mirror.Second.diagonal_entries
+  proofChain env ``Mirror.Quintic.all_six ``Mirror.Quintic.spectra

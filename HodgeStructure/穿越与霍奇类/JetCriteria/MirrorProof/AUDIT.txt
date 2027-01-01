@@ -1,0 +1,74 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+MirrorDiff b1710f76808bfaf209049600a3e5f0f05bd235677e82fef0cab47f9376394031
+MirrorPole 7a111ee306dbf4849d42189aa165962dc294b92db0808b069900ba9a1c0d61ed
+MirrorLocal 40edf9939f0bcd00f0a11baefb6b16640c1d666cf49108464d44b47fd5c2cd4e
+MirrorRigid b236f9ff31645ff39e66000a06a537a8a5eced34e20078718093bdc702125b20
+MirrorTable 56093b905be205829bd26c53ba5450323abf23d28329c1224af22bdc59c7d0ce
+MirrorBridge f2b50d929e1c2c0b9bf985cdb03fb4e877a86fa29caa7e2d60f324555639c5d4
+MirrorTrace cdeb053aadefb81ba225155924f477febd11ace8404537437e00ef3ebd94276c
+MirrorJump e19b88073763021305b7dc1bb5509aa34faea5b4133a0d2adfe6eac35aec2ff0
+MirrorAudit 9dbe6c1a54191ac1b604708ed93ac6fdc880f0102b40ddc6e850ac1a580da778
+'Mirror.Flow.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Flow.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Flow.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Flow.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Flow.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Atlas.MapData.slopeNe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Atlas.MapData.ratioNe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Atlas.MapData.ord_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Atlas.MapData.atPole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Atlas.MapData.Match.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Atlas.MapData.Match.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Atlas.MapData.Match.pole_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Atlas.MapData.Match.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Atlas.MapData.Match.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Atlas.MapData.Match.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Flow.Table.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Flow.Table.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Flow.Table.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Flow.Table.yukawa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Atlas.Compare.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Atlas.Compare.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Second.diagonal_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Second.intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Quintic.spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.Quintic.all_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 28 declarations
+Clean build PASS (local files)
+Inspector 58b189d4100aae64229b05287bf30d6080aaa4c9e28e67dc4c3d5b13e2c04650
+Mirror.Atlas.Compare.same -> Mirror.Atlas.Compare.paired -> Mirror.Flow.Table.yukawa -> Mirror.Flow.power
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity -> Mirror.Flow.rigid -> Mirror.Flow.cancel -> Mirror.Flow.stationary
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity -> Mirror.Flow.rigid -> Mirror.Flow.cancel
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity -> Mirror.Flow.rigid -> Mirror.Flow.powers
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity -> Mirror.Flow.rigid
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity -> Mirror.Atlas.MapData.Match.flat -> Mirror.Atlas.MapData.Match.finite -> Mirror.orders
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity -> Mirror.Atlas.MapData.Match.flat -> Mirror.Atlas.MapData.Match.pole_orders -> Mirror.common -> Mirror.cross
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity -> Mirror.Atlas.MapData.Match.flat -> Mirror.Atlas.MapData.Match.pole_orders -> Mirror.common
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity -> Mirror.Atlas.MapData.slopeNe
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity -> Mirror.Atlas.MapData.Match.quotient -> Mirror.Atlas.MapData.ratioNe
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity -> Mirror.Atlas.MapData.Match.flat -> Mirror.Atlas.MapData.ord_slope
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity -> Mirror.Atlas.MapData.Match.quotient -> Mirror.Atlas.MapData.atPole
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity -> Mirror.Atlas.MapData.Match.flat -> Mirror.Atlas.MapData.Match.finite
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity -> Mirror.Atlas.MapData.Match.quotient -> Mirror.Atlas.MapData.Match.all_orders
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity -> Mirror.Atlas.MapData.Match.flat -> Mirror.Atlas.MapData.Match.pole_orders
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity -> Mirror.Atlas.MapData.Match.quotient
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity -> Mirror.Atlas.MapData.Match.flat
+Mirror.Atlas.Compare.same -> Mirror.Atlas.MapData.Match.rigidity
+Mirror.Atlas.Compare.same -> Mirror.Atlas.Compare.paired -> Mirror.Flow.Table.yukawa -> Mirror.Flow.Table.boundary -> Mirror.Flow.Table.next -> Mirror.Flow.Table.anti
+Mirror.Atlas.Compare.same -> Mirror.Atlas.Compare.paired -> Mirror.Flow.Table.yukawa -> Mirror.Flow.Table.boundary -> Mirror.Flow.Table.next
+Mirror.Atlas.Compare.same -> Mirror.Atlas.Compare.paired -> Mirror.Flow.Table.yukawa -> Mirror.Flow.Table.boundary
+Mirror.Atlas.Compare.same -> Mirror.Atlas.Compare.paired -> Mirror.Flow.Table.yukawa
+Mirror.Atlas.Compare.same -> Mirror.Atlas.Compare.paired
+Mirror.Second.intertwine -> Mirror.Second.diagonal_entries
+Mirror.Quintic.all_six -> Mirror.Quintic.spectra
+Proof term paths PASS: 25
+Local module replay PASS 9
+leanchecker --fresh MirrorAudit
+replaying MirrorAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3119

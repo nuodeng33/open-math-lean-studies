@@ -1,0 +1,58 @@
+import FaceSelectAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FaceSelect."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.mem_tight
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.Closed.multiple
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.first_wall
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.extend_wall
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.maximize
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.all_active
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.adequate_basis
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.active_basis
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.factor
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.compress
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.seen_closed
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.slack_nonzero
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.drop_slack
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.add_slack
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.weight_upper
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.weight_zero
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.total_le
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.detect
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.from_sum
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.binomial_step
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.lower
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.elementary
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.leading
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.edge_bound
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.box_degree
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.cap_mono
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.homogeneous
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.average
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.projected_test
+  proofChain env ``FaceSelect.null_bound ``FaceSelect.eq_test

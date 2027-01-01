@@ -1,0 +1,104 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FaceSelectWall 6af4e3ede2541a16333f7f579680118fcddacf26145d34c58a2144bc9df525e8
+FaceSelectActive 4c0ecbfab1761716e337a9d7e8e55ab2bcfd44b5c2c2a25e96d38c9adcb871ac
+FaceSelectRank d60ef2a6fc0e07b44fe6c91a000038ddf9bda44b1603aad11f77c4f7e741451d
+FaceSelectEval e6b17214d57f1839affc195dd8a52b7474a46322798858d69fa91a99209134c6
+FaceSelectBudget 9110f72ab9a34fdb8d374a4002de0eff8a4cbe28262875d178779be5c423cd55
+FaceSelectTransfer b56f15015ccf73fb5038095516b4c2dbd96cbc8881bc9f3ceaee90654c6699cd
+FaceSelectOrbit d19868bc1755f331f83d6650da93dd8cbdfbbe1d0b1b353508a016345d4c0112
+FaceSelectDegree fe79dcdb98f990371de124f2bdf85ed370141cd053374c85b01b132313d0820e
+FaceSelectReynolds 357e690e07f229ebae3b8251052cb757d357eacb16aca1f815cb6f3f38c7f3f6
+FaceSelectNull 6f145451902ff67d095af028c2b90dae6bd0e7c04a10ec7a2ed7c101680ddb1f
+FaceSelectAudit c16dff0ef00d30934cc7d09517ad862b06e25afceb5ab6eae13ca272a6b97d91
+'FaceSelect.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.mem_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.Feasible' depends on axioms: [propext]
+'FaceSelect.Closed' does not depend on any axioms
+'FaceSelect.Closed.multiple' does not depend on any axioms
+'FaceSelect.first_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.extend_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.maximize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.all_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.adequate_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.active_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.Grading' depends on axioms: [propext]
+'FaceSelect.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.seen_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.zeroAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.slackVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.slack_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.Total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.Full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.drop_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.add_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.Costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.weight_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.weight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.total_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.EqSeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.EqTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.from_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.binomial_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.Box' depends on axioms: [propext]
+'FaceSelect.cap' depends on axioms: [propext]
+'FaceSelect.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.box_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.cap_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.evalAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.summands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.Projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.projected_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.SmallOrbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.eq_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelect.null_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 52 declarations
+Clean build PASS (local files)
+Inspector df0763b3bc7e9f927f595e0ba638f960554e31116f19eec48ccce196a4eb6d1c
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.mem_tight
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.compress -> FaceSelect.active_basis -> FaceSelect.all_active -> FaceSelect.extend_wall -> FaceSelect.Closed.multiple
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.compress -> FaceSelect.active_basis -> FaceSelect.all_active -> FaceSelect.extend_wall -> FaceSelect.first_wall
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.compress -> FaceSelect.active_basis -> FaceSelect.all_active -> FaceSelect.extend_wall
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.compress -> FaceSelect.active_basis -> FaceSelect.all_active -> FaceSelect.maximize
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.compress -> FaceSelect.active_basis -> FaceSelect.all_active
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.compress -> FaceSelect.active_basis -> FaceSelect.adequate_basis
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.compress -> FaceSelect.active_basis
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.compress -> FaceSelect.factor
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.compress
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.seen_closed
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.drop_slack -> FaceSelect.slack_nonzero
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.drop_slack
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.add_slack
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.weight_zero -> FaceSelect.weight_upper
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.weight_zero
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect -> FaceSelect.total_le
+FaceSelect.null_bound -> FaceSelect.from_sum -> FaceSelect.detect
+FaceSelect.null_bound -> FaceSelect.from_sum
+FaceSelect.null_bound -> FaceSelect.eq_test -> FaceSelect.projected_test -> FaceSelect.box_degree -> FaceSelect.lower -> FaceSelect.binomial_step
+FaceSelect.null_bound -> FaceSelect.eq_test -> FaceSelect.projected_test -> FaceSelect.box_degree -> FaceSelect.lower
+FaceSelect.null_bound -> FaceSelect.eq_test -> FaceSelect.projected_test -> FaceSelect.box_degree -> FaceSelect.leading -> FaceSelect.elementary
+FaceSelect.null_bound -> FaceSelect.eq_test -> FaceSelect.projected_test -> FaceSelect.box_degree -> FaceSelect.leading
+FaceSelect.null_bound -> FaceSelect.eq_test -> FaceSelect.projected_test -> FaceSelect.box_degree -> FaceSelect.edge_bound
+FaceSelect.null_bound -> FaceSelect.eq_test -> FaceSelect.projected_test -> FaceSelect.box_degree
+FaceSelect.null_bound -> FaceSelect.eq_test -> FaceSelect.projected_test -> FaceSelect.cap_mono
+FaceSelect.null_bound -> FaceSelect.eq_test -> FaceSelect.projected_test -> FaceSelect.homogeneous
+FaceSelect.null_bound -> FaceSelect.eq_test -> FaceSelect.projected_test -> FaceSelect.average
+FaceSelect.null_bound -> FaceSelect.eq_test -> FaceSelect.projected_test
+FaceSelect.null_bound -> FaceSelect.eq_test
+Proof term paths PASS: 30
+Local module replay PASS 11
+leanchecker --fresh FaceSelectAudit
+replaying FaceSelectAudit with --fresh
+Kernel replay PASS
