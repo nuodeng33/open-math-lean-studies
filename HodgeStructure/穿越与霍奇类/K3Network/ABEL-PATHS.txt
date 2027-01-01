@@ -1,0 +1,49 @@
+import AbelAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSAbel." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSAbel."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSAbel.uniquely_determined ``KSAbel.kill_outer
+  proofChain env ``KSAbel.uniquely_determined ``KSAbel.letters
+  proofChain env ``KSAbel.uniquely_determined ``KSAbel.full_word
+  proofChain env ``KSAbel.length_bound ``KSAbel.kill_outer
+  proofChain env ``KSAbel.length_bound ``KSAbel.letters
+  proofChain env ``KSAbel.puncture ``KSAbel.trace_column
+  proofChain env ``KSAbel.puncture ``KSAbel.step
+  proofChain env ``KSAbel.puncture ``KSAbel.trace_row
+  proofChain env ``KSAbel.puncture ``KSAbel.moments
+  proofChain env ``KSAbel.puncture ``KSAbel.commute_column
+  proofChain env ``KSAbel.puncture ``KSAbel.commute_grid
+  proofChain env ``KSAbel.puncture ``KSAbel.zero_grid
+  proofChain env ``KSAbel.puncture ``KSAbel.in_grid
+  proofChain env ``KSAbel.puncture ``KSAbel.grid_ker
+  proofChain env ``KSAbel.puncture ``KSAbel.grid_first
+  proofChain env ``KSAbel.puncture ``KSAbel.grid_second
+  proofChain env ``KSAbel.puncture ``KSAbel.commute_of_irreducible
+  proofChain env ``KSAbel.puncture ``KSAbel.split_column
+  proofChain env ``KSAbel.graph_limit ``KSAbel.capacity
+  proofChain env ``KSAbel.graph_limit ``KSAbel.realize

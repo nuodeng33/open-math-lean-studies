@@ -1,0 +1,71 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+WindowDiagonal e27fba620a28400e5a2ae4ac2292e32d23a2788bbc1ca37fc3be7ada210be640
+WindowDiagram 19ec11eb633c1e633643eae744467476ea77763ae0b756f431cb64a67d228a14
+WindowCount 4def58b4eb4898b3f5f82a1c86e84b6dd0de3d42e0dbe835e96dacf197602fa2
+WindowLength b171ba3381e61438d6dbd5c6c390f6572b220df470242307740a3d836d58aa23
+WindowCompare 2f7aa45a171dbac1168c6bf9474cbf91e03a12e8ab55e3f3621722a633157580
+WindowAudit 7dba69d8af4c5e0cfac19f7159520d99b39066735e2e5628f014a4f6533cc9b1
+'ThickWindow.cancel_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.cut' does not depend on any axioms
+'ThickWindow.closed' does not depend on any axioms
+'ThickWindow.agree' does not depend on any axioms
+'ThickWindow.long' does not depend on any axioms
+'ThickWindow.keep_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.lift_long' depends on axioms: [propext]
+'ThickWindow.diagonal_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.boundary_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.Diagram' depends on axioms: [propext]
+'ThickWindow.first_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.tot' does not depend on any axioms
+'ThickWindow.tot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.tot_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.box' does not depend on any axioms
+'ThickWindow.cut_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.Hits' does not depend on any axioms
+'ThickWindow.num' does not depend on any axioms
+'ThickWindow.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.row_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.amount' does not depend on any axioms
+'ThickWindow.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.without_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.thickness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.Comparison' depends on axioms: [propext]
+'ThickWindow.occupy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickWindow.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 33 declarations
+Clean build PASS (base and local files)
+Inspector 499775d06a1d08228af691ea3958737817323b8c71c496dee3c9e7ad8e6d4702
+ThickWindow.estimate -> ThickWindow.occupy
+ThickWindow.estimate -> ThickWindow.occupy -> ThickWindow.missing
+ThickWindow.estimate -> ThickWindow.occupy -> ThickWindow.missing -> ThickWindow.repair
+ThickWindow.estimate -> ThickWindow.occupy -> ThickWindow.missing -> ThickWindow.repair -> ThickWindow.first_lift
+ThickWindow.estimate -> ThickWindow.occupy -> ThickWindow.missing -> ThickWindow.boundary_long
+ThickWindow.estimate -> ThickWindow.occupy -> ThickWindow.missing -> ThickWindow.boundary_long -> ThickWindow.diagonal_image
+ThickWindow.estimate -> ThickWindow.occupy -> ThickWindow.missing -> ThickWindow.boundary_long -> ThickWindow.diagonal_image -> ThickWindow.lift_long
+ThickWindow.estimate -> ThickWindow.occupy -> ThickWindow.missing -> ThickWindow.boundary_long -> ThickWindow.diagonal_image -> ThickWindow.keep_long
+ThickWindow.estimate -> ThickWindow.occupy -> ThickWindow.missing -> ThickWindow.boundary_long -> ThickWindow.cancel_order
+ThickWindow.estimate -> ThickWindow.thickness
+ThickWindow.estimate -> ThickWindow.thickness -> ThickWindow.piece
+ThickWindow.estimate -> ThickWindow.thickness -> ThickWindow.lower
+ThickWindow.estimate -> ThickWindow.thickness -> ThickWindow.lower -> ThickWindow.row_count
+ThickWindow.estimate -> ThickWindow.thickness -> ThickWindow.lower -> ThickWindow.row_count -> ThickWindow.blocks
+ThickWindow.estimate -> ThickWindow.thickness -> ThickWindow.lower -> ThickWindow.row_count -> ThickWindow.blocks -> ThickWindow.positive
+ThickWindow.estimate -> ThickWindow.thickness -> ThickWindow.tot_le
+ThickWindow.estimate -> ThickWindow.thickness -> ThickWindow.lower -> ThickWindow.row_count -> ThickWindow.blocks -> ThickWindow.cut_box
+ThickWindow.estimate -> ThickWindow.thickness -> ThickWindow.lower -> ThickWindow.swap
+ThickWindow.estimate -> ThickWindow.thickness -> ThickWindow.lower -> ThickWindow.layers
+ThickWindow.estimate -> ThickWindow.thickness -> ThickWindow.lower -> ThickWindow.swap -> ThickWindow.tot_add
+ThickWindow.estimate -> ThickWindow.thickness -> ThickWindow.without_floor
+Proof term paths PASS: 21
+Additional module replay PASS 6
+leanchecker --fresh WindowAudit
+replaying WindowAudit with --fresh
+Kernel replay PASS

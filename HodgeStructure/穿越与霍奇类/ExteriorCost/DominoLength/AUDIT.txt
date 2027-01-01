@@ -1,0 +1,62 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+WindowDiagonal e27fba620a28400e5a2ae4ac2292e32d23a2788bbc1ca37fc3be7ada210be640
+WindowDiagram 19ec11eb633c1e633643eae744467476ea77763ae0b756f431cb64a67d228a14
+WindowCount 4def58b4eb4898b3f5f82a1c86e84b6dd0de3d42e0dbe835e96dacf197602fa2
+WindowLength b171ba3381e61438d6dbd5c6c390f6572b220df470242307740a3d836d58aa23
+WindowCompare 2f7aa45a171dbac1168c6bf9474cbf91e03a12e8ab55e3f3621722a633157580
+DominoBoard e3a0210753364dad5c04046a816e23c06c27e9a5bc64e77c44c7f4078acf4bba
+DominoPair ca9296e9c56cd91fb59e855a97877c0d72a172cfd4ca8dce85a6a364644b47ce
+DominoSharp eaf61ad080f149b70da2c0e1d647b5b36c9c75912d6e534e72eb9ed20dac5d2d
+DominoAudit 816e939645f0e05b3bd6e7ed81f2edddb9ec3efcbc14730bc03d90db18b29a4f
+'DominoLength.board' does not depend on any axioms
+'DominoLength.weights' does not depend on any axioms
+'DominoLength.row_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominoLength.col_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominoLength.letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominoLength.board_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominoLength.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominoLength.neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominoLength.Fits' does not depend on any axioms
+'DominoLength.Flat' does not depend on any axioms
+'DominoLength.empty' does not depend on any axioms
+'DominoLength.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominoLength.strip' depends on axioms: [propext, Quot.sound]
+'DominoLength.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominoLength.filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominoLength.red' does not depend on any axioms
+'DominoLength.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominoLength.colouring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominoLength.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominoLength.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 20 declarations
+Clean build PASS (base and local files)
+Inspector a4762d5e5c7fdbd281cee259fc2b0ffb2ce80c12f80c98514f86c1e1fbd528e8
+DominoLength.obstruction -> DominoLength.optimal
+DominoLength.obstruction -> DominoLength.optimal -> DominoLength.colouring
+DominoLength.obstruction -> DominoLength.optimal -> DominoLength.colouring -> DominoLength.mark
+DominoLength.obstruction -> DominoLength.optimal -> DominoLength.neighbours
+DominoLength.obstruction -> DominoLength.optimal -> DominoLength.filled
+DominoLength.obstruction -> DominoLength.optimal -> DominoLength.filled -> DominoLength.line
+DominoLength.obstruction -> DominoLength.optimal -> DominoLength.filled -> DominoLength.pair
+DominoLength.obstruction -> DominoLength.optimal -> DominoLength.filled -> DominoLength.line -> DominoLength.strip
+DominoLength.obstruction -> DominoLength.optimal -> DominoLength.balance
+DominoLength.obstruction -> DominoLength.optimal -> DominoLength.balance -> DominoLength.letter
+DominoLength.obstruction -> DominoLength.optimal -> DominoLength.balance -> DominoLength.letter -> DominoLength.row_letter
+DominoLength.obstruction -> DominoLength.optimal -> DominoLength.balance -> DominoLength.letter -> DominoLength.col_letter
+DominoLength.obstruction -> DominoLength.optimal -> DominoLength.balance -> DominoLength.board_add
+DominoLength.obstruction -> ThickWindow.occupy
+DominoLength.obstruction -> ThickWindow.occupy -> ThickWindow.missing
+DominoLength.obstruction -> ThickWindow.occupy -> ThickWindow.missing -> ThickWindow.repair
+DominoLength.obstruction -> ThickWindow.occupy -> ThickWindow.missing -> ThickWindow.repair -> ThickWindow.first_lift
+DominoLength.obstruction -> ThickWindow.occupy -> ThickWindow.missing -> ThickWindow.boundary_long
+DominoLength.obstruction -> ThickWindow.occupy -> ThickWindow.missing -> ThickWindow.boundary_long -> ThickWindow.diagonal_image
+DominoLength.obstruction -> ThickWindow.occupy -> ThickWindow.missing -> ThickWindow.boundary_long -> ThickWindow.cancel_order
+DominoLength.obstruction -> ThickWindow.piece
+DominoLength.obstruction -> DominoLength.optimal -> DominoLength.neighbours -> ThickWindow.positive
+Proof term paths PASS: 22
+Additional module replay PASS 4
+leanchecker --fresh DominoAudit
+replaying DominoAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,35 @@
+import WindowCompare
+
+#print axioms ThickWindow.cancel_order
+#print axioms ThickWindow.cut
+#print axioms ThickWindow.closed
+#print axioms ThickWindow.agree
+#print axioms ThickWindow.long
+#print axioms ThickWindow.keep_long
+#print axioms ThickWindow.lift_long
+#print axioms ThickWindow.diagonal_image
+#print axioms ThickWindow.boundary_long
+#print axioms ThickWindow.Diagram
+#print axioms ThickWindow.first_lift
+#print axioms ThickWindow.repair
+#print axioms ThickWindow.missing
+#print axioms ThickWindow.tot
+#print axioms ThickWindow.tot_add
+#print axioms ThickWindow.tot_le
+#print axioms ThickWindow.positive
+#print axioms ThickWindow.box
+#print axioms ThickWindow.cut_box
+#print axioms ThickWindow.Hits
+#print axioms ThickWindow.num
+#print axioms ThickWindow.blocks
+#print axioms ThickWindow.row_count
+#print axioms ThickWindow.amount
+#print axioms ThickWindow.piece
+#print axioms ThickWindow.layers
+#print axioms ThickWindow.swap
+#print axioms ThickWindow.lower
+#print axioms ThickWindow.without_floor
+#print axioms ThickWindow.thickness
+#print axioms ThickWindow.Comparison
+#print axioms ThickWindow.occupy
+#print axioms ThickWindow.estimate

@@ -1,0 +1,53 @@
+import FibreAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Fibre"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FibreRoots.matched ``FibreRoots.rotates
+  proofChain env ``FibreRoots.matched ``FibreRoots.quotient
+  proofChain env ``FibreDeck.fullTrace ``FibreTrace.doubleZero
+  proofChain env ``FibreDeck.fullTrace ``FibreTrace.unnormalized
+  proofChain env ``FibreDeck.fullTrace ``FibreTrace.twoWays
+  proofChain env ``FibreDeck.fullTrace ``FibreDeck.compression
+  proofChain env ``FibreIntegral.both ``FibreKernel.Lift.split
+  proofChain env ``FibreIntegral.both ``FibreKernel.Lift.twice
+  proofChain env ``FibreIntegral.both ``FibreKernel.Lift.inter
+  proofChain env ``FibreIntegral.both ``FibreKernel.Lift.cancel
+  proofChain env ``FibreIntegral.both ``FibreKernel.Lift.transfer
+  proofChain env ``FibreIntegral.both ``FibreIntegral.reduces
+  proofChain env ``FibreIntegral.both ``FibreIntegral.rises
+  proofChain env ``FibreIntegral.both ``FibreIntegral.vanish
+  proofChain env ``FibreIntegral.both ``FibreIntegral.negative
+  proofChain env ``FibreIntegral.both ``FibreIntegral.positive
+  proofChain env ``FibreIntegral.both ``FibreIntegral.integral
+  proofChain env ``FibreEuler.point ``FibreEuler.middle
+  proofChain env ``FibreEuler.point ``FibreEuler.oddFree
+  proofChain env ``FibreSum.allTerms ``FibreSum.fold
+  proofChain env ``FibreSum.allTerms ``FibreSum.forced
+  proofChain env ``FibreGaussian.allRoots ``FibreGaussian.kernel
+  proofChain env ``FibreGaussian.allRoots ``FibreGaussian.split
+  proofChain env ``FibreReduction.afterBlowups ``FibreReduction.rows

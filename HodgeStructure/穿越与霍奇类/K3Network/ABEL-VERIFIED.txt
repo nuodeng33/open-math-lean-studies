@@ -1,0 +1,59 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+AbelWord dd79dacb7af0f6ee8dbb1aef974fa68e629e94e1f10b1c04983d6187d9c19ecb
+AbelTrace 382800444c22777bc39d549b5c436eec65566d8d1dac8bedd9590bc3848fd264
+AbelGrid 901d90e1225943ee40c1ac32a61bf584db3c9724508958654231acd5063cb9d9
+AbelPuncture 98e7cc937d259838d747876bdfca68758983111c790a246cdad34a614c88f983
+AbelPair 1ea1267de557fe4dfc8b12830abb84cc5a3ed02a5e57f29024dde05ae631e5a7
+AbelAudit 00366a5261641d0bf26735e8fdae5f8c1420b88b778e067239f9eb9e0be78e6d
+'KSAbel.kill_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.full_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.uniquely_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.trace_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.trace_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.commute_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.commute_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.zero_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.in_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.grid_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.grid_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.grid_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.commute_of_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.split_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.puncture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSAbel.realize' depends on axioms: [propext]
+'KSAbel.graph_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 22 declarations
+Clean build PASS (local files)
+Inspector eb895168c58c023dd4998ef397f341a7abe69fb947c7de5ff58891b3710a7e70
+KSAbel.uniquely_determined -> KSAbel.full_word -> KSAbel.letters -> KSAbel.kill_outer
+KSAbel.uniquely_determined -> KSAbel.full_word -> KSAbel.letters
+KSAbel.uniquely_determined -> KSAbel.full_word
+KSAbel.length_bound -> KSAbel.letters -> KSAbel.kill_outer
+KSAbel.length_bound -> KSAbel.letters
+KSAbel.puncture -> KSAbel.commute_of_irreducible -> KSAbel.grid_first -> KSAbel.commute_column -> KSAbel.moments -> KSAbel.trace_row -> KSAbel.trace_column
+KSAbel.puncture -> KSAbel.commute_of_irreducible -> KSAbel.grid_first -> KSAbel.commute_column -> KSAbel.moments -> KSAbel.trace_row -> KSAbel.step
+KSAbel.puncture -> KSAbel.commute_of_irreducible -> KSAbel.grid_first -> KSAbel.commute_column -> KSAbel.moments -> KSAbel.trace_row
+KSAbel.puncture -> KSAbel.commute_of_irreducible -> KSAbel.grid_first -> KSAbel.commute_column -> KSAbel.moments
+KSAbel.puncture -> KSAbel.commute_of_irreducible -> KSAbel.grid_first -> KSAbel.commute_column
+KSAbel.puncture -> KSAbel.commute_of_irreducible -> KSAbel.grid_first -> KSAbel.commute_grid
+KSAbel.puncture -> KSAbel.commute_of_irreducible -> KSAbel.grid_ker -> KSAbel.zero_grid
+KSAbel.puncture -> KSAbel.commute_of_irreducible -> KSAbel.in_grid
+KSAbel.puncture -> KSAbel.commute_of_irreducible -> KSAbel.grid_ker
+KSAbel.puncture -> KSAbel.commute_of_irreducible -> KSAbel.grid_first
+KSAbel.puncture -> KSAbel.commute_of_irreducible -> KSAbel.grid_second
+KSAbel.puncture -> KSAbel.commute_of_irreducible
+KSAbel.puncture -> KSAbel.split_column
+KSAbel.graph_limit -> KSAbel.capacity
+KSAbel.graph_limit -> KSAbel.realize
+Proof term paths PASS: 20
+Local module replay PASS 6
+leanchecker --fresh AbelAudit
+replaying AbelAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,48 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+KEExact 35d01abaf38014dd33e12122ad4a01807058e3db163e83ed3200cf4e168ebb90
+KESplit f2f3cc5953dc6b09e25d676eabab46007ddb175933cf8ccd583289d3ea710b3e
+KETrace bec1c2451a8e7d85ba66733bc9e866e14d81961d21e187ef9d71808eb35daf29
+KEAudit 11e0619e36a7e6bfdc0a3d49578d83c080fd65e76c699d26c3930ca8e70a522f
+'KapEval.d' depends on axioms: [propext, Quot.sound]
+'KapEval.respects' does not depend on any axioms
+'KapEval.square' depends on axioms: [propext, Quot.sound]
+'KapEval.descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KapEval.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KapEval.standard' depends on axioms: [propext, Quot.sound]
+'KapEval.enter' depends on axioms: [propext, Quot.sound]
+'KapEval.leave' depends on axioms: [propext, Quot.sound]
+'KapEval.lift' depends on axioms: [propext, Quot.sound]
+'KapEval.endTerm' depends on axioms: [propext, Quot.sound]
+'KapEval.into' depends on axioms: [propext, Quot.sound]
+'KapEval.out' depends on axioms: [propext, Quot.sound]
+'KapEval.flip' depends on axioms: [propext, Quot.sound]
+'KapEval.product' depends on axioms: [propext, Quot.sound]
+'KapEval.remnant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KapEval.commuting_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KapEval.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 17 declarations
+Clean build PASS (local files)
+Inspector 962c40d4e5b1cb64dbd6c4c48c6c39f8a1cedf5b467be085dd5d074066ed94ee
+KapEval.main -> KapEval.d
+KapEval.main -> KapEval.respects
+KapEval.main -> KapEval.square
+KapEval.main -> KapEval.through -> KapEval.descends
+KapEval.main -> KapEval.through
+KapEval.main -> KapEval.standard
+KapEval.main -> KapEval.enter
+KapEval.main -> KapEval.leave
+KapEval.main -> KapEval.lift
+KapEval.main -> KapEval.endTerm
+KapEval.main -> KapEval.into
+KapEval.main -> KapEval.out
+KapEval.main -> KapEval.flip
+KapEval.main -> KapEval.product
+KapEval.main -> KapEval.remnant
+KapEval.main -> KapEval.commuting_sub
+Proof term paths PASS: 16
+Local module replay PASS 4
+leanchecker --fresh KEAudit
+replaying KEAudit with --fresh
+Kernel replay PASS

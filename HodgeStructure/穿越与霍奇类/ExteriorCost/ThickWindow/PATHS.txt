@@ -1,0 +1,49 @@
+import WindowCompare
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ThickWindow."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ThickWindow.estimate ``ThickWindow.occupy
+  proofChain env ``ThickWindow.estimate ``ThickWindow.missing
+  proofChain env ``ThickWindow.estimate ``ThickWindow.repair
+  proofChain env ``ThickWindow.estimate ``ThickWindow.first_lift
+  proofChain env ``ThickWindow.estimate ``ThickWindow.boundary_long
+  proofChain env ``ThickWindow.estimate ``ThickWindow.diagonal_image
+  proofChain env ``ThickWindow.estimate ``ThickWindow.lift_long
+  proofChain env ``ThickWindow.estimate ``ThickWindow.keep_long
+  proofChain env ``ThickWindow.estimate ``ThickWindow.cancel_order
+  proofChain env ``ThickWindow.estimate ``ThickWindow.thickness
+  proofChain env ``ThickWindow.estimate ``ThickWindow.piece
+  proofChain env ``ThickWindow.estimate ``ThickWindow.lower
+  proofChain env ``ThickWindow.estimate ``ThickWindow.row_count
+  proofChain env ``ThickWindow.estimate ``ThickWindow.blocks
+  proofChain env ``ThickWindow.estimate ``ThickWindow.positive
+  proofChain env ``ThickWindow.estimate ``ThickWindow.tot_le
+  proofChain env ``ThickWindow.estimate ``ThickWindow.cut_box
+  proofChain env ``ThickWindow.estimate ``ThickWindow.swap
+  proofChain env ``ThickWindow.estimate ``ThickWindow.layers
+  proofChain env ``ThickWindow.estimate ``ThickWindow.tot_add
+  proofChain env ``ThickWindow.estimate ``ThickWindow.without_floor

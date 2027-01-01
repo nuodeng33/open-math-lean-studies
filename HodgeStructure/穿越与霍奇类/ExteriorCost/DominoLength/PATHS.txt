@@ -1,0 +1,50 @@
+import DominoSharp
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["DominoLength.","ThickWindow."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``DominoLength.obstruction ``DominoLength.optimal
+  proofChain env ``DominoLength.obstruction ``DominoLength.colouring
+  proofChain env ``DominoLength.obstruction ``DominoLength.mark
+  proofChain env ``DominoLength.obstruction ``DominoLength.neighbours
+  proofChain env ``DominoLength.obstruction ``DominoLength.filled
+  proofChain env ``DominoLength.obstruction ``DominoLength.line
+  proofChain env ``DominoLength.obstruction ``DominoLength.pair
+  proofChain env ``DominoLength.obstruction ``DominoLength.strip
+  proofChain env ``DominoLength.obstruction ``DominoLength.balance
+  proofChain env ``DominoLength.obstruction ``DominoLength.letter
+  proofChain env ``DominoLength.obstruction ``DominoLength.row_letter
+  proofChain env ``DominoLength.obstruction ``DominoLength.col_letter
+  proofChain env ``DominoLength.obstruction ``DominoLength.board_add
+  proofChain env ``DominoLength.obstruction ``ThickWindow.occupy
+  proofChain env ``DominoLength.obstruction ``ThickWindow.missing
+  proofChain env ``DominoLength.obstruction ``ThickWindow.repair
+  proofChain env ``DominoLength.obstruction ``ThickWindow.first_lift
+  proofChain env ``DominoLength.obstruction ``ThickWindow.boundary_long
+  proofChain env ``DominoLength.obstruction ``ThickWindow.diagonal_image
+  proofChain env ``DominoLength.obstruction ``ThickWindow.cancel_order
+  proofChain env ``DominoLength.obstruction ``ThickWindow.piece
+  proofChain env ``DominoLength.obstruction ``ThickWindow.positive

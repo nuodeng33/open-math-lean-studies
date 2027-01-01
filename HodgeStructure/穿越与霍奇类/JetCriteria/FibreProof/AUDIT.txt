@@ -1,0 +1,78 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FibreRoots c1516c3870e1f09e928c8ef6e800fd750adddec7cd54bfdccf565760ef0a25d2
+FibreTrace c71af5cdfbf3a88f9bf8b62a5de91b5ed926abaa039cd3b8a4042fc27fe26da6
+FibreDeck de4324224c53735dabdb7c9a114de5275d4a51c2a0746a7d8cd0024eb72f9e09
+FibreKernel 50328b5ae8b5c99ec424fcda1a5d023468406e07218dce17291e345823fade1d
+FibreIntegral 9eb7ba6643c66004b9d41564c7184f16980c475825c7e514e82bf97be230f692
+FibreEuler 47c11fc4869885ead7b73e108ad3464d06344bcc0f569138d188ec6f931262fd
+FibreSum fe1b804d6584d2b124bdd3d7beeefa562daf0d5637e50c2b6eb94cee5cabf8d0
+FibreGaussian e8f8e7741ce04e8da88c8b2ee4956a2ed9ff2e9f0c696067a65e6681924905ba
+FibreReduction 9e299dac7df14634702bb039e86caf2ee88230663ee3e3627c95a362f1ddc620
+FibreAudit 57341d2d85e21f9975915ee9163859ad6ddb18dec8bd9c6dc9df58855c320fbe
+'FibreRoots.rotates' depends on axioms: [propext]
+'FibreRoots.quotient' depends on axioms: [propext]
+'FibreRoots.matched' depends on axioms: [propext]
+'FibreTrace.doubleZero' depends on axioms: [propext]
+'FibreTrace.unnormalized' depends on axioms: [propext]
+'FibreTrace.twoWays' depends on axioms: [propext]
+'FibreDeck.compression' depends on axioms: [propext]
+'FibreDeck.fullTrace' depends on axioms: [propext]
+'FibreKernel.Lift.split' depends on axioms: [propext]
+'FibreKernel.Lift.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreKernel.Lift.inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreKernel.Lift.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreKernel.Lift.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreIntegral.reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreIntegral.rises' depends on axioms: [propext]
+'FibreIntegral.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreIntegral.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreIntegral.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreIntegral.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreIntegral.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreEuler.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreEuler.oddFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreEuler.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSum.fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSum.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSum.allTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreGaussian.kernel' depends on axioms: [propext]
+'FibreGaussian.split' depends on axioms: [propext]
+'FibreGaussian.allRoots' depends on axioms: [propext]
+'FibreReduction.rows' does not depend on any axioms
+'FibreReduction.afterBlowups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreReduction.exactlyTwo' does not depend on any axioms
+Axiom audit PASS: 32 declarations
+Clean build PASS (local files)
+Inspector 9aac27fd5b41f8a9467dce31a5d0db5b73d402c369de956ccde398798724f976
+FibreRoots.matched -> FibreRoots.rotates
+FibreRoots.matched -> FibreRoots.quotient
+FibreDeck.fullTrace -> FibreTrace.twoWays -> FibreTrace.unnormalized -> FibreTrace.doubleZero
+FibreDeck.fullTrace -> FibreTrace.twoWays -> FibreTrace.unnormalized
+FibreDeck.fullTrace -> FibreTrace.twoWays
+FibreDeck.fullTrace -> FibreDeck.compression
+FibreIntegral.both -> FibreIntegral.integral -> FibreKernel.Lift.split
+FibreIntegral.both -> FibreIntegral.integral -> FibreIntegral.negative -> FibreKernel.Lift.twice
+FibreIntegral.both -> FibreIntegral.integral -> FibreIntegral.negative -> FibreKernel.Lift.inter
+FibreIntegral.both -> FibreIntegral.integral -> FibreKernel.Lift.transfer -> FibreKernel.Lift.cancel
+FibreIntegral.both -> FibreIntegral.integral -> FibreKernel.Lift.transfer
+FibreIntegral.both -> FibreIntegral.integral -> FibreIntegral.positive -> FibreIntegral.vanish -> FibreIntegral.reduces
+FibreIntegral.both -> FibreIntegral.integral -> FibreIntegral.negative -> FibreIntegral.rises
+FibreIntegral.both -> FibreIntegral.integral -> FibreIntegral.positive -> FibreIntegral.vanish
+FibreIntegral.both -> FibreIntegral.integral -> FibreIntegral.negative
+FibreIntegral.both -> FibreIntegral.integral -> FibreIntegral.positive
+FibreIntegral.both -> FibreIntegral.integral
+FibreEuler.point -> FibreEuler.middle
+FibreEuler.point -> FibreEuler.oddFree
+FibreSum.allTerms -> FibreSum.forced -> FibreSum.fold
+FibreSum.allTerms -> FibreSum.forced
+FibreGaussian.allRoots -> FibreGaussian.kernel
+FibreGaussian.allRoots -> FibreGaussian.split
+FibreReduction.afterBlowups -> FibreReduction.rows
+Proof term paths PASS: 24
+Local module replay PASS 10
+leanchecker --fresh FibreAudit
+replaying FibreAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3343

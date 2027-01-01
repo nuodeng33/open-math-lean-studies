@@ -1,0 +1,110 @@
+import BlockTraceExact
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["BlockTrace."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``BlockTrace.residue ``BlockTrace.express
+  proofChain env ``BlockTrace.no_collision ``BlockTrace.residue
+  proofChain env ``BlockTrace.shifted_index ``BlockTrace.shifted
+  proofChain env ``BlockTrace.baseline ``BlockTrace.first_match
+  proofChain env ``BlockTrace.baseline ``BlockTrace.disappear
+  proofChain env ``BlockTrace.recover ``BlockTrace.shifted_index
+  proofChain env ``BlockTrace.recover ``BlockTrace.baseline
+  proofChain env ``BlockTrace.recover ``BlockTrace.zero_slot
+  proofChain env ``BlockTrace.recover ``BlockTrace.first_match
+  proofChain env ``BlockTrace.recover ``BlockTrace.shifted
+  proofChain env ``BlockTrace.add_unit_nil ``BlockTrace.nil_small
+  proofChain env ``BlockTrace.at_ext ``BlockTrace.add_later
+  proofChain env ``BlockTrace.at_leading ``BlockTrace.at_unit
+  proofChain env ``BlockTrace.power_at ``BlockTrace.at_leading
+  proofChain env ``BlockTrace.delta_at ``BlockTrace.binomial2
+  proofChain env ``BlockTrace.delta_at ``BlockTrace.add_later
+  proofChain env ``BlockTrace.first_term ``BlockTrace.at_ext
+  proofChain env ``BlockTrace.first_term ``BlockTrace.at_dvd
+  proofChain env ``BlockTrace.simultaneous ``BlockTrace.first_term
+  proofChain env ``BlockTrace.inside ``BlockTrace.first_term
+  proofChain env ``BlockTrace.inside ``BlockTrace.at_mul
+  proofChain env ``BlockTrace.inside ``BlockTrace.at_pow
+  proofChain env ``BlockTrace.inside ``BlockTrace.at_unit
+  proofChain env ``BlockTrace.outside ``BlockTrace.inside
+  proofChain env ``BlockTrace.outside ``BlockTrace.at_mul
+  proofChain env ``BlockTrace.outside ``BlockTrace.at_pow
+  proofChain env ``BlockTrace.joint ``BlockTrace.no_collision
+  proofChain env ``BlockTrace.joint ``BlockTrace.outside
+  proofChain env ``BlockTrace.joint ``BlockTrace.simultaneous
+  proofChain env ``BlockTrace.joint ``BlockTrace.residue
+  proofChain env ``BlockTrace.minor_agrees ``BlockTrace.enough
+  proofChain env ``BlockTrace.minor_agrees ``BlockTrace.joint
+  proofChain env ``BlockTrace.minor_agrees ``BlockTrace.power_at
+  proofChain env ``BlockTrace.minor_agrees ``BlockTrace.delta_at
+  proofChain env ``BlockTrace.minor_agrees ``BlockTrace.det_degree
+  proofChain env ``BlockTrace.arbitrary_minor ``BlockTrace.replace_at
+  proofChain env ``BlockTrace.arbitrary_minor ``BlockTrace.replace_degree
+  proofChain env ``BlockTrace.arbitrary_minor ``BlockTrace.minor_agrees
+  proofChain env ``BlockTrace.pivot_divides ``BlockTrace.at_dvd
+  proofChain env ``BlockTrace.drop ``BlockTrace.cancel_power
+  proofChain env ``BlockTrace.step_agreement ``BlockTrace.drop
+  proofChain env ``BlockTrace.expansion ``BlockTrace.adjust
+  proofChain env ``BlockTrace.expansion ``BlockTrace.next_coeff
+  proofChain env ``BlockTrace.universal ``BlockTrace.expansion
+  proofChain env ``BlockTrace.universal ``BlockTrace.compute_approx
+  proofChain env ``BlockTrace.echo ``BlockTrace.nil_small
+  proofChain env ``BlockTrace.echo ``BlockTrace.add_later
+  proofChain env ``BlockTrace.echo ``BlockTrace.binomial2
+  proofChain env ``BlockTrace.correction_unit ``BlockTrace.add_later
+  proofChain env ``BlockTrace.signal ``BlockTrace.last_reduction
+  proofChain env ``BlockTrace.signal ``BlockTrace.correction_unit
+  proofChain env ``BlockTrace.signal ``BlockTrace.echo
+  proofChain env ``BlockTrace.at_width ``BlockTrace.signal
+  proofChain env ``BlockTrace.at_width ``BlockTrace.universal
+  proofChain env ``BlockTrace.zero_wires ``BlockTrace.phase_eq
+  proofChain env ``BlockTrace.end_read ``BlockTrace.orbit
+  proofChain env ``BlockTrace.end_read ``BlockTrace.phase_eq
+  proofChain env ``BlockTrace.aligned_wire ``BlockTrace.zero_wires
+  proofChain env ``BlockTrace.aligned_wire ``BlockTrace.aligned
+  proofChain env ``BlockTrace.evaluate ``BlockTrace.end_read
+  proofChain env ``BlockTrace.evaluate ``BlockTrace.aligned
+  proofChain env ``BlockTrace.uniform_matrix ``BlockTrace.unit_signal
+  proofChain env ``BlockTrace.uniform_matrix ``BlockTrace.evaluate
+  proofChain env ``BlockTrace.uniform_matrix ``BlockTrace.at_width
+  proofChain env ``BlockTrace.uniform_matrix ``BlockTrace.echo
+  proofChain env ``BlockTrace.uniform_matrix ``BlockTrace.universal
+  proofChain env ``BlockTrace.uniform_matrix ``BlockTrace.expansion
+  proofChain env ``BlockTrace.uniform_matrix ``BlockTrace.adjust
+  proofChain env ``BlockTrace.uniform_matrix ``BlockTrace.last_reduction
+  proofChain env ``BlockTrace.uniform_matrix ``BlockTrace.phase_eq
+  proofChain env ``BlockTrace.subcritical ``BlockTrace.arbitrary_minor
+  proofChain env ``BlockTrace.subcritical ``BlockTrace.add_unit_nil
+  proofChain env ``BlockTrace.subcritical ``BlockTrace.joint
+  proofChain env ``BlockTrace.subcritical ``BlockTrace.no_collision
+  proofChain env ``BlockTrace.subcritical ``BlockTrace.det_degree
+  proofChain env ``BlockTrace.subcritical ``BlockTrace.replace_at
+  proofChain env ``BlockTrace.subcritical ``BlockTrace.delta_at
+  proofChain env ``BlockTrace.subcritical ``BlockTrace.binomial2
+  proofChain env ``BlockTrace.subcritical ``BlockTrace.inside
+  proofChain env ``BlockTrace.subcritical ``BlockTrace.simultaneous
+  proofChain env ``BlockTrace.half_band ``BlockTrace.band

@@ -1,0 +1,44 @@
+import KETrace
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KapEval."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KapEval.main ``KapEval.d
+  proofChain env ``KapEval.main ``KapEval.respects
+  proofChain env ``KapEval.main ``KapEval.square
+  proofChain env ``KapEval.main ``KapEval.descends
+  proofChain env ``KapEval.main ``KapEval.through
+  proofChain env ``KapEval.main ``KapEval.standard
+  proofChain env ``KapEval.main ``KapEval.enter
+  proofChain env ``KapEval.main ``KapEval.leave
+  proofChain env ``KapEval.main ``KapEval.lift
+  proofChain env ``KapEval.main ``KapEval.endTerm
+  proofChain env ``KapEval.main ``KapEval.into
+  proofChain env ``KapEval.main ``KapEval.out
+  proofChain env ``KapEval.main ``KapEval.flip
+  proofChain env ``KapEval.main ``KapEval.product
+  proofChain env ``KapEval.main ``KapEval.remnant
+  proofChain env ``KapEval.main ``KapEval.commuting_sub

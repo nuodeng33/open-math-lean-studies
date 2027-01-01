@@ -1,0 +1,172 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+BlockTraceIndex a242ce9bfaac633f0adcce3cc3b065d2668e0b1d5244e41d4c0fdd10c029d9b7
+BlockTraceTransfer 869f9846187643a670bc911005fbe3fad884062630abec1d54656e835eb92340
+BlockTraceUnit 68ad4c8e8663a9d3d7affc8f40fe6ce2203fb13fe6d4dfe6dfde25b21c897725
+BlockTraceOrder 60c5abf2fb641e55dd12edb451ee570d3ffc96d08cafdb7f8853b7ddeb7b935b
+BlockTraceSquare d72af16979ec1d660fad6ebf2d00224eee9ce5453fc89c632369e42605a273e9
+BlockTracePoly 4674595ca47f9103669e4d975409cdcd1538eccff8b99aeef9b8ef4b3d1b61a3
+BlockTraceTable d551a36e51fad06629e7edb42b4c9eb5d9f7bc72bd1c956ff68da9c93fe7335e
+BlockTraceColumn 858b3c824a633e4d9192c6c09198dcbcb24e9ffd94fe56a8414e33ebbbd3c52f
+BlockTraceLinear dde509fac7cff289bab5243ee97c63382c248fd302a36c2a2730d212e2c2decb
+BlockTraceSeries eb848c2928a4c80e72306b7da8154167d022603a6138eb716b383721f63a610b
+BlockTraceCompare 4d3f660f1dd52df68c639976f89687a2a394cbab784c33fc3b01cc05da55670d
+BlockTraceOrbit aaca06f14f5e967de7f602c91754f3cfc95f10cdf7d4d225548b73f7cb190733
+BlockTraceSignal c973d925ecdd5b7cea593d2e878dfc880832df785311e81080b1753f28afd188
+BlockTraceLast 72ee0e8e30549944fc8f9b8203ac4c479709f952fefe4f67c8638a52addf2b3d
+BlockTraceExact 0018d216d53c6576b99ac221fd6bc660966bca226581b7ef056840cf77e27822
+BlockTraceAudit 567b726543b01f538b52e524e92c7a2a9852b55a41f23d2cb1227aa89bd16bde
+'BlockTrace.express' depends on axioms: [propext]
+'BlockTrace.residue' depends on axioms: [propext]
+'BlockTrace.no_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.boundary_collision' depends on axioms: [propext]
+'BlockTrace.enough' does not depend on any axioms
+'BlockTrace.first_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.shifted_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.zero_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.disappear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.nil_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.add_later' depends on axioms: [propext]
+'BlockTrace.at_unit' does not depend on any axioms
+'BlockTrace.at_mul' depends on axioms: [propext]
+'BlockTrace.at_pow' depends on axioms: [propext]
+'BlockTrace.at_dvd' depends on axioms: [propext]
+'BlockTrace.at_ext' depends on axioms: [propext]
+'BlockTrace.at_leading' depends on axioms: [propext]
+'BlockTrace.binomial2' depends on axioms: [propext]
+'BlockTrace.power_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.delta_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.add_unit_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.first_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.det_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.minor_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.replace_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.replace_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.arbitrary_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.cancel_power' depends on axioms: [propext]
+'BlockTrace.drop' depends on axioms: [propext]
+'BlockTrace.pivot_divides' depends on axioms: [propext]
+'BlockTrace.scalar_step' depends on axioms: [propext, Quot.sound]
+'BlockTrace.step_agreement' depends on axioms: [propext]
+'BlockTrace.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.next_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.compute_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.phase_eq' depends on axioms: [propext]
+'BlockTrace.last_reduction' depends on axioms: [propext, Quot.sound]
+'BlockTrace.correction_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.echo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.at_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.zero_wires' depends on axioms: [propext]
+'BlockTrace.end_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.aligned' depends on axioms: [propext]
+'BlockTrace.aligned_wire' depends on axioms: [propext]
+'BlockTrace.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.unit_signal' does not depend on any axioms
+'BlockTrace.uniform_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.subcritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.half_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.band_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrace.schur' depends on axioms: [propext]
+Axiom audit PASS: 64 declarations
+Clean build PASS (local files)
+Inspector 7e7caa80514b116c41766a7c2639f20fef0e76e97c7435e900db6d4a60d24196
+BlockTrace.residue -> BlockTrace.express
+BlockTrace.no_collision -> BlockTrace.residue
+BlockTrace.shifted_index -> BlockTrace.shifted
+BlockTrace.baseline -> BlockTrace.first_match
+BlockTrace.baseline -> BlockTrace.disappear
+BlockTrace.recover -> BlockTrace.shifted_index
+BlockTrace.recover -> BlockTrace.baseline
+BlockTrace.recover -> BlockTrace.zero_slot
+BlockTrace.recover -> BlockTrace.first_match
+BlockTrace.recover -> BlockTrace.shifted_index -> BlockTrace.shifted
+BlockTrace.add_unit_nil -> BlockTrace.nil_small
+BlockTrace.at_ext -> BlockTrace.add_later
+BlockTrace.at_leading -> BlockTrace.at_unit
+BlockTrace.power_at -> BlockTrace.at_leading
+BlockTrace.delta_at -> BlockTrace.binomial2
+BlockTrace.delta_at -> BlockTrace.add_later
+BlockTrace.first_term -> BlockTrace.at_ext
+BlockTrace.first_term -> BlockTrace.at_dvd
+BlockTrace.simultaneous -> BlockTrace.first_term
+BlockTrace.inside -> BlockTrace.first_term
+BlockTrace.inside -> BlockTrace.at_mul
+BlockTrace.inside -> BlockTrace.at_pow
+BlockTrace.inside -> BlockTrace.at_unit
+BlockTrace.outside -> BlockTrace.inside
+BlockTrace.outside -> BlockTrace.at_mul
+BlockTrace.outside -> BlockTrace.at_pow
+BlockTrace.joint -> BlockTrace.no_collision
+BlockTrace.joint -> BlockTrace.outside
+BlockTrace.joint -> BlockTrace.simultaneous
+BlockTrace.joint -> BlockTrace.no_collision -> BlockTrace.residue
+BlockTrace.minor_agrees -> BlockTrace.enough
+BlockTrace.minor_agrees -> BlockTrace.joint
+BlockTrace.minor_agrees -> BlockTrace.power_at
+BlockTrace.minor_agrees -> BlockTrace.delta_at
+BlockTrace.minor_agrees -> BlockTrace.det_degree
+BlockTrace.arbitrary_minor -> BlockTrace.replace_at
+BlockTrace.arbitrary_minor -> BlockTrace.replace_degree
+BlockTrace.arbitrary_minor -> BlockTrace.minor_agrees
+BlockTrace.pivot_divides -> BlockTrace.at_dvd
+BlockTrace.drop -> BlockTrace.cancel_power
+BlockTrace.step_agreement -> BlockTrace.drop
+BlockTrace.expansion -> BlockTrace.adjust
+BlockTrace.expansion -> BlockTrace.next_coeff
+BlockTrace.universal -> BlockTrace.expansion
+BlockTrace.universal -> BlockTrace.compute_approx
+BlockTrace.echo -> BlockTrace.nil_small
+BlockTrace.echo -> BlockTrace.add_later
+BlockTrace.echo -> BlockTrace.binomial2
+BlockTrace.correction_unit -> BlockTrace.add_later
+BlockTrace.signal -> BlockTrace.last_reduction
+BlockTrace.signal -> BlockTrace.correction_unit
+BlockTrace.signal -> BlockTrace.echo
+BlockTrace.at_width -> BlockTrace.signal
+BlockTrace.at_width -> BlockTrace.universal
+BlockTrace.zero_wires -> BlockTrace.phase_eq
+BlockTrace.end_read -> BlockTrace.orbit
+BlockTrace.end_read -> BlockTrace.phase_eq
+BlockTrace.aligned_wire -> BlockTrace.zero_wires
+BlockTrace.aligned_wire -> BlockTrace.aligned
+BlockTrace.evaluate -> BlockTrace.end_read
+BlockTrace.evaluate -> BlockTrace.aligned
+BlockTrace.uniform_matrix -> BlockTrace.unit_signal
+BlockTrace.uniform_matrix -> BlockTrace.evaluate
+BlockTrace.uniform_matrix -> BlockTrace.at_width
+BlockTrace.uniform_matrix -> BlockTrace.at_width -> BlockTrace.signal -> BlockTrace.echo
+BlockTrace.uniform_matrix -> BlockTrace.at_width -> BlockTrace.universal
+BlockTrace.uniform_matrix -> BlockTrace.at_width -> BlockTrace.universal -> BlockTrace.expansion
+BlockTrace.uniform_matrix -> BlockTrace.at_width -> BlockTrace.universal -> BlockTrace.expansion -> BlockTrace.adjust
+BlockTrace.uniform_matrix -> BlockTrace.at_width -> BlockTrace.last_reduction
+BlockTrace.uniform_matrix -> BlockTrace.evaluate -> BlockTrace.end_read -> BlockTrace.phase_eq
+BlockTrace.subcritical -> BlockTrace.arbitrary_minor
+BlockTrace.subcritical -> BlockTrace.add_unit_nil
+BlockTrace.subcritical -> BlockTrace.arbitrary_minor -> BlockTrace.minor_agrees -> BlockTrace.joint
+BlockTrace.subcritical -> BlockTrace.arbitrary_minor -> BlockTrace.minor_agrees -> BlockTrace.joint -> BlockTrace.no_collision
+BlockTrace.subcritical -> BlockTrace.arbitrary_minor -> BlockTrace.minor_agrees -> BlockTrace.det_degree
+BlockTrace.subcritical -> BlockTrace.arbitrary_minor -> BlockTrace.replace_at
+BlockTrace.subcritical -> BlockTrace.arbitrary_minor -> BlockTrace.minor_agrees -> BlockTrace.delta_at
+BlockTrace.subcritical -> BlockTrace.arbitrary_minor -> BlockTrace.minor_agrees -> BlockTrace.delta_at -> BlockTrace.binomial2
+BlockTrace.subcritical -> BlockTrace.arbitrary_minor -> BlockTrace.minor_agrees -> BlockTrace.joint -> BlockTrace.outside -> BlockTrace.inside
+BlockTrace.subcritical -> BlockTrace.arbitrary_minor -> BlockTrace.minor_agrees -> BlockTrace.joint -> BlockTrace.simultaneous
+BlockTrace.half_band -> BlockTrace.band
+Proof term paths PASS: 81
+Local module replay PASS 16
+leanchecker --fresh BlockTraceAudit
+replaying BlockTraceAudit with --fresh
+Kernel replay PASS
