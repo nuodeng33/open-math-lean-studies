@@ -1,0 +1,50 @@
+import CoinAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Coin"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``CoinTables.blocked114 ``CoinWord.concat
+  proofChain env ``CoinTables.blocked114 ``CoinRule.opposite
+  proofChain env ``CoinTables.blocked114 ``CoinRule.bit
+  proofChain env ``CoinTables.blocked114 ``CoinRule.spreadZero
+  proofChain env ``CoinTables.blocked114 ``CoinRule.permSum
+  proofChain env ``CoinTables.blocked114 ``CoinRule.madeZero
+  proofChain env ``CoinTables.blocked114 ``CoinRule.excluded
+  proofChain env ``CoinTables.blocked114 ``CoinFamily.data
+  proofChain env ``CoinSmall.blocked12 ``CoinSmall.pass12
+  proofChain env ``CoinSmall.blocked15 ``CoinSmall.pass15
+  proofChain env ``CoinSmall.blocked20 ``CoinSmall.pass20
+  proofChain env ``CoinSmall.blocked21 ``CoinSmall.pass21
+  proofChain env ``CoinSmall.blocked28 ``CoinSmall.pass28
+  proofChain env ``CoinSmall.blocked66 ``CoinSmall.pass66
+  proofChain env ``CoinSmall.blocked78 ``CoinSmall.pass78
+  proofChain env ``CoinSmall.blocked110 ``CoinSmall.pass110
+  proofChain env ``CoinTables.blocked35 ``CoinTables.pass35
+  proofChain env ``CoinTables.blocked44 ``CoinTables.pass44
+  proofChain env ``CoinTables.blocked51 ``CoinTables.pass51
+  proofChain env ``CoinTables.blocked52 ``CoinTables.pass52
+  proofChain env ``CoinTables.blocked114 ``CoinTables.pass114

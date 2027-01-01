@@ -1,0 +1,305 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FermatLaneSetup 377b808d09468935e13d70439807c9a76c9fdf850312a110ccd1f13c8aad6f9f
+FermatLaneRules 829e4f30d4165eb2b6bcaaa8737f522798cfef6cf1ca86412e3ffd4cbba5f49d
+FermatLaneBasis e20c4fa7f6b433c02bc70fcf6d884eb6b1650e4605efedb6e9186e8468f1e48f
+FermatLaneOdd b9d2f4f4a60f03ee3622f0eb6fc0669599a3b2f2d7dae11fa24dfefe20b028ef
+FermatLaneHalf 284c5ee65a0f90ec08e1b8a229d4d8975cffde837332e4dfea3c0f448f32373f
+FermatLaneSmall 5e1f2125b72cc0aee35e9e292a1a02a3ee0bbce949fd08b7501ea8e7164c1318
+FermatLaneGenerate e156fa5337e67ccca3534f2ec3238b9120baae7edc604078128ae1012dfaf786
+FermatLaneHours 9ec53a9aa1601ed8c6d3e3ac6a8aeb60a719640d358971aeb74fef30f9b64486
+FermatLaneBound d5056a1958e9fd425ed5810be232788f9533549a48d66f2bd8778af5062dd2f1
+FermatLaneTranslate 6d17f332a09f1c8a22168d346e0b34b82da310ee8f567cb4f675512745714ac9
+FermatLaneHeights eac0f15d7888241f54abfa36e9d0f855823927f18cdc94729d10a8f97d4c60e1
+FermatLaneMatrix 386cfc83f3a5fba2e81a9efc5f4ad5821642d1b90c6bc1e753e8ecad4832cbbe
+FermatLaneDual 64aded3e5e02fce03a7e60faa95da09054683ddc2d22a543806e01deb6448eb8
+FermatLaneTests 5b45d0d0a5a91ecf429da598dc042468d4f7320b929b514bfd6bf3652fb73542
+FermatLaneSplit b15ff7c2814b02dff13015f271d034342e2b02c0d50f1da3158aa36c99cf276e
+FermatLaneSpan ac23c5ed90e8445c92a24eb7596f6065230fa5ddca663baf12ae59940fd0a016
+FermatLaneMark a80a42c67bb08ecf4f05aaf06486b4d297f34d345127fe13e725672560628633
+FermatLaneCost 14f62b3a262b7d7f406b2b9fca088b80c47bee8453c5f6ef870873d567c78608
+FermatLaneNewton 33714a03d972f7c61b607e01cab44ead48a126c7af1f4f4d8045c3a1360a9c74
+FermatLaneRoots d26b6740da2c9c9d53a965c63cab1d1952e6e7ddfb3c9bb64e913d5befe83588
+FermatLaneAction 7534a14a27f45318c5496e0fd86724d3518be53883ae78beeefcf40e8503205e
+FermatLaneSum d8a22c9ad770b56aae08dd93936a14a7fd12baf12a1bc10d435a8038a217c65e
+FermatLaneEleven 5763a721d4e5fa00099e01618c6650b0f5dac8c0be7d887462d9ab8a2723437c
+FermatLanePencil 56d2c88ead53eaa96f4d0113e7c090f76a5862007a9d0bd6642e19ebf9b98474
+FermatLaneWitness 0e2d4445ec42a21e8f770781b6f96fab7b675774f029624965dbf00de61419bc
+FermatLaneTranslateAll 4781fc9e51eeb27c736dbbe8cd690df9c86dddefbbe36e250539e5b000afbf0d
+FermatLaneLists b8294fb8ddb3faedfa789fdd0f1f7d5daa4d952f95ec3540590aecda4f0c36f3
+FermatLaneMain 1425b4fda43af2001ea69fbe44d0e00091d2e45b70591fd712396bb9677c0034
+FermatLaneAudit 58bb14c5d09e96d9e4b43cb31058741712dab826a2066c7d0710ce85f6c51f48
+'FermatLane.dist_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.base_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.seed_eval' depends on axioms: [propext, Quot.sound]
+'FermatLane.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.odd_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.rel_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.rel_5_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.rel_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.rel_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.rel_5_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.rel_11_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.rel_11_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.twice_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.close_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.close_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.close_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.determine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.free_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.free_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.in_base' depends on axioms: [propext, Quot.sound]
+'FermatLane.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.seed_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.evaluate_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.row_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.mult_ok' depends on axioms: [propext, Classical.choice]
+'FermatLane.hodge_seed' does not depend on any axioms
+'FermatLane.alpha_zero' depends on axioms: [propext, Classical.choice]
+'FermatLane.reflect_units' depends on axioms: [propext, Classical.choice]
+'FermatLane.f2' depends on axioms: [propext, Classical.choice]
+'FermatLane.f5' depends on axioms: [propext, Classical.choice]
+'FermatLane.f11' depends on axioms: [propext, Classical.choice]
+'FermatLane.height_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.certificate' depends on axioms: [propext, Classical.choice]
+'FermatLane.inverse_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.extract_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.extract_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.extract_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.lift_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.mult_short' depends on axioms: [propext, Classical.choice]
+'FermatLane.balanced_enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.pairing_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.modulo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.split_into_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.exact_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.twice_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.flag_period' depends on axioms: [propext]
+'FermatLane.seed_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.pair_test' depends on axioms: [propext]
+'FermatLane.double_test' depends on axioms: [propext]
+'FermatLane.quint_test' depends on axioms: [propext]
+'FermatLane.eleven_test' depends on axioms: [propext]
+'FermatLane.flag_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.unmarked_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.seed_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.base_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.opposite_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.subtract_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.seed_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.subtract_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.newton' depends on axioms: [propext, Quot.sound]
+'FermatLane.ps_1' depends on axioms: [propext]
+'FermatLane.ps_2' depends on axioms: [propext]
+'FermatLane.ps_3' depends on axioms: [propext]
+'FermatLane.ps_4' depends on axioms: [propext]
+'FermatLane.ps_5' depends on axioms: [propext]
+'FermatLane.power_step' depends on axioms: [propext, Quot.sound]
+'FermatLane.in_list_root' depends on axioms: [propext, Quot.sound]
+'FermatLane.follow' depends on axioms: [propext, Quot.sound]
+'FermatLane.powers' depends on axioms: [propext, Quot.sound]
+'FermatLane.eleventh' depends on axioms: [propext, Quot.sound]
+'FermatLane.affine_eq' depends on axioms: [propext, Quot.sound]
+'FermatLane.check_fibre' depends on axioms: [propext, Quot.sound]
+'FermatLane.witness_pair' depends on axioms: [propext]
+'FermatLane.singular_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.conic_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.conic_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.cover_weights' does not depend on any axioms
+'FermatLane.row_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.balanced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.translate_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.list_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.list_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.class_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.two_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatLane.one_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 92 declarations
+Clean build PASS (local files)
+Inspector edb49cf5f750ea1201fbf50a033e34a7847e44f97731ab83e105d127c41c3264
+FermatLane.base_eq -> FermatLane.dist_map
+FermatLane.normalized -> FermatLane.mirror
+FermatLane.normalized -> FermatLane.odd_shift
+FermatLane.twice_seed -> FermatLane.normalized
+FermatLane.twice_seed -> FermatLane.rel_5_2
+FermatLane.twice_seed -> FermatLane.rel_5_4
+FermatLane.twice_seed -> FermatLane.rel_5_6
+FermatLane.twice_seed -> FermatLane.rel_5_8
+FermatLane.twice_seed -> FermatLane.rel_5_10
+FermatLane.twice_seed -> FermatLane.rel_11_2
+FermatLane.twice_seed -> FermatLane.rel_11_4
+FermatLane.determine -> FermatLane.close_half -> FermatLane.close_even -> FermatLane.close_low
+FermatLane.determine -> FermatLane.close_half -> FermatLane.close_even
+FermatLane.determine -> FermatLane.close_half
+FermatLane.determine -> FermatLane.close_half -> FermatLane.odd_shift
+FermatLane.determine -> FermatLane.mirror
+FermatLane.determine -> FermatLane.close_half -> FermatLane.close_even -> FermatLane.close_low -> FermatLane.normalized
+FermatLane.determine -> FermatLane.close_half -> FermatLane.close_even -> FermatLane.close_low -> FermatLane.rel_5_2
+FermatLane.determine -> FermatLane.close_half -> FermatLane.close_even -> FermatLane.close_low -> FermatLane.rel_5_4
+FermatLane.determine -> FermatLane.close_half -> FermatLane.close_even -> FermatLane.close_low -> FermatLane.rel_5_6
+FermatLane.determine -> FermatLane.close_half -> FermatLane.close_even -> FermatLane.close_low -> FermatLane.rel_5_8
+FermatLane.determine -> FermatLane.close_half -> FermatLane.close_even -> FermatLane.close_low -> FermatLane.rel_5_10
+FermatLane.determine -> FermatLane.close_half -> FermatLane.close_even -> FermatLane.close_low -> FermatLane.rel_11_2
+FermatLane.one_step -> FermatLane.vanishes -> FermatLane.base_eq
+FermatLane.one_step -> FermatLane.determine
+FermatLane.one_step -> FermatLane.determine -> FermatLane.close_half -> FermatLane.close_even -> FermatLane.close_low -> FermatLane.normalized
+FermatLane.one_step -> FermatLane.free_one
+FermatLane.one_step -> FermatLane.free_one -> FermatLane.free_value
+FermatLane.one_step -> FermatLane.vanishes
+FermatLane.seed_twice -> FermatLane.twice_seed
+FermatLane.seed_twice -> FermatLane.twice_seed -> FermatLane.normalized
+FermatLane.seed_twice -> FermatLane.twice_seed -> FermatLane.normalized -> FermatLane.mirror
+FermatLane.seed_twice -> FermatLane.twice_seed -> FermatLane.rel_11_4
+FermatLane.decomposition -> FermatLane.one_step
+FermatLane.decomposition -> FermatLane.one_step -> FermatLane.determine
+FermatLane.decomposition -> FermatLane.one_step -> FermatLane.determine -> FermatLane.close_half -> FermatLane.close_even -> FermatLane.close_low
+FermatLane.decomposition -> FermatLane.represent
+FermatLane.decomposition -> FermatLane.one_step -> FermatLane.free_one
+FermatLane.height_ok -> FermatLane.reflect_units
+FermatLane.height_ok -> FermatLane.f2
+FermatLane.height_ok -> FermatLane.f5
+FermatLane.height_ok -> FermatLane.f11
+FermatLane.row_zero -> FermatLane.height_ok
+FermatLane.row_zero -> FermatLane.height_ok -> FermatLane.f11
+FermatLane.row_zero -> FermatLane.base_eq -> FermatLane.dist_map
+FermatLane.row_zero -> FermatLane.alpha_zero
+FermatLane.row_zero -> FermatLane.seed_eval
+FermatLane.extract_free -> FermatLane.extract_one
+FermatLane.extract_free -> FermatLane.extract_one -> FermatLane.inverse_row
+FermatLane.extract_free -> FermatLane.free_value
+FermatLane.extract_free -> FermatLane.extract_one -> FermatLane.inverse_row -> FermatLane.certificate
+FermatLane.extract_free -> FermatLane.extract_one -> FermatLane.inverse_row -> FermatLane.row_at
+FermatLane.lift_off -> FermatLane.decomposition
+FermatLane.lift_off -> FermatLane.decomposition -> FermatLane.one_step
+FermatLane.lift_off -> FermatLane.decomposition -> FermatLane.one_step -> FermatLane.determine
+FermatLane.lift_off -> FermatLane.extract_free
+FermatLane.lift_off -> FermatLane.extract_zero
+FermatLane.lift_off -> FermatLane.extract_free -> FermatLane.extract_one -> FermatLane.inverse_row -> FermatLane.certificate
+FermatLane.lift_off -> FermatLane.extract_free -> FermatLane.extract_one -> FermatLane.inverse_row
+FermatLane.lift_off -> FermatLane.row_zero
+FermatLane.lift_off -> FermatLane.row_zero -> FermatLane.height_ok -> FermatLane.f5
+FermatLane.lift_off -> FermatLane.row_zero -> FermatLane.height_ok -> FermatLane.reflect_units
+FermatLane.balanced_enlarge -> FermatLane.mult_ok
+FermatLane.balanced_enlarge -> FermatLane.mult_short
+FermatLane.balanced_enlarge -> FermatLane.lift_off
+FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.extract_free -> FermatLane.extract_one -> FermatLane.inverse_row -> FermatLane.certificate
+FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.decomposition -> FermatLane.one_step -> FermatLane.determine -> FermatLane.close_half -> FermatLane.close_even -> FermatLane.close_low
+FermatLane.modulo -> FermatLane.seed_twice
+FermatLane.modulo -> FermatLane.seed_twice -> FermatLane.twice_seed
+FermatLane.exact_word -> FermatLane.balanced_enlarge
+FermatLane.exact_word -> FermatLane.split_into_two
+FermatLane.exact_word -> FermatLane.split_into_two -> FermatLane.modulo
+FermatLane.exact_word -> FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.extract_free -> FermatLane.extract_one -> FermatLane.inverse_row -> FermatLane.certificate
+FermatLane.exact_word -> FermatLane.split_into_two -> FermatLane.modulo -> FermatLane.seed_twice -> FermatLane.twice_seed -> FermatLane.rel_11_4
+FermatLane.twice_all -> FermatLane.seed_twice
+FermatLane.twice_all -> FermatLane.exact_word
+FermatLane.flag_rule -> FermatLane.dist_map
+FermatLane.flag_rule -> FermatLane.flag_period
+FermatLane.flag_rule -> FermatLane.pair_test
+FermatLane.flag_rule -> FermatLane.double_test
+FermatLane.flag_rule -> FermatLane.quint_test
+FermatLane.flag_rule -> FermatLane.eleven_test
+FermatLane.seed_nonzero -> FermatLane.seed_odd
+FermatLane.seed_nonzero -> FermatLane.unmarked_base
+FermatLane.seed_nonzero -> FermatLane.unmarked_base -> FermatLane.flag_rule
+FermatLane.seed_nonzero -> FermatLane.unmarked_base -> FermatLane.flag_rule -> FermatLane.pair_test
+FermatLane.seed_nonzero -> FermatLane.unmarked_base -> FermatLane.flag_rule -> FermatLane.double_test
+FermatLane.seed_nonzero -> FermatLane.unmarked_base -> FermatLane.flag_rule -> FermatLane.quint_test
+FermatLane.seed_nonzero -> FermatLane.unmarked_base -> FermatLane.flag_rule -> FermatLane.eleven_test
+FermatLane.subtract_bit -> FermatLane.base_read -> FermatLane.exact_word
+FermatLane.subtract_bit -> FermatLane.base_read
+FermatLane.subtract_bit -> FermatLane.opposite_read
+FermatLane.subtract_bit -> FermatLane.base_read -> FermatLane.seed_odd
+FermatLane.subtract_bit -> FermatLane.base_read -> FermatLane.exact_word -> FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.extract_free -> FermatLane.extract_one -> FermatLane.inverse_row -> FermatLane.certificate
+FermatLane.subtract_bit -> FermatLane.base_read -> FermatLane.unmarked_base -> FermatLane.flag_rule -> FermatLane.pair_test
+FermatLane.minimum -> FermatLane.subtract_iff
+FermatLane.minimum -> FermatLane.subtract_iff -> FermatLane.modulo
+FermatLane.minimum -> FermatLane.subtract_iff -> FermatLane.subtract_bit
+FermatLane.minimum -> FermatLane.subtract_iff -> FermatLane.subtract_bit -> FermatLane.opposite_read
+FermatLane.minimum -> FermatLane.subtract_iff -> FermatLane.modulo -> FermatLane.seed_twice -> FermatLane.twice_seed -> FermatLane.normalized
+FermatLane.minimum -> FermatLane.subtract_iff -> FermatLane.modulo -> FermatLane.seed_twice -> FermatLane.twice_seed -> FermatLane.rel_11_4
+FermatLane.eleventh -> FermatLane.ps_1
+FermatLane.eleventh -> FermatLane.ps_2
+FermatLane.eleventh -> FermatLane.ps_3
+FermatLane.eleventh -> FermatLane.ps_4
+FermatLane.eleventh -> FermatLane.ps_5
+FermatLane.eleventh -> FermatLane.powers -> FermatLane.follow -> FermatLane.power_step
+FermatLane.eleventh -> FermatLane.powers -> FermatLane.in_list_root
+FermatLane.eleventh -> FermatLane.powers -> FermatLane.follow
+FermatLane.eleventh -> FermatLane.powers
+FermatLane.affine_eq -> FermatLane.newton
+FermatLane.affine_eq -> FermatLane.eleventh
+FermatLane.affine_eq -> FermatLane.eleventh -> FermatLane.ps_1
+FermatLane.affine_eq -> FermatLane.eleventh -> FermatLane.ps_2
+FermatLane.affine_eq -> FermatLane.eleventh -> FermatLane.ps_3
+FermatLane.affine_eq -> FermatLane.eleventh -> FermatLane.ps_4
+FermatLane.affine_eq -> FermatLane.eleventh -> FermatLane.ps_5
+FermatLane.affine_eq -> FermatLane.eleventh -> FermatLane.powers -> FermatLane.follow -> FermatLane.power_step
+FermatLane.affine_eq -> FermatLane.eleventh -> FermatLane.powers -> FermatLane.in_list_root
+FermatLane.affine_eq -> FermatLane.eleventh -> FermatLane.powers -> FermatLane.follow
+FermatLane.affine_eq -> FermatLane.eleventh -> FermatLane.powers
+FermatLane.check_fibre -> FermatLane.newton
+FermatLane.conic_point -> FermatLane.conic_line
+FermatLane.conic_point -> FermatLane.conic_line -> FermatLane.newton
+FermatLane.balanced_iff -> FermatLane.row_all
+FermatLane.balanced_iff -> FermatLane.balanced_enlarge
+FermatLane.balanced_iff -> FermatLane.pairing_zero
+FermatLane.balanced_iff -> FermatLane.pairing_zero -> FermatLane.base_eq
+FermatLane.balanced_iff -> FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.extract_free -> FermatLane.extract_one -> FermatLane.inverse_row -> FermatLane.certificate
+FermatLane.list_class -> FermatLane.list_balanced
+FermatLane.list_class -> FermatLane.list_balanced -> FermatLane.translate_list
+FermatLane.list_class -> FermatLane.subtract_bit
+FermatLane.list_class -> FermatLane.subtract_bit -> FermatLane.base_read -> FermatLane.seed_odd
+FermatLane.list_class -> FermatLane.subtract_bit -> FermatLane.base_read -> FermatLane.exact_word
+FermatLane.list_class -> FermatLane.subtract_bit -> FermatLane.base_read -> FermatLane.exact_word -> FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.extract_free -> FermatLane.extract_one -> FermatLane.inverse_row -> FermatLane.certificate
+FermatLane.class_iff -> FermatLane.subtract_bit
+FermatLane.class_iff -> FermatLane.unmarked_base -> FermatLane.flag_rule
+FermatLane.class_iff -> FermatLane.subtract_bit -> FermatLane.base_read -> FermatLane.exact_word -> FermatLane.split_into_two
+FermatLane.two_classes -> FermatLane.class_iff
+FermatLane.two_classes -> FermatLane.balanced_iff
+FermatLane.two_classes -> FermatLane.seed_nonzero
+FermatLane.two_classes -> FermatLane.seed_balanced
+FermatLane.two_classes -> FermatLane.seed_twice
+FermatLane.two_classes -> FermatLane.balanced_iff -> FermatLane.row_all
+FermatLane.two_classes -> FermatLane.seed_twice -> FermatLane.twice_seed -> FermatLane.normalized
+FermatLane.two_classes -> FermatLane.seed_twice -> FermatLane.twice_seed -> FermatLane.rel_11_4
+FermatLane.two_classes -> FermatLane.seed_twice -> FermatLane.twice_seed -> FermatLane.normalized -> FermatLane.odd_shift
+FermatLane.two_classes -> FermatLane.balanced_iff -> FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.decomposition -> FermatLane.one_step -> FermatLane.determine
+FermatLane.two_classes -> FermatLane.balanced_iff -> FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.decomposition -> FermatLane.one_step -> FermatLane.determine -> FermatLane.close_half -> FermatLane.close_even -> FermatLane.close_low
+FermatLane.two_classes -> FermatLane.balanced_iff -> FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.row_zero
+FermatLane.two_classes -> FermatLane.balanced_iff -> FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.row_zero -> FermatLane.height_ok -> FermatLane.f2
+FermatLane.two_classes -> FermatLane.balanced_iff -> FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.row_zero -> FermatLane.height_ok -> FermatLane.f5
+FermatLane.two_classes -> FermatLane.balanced_iff -> FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.row_zero -> FermatLane.height_ok -> FermatLane.f11
+FermatLane.two_classes -> FermatLane.balanced_iff -> FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.extract_free -> FermatLane.extract_one -> FermatLane.inverse_row -> FermatLane.certificate
+FermatLane.two_classes -> FermatLane.balanced_iff -> FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.extract_free -> FermatLane.extract_one
+FermatLane.two_classes -> FermatLane.balanced_iff -> FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.decomposition -> FermatLane.one_step -> FermatLane.free_one
+FermatLane.two_classes -> FermatLane.seed_balanced -> FermatLane.evaluate_at
+FermatLane.two_classes -> FermatLane.seed_nonzero -> FermatLane.unmarked_base -> FermatLane.flag_rule -> FermatLane.pair_test
+FermatLane.two_classes -> FermatLane.seed_nonzero -> FermatLane.unmarked_base -> FermatLane.flag_rule -> FermatLane.eleven_test
+FermatLane.exact_minimum -> FermatLane.minimum
+FermatLane.exact_minimum -> FermatLane.list_balanced
+FermatLane.exact_minimum -> FermatLane.list_balanced -> FermatLane.translate_list
+FermatLane.exact_minimum -> FermatLane.minimum -> FermatLane.subtract_iff
+FermatLane.exact_minimum -> FermatLane.minimum -> FermatLane.subtract_iff -> FermatLane.modulo
+FermatLane.exact_minimum -> FermatLane.minimum -> FermatLane.subtract_iff -> FermatLane.modulo -> FermatLane.seed_twice
+FermatLane.exact_minimum -> FermatLane.minimum -> FermatLane.subtract_iff -> FermatLane.subtract_bit -> FermatLane.opposite_read
+FermatLane.exact_minimum -> FermatLane.minimum -> FermatLane.subtract_iff -> FermatLane.subtract_bit -> FermatLane.base_read -> FermatLane.exact_word -> FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.row_zero
+FermatLane.exact_minimum -> FermatLane.minimum -> FermatLane.subtract_iff -> FermatLane.subtract_bit -> FermatLane.base_read -> FermatLane.exact_word -> FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.extract_free -> FermatLane.extract_one -> FermatLane.inverse_row -> FermatLane.certificate
+FermatLane.one_case -> FermatLane.minimum
+FermatLane.one_case -> FermatLane.seed_balanced
+FermatLane.one_case -> FermatLane.seed_odd
+FermatLane.one_case -> FermatLane.minimum -> FermatLane.subtract_iff -> FermatLane.subtract_bit -> FermatLane.base_read -> FermatLane.exact_word -> FermatLane.balanced_enlarge -> FermatLane.lift_off -> FermatLane.extract_free -> FermatLane.extract_one -> FermatLane.inverse_row -> FermatLane.certificate
+FermatLane.one_case -> FermatLane.minimum -> FermatLane.subtract_iff -> FermatLane.modulo -> FermatLane.seed_twice
+Proof term paths PASS: 173
+Local module replay PASS 29
+leanchecker --fresh FermatLaneAudit
+replaying FermatLaneAudit with --fresh
+Kernel replay PASS

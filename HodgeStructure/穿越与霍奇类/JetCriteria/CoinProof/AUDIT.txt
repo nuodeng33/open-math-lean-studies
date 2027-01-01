@@ -1,0 +1,76 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CoinWord 0038596e6c39541ae966f0e92d795576fb664d5ecffa0974d31b548935b5533b
+CoinRule 7561a45587ded12cf6f975d30b67867443f5bcdc80509d2c46572057cb61e017
+CoinFamily fbed7ed1159c4b376111b3d336fb62ad5917afd6154420406f9cf968aca8fa9a
+CoinSmall 21ebfdf8d425045b8655b3e49484b9d389a8baa7dddd2f1014478f1e97f95dca
+CoinTables 09fb6c7388ee5e5eb711a1e6f5cf536f44e90522a0c77c6aa2817d9186e3aefc
+CoinAudit 901c6ea283304234ee4d3d8f9801a065b73be7bcd970ac4fe822093dc77ed47d
+'CoinWord.concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinWord.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinRule.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinRule.bit' does not depend on any axioms
+'CoinRule.spreadZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinRule.permSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinRule.madeZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinRule.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinFamily.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinSmall.pass12' does not depend on any axioms
+'CoinSmall.blocked12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinSmall.pass15' does not depend on any axioms
+'CoinSmall.blocked15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinSmall.pass20' does not depend on any axioms
+'CoinSmall.blocked20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinSmall.pass21' does not depend on any axioms
+'CoinSmall.blocked21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinSmall.pass28' does not depend on any axioms
+'CoinSmall.blocked28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinSmall.pass66' does not depend on any axioms
+'CoinSmall.blocked66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinSmall.pass78' does not depend on any axioms
+'CoinSmall.blocked78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinSmall.pass110' does not depend on any axioms
+'CoinSmall.blocked110' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinSmall.short33' does not depend on any axioms
+'CoinSmall.short39' does not depend on any axioms
+'CoinTables.pass35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinTables.blocked35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinTables.pass44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinTables.blocked44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinTables.pass51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinTables.blocked51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinTables.pass52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinTables.blocked52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinTables.pass114' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoinTables.blocked114' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 37 declarations
+Clean build PASS (local files)
+Inspector e054a8574d146ac9a697367b78bb0f16505dbe3147a3cee839c5071962e48fba
+CoinTables.blocked114 -> CoinFamily.data -> CoinRule.excluded -> CoinRule.madeZero -> CoinWord.concat
+CoinTables.blocked114 -> CoinFamily.data -> CoinRule.excluded -> CoinRule.madeZero -> CoinRule.opposite
+CoinTables.blocked114 -> CoinFamily.data -> CoinRule.excluded -> CoinRule.madeZero -> CoinRule.spreadZero -> CoinRule.bit
+CoinTables.blocked114 -> CoinFamily.data -> CoinRule.excluded -> CoinRule.madeZero -> CoinRule.spreadZero
+CoinTables.blocked114 -> CoinFamily.data -> CoinRule.excluded -> CoinRule.madeZero -> CoinRule.permSum
+CoinTables.blocked114 -> CoinFamily.data -> CoinRule.excluded -> CoinRule.madeZero
+CoinTables.blocked114 -> CoinFamily.data -> CoinRule.excluded
+CoinTables.blocked114 -> CoinFamily.data
+CoinSmall.blocked12 -> CoinSmall.pass12
+CoinSmall.blocked15 -> CoinSmall.pass15
+CoinSmall.blocked20 -> CoinSmall.pass20
+CoinSmall.blocked21 -> CoinSmall.pass21
+CoinSmall.blocked28 -> CoinSmall.pass28
+CoinSmall.blocked66 -> CoinSmall.pass66
+CoinSmall.blocked78 -> CoinSmall.pass78
+CoinSmall.blocked110 -> CoinSmall.pass110
+CoinTables.blocked35 -> CoinTables.pass35
+CoinTables.blocked44 -> CoinTables.pass44
+CoinTables.blocked51 -> CoinTables.pass51
+CoinTables.blocked52 -> CoinTables.pass52
+CoinTables.blocked114 -> CoinTables.pass114
+Proof term paths PASS: 21
+Local module replay PASS 6
+leanchecker --fresh CoinAudit
+replaying CoinAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 2301

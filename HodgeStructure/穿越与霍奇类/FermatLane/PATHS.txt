@@ -1,0 +1,204 @@
+import FermatLaneMain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    match info with
+    | .thmInfo _ | .defnInfo _ => pure ()
+    | _ => continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FermatLane."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FermatLane.base_eq ``FermatLane.dist_map
+  proofChain env ``FermatLane.normalized ``FermatLane.mirror
+  proofChain env ``FermatLane.normalized ``FermatLane.odd_shift
+  proofChain env ``FermatLane.twice_seed ``FermatLane.normalized
+  proofChain env ``FermatLane.twice_seed ``FermatLane.rel_5_2
+  proofChain env ``FermatLane.twice_seed ``FermatLane.rel_5_4
+  proofChain env ``FermatLane.twice_seed ``FermatLane.rel_5_6
+  proofChain env ``FermatLane.twice_seed ``FermatLane.rel_5_8
+  proofChain env ``FermatLane.twice_seed ``FermatLane.rel_5_10
+  proofChain env ``FermatLane.twice_seed ``FermatLane.rel_11_2
+  proofChain env ``FermatLane.twice_seed ``FermatLane.rel_11_4
+  proofChain env ``FermatLane.determine ``FermatLane.close_low
+  proofChain env ``FermatLane.determine ``FermatLane.close_even
+  proofChain env ``FermatLane.determine ``FermatLane.close_half
+  proofChain env ``FermatLane.determine ``FermatLane.odd_shift
+  proofChain env ``FermatLane.determine ``FermatLane.mirror
+  proofChain env ``FermatLane.determine ``FermatLane.normalized
+  proofChain env ``FermatLane.determine ``FermatLane.rel_5_2
+  proofChain env ``FermatLane.determine ``FermatLane.rel_5_4
+  proofChain env ``FermatLane.determine ``FermatLane.rel_5_6
+  proofChain env ``FermatLane.determine ``FermatLane.rel_5_8
+  proofChain env ``FermatLane.determine ``FermatLane.rel_5_10
+  proofChain env ``FermatLane.determine ``FermatLane.rel_11_2
+  proofChain env ``FermatLane.one_step ``FermatLane.base_eq
+  proofChain env ``FermatLane.one_step ``FermatLane.determine
+  proofChain env ``FermatLane.one_step ``FermatLane.normalized
+  proofChain env ``FermatLane.one_step ``FermatLane.free_one
+  proofChain env ``FermatLane.one_step ``FermatLane.free_value
+  proofChain env ``FermatLane.one_step ``FermatLane.vanishes
+  proofChain env ``FermatLane.seed_twice ``FermatLane.twice_seed
+  proofChain env ``FermatLane.seed_twice ``FermatLane.normalized
+  proofChain env ``FermatLane.seed_twice ``FermatLane.mirror
+  proofChain env ``FermatLane.seed_twice ``FermatLane.rel_11_4
+  proofChain env ``FermatLane.decomposition ``FermatLane.one_step
+  proofChain env ``FermatLane.decomposition ``FermatLane.determine
+  proofChain env ``FermatLane.decomposition ``FermatLane.close_low
+  proofChain env ``FermatLane.decomposition ``FermatLane.represent
+  proofChain env ``FermatLane.decomposition ``FermatLane.free_one
+  proofChain env ``FermatLane.height_ok ``FermatLane.reflect_units
+  proofChain env ``FermatLane.height_ok ``FermatLane.f2
+  proofChain env ``FermatLane.height_ok ``FermatLane.f5
+  proofChain env ``FermatLane.height_ok ``FermatLane.f11
+  proofChain env ``FermatLane.row_zero ``FermatLane.height_ok
+  proofChain env ``FermatLane.row_zero ``FermatLane.f11
+  proofChain env ``FermatLane.row_zero ``FermatLane.dist_map
+  proofChain env ``FermatLane.row_zero ``FermatLane.alpha_zero
+  proofChain env ``FermatLane.row_zero ``FermatLane.seed_eval
+  proofChain env ``FermatLane.extract_free ``FermatLane.extract_one
+  proofChain env ``FermatLane.extract_free ``FermatLane.inverse_row
+  proofChain env ``FermatLane.extract_free ``FermatLane.free_value
+  proofChain env ``FermatLane.extract_free ``FermatLane.certificate
+  proofChain env ``FermatLane.extract_free ``FermatLane.row_at
+  proofChain env ``FermatLane.lift_off ``FermatLane.decomposition
+  proofChain env ``FermatLane.lift_off ``FermatLane.one_step
+  proofChain env ``FermatLane.lift_off ``FermatLane.determine
+  proofChain env ``FermatLane.lift_off ``FermatLane.extract_free
+  proofChain env ``FermatLane.lift_off ``FermatLane.extract_zero
+  proofChain env ``FermatLane.lift_off ``FermatLane.certificate
+  proofChain env ``FermatLane.lift_off ``FermatLane.inverse_row
+  proofChain env ``FermatLane.lift_off ``FermatLane.row_zero
+  proofChain env ``FermatLane.lift_off ``FermatLane.f5
+  proofChain env ``FermatLane.lift_off ``FermatLane.reflect_units
+  proofChain env ``FermatLane.balanced_enlarge ``FermatLane.mult_ok
+  proofChain env ``FermatLane.balanced_enlarge ``FermatLane.mult_short
+  proofChain env ``FermatLane.balanced_enlarge ``FermatLane.lift_off
+  proofChain env ``FermatLane.balanced_enlarge ``FermatLane.certificate
+  proofChain env ``FermatLane.balanced_enlarge ``FermatLane.close_low
+  proofChain env ``FermatLane.modulo ``FermatLane.seed_twice
+  proofChain env ``FermatLane.modulo ``FermatLane.twice_seed
+  proofChain env ``FermatLane.exact_word ``FermatLane.balanced_enlarge
+  proofChain env ``FermatLane.exact_word ``FermatLane.split_into_two
+  proofChain env ``FermatLane.exact_word ``FermatLane.modulo
+  proofChain env ``FermatLane.exact_word ``FermatLane.certificate
+  proofChain env ``FermatLane.exact_word ``FermatLane.rel_11_4
+  proofChain env ``FermatLane.twice_all ``FermatLane.seed_twice
+  proofChain env ``FermatLane.twice_all ``FermatLane.exact_word
+  proofChain env ``FermatLane.flag_rule ``FermatLane.dist_map
+  proofChain env ``FermatLane.flag_rule ``FermatLane.flag_period
+  proofChain env ``FermatLane.flag_rule ``FermatLane.pair_test
+  proofChain env ``FermatLane.flag_rule ``FermatLane.double_test
+  proofChain env ``FermatLane.flag_rule ``FermatLane.quint_test
+  proofChain env ``FermatLane.flag_rule ``FermatLane.eleven_test
+  proofChain env ``FermatLane.seed_nonzero ``FermatLane.seed_odd
+  proofChain env ``FermatLane.seed_nonzero ``FermatLane.unmarked_base
+  proofChain env ``FermatLane.seed_nonzero ``FermatLane.flag_rule
+  proofChain env ``FermatLane.seed_nonzero ``FermatLane.pair_test
+  proofChain env ``FermatLane.seed_nonzero ``FermatLane.double_test
+  proofChain env ``FermatLane.seed_nonzero ``FermatLane.quint_test
+  proofChain env ``FermatLane.seed_nonzero ``FermatLane.eleven_test
+  proofChain env ``FermatLane.subtract_bit ``FermatLane.exact_word
+  proofChain env ``FermatLane.subtract_bit ``FermatLane.base_read
+  proofChain env ``FermatLane.subtract_bit ``FermatLane.opposite_read
+  proofChain env ``FermatLane.subtract_bit ``FermatLane.seed_odd
+  proofChain env ``FermatLane.subtract_bit ``FermatLane.certificate
+  proofChain env ``FermatLane.subtract_bit ``FermatLane.pair_test
+  proofChain env ``FermatLane.minimum ``FermatLane.subtract_iff
+  proofChain env ``FermatLane.minimum ``FermatLane.modulo
+  proofChain env ``FermatLane.minimum ``FermatLane.subtract_bit
+  proofChain env ``FermatLane.minimum ``FermatLane.opposite_read
+  proofChain env ``FermatLane.minimum ``FermatLane.normalized
+  proofChain env ``FermatLane.minimum ``FermatLane.rel_11_4
+  proofChain env ``FermatLane.eleventh ``FermatLane.ps_1
+  proofChain env ``FermatLane.eleventh ``FermatLane.ps_2
+  proofChain env ``FermatLane.eleventh ``FermatLane.ps_3
+  proofChain env ``FermatLane.eleventh ``FermatLane.ps_4
+  proofChain env ``FermatLane.eleventh ``FermatLane.ps_5
+  proofChain env ``FermatLane.eleventh ``FermatLane.power_step
+  proofChain env ``FermatLane.eleventh ``FermatLane.in_list_root
+  proofChain env ``FermatLane.eleventh ``FermatLane.follow
+  proofChain env ``FermatLane.eleventh ``FermatLane.powers
+  proofChain env ``FermatLane.affine_eq ``FermatLane.newton
+  proofChain env ``FermatLane.affine_eq ``FermatLane.eleventh
+  proofChain env ``FermatLane.affine_eq ``FermatLane.ps_1
+  proofChain env ``FermatLane.affine_eq ``FermatLane.ps_2
+  proofChain env ``FermatLane.affine_eq ``FermatLane.ps_3
+  proofChain env ``FermatLane.affine_eq ``FermatLane.ps_4
+  proofChain env ``FermatLane.affine_eq ``FermatLane.ps_5
+  proofChain env ``FermatLane.affine_eq ``FermatLane.power_step
+  proofChain env ``FermatLane.affine_eq ``FermatLane.in_list_root
+  proofChain env ``FermatLane.affine_eq ``FermatLane.follow
+  proofChain env ``FermatLane.affine_eq ``FermatLane.powers
+  proofChain env ``FermatLane.check_fibre ``FermatLane.newton
+  proofChain env ``FermatLane.conic_point ``FermatLane.conic_line
+  proofChain env ``FermatLane.conic_point ``FermatLane.newton
+  proofChain env ``FermatLane.balanced_iff ``FermatLane.row_all
+  proofChain env ``FermatLane.balanced_iff ``FermatLane.balanced_enlarge
+  proofChain env ``FermatLane.balanced_iff ``FermatLane.pairing_zero
+  proofChain env ``FermatLane.balanced_iff ``FermatLane.base_eq
+  proofChain env ``FermatLane.balanced_iff ``FermatLane.certificate
+  proofChain env ``FermatLane.list_class ``FermatLane.list_balanced
+  proofChain env ``FermatLane.list_class ``FermatLane.translate_list
+  proofChain env ``FermatLane.list_class ``FermatLane.subtract_bit
+  proofChain env ``FermatLane.list_class ``FermatLane.seed_odd
+  proofChain env ``FermatLane.list_class ``FermatLane.exact_word
+  proofChain env ``FermatLane.list_class ``FermatLane.certificate
+  proofChain env ``FermatLane.class_iff ``FermatLane.subtract_bit
+  proofChain env ``FermatLane.class_iff ``FermatLane.flag_rule
+  proofChain env ``FermatLane.class_iff ``FermatLane.split_into_two
+  proofChain env ``FermatLane.two_classes ``FermatLane.class_iff
+  proofChain env ``FermatLane.two_classes ``FermatLane.balanced_iff
+  proofChain env ``FermatLane.two_classes ``FermatLane.seed_nonzero
+  proofChain env ``FermatLane.two_classes ``FermatLane.seed_balanced
+  proofChain env ``FermatLane.two_classes ``FermatLane.seed_twice
+  proofChain env ``FermatLane.two_classes ``FermatLane.row_all
+  proofChain env ``FermatLane.two_classes ``FermatLane.normalized
+  proofChain env ``FermatLane.two_classes ``FermatLane.rel_11_4
+  proofChain env ``FermatLane.two_classes ``FermatLane.odd_shift
+  proofChain env ``FermatLane.two_classes ``FermatLane.determine
+  proofChain env ``FermatLane.two_classes ``FermatLane.close_low
+  proofChain env ``FermatLane.two_classes ``FermatLane.row_zero
+  proofChain env ``FermatLane.two_classes ``FermatLane.f2
+  proofChain env ``FermatLane.two_classes ``FermatLane.f5
+  proofChain env ``FermatLane.two_classes ``FermatLane.f11
+  proofChain env ``FermatLane.two_classes ``FermatLane.certificate
+  proofChain env ``FermatLane.two_classes ``FermatLane.extract_one
+  proofChain env ``FermatLane.two_classes ``FermatLane.free_one
+  proofChain env ``FermatLane.two_classes ``FermatLane.evaluate_at
+  proofChain env ``FermatLane.two_classes ``FermatLane.pair_test
+  proofChain env ``FermatLane.two_classes ``FermatLane.eleven_test
+  proofChain env ``FermatLane.exact_minimum ``FermatLane.minimum
+  proofChain env ``FermatLane.exact_minimum ``FermatLane.list_balanced
+  proofChain env ``FermatLane.exact_minimum ``FermatLane.translate_list
+  proofChain env ``FermatLane.exact_minimum ``FermatLane.subtract_iff
+  proofChain env ``FermatLane.exact_minimum ``FermatLane.modulo
+  proofChain env ``FermatLane.exact_minimum ``FermatLane.seed_twice
+  proofChain env ``FermatLane.exact_minimum ``FermatLane.opposite_read
+  proofChain env ``FermatLane.exact_minimum ``FermatLane.row_zero
+  proofChain env ``FermatLane.exact_minimum ``FermatLane.certificate
+  proofChain env ``FermatLane.one_case ``FermatLane.minimum
+  proofChain env ``FermatLane.one_case ``FermatLane.seed_balanced
+  proofChain env ``FermatLane.one_case ``FermatLane.seed_odd
+  proofChain env ``FermatLane.one_case ``FermatLane.certificate
+  proofChain env ``FermatLane.one_case ``FermatLane.seed_twice
