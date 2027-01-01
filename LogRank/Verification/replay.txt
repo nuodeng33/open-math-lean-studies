@@ -830,6 +830,8 @@ For an earlier full replay see commit c884ba03d.
 'LogRank.Equinox.large_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Equinox.ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Equinox.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.River.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.River.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4674,6 +4676,19 @@ MODULE LogRank.EquinoxLocal
 MODULE LogRank.EquinoxSides
 MODULE LogRank.EquinoxPrice
 MODULE LogRank.EquinoxForce
+MODULE LogRank.RiverMixed
+MODULE LogRank.RiverWeight
+MODULE LogRank.RiverLift
+MODULE LogRank.RiverCost
+MODULE LogRank.RiverTransfer
+MODULE LogRank.RiverUnit
+MODULE LogRank.RiverTail
+MODULE LogRank.RiverNeeded
+MODULE LogRank.RiverRelative
+MODULE LogRank.RiverError
+MODULE LogRank.RiverRobust
+MODULE LogRank.RiverFit
+MODULE LogRank.River
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -16127,4 +16142,54 @@ PROOF LogRank.Equinox.forced -> LogRank.Willow.leading
 PROOF LogRank.Equinox.forced -> LogRank.Willow.advance
 PROOF LogRank.Equinox.forced -> LogRank.Willow.Span.budget
 PROOF LogRank.Equinox.forced -> LogRank.RillRun.refit
-PASS 3845 modules, 31507 declarations, 25067 theorem constants
+EXCLUDES LogRank.River.transfer -> LogRank.Canopy.hard_table
+EXCLUDES LogRank.River.transfer -> LogRank.Canopy.select
+EXCLUDES LogRank.River.transfer -> LogRank.Grove.hard
+EXCLUDES LogRank.River.transfer -> LogRank.Willow.leading
+EXCLUDES LogRank.River.transfer -> LogRank.Equinox.forced
+EXCLUDES LogRank.River.transfer -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.River.transfer -> LogRank.FrostRun.rank_bound
+EXCLUDES LogRank.River.transfer -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.River.transfer -> LogRank.River.cost_one
+PROOF LogRank.River.transfer -> LogRank.River.cost
+PROOF LogRank.River.transfer -> LogRank.River.split_one
+PROOF LogRank.River.transfer -> LogRank.River.cs
+PROOF LogRank.River.transfer -> LogRank.River.weight_contract
+PROOF LogRank.River.transfer -> LogRank.River.short_both
+PROOF LogRank.River.transfer -> LogRank.River.mixed_matrix
+PROOF LogRank.River.transfer -> LogRank.Equinox.Aligned.purity
+PROOF LogRank.River.transfer -> LogRank.Equinox.Aligned.axis
+EXCLUDES LogRank.River.hard -> LogRank.Canopy.hard_table
+EXCLUDES LogRank.River.hard -> LogRank.Canopy.select
+EXCLUDES LogRank.River.hard -> LogRank.Grove.hard
+EXCLUDES LogRank.River.hard -> LogRank.Willow.leading
+EXCLUDES LogRank.River.hard -> LogRank.Equinox.forced
+EXCLUDES LogRank.River.hard -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.River.hard -> LogRank.FrostRun.rank_bound
+EXCLUDES LogRank.River.hard -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.River.hard -> LogRank.River.cost_one
+PROOF LogRank.River.hard -> LogRank.River.cost
+PROOF LogRank.River.hard -> LogRank.River.split_one
+PROOF LogRank.River.hard -> LogRank.River.cs
+PROOF LogRank.River.hard -> LogRank.River.weight_contract
+PROOF LogRank.River.hard -> LogRank.River.short_both
+PROOF LogRank.River.hard -> LogRank.River.mixed_matrix
+PROOF LogRank.River.hard -> LogRank.Equinox.Aligned.purity
+PROOF LogRank.River.hard -> LogRank.Equinox.Aligned.axis
+PROOF LogRank.River.hard -> LogRank.River.robust
+PROOF LogRank.River.hard -> LogRank.River.square_error
+PROOF LogRank.River.hard -> LogRank.River.relative
+PROOF LogRank.River.hard -> LogRank.River.price_error
+PROOF LogRank.River.hard -> LogRank.River.all_orders
+PROOF LogRank.River.hard -> LogRank.River.joint
+PROOF LogRank.River.hard -> LogRank.River.transfer
+PROOF LogRank.River.hard -> LogRank.River.half_tail
+PROOF LogRank.River.hard -> LogRank.River.amplitude
+PROOF LogRank.River.hard -> LogRank.CanopyEasy.fit_protocol
+PROOF LogRank.River.hard -> LogRank.Equinox.Aligned.measure
+PROOF LogRank.River.hard -> LogRank.Equinox.Aligned.cover
+PROOF LogRank.River.hard -> LogRank.Equinox.ranked
+PROOF LogRank.River.hard -> LogRank.Equinox.restrict
+PROOF LogRank.River.hard -> LogRank.Equinox.Resistant.pull
+PROOF LogRank.River.hard -> LogRank.Volume.Each.cost
+PASS 3858 modules, 31565 declarations, 25114 theorem constants

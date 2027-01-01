@@ -36,6 +36,30 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Tensor readout at the scale of the original sign signal
+
+Let $x_i,y_j$ be the mean-square normalized lists of an Equinox selection with parameter $L\ge 2$, and write $\lambda=1/\nu$ for its exact sign amplitude. Append $m$ copies of a unit-ball vector $v_i$ on the left and $n$ copies of $w_j$ on the right. Suppose for each fixed label the fraction of its own list with absolute inner product above $\eta_X$ is at most $\epsilon_X$, and likewise for $Y$. Write $u_i=v_i^{\otimes m}\otimes x_i$ and $z_j=w_j^{\otimes n}\otimes y_j$.
+
+[River.transfer](Lean/LogRank/RiverTransfer.lean) proves that every contraction $D$ satisfies
+
+$$
+ \left(\mathbb E_{i,j}\langle D u_i,z_j\rangle^2\right)^2
+ \le (\lambda^2\eta_X^{2m}+4\epsilon_X)
+     (\lambda^2\eta_Y^{2n}+4\epsilon_Y).
+$$
+
+No trace or dimension bound on $D$ is required. The proof uses the exact [within-list second moment](Lean/LogRank/EquinoxPurity.lean) and a [trace inequality](Lean/LogRank/RiverWeight.lean).
+
+For the table's own vectors set $\phi_m(x)=(x/\sqrt2)^{\otimes m}\otimes x$. Write $h=\mathrm{height}(r)$. [River.hard](Lean/LogRank/River.lean) takes an integer $d\ge1$ and a depth above its explicit protocol threshold. It yields a single balanced, resistant restriction on which the following holds for all $m$ with $4d^2(h+4+2m\ln d)\le L$. Every contraction $D$ and real gain $b$ with $2b^2\le a^2 d^{2m}$, $0<a\le1$, obey
+
+$$
+ \mathbb E_{i,j}\left(S_{ij}-b\nu\langle D\phi_m(x_i),\phi_m(y_j)\rangle\right)^2
+ \ge (1-a)^2 .
+$$
+
+This lower bound concerns one common operator on the displayed tensor powers. It does not bound the performance of arbitrary adaptive protocols.
+
+
 ### A balanced restriction that retains communication hardness
 
 [Equinox.ranked](Lean/LogRank/Equinox.lean) starts with any nonempty finite bit table of ordinary real rank at most $r$ and any $L>0$. For a nonempty restriction $U\times T$, let $\nu(U,T)=\|S_{U,T}\|_*/\sqrt{|U||T|}$ for the sign table $S$. Choose a [maximizer](Lean/LogRank/EquinoxPick.lean) of $\ln(|U||T|)-L\ln\nu(U,T)$ and write $\nu=\nu(U,T)$. The negative log relative area is at most $L(\tfrac12\ln(r+1)-\ln\nu)$.
