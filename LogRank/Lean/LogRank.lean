@@ -150,3 +150,4 @@ public import LogRank.BasinRank
 public import LogRank.VineyardAlternative
 public import LogRank.FrostRank
 public import LogRank.RillRank
+public import LogRank.SieveSharp

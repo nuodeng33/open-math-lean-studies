@@ -871,6 +871,15 @@ open Lean
 #print axioms LogRank.RillRun.standard_bound_all
 #print axioms LogRank.RillRun.unrestricted_all
 
+#print axioms LogRank.Sieve.low_rank
+#print axioms LogRank.Sieve.in_subspaces
+#print axioms LogRank.Sieve.single_iff
+#print axioms LogRank.Sieve.quartic_iff
+#print axioms LogRank.Sieve.sharp
+#print axioms LogRank.Sieve.strict
+#print axioms LogRank.Aim.crossed_contraction_supported
+#print axioms LogRank.Lens.no_tests
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -11367,10 +11376,124 @@ private def checkList29 : List (Name × List Name) := [
     ``LogRank.RillRun.leading,
     ``LogRank.RillRun.coefficient_lt,
     ``LogRank.RillRun.coefficient_tendsto,
-    ``LogRank.RillRun.coefficient])]
+    ``LogRank.RillRun.coefficient]),
+  (``LogRank.Sieve.low_rank, [
+    ``LogRank.Sieve.common_space,
+    ``LogRank.Sieve.sum_rank,
+    ``LogRank.Sieve.Light.op,
+    ``LogRank.Sieve.Light.angle,
+    ``LogRank.Sieve.in_subspaces,
+    ``LogRank.Sieve.crossed_contraction_cut,
+    ``LogRank.Sieve.basisTarget_cost,
+    ``LogRank.Sieve.basisTarget_cover,
+    ``LogRank.Sieve.basisTarget_rank,
+    ``LogRank.Sieve.basisTarget_square,
+    ``LogRank.Sieve.rangeMatrix,
+    ``LogRank.Sieve.select,
+    ``LogRank.Sieve.Covered.rank,
+    ``LogRank.Sieve.Covered.test_le,
+    ``LogRank.Sieve.tail,
+    ``LogRank.Sieve.ceiling,
+    ``LogRank.Aim.normalize,
+    ``LogRank.Lens.Left.no_tests,
+    ``LogRank.Lens.Left.impossible,
+    ``LogRank.Lens.Left.Witness.sketch,
+    ``LogRank.Lens.Left.detector_stage,
+    ``LogRank.Lens.Left.independent,
+    ``LogRank.Lens.Left.paired_fit,
+    ``LogRank.Lens.Left.remainder_mass_le,
+    ``LogRank.Lens.Left.rows_mass_residual]),
+  (``LogRank.Sieve.in_subspaces, [
+    ``LogRank.Sieve.crossed_contraction_cut,
+    ``LogRank.Sieve.basisTarget_cost,
+    ``LogRank.Sieve.basisTarget_cover,
+    ``LogRank.Sieve.basisTarget_rank,
+    ``LogRank.Sieve.basisTarget_square,
+    ``LogRank.Sieve.rangeMatrix,
+    ``LogRank.Sieve.select,
+    ``LogRank.Sieve.Covered.rank,
+    ``LogRank.Sieve.Covered.test_le,
+    ``LogRank.Sieve.tail,
+    ``LogRank.Sieve.ceiling,
+    ``LogRank.Aim.normalize,
+    ``LogRank.Lens.Left.no_tests,
+    ``LogRank.Lens.Left.impossible,
+    ``LogRank.Lens.Left.Witness.sketch,
+    ``LogRank.Lens.Left.detector_stage,
+    ``LogRank.Lens.Left.independent,
+    ``LogRank.Lens.Left.paired_fit,
+    ``LogRank.Lens.Left.remainder_mass_le,
+    ``LogRank.Lens.Left.rows_mass_residual]),
+  (``LogRank.Sieve.single_iff, [
+    ``LogRank.Sieve.uniform_test,
+    ``LogRank.Sieve.direct_test,
+    ``LogRank.Sieve.identity_test,
+    ``LogRank.Sieve.sharp_floor,
+    ``LogRank.Sieve.level_exists,
+    ``LogRank.Sieve.row_cost,
+    ``LogRank.Sieve.cheap_row,
+    ``LogRank.Sieve.diag_reject,
+    ``LogRank.Sieve.pick_price]),
+  (``LogRank.Sieve.quartic_iff, [
+    ``LogRank.Sieve.single_capacity_iff,
+    ``LogRank.Sieve.at_capacity,
+    ``LogRank.Sieve.signs,
+    ``LogRank.Sieve.perturb,
+    ``LogRank.Sieve.weights_image,
+    ``LogRank.Sieve.left_probe,
+    ``LogRank.Sieve.uniform_test,
+    ``LogRank.Sieve.fourth_suffices,
+    ``LogRank.Sieve.fourth_power]),
+  (``LogRank.Sieve.sharp, [
+    ``LogRank.Sieve.ratios_eq,
+    ``LogRank.Sieve.test_budget,
+    ``LogRank.Sieve.Tested.budget,
+    ``LogRank.Sieve.force_charge,
+    ``LogRank.Sieve.quartic_iff,
+    ``LogRank.Sieve.single_capacity_iff,
+    ``LogRank.Sieve.at_capacity,
+    ``LogRank.Sieve.signs,
+    ``LogRank.Sieve.perturb,
+    ``LogRank.Sieve.weights_image,
+    ``LogRank.Sieve.left_probe,
+    ``LogRank.Sieve.uniform_test,
+    ``LogRank.Sieve.fourth_suffices,
+    ``LogRank.Sieve.fourth_power,
+    ``LogRank.RillRun.Budget.sharp,
+    ``LogRank.RillRun.Budget.barrier]),
+  (``LogRank.Sieve.strict, [
+    ``LogRank.Sieve.ratios_eq,
+    ``LogRank.Sieve.Tested.budget,
+    ``LogRank.Sieve.force_charge,
+    ``LogRank.Sieve.quartic_iff,
+    ``LogRank.RillRun.Budget.above]),
+  (``LogRank.Aim.crossed_contraction_supported, [
+    ``LogRank.Aim.prepare,
+    ``LogRank.Aim.crossed_contraction_cut,
+    ``LogRank.Aim.crossed_contraction_rank,
+    ``LogRank.Aim.good_half,
+    ``LogRank.Aim.normalize,
+    ``LogRank.Aim.section_tail,
+    ``LogRank.Lens.Left.no_tests,
+    ``LogRank.Lens.Left.impossible,
+    ``LogRank.Lens.Left.Witness.sketch,
+    ``LogRank.Lens.Left.detector_stage,
+    ``LogRank.Lens.Left.independent,
+    ``LogRank.Lens.Left.paired_fit,
+    ``LogRank.Lens.Left.remainder_mass_le,
+    ``LogRank.Lens.Left.rows_mass_residual])]
+
+private def checkList30 : List (Name × List Name) := [
+  (``LogRank.Lens.no_tests, [
+    ``LogRank.Lens.impossible,
+    ``LogRank.Lens.detector_stage,
+    ``LogRank.Lens.independent,
+    ``LogRank.Lens.paired_fit,
+    ``LogRank.Lens.copies_bound,
+    ``LogRank.Lens.remainder_mass_le])]
 
 private def expected : List (Name × List Name) :=
-  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26, checkList27, checkList28, checkList29].flatten
+  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26, checkList27, checkList28, checkList29, checkList30].flatten
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
@@ -11602,6 +11725,11 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
         ``LogRank.BasinRun.unrestricted, ``LogRank.BasinRun.rank_bound, ``LogRank.BasinRun.leading, ``LogRank.BasinRun.refit, ``LogRank.Square.Fast.Brook.window_inverse, ``LogRank.Square.Fast.Brook.sharp_inverse,
         ``LogRank.MatchScale.crossed_contraction_supported, ``LogRank.MatchScale.detector_stage, ``LogRank.MatchScale.impossible, ``LogRank.WeightToll.passes,
         ``LogRank.BrookRun.unrestricted, ``LogRank.ArcRun.leading, ``LogRank.Precision.leading, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Sieve.low_rank, ``LogRank.Sieve.in_subspaces, ``LogRank.Sieve.single_iff, ``LogRank.Sieve.quartic_iff, ``LogRank.Sieve.sharp, ``LogRank.Sieve.strict, ``LogRank.Aim.crossed_contraction_supported, ``LogRank.Lens.no_tests].contains root then
+    for prior in [``LogRank.Frost.crossed_contraction_supported, ``LogRank.MatchScale.crossed_contraction_supported, ``LogRank.RillRun.standard_bound_all, ``LogRank.RillRun.unrestricted, ``LogRank.RillRun.before, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
       if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
       logInfo m!"EXCLUDES {root} -> {prior}"
   for dep in deps do

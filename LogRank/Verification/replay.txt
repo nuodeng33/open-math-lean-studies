@@ -1,8 +1,8 @@
 Native Lean 4.37.1 checkpoint, --trust=0 with fatal warnings.
 New modules checked individually with existing dependencies.
 The following is the full root import and transitive axiom audit.
-Separate clean build and --fresh kernel replay in progress at this commit.
-Last completed replay before these two updates is in commit c884ba03d.
+Separate clean build and --fresh kernel replay are pending at this checkpoint.
+For an earlier full replay see commit c884ba03d.
 
 'LogRankConjecture.log_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.computes_rank_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -796,6 +796,14 @@ Last completed replay before these two updates is in commit c884ba03d.
 'LogRank.RillRun.Budget.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.RillRun.standard_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.RillRun.unrestricted_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Sieve.low_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Sieve.in_subspaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Sieve.single_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Sieve.quartic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Sieve.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Sieve.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Aim.crossed_contraction_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Lens.no_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4322,6 +4330,49 @@ MODULE LogRank.RillFlow
 MODULE LogRank.RillSource
 MODULE LogRank.RillTransfer
 MODULE LogRank.RillRank
+MODULE LogRank.LensResidual
+MODULE LogRank.LensRemainder
+MODULE LogRank.LensWitness
+MODULE LogRank.LensFit
+MODULE LogRank.LensStage
+MODULE LogRank.Lens
+MODULE LogRank.LensLeftShuffle
+MODULE LogRank.LensLeftPeel
+MODULE LogRank.LensLeftRemainder
+MODULE LogRank.LensLeftBase
+MODULE LogRank.LensLeftFit
+MODULE LogRank.LensLeftSketch
+MODULE LogRank.LensLeftStage
+MODULE LogRank.LensLeft
+MODULE LogRank.SieveBase
+MODULE LogRank.SieveTail
+MODULE LogRank.AimBase
+MODULE LogRank.SieveSelect
+MODULE LogRank.SieveCut
+MODULE LogRank.AimTail
+MODULE LogRank.AimHalf
+MODULE LogRank.AimPrepare
+MODULE LogRank.AimRank
+MODULE LogRank.AimCut
+MODULE LogRank.Aim
+MODULE LogRank.SieveFrame
+MODULE LogRank.SieveSquare
+MODULE LogRank.SieveSpace
+MODULE LogRank.SieveAngle
+MODULE LogRank.SieveSpan
+MODULE LogRank.SieveRank
+MODULE LogRank.SieveAxis
+MODULE LogRank.SieveFloor
+MODULE LogRank.SieveLower
+MODULE LogRank.SieveSingle
+MODULE LogRank.SieveExact
+MODULE LogRank.SieveBalance
+MODULE LogRank.SievePerturb
+MODULE LogRank.SieveDiagonal
+MODULE LogRank.SieveBoundary
+MODULE LogRank.SieveQuartic
+MODULE LogRank.SieveLedger
+MODULE LogRank.SieveSharp
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -15047,4 +15098,156 @@ PROOF LogRank.RillRun.unrestricted_all -> LogRank.RillRun.leading
 PROOF LogRank.RillRun.unrestricted_all -> LogRank.RillRun.coefficient_lt
 PROOF LogRank.RillRun.unrestricted_all -> LogRank.RillRun.coefficient_tendsto
 PROOF LogRank.RillRun.unrestricted_all -> LogRank.RillRun.coefficient
-PASS 3527 modules, 29393 declarations, 23405 theorem constants
+EXCLUDES LogRank.Sieve.low_rank -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Sieve.low_rank -> LogRank.MatchScale.crossed_contraction_supported
+EXCLUDES LogRank.Sieve.low_rank -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Sieve.low_rank -> LogRank.RillRun.unrestricted
+EXCLUDES LogRank.Sieve.low_rank -> LogRank.RillRun.before
+EXCLUDES LogRank.Sieve.low_rank -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Sieve.low_rank -> LogRank.Sieve.common_space
+PROOF LogRank.Sieve.low_rank -> LogRank.Sieve.sum_rank
+PROOF LogRank.Sieve.low_rank -> LogRank.Sieve.Light.op
+PROOF LogRank.Sieve.low_rank -> LogRank.Sieve.Light.angle
+PROOF LogRank.Sieve.low_rank -> LogRank.Sieve.in_subspaces
+PROOF LogRank.Sieve.low_rank -> LogRank.Sieve.crossed_contraction_cut
+PROOF LogRank.Sieve.low_rank -> LogRank.Sieve.basisTarget_cost
+PROOF LogRank.Sieve.low_rank -> LogRank.Sieve.basisTarget_cover
+PROOF LogRank.Sieve.low_rank -> LogRank.Sieve.basisTarget_rank
+PROOF LogRank.Sieve.low_rank -> LogRank.Sieve.basisTarget_square
+PROOF LogRank.Sieve.low_rank -> LogRank.Sieve.rangeMatrix
+PROOF LogRank.Sieve.low_rank -> LogRank.Sieve.select
+PROOF LogRank.Sieve.low_rank -> LogRank.Sieve.Covered.rank
+PROOF LogRank.Sieve.low_rank -> LogRank.Sieve.Covered.test_le
+PROOF LogRank.Sieve.low_rank -> LogRank.Sieve.tail
+PROOF LogRank.Sieve.low_rank -> LogRank.Sieve.ceiling
+PROOF LogRank.Sieve.low_rank -> LogRank.Aim.normalize
+PROOF LogRank.Sieve.low_rank -> LogRank.Lens.Left.no_tests
+PROOF LogRank.Sieve.low_rank -> LogRank.Lens.Left.impossible
+PROOF LogRank.Sieve.low_rank -> LogRank.Lens.Left.Witness.sketch
+PROOF LogRank.Sieve.low_rank -> LogRank.Lens.Left.detector_stage
+PROOF LogRank.Sieve.low_rank -> LogRank.Lens.Left.independent
+PROOF LogRank.Sieve.low_rank -> LogRank.Lens.Left.paired_fit
+PROOF LogRank.Sieve.low_rank -> LogRank.Lens.Left.remainder_mass_le
+PROOF LogRank.Sieve.low_rank -> LogRank.Lens.Left.rows_mass_residual
+EXCLUDES LogRank.Sieve.in_subspaces -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Sieve.in_subspaces -> LogRank.MatchScale.crossed_contraction_supported
+EXCLUDES LogRank.Sieve.in_subspaces -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Sieve.in_subspaces -> LogRank.RillRun.unrestricted
+EXCLUDES LogRank.Sieve.in_subspaces -> LogRank.RillRun.before
+EXCLUDES LogRank.Sieve.in_subspaces -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Sieve.crossed_contraction_cut
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Sieve.basisTarget_cost
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Sieve.basisTarget_cover
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Sieve.basisTarget_rank
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Sieve.basisTarget_square
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Sieve.rangeMatrix
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Sieve.select
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Sieve.Covered.rank
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Sieve.Covered.test_le
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Sieve.tail
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Sieve.ceiling
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Aim.normalize
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Lens.Left.no_tests
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Lens.Left.impossible
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Lens.Left.Witness.sketch
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Lens.Left.detector_stage
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Lens.Left.independent
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Lens.Left.paired_fit
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Lens.Left.remainder_mass_le
+PROOF LogRank.Sieve.in_subspaces -> LogRank.Lens.Left.rows_mass_residual
+EXCLUDES LogRank.Sieve.single_iff -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Sieve.single_iff -> LogRank.MatchScale.crossed_contraction_supported
+EXCLUDES LogRank.Sieve.single_iff -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Sieve.single_iff -> LogRank.RillRun.unrestricted
+EXCLUDES LogRank.Sieve.single_iff -> LogRank.RillRun.before
+EXCLUDES LogRank.Sieve.single_iff -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Sieve.single_iff -> LogRank.Sieve.uniform_test
+PROOF LogRank.Sieve.single_iff -> LogRank.Sieve.direct_test
+PROOF LogRank.Sieve.single_iff -> LogRank.Sieve.identity_test
+PROOF LogRank.Sieve.single_iff -> LogRank.Sieve.sharp_floor
+PROOF LogRank.Sieve.single_iff -> LogRank.Sieve.level_exists
+PROOF LogRank.Sieve.single_iff -> LogRank.Sieve.row_cost
+PROOF LogRank.Sieve.single_iff -> LogRank.Sieve.cheap_row
+PROOF LogRank.Sieve.single_iff -> LogRank.Sieve.diag_reject
+PROOF LogRank.Sieve.single_iff -> LogRank.Sieve.pick_price
+EXCLUDES LogRank.Sieve.quartic_iff -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Sieve.quartic_iff -> LogRank.MatchScale.crossed_contraction_supported
+EXCLUDES LogRank.Sieve.quartic_iff -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Sieve.quartic_iff -> LogRank.RillRun.unrestricted
+EXCLUDES LogRank.Sieve.quartic_iff -> LogRank.RillRun.before
+EXCLUDES LogRank.Sieve.quartic_iff -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Sieve.quartic_iff -> LogRank.Sieve.single_capacity_iff
+PROOF LogRank.Sieve.quartic_iff -> LogRank.Sieve.at_capacity
+PROOF LogRank.Sieve.quartic_iff -> LogRank.Sieve.signs
+PROOF LogRank.Sieve.quartic_iff -> LogRank.Sieve.perturb
+PROOF LogRank.Sieve.quartic_iff -> LogRank.Sieve.weights_image
+PROOF LogRank.Sieve.quartic_iff -> LogRank.Sieve.left_probe
+PROOF LogRank.Sieve.quartic_iff -> LogRank.Sieve.uniform_test
+PROOF LogRank.Sieve.quartic_iff -> LogRank.Sieve.fourth_suffices
+PROOF LogRank.Sieve.quartic_iff -> LogRank.Sieve.fourth_power
+EXCLUDES LogRank.Sieve.sharp -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Sieve.sharp -> LogRank.MatchScale.crossed_contraction_supported
+EXCLUDES LogRank.Sieve.sharp -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Sieve.sharp -> LogRank.RillRun.unrestricted
+EXCLUDES LogRank.Sieve.sharp -> LogRank.RillRun.before
+EXCLUDES LogRank.Sieve.sharp -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Sieve.sharp -> LogRank.Sieve.ratios_eq
+PROOF LogRank.Sieve.sharp -> LogRank.Sieve.test_budget
+PROOF LogRank.Sieve.sharp -> LogRank.Sieve.Tested.budget
+PROOF LogRank.Sieve.sharp -> LogRank.Sieve.force_charge
+PROOF LogRank.Sieve.sharp -> LogRank.Sieve.quartic_iff
+PROOF LogRank.Sieve.sharp -> LogRank.Sieve.single_capacity_iff
+PROOF LogRank.Sieve.sharp -> LogRank.Sieve.at_capacity
+PROOF LogRank.Sieve.sharp -> LogRank.Sieve.signs
+PROOF LogRank.Sieve.sharp -> LogRank.Sieve.perturb
+PROOF LogRank.Sieve.sharp -> LogRank.Sieve.weights_image
+PROOF LogRank.Sieve.sharp -> LogRank.Sieve.left_probe
+PROOF LogRank.Sieve.sharp -> LogRank.Sieve.uniform_test
+PROOF LogRank.Sieve.sharp -> LogRank.Sieve.fourth_suffices
+PROOF LogRank.Sieve.sharp -> LogRank.Sieve.fourth_power
+PROOF LogRank.Sieve.sharp -> LogRank.RillRun.Budget.sharp
+PROOF LogRank.Sieve.sharp -> LogRank.RillRun.Budget.barrier
+EXCLUDES LogRank.Sieve.strict -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Sieve.strict -> LogRank.MatchScale.crossed_contraction_supported
+EXCLUDES LogRank.Sieve.strict -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Sieve.strict -> LogRank.RillRun.unrestricted
+EXCLUDES LogRank.Sieve.strict -> LogRank.RillRun.before
+EXCLUDES LogRank.Sieve.strict -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Sieve.strict -> LogRank.Sieve.ratios_eq
+PROOF LogRank.Sieve.strict -> LogRank.Sieve.Tested.budget
+PROOF LogRank.Sieve.strict -> LogRank.Sieve.force_charge
+PROOF LogRank.Sieve.strict -> LogRank.Sieve.quartic_iff
+PROOF LogRank.Sieve.strict -> LogRank.RillRun.Budget.above
+EXCLUDES LogRank.Aim.crossed_contraction_supported -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Aim.crossed_contraction_supported -> LogRank.MatchScale.crossed_contraction_supported
+EXCLUDES LogRank.Aim.crossed_contraction_supported -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Aim.crossed_contraction_supported -> LogRank.RillRun.unrestricted
+EXCLUDES LogRank.Aim.crossed_contraction_supported -> LogRank.RillRun.before
+EXCLUDES LogRank.Aim.crossed_contraction_supported -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Aim.crossed_contraction_supported -> LogRank.Aim.prepare
+PROOF LogRank.Aim.crossed_contraction_supported -> LogRank.Aim.crossed_contraction_cut
+PROOF LogRank.Aim.crossed_contraction_supported -> LogRank.Aim.crossed_contraction_rank
+PROOF LogRank.Aim.crossed_contraction_supported -> LogRank.Aim.good_half
+PROOF LogRank.Aim.crossed_contraction_supported -> LogRank.Aim.normalize
+PROOF LogRank.Aim.crossed_contraction_supported -> LogRank.Aim.section_tail
+PROOF LogRank.Aim.crossed_contraction_supported -> LogRank.Lens.Left.no_tests
+PROOF LogRank.Aim.crossed_contraction_supported -> LogRank.Lens.Left.impossible
+PROOF LogRank.Aim.crossed_contraction_supported -> LogRank.Lens.Left.Witness.sketch
+PROOF LogRank.Aim.crossed_contraction_supported -> LogRank.Lens.Left.detector_stage
+PROOF LogRank.Aim.crossed_contraction_supported -> LogRank.Lens.Left.independent
+PROOF LogRank.Aim.crossed_contraction_supported -> LogRank.Lens.Left.paired_fit
+PROOF LogRank.Aim.crossed_contraction_supported -> LogRank.Lens.Left.remainder_mass_le
+PROOF LogRank.Aim.crossed_contraction_supported -> LogRank.Lens.Left.rows_mass_residual
+EXCLUDES LogRank.Lens.no_tests -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Lens.no_tests -> LogRank.MatchScale.crossed_contraction_supported
+EXCLUDES LogRank.Lens.no_tests -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Lens.no_tests -> LogRank.RillRun.unrestricted
+EXCLUDES LogRank.Lens.no_tests -> LogRank.RillRun.before
+EXCLUDES LogRank.Lens.no_tests -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Lens.no_tests -> LogRank.Lens.impossible
+PROOF LogRank.Lens.no_tests -> LogRank.Lens.detector_stage
+PROOF LogRank.Lens.no_tests -> LogRank.Lens.independent
+PROOF LogRank.Lens.no_tests -> LogRank.Lens.paired_fit
+PROOF LogRank.Lens.no_tests -> LogRank.Lens.copies_bound
+PROOF LogRank.Lens.no_tests -> LogRank.Lens.remainder_mass_le
+PASS 3570 modules, 29675 declarations, 23617 theorem constants
