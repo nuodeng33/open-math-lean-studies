@@ -1,0 +1,96 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SixLiftBase 48958040a44f5bb71094804b76def47cf713ab531997a65f1080f55f0921ae4e
+SixLiftPencil 41ff0727bc4879d1573c572a67f92043954e5d58a58bf30c30067a265e06a71c
+SixLiftMove d356e34fa11628833008fa545a6bbe937d73fccc73c1e4f4eeb15dd60cd346a0
+SixLiftCenter b8c8d26fd3974e087383265f932125eb1aee2cb2230acf418e48a974c0655f03
+SixLiftRoots 8ed215e16f02ffac1b1498c194330e107dd104998374a68c838d60a70b8d81aa
+SixLiftSetup 6179cb0a74c9312a5bda1d1e00f68558363958d87a45640e15720e01bcd9b3ac
+SixLiftCubic 1180cdd9456a0695b61316004d5cc82bf299f17f0d908437a5e69a153c4a7caf
+SixLiftMatching c91a4ba884884df48f98bb3e1cdd5578d260187795e5443910bd3da5d0f53c88
+SixLiftAudit 53b09ff9811d3e27b05ce33d651fdb63c9bd8d9c505a0d83c1f95e7918598145
+'SixLift.Box' does not depend on any axioms
+'SixLift.Box.a' does not depend on any axioms
+'SixLift.Box.b' does not depend on any axioms
+'SixLift.Box.c' does not depend on any axioms
+'SixLift.Box.d' does not depend on any axioms
+'SixLift.Box.mul' does not depend on any axioms
+'SixLift.Box.scale' does not depend on any axioms
+'SixLift.Box.det' does not depend on any axioms
+'SixLift.Box.tr' does not depend on any axioms
+'SixLift.Box.value' does not depend on any axioms
+'SixLift.Box.hit' does not depend on any axioms
+'SixLift.pencil' depends on axioms: [propext]
+'SixLift.six' does not depend on any axioms
+'SixLift.level' does not depend on any axioms
+'SixLift.original' depends on axioms: [propext, Quot.sound]
+'SixLift.motion' depends on axioms: [propext, Quot.sound]
+'SixLift.moved' depends on axioms: [propext, Quot.sound]
+'SixLift.ratio' depends on axioms: [propext, Quot.sound]
+'SixLift.plus' depends on axioms: [propext]
+'SixLift.row' does not depend on any axioms
+'SixLift.change' does not depend on any axioms
+'SixLift.factor' does not depend on any axioms
+'SixLift.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixLift.entry' depends on axioms: [propext]
+'SixLift.FreeRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixLift.motion_auto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixLift.product_auto' depends on axioms: [propext, Quot.sound]
+'SixLift.factor_eq' depends on axioms: [propext, Quot.sound]
+'SixLift.passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixLift.pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixLift.moved_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixLift.ratio_eq' depends on axioms: [propext, Quot.sound]
+'SixLift.pencil_root' depends on axioms: [propext, Quot.sound]
+'SixLift.pencil_tr' depends on axioms: [propext, Quot.sound]
+'SixLift.pencil_det' depends on axioms: [propext, Quot.sound]
+'SixLift.multiplier' depends on axioms: [propext, Quot.sound]
+'SixLift.Box.value_square' depends on axioms: [propext, Quot.sound]
+'SixLift.Box.det_mul' depends on axioms: [propext, Quot.sound]
+'SixLift.Box.det_scale' depends on axioms: [propext, Quot.sound]
+'SixLift.center_hit' depends on axioms: [propext, Quot.sound]
+'SixLift.center_minus' depends on axioms: [propext, Quot.sound]
+'SixLift.center_plus' depends on axioms: [propext, Quot.sound]
+'SixLift.disc_identity' depends on axioms: [propext, Quot.sound]
+'SixLift.roots_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixLift.plus_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixLift.plus_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixLift.odd_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixLift.no_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixLift.cubic_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixLift.auto_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixLift.signed_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixLift.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 52 declarations
+Clean build PASS (local files)
+Inspector f2a6c75242aaaf8255dd5a19f57aaa52a67a516fee385ccb74c0ac8312bd9452
+SixLift.auto_passage -> SixLift.motion_auto
+SixLift.auto_passage -> SixLift.product_auto
+SixLift.auto_passage -> SixLift.factor_eq
+SixLift.auto_passage -> SixLift.passage
+SixLift.auto_passage -> SixLift.passage -> SixLift.moved_zero -> SixLift.pair_sum
+SixLift.auto_passage -> SixLift.passage -> SixLift.moved_zero
+SixLift.auto_passage -> SixLift.passage -> SixLift.ratio_eq
+SixLift.auto_passage -> SixLift.passage -> SixLift.pencil_root
+SixLift.auto_passage -> SixLift.passage -> SixLift.pencil_root -> SixLift.pencil_tr
+SixLift.auto_passage -> SixLift.passage -> SixLift.pencil_root -> SixLift.pencil_det
+SixLift.auto_passage -> SixLift.passage -> SixLift.pencil_root -> SixLift.multiplier
+SixLift.auto_passage -> SixLift.passage -> SixLift.pencil_root -> SixLift.Box.value_square
+SixLift.auto_passage -> SixLift.passage -> SixLift.pencil_root -> SixLift.pencil_det -> SixLift.Box.det_mul
+SixLift.auto_passage -> SixLift.passage -> SixLift.pencil_root -> SixLift.pencil_det -> SixLift.Box.det_scale
+SixLift.signed_three -> SixLift.center_hit
+SixLift.signed_three -> SixLift.center_minus
+SixLift.signed_three -> SixLift.center_plus
+SixLift.signed_three -> SixLift.plus_iff -> SixLift.disc_identity
+SixLift.signed_three -> SixLift.roots_distinct
+SixLift.signed_three -> SixLift.plus_iff
+SixLift.signed_three -> SixLift.plus_avoids
+SixLift.no_pair -> SixLift.odd_support
+SixLift.no_pair -> SixLift.no_square
+SixLift.no_pair -> SixLift.no_square -> SixLift.cubic_degree
+Proof term paths PASS: 24
+Local module replay PASS 9
+leanchecker --fresh SixLiftAudit
+replaying SixLiftAudit with --fresh
+Kernel replay PASS

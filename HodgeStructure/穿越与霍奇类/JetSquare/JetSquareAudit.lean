@@ -1,0 +1,31 @@
+import JetSquareExample
+
+#print axioms JetSquare.seed
+#print axioms JetSquare.step_zero
+#print axioms JetSquare.drop
+#print axioms JetSquare.factor
+#print axioms JetSquare.step_deg
+#print axioms JetSquare.extend
+#print axioms JetSquare.approximate
+#print axioms JetSquare.plug
+#print axioms JetSquare.normalize
+#print axioms JetSquare.undo
+#print axioms JetSquare.high
+#print axioms JetSquare.power_remainder
+#print axioms JetSquare.nested
+#print axioms JetSquare.all_inputs
+#print axioms JetSquare.sphere
+#print axioms JetSquare.pole
+#print axioms JetSquare.cost
+#print axioms JetSquare.smooth_budget
+#print axioms JetSquare.combined
+#print axioms JetSquare.gain
+#print axioms JetSquare.triangle
+#print axioms JetSquare.count
+#print axioms JetSquare.remove_constant
+#print axioms JetSquare.intersection
+#print axioms JetSquare.degree_bound
+#print axioms JetSquare.obstruction
+#print axioms JetSquare.regular
+#print axioms JetSquare.equality_example
+#print axioms JetSquare.scalar_rem

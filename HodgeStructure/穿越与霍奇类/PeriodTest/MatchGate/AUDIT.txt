@@ -1,0 +1,100 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+MatchGatePattern 14d0c6ff92ed1949d6a46f715ff9134aba93438ddc68c592774ca70ec1155262
+MatchGateRank bf5e2db69e42d5e7eecc73f9abdd14cb01f357e275c8e6840d2b2b5a992ad2d9
+MatchGateExtract ab9ecc66f5a238d2275b8eec6cfc22c1bba6c5e651003e26a6edce3ab77e9084
+MatchGateIdeal e0496b1dcab750d63f3f98c8007bfe6b5cd3fca59028c75d2f95b1684706498e
+MatchGateSharp c27d55720461f39830185f59f3c20feffa6cbe6b6b6a418baf8d429d8b4d7440
+MatchGatePivot 83697f266eecd416d99d0d966213a4ff9dc70f181813cf00d0f2bca70bef3b12
+MatchGateRows 5a9ffd01588df13f75936fc636b468aa896214dc1fea28c396111ebf33a3c603
+MatchGateUpdate b0173a0622521997460a11966747f75942427fa08ce815069db744dd99f4ffd9
+MatchGateStep fb5445a41e0f577876b7c1e5f81c73524e7606cea8333862930be5901f616444
+MatchGateBatch 94a3f59442915bc4fc87cd10a262b71779d479f9b4f20c17ad8808d95caf9952
+MatchGateMain c3f6dd7544182aeedf25721cd58cc989b8940249d200b8987b89e981de3ba9a2
+MatchGateAudit edf2332afc275a7233ffc3756fc00333eecb8f99379e1eacb17a3fd6e2c25ef2
+'MatchGate.Gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.Detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.PairRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.ker_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.detects_on_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.detects_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.principal' depends on axioms: [propext, Quot.sound]
+'MatchGate.SqMod' depends on axioms: [propext, Quot.sound]
+'MatchGate.unit_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.product_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.split_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.span_units' depends on axioms: [propext, Quot.sound]
+'MatchGate.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.sharpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.gate_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.line_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.batch_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.principal_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.line_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.batch_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.linear_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.adjusted_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.adjusted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.adjusted_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.adjusted_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.Achieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.combine' depends on axioms: [propext, Quot.sound]
+'MatchGate.insert_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.batch_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.one_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.select_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchGate.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 44 declarations
+Clean build PASS (local files)
+Inspector 721623d4818a4b02991720138d219295028f14c2da1a39b302833847b8a9820e
+MatchGate.half -> MatchGate.select_all -> MatchGate.one_gate -> MatchGate.extract -> MatchGate.detects_two -> MatchGate.two
+MatchGate.half -> MatchGate.select_all -> MatchGate.one_gate -> MatchGate.extract -> MatchGate.move
+MatchGate.half -> MatchGate.select_all -> MatchGate.one_gate -> MatchGate.extract -> MatchGate.all_pairs -> MatchGate.spike
+MatchGate.half -> MatchGate.select_all -> MatchGate.one_gate -> MatchGate.extract -> MatchGate.ker_bound
+MatchGate.half -> MatchGate.select_all -> MatchGate.one_gate -> MatchGate.extract -> MatchGate.detects_on_ker
+MatchGate.half -> MatchGate.select_all -> MatchGate.one_gate -> MatchGate.extract -> MatchGate.detects_two
+MatchGate.half -> MatchGate.select_all -> MatchGate.one_gate -> MatchGate.extract -> MatchGate.all_pairs
+MatchGate.half -> MatchGate.select_all -> MatchGate.one_gate -> MatchGate.extract
+MatchGate.half -> MatchGate.unit_cut
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.product_one
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.one_step -> MatchGate.split_span
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.span_units
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.one_step -> MatchGate.sharpen -> MatchGate.improve
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.one_step -> MatchGate.sharpen
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.one_step -> MatchGate.gate_unit -> MatchGate.pivot -> MatchGate.perturb
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.one_step -> MatchGate.gate_unit -> MatchGate.pivot
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.one_step -> MatchGate.gate_unit
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.one_step -> MatchGate.line_mem
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.batch_mem
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.batch_preserved -> MatchGate.principal_equiv
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.batch_preserved -> MatchGate.line_close
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.batch_preserved
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.one_step -> MatchGate.linear_sum
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.one_step -> MatchGate.adjusted_close
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.one_step -> MatchGate.adjusted_sum
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.one_step -> MatchGate.adjusted_square -> MatchGate.adjusted_line
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.one_step -> MatchGate.adjusted_square
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.one_step
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row -> MatchGate.combine
+MatchGate.half -> MatchGate.batch_rows -> MatchGate.insert_row
+MatchGate.half -> MatchGate.batch_rows
+MatchGate.half -> MatchGate.select_all -> MatchGate.one_gate
+MatchGate.half -> MatchGate.select_all
+Proof term paths PASS: 33
+Local module replay PASS 12
+leanchecker --fresh MatchGateAudit
+replaying MatchGateAudit with --fresh
+Kernel replay PASS

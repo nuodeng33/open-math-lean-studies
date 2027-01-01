@@ -1,0 +1,52 @@
+import SixLiftAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["SixLift."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``SixLift.auto_passage ``SixLift.motion_auto
+  proofChain env ``SixLift.auto_passage ``SixLift.product_auto
+  proofChain env ``SixLift.auto_passage ``SixLift.factor_eq
+  proofChain env ``SixLift.auto_passage ``SixLift.passage
+  proofChain env ``SixLift.auto_passage ``SixLift.pair_sum
+  proofChain env ``SixLift.auto_passage ``SixLift.moved_zero
+  proofChain env ``SixLift.auto_passage ``SixLift.ratio_eq
+  proofChain env ``SixLift.auto_passage ``SixLift.pencil_root
+  proofChain env ``SixLift.auto_passage ``SixLift.pencil_tr
+  proofChain env ``SixLift.auto_passage ``SixLift.pencil_det
+  proofChain env ``SixLift.auto_passage ``SixLift.multiplier
+  proofChain env ``SixLift.auto_passage ``SixLift.Box.value_square
+  proofChain env ``SixLift.auto_passage ``SixLift.Box.det_mul
+  proofChain env ``SixLift.auto_passage ``SixLift.Box.det_scale
+  proofChain env ``SixLift.signed_three ``SixLift.center_hit
+  proofChain env ``SixLift.signed_three ``SixLift.center_minus
+  proofChain env ``SixLift.signed_three ``SixLift.center_plus
+  proofChain env ``SixLift.signed_three ``SixLift.disc_identity
+  proofChain env ``SixLift.signed_three ``SixLift.roots_distinct
+  proofChain env ``SixLift.signed_three ``SixLift.plus_iff
+  proofChain env ``SixLift.signed_three ``SixLift.plus_avoids
+  proofChain env ``SixLift.no_pair ``SixLift.odd_support
+  proofChain env ``SixLift.no_pair ``SixLift.no_square
+  proofChain env ``SixLift.no_pair ``SixLift.cubic_degree

@@ -1,0 +1,98 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+JetSquareSeed 34c13fbdb10adf494cbc3a2f98a1461c8f10384d1cf44eca5bb94f7503ce37cf
+JetSquareRaise ffdb9cf67405f9ed65518305f0be17380e862a539420ab8f958f782d95b25f7f
+JetSquareBound 42e7c0adb319788cbd9a949f5c54efd146b5569ddb52d093721834dedc8701c6
+JetSquareApprox 758f28b115cea9a8df7108dcf118d9f1834c918bbec8fa36e9962435c55b11c5
+JetSquarePlug 67ec1402d88472999159c49f52aaae86ed90ab8d7bead3095ffd5b3e20663e5d
+JetSquareIdeal 3f817326d0df6ee67bbd59aaf9377b95dfa778fbd6d0b99c23693f1de731e811
+JetSquareRemainder 4de308a7d783db8693a4cdfbd4488a31b9c248a391c21ea8953e0a9a57d128ce
+JetSquareIterate 7c2b8c4d900bbbadde92efeb4735f9de72464c8635a9da2ef179d62f045d61da
+JetSquareSphere 31eb578a10f3963bf3938f72dd04810c2412a8ebe8bc7e95b0f219b95523a99a
+JetSquareCost 80aa6dfc65d9bb337ba7f56da6de52a222bff8d6cee98b45072a0b0c5993081f
+JetSquareJet c4748f6ea8741b37d012158612cc2635c8e5f40501ab56ab4b636a478e69400b
+JetSquareGlobal ca5a1f6179edb1f8b1c790e9d961590113d3c8afc785fe4fd7d6f005d354eea5
+JetSquareTarget e837031907a249d847b761dec79b7b78c8803a3bca862016d64d1a9e75914f81
+JetSquareExample d7aaaffe073f2ddd18988be7024fdbc1a4df65a120f38c8b279dee02f4d1fd27
+JetSquareAudit 857a8a3228c3ad41cebcb3bc4aad7059d6d0eaae8d555c08ebc8e66d3e26a9b6
+'JetSquare.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.step_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.step_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.plug' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.power_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.all_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.sphere' depends on axioms: [propext, Quot.sound]
+'JetSquare.pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.smooth_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.remove_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.degree_bound' depends on axioms: [propext]
+'JetSquare.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.equality_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetSquare.scalar_rem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 29 declarations
+Clean build PASS (local files)
+Inspector 3d82c5e2ba2ec4977bd82290cb5cf7b136ee83f38f440605077b9496b9a80555
+JetSquare.combined -> JetSquare.all_inputs
+JetSquare.combined -> JetSquare.all_inputs -> JetSquare.approximate
+JetSquare.combined -> JetSquare.all_inputs -> JetSquare.approximate -> JetSquare.seed
+JetSquare.combined -> JetSquare.all_inputs -> JetSquare.approximate -> JetSquare.extend
+JetSquare.combined -> JetSquare.all_inputs -> JetSquare.approximate -> JetSquare.extend -> JetSquare.step_deg
+JetSquare.combined -> JetSquare.all_inputs -> JetSquare.approximate -> JetSquare.extend -> JetSquare.step_zero
+JetSquare.combined -> JetSquare.all_inputs -> JetSquare.approximate -> JetSquare.extend -> JetSquare.drop
+JetSquare.combined -> JetSquare.all_inputs -> JetSquare.approximate -> JetSquare.extend -> JetSquare.factor
+JetSquare.combined -> JetSquare.all_inputs -> JetSquare.nested
+JetSquare.combined -> JetSquare.all_inputs -> JetSquare.nested -> JetSquare.power_remainder
+JetSquare.combined -> JetSquare.all_inputs -> JetSquare.nested -> JetSquare.high
+JetSquare.combined -> JetSquare.all_inputs -> JetSquare.nested -> JetSquare.high -> JetSquare.undo
+JetSquare.combined -> JetSquare.all_inputs -> JetSquare.nested -> JetSquare.high -> JetSquare.undo -> JetSquare.normalize
+JetSquare.combined -> JetSquare.all_inputs -> JetSquare.nested -> JetSquare.high -> JetSquare.plug
+JetSquare.combined -> JetSquare.smooth_budget
+JetSquare.combined -> JetSquare.cost
+JetSquare.all_inputs -> JetSquare.nested
+JetSquare.all_inputs -> JetSquare.nested -> JetSquare.power_remainder
+JetSquare.all_inputs -> JetSquare.approximate
+JetSquare.all_inputs -> JetSquare.approximate -> JetSquare.extend
+JetSquare.all_inputs -> JetSquare.approximate -> JetSquare.extend -> JetSquare.step_zero
+JetSquare.all_inputs -> JetSquare.approximate -> JetSquare.extend -> JetSquare.step_deg
+JetSquare.all_inputs -> JetSquare.nested -> JetSquare.high
+JetSquare.all_inputs -> JetSquare.nested -> JetSquare.high -> JetSquare.plug
+JetSquare.all_inputs -> JetSquare.nested -> JetSquare.high -> JetSquare.undo
+JetSquare.all_inputs -> JetSquare.nested -> JetSquare.high -> JetSquare.undo -> JetSquare.normalize
+JetSquare.regular -> JetSquare.obstruction
+JetSquare.regular -> JetSquare.obstruction -> JetSquare.degree_bound
+JetSquare.regular -> JetSquare.obstruction -> JetSquare.intersection
+JetSquare.regular -> JetSquare.obstruction -> JetSquare.intersection -> JetSquare.remove_constant
+JetSquare.regular -> JetSquare.obstruction -> JetSquare.intersection -> JetSquare.count
+JetSquare.regular -> JetSquare.obstruction -> JetSquare.intersection -> JetSquare.count -> JetSquare.gain
+JetSquare.regular -> JetSquare.obstruction -> JetSquare.intersection -> JetSquare.count -> JetSquare.triangle
+JetSquare.nested -> JetSquare.power_remainder
+JetSquare.nested -> JetSquare.high
+JetSquare.nested -> JetSquare.high -> JetSquare.undo
+JetSquare.nested -> JetSquare.high -> JetSquare.undo -> JetSquare.normalize
+JetSquare.nested -> JetSquare.high -> JetSquare.plug
+JetSquare.obstruction -> JetSquare.degree_bound
+JetSquare.obstruction -> JetSquare.intersection
+JetSquare.obstruction -> JetSquare.intersection -> JetSquare.remove_constant
+JetSquare.obstruction -> JetSquare.intersection -> JetSquare.count
+JetSquare.obstruction -> JetSquare.intersection -> JetSquare.count -> JetSquare.triangle
+Proof term paths PASS: 43
+Local module replay PASS 15
+leanchecker --fresh JetSquareAudit
+replaying JetSquareAudit with --fresh
+Kernel replay PASS

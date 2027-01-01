@@ -1,0 +1,42 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+GraphPayInt 96462975e51d36761f8c1bd897e9ff0212d4110573e6eda20f1c6ef7677200f1
+GraphPayGrid 7fa7bd3dccd7c8e8316a050a690e5ede0e76c9f63a6ae30c746fa173ea29c91d
+GraphPayDetect 0cea7a81ef7e5651488a5cb3a9c2815030ae36495fca1e0e37a619bbd2e7a78d
+GraphPayMain 8d451c0d27d33537ddd427b027a144bb39e4bbd98c6270655cc32d5da166e8bb
+GraphPayAudit 9f58787754578369c17eaa2f5e3973fef674e06a0b9ab7935507627a3755dc05
+'GraphPay.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPay.left_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPay.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPay.degree_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPay.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPay.observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPay.select_one' depends on axioms: [propext, Quot.sound]
+'GraphPay.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPay.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPay.canon_grade' depends on axioms: [propext]
+'GraphPay.canon_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphPay.bounded' depends on axioms: [propext]
+'GraphPay.smith_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 13 declarations
+Clean build PASS (local files)
+Inspector 04aaf2a9b87866bac3e10cad1f9b1b3a6a3346e8cd73bb798cc523b4c46041fe
+GraphPay.smith_transfer -> GraphPay.simultaneous -> GraphPay.reduce
+GraphPay.smith_transfer -> GraphPay.simultaneous -> GraphPay.linked -> GraphPay.left_zero
+GraphPay.smith_transfer -> GraphPay.simultaneous -> GraphPay.linked
+GraphPay.smith_transfer -> GraphPay.degree_one
+GraphPay.smith_transfer -> GraphPay.simultaneous
+GraphPay.smith_transfer -> GraphPay.observe
+GraphPay.smith_transfer -> GraphPay.select_one
+GraphPay.smith_transfer -> GraphPay.detect
+GraphPay.smith_transfer -> GraphPay.recover
+GraphPay.smith_transfer -> GraphPay.canon_grade
+GraphPay.smith_transfer -> GraphPay.canon_chain
+GraphPay.smith_transfer -> GraphPay.bounded
+Proof term paths PASS: 12
+Local module replay PASS 5
+leanchecker --fresh GraphPayAudit
+replaying GraphPayAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3036

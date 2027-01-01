@@ -1,0 +1,49 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+ProbeRank c956cf80635a404603e8f8bd3fa362f7335b5927c36d05ea9a7bcca6135a92fa
+ProbeRows 4f644f754ebf47627c572ab46d2f23297185003530cfc1a4a10b74946c22647a
+ProbeLine 123976fd232adbb4d083d3f2467cfb35dff757dead74f0a651c5633abf0fc59e
+ProbeEigen 29ec426306ca022f153043f5c2139b0f94533e8fe69ddad151941acc80036c90
+ProbeTotal 94518499c6ba94237ccd9a59768ff13a6bef366a036027e4c357674154eef006
+ProbeMain 16be09f733fca9dc52e173390f8b058b245b040cfb8ba545060b938f001ba750
+ProbeAudit 74b10a84aa36de4c6fcd3fa7ca8ba8bf7a87860eea57df157f61f52f002556dd
+'KSProbe.rankSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.rankShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.rankMissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.eigenLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.ratioNe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.ratioInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.scaleRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.countLines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.partitionCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.displaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 16 declarations
+Clean build PASS (local files)
+Inspector e449fcb8ca8e45aa94aa075551fd247524abec408932854e83e915d73bed6021
+KSProbe.common -> KSProbe.displaced -> KSProbe.missing -> KSProbe.rankMissing -> KSProbe.rankShift -> KSProbe.rankSum
+KSProbe.common -> KSProbe.displaced -> KSProbe.missing -> KSProbe.rankMissing -> KSProbe.rankShift
+KSProbe.common -> KSProbe.displaced -> KSProbe.missing -> KSProbe.rankMissing
+KSProbe.common -> KSProbe.displaced -> KSProbe.missing -> KSProbe.separate
+KSProbe.common -> KSProbe.displaced -> KSProbe.missing
+KSProbe.common -> KSProbe.displaced -> KSProbe.countLines -> KSProbe.detect -> KSProbe.eigenLine
+KSProbe.common -> KSProbe.displaced -> KSProbe.countLines -> KSProbe.detect -> KSProbe.ratioNe
+KSProbe.common -> KSProbe.displaced -> KSProbe.countLines -> KSProbe.ratioInj
+KSProbe.common -> KSProbe.displaced -> KSProbe.countLines -> KSProbe.detect -> KSProbe.scaleRatio
+KSProbe.common -> KSProbe.displaced -> KSProbe.countLines -> KSProbe.detect
+KSProbe.common -> KSProbe.displaced -> KSProbe.countLines
+KSProbe.common -> KSProbe.displaced -> KSProbe.partitionCount
+KSProbe.common -> KSProbe.displaced -> KSProbe.same -> KSProbe.polar
+KSProbe.common -> KSProbe.displaced -> KSProbe.same
+KSProbe.common -> KSProbe.displaced
+Proof term paths PASS: 15
+Local module replay PASS 7
+leanchecker --fresh ProbeAudit
+replaying ProbeAudit with --fresh
+Kernel replay PASS

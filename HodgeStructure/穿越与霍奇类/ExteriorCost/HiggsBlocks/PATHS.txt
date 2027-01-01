@@ -1,0 +1,63 @@
+import HbLadder
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["HiggsBlocks."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.move
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.linear
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.raw
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.local_zero
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.boundary_turn
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.cocycle
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.two_vals
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.through
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.pure
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.keep
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.descend
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.link
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.undo_step
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.backstep
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.undo_left
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.undo_right
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.faithful
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.detect
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.cover
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.values
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.chain
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.fixed
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.order
+  proofChain env ``HiggsBlocks.recover ``HiggsBlocks.kernels
+  proofChain env ``HiggsBlocks.floor_limit ``HiggsBlocks.sum_six
+  proofChain env ``HiggsBlocks.floor_limit ``HiggsBlocks.no_shift
+  proofChain env ``HiggsBlocks.floor_limit ``HiggsBlocks.count_rows
+  proofChain env ``HiggsBlocks.floor_limit ``HiggsBlocks.measure
+  proofChain env ``HiggsBlocks.floor_limit ``HiggsBlocks.special
+  proofChain env ``HiggsBlocks.floor_limit ``HiggsBlocks.formula
+  proofChain env ``HiggsBlocks.floor_limit ``HiggsBlocks.no_levels
+  proofChain env ``HiggsBlocks.floor_limit ``HiggsBlocks.one_index
+  proofChain env ``HiggsBlocks.floor_limit ``HiggsBlocks.simple_rows
+  proofChain env ``HiggsBlocks.floor_limit ``HiggsBlocks.corner
+  proofChain env ``HiggsBlocks.floor_limit ``HiggsBlocks.graded

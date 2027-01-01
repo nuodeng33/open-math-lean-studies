@@ -1,0 +1,61 @@
+import MatchGateAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["MatchGate."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``MatchGate.half ``MatchGate.two
+  proofChain env ``MatchGate.half ``MatchGate.move
+  proofChain env ``MatchGate.half ``MatchGate.spike
+  proofChain env ``MatchGate.half ``MatchGate.ker_bound
+  proofChain env ``MatchGate.half ``MatchGate.detects_on_ker
+  proofChain env ``MatchGate.half ``MatchGate.detects_two
+  proofChain env ``MatchGate.half ``MatchGate.all_pairs
+  proofChain env ``MatchGate.half ``MatchGate.extract
+  proofChain env ``MatchGate.half ``MatchGate.unit_cut
+  proofChain env ``MatchGate.half ``MatchGate.product_one
+  proofChain env ``MatchGate.half ``MatchGate.split_span
+  proofChain env ``MatchGate.half ``MatchGate.span_units
+  proofChain env ``MatchGate.half ``MatchGate.improve
+  proofChain env ``MatchGate.half ``MatchGate.sharpen
+  proofChain env ``MatchGate.half ``MatchGate.perturb
+  proofChain env ``MatchGate.half ``MatchGate.pivot
+  proofChain env ``MatchGate.half ``MatchGate.gate_unit
+  proofChain env ``MatchGate.half ``MatchGate.line_mem
+  proofChain env ``MatchGate.half ``MatchGate.batch_mem
+  proofChain env ``MatchGate.half ``MatchGate.principal_equiv
+  proofChain env ``MatchGate.half ``MatchGate.line_close
+  proofChain env ``MatchGate.half ``MatchGate.batch_preserved
+  proofChain env ``MatchGate.half ``MatchGate.linear_sum
+  proofChain env ``MatchGate.half ``MatchGate.adjusted_close
+  proofChain env ``MatchGate.half ``MatchGate.adjusted_sum
+  proofChain env ``MatchGate.half ``MatchGate.adjusted_line
+  proofChain env ``MatchGate.half ``MatchGate.adjusted_square
+  proofChain env ``MatchGate.half ``MatchGate.one_step
+  proofChain env ``MatchGate.half ``MatchGate.combine
+  proofChain env ``MatchGate.half ``MatchGate.insert_row
+  proofChain env ``MatchGate.half ``MatchGate.batch_rows
+  proofChain env ``MatchGate.half ``MatchGate.one_gate
+  proofChain env ``MatchGate.half ``MatchGate.select_all

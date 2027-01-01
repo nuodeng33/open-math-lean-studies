@@ -1,0 +1,72 @@
+import JetSquareExample
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["JetSquare."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``JetSquare.combined ``JetSquare.all_inputs
+  proofChain env ``JetSquare.combined ``JetSquare.approximate
+  proofChain env ``JetSquare.combined ``JetSquare.seed
+  proofChain env ``JetSquare.combined ``JetSquare.extend
+  proofChain env ``JetSquare.combined ``JetSquare.step_deg
+  proofChain env ``JetSquare.combined ``JetSquare.step_zero
+  proofChain env ``JetSquare.combined ``JetSquare.drop
+  proofChain env ``JetSquare.combined ``JetSquare.factor
+  proofChain env ``JetSquare.combined ``JetSquare.nested
+  proofChain env ``JetSquare.combined ``JetSquare.power_remainder
+  proofChain env ``JetSquare.combined ``JetSquare.high
+  proofChain env ``JetSquare.combined ``JetSquare.undo
+  proofChain env ``JetSquare.combined ``JetSquare.normalize
+  proofChain env ``JetSquare.combined ``JetSquare.plug
+  proofChain env ``JetSquare.combined ``JetSquare.smooth_budget
+  proofChain env ``JetSquare.combined ``JetSquare.cost
+  proofChain env ``JetSquare.all_inputs ``JetSquare.nested
+  proofChain env ``JetSquare.all_inputs ``JetSquare.power_remainder
+  proofChain env ``JetSquare.all_inputs ``JetSquare.approximate
+  proofChain env ``JetSquare.all_inputs ``JetSquare.extend
+  proofChain env ``JetSquare.all_inputs ``JetSquare.step_zero
+  proofChain env ``JetSquare.all_inputs ``JetSquare.step_deg
+  proofChain env ``JetSquare.all_inputs ``JetSquare.high
+  proofChain env ``JetSquare.all_inputs ``JetSquare.plug
+  proofChain env ``JetSquare.all_inputs ``JetSquare.undo
+  proofChain env ``JetSquare.all_inputs ``JetSquare.normalize
+  proofChain env ``JetSquare.regular ``JetSquare.obstruction
+  proofChain env ``JetSquare.regular ``JetSquare.degree_bound
+  proofChain env ``JetSquare.regular ``JetSquare.intersection
+  proofChain env ``JetSquare.regular ``JetSquare.remove_constant
+  proofChain env ``JetSquare.regular ``JetSquare.count
+  proofChain env ``JetSquare.regular ``JetSquare.gain
+  proofChain env ``JetSquare.regular ``JetSquare.triangle
+  proofChain env ``JetSquare.nested ``JetSquare.power_remainder
+  proofChain env ``JetSquare.nested ``JetSquare.high
+  proofChain env ``JetSquare.nested ``JetSquare.undo
+  proofChain env ``JetSquare.nested ``JetSquare.normalize
+  proofChain env ``JetSquare.nested ``JetSquare.plug
+  proofChain env ``JetSquare.obstruction ``JetSquare.degree_bound
+  proofChain env ``JetSquare.obstruction ``JetSquare.intersection
+  proofChain env ``JetSquare.obstruction ``JetSquare.remove_constant
+  proofChain env ``JetSquare.obstruction ``JetSquare.count
+  proofChain env ``JetSquare.obstruction ``JetSquare.triangle

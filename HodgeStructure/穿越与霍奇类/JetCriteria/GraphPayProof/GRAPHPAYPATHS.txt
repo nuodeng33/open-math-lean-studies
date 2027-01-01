@@ -1,0 +1,40 @@
+import GraphPayAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["GraphPay"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``GraphPay.smith_transfer ``GraphPay.reduce
+  proofChain env ``GraphPay.smith_transfer ``GraphPay.left_zero
+  proofChain env ``GraphPay.smith_transfer ``GraphPay.linked
+  proofChain env ``GraphPay.smith_transfer ``GraphPay.degree_one
+  proofChain env ``GraphPay.smith_transfer ``GraphPay.simultaneous
+  proofChain env ``GraphPay.smith_transfer ``GraphPay.observe
+  proofChain env ``GraphPay.smith_transfer ``GraphPay.select_one
+  proofChain env ``GraphPay.smith_transfer ``GraphPay.detect
+  proofChain env ``GraphPay.smith_transfer ``GraphPay.recover
+  proofChain env ``GraphPay.smith_transfer ``GraphPay.canon_grade
+  proofChain env ``GraphPay.smith_transfer ``GraphPay.canon_chain
+  proofChain env ``GraphPay.smith_transfer ``GraphPay.bounded
