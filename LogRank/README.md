@@ -36,6 +36,21 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Every fixed coefficient above the square root of eight
+
+[RillRun.standard_bound_all](Lean/LogRank/RillRank.lean) gives, for every real $c>\sqrt8$, a threshold depending only on $c$. For every integer $r$ above this threshold, all total Boolean functions on finite domains with ordinary real 0/1 rank at most $r$ satisfy
+
+$$
+ D(f)+1\le\exp\!\left(c\sqrt{\ln r\,\ln\ln r}\right).
+$$
+
+The input types can be in different universes and may be empty. [The shifted version](Lean/LogRank/RillRank.lean) uses $J=2+\ln(1+r)$ in place of $\ln r$. This improves the coefficient at the same growth order. The polylogarithmic communication bound remains unproved here.
+
+* For each integer $n\ge8$ the [spectral estimate](Lean/LogRank/RillScaled.lean) reduces the remainder by a factor $n^{-2}$. [Two weighted maxima](Lean/LogRank/RillPeak.lean) apply at discount $\exp(-(2-1/n)t)$ with weights $2^{48}n$ and $2^{100}n^2$. The [inverse](Lean/LogRank/RillTransfer.lean) uses exponent $2-1/n$ and allows degrees through $L^{n+1}$ above a scale threshold that depends on $n$.
+* The [schedule](Lean/LogRank/RillRunSchedule.lean) spends $32np$ steps at precision $ni$ for each $1\le i\le n$, then $4n^2$ at precision one. [Rounding the starting parameter](Lean/LogRank/RillRunBefore.lean) and [extracting the protocol](Lean/LogRank/RillEndDiscrete.lean) give the input and output exponents $A=256(n-1)^4$ and $W=64(n+4)^2$. The ratio $W/\sqrt{2A}=\sqrt8((n+4)/(n-1))^2$ [converges to $\sqrt8$](Lean/LogRank/RillEndCoefficient.lean). The [last change of variables](Lean/LogRank/RillEndLog.lean) uses the strict gap in $c$.
+* [Budget.sharp](Lean/LogRank/RillEndSharp.lean) identifies exactly what is sharp. In the [numerical model](Lean/LogRank/RillEndBarrier.lean), a step with precision $a$, gain $g$ and $k$ remaining steps including itself satisfies $g\le8a$ and $64ap+2k\le Wp$. For $p,A>0$, $j$ steps and $Ap\le 2\sum g$, summation gives $16Ap^2+4j\le W^2p^2$. Thus every feasible ratio is strictly above $\sqrt8$, and [the schedules used here](Lean/LogRank/RillEndSchedule.lean) approach it. The infimum applies only to these accounting inequalities. It imposes no lower bound on deterministic communication and does not establish the endpoint $c=\sqrt8$.
+
+
 ### Regularizing the detector before averaging
 
 [FrostRun.rank_bound and FrostRun.unrestricted](Lean/LogRank/FrostRank.lean) give an unconditional bound for all sufficiently large $r$. For $J=2+\ln(1+r)$, every finite Boolean table of real 0/1 rank at most $r$ satisfies
