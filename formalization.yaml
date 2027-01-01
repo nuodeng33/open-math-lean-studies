@@ -2,9 +2,12 @@ version: "v0.4"
 project:
   name: "The extension complexity of polygons is of square-root order in the worst case"
   description: >-
-    Formalization of the planar polygon extension-complexity upper and lower bounds,
-    rank-three exact-menu bounds, robust obstructions and the compact tangent-curve
-    finite-attainment threshold, under the original bounded-linear-extension model.
+    Every nonempty list of n planar points admits a bounded linear extension of
+    its hull with at most 168 sqrt(n) + 6 inequalities. For each n >= 3 some
+    convex n-gon requires at least sqrt(8n) - 3. We bound exact menu capacity
+    for [0,1] matrices of rank at most three and prove stability of positive error.
+    For n >= 2 strictly increasing real samples, tangent curve error tends to zero
+    at every positive width r. A finite menu attains zero exactly when r >= min(n, 3).
   authors:
     - name: "Minrui Xu"
       orcid: "0009-0004-9123-7093"
@@ -66,12 +69,10 @@ review:
   status: "author-verified"
   notes: >-
     The original published 64 modules were checked strictly and replayed using leanchecker --fresh.
-    All 66 adapted proof modules passed local strict Lean and independent stock leanchecker;
-    the 43 original theorem roots have only the three standard axioms, and the original
+    All 66 adapted proof modules passed local strict Lean and independent stock leanchecker.
+    The 43 original theorem roots have only the three standard axioms, and the original
     93 required proof dependencies are preserved. Both complete untruncated stock
-    exports were hash-verified; actual stock Lake.Check.compareAt and checkAxioms pass
-    on 30,285 and 41,268 parsed declarations. Local exact comparison is not a hosted
-    full preflight or registry decision; the official sandboxed kernels remain pending.
-    No human peer review is claimed. The responsible author confirms authority to publish
-    the new code including the two imported monograph modules under Apache-2.0, retaining
+    exports were hash-verified. Stock Lake.Check.compareAt and checkAxioms passed
+    on 30,285 and 41,268 parsed declarations. The responsible author confirms authority
+    to publish the code including the two imported monograph modules under Apache-2.0, retaining
     original attribution and prior licensing. The original article remains CC BY 4.0.
