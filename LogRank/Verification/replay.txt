@@ -810,6 +810,12 @@ For an earlier full replay see commit c884ba03d.
 'LogRank.GlideAim.crossed_contraction_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.GlideAim.in_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.GlideAim.Escape.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.FacetFlow.directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.FacetFlow.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.FacetFlow.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.FacetFlow.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.PaneScale.eventually_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.PrismSweep.crossed_contraction_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4419,6 +4425,115 @@ MODULE LogRank.GlideAimPrice
 MODULE LogRank.GlideAimSelect
 MODULE LogRank.GlideAimFamily
 MODULE LogRank.GlideAimDim
+MODULE LogRank.FacetFlowRead
+MODULE LogRank.FacetFlowDrain
+MODULE LogRank.FacetFlowSignal
+MODULE LogRank.FacetFlowReserve
+MODULE LogRank.FacetFlowToll
+MODULE LogRank.FacetFlowLevel
+MODULE LogRank.PaneFlowBase
+MODULE LogRank.HalveFlowBase
+MODULE LogRank.FacetFlowPair
+MODULE LogRank.FacetFlowBegin
+MODULE LogRank.FacetFlowCharge
+MODULE LogRank.FacetFlowProgress
+MODULE LogRank.HalveFlowSpectral
+MODULE LogRank.HalveFlowColumns
+MODULE LogRank.HalveFlowPick
+MODULE LogRank.HalveFlowPower
+MODULE LogRank.HalveFlowLoss
+MODULE LogRank.HalveFlowFrame
+MODULE LogRank.HalveFlowCharge
+MODULE LogRank.HalveFlowShrink
+MODULE LogRank.HalveFlowScale
+MODULE LogRank.HalveFlowBin
+MODULE LogRank.HalveFlowSelect
+MODULE LogRank.HalveFlow
+MODULE LogRank.FacetFlowShift
+MODULE LogRank.TaperFlowFiber
+MODULE LogRank.FacetFlowFiber
+MODULE LogRank.GraftBase
+MODULE LogRank.TemperFlowTrim
+MODULE LogRank.TemperFlowScore
+MODULE LogRank.TemperFlow
+MODULE LogRank.PulseBase
+MODULE LogRank.PulseRound
+MODULE LogRank.PulseCost
+MODULE LogRank.PulseThreshold
+MODULE LogRank.PulsePick
+MODULE LogRank.PulseMean
+MODULE LogRank.PulseInverse
+MODULE LogRank.PulseRetain
+MODULE LogRank.PulseJoin
+MODULE LogRank.PulsePair
+MODULE LogRank.PulseFrame
+MODULE LogRank.PulseWitness
+MODULE LogRank.Pulse
+MODULE LogRank.FacetFlowMean
+MODULE LogRank.FacetFlowTravel
+MODULE LogRank.FacetFlowCommon
+MODULE LogRank.TaperFlowPrice
+MODULE LogRank.TaperFlow
+MODULE LogRank.FacetFlowHot
+MODULE LogRank.FacetFlowBudget
+MODULE LogRank.GraftArm
+MODULE LogRank.GraftShort
+MODULE LogRank.GraftRead
+MODULE LogRank.Graft
+MODULE LogRank.GraftGrid
+MODULE LogRank.GraftCost
+MODULE LogRank.GraftTail
+MODULE LogRank.GraftMany
+MODULE LogRank.FacetFlowDisplay
+MODULE LogRank.FacetFlowOuter
+MODULE LogRank.FacetFlowDichotomy
+MODULE LogRank.FacetFlowInner
+MODULE LogRank.PaneFlowCount
+MODULE LogRank.PaneFlowPower
+MODULE LogRank.PaneFlowRegular
+MODULE LogRank.PaneFlowLevel
+MODULE LogRank.PaneFlowInput
+MODULE LogRank.PaneFlowSelect
+MODULE LogRank.PaneFlowSpectrum
+MODULE LogRank.PaneFlowSlice
+MODULE LogRank.PaneFlowPair
+MODULE LogRank.PaneFlowValue
+MODULE LogRank.PaneFlowMean
+MODULE LogRank.PaneFlowGroup
+MODULE LogRank.PaneFlowKeep
+MODULE LogRank.PaneFlowScale
+MODULE LogRank.PaneFlowNormal
+MODULE LogRank.PaneFlowReady
+MODULE LogRank.PaneFlow
+MODULE LogRank.PrismLiftBase
+MODULE LogRank.PrismLiftProbe
+MODULE LogRank.PrismLiftBall
+MODULE LogRank.PrismLiftGram
+MODULE LogRank.PrismLiftCut
+MODULE LogRank.PrismLiftCombine
+MODULE LogRank.PrismLiftRestriction
+MODULE LogRank.PrismLiftImage
+MODULE LogRank.PrismLiftSeparate
+MODULE LogRank.PrismLift
+MODULE LogRank.FacetFlowExclude
+MODULE LogRank.FacetFlow
+MODULE LogRank.PaneScaleRoot
+MODULE LogRank.PaneScaleIndex
+MODULE LogRank.PaneScaleLog
+MODULE LogRank.PaneScaleBudget
+MODULE LogRank.PaneScale
+MODULE LogRank.FacetFlowScale
+MODULE LogRank.PrismSweepBase
+MODULE LogRank.PrismSweepJoint
+MODULE LogRank.PrismSweepPopulation
+MODULE LogRank.PrismSweepFrame
+MODULE LogRank.PrismSweepTail
+MODULE LogRank.PrismSweepQuarter
+MODULE LogRank.PrismSweepBoth
+MODULE LogRank.PrismSweepSupport
+MODULE LogRank.PrismSweepPrepare
+MODULE LogRank.PrismSweep
+MODULE LogRank.FacetFlowJoint
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -15422,4 +15537,191 @@ PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.joint_toll
 PROOF LogRank.GlideAim.in_dimension -> LogRank.Slalom.power_step
 PROOF LogRank.GlideAim.in_dimension -> LogRank.Jet.rank_regular
 PROOF LogRank.GlideAim.Escape.level -> LogRank.GlideAim.Good.level_le
-PASS 3610 modules, 29946 declarations, 23835 theorem constants
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.exclude
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.impossible
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.Job.inner
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.outer
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.Job.common
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.Job.fiber
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.Job.progress
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.fall
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.dichotomy
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.cool_left
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.cool_right
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.hot
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.log_pay
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.log_room
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.no_removal
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.guarded.step
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.drain_signal
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.drain_mass
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.drain_test
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.display.remove
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.pay
+PROOF LogRank.FacetFlow.directional -> LogRank.FacetFlow.large_op
+PROOF LogRank.FacetFlow.directional -> LogRank.Graft.bell_short
+PROOF LogRank.FacetFlow.directional -> LogRank.Graft.bell_gain
+PROOF LogRank.FacetFlow.directional -> LogRank.Graft.arm_many
+PROOF LogRank.FacetFlow.directional -> LogRank.Graft.bell_read
+PROOF LogRank.FacetFlow.directional -> LogRank.Graft.grid_exists
+PROOF LogRank.FacetFlow.directional -> LogRank.HalveFlow.choose
+PROOF LogRank.FacetFlow.directional -> LogRank.HalveFlow.upper_bin
+PROOF LogRank.FacetFlow.directional -> LogRank.HalveFlow.Pick.left
+PROOF LogRank.FacetFlow.directional -> LogRank.HalveFlow.Pick.right
+PROOF LogRank.FacetFlow.directional -> LogRank.HalveFlow.loss_left
+PROOF LogRank.FacetFlow.directional -> LogRank.HalveFlow.loss_right
+PROOF LogRank.FacetFlow.directional -> LogRank.HalveFlow.shrink
+PROOF LogRank.FacetFlow.directional -> LogRank.PaneFlow.prepare
+PROOF LogRank.FacetFlow.directional -> LogRank.PaneFlow.Input.selected
+PROOF LogRank.FacetFlow.directional -> LogRank.PaneFlow.Band.choose_group
+PROOF LogRank.FacetFlow.directional -> LogRank.PaneFlow.Band.mean_pair
+PROOF LogRank.FacetFlow.directional -> LogRank.PaneFlow.Band.prepared
+PROOF LogRank.FacetFlow.directional -> LogRank.Pulse.coherent
+PROOF LogRank.FacetFlow.directional -> LogRank.Pulse.lifted
+PROOF LogRank.FacetFlow.directional -> LogRank.Pulse.inverse
+PROOF LogRank.FacetFlow.directional -> LogRank.Pulse.retain
+PROOF LogRank.FacetFlow.directional -> LogRank.TaperFlow.fiber
+PROOF LogRank.FacetFlow.directional -> LogRank.TaperFlow.push
+PROOF LogRank.FacetFlow.directional -> LogRank.TemperFlow.trim
+PROOF LogRank.FacetFlow.directional -> LogRank.TemperFlow.paired
+PROOF LogRank.FacetFlow.directional -> LogRank.Jet.rank_regular
+PROOF LogRank.FacetFlow.directional -> LogRank.Lens.Left.no_tests
+PROOF LogRank.FacetFlow.directional -> LogRank.Aim.section_tail
+EXCLUDES LogRank.FacetFlow.uniform -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.FacetFlow.uniform -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.FacetFlow.uniform -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.directional
+PROOF LogRank.FacetFlow.uniform -> LogRank.PaneScale.scale
+PROOF LogRank.FacetFlow.uniform -> LogRank.PaneScale.power_floor
+PROOF LogRank.FacetFlow.uniform -> LogRank.PaneScale.logarithm_rank
+PROOF LogRank.FacetFlow.uniform -> LogRank.PaneScale.output_square
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.tail_cube
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.exclude
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.impossible
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.Job.inner
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.outer
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.Job.common
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.Job.fiber
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.Job.progress
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.fall
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.dichotomy
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.cool_left
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.cool_right
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.hot
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.log_pay
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.log_room
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.no_removal
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.guarded.step
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.drain_signal
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.drain_mass
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.drain_test
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.display.remove
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.pay
+PROOF LogRank.FacetFlow.uniform -> LogRank.FacetFlow.large_op
+EXCLUDES LogRank.FacetFlow.lists -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.FacetFlow.lists -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.FacetFlow.lists -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.FacetFlow.lists -> LogRank.PrismLift.transfer_separate
+PROOF LogRank.FacetFlow.lists -> LogRank.PrismLift.compress
+PROOF LogRank.FacetFlow.lists -> LogRank.PrismLift.right_family
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.exclude
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.impossible
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.Job.inner
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.outer
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.Job.common
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.Job.fiber
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.Job.progress
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.fall
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.dichotomy
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.cool_left
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.cool_right
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.hot
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.log_pay
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.log_room
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.no_removal
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.guarded.step
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.drain_signal
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.drain_mass
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.drain_test
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.display.remove
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.pay
+PROOF LogRank.FacetFlow.lists -> LogRank.FacetFlow.large_op
+EXCLUDES LogRank.FacetFlow.joint -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.FacetFlow.joint -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.FacetFlow.joint -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.FacetFlow.joint -> LogRank.PrismSweep.crossed_contraction_supported
+PROOF LogRank.FacetFlow.joint -> LogRank.PrismSweep.supported
+PROOF LogRank.FacetFlow.joint -> LogRank.PrismSweep.prepare
+PROOF LogRank.FacetFlow.joint -> LogRank.PrismSweep.simultaneous
+PROOF LogRank.FacetFlow.joint -> LogRank.PrismSweep.quarter
+PROOF LogRank.FacetFlow.joint -> LogRank.PrismSweep.fixed_tail
+PROOF LogRank.FacetFlow.joint -> LogRank.PrismSweep.population
+PROOF LogRank.FacetFlow.joint -> LogRank.PrismLift.transfer_separate
+PROOF LogRank.FacetFlow.joint -> LogRank.PrismLift.compress
+PROOF LogRank.FacetFlow.joint -> LogRank.PrismLift.right_family
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.exclude
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.impossible
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.Job.inner
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.outer
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.Job.common
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.Job.fiber
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.Job.progress
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.fall
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.dichotomy
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.cool_left
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.cool_right
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.hot
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.log_pay
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.log_room
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.no_removal
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.guarded.step
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.drain_signal
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.drain_mass
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.drain_test
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.display.remove
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.pay
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.large_op
+PROOF LogRank.FacetFlow.joint -> LogRank.Graft.bell_short
+PROOF LogRank.FacetFlow.joint -> LogRank.Graft.bell_gain
+PROOF LogRank.FacetFlow.joint -> LogRank.Graft.arm_many
+PROOF LogRank.FacetFlow.joint -> LogRank.Graft.bell_read
+PROOF LogRank.FacetFlow.joint -> LogRank.Graft.grid_exists
+PROOF LogRank.FacetFlow.joint -> LogRank.HalveFlow.choose
+PROOF LogRank.FacetFlow.joint -> LogRank.HalveFlow.upper_bin
+PROOF LogRank.FacetFlow.joint -> LogRank.HalveFlow.Pick.left
+PROOF LogRank.FacetFlow.joint -> LogRank.HalveFlow.Pick.right
+PROOF LogRank.FacetFlow.joint -> LogRank.HalveFlow.loss_left
+PROOF LogRank.FacetFlow.joint -> LogRank.HalveFlow.loss_right
+PROOF LogRank.FacetFlow.joint -> LogRank.HalveFlow.shrink
+PROOF LogRank.FacetFlow.joint -> LogRank.PaneFlow.prepare
+PROOF LogRank.FacetFlow.joint -> LogRank.PaneFlow.Input.selected
+PROOF LogRank.FacetFlow.joint -> LogRank.PaneFlow.Band.choose_group
+PROOF LogRank.FacetFlow.joint -> LogRank.PaneFlow.Band.mean_pair
+PROOF LogRank.FacetFlow.joint -> LogRank.PaneFlow.Band.prepared
+PROOF LogRank.FacetFlow.joint -> LogRank.Pulse.coherent
+PROOF LogRank.FacetFlow.joint -> LogRank.Pulse.lifted
+PROOF LogRank.FacetFlow.joint -> LogRank.Pulse.inverse
+PROOF LogRank.FacetFlow.joint -> LogRank.Pulse.retain
+PROOF LogRank.FacetFlow.joint -> LogRank.TaperFlow.fiber
+PROOF LogRank.FacetFlow.joint -> LogRank.TaperFlow.push
+PROOF LogRank.FacetFlow.joint -> LogRank.TemperFlow.trim
+PROOF LogRank.FacetFlow.joint -> LogRank.TemperFlow.paired
+PROOF LogRank.FacetFlow.joint -> LogRank.Jet.rank_regular
+PROOF LogRank.FacetFlow.joint -> LogRank.Lens.Left.no_tests
+PROOF LogRank.FacetFlow.joint -> LogRank.Aim.section_tail
+PROOF LogRank.FacetFlow.joint -> LogRank.PrismLift.transfer
+PROOF LogRank.FacetFlow.joint -> LogRank.Frost.choose
+PROOF LogRank.FacetFlow.joint -> LogRank.Frost.impossible
+PROOF LogRank.FacetFlow.joint -> LogRank.FacetFlow.joint_room
+PROOF LogRank.PaneScale.eventually_scale -> LogRank.PaneScale.scale
+PROOF LogRank.PaneScale.eventually_scale -> LogRank.PaneScale.find_exponent
+PROOF LogRank.PaneScale.eventually_scale -> LogRank.PaneScale.power_floor
+PROOF LogRank.PaneScale.eventually_scale -> LogRank.PaneScale.logarithm_rank
+PROOF LogRank.PrismSweep.crossed_contraction_cut -> LogRank.PrismSweep.prepare
+PROOF LogRank.PrismSweep.crossed_contraction_cut -> LogRank.PrismSweep.cut
+PROOF LogRank.PrismSweep.crossed_contraction_cut -> LogRank.PrismSweep.simultaneous
+PROOF LogRank.PrismSweep.crossed_contraction_cut -> LogRank.PrismSweep.split_frame
+PROOF LogRank.PrismSweep.crossed_contraction_cut -> LogRank.PrismLift.transfer
+PROOF LogRank.PrismSweep.crossed_contraction_cut -> LogRank.Frost.impossible
+PROOF LogRank.PrismSweep.crossed_contraction_cut -> LogRank.Frost.choose
+PASS 3719 modules, 30797 declarations, 24520 theorem constants

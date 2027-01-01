@@ -36,6 +36,36 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### From fixed tests to adaptive directions
+
+[FacetFlow.uniform](Lean/LogRank/FacetFlowScale.lean) gives absolute constants $c>0$ and $N_0$. Take $N\ge N_0$ and finite real Euclidean spaces $H,L,Z$ of dimensions at most $r$ with $\ln(1+r)\le c(\ln N)^2$. Let $Q:H\otimes L\to Z$ be a contraction, and let $v_i$ be a nonempty uniform finite list in the unit ball of $H$. Suppose that **for each fixed** unit vector $w$,
+
+$$
+ \Pr_i\{\|Q(v_i\otimes w)\|>2/N\}\le e^{-N^{100}}.
+$$
+
+Then
+
+$$
+ \Pr_i\{\exists w,\ \|w\|=1,\ \|Q(v_i\otimes w)\|>2/N^{3/5}\}<e^{-N^3/8}.
+$$
+
+Here $K$ denotes the discrete scale chosen so that $K^{2000}\le N\le 2K^{2000}$. The exceptional sets in the hypothesis can be different for every direction. The conclusion permits a separate choice of direction after seeing the label. The constants are given by [PaneScale](Lean/LogRank/PaneScaleBudget.lean) at any fixed integer $d\ge10^6$.
+
+* [Preparation](Lean/LogRank/PaneFlow.lean) restricts the two input lists to spectral bands. The lower bound on a signed response and the upper bound on the Frobenius mass use the same pair of bands. Test matrices chosen in later steps are controlled by retaining labels outside their individual exceptional sets.
+* [The inner descent](Lean/LogRank/FacetFlowInner.lean) uses a [dyadic block of singular directions](Lean/LogRank/HalveFlow.lean) and [a lower bound for the average on two independent labels](Lean/LogRank/Pulse.lean). Large marginal components trigger an update on one side. The logarithm of the trace of a matrix power pays for the increase in both inverse norms. [Small components](Lean/LogRank/TemperFlow.lean) can be removed while retaining the lower bound up to a factor of $K$.
+* [The outer descent](Lean/LogRank/FacetFlowOuter.lean) uses a [common contraction](Lean/LogRank/Graft.lean) $P$ to replace $Q$ by $Q(I-PP^*)$. It charges each loss of signed response against the decrease in the Frobenius mass of the test and the decrease in the squared norm of the corresponding dual vector. [The stopping argument](Lean/LogRank/FacetFlowTravel.lean) uses nested populations and a separate potential on every surviving label.
+
+[FacetFlow.lists](Lean/LogRank/FacetFlow.lean) gives a version for matrix lists $R_i,B_i$ with separate span bounds and unrestricted finite physical dimensions. At the discrete scale it controls the operator norm of $R_i^*B_i$. [FacetFlow.joint](Lean/LogRank/FacetFlowJoint.lean) takes the next step. Given lists $A_i,R_i$ satisfying its rank and mass budgets, it chooses one population $U$ and one supported probe before receiving any later admissible $Q,S$ and witnesses. Writing $B_i=A_i S^*$ and $\tau=K^{-1000}$, at least a quarter of $U$ satisfies both
+
+$$
+ \|B_i\|_{\rm op}\le \tau,\qquad
+ \|R_i^* B_i\|_{\rm op}\le 2\tau^{6/5}.
+$$
+
+The quarter may depend on the later choices. The log cost of preparing the population includes a term of order $K^{210000}\ln(2r+1)$. This estimate on two operator norms does not itself change the general bound on communication.
+
+
 ### Prescribed directions and asymmetric powers
 
 [The matching step](Lean/LogRank/SlalomStep.lean) reuses a single left register through a block. [Separate costs for the two registers](Lean/LogRank/Slalom.lean) allow the price on the right to come either from the span of the responses or from the Frobenius norm of the test. For an integer $k\ge0$, [symmetrizing the left tensor power](Lean/LogRank/SlalomBoost.lean) increases the permitted operator norm of the witness from $2$ to $\sqrt{3k+4}$. In the width condition the left rank exponent $E$ becomes $E(k+1)$.

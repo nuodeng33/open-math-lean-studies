@@ -152,3 +152,5 @@ public import LogRank.FrostRank
 public import LogRank.RillRank
 public import LogRank.SieveSharp
 public import LogRank.GlideAimDim
+public import LogRank.FacetFlowScale
+public import LogRank.FacetFlowJoint
