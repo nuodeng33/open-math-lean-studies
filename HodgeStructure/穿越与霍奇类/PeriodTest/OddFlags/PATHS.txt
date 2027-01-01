@@ -1,0 +1,71 @@
+import OFCusp
+import OFSlots
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["OddFlags."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``OddFlags.data ``OddFlags.Mat
+  proofChain env ``OddFlags.transfer ``OddFlags.upper
+  proofChain env ``OddFlags.data ``OddFlags.first
+  proofChain env ``OddFlags.data ``OddFlags.col
+  proofChain env ``OddFlags.data ``OddFlags.row
+  proofChain env ``OddFlags.transfer ``OddFlags.product
+  proofChain env ``OddFlags.data ``OddFlags.differential
+  proofChain env ``OddFlags.data ``OddFlags.kernel
+  proofChain env ``OddFlags.data ``OddFlags.quotient
+  proofChain env ``OddFlags.data ``OddFlags.frame
+  proofChain env ``OddFlags.data ``OddFlags.vanish
+  proofChain env ``OddFlags.data ``OddFlags.quotient_frame
+  proofChain env ``OddFlags.data ``OddFlags.frame_kernel
+  proofChain env ``OddFlags.data ``OddFlags.pencil
+  proofChain env ``OddFlags.transfer ``OddFlags.jump
+  proofChain env ``OddFlags.transfer ``OddFlags.firstPower
+  proofChain env ``OddFlags.transfer ``OddFlags.dualPower
+  proofChain env ``OddFlags.transfer ``OddFlags.readout
+  proofChain env ``OddFlags.transfer ``OddFlags.upper_pow
+  proofChain env ``OddFlags.transfer ``OddFlags.corner
+  proofChain env ``OddFlags.stencil ``OddFlags.pair
+  proofChain env ``OddFlags.stencil ``OddFlags.diag
+  proofChain env ``OddFlags.stencil ``OddFlags.cusp
+  proofChain env ``OddFlags.stencil ``OddFlags.edge
+  proofChain env ``OddFlags.stencil ``OddFlags.left
+  proofChain env ``OddFlags.stencil ``OddFlags.right
+  proofChain env ``OddFlags.stencil ``OddFlags.middle
+  proofChain env ``OddFlags.stencil ``OddFlags.ends
+  proofChain env ``OddFlags.two_flags ``OddFlags.Sq
+  proofChain env ``OddFlags.two_flags ``OddFlags.filtered_trace
+  proofChain env ``OddFlags.two_flags ``OddFlags.change
+  proofChain env ``OddFlags.two_flags ``OddFlags.delta
+  proofChain env ``OddFlags.two_flags ``OddFlags.score
+  proofChain env ``OddFlags.two_flags ``OddFlags.add_gauge
+  proofChain env ``OddFlags.two_flags ``OddFlags.common_flag
+  proofChain env ``OddFlags.two_flags ``OddFlags.split_blocks
+  proofChain env ``OddFlags.factor ``OddFlags.toeplitz
+  proofChain env ``OddFlags.factor ``OddFlags.shift
+  proofChain env ``OddFlags.factor ``OddFlags.moved
+  proofChain env ``OddFlags.factor ``OddFlags.fixed
+  proofChain env ``OddFlags.factor ``OddFlags.head
+  proofChain env ``OddFlags.factor ``OddFlags.each

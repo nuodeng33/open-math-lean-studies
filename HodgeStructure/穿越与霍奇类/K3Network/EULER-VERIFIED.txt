@@ -1,0 +1,75 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+TriadDiff e7122ec3c57cf3630c19de3336a82ba6bd6caf1686cbc0b565ebff77c3bb69d4
+TriadSimple 8a6489ce0fff77aad3d55bb4b03407ba0df2c049ba3b40c04a743e619bec1070
+TriadOpp ed2b5d034b553373ce105b7ae27c34103636a1624a28b397762b6f03955111c7
+TriadRanks c44614d3fb3a32183dc8cb638143a717ebd7cd70759a69395f417a9d275ce667
+TriadBlocks 1b98a632d66f5da6def01a7827ff8dff4ddba315e310e9c9f6bd58a9f6d0b82a
+TriadEuler 912bd47d3b804d9833d42191714401a6e896003a10a30c6b67c1f38ccfac174f
+TriadLink 3e6284a71066fce561de41ee3258e43f2847267a0e63101429cbf216179691ae
+TriadAudit 1d16e38f05a5c3189e625e8c50984b0e6f707e4ceb807f9d7c28ad38688ec05c
+'KSTriad.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.unused' depends on axioms: [propext, Quot.sound]
+'KSTriad.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.sidon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.no_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.read_occ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.unique_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.unique_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.fold_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.choose_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.equal_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.paired_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.paired_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.block_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.section_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.geometric_87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.alt_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.weight_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.alt_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.weight_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.euler_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.euler_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.all_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSTriad.one_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 30 declarations
+Clean build PASS (local files)
+Inspector 431d02cd9e3678acc928b53c10b028a40f040a5f5b6b7cd263969567d2e89c07
+KSTriad.no_collision -> KSTriad.sidon
+KSTriad.no_collision -> KSTriad.sidon -> KSTriad.squeeze
+KSTriad.no_collision -> KSTriad.sidon -> KSTriad.pick
+KSTriad.no_collision -> KSTriad.sidon -> KSTriad.squeeze -> KSTriad.unused
+KSTriad.unique_any -> KSTriad.unique_small
+KSTriad.unique_any -> KSTriad.unique_small -> KSTriad.missing
+KSTriad.unique_any -> KSTriad.unique_small -> KSTriad.missing -> KSTriad.read_occ
+KSTriad.asymmetric -> KSTriad.filled
+KSTriad.asymmetric -> KSTriad.filled -> KSTriad.read_occ
+KSTriad.one_double -> KSTriad.strict
+KSTriad.one_double -> KSTriad.strict -> KSTriad.euler_pairing
+KSTriad.one_double -> KSTriad.strict -> KSTriad.euler_pairing -> KSTriad.euler_rank
+KSTriad.one_double -> KSTriad.strict -> KSTriad.euler_pairing -> KSTriad.euler_rank -> KSTriad.weight_closed
+KSTriad.one_double -> KSTriad.strict -> KSTriad.euler_pairing -> KSTriad.euler_rank -> KSTriad.weight_closed -> KSTriad.alt_closed
+KSTriad.one_double -> KSTriad.strict -> KSTriad.euler_pairing -> KSTriad.euler_rank -> KSTriad.weight_closed -> KSTriad.weight_step
+KSTriad.one_double -> KSTriad.strict -> KSTriad.euler_pairing -> KSTriad.euler_rank -> KSTriad.weight_closed -> KSTriad.alt_closed -> KSTriad.alt_step
+KSTriad.one_double -> KSTriad.strict -> KSTriad.geometric_87
+KSTriad.one_double -> KSTriad.strict -> KSTriad.geometric_87 -> KSTriad.block_dimension
+KSTriad.one_double -> KSTriad.strict -> KSTriad.geometric_87 -> KSTriad.block_dimension -> KSTriad.paired_large
+KSTriad.one_double -> KSTriad.strict -> KSTriad.geometric_87 -> KSTriad.block_dimension -> KSTriad.paired_large -> KSTriad.paired_even
+KSTriad.one_double -> KSTriad.strict -> KSTriad.geometric_87 -> KSTriad.block_dimension -> KSTriad.paired_large -> KSTriad.paired_even -> KSTriad.equal_length
+KSTriad.one_double -> KSTriad.strict -> KSTriad.geometric_87 -> KSTriad.block_dimension -> KSTriad.paired_large -> KSTriad.paired_even -> KSTriad.equal_length -> KSTriad.choose_pair
+KSTriad.one_double -> KSTriad.strict -> KSTriad.geometric_87 -> KSTriad.block_dimension -> KSTriad.paired_large -> KSTriad.paired_even -> KSTriad.equal_length -> KSTriad.choose_pair -> KSTriad.rise
+KSTriad.one_double -> KSTriad.strict -> KSTriad.geometric_87 -> KSTriad.block_dimension -> KSTriad.paired_large -> KSTriad.paired_even -> KSTriad.equal_length -> KSTriad.choose_pair -> KSTriad.rise -> KSTriad.step
+KSTriad.one_double -> KSTriad.strict -> KSTriad.geometric_87 -> KSTriad.block_dimension -> KSTriad.paired_large -> KSTriad.paired_even -> KSTriad.equal_length -> KSTriad.choose_pair -> KSTriad.fold_half
+KSTriad.all_slots -> KSTriad.strict
+Proof term paths PASS: 26
+Local module replay PASS 8
+leanchecker --fresh TriadAudit
+replaying TriadAudit with --fresh
+Kernel replay PASS

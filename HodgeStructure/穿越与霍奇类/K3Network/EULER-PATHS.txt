@@ -1,0 +1,55 @@
+import TriadAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSTriad." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSTriad."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSTriad.no_collision ``KSTriad.sidon
+  proofChain env ``KSTriad.no_collision ``KSTriad.squeeze
+  proofChain env ``KSTriad.no_collision ``KSTriad.pick
+  proofChain env ``KSTriad.no_collision ``KSTriad.unused
+  proofChain env ``KSTriad.unique_any ``KSTriad.unique_small
+  proofChain env ``KSTriad.unique_any ``KSTriad.missing
+  proofChain env ``KSTriad.unique_any ``KSTriad.read_occ
+  proofChain env ``KSTriad.asymmetric ``KSTriad.filled
+  proofChain env ``KSTriad.asymmetric ``KSTriad.read_occ
+  proofChain env ``KSTriad.one_double ``KSTriad.strict
+  proofChain env ``KSTriad.one_double ``KSTriad.euler_pairing
+  proofChain env ``KSTriad.one_double ``KSTriad.euler_rank
+  proofChain env ``KSTriad.one_double ``KSTriad.weight_closed
+  proofChain env ``KSTriad.one_double ``KSTriad.alt_closed
+  proofChain env ``KSTriad.one_double ``KSTriad.weight_step
+  proofChain env ``KSTriad.one_double ``KSTriad.alt_step
+  proofChain env ``KSTriad.one_double ``KSTriad.geometric_87
+  proofChain env ``KSTriad.one_double ``KSTriad.block_dimension
+  proofChain env ``KSTriad.one_double ``KSTriad.paired_large
+  proofChain env ``KSTriad.one_double ``KSTriad.paired_even
+  proofChain env ``KSTriad.one_double ``KSTriad.equal_length
+  proofChain env ``KSTriad.one_double ``KSTriad.choose_pair
+  proofChain env ``KSTriad.one_double ``KSTriad.rise
+  proofChain env ``KSTriad.one_double ``KSTriad.step
+  proofChain env ``KSTriad.one_double ``KSTriad.fold_half
+  proofChain env ``KSTriad.all_slots ``KSTriad.strict

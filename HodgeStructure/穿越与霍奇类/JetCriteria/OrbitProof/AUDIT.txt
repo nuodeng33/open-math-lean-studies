@@ -1,0 +1,63 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+OrbitTurn fb260c758118c8dda374f5ef28a7c25c2478aeb4bab9254a1cadaedad3115fb7
+OrbitMetric 917f2302d24fc1f1c2500558208862fb1778ef2a05f410998eece9e69132208c
+OrbitTable 00aa0a95be7354b8eec298fa319bba373598a9af4a25bb5e00c85d745242358a
+OrbitNorm 90180a8ec8e55ddf4aeaa6acda370f93fe88f7b79279ac7c725c7675ad3b2b76
+OrbitLabel d8e7b94420cd33286c16b4b1856830a25d16274c9c533423b0135581cfab33ca
+OrbitArc 373a5ba2153d32a93bc212fa72938f6bab70281a55d20778085e722c934b7b86
+OrbitPencil 0b56d3d5a3d77f05899d785fcbed6cd219ad433feba68b80b223ac258c43c3df
+OrbitNet 0d67e7c18e6bc76c16b11a8a1b2b8c2617bfd016f6b0cf44ab2fd6e8bc20f74a
+OrbitAudit 85ce4e5d54133114bf67e54ffcfb5c9974e24951775d9f20525a53060f891bb8
+'OrbitTurn.twist' does not depend on any axioms
+'OrbitTurn.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitTurn.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitMetric.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitMetric.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitTable.four' depends on axioms: [propext]
+'OrbitTable.six' depends on axioms: [propext]
+'OrbitTable.back' depends on axioms: [propext]
+'OrbitTable.allTerms' depends on axioms: [propext]
+'OrbitNorm.sumBase' depends on axioms: [propext]
+'OrbitNorm.onKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNorm.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitLabel.sums' does not depend on any axioms
+'OrbitLabel.allPicks' does not depend on any axioms
+'OrbitLabel.distinct' does not depend on any axioms
+'OrbitLabel.members' depends on axioms: [propext, Classical.choice]
+'OrbitLabel.flip' does not depend on any axioms
+'OrbitArc.endSheets' does not depend on any axioms
+'OrbitArc.crossings' depends on axioms: [propext, Classical.choice]
+'OrbitArc.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitArc.noJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitPencil.tripleRamification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitPencil.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitPencil.closedForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitPencil.unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitPencil.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNet.hesse' depends on axioms: [propext, Quot.sound]
+'OrbitNet.singular' depends on axioms: [propext, Quot.sound]
+'OrbitNet.product' depends on axioms: [propext, Quot.sound]
+'OrbitNet.finalPlane' depends on axioms: [propext, Quot.sound]
+'OrbitNet.scalar' depends on axioms: [propext]
+Axiom audit PASS: 31 declarations
+Clean build PASS (local files)
+Inspector 7bfb599609cb9342dc25cdc815fdad41699f2aad4d040661111a87a74a4f3553
+OrbitTurn.detect -> OrbitTurn.twist
+OrbitTurn.detect -> OrbitTurn.read
+OrbitMetric.weighted -> OrbitMetric.three
+OrbitTable.allTerms -> OrbitTable.four
+OrbitTable.allTerms -> OrbitTable.six
+OrbitTable.allTerms -> OrbitTable.back
+OrbitNorm.matching -> OrbitNorm.onKernel
+OrbitArc.noJoint -> OrbitArc.consecutive
+OrbitPencil.closedForm -> OrbitPencil.tripleRamification
+OrbitPencil.closedForm -> OrbitPencil.standard
+OrbitPencil.parameters -> OrbitPencil.unstable
+Proof term paths PASS: 11
+Local module replay PASS 9
+leanchecker --fresh OrbitAudit
+replaying OrbitAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3006

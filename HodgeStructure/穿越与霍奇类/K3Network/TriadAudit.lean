@@ -1,0 +1,32 @@
+import TriadLink
+
+#print axioms KSTriad.pick
+#print axioms KSTriad.unused
+#print axioms KSTriad.squeeze
+#print axioms KSTriad.sidon
+#print axioms KSTriad.no_collision
+#print axioms KSTriad.read_occ
+#print axioms KSTriad.missing
+#print axioms KSTriad.unique_small
+#print axioms KSTriad.unique_any
+#print axioms KSTriad.filled
+#print axioms KSTriad.asymmetric
+#print axioms KSTriad.step
+#print axioms KSTriad.rise
+#print axioms KSTriad.fold_half
+#print axioms KSTriad.choose_pair
+#print axioms KSTriad.equal_length
+#print axioms KSTriad.paired_even
+#print axioms KSTriad.paired_large
+#print axioms KSTriad.block_dimension
+#print axioms KSTriad.section_dimension
+#print axioms KSTriad.geometric_87
+#print axioms KSTriad.alt_step
+#print axioms KSTriad.weight_step
+#print axioms KSTriad.alt_closed
+#print axioms KSTriad.weight_closed
+#print axioms KSTriad.euler_rank
+#print axioms KSTriad.euler_pairing
+#print axioms KSTriad.strict
+#print axioms KSTriad.all_slots
+#print axioms KSTriad.one_double

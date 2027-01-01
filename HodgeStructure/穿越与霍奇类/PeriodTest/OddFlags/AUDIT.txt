@@ -1,0 +1,106 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+OFFrames b146b300a0ce58d72c233f5c7ef3c257efbb8b1a4e6b47bf06026042dc6b9a07
+OFRead cb3995cc91713850437c8cd867de82602ce99cfa847d55744ed1fff6200c00b4
+OFCusp 22aefc7703de1c62f5b943f9f7e01d1bb6df74d7fd074032edc4347f262db496
+OFGauge 8bcaee160df1491921f5f0ae2e8631ca3d769d2bc6769efbace33f2a378b749e
+OFSlots b93e00fd8c6195867d441aa98a681219856f37a0f5cdcf45993b8fa30a1060d0
+OFAudit 0701434bf08df496223c9e08b18dc5982f982e2253c1021221f5233ed46328a8
+'OddFlags.Mat' does not depend on any axioms
+'OddFlags.upper' depends on axioms: [propext, Quot.sound]
+'OddFlags.first' depends on axioms: [propext, Quot.sound]
+'OddFlags.col' depends on axioms: [propext, Quot.sound]
+'OddFlags.row' depends on axioms: [propext, Quot.sound]
+'OddFlags.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.differential' does not depend on any axioms
+'OddFlags.kernel' depends on axioms: [propext, Quot.sound]
+'OddFlags.quotient' depends on axioms: [propext, Quot.sound]
+'OddFlags.frame' depends on axioms: [propext, Quot.sound]
+'OddFlags.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.quotient_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.frame_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.jump' depends on axioms: [propext]
+'OddFlags.firstPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.dualPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.upper_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.pair' depends on axioms: [propext, Quot.sound]
+'OddFlags.diag' depends on axioms: [propext, Quot.sound]
+'OddFlags.cusp' depends on axioms: [propext, Quot.sound]
+'OddFlags.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.stencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.Sq' does not depend on any axioms
+'OddFlags.filtered_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.add_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.common_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.split_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.two_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.toeplitz' does not depend on any axioms
+'OddFlags.shift' does not depend on any axioms
+'OddFlags.moved' does not depend on any axioms
+'OddFlags.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFlags.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 47 declarations
+Clean build PASS (local files)
+Inspector 04e9444d5839a6360b4d8ee87ac3e6e11fca6f18e8120c3c0bbff76f96cb3a4d
+OddFlags.data -> OddFlags.Mat
+OddFlags.transfer -> OddFlags.upper
+OddFlags.data -> OddFlags.frame -> OddFlags.first
+OddFlags.data -> OddFlags.col
+OddFlags.data -> OddFlags.row
+OddFlags.transfer -> OddFlags.product
+OddFlags.data -> OddFlags.differential
+OddFlags.data -> OddFlags.kernel
+OddFlags.data -> OddFlags.quotient
+OddFlags.data -> OddFlags.frame
+OddFlags.data -> OddFlags.vanish
+OddFlags.data -> OddFlags.quotient_frame
+OddFlags.data -> OddFlags.frame_kernel
+OddFlags.data -> OddFlags.pencil
+OddFlags.transfer -> OddFlags.jump
+OddFlags.transfer -> OddFlags.firstPower
+OddFlags.transfer -> OddFlags.dualPower
+OddFlags.transfer -> OddFlags.readout
+OddFlags.transfer -> OddFlags.upper_pow
+OddFlags.transfer -> OddFlags.corner
+OddFlags.stencil -> OddFlags.pair
+OddFlags.stencil -> OddFlags.diag
+OddFlags.stencil -> OddFlags.cusp
+OddFlags.stencil -> OddFlags.edge
+OddFlags.stencil -> OddFlags.left
+OddFlags.stencil -> OddFlags.right
+OddFlags.stencil -> OddFlags.middle
+OddFlags.stencil -> OddFlags.ends
+OddFlags.two_flags -> OddFlags.Sq
+OddFlags.two_flags -> OddFlags.common_flag -> OddFlags.filtered_trace
+OddFlags.two_flags -> OddFlags.change
+OddFlags.two_flags -> OddFlags.delta
+OddFlags.two_flags -> OddFlags.score
+OddFlags.two_flags -> OddFlags.add_gauge
+OddFlags.two_flags -> OddFlags.common_flag
+OddFlags.two_flags -> OddFlags.split_blocks
+OddFlags.factor -> OddFlags.moved -> OddFlags.toeplitz
+OddFlags.factor -> OddFlags.moved -> OddFlags.shift
+OddFlags.factor -> OddFlags.moved
+OddFlags.factor -> OddFlags.fixed
+OddFlags.factor -> OddFlags.head
+OddFlags.factor -> OddFlags.each
+Proof term paths PASS: 42
+Local module replay PASS 6
+leanchecker --fresh OFAudit
+replaying OFAudit with --fresh
+Kernel replay PASS
