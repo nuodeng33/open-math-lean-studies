@@ -1,0 +1,37 @@
+Clean Lean 4.37.1 builds of earlier LogRank source snapshots
+Each entry covers exactly the named source commit. Later files are outside its scope.
+The hashes refer to the raw local logs. The lines below them are excerpts.
+Use the named commit and its LogRank/Lean/verify.py with --fresh to reproduce the checks.
+
+Source c98c327c5ebd44a2bd4eddeba116f6e8c0571d64
+Manifest SHA256 eb8244424b4cefbf620fc58c45d632c8ce1551e47922134f9cf5e6a2a3e9dae9
+lake-audit.log SHA256 730d41e3f657bd41e537e0f8fe6373fe145959925103e0de907648ac501fce68
+lake.log SHA256 00c8737cd762cbe11a20cfd5ea28dddd59bddaaa2f50ab1c7e9c55c02e8fadec
+strict.log SHA256 195df31d0ef0de2008edeb312e067474fda5131dd13be0e051fa61a77b59fe42
+2027-01-01T18:25:28+00:00 Compiling --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+'LogRank.FrostRun.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 3484 modules, 29023 declarations, 23102 theorem constants
+2027-01-01T20:54:34+00:00 Replaying local modules with leanchecker -v
+2027-01-01T23:36:41+00:00 Replaying all imports with leanchecker -v --fresh LogRank
+replaying LogRank with --fresh
+2027-01-01T23:45:02+00:00 Replay complete. Local object hashes unchanged.
+Verified 3484 modules and their proof dependencies.
+
+Source bb0140f8fc238318f96e947f8eff290f50b048fa
+Manifest SHA256 a7cdda82e3245902ead6f1737e0fd37aefe4538b100f7180a8ef9fdd7eda0ec4
+lake-audit.log SHA256 d63377f51ebc0ee6e4c77d2b1027a4c5d2ce4be18abfde63f84720b0a93c532a
+lake.log SHA256 250fee3078a48667182523a792212744211cbbcd45b928619d2f90274a38b33b
+strict.log SHA256 3976a0eeaa3ffb448811cbd5fefb877fdf2091e876486fc27b0dd79ff6ccdb95
+2027-01-01T19:24:46+00:00 Compiling --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+'LogRank.FrostRun.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.RillRun.standard_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 3527 modules, 29393 declarations, 23405 theorem constants
+2027-01-01T22:05:21+00:00 Replaying local modules with leanchecker -v
+2027-01-02T00:42:22+00:00 Replaying all imports with leanchecker -v --fresh LogRank
+replaying LogRank with --fresh
+2027-01-02T00:51:11+00:00 Replay complete. Local object hashes unchanged.
+Verified 3527 modules and their proof dependencies.
