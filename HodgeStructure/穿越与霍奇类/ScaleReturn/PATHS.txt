@@ -1,0 +1,85 @@
+import ScaleReturnExit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ScaleReturn."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.missing_point
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.expected_lower
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.choose_avoiding
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.shared_projection
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.plateau
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.also_below
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.two_scales
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.component_plateau
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.total_mono
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.shared_plateau
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.radius_zero
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.radius_next
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.radius_mono
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.radius_base
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.radius_double
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.tail_small
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.recover
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.reach_mono
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.bounded_slow
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.round_bound
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.spare_reach
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.slow_witness
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.cost_escape
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.escape_nearly_everywhere
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.null_slow
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.exponential_margin
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.volume_cover
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.series
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.summable_cover
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.zero_budget_locus
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.patch
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.all_tests
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.universal_test
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.get_witness
+  proofChain env ``ScaleReturn.through_levels ``ScaleReturn.reduce_family
+  proofChain env ``ScaleReturn.one_patch ``ScaleReturn.patch
+  proofChain env ``ScaleReturn.one_patch ``ScaleReturn.null_slow
+  proofChain env ``ScaleReturn.one_patch ``ScaleReturn.zero_budget_locus
+  proofChain env ``ScaleReturn.one_patch ``ScaleReturn.get_witness
+  proofChain env ``ScaleReturn.one_patch ``ScaleReturn.recover
+  proofChain env ``ScaleReturn.one_patch ``ScaleReturn.expected_lower
+  proofChain env ``ScaleReturn.one_patch ``ScaleReturn.shared_plateau
+  proofChain env ``ScaleReturn.one_patch ``ScaleReturn.exponential_margin
+  proofChain env ``ScaleReturn.one_patch ``ScaleReturn.round_bound
+  proofChain env ``ScaleReturn.half_finite ``ScaleReturn.finite_limit
+  proofChain env ``ScaleReturn.half_finite ``ScaleReturn.power_returns
+  proofChain env ``ScaleReturn.half_finite ``ScaleReturn.eventual_floor
+  proofChain env ``ScaleReturn.no_finite ``ScaleReturn.missing_limit
+  proofChain env ``ScaleReturn.no_finite ``ScaleReturn.power_returns
+  proofChain env ``ScaleReturn.no_finite ``ScaleReturn.eventual_floor
+  proofChain env ``ScaleReturn.integer_barrier ``ScaleReturn.eventual_floor
+  proofChain env ``ScaleReturn.critical ``ScaleReturn.rate_gap
+  proofChain env ``ScaleReturn.cost_forces ``ScaleReturn.cost_escape
+  proofChain env ``ScaleReturn.cost_forces ``ScaleReturn.slow_witness
+  proofChain env ``ScaleReturn.cost_forces ``ScaleReturn.spare_reach
+  proofChain env ``ScaleReturn.cost_forces ``ScaleReturn.round_bound

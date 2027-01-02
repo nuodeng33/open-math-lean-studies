@@ -1,0 +1,44 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+OuterAlign ec8223c31c2e3764fbe8dfbd1f2fda9fc3f6328e9daee46f5ffe09436bb1ea3c
+OuterCombine 254dfb9c75c733d24f0802d5d7cc9011712eaa8dcc2afea373c59c36718870ea
+OuterVolume c9e8272dea47995046a6a0f3be17d9618194f1548bd24e75e1ee9d43395fcfc4
+OuterTwin 129953937c8133db3d2dba0a99206d1324905f36b32d3ba9f2c6a25cd326e0cb
+OuterChange bdf021adc0cf30c662504d9232ed46e63ab24f12e73ebc958b119170d1a5ef5c
+OuterWeight 46eaf89882d04f616301463ed370b2094d8b55df0be0340c3b8ba2e06ae22114
+OuterAudit 8394dac5a5fc24eae31e13139d98bce68a11ae32640e87510937f57727054f87
+'Outer.face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outer.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outer.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outer.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outer.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outer.each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outer.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outer.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outer.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outer.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outer.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outer.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outer.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outer.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 14 declarations
+Clean build PASS (local files)
+Inspector 17605d91a9c3dfbedd3d4b077d1077758733005f3756079f0bf3caf05afd9213
+Outer.volume -> Outer.each -> Outer.align -> Outer.face
+Outer.volume -> Outer.each -> Outer.align -> Outer.value
+Outer.volume -> Outer.each -> Outer.align
+Outer.square -> Outer.common -> Outer.collect
+Outer.square -> Outer.common
+Outer.volume -> Outer.each
+Outer.square -> Outer.two
+Outer.price -> Outer.reverse -> Outer.compose
+Outer.price -> Outer.reverse -> Outer.fixed
+Outer.price -> Outer.reverse
+Outer.price -> Outer.scaled
+Proof term paths PASS: 11
+Local module replay PASS 7
+leanchecker --fresh OuterAudit
+replaying OuterAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3834

@@ -1,0 +1,144 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ScaleReturnChoice eed2ae646ed844df0bdd598f0755360f4926538d968d4d16843dd26c64c86424
+ScaleReturnAverage 263a66e2db66b9c7dbd20ef7ec95579ea21114088fe87a78d7c5a7685d3d0785
+ScaleReturnSelect b645fe4db0550fe6f83c92a49c0ffcb3edd59d85b67bd679c5cd98694314fc0c
+ScaleReturnJump 7c7cf5ae64be23a54a5606e990f3f4edde8e187ac12cb3ef46f45af42a4d48ab
+ScaleReturnFreeze 00ee09525770884badb1ccdcb7245bf452dac53530b81fa29f7dfc028bdf944b
+ScaleReturnPartition e2b254aa405ccf95c62a304b82591aed768e16c8fe38826adb43e641a92771eb
+ScaleReturnCount 299054ff5d9d5cd8411a9013f3b2c29f3a0af787817d142bed39f0dccceae3fe
+ScaleReturnRadii 4c3c7eb6d70572229334fb1b6d0088589e44d1cb07ebc86aee9193c6e339f259
+ScaleReturnError e3a07ba3fb3546d46ccad4a0ba781a5ef5be8f5cb5ac8f74e7ed96c8e5e9e694
+ScaleReturnTransfer f43714a778252442a36cbe7f2f0d41d94c1510b5a9ff45d54ea4149dc42c17f9
+ScaleReturnInteger 357b53ef43d73667519df42e1eeb1c0fb668f31c27e7c038378d137f609d975c
+ScaleReturnBoundary 7dc5800cb1c0e0484406bcbe42f1ea30b3537d1f0592fe82f91e33555b2ab149
+ScaleReturnExact 58cfa1df2a970b433bf64c0b13f392e1528ab0573946562790fbb426b58c3bf2
+ScaleReturnCritical d9e2e49695fb01e01423befdeae0c7e690a03cc9dd5e38bd8e2ef9bfb33d1963
+ScaleReturnGrowth e6702e4b9703cc3af9968602df592a2c2ff7789c28e273df48490caa029183e7
+ScaleReturnTiny a45b0ce0149b1bbbc572f574ff83c9869afd9ed51b58aecb3b8e31961ce01c9d
+ScaleReturnEscape 273c2b2020f407472b7b7f28af06ce4b8e2ce011de13d831f7be56fd158d5d7f
+ScaleReturnAlmost de132111c4662c29dd4097834fe59d5b13c9c085a6cfa6fd5d445415f0c07a31
+ScaleReturnVolume e17076eec012ef0877d438f2fbecd7a7cee07d2ab85edb4c15a30d6087739b01
+ScaleReturnCover 6f8c5afcbc278f35f63cafcb4ac92fe275806a279b88f9172a061c225f7a1a63
+ScaleReturnSeries bb90ff46f7b3cd5be9091361350d07b6e45b74acf31f72b4e4c0c5b58439e2de
+ScaleReturnLocus 9f314586f898e53327532be72c2812ce9b4a689279c2b36036a06802bc075b5d
+ScaleReturnFamily 948a02dfda3aaf7ce191051203b26f175469111fde0d25129d71c648789be029
+ScaleReturnUniversal c1d7227b999ec7555363b9828b2e9c4de88a2432cde5aea7767d6a483222392a
+ScaleReturnGap 55520209b029169a03fefbcad9e6159a8fba55be4110974b62057af1c1626b76
+ScaleReturnQuantify 3155e1dad8d8c651c7aecd5362a5c5c908e7551d389b5350da0b6faa327ffeba
+ScaleReturnExit e6cc17f8649fccba566f23b60cdf501b67caf5100a25d5d305f10687e4c0d8ab
+ScaleReturnAudit 2600ddaa15fc6df600e384814617745b03f3fe68c799976271528e53767909e1
+'ScaleReturn.missing_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.expected_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.choose_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.shared_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.also_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.two_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.signed_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.component_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.total_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.shared_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.radius_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.radius_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.radius_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.radius_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.radius_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.tail_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.eventual_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.integer_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.missing_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.finite_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.power_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.half_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.no_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.rate_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.reach_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.bounded_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.round_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.spare_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.slow_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.cost_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.cost_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.escape_nearly_everywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.null_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.exponential_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.volume_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.summable_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.zero_budget_locus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.all_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.universal_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.get_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.reduce_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.through_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleReturn.one_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 49 declarations
+Clean build PASS (local files)
+Inspector 964e219bbcf8b31b61d4ce517b684a531ffd667f5435fe9a494d3b296847a840
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.shared_plateau -> ScaleReturn.two_scales -> ScaleReturn.shared_projection -> ScaleReturn.choose_avoiding -> ScaleReturn.missing_point
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.shared_plateau -> ScaleReturn.two_scales -> ScaleReturn.shared_projection -> ScaleReturn.choose_avoiding -> ScaleReturn.expected_lower
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.shared_plateau -> ScaleReturn.two_scales -> ScaleReturn.shared_projection -> ScaleReturn.choose_avoiding
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.shared_plateau -> ScaleReturn.two_scales -> ScaleReturn.shared_projection
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.shared_plateau -> ScaleReturn.two_scales -> ScaleReturn.also_below -> ScaleReturn.plateau
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.shared_plateau -> ScaleReturn.two_scales -> ScaleReturn.also_below
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.shared_plateau -> ScaleReturn.two_scales
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.shared_plateau -> ScaleReturn.component_plateau
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.shared_plateau -> ScaleReturn.total_mono
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.shared_plateau
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.radius_base -> ScaleReturn.radius_zero
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.radius_double -> ScaleReturn.radius_next
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.radius_mono
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.radius_base
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.radius_double
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.tail_small
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness -> ScaleReturn.recover
+ScaleReturn.through_levels -> ScaleReturn.universal_test -> ScaleReturn.bounded_slow -> ScaleReturn.reach_mono
+ScaleReturn.through_levels -> ScaleReturn.universal_test -> ScaleReturn.bounded_slow
+ScaleReturn.through_levels -> ScaleReturn.universal_test -> ScaleReturn.all_tests -> ScaleReturn.patch -> ScaleReturn.zero_budget_locus -> ScaleReturn.null_slow -> ScaleReturn.escape_nearly_everywhere -> ScaleReturn.cost_escape -> ScaleReturn.slow_witness -> ScaleReturn.spare_reach -> ScaleReturn.round_bound
+ScaleReturn.through_levels -> ScaleReturn.universal_test -> ScaleReturn.all_tests -> ScaleReturn.patch -> ScaleReturn.zero_budget_locus -> ScaleReturn.null_slow -> ScaleReturn.escape_nearly_everywhere -> ScaleReturn.cost_escape -> ScaleReturn.slow_witness -> ScaleReturn.spare_reach
+ScaleReturn.through_levels -> ScaleReturn.universal_test -> ScaleReturn.all_tests -> ScaleReturn.patch -> ScaleReturn.zero_budget_locus -> ScaleReturn.null_slow -> ScaleReturn.escape_nearly_everywhere -> ScaleReturn.cost_escape -> ScaleReturn.slow_witness
+ScaleReturn.through_levels -> ScaleReturn.universal_test -> ScaleReturn.all_tests -> ScaleReturn.patch -> ScaleReturn.zero_budget_locus -> ScaleReturn.null_slow -> ScaleReturn.escape_nearly_everywhere -> ScaleReturn.cost_escape
+ScaleReturn.through_levels -> ScaleReturn.universal_test -> ScaleReturn.all_tests -> ScaleReturn.patch -> ScaleReturn.zero_budget_locus -> ScaleReturn.null_slow -> ScaleReturn.escape_nearly_everywhere
+ScaleReturn.through_levels -> ScaleReturn.universal_test -> ScaleReturn.all_tests -> ScaleReturn.patch -> ScaleReturn.zero_budget_locus -> ScaleReturn.null_slow
+ScaleReturn.through_levels -> ScaleReturn.universal_test -> ScaleReturn.all_tests -> ScaleReturn.patch -> ScaleReturn.zero_budget_locus -> ScaleReturn.summable_cover -> ScaleReturn.exponential_margin
+ScaleReturn.through_levels -> ScaleReturn.universal_test -> ScaleReturn.all_tests -> ScaleReturn.patch -> ScaleReturn.zero_budget_locus -> ScaleReturn.summable_cover -> ScaleReturn.volume_cover
+ScaleReturn.through_levels -> ScaleReturn.universal_test -> ScaleReturn.all_tests -> ScaleReturn.patch -> ScaleReturn.zero_budget_locus -> ScaleReturn.summable_cover -> ScaleReturn.series
+ScaleReturn.through_levels -> ScaleReturn.universal_test -> ScaleReturn.all_tests -> ScaleReturn.patch -> ScaleReturn.zero_budget_locus -> ScaleReturn.summable_cover
+ScaleReturn.through_levels -> ScaleReturn.universal_test -> ScaleReturn.all_tests -> ScaleReturn.patch -> ScaleReturn.zero_budget_locus
+ScaleReturn.through_levels -> ScaleReturn.universal_test -> ScaleReturn.all_tests -> ScaleReturn.patch
+ScaleReturn.through_levels -> ScaleReturn.universal_test -> ScaleReturn.all_tests
+ScaleReturn.through_levels -> ScaleReturn.universal_test
+ScaleReturn.through_levels -> ScaleReturn.reduce_family -> ScaleReturn.get_witness
+ScaleReturn.through_levels -> ScaleReturn.reduce_family
+ScaleReturn.one_patch -> ScaleReturn.patch
+ScaleReturn.one_patch -> ScaleReturn.patch -> ScaleReturn.zero_budget_locus -> ScaleReturn.null_slow
+ScaleReturn.one_patch -> ScaleReturn.patch -> ScaleReturn.zero_budget_locus
+ScaleReturn.one_patch -> ScaleReturn.get_witness
+ScaleReturn.one_patch -> ScaleReturn.get_witness -> ScaleReturn.recover
+ScaleReturn.one_patch -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.shared_plateau -> ScaleReturn.two_scales -> ScaleReturn.shared_projection -> ScaleReturn.choose_avoiding -> ScaleReturn.expected_lower
+ScaleReturn.one_patch -> ScaleReturn.get_witness -> ScaleReturn.recover -> ScaleReturn.shared_plateau
+ScaleReturn.one_patch -> ScaleReturn.patch -> ScaleReturn.zero_budget_locus -> ScaleReturn.summable_cover -> ScaleReturn.exponential_margin
+ScaleReturn.one_patch -> ScaleReturn.patch -> ScaleReturn.zero_budget_locus -> ScaleReturn.null_slow -> ScaleReturn.escape_nearly_everywhere -> ScaleReturn.cost_escape -> ScaleReturn.slow_witness -> ScaleReturn.spare_reach -> ScaleReturn.round_bound
+ScaleReturn.half_finite -> ScaleReturn.finite_limit
+ScaleReturn.half_finite -> ScaleReturn.power_returns
+ScaleReturn.half_finite -> ScaleReturn.finite_limit -> ScaleReturn.eventual_floor
+ScaleReturn.no_finite -> ScaleReturn.missing_limit
+ScaleReturn.no_finite -> ScaleReturn.power_returns
+ScaleReturn.no_finite -> ScaleReturn.missing_limit -> ScaleReturn.eventual_floor
+ScaleReturn.integer_barrier -> ScaleReturn.eventual_floor
+ScaleReturn.critical -> ScaleReturn.rate_gap
+ScaleReturn.cost_forces -> ScaleReturn.cost_escape
+ScaleReturn.cost_forces -> ScaleReturn.cost_escape -> ScaleReturn.slow_witness
+ScaleReturn.cost_forces -> ScaleReturn.cost_escape -> ScaleReturn.slow_witness -> ScaleReturn.spare_reach
+ScaleReturn.cost_forces -> ScaleReturn.cost_escape -> ScaleReturn.slow_witness -> ScaleReturn.spare_reach -> ScaleReturn.round_bound
+Proof term paths PASS: 56
+Local module replay PASS 28
+leanchecker --fresh ScaleReturnAudit
+replaying ScaleReturnAudit with --fresh
+Kernel replay PASS
