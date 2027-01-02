@@ -52,3 +52,40 @@ PASS 3570 modules, 29675 declarations, 23617 theorem constants
 replaying LogRank with --fresh
 2027-01-02T02:26:22+00:00 Replay complete. Local object hashes unchanged.
 Verified 3570 modules and their proof dependencies.
+
+Source 38b6748e2b6a4deddb3387d0fd9b33ca9b90ed2a
+Manifest SHA256 bc6a028fde28664d0e9324b59986a4b263e1d10eff80c7807d78d030104ed7d1
+lake-audit.log SHA256 871df1ff85e49255cde0f084c0d615a1a8ad85f5cec90d2b2ff89a17bd67210d
+lake.log SHA256 254379e5d617b9f465c77bc35c774b436ce188717df0920ee4f869a4d421cfa8
+strict.log SHA256 13d7a561fd098b2b67dcd3fefa8df12059506658bfe36e7b904cf7f3c2abb44e
+2027-01-01T23:45:18+00:00 Compiling --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+'LogRank.FrostRun.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.RillRun.standard_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.River.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 3858 modules, 31565 declarations, 25114 theorem constants
+2027-01-02T02:30:44+00:00 Replaying local modules with leanchecker -v
+2027-01-02T05:18:15+00:00 Replaying all imports with leanchecker -v --fresh LogRank
+replaying LogRank with --fresh
+2027-01-02T05:26:00+00:00 Replay complete. Local object hashes unchanged.
+Verified 3858 modules and their proof dependencies.
+
+Source 33f8114a3aecd302e0e44ede38eea5a7e212893f
+Manifest SHA256 15852d0c475a6e85259c0427b776e7502731f247129c435ef520d30a1aaa2f40
+lake-audit.log SHA256 55c06733de62c996469e93b6d9c33fc59937b2e55a4bc31f83852f7af687f1c5
+lake.log SHA256 ad3584520574475d14fad3284fd5401ac6bd4b8ffa21c0fd970980b1b3c60440
+strict.log SHA256 34f0f8656efa9a5467e49769d21bc58002c731ef40ad41ab2175f78c6ede91f9
+2027-01-02T00:51:38+00:00 Compiling --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+'LogRank.FrostRun.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.RillRun.standard_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.River.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Drift.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 3883 modules, 31718 declarations, 25226 theorem constants
+2027-01-02T03:38:44+00:00 Replaying local modules with leanchecker -v
+2027-01-02T06:15:42+00:00 Replaying all imports with leanchecker -v --fresh LogRank
+replaying LogRank with --fresh
+2027-01-02T06:23:09+00:00 Replay complete. Local object hashes unchanged.
+Verified 3883 modules and their proof dependencies.
