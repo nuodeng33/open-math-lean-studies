@@ -853,6 +853,7 @@ For earlier completed full replays see Verification/fresh-replays.txt.
 'LogRank.Mica.select' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Mica.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Adjoin.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Fold.screened_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4963,6 +4964,33 @@ MODULE LogRank.Adjoin
 MODULE LogRank.MicaBalance
 MODULE LogRank.MicaDeck
 MODULE LogRank.MicaRank
+MODULE LogRank.NimbusTransfer
+MODULE LogRank.NimbusLeak
+MODULE LogRank.NimbusRead
+MODULE LogRank.NimbusScore
+MODULE LogRank.HelioBase
+MODULE LogRank.HelioSupport
+MODULE LogRank.HelioTurn
+MODULE LogRank.HelioAxis
+MODULE LogRank.HelioBand
+MODULE LogRank.HelioGram
+MODULE LogRank.HelioClock
+MODULE LogRank.Helio
+MODULE LogRank.AdjoinPlusDouglas
+MODULE LogRank.AdjoinPlusOrder
+MODULE LogRank.NimbusRootBase
+MODULE LogRank.NimbusRootMean
+MODULE LogRank.NimbusRoot
+MODULE LogRank.NimbusDuo
+MODULE LogRank.AdjoinPlusBounds
+MODULE LogRank.AdjoinPlusPair
+MODULE LogRank.AdjoinPlusClock
+MODULE LogRank.AdjoinPlusRoot
+MODULE LogRank.AdjoinPlusScalar
+MODULE LogRank.AdjoinPlus
+MODULE LogRank.NimbusControl
+MODULE LogRank.NimbusDeck
+MODULE LogRank.NimbusRank
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -17147,4 +17175,19 @@ PROOF LogRank.Adjoin.every -> LogRank.Adjoin.pair_screen
 PROOF LogRank.Adjoin.every -> LogRank.Adjoin.unscale
 PROOF LogRank.Adjoin.every -> LogRank.Adjoin.rectangular
 PROOF LogRank.Adjoin.every -> LogRank.Adjoin.polar
-PASS 4111 modules, 33077 declarations, 26328 theorem constants
+EXCLUDES LogRank.Fold.screened_rank -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Fold.screened_rank -> LogRank.Oriole.standard_all
+EXCLUDES LogRank.Fold.screened_rank -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Fold.screened_rank -> LogRank.Fold.selected_rank
+PROOF LogRank.Fold.screened_rank -> LogRank.Nimbus.controls
+PROOF LogRank.Fold.screened_rank -> LogRank.Nimbus.duo
+PROOF LogRank.Fold.screened_rank -> LogRank.NimbusRoot.combined
+PROOF LogRank.Fold.screened_rank -> LogRank.Nimbus.scale_score
+PROOF LogRank.Fold.screened_rank -> LogRank.Nimbus.ceiling_read
+PROOF LogRank.Fold.screened_rank -> LogRank.Skylark.subspace
+PROOF LogRank.Fold.screened_rank -> LogRank.Helio.selected_rotation
+PROOF LogRank.Fold.screened_rank -> LogRank.Helio.slab_support
+PROOF LogRank.Fold.screened_rank -> LogRank.AdjoinPlus.ordered
+PROOF LogRank.Fold.screened_rank -> LogRank.Mica.pair
+PROOF LogRank.Fold.screened_rank -> LogRank.Mica.select
+PASS 4138 modules, 33208 declarations, 26437 theorem constants

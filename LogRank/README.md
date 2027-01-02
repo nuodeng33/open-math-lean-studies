@@ -57,6 +57,23 @@ The proof uses the following steps.
 * After [refitting](Lean/LogRank/OrioleFit.lean) and [clipping](Lean/LogRank/OrioleBlocks.lean), the usual rank descent gives an actual protocol. [Choose the square parameter from the rank](Lean/LogRank/Dawn.lean) so that $n$ is comparable to $\sqrt{\log J}$. The [ratio](Lean/LogRank/OrioleCoefficient.lean) is $\sqrt8\,(n+10)/(n-2)$, giving the claimed additive error.
 
 
+### An absolute estimate on the same supplementary family
+
+[Fold.screened_rank](Lean/LogRank/NimbusRank.lean) gives [joint control](Lean/LogRank/NimbusControl.lean) for every retained sign fit on the tested branch. Use the notation of the selection statement below, with floor $t$ in place of $\xi$. Once the family has been chosen, take **any** permitted inverse price with scale $X=2^{12h}\sqrt{4\cdot 2^{31h}\xi}$ and any active cutoff $l$. For each $i$ put
+$$
+ M=16^{2h}(h+1)R_{0,i}^2+8b^2 R_{1,i}^2,\qquad
+ D=R_{0,i}^2+8b^2\,16^{2j} R_{1,i}^2.
+$$
+The [score](Lean/LogRank/NimbusDuo.lean) $t+\mathcal E_p(C_i)$ is at most
+$$
+ t+2\, e^{2h}160^h
+ \left(16^{-2l}D+256\sqrt{(h+1)\max(1,M)}\,X\right).
+$$
+This quantity can replace the unknown score in the derivative inequality below, simultaneously for all unit directions. The preimage price $D$ occurs only in a term that decays with $l$.
+
+The [support identity](Lean/LogRank/HelioSupport.lean) and the [positive root of the mean](Lean/LogRank/NimbusRootMean.lean) write $C_i=2HH^\top$ with $H$ a contraction of squared Frobenius norm at most $M$ and a common preimage of squared operator norm at most $D$. [Cutting once](Lean/LogRank/NimbusRead.lean) and using the subspace bound on the retained part gives the estimate. The same selected matrix satisfies the [rotation inequality](Lean/LogRank/HelioGram.lean). The [mixed square bound](Lean/LogRank/AdjoinPlusPair.lean) holds for arbitrary rectangular blocks $U,V$ with $UU^\top\preceq A_i A_i^\top$ and $VV^\top\preceq F_i$. These are estimates on the retained coefficients. The deterministic communication bound above is unchanged.
+
+
 ### Choosing one supplementary family for all filters
 
 [Fold.selected_rank](Lean/LogRank/MicaRank.lean) retains the exact sign fits and gives a [joint estimate](Lean/LogRank/MicaBalance.lean) on the tested branch. Choose a finite set $T$ and positive scales $R_{0,i}$ on the original kernel. This fixes filters $A_i$. Then choose a prefix $G_j$, an allowance $b>0$, a floor $0<\xi\le1$ and positive scales $R_{1,i}$. A single list of directions gives a matrix $V$ of Hankel blocks and filters $F_i$ on $V$. Both families use ridge parameter $R_{\ell,i}^{-2}$. The [trace bound](Lean/LogRank/MicaTrace.lean) is $\|V\|_F^2\le8 b^2$ and the [projection error](Lean/LogRank/MicaLegal.lean) is independent of the number of blocks.

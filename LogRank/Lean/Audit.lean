@@ -943,6 +943,8 @@ open Lean
 #print axioms LogRank.Mica.pair
 #print axioms LogRank.Adjoin.every
 
+#print axioms LogRank.Fold.screened_rank
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -12764,7 +12766,20 @@ private def checkList31 : List (Name × List Name) := [
     ``LogRank.Adjoin.pair_screen,
     ``LogRank.Adjoin.unscale,
     ``LogRank.Adjoin.rectangular,
-    ``LogRank.Adjoin.polar])]
+    ``LogRank.Adjoin.polar]),
+  (``LogRank.Fold.screened_rank, [
+    ``LogRank.Fold.selected_rank,
+    ``LogRank.Nimbus.controls,
+    ``LogRank.Nimbus.duo,
+    ``LogRank.NimbusRoot.combined,
+    ``LogRank.Nimbus.scale_score,
+    ``LogRank.Nimbus.ceiling_read,
+    ``LogRank.Skylark.subspace,
+    ``LogRank.Helio.selected_rotation,
+    ``LogRank.Helio.slab_support,
+    ``LogRank.AdjoinPlus.ordered,
+    ``LogRank.Mica.pair,
+    ``LogRank.Mica.select])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26, checkList27, checkList28, checkList29, checkList30, checkList31].flatten
@@ -13073,6 +13088,11 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
       logInfo m!"EXCLUDES {root} -> {prior}"
 
   if [``LogRank.Fold.selected_rank].contains root then
+    for prior in [``LogRank.RillRun.standard_bound_all, ``LogRank.Oriole.standard_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Fold.screened_rank].contains root then
     for prior in [``LogRank.RillRun.standard_bound_all, ``LogRank.Oriole.standard_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
       if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
       logInfo m!"EXCLUDES {root} -> {prior}"
