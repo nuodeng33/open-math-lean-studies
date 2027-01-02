@@ -2,7 +2,7 @@ Native Lean 4.37.1 checkpoint, --trust=0 with fatal warnings.
 New modules checked individually with existing dependencies.
 The following is the full root import and transitive axiom audit.
 Separate clean build and --fresh kernel replay are pending at this checkpoint.
-For an earlier completed full replay see the sources of commit c98c327c5.
+For earlier completed full replays see Verification/fresh-replays.txt.
 
 'LogRankConjecture.log_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.computes_rank_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -834,6 +834,9 @@ For an earlier completed full replay see the sources of commit c98c327c5.
 'LogRank.River.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Drift.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.ReachCut.Ready.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Fold.profile_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Fold.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Fold.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4716,6 +4719,56 @@ MODULE LogRank.DriftFit
 MODULE LogRank.DriftActual
 MODULE LogRank.DriftInitial
 MODULE LogRank.Drift
+MODULE LogRank.FoldWord
+MODULE LogRank.DriftRouteBase
+MODULE LogRank.DriftRoutePass
+MODULE LogRank.DriftRoute
+MODULE LogRank.FoldPull
+MODULE LogRank.FoldAngle
+MODULE LogRank.FoldMerge
+MODULE LogRank.FoldRead
+MODULE LogRank.FoldGuide
+MODULE LogRank.FoldKernelMass
+MODULE LogRank.FoldKernelWords
+MODULE LogRank.FoldKernelWeighted
+MODULE LogRank.FoldKernelTrim
+MODULE LogRank.FoldKernelCap
+MODULE LogRank.FoldKernel
+MODULE LogRank.FoldKernelResidual
+MODULE LogRank.FoldOpticBase
+MODULE LogRank.FoldOpticGuide
+MODULE LogRank.FoldOpticFactor
+MODULE LogRank.FoldOptic
+MODULE LogRank.FoldFitSource
+MODULE LogRank.FoldPenalty
+MODULE LogRank.FoldTrial
+MODULE LogRank.FoldRetarget
+MODULE LogRank.FoldWitness
+MODULE LogRank.FoldLength
+MODULE LogRank.FoldSumAlphabet
+MODULE LogRank.FoldSumWords
+MODULE LogRank.FoldSumCosts
+MODULE LogRank.FoldSum
+MODULE LogRank.FoldChargeBase
+MODULE LogRank.FoldCharge
+MODULE LogRank.FoldSelect
+MODULE LogRank.FoldSeries
+MODULE LogRank.FoldFitLens
+MODULE LogRank.FoldFit
+MODULE LogRank.FoldEarlyGram
+MODULE LogRank.FoldEarly
+MODULE LogRank.FoldPhysical
+MODULE LogRank.FoldChosen
+MODULE LogRank.Fold
+MODULE LogRank.FoldDiscount
+MODULE LogRank.FoldTrimmed
+MODULE LogRank.FoldResolve
+MODULE LogRank.FoldBand
+MODULE LogRank.FoldPair
+MODULE LogRank.FoldProfile
+MODULE LogRank.FoldAlternative
+MODULE LogRank.FoldReduced
+MODULE LogRank.FoldRank
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -16259,4 +16312,66 @@ PROOF LogRank.ReachCut.Ready.supported -> LogRank.DriftCut.supported
 PROOF LogRank.ReachCut.Ready.supported -> LogRank.ReachCut.Ready.scale
 PROOF LogRank.ReachCut.Ready.supported -> LogRank.ReachCut.Ready.response
 PROOF LogRank.ReachCut.Ready.supported -> LogRank.FacetFlow.exclude
-PASS 3883 modules, 31718 declarations, 25226 theorem constants
+EXCLUDES LogRank.Fold.profile_rank -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Fold.profile_rank -> StructureCompetition.W_le_iff_closed_nbhd_cover
+EXCLUDES LogRank.Fold.profile_rank -> LogRank.Square.Fast.Brook.Rill.weighted_read
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.unrestricted
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.actual
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.Chosen.reduce
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.Progress.profile
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.present
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.fit_pairing
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.fit_eval
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.approximate
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.tail_pair
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.weighted
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.resolve
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.Tested.discount
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.optic_scaled
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.optic_residual
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.optic_factor
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.early_factor
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.early_preimage
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.lift_gram
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.trim
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.Samples.iterate
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.glue_charge
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.glue_exact
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.Amalgam.intersection
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.Progress.step
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.retarget
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.Restricted.tested
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.penalty_transfer
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.ray_formula
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.project_pair
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.Charge.width
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.read_square
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.inject_quadratic
+PROOF LogRank.Fold.profile_rank -> LogRank.Fold.Found.lift
+PROOF LogRank.Fold.profile_rank -> LogRank.Drift.actual_route
+PROOF LogRank.Fold.profile_rank -> LogRank.Drift.passes_route
+PROOF LogRank.Fold.profile_rank -> LogRank.Drift.Closed.monitored
+PROOF LogRank.Fold.profile_rank -> LogRank.Drift.Closed.reading
+PROOF LogRank.Fold.profile_rank -> LogRank.Drift.initial
+PROOF LogRank.Fold.profile_rank -> LogRank.Drift.ready
+PROOF LogRank.Fold.profile_rank -> LogRank.DriftCut.supported
+PROOF LogRank.Fold.profile_rank -> LogRank.FacetFlow.exclude
+PROOF LogRank.Fold.profile_rank -> LogRank.ReachCut.choose
+PROOF LogRank.Fold.profile_rank -> LogRank.Paths.signed_rank
+PROOF LogRank.Fold.profile_rank -> LogRank.Grade.TraceCap.broad_close
+PROOF LogRank.Fold.profile_rank -> LogRank.Square.Fast.Arc.probe_change
+PROOF LogRank.Fold.profile_rank -> LogRank.Square.Fast.Brook.rate_tail
+PROOF LogRank.Fold.schedule -> LogRank.RillRun.grade_scaled
+PROOF LogRank.Fold.schedule -> LogRank.RillRun.grade_tail
+EXCLUDES LogRank.Fold.unrestricted -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Fold.unrestricted -> StructureCompetition.W_le_iff_closed_nbhd_cover
+EXCLUDES LogRank.Fold.unrestricted -> LogRank.Square.Fast.Brook.Rill.weighted_read
+PROOF LogRank.Fold.unrestricted -> LogRank.Fold.Samples.iterate
+PROOF LogRank.Fold.unrestricted -> LogRank.Fold.glue_charge
+PROOF LogRank.Fold.unrestricted -> LogRank.Fold.retarget
+PROOF LogRank.Fold.unrestricted -> LogRank.Fold.aim_le
+PROOF LogRank.Fold.unrestricted -> LogRank.Drift.actual_route
+PROOF LogRank.Fold.unrestricted -> LogRank.DriftCut.supported
+PROOF LogRank.Fold.unrestricted -> LogRank.Drift.initial
+PROOF LogRank.Fold.unrestricted -> LogRank.Drift.width_bound
+PASS 3933 modules, 32005 declarations, 25458 theorem constants

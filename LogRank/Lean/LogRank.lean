@@ -163,3 +163,4 @@ public import LogRank.EquinoxTrace
 public import LogRank.EquinoxForce
 public import LogRank.River
 public import LogRank.Drift
+public import LogRank.FoldRank
