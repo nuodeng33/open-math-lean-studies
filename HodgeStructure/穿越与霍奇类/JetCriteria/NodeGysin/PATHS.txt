@@ -1,0 +1,57 @@
+import NodeGysinAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["NodeGysin."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.series_coeff
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.series_left
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.dual_coeff
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.dual_map
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.remove_line
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.dual_line
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.dual_excess
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.transfer_coeff
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.projection
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Bundle.measure
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Bundle.moment
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.push_sign
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.top_sum
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Bundle.twice_push
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Bundle.Flag.recover
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Bundle.Flag.dual_recover
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Bundle.Flag.signed_top
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Bundle.Flag.exact_read
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Bundle.last
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Bundle.all_zero
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Bundle.kill
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Bundle.product_formula
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Bundle.products
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Geometry.pushed
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Geometry.formula
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Geometry.betti
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Geometry.tests
+  proofChain env ``NodeGysin.transfer_all ``NodeGysin.Geometry.numerical

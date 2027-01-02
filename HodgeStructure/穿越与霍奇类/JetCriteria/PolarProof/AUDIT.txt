@@ -1,0 +1,34 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PolarSigns 34dde9afe29ace1510bb08f761451bf504bbe16000572d4e39d935f077e05ac5
+PolarRank 85b37ff652c40d5116600afa12ae9da361444acb5e2467844106cd236bb06812
+PolarSlope bc938f19a30e454f290c95cdb79e1a6bfc76c4a0cc9ee7c964a6d2be88dccbca
+PolarCompress 4c9376ae47c7cd1d810f284e4827c544e9bdebd0e7b2b8727722b0807649fcc3
+PolarLeft 16d3a149e34f28cf29b325a9055ff0ba9b0843d38caf844e81d2b5f31f49939c
+PolarAudit e6991adf9f85f50dfa3a21486740f79b2a4e0d72843dae2ed026427ef6213650
+'Polar.total' depends on axioms: [propext, Quot.sound]
+'Polar.isolate' depends on axioms: [propext, Quot.sound]
+'Polar.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.rightSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.allDir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.undo' depends on axioms: [propext, Quot.sound]
+'Polar.defect' depends on axioms: [propext, Quot.sound]
+Axiom audit PASS: 10 declarations
+Clean build PASS (local files)
+Inspector 261a3ec13adc5c93eb43fd867b9e6a5165c4fc5f08a85fd1812557f04c247a31
+Polar.isolate -> Polar.total
+Polar.visible -> Polar.eliminate
+Polar.compress -> Polar.rightSlope
+Polar.compress -> Polar.expanded
+Polar.compress -> Polar.allDir
+Polar.defect -> Polar.undo
+Proof term paths PASS: 6
+Local module replay PASS 6
+leanchecker --fresh PolarAudit
+replaying PolarAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3199

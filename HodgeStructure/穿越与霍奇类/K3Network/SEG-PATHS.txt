@@ -1,0 +1,62 @@
+import SegAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSSegre." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSSegre."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSSegre.price ``KSSegre.rawNorm
+  proofChain env ``KSSegre.segre ``KSSegre.evaluate
+  proofChain env ``KSSegre.price ``KSSegre.powers
+  proofChain env ``KSSegre.price ``KSSegre.scale
+  proofChain env ``KSSegre.price ``KSSegre.specKernel
+  proofChain env ``KSSegre.price ``KSSegre.specializeBase
+  proofChain env ``KSSegre.price ``KSSegre.addStep
+  proofChain env ``KSSegre.price ``KSSegre.prodStep
+  proofChain env ``KSSegre.price ``KSSegre.sameStep
+  proofChain env ``KSSegre.price ``KSSegre.powerStep
+  proofChain env ``KSSegre.price ``KSSegre.minusStep
+  proofChain env ``KSSegre.price ``KSSegre.coeffStep
+  proofChain env ``KSSegre.price ``KSSegre.clears
+  proofChain env ``KSSegre.price ``KSSegre.normClear
+  proofChain env ``KSSegre.price ``KSSegre.onPair
+  proofChain env ``KSSegre.price ``KSSegre.firstValue
+  proofChain env ``KSSegre.price ``KSSegre.correction
+  proofChain env ``KSSegre.price ``KSSegre.firstBatch
+  proofChain env ``KSSegre.price ``KSSegre.update
+  proofChain env ``KSSegre.price ``KSSegre.finish
+  proofChain env ``KSSegre.price ``KSSegre.centerPair
+  proofChain env ``KSSegre.price ``KSSegre.centerForm
+  proofChain env ``KSSegre.price ``KSSegre.closed
+  proofChain env ``KSSegre.price ``KSSegre.oriented
+  proofChain env ``KSSegre.segre ``KSSegre.factorProduct
+  proofChain env ``KSSegre.segre ``KSSegre.lifted
+  proofChain env ``KSSegre.segre ``KSSegre.slide
+  proofChain env ``KSSegre.segre ``KSSegre.splitFactors
+  proofChain env ``KSSegre.segre ``KSSegre.coords
+  proofChain env ``KSSegre.segre ``KSSegre.scaleCoord
+  proofChain env ``KSSegre.price ``KSSegre.crossing
+  proofChain env ``KSSegre.price ``KSSegre.sheet
+  proofChain env ``KSSegre.price ``KSSegre.degree

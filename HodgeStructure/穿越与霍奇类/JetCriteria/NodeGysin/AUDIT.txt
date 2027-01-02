@@ -1,0 +1,88 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+NodeGysinSeries eeb1269c4df453060c30c8e963d0b77ab3584821b1579370428ad604031bf945
+NodeGysinPush 31e6057e84aaf08dafb22f46da10efda3c9f865abadc889d04606f1fd36a9385
+NodeGysinTop 45b99d4b061ab0d7e86d6321a36358b8db40926583608f638f47f0125418caab
+NodeGysinSegre 50fcc6631af995cba6ea124b517f25a04840d03b87658b5302c7b8f695283334
+NodeGysinMoments 33a004d9a377ae0dcad41d9ee8a7931199f21eb997889fba9d0e3f208b1d99b7
+NodeGysinPair 3beb0da4f81814b362edfce1b6808ed632c3ded5d67c7450577a679c8acf35d8
+NodeGysinMain 083185a25316fcca5da6fe9e876e27848208be927f8deb24dce107c5d8e79cf9
+NodeGysinOutcome 686656da0e4293328e60d598199ff7f3b5e2310d9aedf773f01b927fc7ef805b
+NodeGysinAudit 03f2f7b5d7d20f73ef787af915095c679dc8150fde473cddf1cabf0802cced17
+'NodeGysin.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.series_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.series_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.dual_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.dual_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.remove_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.dual_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.dual_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.transfer_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.push_sign' depends on axioms: [propext]
+'NodeGysin.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.top_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle.twice_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle.Flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle.Flag.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle.Flag.dual_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle.Flag.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle.Flag.signed_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle.Flag.exact_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle.Spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle.all_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle.product_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Bundle.products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Geometry.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Geometry.pushed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Geometry.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Geometry.betti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Geometry.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.Geometry.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeGysin.transfer_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 40 declarations
+Clean build PASS (local files)
+Inspector 75a7ee9efbe44595f8393401d1d60054ab92bdce90f51ff008e46dffb0ac2a9b
+NodeGysin.transfer_all -> NodeGysin.top_sum -> NodeGysin.series_coeff
+NodeGysin.transfer_all -> NodeGysin.Geometry.formula -> NodeGysin.Bundle.Flag.signed_top -> NodeGysin.Bundle.twice_push -> NodeGysin.dual_excess -> NodeGysin.series_left
+NodeGysin.transfer_all -> NodeGysin.top_sum -> NodeGysin.dual_coeff
+NodeGysin.transfer_all -> NodeGysin.Geometry.formula -> NodeGysin.Bundle.Flag.signed_top -> NodeGysin.Bundle.twice_push -> NodeGysin.dual_map
+NodeGysin.transfer_all -> NodeGysin.Geometry.formula -> NodeGysin.Bundle.Flag.signed_top -> NodeGysin.Bundle.twice_push -> NodeGysin.remove_line
+NodeGysin.transfer_all -> NodeGysin.Geometry.formula -> NodeGysin.Bundle.Flag.signed_top -> NodeGysin.Bundle.twice_push -> NodeGysin.dual_excess -> NodeGysin.dual_line
+NodeGysin.transfer_all -> NodeGysin.Geometry.formula -> NodeGysin.Bundle.Flag.signed_top -> NodeGysin.Bundle.twice_push -> NodeGysin.dual_excess
+NodeGysin.transfer_all -> NodeGysin.Geometry.formula -> NodeGysin.Bundle.Flag.signed_top -> NodeGysin.Bundle.twice_push -> NodeGysin.Bundle.moment -> NodeGysin.transfer_coeff
+NodeGysin.transfer_all -> NodeGysin.Geometry.formula -> NodeGysin.Bundle.Flag.signed_top -> NodeGysin.Bundle.twice_push -> NodeGysin.Bundle.moment -> NodeGysin.projection
+NodeGysin.transfer_all -> NodeGysin.Geometry.formula -> NodeGysin.Bundle.Flag.signed_top -> NodeGysin.Bundle.twice_push -> NodeGysin.Bundle.moment -> NodeGysin.Bundle.measure
+NodeGysin.transfer_all -> NodeGysin.Geometry.formula -> NodeGysin.Bundle.Flag.signed_top -> NodeGysin.Bundle.twice_push -> NodeGysin.Bundle.moment
+NodeGysin.transfer_all -> NodeGysin.Geometry.formula -> NodeGysin.Bundle.Flag.signed_top -> NodeGysin.Bundle.twice_push -> NodeGysin.push_sign
+NodeGysin.transfer_all -> NodeGysin.top_sum
+NodeGysin.transfer_all -> NodeGysin.Geometry.formula -> NodeGysin.Bundle.Flag.signed_top -> NodeGysin.Bundle.twice_push
+NodeGysin.transfer_all -> NodeGysin.Geometry.formula -> NodeGysin.Bundle.Flag.signed_top -> NodeGysin.Bundle.Flag.recover
+NodeGysin.transfer_all -> NodeGysin.Geometry.formula -> NodeGysin.Bundle.Flag.signed_top -> NodeGysin.Bundle.Flag.dual_recover
+NodeGysin.transfer_all -> NodeGysin.Geometry.formula -> NodeGysin.Bundle.Flag.signed_top
+NodeGysin.transfer_all -> NodeGysin.Geometry.betti -> NodeGysin.Bundle.Flag.exact_read
+NodeGysin.transfer_all -> NodeGysin.Geometry.betti -> NodeGysin.Bundle.kill -> NodeGysin.Bundle.all_zero -> NodeGysin.Bundle.last
+NodeGysin.transfer_all -> NodeGysin.Geometry.betti -> NodeGysin.Bundle.kill -> NodeGysin.Bundle.all_zero
+NodeGysin.transfer_all -> NodeGysin.Geometry.betti -> NodeGysin.Bundle.kill
+NodeGysin.transfer_all -> NodeGysin.Geometry.tests -> NodeGysin.Bundle.products -> NodeGysin.Bundle.product_formula
+NodeGysin.transfer_all -> NodeGysin.Geometry.tests -> NodeGysin.Bundle.products
+NodeGysin.transfer_all -> NodeGysin.Geometry.formula -> NodeGysin.Geometry.pushed
+NodeGysin.transfer_all -> NodeGysin.Geometry.formula
+NodeGysin.transfer_all -> NodeGysin.Geometry.betti
+NodeGysin.transfer_all -> NodeGysin.Geometry.tests
+NodeGysin.transfer_all -> NodeGysin.Geometry.numerical
+Proof term paths PASS: 28
+Local module replay PASS 9
+leanchecker --fresh NodeGysinAudit
+replaying NodeGysinAudit with --fresh
+Kernel replay PASS

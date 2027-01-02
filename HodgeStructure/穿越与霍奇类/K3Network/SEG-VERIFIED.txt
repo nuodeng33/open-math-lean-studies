@@ -1,0 +1,103 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+SegCore 84c60ea4bd7785487f66297b9539480c0e5e49201a05cdbcab3e753b6232290f
+SegHom a44b62175f79c71986825d8e9f7dd63de3fe69cddcf85b59254a09c860522bea
+SegDiv f8d944a74d3268ebf47511057a53920603297d77cc4010e888df27ffae0d064e
+SegEval 47ca42c98c8222282af82adb4850d235a4069bfec7b1581090f50f0c0d9e67b7
+SegPair 0258fcd7690c4c10e49a54a8b7f2ac8ac4c63befeb3080055dcbdb7a22aaf7f9
+SegMain 459921bfc74dc79dd9b60db9ab4afdaa5a56abcf80f814a078566a4919e253d1
+SegFact e18e9d7406181a0f138bfd56629b7c495b5c8510e25cf28aed83cc13ce831f80
+SegMap 9867deb3c7169b9d407c042049116055c700a2099d2f418af06e5cdb31689bdb
+SegPrice ed7ac851ce69a7bd88740942ffdae210c1b43b4ea1fad7b7184eff3c1ea00180
+SegAudit 73cbdb75b0b6746fc65c6b6025afac33a1dd2f8002c866c4466ffe983414ff8a
+'KSSegre.mulPow' does not depend on any axioms
+'KSSegre.rawNorm' depends on axioms: [propext, Quot.sound]
+'KSSegre.evaluate' depends on axioms: [propext]
+'KSSegre.bracket' does not depend on any axioms
+'KSSegre.powers' depends on axioms: [propext, Quot.sound]
+'KSSegre.scale' depends on axioms: [propext]
+'KSSegre.kernel' does not depend on any axioms
+'KSSegre.base' depends on axioms: [propext]
+'KSSegre.specKernel' depends on axioms: [propext, Quot.sound]
+'KSSegre.specializeBase' depends on axioms: [propext, Quot.sound]
+'KSSegre.addStep' depends on axioms: [propext]
+'KSSegre.prodStep' depends on axioms: [propext, Quot.sound]
+'KSSegre.sameStep' depends on axioms: [propext]
+'KSSegre.powerStep' depends on axioms: [propext, Quot.sound]
+'KSSegre.minusStep' depends on axioms: [propext]
+'KSSegre.coeffStep' depends on axioms: [propext, Quot.sound]
+'KSSegre.clears' depends on axioms: [propext, Quot.sound]
+'KSSegre.cOne' does not depend on any axioms
+'KSSegre.cTwo' does not depend on any axioms
+'KSSegre.reader' does not depend on any axioms
+'KSSegre.normClear' depends on axioms: [propext, Quot.sound]
+'KSSegre.onPair' depends on axioms: [propext, Quot.sound]
+'KSSegre.first' does not depend on any axioms
+'KSSegre.firstRoot' depends on axioms: [propext]
+'KSSegre.firstValue' depends on axioms: [propext, Quot.sound]
+'KSSegre.correction' depends on axioms: [propext, Quot.sound]
+'KSSegre.firstBatch' depends on axioms: [propext, Quot.sound]
+'KSSegre.update' depends on axioms: [propext]
+'KSSegre.Table' depends on axioms: [propext]
+'KSSegre.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSegre.centerPair' depends on axioms: [propext]
+'KSSegre.centerForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSegre.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSegre.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSegre.factorProduct' depends on axioms: [propext, Quot.sound]
+'KSSegre.lifted' depends on axioms: [propext, Quot.sound]
+'KSSegre.slide' depends on axioms: [propext]
+'KSSegre.splitFactors' depends on axioms: [propext, Quot.sound]
+'KSSegre.leftSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSegre.rightSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSegre.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSegre.wt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSegre.coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSegre.scaleCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSegre.segre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSegre.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSegre.sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSegre.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSSegre.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 49 declarations
+Clean build PASS (local files)
+Inspector 96000040e6608f4ae8a62deb7595725085f1db1aba21e48ccda4ddae6f76a7eb
+KSSegre.price -> KSSegre.oriented -> KSSegre.correction -> KSSegre.firstValue -> KSSegre.onPair -> KSSegre.powers -> KSSegre.rawNorm
+KSSegre.segre -> KSSegre.splitFactors -> KSSegre.lifted -> KSSegre.evaluate
+KSSegre.price -> KSSegre.oriented -> KSSegre.correction -> KSSegre.firstValue -> KSSegre.onPair -> KSSegre.powers
+KSSegre.price -> KSSegre.oriented -> KSSegre.correction -> KSSegre.firstValue -> KSSegre.onPair -> KSSegre.specializeBase -> KSSegre.specKernel -> KSSegre.scale
+KSSegre.price -> KSSegre.oriented -> KSSegre.correction -> KSSegre.firstValue -> KSSegre.onPair -> KSSegre.specializeBase -> KSSegre.specKernel
+KSSegre.price -> KSSegre.oriented -> KSSegre.correction -> KSSegre.firstValue -> KSSegre.onPair -> KSSegre.specializeBase
+KSSegre.price -> KSSegre.oriented -> KSSegre.correction -> KSSegre.clears -> KSSegre.addStep
+KSSegre.price -> KSSegre.oriented -> KSSegre.correction -> KSSegre.clears -> KSSegre.prodStep
+KSSegre.price -> KSSegre.oriented -> KSSegre.correction -> KSSegre.clears -> KSSegre.sameStep
+KSSegre.price -> KSSegre.oriented -> KSSegre.correction -> KSSegre.clears -> KSSegre.powerStep
+KSSegre.price -> KSSegre.oriented -> KSSegre.correction -> KSSegre.clears -> KSSegre.minusStep
+KSSegre.price -> KSSegre.oriented -> KSSegre.correction -> KSSegre.clears -> KSSegre.coeffStep
+KSSegre.price -> KSSegre.oriented -> KSSegre.correction -> KSSegre.clears
+KSSegre.price -> KSSegre.oriented -> KSSegre.correction -> KSSegre.firstValue -> KSSegre.onPair -> KSSegre.normClear
+KSSegre.price -> KSSegre.oriented -> KSSegre.correction -> KSSegre.firstValue -> KSSegre.onPair
+KSSegre.price -> KSSegre.oriented -> KSSegre.correction -> KSSegre.firstValue
+KSSegre.price -> KSSegre.oriented -> KSSegre.correction
+KSSegre.price -> KSSegre.oriented -> KSSegre.finish -> KSSegre.firstBatch
+KSSegre.price -> KSSegre.oriented -> KSSegre.finish -> KSSegre.update
+KSSegre.price -> KSSegre.oriented -> KSSegre.finish
+KSSegre.price -> KSSegre.oriented -> KSSegre.closed -> KSSegre.centerPair
+KSSegre.price -> KSSegre.oriented -> KSSegre.centerForm
+KSSegre.price -> KSSegre.oriented -> KSSegre.closed
+KSSegre.price -> KSSegre.oriented
+KSSegre.segre -> KSSegre.splitFactors -> KSSegre.lifted -> KSSegre.factorProduct
+KSSegre.segre -> KSSegre.splitFactors -> KSSegre.lifted
+KSSegre.segre -> KSSegre.splitFactors -> KSSegre.slide
+KSSegre.segre -> KSSegre.splitFactors
+KSSegre.segre -> KSSegre.coords
+KSSegre.segre -> KSSegre.scaleCoord
+KSSegre.price -> KSSegre.degree -> KSSegre.sheet -> KSSegre.crossing
+KSSegre.price -> KSSegre.degree -> KSSegre.sheet
+KSSegre.price -> KSSegre.degree
+Proof term paths PASS: 33
+Local module replay PASS 10
+leanchecker --fresh SegAudit
+replaying SegAudit with --fresh
+Kernel replay PASS
