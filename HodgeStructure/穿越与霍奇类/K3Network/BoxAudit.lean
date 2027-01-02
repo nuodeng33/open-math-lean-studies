@@ -1,0 +1,35 @@
+import BoxPrice
+
+#print axioms KSBox.Word
+#print axioms KSBox.zero
+#print axioms KSBox.cost
+#print axioms KSBox.sign
+#print axioms KSBox.total
+#print axioms KSBox.raw
+#print axioms KSBox.fixed
+#print axioms KSBox.left
+#print axioms KSBox.right
+#print axioms KSBox.totalNeg
+#print axioms KSBox.nextPos
+#print axioms KSBox.nextNeg
+#print axioms KSBox.Vanish
+#print axioms KSBox.lower
+#print axioms KSBox.recover
+#print axioms KSBox.primitive
+#print axioms KSBox.Transfer
+#print axioms KSBox.glue
+#print axioms KSBox.glue_mem
+#print axioms KSBox.realize
+#print axioms KSBox.extract
+#print axioms KSBox.Reflects
+#print axioms KSBox.anti
+#print axioms KSBox.constant_sum
+#print axioms KSBox.charge
+#print axioms KSBox.GeometricBound
+#print axioms KSBox.factor
+#print axioms KSBox.lower_bound
+#print axioms KSBox.atLeast
+#print axioms KSBox.degree
+#print axioms KSBox.oriented
+#print axioms KSBox.interval
+#print axioms KSBox.price

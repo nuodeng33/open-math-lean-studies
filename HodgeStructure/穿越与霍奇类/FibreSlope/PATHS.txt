@@ -1,0 +1,76 @@
+import FibreSlopeConverse
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FibreSlope."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FibreSlope.exchange ``FibreSlope.shift
+  proofChain env ``FibreSlope.disjoint_lifts ``FibreSlope.shift
+  proofChain env ``FibreSlope.shift ``FibreSlope.tilt_eval
+  proofChain env ``FibreSlope.inside ``FibreSlope.tilt_eval
+  proofChain env ``FibreSlope.step ``FibreSlope.two_ways
+  proofChain env ``FibreSlope.stable_relation ``FibreSlope.step
+  proofChain env ``FibreSlope.stable_relation ``FibreSlope.two_ways
+  proofChain env ``FibreSlope.product_relation ``FibreSlope.stable_relation
+  proofChain env ``FibreSlope.product_relation ``FibreSlope.stable_targets
+  proofChain env ``FibreSlope.separate ``FibreSlope.product_relation
+  proofChain env ``FibreSlope.separate ``FibreSlope.step
+  proofChain env ``FibreSlope.independent ``FibreSlope.separate
+  proofChain env ``FibreSlope.independent ``FibreSlope.stable_targets
+  proofChain env ``FibreSlope.dimension ``FibreSlope.independent
+  proofChain env ``FibreSlope.bound ``FibreSlope.dimension
+  proofChain env ``FibreSlope.bound ``FibreSlope.separate
+  proofChain env ``FibreSlope.return_of_many ``FibreSlope.bound
+  proofChain env ``FibreSlope.return_of_many ``FibreSlope.independent
+  proofChain env ``FibreSlope.range_bound ``FibreSlope.lift_dim
+  proofChain env ``FibreSlope.whole ``FibreSlope.range_bound
+  proofChain env ``FibreSlope.no_extra ``FibreSlope.inside
+  proofChain env ``FibreSlope.no_extra ``FibreSlope.whole
+  proofChain env ``FibreSlope.same_range ``FibreSlope.no_extra
+  proofChain env ``FibreSlope.same_range ``FibreSlope.range_bound
+  proofChain env ``FibreSlope.one_linear ``FibreSlope.lift_dim
+  proofChain env ``FibreSlope.one_linear ``FibreSlope.return_of_many
+  proofChain env ``FibreSlope.list_independent ``FibreSlope.separate
+  proofChain env ``FibreSlope.list_size ``FibreSlope.list_independent
+  proofChain env ``FibreSlope.many ``FibreSlope.list_size
+  proofChain env ``FibreSlope.many ``FibreSlope.separate
+  proofChain env ``FibreSlope.many ``FibreSlope.stable_relation
+  proofChain env ``FibreSlope.shifts ``FibreSlope.many
+  proofChain env ``FibreSlope.shifts ``FibreSlope.list_independent
+  proofChain env ``FibreSlope.shifts_budget ``FibreSlope.shifts
+  proofChain env ``FibreSlope.shifts_budget ``FibreSlope.lift_dim
+  proofChain env ``FibreSlope.shifts_budget ``FibreSlope.many
+  proofChain env ``FibreSlope.shifts_budget ``FibreSlope.step
+  proofChain env ``FibreSlope.inverse_eq ``FibreSlope.tilt_eval
+  proofChain env ``FibreSlope.lift_iff ``FibreSlope.inverse_eq
+  proofChain env ``FibreSlope.many_polarizations ``FibreSlope.one_linear
+  proofChain env ``FibreSlope.many_polarizations ``FibreSlope.lift_iff
+  proofChain env ``FibreSlope.many_polarizations ``FibreSlope.inj_of_positive
+  proofChain env ``FibreSlope.many_polarizations ``FibreSlope.product_relation
+  proofChain env ``FibreSlope.many_polarizations ``FibreSlope.independent
+  proofChain env ``FibreSlope.just_one ``FibreSlope.whole
+  proofChain env ``FibreSlope.just_one ``FibreSlope.lift_iff
+  proofChain env ``FibreSlope.just_one ``FibreSlope.inj_of_positive

@@ -1,0 +1,35 @@
+import FibreSlopeConverse
+
+#print axioms FibreSlope.tilt_eval
+#print axioms FibreSlope.shift
+#print axioms FibreSlope.inside
+#print axioms FibreSlope.exchange
+#print axioms FibreSlope.disjoint_lifts
+#print axioms FibreSlope.two_ways
+#print axioms FibreSlope.step
+#print axioms FibreSlope.stable_relation
+#print axioms FibreSlope.stable_targets
+#print axioms FibreSlope.product_relation
+#print axioms FibreSlope.separate
+#print axioms FibreSlope.independent
+#print axioms FibreSlope.dimension
+#print axioms FibreSlope.lift_dim
+#print axioms FibreSlope.bound
+#print axioms FibreSlope.return_of_many
+#print axioms FibreSlope.range_bound
+#print axioms FibreSlope.whole
+#print axioms FibreSlope.no_extra
+#print axioms FibreSlope.same_range
+#print axioms FibreSlope.one_linear
+#print axioms FibreSlope.one_orthogonal
+#print axioms FibreSlope.list_independent
+#print axioms FibreSlope.list_size
+#print axioms FibreSlope.many
+#print axioms FibreSlope.shifts
+#print axioms FibreSlope.shifts_budget
+#print axioms FibreSlope.inverse_eq
+#print axioms FibreSlope.lift_iff
+#print axioms FibreSlope.inj_of_positive
+#print axioms FibreSlope.many_polarizations
+#print axioms FibreSlope.just_one
+#print axioms FibreSlope.fibre_division

@@ -1,0 +1,113 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FibreSlopeBase 54df0486a1e5f4e421c320c151bd632072df8275273ab77583be07f19f510895
+FibreSlopeExchange a0ac9dfd13f4710d05494c79289b5e31c5ce99a08ff986b532b454822d4e0850
+FibreSlopeTwoWays b6e396fc1f720e3bb834aef6a3b598b28d07f2fa0c2faa0ef558029032fc2e95
+FibreSlopeRelation ee18daf3642d5e76a303d2c25030b5ef367a2a508972c04522d40d11c60c85a5
+FibreSlopeStability a7740ed8691994b9d18741c776591019bfb8df1b3724e26a490fc832f2bf4c55
+FibreSlopeProduct f899a12976960f1feb02e252d02ab641e71b74eb193fb17e20edf69596824862
+FibreSlopeSeparate bd7e196ee2ad899d303d2673962bf2c4d7aa67b67c67f367f0bac7dabc38c941
+FibreSlopeIndependent 74ebf94ecce39cbb3fa8c8dc9db25e3880601b8e72d9851cb129238755f7bfd7
+FibreSlopeDimension e715814fd401b4fc430e48a32ac49ca37eb9403fb789d4544f4124c4a709ebdc
+FibreSlopeCondition c85fd3cec62e09205b54cfb26feb3deb3bd082405083dcbde5250c31961aea8b
+FibreSlopeGraph a25873b5c023db64a990eb3dda2f93c9fe8598a27aca5a42bfce3511dd437542
+FibreSlopeFibre e0022599197021d6687f9337c0ba888539c5ebf82ab37100c4238fb9533b4661
+FibreSlopeWhole 328a7c18e02dd742383f4ce823a1df7d1896dbcdf8b1467813d9dcbc71d1139d
+FibreSlopeFixed e84297fe9449db00987453bbb82215c9593c4bc28192c0ba0b667a44ecc83521
+FibreSlopeFamily 071578dba30babdbe2bc7b7f11cd9c0ab991da2d51de16ad4fe4bfc7660fd9ec
+FibreSlopeZero ba20a8d85f7d7c3d2ee49eb171183421af54b620a9acab47de5d6da25dcf422f
+FibreSlopeMany c0c314e464549839287006d785948c03027967bfafd49e17c0c50416cb68ac4f
+FibreSlopeShifts 17649e77c549aba7723fe3c9f37307541e2b03f2def15ee1d9c5d8be3c7fa8c4
+FibreSlopeInverse 3413062f9446cf9cbb724f61c9f87d31cb94896f14d76601d274de0f34318b70
+FibreSlopeDirect dc811e7287c7d0dca26d4e6fa168629b103bf76219ed571e5cfa136d3d3ba7b9
+FibreSlopeConverse 8e24ebd56c6666b08dfd0ac76bf149c11675923d6337b150de5ecfa92a02f624
+FibreSlopeAudit 197639b896f3daa4f017b4bf830820d2158162ca6a0702ee8988858044a6ef30
+'FibreSlope.tilt_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.disjoint_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.two_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.stable_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.stable_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.product_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.lift_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.return_of_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.range_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.no_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.same_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.one_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.one_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.list_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.list_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.shifts_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.inverse_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.inj_of_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.many_polarizations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.just_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreSlope.fibre_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 33 declarations
+Clean build PASS (local files)
+Inspector c2583497415eb7b805c7b571191b2d092eb1c64513db8275d3dffa5e00dc8b1e
+FibreSlope.exchange -> FibreSlope.shift
+FibreSlope.disjoint_lifts -> FibreSlope.shift
+FibreSlope.shift -> FibreSlope.tilt_eval
+FibreSlope.inside -> FibreSlope.tilt_eval
+FibreSlope.step -> FibreSlope.two_ways
+FibreSlope.stable_relation -> FibreSlope.step
+FibreSlope.stable_relation -> FibreSlope.step -> FibreSlope.two_ways
+FibreSlope.product_relation -> FibreSlope.stable_relation
+FibreSlope.product_relation -> FibreSlope.stable_targets
+FibreSlope.separate -> FibreSlope.product_relation
+FibreSlope.separate -> FibreSlope.product_relation -> FibreSlope.stable_relation -> FibreSlope.step
+FibreSlope.independent -> FibreSlope.separate
+FibreSlope.independent -> FibreSlope.stable_targets
+FibreSlope.dimension -> FibreSlope.independent
+FibreSlope.bound -> FibreSlope.dimension
+FibreSlope.bound -> FibreSlope.dimension -> FibreSlope.independent -> FibreSlope.separate
+FibreSlope.return_of_many -> FibreSlope.bound
+FibreSlope.return_of_many -> FibreSlope.bound -> FibreSlope.dimension -> FibreSlope.independent
+FibreSlope.range_bound -> FibreSlope.lift_dim
+FibreSlope.whole -> FibreSlope.range_bound
+FibreSlope.no_extra -> FibreSlope.inside
+FibreSlope.no_extra -> FibreSlope.whole
+FibreSlope.same_range -> FibreSlope.no_extra
+FibreSlope.same_range -> FibreSlope.no_extra -> FibreSlope.whole -> FibreSlope.range_bound
+FibreSlope.one_linear -> FibreSlope.lift_dim
+FibreSlope.one_linear -> FibreSlope.return_of_many
+FibreSlope.list_independent -> FibreSlope.separate
+FibreSlope.list_size -> FibreSlope.list_independent
+FibreSlope.many -> FibreSlope.list_size
+FibreSlope.many -> FibreSlope.list_size -> FibreSlope.list_independent -> FibreSlope.separate
+FibreSlope.many -> FibreSlope.list_size -> FibreSlope.list_independent -> FibreSlope.separate -> FibreSlope.product_relation -> FibreSlope.stable_relation
+FibreSlope.shifts -> FibreSlope.many
+FibreSlope.shifts -> FibreSlope.many -> FibreSlope.list_size -> FibreSlope.list_independent
+FibreSlope.shifts_budget -> FibreSlope.shifts
+FibreSlope.shifts_budget -> FibreSlope.lift_dim
+FibreSlope.shifts_budget -> FibreSlope.shifts -> FibreSlope.many
+FibreSlope.shifts_budget -> FibreSlope.shifts -> FibreSlope.many -> FibreSlope.list_size -> FibreSlope.list_independent -> FibreSlope.separate -> FibreSlope.product_relation -> FibreSlope.stable_relation -> FibreSlope.step
+FibreSlope.inverse_eq -> FibreSlope.tilt_eval
+FibreSlope.lift_iff -> FibreSlope.inverse_eq
+FibreSlope.many_polarizations -> FibreSlope.one_linear
+FibreSlope.many_polarizations -> FibreSlope.lift_iff
+FibreSlope.many_polarizations -> FibreSlope.inj_of_positive
+FibreSlope.many_polarizations -> FibreSlope.one_linear -> FibreSlope.return_of_many -> FibreSlope.bound -> FibreSlope.dimension -> FibreSlope.independent -> FibreSlope.separate -> FibreSlope.product_relation
+FibreSlope.many_polarizations -> FibreSlope.one_linear -> FibreSlope.return_of_many -> FibreSlope.bound -> FibreSlope.dimension -> FibreSlope.independent
+FibreSlope.just_one -> FibreSlope.whole
+FibreSlope.just_one -> FibreSlope.lift_iff
+FibreSlope.just_one -> FibreSlope.inj_of_positive
+Proof term paths PASS: 47
+Local module replay PASS 22
+leanchecker --fresh FibreSlopeAudit
+replaying FibreSlopeAudit with --fresh
+Kernel replay PASS

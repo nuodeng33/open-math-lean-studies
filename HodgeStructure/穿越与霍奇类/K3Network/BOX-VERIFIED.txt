@@ -1,0 +1,66 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+BoxCore 3dc8715d750f87d520555f676d7c2f2a2e9a1cd70926b5dfd27f5196fe344940
+BoxInv 1aa3c33e9b81b8c5451bfd7d7cbfe034da5a9ed6f469b3ed1c3415882a28c490
+BoxGen 95c459d548c78d8c40ca61af44072d5acee3f7f956846fcef166eca651d7638f
+BoxCharge 0badc552603aa676dfd1e665d279d701c911591e31670842732b5a361c5fac1f
+BoxPrice 467f5660164ac06633123f9d09fa1f38c9de315dc9e5ba36080dbae5d1cd59da
+BoxAudit 05fa2c9c4c2908337961a5daad1bdf52488f6205bdc15aef968f4efbb8f3b185
+'KSBox.Word' does not depend on any axioms
+'KSBox.zero' does not depend on any axioms
+'KSBox.cost' does not depend on any axioms
+'KSBox.sign' does not depend on any axioms
+'KSBox.total' does not depend on any axioms
+'KSBox.raw' does not depend on any axioms
+'KSBox.fixed' depends on axioms: [propext]
+'KSBox.left' does not depend on any axioms
+'KSBox.right' does not depend on any axioms
+'KSBox.totalNeg' depends on axioms: [propext]
+'KSBox.nextPos' depends on axioms: [propext, Quot.sound]
+'KSBox.nextNeg' depends on axioms: [propext, Quot.sound]
+'KSBox.Vanish' depends on axioms: [propext]
+'KSBox.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBox.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBox.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBox.Transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBox.glue' does not depend on any axioms
+'KSBox.glue_mem' does not depend on any axioms
+'KSBox.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBox.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBox.Reflects' does not depend on any axioms
+'KSBox.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBox.constant_sum' depends on axioms: [propext]
+'KSBox.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBox.GeometricBound' does not depend on any axioms
+'KSBox.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBox.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBox.atLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBox.degree' does not depend on any axioms
+'KSBox.oriented' does not depend on any axioms
+'KSBox.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSBox.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 33 declarations
+Clean build PASS (local files)
+Inspector 76e3c2dcd6660aedc31a0816123caf930a3bdf627669581d06a771824b6f7054
+KSBox.price -> KSBox.charge -> KSBox.extract -> KSBox.realize -> KSBox.nextNeg -> KSBox.totalNeg
+KSBox.price -> KSBox.charge -> KSBox.extract -> KSBox.realize -> KSBox.nextPos
+KSBox.price -> KSBox.charge -> KSBox.extract -> KSBox.realize -> KSBox.nextNeg
+KSBox.price -> KSBox.charge -> KSBox.extract -> KSBox.primitive -> KSBox.recover -> KSBox.lower
+KSBox.price -> KSBox.charge -> KSBox.extract -> KSBox.primitive -> KSBox.recover
+KSBox.price -> KSBox.charge -> KSBox.extract -> KSBox.primitive
+KSBox.price -> KSBox.charge -> KSBox.extract -> KSBox.realize -> KSBox.glue_mem
+KSBox.price -> KSBox.charge -> KSBox.extract -> KSBox.realize
+KSBox.price -> KSBox.charge -> KSBox.extract
+KSBox.price -> KSBox.charge -> KSBox.anti
+KSBox.price -> KSBox.charge -> KSBox.constant_sum
+KSBox.price -> KSBox.charge
+KSBox.price -> KSBox.lower_bound -> KSBox.factor
+KSBox.price -> KSBox.lower_bound
+KSBox.price -> KSBox.atLeast
+KSBox.price -> KSBox.interval
+Proof term paths PASS: 16
+Local module replay PASS 6
+leanchecker --fresh BoxAudit
+replaying BoxAudit with --fresh
+Kernel replay PASS

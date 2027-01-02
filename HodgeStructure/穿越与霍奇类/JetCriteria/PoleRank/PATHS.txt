@@ -1,0 +1,52 @@
+import PoleRankAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PoleRank."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PoleRank.Windows.price ``PoleRank.select
+  proofChain env ``PoleRank.Windows.price ``PoleRank.gap
+  proofChain env ``PoleRank.Windows.price ``PoleRank.swap
+  proofChain env ``PoleRank.Windows.price ``PoleRank.prodColumn
+  proofChain env ``PoleRank.Windows.price ``PoleRank.cramerBound
+  proofChain env ``PoleRank.Windows.price ``PoleRank.left_test
+  proofChain env ``PoleRank.Windows.price ``PoleRank.cancel
+  proofChain env ``PoleRank.Windows.price ``PoleRank.gap_ne
+  proofChain env ``PoleRank.Windows.price ``PoleRank.cancelBound
+  proofChain env ``PoleRank.Windows.price ``PoleRank.correct
+  proofChain env ``PoleRank.Windows.price ``PoleRank.catStep
+  proofChain env ``PoleRank.Windows.price ``PoleRank.uStep
+  proofChain env ``PoleRank.Windows.price ``PoleRank.sStep
+  proofChain env ``PoleRank.Windows.price ``PoleRank.compareEven
+  proofChain env ``PoleRank.Windows.price ``PoleRank.compareMoment
+  proofChain env ``PoleRank.Windows.price ``PoleRank.compareCount
+  proofChain env ``PoleRank.Windows.price ``PoleRank.lowCharge
+  proofChain env ``PoleRank.Windows.price ``PoleRank.Chart.extract
+  proofChain env ``PoleRank.Windows.price ``PoleRank.radiusFormula
+  proofChain env ``PoleRank.Windows.price ``PoleRank.planeUnique
+  proofChain env ``PoleRank.Windows.price ``PoleRank.adjacent
+  proofChain env ``PoleRank.Windows.price ``PoleRank.Windows.chain
+  proofChain env ``PoleRank.Windows.price ``PoleRank.Windows.rigidity

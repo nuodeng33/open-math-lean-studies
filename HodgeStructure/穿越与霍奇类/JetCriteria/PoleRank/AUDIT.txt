@@ -1,0 +1,80 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+PoleRankSelect b91f74592ce6aa5baeedecea6b2a78e604291cd284b4590776eb6ccaf80ef076
+PoleRankBound c9ca6b63627027a257abb84a51657a7a98023aafe96d53160e8f8ce95a0f6b0c
+PoleRankExtract d210ba15ad096f62112f02e633c37151d553b55c0020c9678fc5189ec7324210
+PoleRankCorrect 5891994950f844ef2778aa0b0198b73b57a6802e94c894b94f1df1c594c990a9
+PoleRankCounts 26b7d2f9366ff70ba22e6d4a56524793748631f8f3d301794b3115fe3f3e778e
+PoleRankSpectrum 694f7ef366c6b541011f996ed77b27a761cf884b9387f9ad6bdfe65415b88467
+PoleRankAdjacent 9c97fa1da40a22e670e202c4d4d5729752921a2949cae9766cf3dabc958d8c47
+PoleRankMain f6226f534a86da6d7890bfa16959b195468a348d13d9a2971fa04b33bc9e6a3f
+PoleRankAudit 1a8867f818d8d1efaf6a65be7328743ec22b36d6ea892a7bcac9762547e4e44e
+'PoleRank.picked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.realM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.prodColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.cramerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.left_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.gap_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.cancelBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.catStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.uStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.sStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.compareEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.uMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.compareMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.compareCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.lowCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.Chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.Chart.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.radiusFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.fixedOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.planeUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.Windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.Windows.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.Windows.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleRank.Windows.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 37 declarations
+Clean build PASS (local files)
+Inspector e5a8f09d184931e4404504ef17f565b004bb2aca7b3d66873471bcd96f01f7b6
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.adjacent -> PoleRank.correct -> PoleRank.select
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.adjacent -> PoleRank.correct -> PoleRank.gap
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.adjacent -> PoleRank.correct -> PoleRank.swap
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.adjacent -> PoleRank.correct -> PoleRank.cancelBound -> PoleRank.cramerBound -> PoleRank.prodColumn
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.adjacent -> PoleRank.correct -> PoleRank.cancelBound -> PoleRank.cramerBound
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.adjacent -> PoleRank.correct -> PoleRank.left_test
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.adjacent -> PoleRank.correct -> PoleRank.cancel
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.adjacent -> PoleRank.correct -> PoleRank.gap_ne
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.adjacent -> PoleRank.correct -> PoleRank.cancelBound
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.adjacent -> PoleRank.correct
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.planeUnique -> PoleRank.compareCount -> PoleRank.compareMoment -> PoleRank.compareEven -> PoleRank.uStep -> PoleRank.catStep
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.planeUnique -> PoleRank.compareCount -> PoleRank.compareMoment -> PoleRank.compareEven -> PoleRank.uStep
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.planeUnique -> PoleRank.compareCount -> PoleRank.compareMoment -> PoleRank.compareEven -> PoleRank.sStep
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.planeUnique -> PoleRank.compareCount -> PoleRank.compareMoment -> PoleRank.compareEven
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.planeUnique -> PoleRank.compareCount -> PoleRank.compareMoment
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.planeUnique -> PoleRank.compareCount
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.adjacent -> PoleRank.Chart.extract -> PoleRank.lowCharge
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.adjacent -> PoleRank.Chart.extract
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.adjacent -> PoleRank.radiusFormula
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.planeUnique
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.adjacent
+PoleRank.Windows.price -> PoleRank.Windows.rigidity -> PoleRank.Windows.chain
+PoleRank.Windows.price -> PoleRank.Windows.rigidity
+Proof term paths PASS: 23
+Local module replay PASS 9
+leanchecker --fresh PoleRankAudit
+replaying PoleRankAudit with --fresh
+Kernel replay PASS
