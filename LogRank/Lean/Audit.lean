@@ -934,6 +934,10 @@ open Lean
 #print axioms LogRank.Skylark.decay
 #print axioms LogRank.Skylark.subspace
 
+#print axioms LogRank.Fold.survey_rank
+#print axioms LogRank.Flint.spread
+#print axioms LogRank.Flint.every
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -12582,7 +12586,63 @@ private def checkList31 : List (Name × List Name) := [
     ``LogRank.Ivory.lift_input,
     ``LogRank.Ivory.observation,
     ``LogRank.Ivory.lift_short,
-    ``LogRank.Square.Fast.Brook.Rill.window_transfer])]
+    ``LogRank.Square.Fast.Brook.Rill.window_transfer]),
+  (``LogRank.Fold.survey_rank, [
+    ``LogRank.Fold.Chosen.survey,
+    ``LogRank.Fold.Progress.survey,
+    ``LogRank.Fold.survey,
+    ``LogRank.Fold.Tested.all_letters,
+    ``LogRank.Fold.Tested.discount,
+    ``LogRank.Fold.Tested.screen,
+    ``LogRank.Fold.read_defect,
+    ``LogRank.Fold.Tested.offset,
+    ``LogRank.Fold.optic_offset,
+    ``LogRank.Fold.optic_distance,
+    ``LogRank.Fold.optic_scaled,
+    ``LogRank.Fold.trim,
+    ``LogRank.Jade.Input.combined,
+    ``LogRank.Skylark.subspace,
+    ``LogRank.Skylark.rectangle,
+    ``LogRank.Skylark.decay,
+    ``LogRank.Square.Fast.Brook.Rill.window_transfer,
+    ``LogRank.Flint.every,
+    ``LogRank.Flint.exists_joint,
+    ``LogRank.Flint.observe,
+    ``LogRank.Flint.Joint.pair,
+    ``LogRank.Flint.Joint.mass,
+    ``LogRank.Flint.Joint.legal,
+    ``LogRank.Flint.Joint.apply_defect,
+    ``LogRank.Flint.Joint.combined,
+    ``LogRank.Flint.Joint.empty,
+    ``LogRank.Flint.Joint.pull_mass,
+    ``LogRank.Flint.Joint.offset,
+    ``LogRank.Flint.Joint.read_split,
+    ``LogRank.Flint.Joint.split,
+    ``LogRank.Flint.spread,
+    ``LogRank.Flint.select,
+    ``LogRank.Flint.probe_at,
+    ``LogRank.Flint.extend,
+    ``LogRank.Flint.supplement,
+    ``LogRank.Flint.annihilate]),
+  (``LogRank.Flint.spread, [
+    ``LogRank.Flint.select,
+    ``LogRank.Flint.probe_at,
+    ``LogRank.Flint.extend,
+    ``LogRank.Flint.supplement,
+    ``LogRank.Flint.annihilate]),
+  (``LogRank.Flint.every, [
+    ``LogRank.Flint.exists_joint,
+    ``LogRank.Flint.observe,
+    ``LogRank.Flint.Joint.pair,
+    ``LogRank.Flint.Joint.mass,
+    ``LogRank.Flint.Joint.legal,
+    ``LogRank.Flint.Joint.apply_defect,
+    ``LogRank.Flint.Joint.combined,
+    ``LogRank.Flint.Joint.empty,
+    ``LogRank.Flint.Joint.pull_mass,
+    ``LogRank.Flint.Joint.offset,
+    ``LogRank.Flint.Joint.read_split,
+    ``LogRank.Flint.Joint.split])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26, checkList27, checkList28, checkList29, checkList30, checkList31].flatten
@@ -12882,6 +12942,11 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
 
   if [``LogRank.Fold.family_rank, ``LogRank.Skylark.decay, ``LogRank.Skylark.subspace].contains root then
     for prior in [``LogRank.Oriole.standard_all, ``LogRank.Oriole.Plan.protocol, ``LogRank.RillRun.standard_bound_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Fold.survey_rank].contains root then
+    for prior in [``LogRank.RillRun.standard_bound_all, ``LogRank.Oriole.standard_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
       if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
       logInfo m!"EXCLUDES {root} -> {prior}"
   for dep in deps do

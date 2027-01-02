@@ -57,6 +57,17 @@ The proof uses the following steps.
 * After [refitting](Lean/LogRank/OrioleFit.lean) and [clipping](Lean/LogRank/OrioleBlocks.lean), the usual rank descent gives an actual protocol. [Choose the square parameter from the rank](Lean/LogRank/Dawn.lean) so that $n$ is comparable to $\sqrt{\log J}$. The [ratio](Lean/LogRank/OrioleCoefficient.lean) is $\sqrt8\,(n+10)/(n-2)$, giving the claimed additive error.
 
 
+### Adding directions after the fit
+
+[Fold.survey_rank](Lean/LogRank/FlintRank.lean) gives the same exact sign fits, retention and width as the other Fold results. The [single pair of short coefficients](Lean/LogRank/FlintSurvey.lean) now controls the square of the polynomial on enlarged spaces chosen after the fit. The following statements apply on the branch where the norm is tested. Write $h=2k$, $D$ for the Sobolev down-scaling and $K_u$ for the weighted Hankel kernel.
+
+* **Sharp prefixes.** Fix $i\le j\le N$ and any list of columns $V$ in the larger prefix $G_j$. The [joint orthogonal projection](Lean/LogRank/FlintExtend.lean) $A$ fixes both $G_i$ and $V$, lands in $G_j$ and has rank $\operatorname{rank}G_i+m$, where $m=\operatorname{rank}((1-G_i)V)$. The [square measurement on $DA$](Lean/LogRank/FlintPrefix.lean) uses the *earlier* inverse bound $4^h16^i$. It pays the extra $m$ just once in the residual term for the whole tensor. The later index $j$ still enters the projection error. All slot counts use this same $A$. The result also applies to nonorthogonal or redundant lists.
+* **Soft filters.** For any finite matrix $V$ with empty row zero and any $R>0$, take $F$ to be the [regularized filter](Lean/LogRank/FlintJoint.lean) for $K_uK_u^\top+VV^\top$ at parameter $R^{-2}$. The operator costs of the two [right factors](Lean/LogRank/FlintPair.lean) together are bounded by $R^2/4$ on every unit vector. In the [measured bound on $DF$](Lean/LogRank/FlintFilter.lean) the additional residual is at most $(R/2)^2\|V\|_F^2$, with a separate operator charge for $(I-P)DV$. No number of ambient coordinates occurs.
+* Both statements use a [single test inequality](Lean/LogRank/FlintScreen.lean). The [distance to a Hankel fit](Lean/LogRank/FlintResidual.lean) and the [cost of removing the observation projection](Lean/LogRank/FlintRemove.lean) are different quantities. Keeping them separate lets the square measurement and the preceding estimates on the original polynomial use the same directions.
+
+The discounted square measurement still needs to be transferred through the inverse to improve the communication bound.
+
+
 ### A posterior subspace pays its own dimension
 
 [Fold.family_rank](Lean/LogRank/SkylarkRank.lean) uses the same retained labels, exact fits and budget as the preceding spectral estimates. Fix a permitted price and an active prefix $G_j$. For **every** square contraction $H$ with $G_j H=H$, including choices depending on the measured polynomial, [Skylark.subspace](Lean/LogRank/Skylark.lean) proves

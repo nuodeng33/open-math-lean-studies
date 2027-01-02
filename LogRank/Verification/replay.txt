@@ -846,6 +846,9 @@ For earlier completed full replays see Verification/fresh-replays.txt.
 'LogRank.Fold.family_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Skylark.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Skylark.subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Fold.survey_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Flint.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Flint.every' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4909,6 +4912,22 @@ MODULE LogRank.SkylarkRow
 MODULE LogRank.SkylarkDecay
 MODULE LogRank.SkylarkDeck
 MODULE LogRank.SkylarkRank
+MODULE LogRank.FlintJoint
+MODULE LogRank.FlintPair
+MODULE LogRank.FlintTransport
+MODULE LogRank.FlintResidual
+MODULE LogRank.FlintOffset
+MODULE LogRank.FlintRemove
+MODULE LogRank.FlintScreen
+MODULE LogRank.FlintSplit
+MODULE LogRank.FlintFilter
+MODULE LogRank.FlintPrefix
+MODULE LogRank.FlintSpan
+MODULE LogRank.FlintExtend
+MODULE LogRank.FlintSurvey
+MODULE LogRank.FlintDetect
+MODULE LogRank.FlintFit
+MODULE LogRank.FlintRank
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -16921,4 +16940,60 @@ PROOF LogRank.Skylark.subspace -> LogRank.Ivory.lift_input
 PROOF LogRank.Skylark.subspace -> LogRank.Ivory.observation
 PROOF LogRank.Skylark.subspace -> LogRank.Ivory.lift_short
 PROOF LogRank.Skylark.subspace -> LogRank.Square.Fast.Brook.Rill.window_transfer
-PASS 4064 modules, 32794 declarations, 26121 theorem constants
+EXCLUDES LogRank.Fold.survey_rank -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Fold.survey_rank -> LogRank.Oriole.standard_all
+EXCLUDES LogRank.Fold.survey_rank -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Fold.survey_rank -> LogRank.Fold.Chosen.survey
+PROOF LogRank.Fold.survey_rank -> LogRank.Fold.Progress.survey
+PROOF LogRank.Fold.survey_rank -> LogRank.Fold.survey
+PROOF LogRank.Fold.survey_rank -> LogRank.Fold.Tested.all_letters
+PROOF LogRank.Fold.survey_rank -> LogRank.Fold.Tested.discount
+PROOF LogRank.Fold.survey_rank -> LogRank.Fold.Tested.screen
+PROOF LogRank.Fold.survey_rank -> LogRank.Fold.read_defect
+PROOF LogRank.Fold.survey_rank -> LogRank.Fold.Tested.offset
+PROOF LogRank.Fold.survey_rank -> LogRank.Fold.optic_offset
+PROOF LogRank.Fold.survey_rank -> LogRank.Fold.optic_distance
+PROOF LogRank.Fold.survey_rank -> LogRank.Fold.optic_scaled
+PROOF LogRank.Fold.survey_rank -> LogRank.Fold.trim
+PROOF LogRank.Fold.survey_rank -> LogRank.Jade.Input.combined
+PROOF LogRank.Fold.survey_rank -> LogRank.Skylark.subspace
+PROOF LogRank.Fold.survey_rank -> LogRank.Skylark.rectangle
+PROOF LogRank.Fold.survey_rank -> LogRank.Skylark.decay
+PROOF LogRank.Fold.survey_rank -> LogRank.Square.Fast.Brook.Rill.window_transfer
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.every
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.exists_joint
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.observe
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.Joint.pair
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.Joint.mass
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.Joint.legal
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.Joint.apply_defect
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.Joint.combined
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.Joint.empty
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.Joint.pull_mass
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.Joint.offset
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.Joint.read_split
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.Joint.split
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.spread
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.select
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.probe_at
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.extend
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.supplement
+PROOF LogRank.Fold.survey_rank -> LogRank.Flint.annihilate
+PROOF LogRank.Flint.spread -> LogRank.Flint.select
+PROOF LogRank.Flint.spread -> LogRank.Flint.probe_at
+PROOF LogRank.Flint.spread -> LogRank.Flint.extend
+PROOF LogRank.Flint.spread -> LogRank.Flint.supplement
+PROOF LogRank.Flint.spread -> LogRank.Flint.annihilate
+PROOF LogRank.Flint.every -> LogRank.Flint.exists_joint
+PROOF LogRank.Flint.every -> LogRank.Flint.observe
+PROOF LogRank.Flint.every -> LogRank.Flint.Joint.pair
+PROOF LogRank.Flint.every -> LogRank.Flint.Joint.mass
+PROOF LogRank.Flint.every -> LogRank.Flint.Joint.legal
+PROOF LogRank.Flint.every -> LogRank.Flint.Joint.apply_defect
+PROOF LogRank.Flint.every -> LogRank.Flint.Joint.combined
+PROOF LogRank.Flint.every -> LogRank.Flint.Joint.empty
+PROOF LogRank.Flint.every -> LogRank.Flint.Joint.pull_mass
+PROOF LogRank.Flint.every -> LogRank.Flint.Joint.offset
+PROOF LogRank.Flint.every -> LogRank.Flint.Joint.read_split
+PROOF LogRank.Flint.every -> LogRank.Flint.Joint.split
+PASS 4080 modules, 32860 declarations, 26174 theorem constants
