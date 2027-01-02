@@ -855,6 +855,7 @@ For earlier completed full replays see Verification/fresh-replays.txt.
 'LogRank.Adjoin.every' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Fold.screened_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Fold.clocks_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Fold.obstruction_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -5050,6 +5051,99 @@ MODULE LogRank.VirgaPrices
 MODULE LogRank.VirgaRun
 MODULE LogRank.VirgaDeck
 MODULE LogRank.VirgaRank
+MODULE LogRank.CoronaLinear
+MODULE LogRank.CoronaFixed
+MODULE LogRank.CoronaHop
+MODULE LogRank.CoronaCorrection
+MODULE LogRank.CoronaCompare
+MODULE LogRank.CoronaMotion
+MODULE LogRank.CoronaCross
+MODULE LogRank.CoronaDrive
+MODULE LogRank.CoronaPhysical
+MODULE LogRank.KelvinDial
+MODULE LogRank.CelsiusTint
+MODULE LogRank.CelsiusWord
+MODULE LogRank.CelsiusMark
+MODULE LogRank.CelsiusExpand
+MODULE LogRank.CelsiusMean
+MODULE LogRank.CelsiusMarkExpand
+MODULE LogRank.CelsiusMultiplier
+MODULE LogRank.CelsiusGram
+MODULE LogRank.CelsiusWeighted
+MODULE LogRank.CelsiusFamily
+MODULE LogRank.Celsius
+MODULE LogRank.CelsiusStep
+MODULE LogRank.KelvinBase
+MODULE LogRank.KelvinDriver
+MODULE LogRank.KelvinTransfer
+MODULE LogRank.KelvinMotion
+MODULE LogRank.KelvinCool
+MODULE LogRank.KelvinPair
+MODULE LogRank.KelvinMax
+MODULE LogRank.KelvinPeak
+MODULE LogRank.KelvinResidual
+MODULE LogRank.KelvinTerminal
+MODULE LogRank.ThermoBase
+MODULE LogRank.AurigaBase
+MODULE LogRank.ThermoCert
+MODULE LogRank.ThermoRates
+MODULE LogRank.ThermoRun
+MODULE LogRank.ThermoCost
+MODULE LogRank.ThermoPrice
+MODULE LogRank.ThermoShell
+MODULE LogRank.ThermoLayer
+MODULE LogRank.ThermoWord
+MODULE LogRank.ThermoPair
+MODULE LogRank.ThermoOrder
+MODULE LogRank.ThermoPositive
+MODULE LogRank.ThermoError
+MODULE LogRank.KelvinThermo
+MODULE LogRank.KelvinPicture
+MODULE LogRank.KelvinFinite
+MODULE LogRank.KelvinSigns
+MODULE LogRank.KelvinMixed
+MODULE LogRank.KelvinExternal
+MODULE LogRank.Kelvin
+MODULE LogRank.AurigaRates
+MODULE LogRank.AurigaAlign
+MODULE LogRank.AurigaControl
+MODULE LogRank.AurigaMask
+MODULE LogRank.AurigaDuo
+MODULE LogRank.AurigaSides
+MODULE LogRank.AurigaInverse
+MODULE LogRank.AurigaScale
+MODULE LogRank.AurigaCert
+MODULE LogRank.AurigaRun
+MODULE LogRank.Auriga
+MODULE LogRank.ScoriaBase
+MODULE LogRank.ScoriaBare
+MODULE LogRank.ScoriaHeight
+MODULE LogRank.ScoriaRecover
+MODULE LogRank.ScoriaEnds
+MODULE LogRank.ThermoLinear
+MODULE LogRank.ThermoTint
+MODULE LogRank.ThermoCold
+MODULE LogRank.ThermoTwice
+MODULE LogRank.ThermoShift
+MODULE LogRank.Thermo
+MODULE LogRank.ScoriaPeak
+MODULE LogRank.ScoriaTerminal
+MODULE LogRank.ScoriaExcess
+MODULE LogRank.ScoriaBarrier
+MODULE LogRank.MarbleBase
+MODULE LogRank.MarbleCap
+MODULE LogRank.MarbleWindow
+MODULE LogRank.MarbleNumbers
+MODULE LogRank.MarbleFactors
+MODULE LogRank.MarbleOffset
+MODULE LogRank.MarbleScreen
+MODULE LogRank.MarblePaid
+MODULE LogRank.Marble
+MODULE LogRank.ScoriaWindow
+MODULE LogRank.ScoriaForce
+MODULE LogRank.ScoriaFailure
+MODULE LogRank.ScoriaDeck
+MODULE LogRank.ScoriaRank
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -17268,4 +17362,27 @@ PROOF LogRank.Fold.clocks_rank -> LogRank.Iris.clock_score
 PROOF LogRank.Fold.clocks_rank -> LogRank.Iris.moved_le_raw
 PROOF LogRank.Fold.clocks_rank -> LogRank.AxisFlow.shrink_diag
 PROOF LogRank.Fold.clocks_rank -> LogRank.AxisFlow.m_first
-PASS 4196 modules, 33586 declarations, 26747 theorem constants
+EXCLUDES LogRank.Fold.obstruction_rank -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Fold.obstruction_rank -> LogRank.Oriole.standard_all
+EXCLUDES LogRank.Fold.obstruction_rank -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Fold.clocks_rank
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Scoria.obstruction
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Scoria.force
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Scoria.deficit
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Scoria.early_peak
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Scoria.rail
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Scoria.real_peak
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Scoria.Excess.fails
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Scoria.bare_square
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Corona.error_bound
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Corona.crossing
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Corona.corrected_slope
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Corona.fire_slope
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Kelvin.Budget.choose
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Kelvin.Budget.peak
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Kelvin.Schedule.budget
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Iris.terminal
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Auriga.common_run
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Thermo.Run.error
+PROOF LogRank.Fold.obstruction_rank -> LogRank.Marble.observer_sharp
+PASS 4289 modules, 34277 declarations, 27298 theorem constants

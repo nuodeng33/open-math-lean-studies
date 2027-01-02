@@ -171,3 +171,4 @@ public import LogRank.FlintRank
 public import LogRank.MicaRank
 public import LogRank.NimbusRank
 public import LogRank.VirgaRank
+public import LogRank.ScoriaRank

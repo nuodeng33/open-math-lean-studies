@@ -57,6 +57,24 @@ The proof uses the following steps.
 * After [refitting](Lean/LogRank/OrioleFit.lean) and [clipping](Lean/LogRank/OrioleBlocks.lean), the usual rank descent gives an actual protocol. [Choose the square parameter from the rank](Lean/LogRank/Dawn.lean) so that $n$ is comparable to $\sqrt{\log J}$. The [ratio](Lean/LogRank/OrioleCoefficient.lean) is $\sqrt8\,(n+10)/(n-2)$, giving the claimed additive error.
 
 
+### A single obstruction before the terminal interval
+
+[Fold.obstruction_rank](Lean/LogRank/ScoriaRank.lean) keeps the actual sign fits from the two frequency scales. Write $h=2k$, $J=1000\log K$ and
+$$
+ \phi(t)=0.999t+0.971\max(t-0.106J,0),\qquad X=e^{-0.5225J}.
+$$
+Under the explicit [window](Lean/LogRank/ScoriaWindow.lean), [scale](Lean/LogRank/ScoriaBase.lean) and [recovery](Lean/LogRank/ScoriaFailure.lean) hypotheses, a tested fit of length greater than
+$$
+ 16^{-p}+(16p+4^h)\,2^{6h+1}\,16^\ell X+\delta
+$$
+forces one time $0\le t<1.5J$ maximizing $e^{-2\phi(t)}\|(\Gamma_t P_t)^2\|_2^2$ along the trajectory. Here $\Gamma_t$ is the [diagonal heat multiplier](Lean/LogRank/KelvinBase.lean). The maximum exceeds $X^4$. At that same time,
+$$
+ \|O_t-P_t^2\|_2^2>\tfrac16\|(\Gamma_t P_t)^2\|_2^2 .
+$$
+
+The proof uses the [actual observed bound](Lean/LogRank/Marble.lean) $e^{-2.095J}$ through $1.5J$ and [backward propagation from the endpoint](Lean/LogRank/ScoriaTerminal.lean) after it. The choice of a supplementary matrix works simultaneously for the [rotation estimates](Lean/LogRank/Auriga.lean), the [peak argument](Lean/LogRank/KelvinTerminal.lean) and the actual measurements. A [single integration by parts](Lean/LogRank/CoronaCross.lean) shows that every allowed time split must then violate at least one of the [three error estimates](Lean/LogRank/CoronaPhysical.lean) at the prescribed tolerances. Ruling out this alternative still requires an upper bound on the error. Neither the tested fit bound nor a lower communication coefficient is asserted here.
+
+
 ### Measurements on two copies with a shared time parameter
 
 [Fold.clocks_rank](Lean/LogRank/VirgaRank.lean) carries the estimates below to [one pair of actual polynomial trajectories](Lean/LogRank/VirgaRun.lean) for every tested sign fit. Write $P_t$ for the transformed input and $O_t$ for the transformed square. Both use the same nilpotent word algebra and the same two sets of letters. [The two fields agree as $O_T=P_T^2$ at the end](Lean/LogRank/IrisPath.lean). Away from the endpoint their difference still has to be estimated.

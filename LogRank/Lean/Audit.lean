@@ -947,6 +947,8 @@ open Lean
 
 #print axioms LogRank.Fold.clocks_rank
 
+#print axioms LogRank.Fold.obstruction_rank
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -12798,7 +12800,28 @@ private def checkList31 : List (Name × List Name) := [
     ``LogRank.Iris.clock_score,
     ``LogRank.Iris.moved_le_raw,
     ``LogRank.AxisFlow.shrink_diag,
-    ``LogRank.AxisFlow.m_first])]
+    ``LogRank.AxisFlow.m_first]),
+  (``LogRank.Fold.obstruction_rank, [
+    ``LogRank.Fold.clocks_rank,
+    ``LogRank.Scoria.obstruction,
+    ``LogRank.Scoria.force,
+    ``LogRank.Scoria.deficit,
+    ``LogRank.Scoria.early_peak,
+    ``LogRank.Scoria.rail,
+    ``LogRank.Scoria.real_peak,
+    ``LogRank.Scoria.Excess.fails,
+    ``LogRank.Scoria.bare_square,
+    ``LogRank.Corona.error_bound,
+    ``LogRank.Corona.crossing,
+    ``LogRank.Corona.corrected_slope,
+    ``LogRank.Corona.fire_slope,
+    ``LogRank.Kelvin.Budget.choose,
+    ``LogRank.Kelvin.Budget.peak,
+    ``LogRank.Kelvin.Schedule.budget,
+    ``LogRank.Iris.terminal,
+    ``LogRank.Auriga.common_run,
+    ``LogRank.Thermo.Run.error,
+    ``LogRank.Marble.observer_sharp])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26, checkList27, checkList28, checkList29, checkList30, checkList31].flatten
@@ -13117,6 +13140,11 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
       logInfo m!"EXCLUDES {root} -> {prior}"
 
   if [``LogRank.Fold.clocks_rank].contains root then
+    for prior in [``LogRank.RillRun.standard_bound_all, ``LogRank.Oriole.standard_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Fold.obstruction_rank].contains root then
     for prior in [``LogRank.RillRun.standard_bound_all, ``LogRank.Oriole.standard_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
       if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
       logInfo m!"EXCLUDES {root} -> {prior}"
