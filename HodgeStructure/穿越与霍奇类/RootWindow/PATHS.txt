@@ -1,0 +1,74 @@
+import RootWindowFull
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["RootWindow."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``RootWindow.lift_one ``RootWindow.product_rule
+  proofChain env ``RootWindow.lift_one ``RootWindow.first_jet
+  proofChain env ``RootWindow.lift_one ``RootWindow.correction
+  proofChain env ``RootWindow.lift_one ``RootWindow.solve_all
+  proofChain env ``RootWindow.lift_one ``RootWindow.solve
+  proofChain env ``RootWindow.lift_one ``RootWindow.factor
+  proofChain env ``RootWindow.reverse_factor ``RootWindow.reverse
+  proofChain env ``RootWindow.reverse_factor ``RootWindow.factor
+  proofChain env ``RootWindow.affine ``RootWindow.roots_iff
+  proofChain env ``RootWindow.affine ``RootWindow.necessary
+  proofChain env ``RootWindow.affine ``RootWindow.fix_all
+  proofChain env ``RootWindow.affine ``RootWindow.full_count
+  proofChain env ``RootWindow.affine ``RootWindow.sum_surject
+  proofChain env ``RootWindow.affine ``RootWindow.residual_dim
+  proofChain env ``RootWindow.affine ``RootWindow.root_space
+  proofChain env ``RootWindow.affine ``RootWindow.jets_kernel
+  proofChain env ``RootWindow.affine ``RootWindow.surjective_dim
+  proofChain env ``RootWindow.equality_case ``RootWindow.surjective_dim
+  proofChain env ``RootWindow.sharp_support ``RootWindow.support_price
+  proofChain env ``RootWindow.sharp_support ``RootWindow.iterated_step
+  proofChain env ``RootWindow.sharp_support ``RootWindow.linear_upper
+  proofChain env ``RootWindow.sharp_support ``RootWindow.root_bound
+  proofChain env ``RootWindow.sharp_support ``RootWindow.composable
+  proofChain env ``RootWindow.sharp_support ``RootWindow.overshoot
+  proofChain env ``RootWindow.sharp_support ``RootWindow.odd_payment
+  proofChain env ``RootWindow.sharp_support ``RootWindow.budget
+  proofChain env ``RootWindow.impossible ``RootWindow.linear_upper
+  proofChain env ``RootWindow.impossible ``RootWindow.root_bound
+  proofChain env ``RootWindow.impossible ``RootWindow.odd_payment
+  proofChain env ``RootWindow.mass ``RootWindow.alternating_chern
+  proofChain env ``RootWindow.mass ``RootWindow.area
+  proofChain env ``RootWindow.mass ``RootWindow.paired_sign
+  proofChain env ``RootWindow.expensive ``RootWindow.no_marked_cost
+  proofChain env ``RootWindow.expensive ``RootWindow.cannot_separate
+  proofChain env ``RootWindow.expensive ``RootWindow.large
+  proofChain env ``RootWindow.expensive ``RootWindow.all_perms
+  proofChain env ``RootWindow.expensive ``RootWindow.every_swap
+  proofChain env ``RootWindow.expensive ``RootWindow.transfer_swap
+  proofChain env ``RootWindow.expensive ``RootWindow.swap_commute
+  proofChain env ``RootWindow.no_invariant_choice ``RootWindow.cannot_separate
+  proofChain env ``RootWindow.no_invariant_choice ``RootWindow.large
+  proofChain env ``RootWindow.no_invariant_choice ``RootWindow.all_perms
+  proofChain env ``RootWindow.no_invariant_choice ``RootWindow.every_swap
+  proofChain env ``RootWindow.no_invariant_choice ``RootWindow.transfer_swap
+  proofChain env ``RootWindow.no_invariant_choice ``RootWindow.swap_commute

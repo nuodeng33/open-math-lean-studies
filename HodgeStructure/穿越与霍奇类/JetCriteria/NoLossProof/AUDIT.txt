@@ -1,0 +1,44 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+NoLossWindow 7aa49516019fc3379bda3dfbb3d6bd75499782931d878b9a1ef197ee0e8d6d23
+NoLossTwist 6c2da34eadbc6c70725d007ae1aa77535117188741edf0328ebe59fd92312b25
+NoLossSupport bdf4b1a0f310f0be8b6bb425fe0f5dc005cf19863eeafd37ccd54c6b8bab0d28
+NoLossMain 182984ca5679c77b0bde2640d6c9c53f5df052a0ac589e9ff01d73f7a2774794
+NoLossAudit 30d8414c3fe3780a727fe2d08ac2bd49a31c8abd1f67fdba9909b683fbd91fb3
+'NoLoss.previous' depends on axioms: [propext]
+'NoLoss.window' depends on axioms: [propext]
+'NoLoss.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoLoss.Chern.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoLoss.Chern.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoLoss.Chern.twistImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoLoss.Chern.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoLoss.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoLoss.zero_of_lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoLoss.substitute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoLoss.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoLoss.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoLoss.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoLoss.recover_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 14 declarations
+Clean build PASS (local files)
+Inspector 9bc44deb3a04f6cdd4522b6e6eef1692b6b83c36cb66f1ff094a44872b822f23
+NoLoss.recover_image -> NoLoss.iso -> NoLoss.total -> NoLoss.same -> NoLoss.zero_of_lost -> NoLoss.high -> NoLoss.recover -> NoLoss.window -> NoLoss.previous
+NoLoss.recover_image -> NoLoss.iso -> NoLoss.total -> NoLoss.same -> NoLoss.zero_of_lost -> NoLoss.high -> NoLoss.recover -> NoLoss.window
+NoLoss.recover_image -> NoLoss.iso -> NoLoss.total -> NoLoss.same -> NoLoss.zero_of_lost -> NoLoss.high -> NoLoss.recover
+NoLoss.recover_image -> NoLoss.reduce -> NoLoss.Chern.adjacent -> NoLoss.Chern.first
+NoLoss.recover_image -> NoLoss.reduce -> NoLoss.Chern.adjacent
+NoLoss.recover_image -> NoLoss.iso -> NoLoss.total -> NoLoss.same -> NoLoss.zero_of_lost -> NoLoss.Chern.positive -> NoLoss.Chern.twistImage
+NoLoss.recover_image -> NoLoss.iso -> NoLoss.total -> NoLoss.same -> NoLoss.zero_of_lost -> NoLoss.Chern.positive
+NoLoss.recover_image -> NoLoss.iso -> NoLoss.total -> NoLoss.same -> NoLoss.zero_of_lost -> NoLoss.high
+NoLoss.recover_image -> NoLoss.iso -> NoLoss.total -> NoLoss.same -> NoLoss.zero_of_lost
+NoLoss.recover_image -> NoLoss.reduce -> NoLoss.substitute
+NoLoss.recover_image -> NoLoss.reduce
+NoLoss.recover_image -> NoLoss.iso -> NoLoss.total -> NoLoss.same
+NoLoss.recover_image -> NoLoss.iso -> NoLoss.total
+Proof term paths PASS: 13
+Local module replay PASS 5
+leanchecker --fresh NoLossAudit
+replaying NoLossAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3335

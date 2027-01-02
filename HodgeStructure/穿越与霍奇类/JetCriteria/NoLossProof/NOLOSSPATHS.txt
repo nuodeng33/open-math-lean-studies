@@ -1,0 +1,41 @@
+import NoLossAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["NoLoss"].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``NoLoss.recover_image ``NoLoss.previous
+  proofChain env ``NoLoss.recover_image ``NoLoss.window
+  proofChain env ``NoLoss.recover_image ``NoLoss.recover
+  proofChain env ``NoLoss.recover_image ``NoLoss.Chern.first
+  proofChain env ``NoLoss.recover_image ``NoLoss.Chern.adjacent
+  proofChain env ``NoLoss.recover_image ``NoLoss.Chern.twistImage
+  proofChain env ``NoLoss.recover_image ``NoLoss.Chern.positive
+  proofChain env ``NoLoss.recover_image ``NoLoss.high
+  proofChain env ``NoLoss.recover_image ``NoLoss.zero_of_lost
+  proofChain env ``NoLoss.recover_image ``NoLoss.substitute
+  proofChain env ``NoLoss.recover_image ``NoLoss.reduce
+  proofChain env ``NoLoss.recover_image ``NoLoss.same
+  proofChain env ``NoLoss.recover_image ``NoLoss.total
