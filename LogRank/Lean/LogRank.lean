@@ -162,3 +162,4 @@ public import LogRank.Willow
 public import LogRank.EquinoxTrace
 public import LogRank.EquinoxForce
 public import LogRank.River
+public import LogRank.Drift

@@ -915,6 +915,9 @@ open Lean
 #print axioms LogRank.River.transfer
 #print axioms LogRank.River.hard
 
+#print axioms LogRank.Drift.unrestricted
+#print axioms LogRank.ReachCut.Ready.supported
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -12082,7 +12085,47 @@ private def checkList30 : List (Name × List Name) := [
     ``LogRank.Equinox.ranked,
     ``LogRank.Equinox.restrict,
     ``LogRank.Equinox.Resistant.pull,
-    ``LogRank.Volume.Each.cost])]
+    ``LogRank.Volume.Each.cost]),
+  (``LogRank.Drift.unrestricted, [
+    ``LogRank.Drift.actual,
+    ``LogRank.Drift.passes,
+    ``LogRank.Drift.Ready.select,
+    ``LogRank.Drift.step,
+    ``LogRank.Drift.pull_price,
+    ``LogRank.Drift.factor_loss,
+    ``LogRank.Drift.response,
+    ``LogRank.Drift.projected,
+    ``LogRank.Drift.Closed.monitored,
+    ``LogRank.Drift.Closed.reading,
+    ``LogRank.Drift.minimizing,
+    ``LogRank.Drift.optimal,
+    ``LogRank.Drift.regression,
+    ``LogRank.Drift.ready,
+    ``LogRank.DriftCut.supported,
+    ``LogRank.DriftCut.projection,
+    ``LogRank.DriftCut.target,
+    ``LogRank.DriftCut.restore,
+    ``LogRank.FacetFlow.exclude,
+    ``LogRank.PrismSweep.crossed_contraction_supported,
+    ``LogRank.Grade.block_probe,
+    ``LogRank.Grade.sample_fit,
+    ``LogRank.Grade.quadratic_of_degree,
+    ``LogRank.Rounds.test_rank,
+    ``LogRank.ReachCut.Ready.room,
+    ``LogRank.ReachCut.Ready.width,
+    ``LogRank.ReachCut.Ready.fee,
+    ``LogRank.Drift.initial,
+    ``LogRank.Drift.width_bound,
+    ``LogRank.Drift.transport,
+    ``LogRank.ReachCut.choose,
+    ``LogRank.Blend.initial_price,
+    ``LogRank.Paths.signed_rank,
+    ``LogRank.Grade.normalize]),
+  (``LogRank.ReachCut.Ready.supported, [
+    ``LogRank.DriftCut.supported,
+    ``LogRank.ReachCut.Ready.scale,
+    ``LogRank.ReachCut.Ready.response,
+    ``LogRank.FacetFlow.exclude])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26, checkList27, checkList28, checkList29, checkList30].flatten
@@ -12357,6 +12400,11 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
 
   if [``LogRank.River.hard, ``LogRank.River.transfer].contains root then
     for prior in [``LogRank.Canopy.hard_table, ``LogRank.Canopy.select, ``LogRank.Grove.hard, ``LogRank.Willow.leading, ``LogRank.Equinox.forced, ``LogRank.RillRun.standard_bound_all, ``LogRank.FrostRun.rank_bound, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Drift.unrestricted].contains root then
+    for prior in [``LogRank.RillRun.standard_bound_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
       if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
       logInfo m!"EXCLUDES {root} -> {prior}"
   for dep in deps do

@@ -2,7 +2,7 @@ Native Lean 4.37.1 checkpoint, --trust=0 with fatal warnings.
 New modules checked individually with existing dependencies.
 The following is the full root import and transitive axiom audit.
 Separate clean build and --fresh kernel replay are pending at this checkpoint.
-For an earlier full replay see commit c884ba03d.
+For an earlier completed full replay see the sources of commit c98c327c5.
 
 'LogRankConjecture.log_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.computes_rank_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -832,6 +832,8 @@ For an earlier full replay see commit c884ba03d.
 'LogRank.Equinox.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.River.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.River.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Drift.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.ReachCut.Ready.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4689,6 +4691,31 @@ MODULE LogRank.RiverError
 MODULE LogRank.RiverRobust
 MODULE LogRank.RiverFit
 MODULE LogRank.River
+MODULE LogRank.DriftLoss
+MODULE LogRank.DriftResponse
+MODULE LogRank.DriftFrame
+MODULE LogRank.DriftPrice
+MODULE LogRank.DriftStep
+MODULE LogRank.DriftCutBand
+MODULE LogRank.DriftCutTarget
+MODULE LogRank.DriftCutRestore
+MODULE LogRank.DriftCut
+MODULE LogRank.DriftSelect
+MODULE LogRank.DriftPass
+MODULE LogRank.DriftRead
+MODULE LogRank.DriftRidge
+MODULE LogRank.ReachCutBase
+MODULE LogRank.ReachCutFeasible
+MODULE LogRank.ReachCutGrowth
+MODULE LogRank.ReachCutTransfer
+MODULE LogRank.ReachCutCosts
+MODULE LogRank.ReachCut
+MODULE LogRank.DriftBudget
+MODULE LogRank.DriftMonitor
+MODULE LogRank.DriftFit
+MODULE LogRank.DriftActual
+MODULE LogRank.DriftInitial
+MODULE LogRank.Drift
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -16192,4 +16219,44 @@ PROOF LogRank.River.hard -> LogRank.Equinox.ranked
 PROOF LogRank.River.hard -> LogRank.Equinox.restrict
 PROOF LogRank.River.hard -> LogRank.Equinox.Resistant.pull
 PROOF LogRank.River.hard -> LogRank.Volume.Each.cost
-PASS 3858 modules, 31565 declarations, 25114 theorem constants
+EXCLUDES LogRank.Drift.unrestricted -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Drift.unrestricted -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.actual
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.passes
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.Ready.select
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.step
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.pull_price
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.factor_loss
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.response
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.projected
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.Closed.monitored
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.Closed.reading
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.minimizing
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.optimal
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.regression
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.ready
+PROOF LogRank.Drift.unrestricted -> LogRank.DriftCut.supported
+PROOF LogRank.Drift.unrestricted -> LogRank.DriftCut.projection
+PROOF LogRank.Drift.unrestricted -> LogRank.DriftCut.target
+PROOF LogRank.Drift.unrestricted -> LogRank.DriftCut.restore
+PROOF LogRank.Drift.unrestricted -> LogRank.FacetFlow.exclude
+PROOF LogRank.Drift.unrestricted -> LogRank.PrismSweep.crossed_contraction_supported
+PROOF LogRank.Drift.unrestricted -> LogRank.Grade.block_probe
+PROOF LogRank.Drift.unrestricted -> LogRank.Grade.sample_fit
+PROOF LogRank.Drift.unrestricted -> LogRank.Grade.quadratic_of_degree
+PROOF LogRank.Drift.unrestricted -> LogRank.Rounds.test_rank
+PROOF LogRank.Drift.unrestricted -> LogRank.ReachCut.Ready.room
+PROOF LogRank.Drift.unrestricted -> LogRank.ReachCut.Ready.width
+PROOF LogRank.Drift.unrestricted -> LogRank.ReachCut.Ready.fee
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.initial
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.width_bound
+PROOF LogRank.Drift.unrestricted -> LogRank.Drift.transport
+PROOF LogRank.Drift.unrestricted -> LogRank.ReachCut.choose
+PROOF LogRank.Drift.unrestricted -> LogRank.Blend.initial_price
+PROOF LogRank.Drift.unrestricted -> LogRank.Paths.signed_rank
+PROOF LogRank.Drift.unrestricted -> LogRank.Grade.normalize
+PROOF LogRank.ReachCut.Ready.supported -> LogRank.DriftCut.supported
+PROOF LogRank.ReachCut.Ready.supported -> LogRank.ReachCut.Ready.scale
+PROOF LogRank.ReachCut.Ready.supported -> LogRank.ReachCut.Ready.response
+PROOF LogRank.ReachCut.Ready.supported -> LogRank.FacetFlow.exclude
+PASS 3883 modules, 31718 declarations, 25226 theorem constants

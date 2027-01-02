@@ -36,6 +36,29 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### A directional estimate for the actual sign measurements
+
+[Drift.unrestricted](Lean/LogRank/Drift.lean) starts with a finite bit table of ordinary real rank at most $r$ with a nonempty column set. Write $h=\mathrm{height}(r)$. Choose $k\ge1$, $q\ge10^6$, $n\ge$ [the specified threshold](Lean/LogRank/ReachCutFeasible.lean) and $K=n^{8q^2}$ with
+
+$$
+  \ln((r+1)^2+(r+1)+1)\le \mathrm{factor}(q)(\ln K)^2.
+$$
+
+There is an initial unit-ball row chart of dimension at most $r+1$, with normalized sign-difference coefficients. After seeing these data prescribe an arbitrary matrix $F_{xy}$ of squared Frobenius norm at most one at each cell. Its number of columns is arbitrary and the list of targets has no rank constraint. For each physical scale $D\ge 2k$ there is one enlarged chart with a word isometry $U$ and a retained set at each anchor. Every retained cell still represents $2^{-(h+10)}(S_{iy}-S_{xy})$ **exactly at every row** $i$. Write $f$ for these coefficients and $a=2S_{xy}/2^{h+10}$.
+
+For every subsequent contraction $H$ with columns in the positive graded moment space of that anchor, and every $0\le s\le 2k$, the ordered reads satisfy
+
+$$
+ \|\mathrm{read}(H,f^2+af,s)\|^2
+ \le 4(2^{2k}-1)\,\mathrm{normPrice}(2k)^2 K^{-2000}
+   \min_C\{\|H-U F_{xy}C\|_F^2 + 9K^{-400}\|C\|_F^2\}.
+$$
+
+The [exact minimization](Lean/LogRank/DriftRidge.lean) is encoded by a single regularized quadratic form chosen before $H$ or $s$. Its weight on a left singular direction of $U F_{xy}$ with singular value $\sigma$ is $9/(9+K^{400}\sigma^2)$. The same statement [applies in later stages](Lean/LogRank/DriftActual.lean) to normalized fits with a rank bound on the coefficient list.
+
+[DriftCut.supported](Lean/LogRank/DriftCut.lean) compresses the prescribed directions using the span of the tested list. [ReachCut](Lean/LogRank/ReachCut.lean) supplies the simultaneous powers. The [propagation](Lean/LogRank/DriftStep.lean) charges the residual in the displayed minimum once per split, with squared injection amplitude at most $K^{4001}$ and log retention loss at most $K^{1604\cdot131}$ per step. [Recorded](Lean/LogRank/DriftFit.lean) includes the weighted energy and alphabet bounds. In directions orthogonal to the target the original estimate remains. A uniform communication improvement would require controlling which directions are needed in the inverse.
+
+
 ### Tensor readout at the scale of the original sign signal
 
 Let $x_i,y_j$ be the mean-square normalized lists of an Equinox selection with parameter $L\ge 2$, and write $\lambda=1/\nu$ for its exact sign amplitude. Append $m$ copies of a unit-ball vector $v_i$ on the left and $n$ copies of $w_j$ on the right. Suppose for each fixed label the fraction of its own list with absolute inner product above $\eta_X$ is at most $\epsilon_X$, and likewise for $Y$. Write $u_i=v_i^{\otimes m}\otimes x_i$ and $z_j=w_j^{\otimes n}\otimes y_j$.
