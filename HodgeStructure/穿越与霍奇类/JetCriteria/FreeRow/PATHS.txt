@@ -1,0 +1,54 @@
+import FreeRowAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FreeRow."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FreeRow.Table.total ``FreeRow.top_down
+  proofChain env ``FreeRow.Table.total ``FreeRow.first_coeff
+  proofChain env ``FreeRow.Table.total ``FreeRow.Table.readBack
+  proofChain env ``FreeRow.Table.total ``FreeRow.Table.reverse
+  proofChain env ``FreeRow.Table.total ``FreeRow.Table.oneColumn
+  proofChain env ``FreeRow.Table.total ``FreeRow.Table.edgeFormula
+  proofChain env ``FreeRow.Table.total ``FreeRow.Table.killOrdinary
+  proofChain env ``FreeRow.Table.total ``FreeRow.Table.killCup
+  proofChain env ``FreeRow.Table.total ``FreeRow.Table.openBack
+  proofChain env ``FreeRow.Table.total ``FreeRow.Table.sendOnto
+  proofChain env ``FreeRow.Table.total ``FreeRow.Table.boundaryCup
+  proofChain env ``FreeRow.Table.total ``FreeRow.Table.vanishes
+  proofChain env ``FreeRow.Table.total ``FreeRow.Table.same
+  proofChain env ``FreeRow.Table.total ``FreeRow.doublePow
+  proofChain env ``FreeRow.Table.total ``FreeRow.Table.eval_zero
+  proofChain env ``FreeRow.Table.total ``FreeRow.Table.span_one
+  proofChain env ``FreeRow.Table.total ``FreeRow.Table.read_zero
+  proofChain env ``FreeRow.Table.total ``FreeRow.Table.read
+  proofChain env ``FreeRow.Table.total ``FreeRow.Table.translate
+  proofChain env ``FreeRow.Table.kernel ``FreeRow.Table.boundaryCup
+  proofChain env ``FreeRow.Table.kernel ``FreeRow.Table.vanishes
+  proofChain env ``FreeRow.Table.recoverClosed ``FreeRow.Table.openBack
+  proofChain env ``FreeRow.Table.recoverClosed ``FreeRow.Table.translate
+  proofChain env ``FreeRow.Table.recoverClosed ``FreeRow.Table.recover
+  proofChain env ``FreeRow.Table.detect ``FreeRow.Table.recover

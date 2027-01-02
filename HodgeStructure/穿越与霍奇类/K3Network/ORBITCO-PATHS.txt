@@ -1,0 +1,67 @@
+import OrbitCoAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "OrbitCo." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["OrbitCo."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.cutEnds
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.cutStep
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.row
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.columnAdd
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.columnSmul
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.separate
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.columnsSpan
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.extract
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.unscale
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.pass
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.principal
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.rowsStable
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.rowsLift
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.hitRows
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.vanishRows
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.full
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.raydiff
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.comm
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.block
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.allLower
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.noBelow
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.allUpper
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.matrixUnit
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.special
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.nilKills
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.weightStable
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.cutStable
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.cutWeight
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.minimal
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.noWeight
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.raysAct
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.raySpecial
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.inject
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.image
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.onMark
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.columnMark
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.commute
+  proofChain env ``OrbitCo.specialLinear ``OrbitCo.reflecting

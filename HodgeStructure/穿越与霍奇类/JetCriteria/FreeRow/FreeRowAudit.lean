@@ -1,0 +1,37 @@
+import FreeRowMain
+
+#print axioms FreeRow.moment
+#print axioms FreeRow.top_down
+#print axioms FreeRow.first_coeff
+#print axioms FreeRow.Table
+#print axioms FreeRow.Table.go
+#print axioms FreeRow.Table.back
+#print axioms FreeRow.Table.send
+#print axioms FreeRow.Table.readBack
+#print axioms FreeRow.Table.reverse
+#print axioms FreeRow.Table.oneColumn
+#print axioms FreeRow.Table.Face
+#print axioms FreeRow.Table.edgeFormula
+#print axioms FreeRow.Table.killOrdinary
+#print axioms FreeRow.Table.killCup
+#print axioms FreeRow.Table.openBack
+#print axioms FreeRow.Table.sendOnto
+#print axioms FreeRow.Table.Edges
+#print axioms FreeRow.Table.boundaryCup
+#print axioms FreeRow.Table.vanishes
+#print axioms FreeRow.Table.same
+#print axioms FreeRow.Table.kernel
+#print axioms FreeRow.Table.quotient
+#print axioms FreeRow.doublePow
+#print axioms FreeRow.Table.Project
+#print axioms FreeRow.Table.eval_zero
+#print axioms FreeRow.Table.span_one
+#print axioms FreeRow.Table.read_zero
+#print axioms FreeRow.Table.source
+#print axioms FreeRow.Table.read
+#print axioms FreeRow.Table.translate
+#print axioms FreeRow.Table.total
+#print axioms FreeRow.Table.lift
+#print axioms FreeRow.Table.recover
+#print axioms FreeRow.Table.recoverClosed
+#print axioms FreeRow.Table.detect

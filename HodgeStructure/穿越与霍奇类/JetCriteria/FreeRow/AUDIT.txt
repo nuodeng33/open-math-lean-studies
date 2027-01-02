@@ -1,0 +1,78 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FreeRowEliminate 7ada164876e931b888afd99ca3e6915db926eece478da1239734ecb4fa156877
+FreeRowCayley 1dc8b3415393e1219763ecc2c2f4ccb9b6d239d76c5408d974109bb4c328ec48
+FreeRowBoundary a8e2ea39847d013701a6d389b15ebbd18edccd897039b378aa0d5f45885ae5bf
+FreeRowKernel 5d6e4925c065c0291f66f21197dac993c6489f17853d4dc9c022e8dcbd915254
+FreeRowProject 07453c1bc2c152b4a3c4b886dc85a6b4aff19a53d11b7ca633b37fb914e99448
+FreeRowMain a8fc550c33d7e5fa3938f69dc5026e5e9d1fb47f4189a5093d8c5f2e5e3bfa4a
+FreeRowAudit 9870e7c1993d69b566e5172b1ad5cc3de1794834c71576c6a16fc89218f406cd
+'FreeRow.moment' does not depend on any axioms
+'FreeRow.top_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.first_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.go' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.readBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.oneColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.Face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.edgeFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.killOrdinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.killCup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.openBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.sendOnto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.Edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.boundaryCup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.doublePow' depends on axioms: [propext]
+'FreeRow.Table.Project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.span_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.read_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.recoverClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeRow.Table.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 35 declarations
+Clean build PASS (local files)
+Inspector fbee2d47e823f690ebb6b1df81c5b0cab81c4988e4092916af4241ca4f9ba6e3
+FreeRow.Table.total -> FreeRow.Table.sendOnto -> FreeRow.Table.openBack -> FreeRow.Table.killOrdinary -> FreeRow.Table.edgeFormula -> FreeRow.first_coeff -> FreeRow.top_down
+FreeRow.Table.total -> FreeRow.Table.sendOnto -> FreeRow.Table.openBack -> FreeRow.Table.killOrdinary -> FreeRow.Table.edgeFormula -> FreeRow.first_coeff
+FreeRow.Table.total -> FreeRow.Table.read -> FreeRow.Table.same -> FreeRow.Table.vanishes -> FreeRow.Table.reverse -> FreeRow.Table.readBack
+FreeRow.Table.total -> FreeRow.Table.read -> FreeRow.Table.same -> FreeRow.Table.vanishes -> FreeRow.Table.reverse
+FreeRow.Table.total -> FreeRow.Table.sendOnto -> FreeRow.Table.openBack -> FreeRow.Table.oneColumn
+FreeRow.Table.total -> FreeRow.Table.sendOnto -> FreeRow.Table.openBack -> FreeRow.Table.killOrdinary -> FreeRow.Table.edgeFormula
+FreeRow.Table.total -> FreeRow.Table.sendOnto -> FreeRow.Table.openBack -> FreeRow.Table.killOrdinary
+FreeRow.Table.total -> FreeRow.Table.read -> FreeRow.Table.same -> FreeRow.Table.vanishes -> FreeRow.Table.killCup
+FreeRow.Table.total -> FreeRow.Table.sendOnto -> FreeRow.Table.openBack
+FreeRow.Table.total -> FreeRow.Table.sendOnto
+FreeRow.Table.total -> FreeRow.Table.read -> FreeRow.Table.same -> FreeRow.Table.vanishes -> FreeRow.Table.boundaryCup
+FreeRow.Table.total -> FreeRow.Table.read -> FreeRow.Table.same -> FreeRow.Table.vanishes
+FreeRow.Table.total -> FreeRow.Table.read -> FreeRow.Table.same
+FreeRow.Table.total -> FreeRow.Table.read -> FreeRow.Table.read_zero -> FreeRow.Table.span_one -> FreeRow.doublePow
+FreeRow.Table.total -> FreeRow.Table.read -> FreeRow.Table.read_zero -> FreeRow.Table.eval_zero
+FreeRow.Table.total -> FreeRow.Table.read -> FreeRow.Table.read_zero -> FreeRow.Table.span_one
+FreeRow.Table.total -> FreeRow.Table.read -> FreeRow.Table.read_zero
+FreeRow.Table.total -> FreeRow.Table.read
+FreeRow.Table.total -> FreeRow.Table.translate
+FreeRow.Table.kernel -> FreeRow.Table.vanishes -> FreeRow.Table.boundaryCup
+FreeRow.Table.kernel -> FreeRow.Table.vanishes
+FreeRow.Table.recoverClosed -> FreeRow.Table.openBack
+FreeRow.Table.recoverClosed -> FreeRow.Table.recover -> FreeRow.Table.translate
+FreeRow.Table.recoverClosed -> FreeRow.Table.recover
+FreeRow.Table.detect -> FreeRow.Table.recover
+Proof term paths PASS: 25
+Local module replay PASS 7
+leanchecker --fresh FreeRowAudit
+replaying FreeRowAudit with --fresh
+Kernel replay PASS

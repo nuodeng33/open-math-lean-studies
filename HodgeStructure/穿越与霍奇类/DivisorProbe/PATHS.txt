@@ -1,0 +1,74 @@
+import DivisorProbeExact
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["DivisorProbe."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``DivisorProbe.finite_choice ``DivisorProbe.full_iff
+  proofChain env ``DivisorProbe.finite_choice ``DivisorProbe.fill
+  proofChain env ``DivisorProbe.finite_choice ``DivisorProbe.separate
+  proofChain env ``DivisorProbe.finite_choice ``DivisorProbe.blind_span
+  proofChain env ``DivisorProbe.finite_choice ``DivisorProbe.pencil_iff
+  proofChain env ``DivisorProbe.finite_choice ``DivisorProbe.pencil_eval
+  proofChain env ``DivisorProbe.finite_choice ``DivisorProbe.component
+  proofChain env ``DivisorProbe.finite_choice ``DivisorProbe.from_span
+  proofChain env ``DivisorProbe.finite_choice ``DivisorProbe.make_pairing
+  proofChain env ``DivisorProbe.finite_choice ``DivisorProbe.ample_paid
+  proofChain env ``DivisorProbe.finite_choice ``DivisorProbe.primitive_paid
+  proofChain env ``DivisorProbe.finite_choice ``DivisorProbe.any_to_pencil
+  proofChain env ``DivisorProbe.finite_choice ``DivisorProbe.choose_basis
+  proofChain env ``DivisorProbe.finite_choice ``DivisorProbe.basis_card
+  proofChain env ``DivisorProbe.finite_choice ``DivisorProbe.basis_top
+  proofChain env ``DivisorProbe.common_detector ``DivisorProbe.same_tests
+  proofChain env ``DivisorProbe.common_detector ``DivisorProbe.test_in
+  proofChain env ``DivisorProbe.common_detector ``DivisorProbe.pencil_iff
+  proofChain env ``DivisorProbe.common_detector ``DivisorProbe.from_span
+  proofChain env ``DivisorProbe.common_detector ``DivisorProbe.primitive_paid
+  proofChain env ``DivisorProbe.blind_pair ``DivisorProbe.blind_read
+  proofChain env ``DivisorProbe.blind_pair ``DivisorProbe.component
+  proofChain env ``DivisorProbe.blind_pair ``DivisorProbe.from_span
+  proofChain env ``DivisorProbe.blind_pair ``DivisorProbe.blind_span
+  proofChain env ``DivisorProbe.one_low ``DivisorProbe.from_span
+  proofChain env ``DivisorProbe.one_low ``DivisorProbe.sum_low
+  proofChain env ``DivisorProbe.rank_stabilize ``DivisorProbe.stable_lift
+  proofChain env ``DivisorProbe.rank_stabilize ``DivisorProbe.rank_pair
+  proofChain env ``DivisorProbe.scaled_packet ``DivisorProbe.packet_form
+  proofChain env ``DivisorProbe.scaled_packet ``DivisorProbe.packet_pos
+  proofChain env ``DivisorProbe.scaled_packet ``DivisorProbe.packet_neg
+  proofChain env ``DivisorProbe.descent_iff ``DivisorProbe.take_down
+  proofChain env ``DivisorProbe.descent_iff ``DivisorProbe.take_back
+  proofChain env ``DivisorProbe.descent_iff ``DivisorProbe.compatible_values
+  proofChain env ``DivisorProbe.descent_iff ``DivisorProbe.no_period
+  proofChain env ``DivisorProbe.descent_iff ``DivisorProbe.integrate_walk
+  proofChain env ``DivisorProbe.descent_iff ``DivisorProbe.centres
+  proofChain env ``DivisorProbe.descent_iff ``DivisorProbe.reach_eq
+  proofChain env ``DivisorProbe.descent_iff ``DivisorProbe.unique_weight
+  proofChain env ``DivisorProbe.descent_iff ``DivisorProbe.telescopes
+  proofChain env ``DivisorProbe.failure_iff ``DivisorProbe.factors_iff
+  proofChain env ``DivisorProbe.failure_iff ``DivisorProbe.factors
+  proofChain env ``DivisorProbe.failure_iff ``DivisorProbe.well_defined
+  proofChain env ``DivisorProbe.failure_iff ``DivisorProbe.same_boundary
+  proofChain env ``DivisorProbe.failure_iff ``DivisorProbe.lift_values

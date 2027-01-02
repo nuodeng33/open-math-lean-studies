@@ -1,0 +1,54 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+RotorSwap 0226420d7418388e61d294ad6b4e1281478fbadb9849cdb194e34f05f1258fda
+RotorTrace ac22348f060896df77f90ec6ef4b84ca09562b2b1e3a018461c393cfc784ef7b
+RotorInverse c1ebafa0a1a00636b8785c39a8a7bd38af3b4e9fb9336234a36d25b2ab46aec9
+RotorMirror 0c3097d5a63a93b57798925b23272184b53f76f69e5fd1b74a9ce6d11201d714
+RotorReal 0a888b00083284325bf9bd257fb2c93df400c3562cc4cbb1ba87788f5a67cd3f
+RotorMain 1976bf381d0d8d756871ef982eef73824c5353743f60eee83d503e20c527e2ad
+RotorAudit 86b8491b6e686ea8dc81573796b4bc973c25732d30d5a9a2330331e37242a54a
+'Rotor.Block.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Block.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Block.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Block.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Block.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Block.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.OddRow.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.OddRow.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.OddRow.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.OddRow.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Block.oneRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Block.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Block.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Block.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.rephase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Block.antiDrive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Block.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Block.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 18 declarations
+Clean build PASS (local files)
+Inspector 5253937f475db24e23c0334afe81fc2016c054a6441d3e223d41684016a6f4c6
+Rotor.Block.lift -> Rotor.Block.recover -> Rotor.Block.right -> Rotor.Block.oneRow -> Rotor.Block.gram -> Rotor.Block.unitary
+Rotor.Block.lift -> Rotor.Block.recover -> Rotor.Block.antiDrive -> Rotor.Block.adjoint -> Rotor.Block.paired -> Rotor.Block.swap
+Rotor.Block.lift -> Rotor.Block.recover -> Rotor.Block.right -> Rotor.Block.oneRow -> Rotor.Block.gram -> Rotor.Block.cross -> Rotor.Block.sign
+Rotor.Block.lift -> Rotor.Block.recover -> Rotor.Block.right -> Rotor.Block.oneRow -> Rotor.Block.gram -> Rotor.Block.cross -> Rotor.Block.vanish
+Rotor.Block.lift -> Rotor.Block.recover -> Rotor.Block.right -> Rotor.Block.oneRow -> Rotor.Block.gram -> Rotor.Block.cross
+Rotor.Block.lift -> Rotor.Block.recover -> Rotor.Block.right -> Rotor.Block.oneRow -> Rotor.Block.gram
+Rotor.Block.lift -> Rotor.Block.recover -> Rotor.Block.drive -> Rotor.OddRow.pivot -> Rotor.OddRow.live
+Rotor.Block.lift -> Rotor.Block.recover -> Rotor.Block.antiDrive -> Rotor.OddRow.inside
+Rotor.Block.lift -> Rotor.Block.recover -> Rotor.Block.right -> Rotor.Block.oneRow -> Rotor.OddRow.smaller
+Rotor.Block.lift -> Rotor.Block.recover -> Rotor.Block.right -> Rotor.Block.oneRow -> Rotor.OddRow.diff
+Rotor.Block.lift -> Rotor.Block.recover -> Rotor.Block.right -> Rotor.Block.oneRow
+Rotor.Block.lift -> Rotor.Block.recover -> Rotor.Block.right
+Rotor.Block.lift -> Rotor.Block.recover -> Rotor.Block.antiDrive -> Rotor.Block.adjoint -> Rotor.Block.paired
+Rotor.Block.lift -> Rotor.Block.recover -> Rotor.Block.antiDrive -> Rotor.Block.adjoint
+Rotor.Block.lift -> Rotor.Block.recover -> Rotor.Block.antiDrive -> Rotor.rephase
+Rotor.Block.lift -> Rotor.Block.recover -> Rotor.Block.antiDrive
+Rotor.Block.lift -> Rotor.Block.recover
+Proof term paths PASS: 17
+Local module replay PASS 7
+leanchecker --fresh RotorAudit
+replaying RotorAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3308

@@ -1,0 +1,57 @@
+import RjAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["RankJump."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``RankJump.tangent_bound ``RankJump.zero_pair
+  proofChain env ``RankJump.tangent_bound ``RankJump.bound
+  proofChain env ``RankJump.tangent_bound ``RankJump.shell_bound
+  proofChain env ``RankJump.tangent_bound ``RankJump.recover
+  proofChain env ``RankJump.tangent_bound ``RankJump.from_shell
+  proofChain env ``RankJump.tangent_bound ``RankJump.pair
+  proofChain env ``RankJump.tangent_bound ``RankJump.inside
+  proofChain env ``RankJump.tangent_bound ``RankJump.pivots
+  proofChain env ``RankJump.tangent_bound ``RankJump.prior_more
+  proofChain env ``RankJump.tangent_bound ``RankJump.good_split
+  proofChain env ``RankJump.tangent_bound ``RankJump.large_pair
+  proofChain env ``RankJump.tangent_bound ``RankJump.take_rest
+  proofChain env ``RankJump.tangent_bound ``RankJump.split_wt
+  proofChain env ``RankJump.tangent_bound ``RankJump.avoid
+  proofChain env ``RankJump.tangent_bound ``RankJump.keep
+  proofChain env ``RankJump.tangent_bound ``RankJump.twin
+  proofChain env ``RankJump.tangent_bound ``RankJump.turn_inj
+  proofChain env ``RankJump.tangent_bound ``RankJump.ray_add
+  proofChain env ``RankJump.tangent_bound ``RankJump.ray_wt
+  proofChain env ``RankJump.tangent_bound ``RankJump.turn_wt
+  proofChain env ``RankJump.tangent_bound ``RankJump.mem_sector
+  proofChain env ``RankJump.tangent_bound ``RankJump.bound_wt
+  proofChain env ``RankJump.Counts.sharp ``RankJump.budget
+  proofChain env ``RankJump.Counts.sharp ``RankJump.Counts.gap
+  proofChain env ``RankJump.Counts.sharp ``RankJump.Counts.line
+  proofChain env ``RankJump.Counts.sharp ``RankJump.Counts.near
+  proofChain env ``RankJump.Counts.sharp ``RankJump.Counts.grouped
+  proofChain env ``RankJump.Counts.sharp ``RankJump.Counts.no_plane
+  proofChain env ``RankJump.Counts.sharp ``RankJump.Counts.no_line
