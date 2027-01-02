@@ -1,0 +1,187 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+RowParityBase 6be50e4d44fcf247c20443057c8a810000a66df9bb1b5eaa8a717bbf5623256f
+RowParityRemove 3984c48ff3fe032c33e3b5aca73ee20d37543ed22cc8c8ebc40dec854e310a71
+RowParityPartner 8131a502ba932907c8725d5a2c8e6b654d4a15d8634cc641ad22fd237b7627aa
+RowParityCut 0b462e12e0325ef89af23f89f69783508b27fc25510a03715c4ae3c285466c9a
+RowParityInsert 5335273d8724c6cfc13c07a70545e8a44b553ddc35cd32072787e9abcd3e7f2f
+RowParityPair 9af3580e1173818ac03f1cdf756037a396818dd5c789f85fcc21c46aeeb86ebd
+RowParityCells 6ab535646f8203226cbbb519c33e945a3c15b484860af8142574362707c59f5d
+RowParitySplit 62bee5543b31f45d67e670d1c37fd132901e1d97c2a428237d500e1a93f657ac
+RowParityBreak 117798df44e024f1a13e6b5275fe3185b5a1e98244355dcb15ee079cd0327d2e
+RowParitySize 3df162a0d93d0ac53e5cf89f1f8ba4dcc789fa288d09e863b5a07ff1bd254741
+RowParityBound a719af9e7e093996140c3075210f8a78ccf5f90f4c919bbbf7c6e89ddea9f3d1
+RowParityFlip f3f53340baa8a45312a513e4001755aeb129b0a66c4cda273e3aa9982d2b9c88
+RowParityBlock 4536ad767c697ae308ba32d678980567f8b869de4bbc8913d44ca171a4bf41e7
+RowParityToggle c861a6c6bf6e30898f3a4e7449ebd065a8e2ebc0ce6c1465c2168c0fd957fdef
+RowParityAllOnes 17a32ab04f2e739ba9dad79a4655c090df593a20c2e28b9d090fea1f34bf2923
+RowParityFamily 9865c0c0f0d3ba55e8728009b24f0c5434ba81b7c6b8f0814d31225c3188118a
+RowParityForbidden a91764fb314e2d2a0610178ccfa226a2536e87860ec34ea9bdd4bb153f890277
+RowParityAppend 5c56b766cc044ad982cff43b12c400a26a9f84e410b5d313b31beb5c9de39054
+RowParityPad 9f2c3fcf01c84e6a383748ca9c5948a6d6cb8d00356e6832a29d13b9459aa720
+RowParitySharp 7b5076d5ac2c25c85a5ac8f09b7549b42ac2c67bca40ff3fdeb5b48cae33a9db
+RowParityOrder defca1c7caab0a941052f961b0de63ad274baf9af280aa62949a400b017076c4
+RowParityNinety 02f235652d8c1f5b6bdced6cf57e13ab07419914f831797509ed6c94e3ff4c1c
+RowParityEquality 026690eda693af8921596fb2db2c8811032af94296cb24039cac20359765d6fc
+RowParityUnique fddd8a9c67e4cbf08cfbef667e00be2a331f9caf1c9f113ea1d99cc080578b1f
+RowParityHalves c743c68c6c202c072ee0967e37f086b116516c70b88f6c96e7e4a1ee5cf8ae85
+RowParityExhaust d5417c347689355564e3b1cf1f5f643c1eaef9fae5f65cb7b2f58ae08c713e5f
+RowParityGrid 9af26181f536211cef453daaf68af50571198e3ab323f5111e5ae64b604d2555
+RowParityCube 7587e662b2c15e6a2af86288f174ba0dd27f79b9c523510f8db376d46b89b094
+RowParityAudit 4e52c414d6e3c494a32576cfe89b34c93f485fdf69d194d9834ae24b21ad48d3
+'RowParity.cell_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.self_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.agrees_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.cut_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.cut_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.cut_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.cut_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.insert_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.good_iff_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.paired_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.good_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.row_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.one_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.even_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.split_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.split_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.insert_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.split_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.minimal_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.small_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.twice_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.flipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.keep_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.bits_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.bits_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.row_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.missed_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.forced_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.family_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.contains_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.in_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.minimal_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.universal_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.append_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.append_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.append_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.pad_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.pad_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.width_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.width_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.fill_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.sharp_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.log_ninety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.test_ninety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.ninety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.cut_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.no_duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.sole_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.critical_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.half_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.only_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.two_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowParity.sharp_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 62 declarations
+Clean build PASS (local files)
+Inspector 62132bb9dc03db584a650538619dd45ba6c8ec30a810f0d7637698af5332b321
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.good_iff_paired -> RowParity.partner -> RowParity.cell_in
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.good_iff_paired -> RowParity.partner -> RowParity.self_cell
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.good_iff_paired -> RowParity.cut_good -> RowParity.cut_cells -> RowParity.agrees_swap
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.good_iff_paired -> RowParity.cut_good -> RowParity.cut_cells
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.good_iff_paired -> RowParity.cut_good
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.good_iff_paired -> RowParity.partner
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.good_iff_paired -> RowParity.cut_lt
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.good_iff_paired -> RowParity.cut_pair
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.good_iff_paired -> RowParity.insert_pair
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.good_iff_paired
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.paired_subset
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.small_obstruction -> RowParity.size -> RowParity.split_critical -> RowParity.split_good -> RowParity.good_subset
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.small_obstruction -> RowParity.size -> RowParity.split_critical -> RowParity.split_bad -> RowParity.row_partition
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.small_obstruction -> RowParity.size -> RowParity.split_critical -> RowParity.split_bad -> RowParity.one_filter
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.small_obstruction -> RowParity.size -> RowParity.split_critical -> RowParity.split_bad -> RowParity.even_second
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.small_obstruction -> RowParity.size -> RowParity.split_critical -> RowParity.split_good
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.small_obstruction -> RowParity.size -> RowParity.split_critical -> RowParity.split_bad
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.small_obstruction -> RowParity.size -> RowParity.split_critical -> RowParity.insert_proper
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.small_obstruction -> RowParity.size -> RowParity.split_critical
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.small_obstruction -> RowParity.size
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.small_obstruction -> RowParity.minimal_bad
+RowParity.sharp_test -> RowParity.pair_test -> RowParity.small_obstruction
+RowParity.sharp_test -> RowParity.pair_test
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.family_iff -> RowParity.missed_pairs -> RowParity.twice_flip
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.family_iff -> RowParity.missed_pairs -> RowParity.flipped
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.family_iff -> RowParity.missed_pairs -> RowParity.keep_far
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.family_iff -> RowParity.forbidden -> RowParity.bits_in
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.family_iff -> RowParity.forbidden -> RowParity.forced_row -> RowParity.bits_on
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.row_count
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.family_iff -> RowParity.missed_pairs
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.family_iff -> RowParity.forbidden -> RowParity.forced_row
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.family_iff -> RowParity.forbidden
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.family_iff
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.pad_pair -> RowParity.append_pair -> RowParity.append_even -> RowParity.append_cells
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.pad_pair -> RowParity.append_pair -> RowParity.append_even
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.pad_pair -> RowParity.append_pair
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.pad_pair
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.pad_count
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.width_at
+RowParity.sharp_test -> RowParity.sharp_log -> RowParity.fill_size
+RowParity.sharp_test -> RowParity.sharp_log
+RowParity.cube -> RowParity.no_duplicate -> RowParity.cut_critical
+RowParity.cube -> RowParity.no_duplicate
+RowParity.cube -> RowParity.two_values -> RowParity.only_two -> RowParity.exhaust -> RowParity.half_lower -> RowParity.critical_at -> RowParity.sole_cell
+RowParity.cube -> RowParity.two_values -> RowParity.only_two -> RowParity.exhaust -> RowParity.half_lower -> RowParity.critical_at
+RowParity.cube -> RowParity.two_values -> RowParity.neighbor
+RowParity.cube -> RowParity.two_values -> RowParity.only_two -> RowParity.exhaust -> RowParity.half_lower
+RowParity.cube -> RowParity.two_values -> RowParity.only_two -> RowParity.exhaust
+RowParity.cube -> RowParity.two_values -> RowParity.only_two
+RowParity.cube -> RowParity.two_values
+RowParity.cube -> RowParity.assemble
+RowParity.cube -> RowParity.two_values -> RowParity.neighbor -> RowParity.partner
+RowParity.cube -> RowParity.no_duplicate -> RowParity.size
+RowParity.cube -> RowParity.no_duplicate -> RowParity.size -> RowParity.split_critical
+RowParity.cube -> RowParity.no_duplicate -> RowParity.size -> RowParity.split_critical -> RowParity.split_good
+RowParity.cube -> RowParity.no_duplicate -> RowParity.size -> RowParity.split_critical -> RowParity.split_bad -> RowParity.row_partition
+RowParity.cube -> RowParity.no_duplicate -> RowParity.size -> RowParity.split_critical -> RowParity.split_bad
+RowParity.cube -> RowParity.no_duplicate -> RowParity.cut_critical -> RowParity.cut_good
+RowParity.cube -> RowParity.no_duplicate -> RowParity.cut_critical -> RowParity.cut_good -> RowParity.cut_cells
+RowParity.universal_rows -> RowParity.universal -> RowParity.family_iff -> RowParity.missed_pairs -> RowParity.twice_flip
+RowParity.universal_rows -> RowParity.universal -> RowParity.family_iff -> RowParity.missed_pairs -> RowParity.flipped
+RowParity.universal_rows -> RowParity.universal -> RowParity.family_iff -> RowParity.missed_pairs -> RowParity.keep_far
+RowParity.universal_rows -> RowParity.universal -> RowParity.family_iff -> RowParity.forbidden -> RowParity.bits_in
+RowParity.universal_rows -> RowParity.universal -> RowParity.family_iff -> RowParity.forbidden -> RowParity.forced_row -> RowParity.bits_on
+RowParity.universal_rows -> RowParity.row_count
+RowParity.universal_rows -> RowParity.universal -> RowParity.family_iff -> RowParity.missed_pairs
+RowParity.universal_rows -> RowParity.universal -> RowParity.family_iff -> RowParity.forbidden -> RowParity.forced_row
+RowParity.universal_rows -> RowParity.universal -> RowParity.family_iff -> RowParity.forbidden
+RowParity.universal_rows -> RowParity.universal -> RowParity.family_iff
+RowParity.universal_rows -> RowParity.universal -> RowParity.contains_miss
+RowParity.universal_rows -> RowParity.universal -> RowParity.in_forbidden
+RowParity.universal_rows -> RowParity.universal -> RowParity.minimal_list
+RowParity.universal_rows -> RowParity.universal
+RowParity.universal_rows -> RowParity.universal -> RowParity.family_iff -> RowParity.paired_subset
+RowParity.test_ninety -> RowParity.pair_test
+RowParity.test_ninety -> RowParity.pair_test -> RowParity.good_iff_paired
+RowParity.test_ninety -> RowParity.log_ninety
+RowParity.test_ninety -> RowParity.pair_test -> RowParity.small_obstruction -> RowParity.size
+RowParity.ninety -> RowParity.log_ninety
+RowParity.ninety -> RowParity.sharp_log
+RowParity.ninety -> RowParity.sharp_log -> RowParity.width_at
+RowParity.ninety -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.pad_pair
+RowParity.ninety -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.family_iff
+RowParity.ninety -> RowParity.sharp_log -> RowParity.width_at -> RowParity.width_table -> RowParity.family_iff -> RowParity.missed_pairs
+Proof term paths PASS: 85
+Local module replay PASS 29
+leanchecker --fresh RowParityAudit
+replaying RowParityAudit with --fresh
+Kernel replay PASS

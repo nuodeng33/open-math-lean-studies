@@ -1,0 +1,114 @@
+import RowParityCube
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["RowParity."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``RowParity.sharp_test ``RowParity.cell_in
+  proofChain env ``RowParity.sharp_test ``RowParity.self_cell
+  proofChain env ``RowParity.sharp_test ``RowParity.agrees_swap
+  proofChain env ``RowParity.sharp_test ``RowParity.cut_cells
+  proofChain env ``RowParity.sharp_test ``RowParity.cut_good
+  proofChain env ``RowParity.sharp_test ``RowParity.partner
+  proofChain env ``RowParity.sharp_test ``RowParity.cut_lt
+  proofChain env ``RowParity.sharp_test ``RowParity.cut_pair
+  proofChain env ``RowParity.sharp_test ``RowParity.insert_pair
+  proofChain env ``RowParity.sharp_test ``RowParity.good_iff_paired
+  proofChain env ``RowParity.sharp_test ``RowParity.paired_subset
+  proofChain env ``RowParity.sharp_test ``RowParity.good_subset
+  proofChain env ``RowParity.sharp_test ``RowParity.row_partition
+  proofChain env ``RowParity.sharp_test ``RowParity.one_filter
+  proofChain env ``RowParity.sharp_test ``RowParity.even_second
+  proofChain env ``RowParity.sharp_test ``RowParity.split_good
+  proofChain env ``RowParity.sharp_test ``RowParity.split_bad
+  proofChain env ``RowParity.sharp_test ``RowParity.insert_proper
+  proofChain env ``RowParity.sharp_test ``RowParity.split_critical
+  proofChain env ``RowParity.sharp_test ``RowParity.size
+  proofChain env ``RowParity.sharp_test ``RowParity.minimal_bad
+  proofChain env ``RowParity.sharp_test ``RowParity.small_obstruction
+  proofChain env ``RowParity.sharp_test ``RowParity.pair_test
+  proofChain env ``RowParity.sharp_test ``RowParity.twice_flip
+  proofChain env ``RowParity.sharp_test ``RowParity.flipped
+  proofChain env ``RowParity.sharp_test ``RowParity.keep_far
+  proofChain env ``RowParity.sharp_test ``RowParity.bits_in
+  proofChain env ``RowParity.sharp_test ``RowParity.bits_on
+  proofChain env ``RowParity.sharp_test ``RowParity.row_count
+  proofChain env ``RowParity.sharp_test ``RowParity.missed_pairs
+  proofChain env ``RowParity.sharp_test ``RowParity.forced_row
+  proofChain env ``RowParity.sharp_test ``RowParity.forbidden
+  proofChain env ``RowParity.sharp_test ``RowParity.family_iff
+  proofChain env ``RowParity.sharp_test ``RowParity.append_cells
+  proofChain env ``RowParity.sharp_test ``RowParity.append_even
+  proofChain env ``RowParity.sharp_test ``RowParity.append_pair
+  proofChain env ``RowParity.sharp_test ``RowParity.pad_pair
+  proofChain env ``RowParity.sharp_test ``RowParity.pad_count
+  proofChain env ``RowParity.sharp_test ``RowParity.width_table
+  proofChain env ``RowParity.sharp_test ``RowParity.width_at
+  proofChain env ``RowParity.sharp_test ``RowParity.fill_size
+  proofChain env ``RowParity.sharp_test ``RowParity.sharp_log
+  proofChain env ``RowParity.cube ``RowParity.cut_critical
+  proofChain env ``RowParity.cube ``RowParity.no_duplicate
+  proofChain env ``RowParity.cube ``RowParity.sole_cell
+  proofChain env ``RowParity.cube ``RowParity.critical_at
+  proofChain env ``RowParity.cube ``RowParity.neighbor
+  proofChain env ``RowParity.cube ``RowParity.half_lower
+  proofChain env ``RowParity.cube ``RowParity.exhaust
+  proofChain env ``RowParity.cube ``RowParity.only_two
+  proofChain env ``RowParity.cube ``RowParity.two_values
+  proofChain env ``RowParity.cube ``RowParity.assemble
+  proofChain env ``RowParity.cube ``RowParity.partner
+  proofChain env ``RowParity.cube ``RowParity.size
+  proofChain env ``RowParity.cube ``RowParity.split_critical
+  proofChain env ``RowParity.cube ``RowParity.split_good
+  proofChain env ``RowParity.cube ``RowParity.row_partition
+  proofChain env ``RowParity.cube ``RowParity.split_bad
+  proofChain env ``RowParity.cube ``RowParity.cut_good
+  proofChain env ``RowParity.cube ``RowParity.cut_cells
+  proofChain env ``RowParity.universal_rows ``RowParity.twice_flip
+  proofChain env ``RowParity.universal_rows ``RowParity.flipped
+  proofChain env ``RowParity.universal_rows ``RowParity.keep_far
+  proofChain env ``RowParity.universal_rows ``RowParity.bits_in
+  proofChain env ``RowParity.universal_rows ``RowParity.bits_on
+  proofChain env ``RowParity.universal_rows ``RowParity.row_count
+  proofChain env ``RowParity.universal_rows ``RowParity.missed_pairs
+  proofChain env ``RowParity.universal_rows ``RowParity.forced_row
+  proofChain env ``RowParity.universal_rows ``RowParity.forbidden
+  proofChain env ``RowParity.universal_rows ``RowParity.family_iff
+  proofChain env ``RowParity.universal_rows ``RowParity.contains_miss
+  proofChain env ``RowParity.universal_rows ``RowParity.in_forbidden
+  proofChain env ``RowParity.universal_rows ``RowParity.minimal_list
+  proofChain env ``RowParity.universal_rows ``RowParity.universal
+  proofChain env ``RowParity.universal_rows ``RowParity.paired_subset
+  proofChain env ``RowParity.test_ninety ``RowParity.pair_test
+  proofChain env ``RowParity.test_ninety ``RowParity.good_iff_paired
+  proofChain env ``RowParity.test_ninety ``RowParity.log_ninety
+  proofChain env ``RowParity.test_ninety ``RowParity.size
+  proofChain env ``RowParity.ninety ``RowParity.log_ninety
+  proofChain env ``RowParity.ninety ``RowParity.sharp_log
+  proofChain env ``RowParity.ninety ``RowParity.width_at
+  proofChain env ``RowParity.ninety ``RowParity.pad_pair
+  proofChain env ``RowParity.ninety ``RowParity.family_iff
+  proofChain env ``RowParity.ninety ``RowParity.missed_pairs
