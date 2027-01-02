@@ -922,6 +922,10 @@ open Lean
 #print axioms LogRank.Fold.schedule
 #print axioms LogRank.Fold.unrestricted
 
+#print axioms LogRank.Fold.recover_rank
+#print axioms LogRank.Jade.Input.mixed_range
+#print axioms LogRank.Jade.Input.combined
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -12190,7 +12194,107 @@ private def checkList31 : List (Name × List Name) := [
     ``LogRank.Drift.actual_route,
     ``LogRank.DriftCut.supported,
     ``LogRank.Drift.initial,
-    ``LogRank.Drift.width_bound])]
+    ``LogRank.Drift.width_bound]),
+  (``LogRank.Fold.recover_rank, [
+    ``LogRank.Fold.Chosen.recover,
+    ``LogRank.Fold.Progress.recover,
+    ``LogRank.Fold.reveal,
+    ``LogRank.Fold.Tested.all_letters,
+    ``LogRank.Fold.unrestricted,
+    ``LogRank.Fold.actual,
+    ``LogRank.Fold.fit_pairing,
+    ``LogRank.Fold.fit_eval,
+    ``LogRank.Fold.approximate,
+    ``LogRank.Fold.tail_pair,
+    ``LogRank.Fold.weighted,
+    ``LogRank.Fold.resolve,
+    ``LogRank.Fold.Tested.discount,
+    ``LogRank.Fold.optic_scaled,
+    ``LogRank.Fold.optic_residual,
+    ``LogRank.Fold.optic_factor,
+    ``LogRank.Fold.early_factor,
+    ``LogRank.Fold.early_preimage,
+    ``LogRank.Fold.lift_gram,
+    ``LogRank.Fold.trim,
+    ``LogRank.Fold.Samples.iterate,
+    ``LogRank.Fold.glue_charge,
+    ``LogRank.Fold.glue_exact,
+    ``LogRank.Fold.Amalgam.intersection,
+    ``LogRank.Fold.Progress.step,
+    ``LogRank.Fold.retarget,
+    ``LogRank.Fold.Restricted.tested,
+    ``LogRank.Fold.penalty_transfer,
+    ``LogRank.Fold.ray_formula,
+    ``LogRank.Fold.project_pair,
+    ``LogRank.Fold.Charge.width,
+    ``LogRank.Fold.read_square,
+    ``LogRank.Fold.inject_quadratic,
+    ``LogRank.Fold.Found.lift,
+    ``LogRank.Drift.actual_route,
+    ``LogRank.Drift.passes_route,
+    ``LogRank.Drift.Closed.monitored,
+    ``LogRank.Drift.Closed.reading,
+    ``LogRank.Drift.initial,
+    ``LogRank.Drift.ready,
+    ``LogRank.DriftCut.supported,
+    ``LogRank.FacetFlow.exclude,
+    ``LogRank.ReachCut.choose,
+    ``LogRank.Paths.signed_rank,
+    ``LogRank.Grade.TraceCap.broad_close,
+    ``LogRank.Square.Fast.Arc.probe_change,
+    ``LogRank.Square.Fast.Brook.rate_tail,
+    ``LogRank.Jade.Input.combined,
+    ``LogRank.Jade.Input.cross,
+    ``LogRank.Jade.Input.operator,
+    ``LogRank.Jade.Input.mixed,
+    ``LogRank.Jade.diagonalize,
+    ``LogRank.Jade.coalesce,
+    ``LogRank.Jade.Input.spike_bound,
+    ``LogRank.Jade.suits,
+    ``LogRank.Jade.extend,
+    ``LogRank.Jade.Input.prefix_read,
+    ``LogRank.Jade.Input.invert,
+    ``LogRank.Jade.transport,
+    ``LogRank.Jade.dial_read,
+    ``LogRank.Jade.latest,
+    ``LogRank.Jade.total,
+    ``LogRank.Jade.factor,
+    ``LogRank.Jade.Input.window,
+    ``LogRank.Jade.panel_mass,
+    ``LogRank.Jade.bill_bound,
+    ``LogRank.Square.Fast.Brook.Rill.window_transfer,
+    ``LogRank.Square.Fast.Brook.Rill.weighted_show,
+    ``LogRank.Square.Fast.Brook.unchart_read]),
+  (``LogRank.Jade.Input.mixed_range, [
+    ``LogRank.Jade.Input.mixed,
+    ``LogRank.Jade.suits,
+    ``LogRank.Jade.extend,
+    ``LogRank.Jade.Input.invert,
+    ``LogRank.Jade.diagonalize,
+    ``LogRank.Jade.coalesce,
+    ``LogRank.Jade.Input.spike_bound]),
+  (``LogRank.Jade.Input.combined, [
+    ``LogRank.Jade.Input.cross,
+    ``LogRank.Jade.Input.operator,
+    ``LogRank.Jade.Input.mixed,
+    ``LogRank.Jade.diagonalize,
+    ``LogRank.Jade.coalesce,
+    ``LogRank.Jade.Input.spike_bound,
+    ``LogRank.Jade.suits,
+    ``LogRank.Jade.extend,
+    ``LogRank.Jade.Input.prefix_read,
+    ``LogRank.Jade.Input.invert,
+    ``LogRank.Jade.transport,
+    ``LogRank.Jade.dial_read,
+    ``LogRank.Jade.latest,
+    ``LogRank.Jade.total,
+    ``LogRank.Jade.factor,
+    ``LogRank.Jade.Input.window,
+    ``LogRank.Jade.panel_mass,
+    ``LogRank.Jade.bill_bound,
+    ``LogRank.Square.Fast.Brook.Rill.window_transfer,
+    ``LogRank.Square.Fast.Brook.Rill.weighted_show,
+    ``LogRank.Square.Fast.Brook.unchart_read])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26, checkList27, checkList28, checkList29, checkList30, checkList31].flatten
@@ -12475,6 +12579,11 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
 
   if [``LogRank.Fold.profile_rank, ``LogRank.Fold.unrestricted].contains root then
     for prior in [``LogRank.RillRun.standard_bound_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover, ``LogRank.Square.Fast.Brook.Rill.weighted_read] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Fold.recover_rank, ``LogRank.Jade.Input.combined].contains root then
+    for prior in [``LogRank.RillRun.standard_bound_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover, ``LogRank.Fold.profile_rank] do
       if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
       logInfo m!"EXCLUDES {root} -> {prior}"
   for dep in deps do

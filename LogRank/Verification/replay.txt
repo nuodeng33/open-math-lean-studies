@@ -837,6 +837,9 @@ For earlier completed full replays see Verification/fresh-replays.txt.
 'LogRank.Fold.profile_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Fold.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Fold.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Fold.recover_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Jade.Input.mixed_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Jade.Input.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4769,6 +4772,37 @@ MODULE LogRank.FoldProfile
 MODULE LogRank.FoldAlternative
 MODULE LogRank.FoldReduced
 MODULE LogRank.FoldRank
+MODULE LogRank.JadeCompact
+MODULE LogRank.JadeReplace
+MODULE LogRank.JadeParallel
+MODULE LogRank.JadeStretch
+MODULE LogRank.JadeEqual
+MODULE LogRank.JadePolar
+MODULE LogRank.JadeInput
+MODULE LogRank.JadeSuffix
+MODULE LogRank.JadeRay
+MODULE LogRank.JadeWindow
+MODULE LogRank.JadeWeight
+MODULE LogRank.JadeTape
+MODULE LogRank.JadeSum
+MODULE LogRank.JadeLift
+MODULE LogRank.JadeFactor
+MODULE LogRank.JadeTensor
+MODULE LogRank.JadeInvert
+MODULE LogRank.JadeSingle
+MODULE LogRank.JadeWord
+MODULE LogRank.JadeMixed
+MODULE LogRank.JadeBilinear
+MODULE LogRank.JadeOperator
+MODULE LogRank.JadeCross
+MODULE LogRank.JadeDecay
+MODULE LogRank.JadeCombined
+MODULE LogRank.JadeOrdinary
+MODULE LogRank.JadeDeck
+MODULE LogRank.JadeWitness
+MODULE LogRank.JadeDetect
+MODULE LogRank.JadeFit
+MODULE LogRank.JadeRank
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -16374,4 +16408,107 @@ PROOF LogRank.Fold.unrestricted -> LogRank.Drift.actual_route
 PROOF LogRank.Fold.unrestricted -> LogRank.DriftCut.supported
 PROOF LogRank.Fold.unrestricted -> LogRank.Drift.initial
 PROOF LogRank.Fold.unrestricted -> LogRank.Drift.width_bound
-PASS 3933 modules, 32005 declarations, 25458 theorem constants
+EXCLUDES LogRank.Fold.recover_rank -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Fold.recover_rank -> StructureCompetition.W_le_iff_closed_nbhd_cover
+EXCLUDES LogRank.Fold.recover_rank -> LogRank.Fold.profile_rank
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.Chosen.recover
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.Progress.recover
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.reveal
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.Tested.all_letters
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.unrestricted
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.actual
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.fit_pairing
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.fit_eval
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.approximate
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.tail_pair
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.weighted
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.resolve
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.Tested.discount
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.optic_scaled
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.optic_residual
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.optic_factor
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.early_factor
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.early_preimage
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.lift_gram
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.trim
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.Samples.iterate
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.glue_charge
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.glue_exact
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.Amalgam.intersection
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.Progress.step
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.retarget
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.Restricted.tested
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.penalty_transfer
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.ray_formula
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.project_pair
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.Charge.width
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.read_square
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.inject_quadratic
+PROOF LogRank.Fold.recover_rank -> LogRank.Fold.Found.lift
+PROOF LogRank.Fold.recover_rank -> LogRank.Drift.actual_route
+PROOF LogRank.Fold.recover_rank -> LogRank.Drift.passes_route
+PROOF LogRank.Fold.recover_rank -> LogRank.Drift.Closed.monitored
+PROOF LogRank.Fold.recover_rank -> LogRank.Drift.Closed.reading
+PROOF LogRank.Fold.recover_rank -> LogRank.Drift.initial
+PROOF LogRank.Fold.recover_rank -> LogRank.Drift.ready
+PROOF LogRank.Fold.recover_rank -> LogRank.DriftCut.supported
+PROOF LogRank.Fold.recover_rank -> LogRank.FacetFlow.exclude
+PROOF LogRank.Fold.recover_rank -> LogRank.ReachCut.choose
+PROOF LogRank.Fold.recover_rank -> LogRank.Paths.signed_rank
+PROOF LogRank.Fold.recover_rank -> LogRank.Grade.TraceCap.broad_close
+PROOF LogRank.Fold.recover_rank -> LogRank.Square.Fast.Arc.probe_change
+PROOF LogRank.Fold.recover_rank -> LogRank.Square.Fast.Brook.rate_tail
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.Input.combined
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.Input.cross
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.Input.operator
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.Input.mixed
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.diagonalize
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.coalesce
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.Input.spike_bound
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.suits
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.extend
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.Input.prefix_read
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.Input.invert
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.transport
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.dial_read
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.latest
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.total
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.factor
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.Input.window
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.panel_mass
+PROOF LogRank.Fold.recover_rank -> LogRank.Jade.bill_bound
+PROOF LogRank.Fold.recover_rank -> LogRank.Square.Fast.Brook.Rill.window_transfer
+PROOF LogRank.Fold.recover_rank -> LogRank.Square.Fast.Brook.Rill.weighted_show
+PROOF LogRank.Fold.recover_rank -> LogRank.Square.Fast.Brook.unchart_read
+PROOF LogRank.Jade.Input.mixed_range -> LogRank.Jade.Input.mixed
+PROOF LogRank.Jade.Input.mixed_range -> LogRank.Jade.suits
+PROOF LogRank.Jade.Input.mixed_range -> LogRank.Jade.extend
+PROOF LogRank.Jade.Input.mixed_range -> LogRank.Jade.Input.invert
+PROOF LogRank.Jade.Input.mixed_range -> LogRank.Jade.diagonalize
+PROOF LogRank.Jade.Input.mixed_range -> LogRank.Jade.coalesce
+PROOF LogRank.Jade.Input.mixed_range -> LogRank.Jade.Input.spike_bound
+EXCLUDES LogRank.Jade.Input.combined -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Jade.Input.combined -> StructureCompetition.W_le_iff_closed_nbhd_cover
+EXCLUDES LogRank.Jade.Input.combined -> LogRank.Fold.profile_rank
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.Input.cross
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.Input.operator
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.Input.mixed
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.diagonalize
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.coalesce
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.Input.spike_bound
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.suits
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.extend
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.Input.prefix_read
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.Input.invert
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.transport
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.dial_read
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.latest
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.total
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.factor
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.Input.window
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.panel_mass
+PROOF LogRank.Jade.Input.combined -> LogRank.Jade.bill_bound
+PROOF LogRank.Jade.Input.combined -> LogRank.Square.Fast.Brook.Rill.window_transfer
+PROOF LogRank.Jade.Input.combined -> LogRank.Square.Fast.Brook.Rill.weighted_show
+PROOF LogRank.Jade.Input.combined -> LogRank.Square.Fast.Brook.unchart_read
+PASS 3964 modules, 32179 declarations, 25592 theorem constants

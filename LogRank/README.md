@@ -36,6 +36,28 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Simultaneous estimates after choosing a subspace
+
+[Fold.recover_rank](Lean/LogRank/JadeRank.lean) keeps the exact fits and all the preceding measurements on the same pair. Its [stronger alternative](Lean/LogRank/JadeDeck.lean) also bounds the original polynomial $g$ on products of **independently chosen vectors**. The proof uses both the zero right factor in the physical experiment and the earlier discounted test. It adds no selections or coordinates. The optional price test and the range of allowed singular bands are explicit.
+
+Here $h=2k$ is the short degree, $L$ the reading scale, $G_j$ the cumulative spectral projection for the weighted Hankel kernel, and $D$ the Sobolev down-scaling. Write
+$$
+ X=2^{12h}\sqrt{4\cdot 2^{31h}\xi},\qquad C_s=32\cdot40^s X.
+$$
+At each [active](Lean/LogRank/JadeCombined.lean) index $j$ the squared Frobenius norm of the order-$s$ reading of $g$ on $L D G_j$ is at most $16^j C_s$. Its squared evaluation on any tuple of $s$ unit vectors is at most $C_s$. The second bound has **no factor depending on $j$**. Both hold for $1\le s\le h$.
+
+* For the first estimate [inversion](Lean/LogRank/JadeInvert.lean) actually works with any contractive output of the weighted kernel with preimage norm at most $R/16$, $R\ge1$. Its squared price is $2\cdot 40^s R X$. The [filter](Lean/LogRank/JadeWeight.lean) pays the last band occupied by each tuple once. Its full sum telescopes, including the terminal band.
+* For the second, [suffix closure](Lean/LogRank/JadeRay.lean) permits a new spectral test on the maximizing direction. The empty suffix supplies the new preimage. [Real diagonal maximization](Lean/LogRank/JadePolar.lean) incurs no factorial loss.
+* Let $T$ be the two-slot matrix on $LD$ and $J_i$ the individual bands. Intersecting the two bounds yields
+$$
+ 16^{-i-j}\|J_i T J_j\|_F^2\le
+ 4^{-j}\,16^h\sqrt{h+1}\,C_2\qquad(i\le j).
+$$
+The [matrix estimate](Lean/LogRank/JadeCross.lean) first takes a minimum at the two prefixes. Compression to the bands gives the displayed geometric decay.
+
+This controls a specific contribution to the inverse problem. A stronger general communication exponent does not follow from these estimates alone.
+
+
 ### Testing a direction chosen by the fit itself
 
 [Fold.profile_rank](Lean/LogRank/FoldRank.lean) starts from any finite Boolean table with a nonempty column set and a bound on its ordinary real rank and returns [exact fits](Lean/LogRank/FoldReduced.lean) of the sign differences on the surviving labels. At each such cell the norm of the returned coefficients either is at most $\rho^t$, or is controlled by a **single pair of short word vectors** at every time and every spectral cutoff. The [profile](Lean/LogRank/FoldProfile.lean) includes a pair $g,u$ with $\|g\|,\|u\|\le1$, $u$ permutation invariant, $g$ of degree at most $k$ with no constant term, and
