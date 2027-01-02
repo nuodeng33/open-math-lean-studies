@@ -166,3 +166,4 @@ public import LogRank.Drift
 public import LogRank.FoldRank
 public import LogRank.JadeRank
 public import LogRank.OrioleRank
+public import LogRank.SkylarkRank

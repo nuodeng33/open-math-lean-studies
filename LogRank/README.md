@@ -57,6 +57,28 @@ The proof uses the following steps.
 * After [refitting](Lean/LogRank/OrioleFit.lean) and [clipping](Lean/LogRank/OrioleBlocks.lean), the usual rank descent gives an actual protocol. [Choose the square parameter from the rank](Lean/LogRank/Dawn.lean) so that $n$ is comparable to $\sqrt{\log J}$. The [ratio](Lean/LogRank/OrioleCoefficient.lean) is $\sqrt8\,(n+10)/(n-2)$, giving the claimed additive error.
 
 
+### A posterior subspace pays its own dimension
+
+[Fold.family_rank](Lean/LogRank/SkylarkRank.lean) uses the same retained labels, exact fits and budget as the preceding spectral estimates. Fix a permitted price and an active prefix $G_j$. For **every** square contraction $H$ with $G_j H=H$, including choices depending on the measured polynomial, [Skylark.subspace](Lean/LogRank/Skylark.lean) proves
+$$
+ L^{2s}\|\operatorname{read}(D H,g,s)\|_2^2
+ \le 256\cdot160^s
+ \sqrt{(h+1)\max(1,\|H\|_F^2)}\,X
+ \qquad(1\le s\le h).
+$$
+Here $D$ is the same down-scaling, $h=2k$ and $X$ is as in the preceding estimate. In particular an orthogonal projection of positive rank $m$ costs $\sqrt m$, once for the entire tensor. There is no charge for the inverse cost or the size of the surrounding prefix.
+
+The proof [isolates one direction](Lean/LogRank/Cinder.lean) carrying all possible top-degree terms. Each other column can be [marked by one new letter](Lean/LogRank/AmberBase.lean) without exceeding the original degree. The [projection residual](Lean/LogRank/Amber.lean) includes every position of that letter. The old observations [hold on the enlarged alphabet](Lean/LogRank/Ivory.lean) and an [explicit right factor](Lean/LogRank/SkylarkPreimage.lean) retrieves all the desired columns with a common cost. The extra coordinates appear only in this proof.
+
+For two slots a [common span](Lean/LogRank/SkylarkSpan.lean) contains the smaller prefix and the responses needed on the larger one. The resulting [full rectangle and band inequalities](Lean/LogRank/SkylarkDecay.lean) imply
+$$
+ 16^{-i-j}\|J_i T J_j\|_F^2 \le
+ 16^{-j}\,160^2\cdot512\cdot16^h(h+1) X
+ \qquad(i\le j).
+$$
+This strengthens the dependence on the later band from $4^{-j}$ to $16^{-j}$ at a larger prefactor. The protocol bound above was obtained independently.
+
+
 ### Simultaneous estimates after choosing a subspace
 
 [Fold.recover_rank](Lean/LogRank/JadeRank.lean) keeps the exact fits and all the preceding measurements on the same pair. Its [stronger alternative](Lean/LogRank/JadeDeck.lean) also bounds the original polynomial $g$ on products of **independently chosen vectors**. The proof uses both the zero right factor in the physical experiment and the earlier discounted test. It adds no selections or coordinates. The optional price test and the range of allowed singular bands are explicit.

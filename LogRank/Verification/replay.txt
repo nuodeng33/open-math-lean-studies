@@ -843,6 +843,9 @@ For earlier completed full replays see Verification/fresh-replays.txt.
 'LogRank.Oriole.standard_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Oriole.large_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Oriole.discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Fold.family_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Skylark.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Skylark.subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4870,6 +4873,42 @@ MODULE LogRank.OrioleLarge
 MODULE LogRank.OrioleUniform
 MODULE LogRank.OrioleShift
 MODULE LogRank.OrioleRank
+MODULE LogRank.AmberBase
+MODULE LogRank.SkylarkRead
+MODULE LogRank.SkylarkRename
+MODULE LogRank.IvoryBase
+MODULE LogRank.SkylarkBlend
+MODULE LogRank.SkylarkEmbed
+MODULE LogRank.SkylarkTags
+MODULE LogRank.SkylarkSuffix
+MODULE LogRank.SkylarkNoise
+MODULE LogRank.SkylarkPreimage
+MODULE LogRank.SkylarkTransfer
+MODULE LogRank.IvoryGram
+MODULE LogRank.IvorySquare
+MODULE LogRank.IvoryShort
+MODULE LogRank.Ivory
+MODULE LogRank.SkylarkAssemble
+MODULE LogRank.AmberWords
+MODULE LogRank.AmberSplit
+MODULE LogRank.AmberCharge
+MODULE LogRank.AmberCentral
+MODULE LogRank.AmberMass
+MODULE LogRank.AmberHankel
+MODULE LogRank.AmberKernel
+MODULE LogRank.AmberColumns
+MODULE LogRank.Amber
+MODULE LogRank.CinderDrop
+MODULE LogRank.CinderTop
+MODULE LogRank.CinderRange
+MODULE LogRank.Cinder
+MODULE LogRank.SkylarkFamily
+MODULE LogRank.Skylark
+MODULE LogRank.SkylarkSpan
+MODULE LogRank.SkylarkRow
+MODULE LogRank.SkylarkDecay
+MODULE LogRank.SkylarkDeck
+MODULE LogRank.SkylarkRank
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -16773,4 +16812,113 @@ PROOF LogRank.Oriole.discrete -> LogRank.Volume.clip
 PROOF LogRank.Oriole.discrete -> LogRank.Beacon.masked
 PROOF LogRank.Oriole.discrete -> LogRank.Square.Fast.Brook.Rill.window_inverse
 PROOF LogRank.Oriole.discrete -> LogRank.Square.Fast.Brook.Rill.window_transfer
-PASS 4028 modules, 32597 declarations, 25956 theorem constants
+EXCLUDES LogRank.Fold.family_rank -> LogRank.Oriole.standard_all
+EXCLUDES LogRank.Fold.family_rank -> LogRank.Oriole.Plan.protocol
+EXCLUDES LogRank.Fold.family_rank -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Fold.family_rank -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Fold.family_rank -> LogRank.Fold.recover_rank
+PROOF LogRank.Fold.family_rank -> LogRank.Fold.Deck.enlarge
+PROOF LogRank.Fold.family_rank -> LogRank.Jade.Input.combined
+PROOF LogRank.Fold.family_rank -> LogRank.Fold.Tested.discount
+PROOF LogRank.Fold.family_rank -> LogRank.Fold.Tested.all_letters
+PROOF LogRank.Fold.family_rank -> LogRank.Skylark.subspace
+PROOF LogRank.Fold.family_rank -> LogRank.Skylark.after
+PROOF LogRank.Fold.family_rank -> LogRank.Skylark.family
+PROOF LogRank.Fold.family_rank -> LogRank.Skylark.assemble
+PROOF LogRank.Fold.family_rank -> LogRank.Skylark.preimage
+PROOF LogRank.Fold.family_rank -> LogRank.Skylark.transfer
+PROOF LogRank.Fold.family_rank -> LogRank.Skylark.output_short
+PROOF LogRank.Fold.family_rank -> LogRank.Skylark.recover_read
+PROOF LogRank.Fold.family_rank -> LogRank.Skylark.blend_target
+PROOF LogRank.Fold.family_rank -> LogRank.Skylark.lift_target
+PROOF LogRank.Fold.family_rank -> LogRank.Jade.Input.invert
+PROOF LogRank.Fold.family_rank -> LogRank.Jade.transport
+PROOF LogRank.Fold.family_rank -> LogRank.Jade.Input.window
+PROOF LogRank.Fold.family_rank -> LogRank.Jade.suits
+PROOF LogRank.Fold.family_rank -> LogRank.Jade.extend
+PROOF LogRank.Fold.family_rank -> LogRank.Cinder.split
+PROOF LogRank.Fold.family_rank -> LogRank.Cinder.column_cost
+PROOF LogRank.Fold.family_rank -> LogRank.Cinder.top_zero
+PROOF LogRank.Fold.family_rank -> LogRank.Cinder.kill_row
+PROOF LogRank.Fold.family_rank -> LogRank.Amber.marks_mass
+PROOF LogRank.Fold.family_rank -> LogRank.Amber.marks_kernel
+PROOF LogRank.Fold.family_rank -> LogRank.Amber.marks_cost
+PROOF LogRank.Fold.family_rank -> LogRank.Amber.marks_central
+PROOF LogRank.Fold.family_rank -> LogRank.Amber.charge
+PROOF LogRank.Fold.family_rank -> LogRank.Ivory.lift_input
+PROOF LogRank.Fold.family_rank -> LogRank.Ivory.observation
+PROOF LogRank.Fold.family_rank -> LogRank.Ivory.lift_short
+PROOF LogRank.Fold.family_rank -> LogRank.Square.Fast.Brook.Rill.window_transfer
+PROOF LogRank.Fold.family_rank -> LogRank.Skylark.decay
+PROOF LogRank.Fold.family_rank -> LogRank.Skylark.rectangle
+PROOF LogRank.Fold.family_rank -> LogRank.Skylark.one_side
+PROOF LogRank.Fold.family_rank -> LogRank.Skylark.capture
+PROOF LogRank.Fold.family_rank -> LogRank.Skylark.span_two
+EXCLUDES LogRank.Skylark.decay -> LogRank.Oriole.standard_all
+EXCLUDES LogRank.Skylark.decay -> LogRank.Oriole.Plan.protocol
+EXCLUDES LogRank.Skylark.decay -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Skylark.decay -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Skylark.decay -> LogRank.Skylark.rectangle
+PROOF LogRank.Skylark.decay -> LogRank.Skylark.one_side
+PROOF LogRank.Skylark.decay -> LogRank.Skylark.capture
+PROOF LogRank.Skylark.decay -> LogRank.Skylark.span_two
+PROOF LogRank.Skylark.decay -> LogRank.Skylark.subspace
+PROOF LogRank.Skylark.decay -> LogRank.Skylark.after
+PROOF LogRank.Skylark.decay -> LogRank.Skylark.family
+PROOF LogRank.Skylark.decay -> LogRank.Skylark.assemble
+PROOF LogRank.Skylark.decay -> LogRank.Skylark.preimage
+PROOF LogRank.Skylark.decay -> LogRank.Skylark.transfer
+PROOF LogRank.Skylark.decay -> LogRank.Skylark.output_short
+PROOF LogRank.Skylark.decay -> LogRank.Skylark.recover_read
+PROOF LogRank.Skylark.decay -> LogRank.Skylark.blend_target
+PROOF LogRank.Skylark.decay -> LogRank.Skylark.lift_target
+PROOF LogRank.Skylark.decay -> LogRank.Jade.Input.invert
+PROOF LogRank.Skylark.decay -> LogRank.Jade.transport
+PROOF LogRank.Skylark.decay -> LogRank.Jade.Input.window
+PROOF LogRank.Skylark.decay -> LogRank.Jade.suits
+PROOF LogRank.Skylark.decay -> LogRank.Jade.extend
+PROOF LogRank.Skylark.decay -> LogRank.Cinder.split
+PROOF LogRank.Skylark.decay -> LogRank.Cinder.column_cost
+PROOF LogRank.Skylark.decay -> LogRank.Cinder.top_zero
+PROOF LogRank.Skylark.decay -> LogRank.Cinder.kill_row
+PROOF LogRank.Skylark.decay -> LogRank.Amber.marks_mass
+PROOF LogRank.Skylark.decay -> LogRank.Amber.marks_kernel
+PROOF LogRank.Skylark.decay -> LogRank.Amber.marks_cost
+PROOF LogRank.Skylark.decay -> LogRank.Amber.marks_central
+PROOF LogRank.Skylark.decay -> LogRank.Amber.charge
+PROOF LogRank.Skylark.decay -> LogRank.Ivory.lift_input
+PROOF LogRank.Skylark.decay -> LogRank.Ivory.observation
+PROOF LogRank.Skylark.decay -> LogRank.Ivory.lift_short
+PROOF LogRank.Skylark.decay -> LogRank.Square.Fast.Brook.Rill.window_transfer
+EXCLUDES LogRank.Skylark.subspace -> LogRank.Oriole.standard_all
+EXCLUDES LogRank.Skylark.subspace -> LogRank.Oriole.Plan.protocol
+EXCLUDES LogRank.Skylark.subspace -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Skylark.subspace -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Skylark.subspace -> LogRank.Skylark.after
+PROOF LogRank.Skylark.subspace -> LogRank.Skylark.family
+PROOF LogRank.Skylark.subspace -> LogRank.Skylark.assemble
+PROOF LogRank.Skylark.subspace -> LogRank.Skylark.preimage
+PROOF LogRank.Skylark.subspace -> LogRank.Skylark.transfer
+PROOF LogRank.Skylark.subspace -> LogRank.Skylark.output_short
+PROOF LogRank.Skylark.subspace -> LogRank.Skylark.recover_read
+PROOF LogRank.Skylark.subspace -> LogRank.Skylark.blend_target
+PROOF LogRank.Skylark.subspace -> LogRank.Skylark.lift_target
+PROOF LogRank.Skylark.subspace -> LogRank.Jade.Input.invert
+PROOF LogRank.Skylark.subspace -> LogRank.Jade.transport
+PROOF LogRank.Skylark.subspace -> LogRank.Jade.Input.window
+PROOF LogRank.Skylark.subspace -> LogRank.Jade.suits
+PROOF LogRank.Skylark.subspace -> LogRank.Jade.extend
+PROOF LogRank.Skylark.subspace -> LogRank.Cinder.split
+PROOF LogRank.Skylark.subspace -> LogRank.Cinder.column_cost
+PROOF LogRank.Skylark.subspace -> LogRank.Cinder.top_zero
+PROOF LogRank.Skylark.subspace -> LogRank.Cinder.kill_row
+PROOF LogRank.Skylark.subspace -> LogRank.Amber.marks_mass
+PROOF LogRank.Skylark.subspace -> LogRank.Amber.marks_kernel
+PROOF LogRank.Skylark.subspace -> LogRank.Amber.marks_cost
+PROOF LogRank.Skylark.subspace -> LogRank.Amber.marks_central
+PROOF LogRank.Skylark.subspace -> LogRank.Amber.charge
+PROOF LogRank.Skylark.subspace -> LogRank.Ivory.lift_input
+PROOF LogRank.Skylark.subspace -> LogRank.Ivory.observation
+PROOF LogRank.Skylark.subspace -> LogRank.Ivory.lift_short
+PROOF LogRank.Skylark.subspace -> LogRank.Square.Fast.Brook.Rill.window_transfer
+PASS 4064 modules, 32794 declarations, 26121 theorem constants

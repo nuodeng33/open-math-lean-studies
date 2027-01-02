@@ -930,6 +930,10 @@ open Lean
 #print axioms LogRank.Oriole.large_all
 #print axioms LogRank.Oriole.discrete
 
+#print axioms LogRank.Fold.family_rank
+#print axioms LogRank.Skylark.decay
+#print axioms LogRank.Skylark.subspace
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -12478,6 +12482,106 @@ private def checkList31 : List (Name × List Name) := [
     ``LogRank.Volume.clip,
     ``LogRank.Beacon.masked,
     ``LogRank.Square.Fast.Brook.Rill.window_inverse,
+    ``LogRank.Square.Fast.Brook.Rill.window_transfer]),
+  (``LogRank.Fold.family_rank, [
+    ``LogRank.Fold.recover_rank,
+    ``LogRank.Fold.Deck.enlarge,
+    ``LogRank.Jade.Input.combined,
+    ``LogRank.Fold.Tested.discount,
+    ``LogRank.Fold.Tested.all_letters,
+    ``LogRank.Skylark.subspace,
+    ``LogRank.Skylark.after,
+    ``LogRank.Skylark.family,
+    ``LogRank.Skylark.assemble,
+    ``LogRank.Skylark.preimage,
+    ``LogRank.Skylark.transfer,
+    ``LogRank.Skylark.output_short,
+    ``LogRank.Skylark.recover_read,
+    ``LogRank.Skylark.blend_target,
+    ``LogRank.Skylark.lift_target,
+    ``LogRank.Jade.Input.invert,
+    ``LogRank.Jade.transport,
+    ``LogRank.Jade.Input.window,
+    ``LogRank.Jade.suits,
+    ``LogRank.Jade.extend,
+    ``LogRank.Cinder.split,
+    ``LogRank.Cinder.column_cost,
+    ``LogRank.Cinder.top_zero,
+    ``LogRank.Cinder.kill_row,
+    ``LogRank.Amber.marks_mass,
+    ``LogRank.Amber.marks_kernel,
+    ``LogRank.Amber.marks_cost,
+    ``LogRank.Amber.marks_central,
+    ``LogRank.Amber.charge,
+    ``LogRank.Ivory.lift_input,
+    ``LogRank.Ivory.observation,
+    ``LogRank.Ivory.lift_short,
+    ``LogRank.Square.Fast.Brook.Rill.window_transfer,
+    ``LogRank.Skylark.decay,
+    ``LogRank.Skylark.rectangle,
+    ``LogRank.Skylark.one_side,
+    ``LogRank.Skylark.capture,
+    ``LogRank.Skylark.span_two]),
+  (``LogRank.Skylark.decay, [
+    ``LogRank.Skylark.rectangle,
+    ``LogRank.Skylark.one_side,
+    ``LogRank.Skylark.capture,
+    ``LogRank.Skylark.span_two,
+    ``LogRank.Skylark.subspace,
+    ``LogRank.Skylark.after,
+    ``LogRank.Skylark.family,
+    ``LogRank.Skylark.assemble,
+    ``LogRank.Skylark.preimage,
+    ``LogRank.Skylark.transfer,
+    ``LogRank.Skylark.output_short,
+    ``LogRank.Skylark.recover_read,
+    ``LogRank.Skylark.blend_target,
+    ``LogRank.Skylark.lift_target,
+    ``LogRank.Jade.Input.invert,
+    ``LogRank.Jade.transport,
+    ``LogRank.Jade.Input.window,
+    ``LogRank.Jade.suits,
+    ``LogRank.Jade.extend,
+    ``LogRank.Cinder.split,
+    ``LogRank.Cinder.column_cost,
+    ``LogRank.Cinder.top_zero,
+    ``LogRank.Cinder.kill_row,
+    ``LogRank.Amber.marks_mass,
+    ``LogRank.Amber.marks_kernel,
+    ``LogRank.Amber.marks_cost,
+    ``LogRank.Amber.marks_central,
+    ``LogRank.Amber.charge,
+    ``LogRank.Ivory.lift_input,
+    ``LogRank.Ivory.observation,
+    ``LogRank.Ivory.lift_short,
+    ``LogRank.Square.Fast.Brook.Rill.window_transfer]),
+  (``LogRank.Skylark.subspace, [
+    ``LogRank.Skylark.after,
+    ``LogRank.Skylark.family,
+    ``LogRank.Skylark.assemble,
+    ``LogRank.Skylark.preimage,
+    ``LogRank.Skylark.transfer,
+    ``LogRank.Skylark.output_short,
+    ``LogRank.Skylark.recover_read,
+    ``LogRank.Skylark.blend_target,
+    ``LogRank.Skylark.lift_target,
+    ``LogRank.Jade.Input.invert,
+    ``LogRank.Jade.transport,
+    ``LogRank.Jade.Input.window,
+    ``LogRank.Jade.suits,
+    ``LogRank.Jade.extend,
+    ``LogRank.Cinder.split,
+    ``LogRank.Cinder.column_cost,
+    ``LogRank.Cinder.top_zero,
+    ``LogRank.Cinder.kill_row,
+    ``LogRank.Amber.marks_mass,
+    ``LogRank.Amber.marks_kernel,
+    ``LogRank.Amber.marks_cost,
+    ``LogRank.Amber.marks_central,
+    ``LogRank.Amber.charge,
+    ``LogRank.Ivory.lift_input,
+    ``LogRank.Ivory.observation,
+    ``LogRank.Ivory.lift_short,
     ``LogRank.Square.Fast.Brook.Rill.window_transfer])]
 
 private def expected : List (Name × List Name) :=
@@ -12773,6 +12877,11 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
 
   if [``LogRank.Oriole.standard_all, ``LogRank.Oriole.large_all, ``LogRank.Oriole.discrete].contains root then
     for prior in [``LogRank.RillRun.standard_bound_all, ``LogRank.RillRun.unrestricted, ``LogRank.RillRun.step, ``LogRank.Frost.impossible, ``LogRank.Frost.crossed_contraction_supported, ``LogRank.Fold.recover_rank] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Fold.family_rank, ``LogRank.Skylark.decay, ``LogRank.Skylark.subspace].contains root then
+    for prior in [``LogRank.Oriole.standard_all, ``LogRank.Oriole.Plan.protocol, ``LogRank.RillRun.standard_bound_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
       if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
       logInfo m!"EXCLUDES {root} -> {prior}"
   for dep in deps do
