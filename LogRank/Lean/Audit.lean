@@ -938,6 +938,11 @@ open Lean
 #print axioms LogRank.Flint.spread
 #print axioms LogRank.Flint.every
 
+#print axioms LogRank.Fold.selected_rank
+#print axioms LogRank.Mica.select
+#print axioms LogRank.Mica.pair
+#print axioms LogRank.Adjoin.every
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -12642,7 +12647,124 @@ private def checkList31 : List (Name × List Name) := [
     ``LogRank.Flint.Joint.pull_mass,
     ``LogRank.Flint.Joint.offset,
     ``LogRank.Flint.Joint.read_split,
-    ``LogRank.Flint.Joint.split])]
+    ``LogRank.Flint.Joint.split]),
+  (``LogRank.Fold.selected_rank, [
+    ``LogRank.Fold.survey_rank,
+    ``LogRank.Fold.Survey.select,
+    ``LogRank.Fold.Tested.screen,
+    ``LogRank.Mica.tune,
+    ``LogRank.Mica.pair,
+    ``LogRank.Mica.select,
+    ``LogRank.Mica.Selected.fast,
+    ``LogRank.Mica.choose_mass,
+    ``LogRank.Mica.enough_steps,
+    ``LogRank.Mica.choose_list,
+    ``LogRank.Mica.rise,
+    ``LogRank.Mica.toll_sum,
+    ``LogRank.Mica.toll,
+    ``LogRank.Mica.shift,
+    ``LogRank.Mica.shift_le,
+    ``LogRank.Mica.lower,
+    ``LogRank.Mica.optimum,
+    ``LogRank.Mica.shift_pair,
+    ``LogRank.Mica.score_gain,
+    ``LogRank.Mica.increment,
+    ``LogRank.Mica.mark_energy,
+    ``LogRank.Mica.first_apply,
+    ``LogRank.Mica.mark_total,
+    ``LogRank.Mica.mark_same,
+    ``LogRank.Mica.by_position,
+    ``LogRank.Mica.inserted,
+    ``LogRank.Mica.factor_mono,
+    ``LogRank.Mica.potential_high,
+    ``LogRank.Mica.energy_cap,
+    ``LogRank.Mica.slab_increment,
+    ``LogRank.Mica.atom_mass,
+    ``LogRank.Mica.kernel_trace,
+    ``LogRank.Mica.kernel_entry,
+    ``LogRank.Mica.trace_cap,
+    ``LogRank.Mica.legal_atom,
+    ``LogRank.Mica.legal_slab,
+    ``LogRank.Mica.ray_target,
+    ``LogRank.Mica.defect_cap,
+    ``LogRank.Mica.mass_cap,
+    ``LogRank.Mica.detects,
+    ``LogRank.Mica.recover_atom,
+    ``LogRank.Mica.ray_zero,
+    ``LogRank.Mica.budget_room,
+    ``LogRank.Mica.bare_upper,
+    ``LogRank.Mica.packet_size,
+    ``LogRank.Mica.bare_read,
+    ``LogRank.Adjoin.observe,
+    ``LogRank.Adjoin.factor,
+    ``LogRank.Adjoin.posterior,
+    ``LogRank.Adjoin.pair,
+    ``LogRank.Adjoin.pair_screen,
+    ``LogRank.Adjoin.unscale,
+    ``LogRank.Adjoin.rectangular,
+    ``LogRank.Adjoin.polar]),
+  (``LogRank.Mica.select, [
+    ``LogRank.Mica.choose_mass,
+    ``LogRank.Mica.enough_steps,
+    ``LogRank.Mica.choose_list,
+    ``LogRank.Mica.rise,
+    ``LogRank.Mica.toll_sum,
+    ``LogRank.Mica.toll,
+    ``LogRank.Mica.shift,
+    ``LogRank.Mica.shift_le,
+    ``LogRank.Mica.lower,
+    ``LogRank.Mica.optimum,
+    ``LogRank.Mica.shift_pair,
+    ``LogRank.Mica.score_gain,
+    ``LogRank.Mica.increment,
+    ``LogRank.Mica.mark_energy,
+    ``LogRank.Mica.first_apply,
+    ``LogRank.Mica.mark_total,
+    ``LogRank.Mica.mark_same,
+    ``LogRank.Mica.by_position,
+    ``LogRank.Mica.inserted,
+    ``LogRank.Mica.factor_mono,
+    ``LogRank.Mica.potential_high,
+    ``LogRank.Mica.energy_cap,
+    ``LogRank.Mica.slab_increment,
+    ``LogRank.Mica.atom_mass,
+    ``LogRank.Mica.kernel_trace,
+    ``LogRank.Mica.kernel_entry,
+    ``LogRank.Mica.trace_cap,
+    ``LogRank.Mica.legal_atom,
+    ``LogRank.Mica.legal_slab,
+    ``LogRank.Mica.ray_target,
+    ``LogRank.Mica.defect_cap,
+    ``LogRank.Mica.mass_cap,
+    ``LogRank.Mica.detects,
+    ``LogRank.Mica.recover_atom,
+    ``LogRank.Mica.ray_zero,
+    ``LogRank.Mica.budget_room,
+    ``LogRank.Mica.bare_upper,
+    ``LogRank.Mica.packet_size,
+    ``LogRank.Mica.bare_read]),
+  (``LogRank.Mica.pair, [
+    ``LogRank.Mica.select,
+    ``LogRank.Mica.Selected.fast,
+    ``LogRank.Mica.Selected.unresolved,
+    ``LogRank.Mica.Selected.admissible,
+    ``LogRank.Adjoin.observe,
+    ``LogRank.Adjoin.factor,
+    ``LogRank.Adjoin.posterior,
+    ``LogRank.Adjoin.pair,
+    ``LogRank.Adjoin.pair_screen,
+    ``LogRank.Adjoin.unscale,
+    ``LogRank.Adjoin.rectangular,
+    ``LogRank.Adjoin.polar]),
+  (``LogRank.Adjoin.every, [
+    ``LogRank.Adjoin.observe,
+    ``LogRank.Adjoin.factor,
+    ``LogRank.Adjoin.posterior,
+    ``LogRank.Adjoin.pair,
+    ``LogRank.Adjoin.pair_screen,
+    ``LogRank.Adjoin.unscale,
+    ``LogRank.Adjoin.rectangular,
+    ``LogRank.Adjoin.polar])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23, checkList24, checkList25, checkList26, checkList27, checkList28, checkList29, checkList30, checkList31].flatten
@@ -12946,6 +13068,11 @@ private def checkProof (env : Environment) (root : Name) (deps : List Name) :
       logInfo m!"EXCLUDES {root} -> {prior}"
 
   if [``LogRank.Fold.survey_rank].contains root then
+    for prior in [``LogRank.RillRun.standard_bound_all, ``LogRank.Oriole.standard_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
+      if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
+      logInfo m!"EXCLUDES {root} -> {prior}"
+
+  if [``LogRank.Fold.selected_rank].contains root then
     for prior in [``LogRank.RillRun.standard_bound_all, ``LogRank.Oriole.standard_all, ``StructureCompetition.W_le_iff_closed_nbhd_cover] do
       if seen.contains prior then throwError "Unexpected dependency {root} -> {prior}"
       logInfo m!"EXCLUDES {root} -> {prior}"

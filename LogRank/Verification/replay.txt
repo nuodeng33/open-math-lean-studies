@@ -849,6 +849,10 @@ For earlier completed full replays see Verification/fresh-replays.txt.
 'LogRank.Fold.survey_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Flint.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Flint.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Fold.selected_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Mica.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Mica.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Adjoin.every' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4928,6 +4932,37 @@ MODULE LogRank.FlintSurvey
 MODULE LogRank.FlintDetect
 MODULE LogRank.FlintFit
 MODULE LogRank.FlintRank
+MODULE LogRank.MicaPower
+MODULE LogRank.MicaShift
+MODULE LogRank.MicaRankOne
+MODULE LogRank.MicaSlab
+MODULE LogRank.MicaInsert
+MODULE LogRank.MicaPieces
+MODULE LogRank.MicaMark
+MODULE LogRank.MicaEnergy
+MODULE LogRank.MicaMonotone
+MODULE LogRank.MicaPacket
+MODULE LogRank.MicaToll
+MODULE LogRank.MicaPotential
+MODULE LogRank.MicaRise
+MODULE LogRank.MicaChoice
+MODULE LogRank.MicaCosts
+MODULE LogRank.MicaWord
+MODULE LogRank.MicaTrace
+MODULE LogRank.MicaLegal
+MODULE LogRank.MicaBare
+MODULE LogRank.MicaBudget
+MODULE LogRank.MicaSelect
+MODULE LogRank.MicaWindow
+MODULE LogRank.AdjoinScreen
+MODULE LogRank.AdjoinCols
+MODULE LogRank.AdjoinRead
+MODULE LogRank.AdjoinPair
+MODULE LogRank.AdjoinFilter
+MODULE LogRank.Adjoin
+MODULE LogRank.MicaBalance
+MODULE LogRank.MicaDeck
+MODULE LogRank.MicaRank
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -16996,4 +17031,120 @@ PROOF LogRank.Flint.every -> LogRank.Flint.Joint.pull_mass
 PROOF LogRank.Flint.every -> LogRank.Flint.Joint.offset
 PROOF LogRank.Flint.every -> LogRank.Flint.Joint.read_split
 PROOF LogRank.Flint.every -> LogRank.Flint.Joint.split
-PASS 4080 modules, 32860 declarations, 26174 theorem constants
+EXCLUDES LogRank.Fold.selected_rank -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Fold.selected_rank -> LogRank.Oriole.standard_all
+EXCLUDES LogRank.Fold.selected_rank -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Fold.selected_rank -> LogRank.Fold.survey_rank
+PROOF LogRank.Fold.selected_rank -> LogRank.Fold.Survey.select
+PROOF LogRank.Fold.selected_rank -> LogRank.Fold.Tested.screen
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.tune
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.pair
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.select
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.Selected.fast
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.choose_mass
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.enough_steps
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.choose_list
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.rise
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.toll_sum
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.toll
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.shift
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.shift_le
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.lower
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.optimum
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.shift_pair
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.score_gain
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.increment
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.mark_energy
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.first_apply
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.mark_total
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.mark_same
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.by_position
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.inserted
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.factor_mono
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.potential_high
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.energy_cap
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.slab_increment
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.atom_mass
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.kernel_trace
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.kernel_entry
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.trace_cap
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.legal_atom
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.legal_slab
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.ray_target
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.defect_cap
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.mass_cap
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.detects
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.recover_atom
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.ray_zero
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.budget_room
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.bare_upper
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.packet_size
+PROOF LogRank.Fold.selected_rank -> LogRank.Mica.bare_read
+PROOF LogRank.Fold.selected_rank -> LogRank.Adjoin.observe
+PROOF LogRank.Fold.selected_rank -> LogRank.Adjoin.factor
+PROOF LogRank.Fold.selected_rank -> LogRank.Adjoin.posterior
+PROOF LogRank.Fold.selected_rank -> LogRank.Adjoin.pair
+PROOF LogRank.Fold.selected_rank -> LogRank.Adjoin.pair_screen
+PROOF LogRank.Fold.selected_rank -> LogRank.Adjoin.unscale
+PROOF LogRank.Fold.selected_rank -> LogRank.Adjoin.rectangular
+PROOF LogRank.Fold.selected_rank -> LogRank.Adjoin.polar
+PROOF LogRank.Mica.select -> LogRank.Mica.choose_mass
+PROOF LogRank.Mica.select -> LogRank.Mica.enough_steps
+PROOF LogRank.Mica.select -> LogRank.Mica.choose_list
+PROOF LogRank.Mica.select -> LogRank.Mica.rise
+PROOF LogRank.Mica.select -> LogRank.Mica.toll_sum
+PROOF LogRank.Mica.select -> LogRank.Mica.toll
+PROOF LogRank.Mica.select -> LogRank.Mica.shift
+PROOF LogRank.Mica.select -> LogRank.Mica.shift_le
+PROOF LogRank.Mica.select -> LogRank.Mica.lower
+PROOF LogRank.Mica.select -> LogRank.Mica.optimum
+PROOF LogRank.Mica.select -> LogRank.Mica.shift_pair
+PROOF LogRank.Mica.select -> LogRank.Mica.score_gain
+PROOF LogRank.Mica.select -> LogRank.Mica.increment
+PROOF LogRank.Mica.select -> LogRank.Mica.mark_energy
+PROOF LogRank.Mica.select -> LogRank.Mica.first_apply
+PROOF LogRank.Mica.select -> LogRank.Mica.mark_total
+PROOF LogRank.Mica.select -> LogRank.Mica.mark_same
+PROOF LogRank.Mica.select -> LogRank.Mica.by_position
+PROOF LogRank.Mica.select -> LogRank.Mica.inserted
+PROOF LogRank.Mica.select -> LogRank.Mica.factor_mono
+PROOF LogRank.Mica.select -> LogRank.Mica.potential_high
+PROOF LogRank.Mica.select -> LogRank.Mica.energy_cap
+PROOF LogRank.Mica.select -> LogRank.Mica.slab_increment
+PROOF LogRank.Mica.select -> LogRank.Mica.atom_mass
+PROOF LogRank.Mica.select -> LogRank.Mica.kernel_trace
+PROOF LogRank.Mica.select -> LogRank.Mica.kernel_entry
+PROOF LogRank.Mica.select -> LogRank.Mica.trace_cap
+PROOF LogRank.Mica.select -> LogRank.Mica.legal_atom
+PROOF LogRank.Mica.select -> LogRank.Mica.legal_slab
+PROOF LogRank.Mica.select -> LogRank.Mica.ray_target
+PROOF LogRank.Mica.select -> LogRank.Mica.defect_cap
+PROOF LogRank.Mica.select -> LogRank.Mica.mass_cap
+PROOF LogRank.Mica.select -> LogRank.Mica.detects
+PROOF LogRank.Mica.select -> LogRank.Mica.recover_atom
+PROOF LogRank.Mica.select -> LogRank.Mica.ray_zero
+PROOF LogRank.Mica.select -> LogRank.Mica.budget_room
+PROOF LogRank.Mica.select -> LogRank.Mica.bare_upper
+PROOF LogRank.Mica.select -> LogRank.Mica.packet_size
+PROOF LogRank.Mica.select -> LogRank.Mica.bare_read
+PROOF LogRank.Mica.pair -> LogRank.Mica.select
+PROOF LogRank.Mica.pair -> LogRank.Mica.Selected.fast
+PROOF LogRank.Mica.pair -> LogRank.Mica.Selected.unresolved
+PROOF LogRank.Mica.pair -> LogRank.Mica.Selected.admissible
+PROOF LogRank.Mica.pair -> LogRank.Adjoin.observe
+PROOF LogRank.Mica.pair -> LogRank.Adjoin.factor
+PROOF LogRank.Mica.pair -> LogRank.Adjoin.posterior
+PROOF LogRank.Mica.pair -> LogRank.Adjoin.pair
+PROOF LogRank.Mica.pair -> LogRank.Adjoin.pair_screen
+PROOF LogRank.Mica.pair -> LogRank.Adjoin.unscale
+PROOF LogRank.Mica.pair -> LogRank.Adjoin.rectangular
+PROOF LogRank.Mica.pair -> LogRank.Adjoin.polar
+PROOF LogRank.Adjoin.every -> LogRank.Adjoin.observe
+PROOF LogRank.Adjoin.every -> LogRank.Adjoin.factor
+PROOF LogRank.Adjoin.every -> LogRank.Adjoin.posterior
+PROOF LogRank.Adjoin.every -> LogRank.Adjoin.pair
+PROOF LogRank.Adjoin.every -> LogRank.Adjoin.pair_screen
+PROOF LogRank.Adjoin.every -> LogRank.Adjoin.unscale
+PROOF LogRank.Adjoin.every -> LogRank.Adjoin.rectangular
+PROOF LogRank.Adjoin.every -> LogRank.Adjoin.polar
+PASS 4111 modules, 33077 declarations, 26328 theorem constants

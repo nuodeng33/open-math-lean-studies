@@ -57,6 +57,26 @@ The proof uses the following steps.
 * After [refitting](Lean/LogRank/OrioleFit.lean) and [clipping](Lean/LogRank/OrioleBlocks.lean), the usual rank descent gives an actual protocol. [Choose the square parameter from the rank](Lean/LogRank/Dawn.lean) so that $n$ is comparable to $\sqrt{\log J}$. The [ratio](Lean/LogRank/OrioleCoefficient.lean) is $\sqrt8\,(n+10)/(n-2)$, giving the claimed additive error.
 
 
+### Choosing one supplementary family for all filters
+
+[Fold.selected_rank](Lean/LogRank/MicaRank.lean) retains the exact sign fits and gives a [joint estimate](Lean/LogRank/MicaBalance.lean) on the tested branch. Choose a finite set $T$ and positive scales $R_{0,i}$ on the original kernel. This fixes filters $A_i$. Then choose a prefix $G_j$, an allowance $b>0$, a floor $0<\xi\le1$ and positive scales $R_{1,i}$. A single list of directions gives a matrix $V$ of Hankel blocks and filters $F_i$ on $V$. Both families use ridge parameter $R_{\ell,i}^{-2}$. The [trace bound](Lean/LogRank/MicaTrace.lean) is $\|V\|_F^2\le8 b^2$ and the [projection error](Lean/LogRank/MicaLegal.lean) is independent of the number of blocks.
+
+For the [symmetric tensors](Lean/LogRank/MicaWord.lean) $p_l=(\sqrt h\,\alpha)^l\operatorname{read}(\mathrm{letter}(I),g,l)$ put
+$$
+ \mathcal E_p(C)=\sum_{l=1}^h \frac{\langle p_l,C^{\otimes l}p_l\rangle}{l!},\qquad
+ \mathcal R_p(C,x)=\sum_{l=1}^h
+ \frac{\langle p_l(x,\cdot),C^{\otimes(l-1)}p_l(x,\cdot)\rangle}{(l-1)!}.
+$$
+Write $C_i=A_i+F_i$. For every $i$ and **all** unit-ball vectors $w$ in the prefix, including those chosen after $V$,
+$$
+ (bR_{1,i})^2\,\mathcal R_p(C_i,(I-F_i)w)
+ \le 4\{1+|T|(2h-\log\xi)\}\{\xi+\mathcal E_p(C_i)\}.
+$$
+The same filters give the [full mixed square estimates](Lean/LogRank/Adjoin.lean) on $[D A_i,D F_i]$. [Polar compression](Lean/LogRank/AdjoinScreen.lean) lets the first block alone pay for its inverse. The filters need not commute.
+
+[Finite selection](Lean/LogRank/MicaChoice.lean) starts with no extra directions. A violation increases the filter by a [positive rank-one term](Lean/LogRank/MicaRankOne.lean) on the unresolved direction. [Summing all marked slots](Lean/LogRank/MicaEnergy.lean) gives the exact derivative normalization. The [sum of logarithms](Lean/LogRank/MicaRise.lean) increases and the [bare tensors](Lean/LogRank/MicaBare.lean) bound it above. This proves termination. Transferring these estimates to a stronger bound on the fitted polynomial remains a separate problem.
+
+
 ### Adding directions after the fit
 
 [Fold.survey_rank](Lean/LogRank/FlintRank.lean) gives the same exact sign fits, retention and width as the other Fold results. The [single pair of short coefficients](Lean/LogRank/FlintSurvey.lean) now controls the square of the polynomial on enlarged spaces chosen after the fit. The following statements apply on the branch where the norm is tested. Write $h=2k$, $D$ for the Sobolev down-scaling and $K_u$ for the weighted Hankel kernel.

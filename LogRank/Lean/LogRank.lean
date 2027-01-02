@@ -168,3 +168,4 @@ public import LogRank.JadeRank
 public import LogRank.OrioleRank
 public import LogRank.SkylarkRank
 public import LogRank.FlintRank
+public import LogRank.MicaRank
