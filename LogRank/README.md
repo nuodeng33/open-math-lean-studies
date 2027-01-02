@@ -57,6 +57,19 @@ The proof uses the following steps.
 * After [refitting](Lean/LogRank/OrioleFit.lean) and [clipping](Lean/LogRank/OrioleBlocks.lean), the usual rank descent gives an actual protocol. [Choose the square parameter from the rank](Lean/LogRank/Dawn.lean) so that $n$ is comparable to $\sqrt{\log J}$. The [ratio](Lean/LogRank/OrioleCoefficient.lean) is $\sqrt8\,(n+10)/(n-2)$, giving the claimed additive error.
 
 
+### Measurements on two copies with a shared time parameter
+
+[Fold.clocks_rank](Lean/LogRank/VirgaRank.lean) carries the estimates below to [one pair of actual polynomial trajectories](Lean/LogRank/VirgaRun.lean) for every tested sign fit. Write $P_t$ for the transformed input and $O_t$ for the transformed square. Both use the same nilpotent word algebra and the same two sets of letters. [The two fields agree as $O_T=P_T^2$ at the end](Lean/LogRank/IrisPath.lean). Away from the endpoint their difference still has to be estimated.
+
+The original kernel and the chosen supplementary matrix have [different frequency assignments](Lean/LogRank/AxisFlowBase.lean), with scales $R_0(t)=\kappa_0 e^t$ and $R_1(t)=\kappa_1 e^{2t}$, respectively. The second scale is allowed because the [matrix comparison](Lean/LogRank/VirgaClocks.lean) uses $A_t A_t^\top+F_t$. In the notation below these are the ridge filters at the two scales. For $T=(N+1)\log16$ and $q_t=8e^{-4(T-t)}\le1$, the [full observation bound](Lean/LogRank/VirgaContinuous.lean) at every real $t\le T$ is
+$$
+ \|O_t\|_2^2\le 2^{15h}e^h\left(25^h B_t+h(h+1)51^h q_t\right)
+$$
+where $B_t$ is the sum of the absolute [mixed square prices](Lean/LogRank/AdjoinPlusPair.lean) at orders zero through $h$. The single additive error includes the zero spectrum.
+
+On this same trajectory the [residual marker](Lean/LogRank/VirgaPrices.lean) can use the smaller of the absolute price below and a [weighted sum of input energies](Lean/LogRank/IrisClock.lean) at the band times. [Recovery](Lean/LogRank/Iris.lean) controls the original coefficient pairing if the input energies obey the indicated growth estimate. This leaves the transfer from the observed square back to the input as the main gap in this approach to lowering the coefficient.
+
+
 ### An absolute estimate on the same supplementary family
 
 [Fold.screened_rank](Lean/LogRank/NimbusRank.lean) gives [joint control](Lean/LogRank/NimbusControl.lean) for every retained sign fit on the tested branch. Use the notation of the selection statement below, with floor $t$ in place of $\xi$. Once the family has been chosen, take **any** permitted inverse price with scale $X=2^{12h}\sqrt{4\cdot 2^{31h}\xi}$ and any active cutoff $l$. For each $i$ put

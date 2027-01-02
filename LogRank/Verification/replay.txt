@@ -854,6 +854,7 @@ For earlier completed full replays see Verification/fresh-replays.txt.
 'LogRank.Mica.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Adjoin.every' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Fold.screened_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Fold.clocks_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4991,6 +4992,64 @@ MODULE LogRank.AdjoinPlus
 MODULE LogRank.NimbusControl
 MODULE LogRank.NimbusDeck
 MODULE LogRank.NimbusRank
+MODULE LogRank.IrisBlock
+MODULE LogRank.IrisBase
+MODULE LogRank.IrisLetters
+MODULE LogRank.IrisChart
+MODULE LogRank.IrisGram
+MODULE LogRank.IrisEnergy
+MODULE LogRank.IrisRead
+MODULE LogRank.IrisPath
+MODULE LogRank.IrisPhysical
+MODULE LogRank.IrisGap
+MODULE LogRank.IrisGapPacket
+MODULE LogRank.IrisMarked
+MODULE LogRank.IrisCover
+MODULE LogRank.IrisSelection
+MODULE LogRank.IrisChain
+MODULE LogRank.IrisAxes
+MODULE LogRank.IrisDiagonal
+MODULE LogRank.IrisSlots
+MODULE LogRank.IrisSelectionAxis
+MODULE LogRank.IrisMotion
+MODULE LogRank.IrisVisible
+MODULE LogRank.IrisExpose
+MODULE LogRank.IrisPrefix
+MODULE LogRank.IrisWindow
+MODULE LogRank.AxisFlowBase
+MODULE LogRank.AxisFlowDiagonal
+MODULE LogRank.AxisFlowSlot
+MODULE LogRank.AxisFlowLower
+MODULE LogRank.AxisFlowCover
+MODULE LogRank.AxisFlowUpper
+MODULE LogRank.AxisFlowInterface
+MODULE LogRank.IrisClock
+MODULE LogRank.IrisSnapshot
+MODULE LogRank.IrisVelocity
+MODULE LogRank.IrisTail
+MODULE LogRank.IrisUnwind
+MODULE LogRank.IrisReturn
+MODULE LogRank.IrisWide
+MODULE LogRank.AxisFlowBack
+MODULE LogRank.AxisFlowProbe
+MODULE LogRank.AxisFlowRotate
+MODULE LogRank.AxisFlowBlock
+MODULE LogRank.AxisFlow
+MODULE LogRank.IrisScaled
+MODULE LogRank.IrisRecover
+MODULE LogRank.Iris
+MODULE LogRank.VirgaCover
+MODULE LogRank.VirgaPacket
+MODULE LogRank.VirgaBare
+MODULE LogRank.VirgaFrame
+MODULE LogRank.VirgaClocks
+MODULE LogRank.VirgaObserve
+MODULE LogRank.VirgaContinuous
+MODULE LogRank.VirgaSlots
+MODULE LogRank.VirgaPrices
+MODULE LogRank.VirgaRun
+MODULE LogRank.VirgaDeck
+MODULE LogRank.VirgaRank
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -17190,4 +17249,23 @@ PROOF LogRank.Fold.screened_rank -> LogRank.Helio.slab_support
 PROOF LogRank.Fold.screened_rank -> LogRank.AdjoinPlus.ordered
 PROOF LogRank.Fold.screened_rank -> LogRank.Mica.pair
 PROOF LogRank.Fold.screened_rank -> LogRank.Mica.select
-PASS 4138 modules, 33208 declarations, 26437 theorem constants
+EXCLUDES LogRank.Fold.clocks_rank -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Fold.clocks_rank -> LogRank.Oriole.standard_all
+EXCLUDES LogRank.Fold.clocks_rank -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Fold.clocks_rank -> LogRank.Fold.screened_rank
+PROOF LogRank.Fold.clocks_rank -> LogRank.Virga.available
+PROOF LogRank.Fold.clocks_rank -> LogRank.Virga.continuous_square
+PROOF LogRank.Fold.clocks_rank -> LogRank.Virga.joint_price
+PROOF LogRank.Fold.clocks_rank -> LogRank.Virga.observable
+PROOF LogRank.Fold.clocks_rank -> LogRank.Virga.masks
+PROOF LogRank.Fold.clocks_rank -> LogRank.Virga.double_packet
+PROOF LogRank.Fold.clocks_rank -> LogRank.Virga.score_cover
+PROOF LogRank.Fold.clocks_rank -> LogRank.Virga.priced_min
+PROOF LogRank.Fold.clocks_rank -> LogRank.Nimbus.duo
+PROOF LogRank.Fold.clocks_rank -> LogRank.Iris.recovery
+PROOF LogRank.Fold.clocks_rank -> LogRank.Iris.selected_clock
+PROOF LogRank.Fold.clocks_rank -> LogRank.Iris.clock_score
+PROOF LogRank.Fold.clocks_rank -> LogRank.Iris.moved_le_raw
+PROOF LogRank.Fold.clocks_rank -> LogRank.AxisFlow.shrink_diag
+PROOF LogRank.Fold.clocks_rank -> LogRank.AxisFlow.m_first
+PASS 4196 modules, 33586 declarations, 26747 theorem constants
