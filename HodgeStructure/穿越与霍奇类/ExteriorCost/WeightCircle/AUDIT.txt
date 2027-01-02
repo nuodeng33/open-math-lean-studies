@@ -1,0 +1,179 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+WcBase 2edcd68c9a95a8b6c9973f9e48ba0b5831e89b94620fd79533cd63dd57b41606
+WcRank 76b0e74d4411917e2f11a0e4a8ed51e1f62564c44a78d04e479192ae3f237180
+WcOrdered 809a9ec4c0d113c0d09c07c6c2ae1c16ee6568ae82368cd7cbba259194ab8c2a
+WcRise 43e27b91eb12d6d482349bfd6cfacdc6e81d4c6dc27d971f001ba7f7dfaaa2a3
+WcJet 2c3ddea643df1ee0eb50708b7d06e5c5ddab2f9cbf9fbe2a6544e560734f2e4e
+WcWeyl 22f6cfe676841456e946f08ec1259eda0076051849aa0f2402fcc7579f06bdcd
+WcSecond 3ad8616a03ec529f5b67fefb3c06747fed6a870011a52bd057004f0266f00361
+WcMass 233a42567835fe385db841161c0fb221b28790e003b677ebe653fc0df8f8688e
+WcProduct 5e3844fa5f576b7da9173693bff66afc8f96efb5d33151f1068331ffd269173e
+WcAggregate 600adb1ab4ecc0bc9bedf478cab9e3d14158b4df1617b0f51823a2bd350da86a
+WcInput d14b47a0f50b8d96012b5f60b24c221a8ca99f1fab372def3820820b0c70c387
+WcPrice d81be1793fefd304ebeec65fe56d4908b7cadf62e9f04ef5e639eff0d9e43691
+WcCut 818cfa395842f5413b7e56506a21b5de3b4e9b533e02a4efed23fa0d5eba1ab0
+WcCap 91d5ef7570f5a9849a58596b0cd5edc82fed824d143aa3e709af7f8f45d44ff7
+WcFlat 526526b29fb17390b485eec0cd4b131f150f8dbd89577e1a08aa26c06903aed4
+WcLower dad0b3d514fff8a6a1812d6023d9afef65de2bc82e6741a1d8562aa4abf1be5d
+WcAudit 8ab433aa8ffbea19cb69b64f61d55121aa103517d8d59cbb0f651241e8f535b9
+'WeightCircle.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.incW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.incR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.incLo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.incJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.t0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.t1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.v0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.v1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.sum_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.riseBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.vBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.vPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Jet.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Jet.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Jet.trace2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Jet.trace4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Jet.add2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Jet.add4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Jet.batch2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Jet.batch4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.log2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.log4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.cumulant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.mp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.highJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.lowJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.epsPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.chart2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.chart4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.limR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.limJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.Row.limTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.squareMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCircle.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 90 declarations
+Clean build PASS (base and local files)
+Inspector c73c0ba74d71cc71af46668f2860b22d0fc0ff6625dfa80546ffb5b147661653
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above -> WeightCircle.Row.drift -> WeightCircle.Row.riseBound -> WeightCircle.Row.ordered -> WeightCircle.together
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.combine -> WeightCircle.block
+WeightCircle.radius -> WeightCircle.wide -> WeightCircle.Row.big -> WeightCircle.Row.rank
+WeightCircle.radius -> WeightCircle.wide -> WeightCircle.Row.big -> WeightCircle.Row.high
+WeightCircle.radius -> WeightCircle.wide -> WeightCircle.Row.big
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above -> WeightCircle.epsPos -> WeightCircle.Row.mild -> WeightCircle.Row.nonneg
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above -> WeightCircle.Row.drift -> WeightCircle.Row.riseBound -> WeightCircle.Row.twice -> WeightCircle.Row.arithmetic
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above -> WeightCircle.Row.drift -> WeightCircle.Row.riseBound -> WeightCircle.Row.twice
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above -> WeightCircle.Row.drift -> WeightCircle.Row.riseBound -> WeightCircle.Row.expand
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above -> WeightCircle.Row.drift -> WeightCircle.Row.riseBound -> WeightCircle.Row.incW
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above -> WeightCircle.Row.drift -> WeightCircle.Row.riseBound -> WeightCircle.Row.incR
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.kappa -> WeightCircle.chart4 -> WeightCircle.below -> WeightCircle.Row.cumulant -> WeightCircle.Row.vBound -> WeightCircle.Row.incLo
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.kappa -> WeightCircle.chart4 -> WeightCircle.below -> WeightCircle.Row.cumulant -> WeightCircle.Row.vBound -> WeightCircle.Row.incJump
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above -> WeightCircle.Row.drift -> WeightCircle.Row.riseBound -> WeightCircle.Row.ordered
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above -> WeightCircle.Row.drift -> WeightCircle.Row.riseBound -> WeightCircle.Row.diag
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above -> WeightCircle.Row.drift -> WeightCircle.Row.riseBound -> WeightCircle.Row.sum_jump
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above -> WeightCircle.Row.drift -> WeightCircle.Row.riseBound
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.kappa -> WeightCircle.chart4 -> WeightCircle.below -> WeightCircle.Row.cumulant -> WeightCircle.Row.vBound
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.kappa -> WeightCircle.chart4 -> WeightCircle.below -> WeightCircle.Row.cumulant -> WeightCircle.Row.vPos
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.chart2 -> WeightCircle.Jet.add2
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.kappa -> WeightCircle.chart4 -> WeightCircle.Jet.add4
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above -> WeightCircle.Jet.batch2
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.kappa -> WeightCircle.chart4 -> WeightCircle.below -> WeightCircle.Jet.batch4
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above -> WeightCircle.Row.drift -> WeightCircle.log2
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.kappa -> WeightCircle.chart4 -> WeightCircle.below -> WeightCircle.Row.cumulant -> WeightCircle.log4
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.kappa -> WeightCircle.chart4 -> WeightCircle.below -> WeightCircle.Row.cumulant
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above -> WeightCircle.Row.drift
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above -> WeightCircle.epsPos -> WeightCircle.Row.mild
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.combine -> WeightCircle.Row.pair
+WeightCircle.radius -> WeightCircle.mp
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.kappa -> WeightCircle.holder -> WeightCircle.adjacent
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.kappa -> WeightCircle.holder
+WeightCircle.radius -> WeightCircle.wide -> WeightCircle.nonempty
+WeightCircle.radius -> WeightCircle.wide
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above -> WeightCircle.epsPos
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.combine
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.kappa -> WeightCircle.chart4 -> WeightCircle.below
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill -> WeightCircle.above
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.bill
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.chart2
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.kappa -> WeightCircle.chart4
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.kappa -> WeightCircle.positive
+WeightCircle.radius -> WeightCircle.weight -> WeightCircle.kappa
+WeightCircle.radius -> WeightCircle.weight
+WeightCircle.radius -> WeightCircle.cut
+WeightCircle.obstruction -> WeightCircle.upper -> WeightCircle.Row.limTrace -> WeightCircle.Row.limJump -> WeightCircle.Row.limR
+WeightCircle.obstruction -> WeightCircle.upper -> WeightCircle.Row.limTrace -> WeightCircle.Row.limJump
+WeightCircle.obstruction -> WeightCircle.upper -> WeightCircle.Row.limTrace
+WeightCircle.obstruction -> WeightCircle.upper -> WeightCircle.isolated -> WeightCircle.squareMean
+WeightCircle.obstruction -> WeightCircle.upper -> WeightCircle.isolated
+WeightCircle.obstruction -> WeightCircle.upper
+WeightCircle.obstruction -> WeightCircle.low
+WeightCircle.obstruction -> WeightCircle.high
+WeightCircle.obstruction -> WeightCircle.upper -> WeightCircle.isolated -> WeightCircle.chart2
+WeightCircle.obstruction -> WeightCircle.upper -> WeightCircle.isolated -> WeightCircle.Jet.batch2
+WeightCircle.obstruction -> WeightCircle.upper -> WeightCircle.isolated -> WeightCircle.chart2 -> WeightCircle.Jet.add2
+WeightCircle.obstruction -> WeightCircle.upper -> WeightCircle.Row.limTrace -> WeightCircle.log2
+WeightCircle.obstruction -> WeightCircle.high -> WeightCircle.Row.rank
+WeightCircle.obstruction -> WeightCircle.low -> WeightCircle.Row.high
+WeightCircle.obstruction -> WeightCircle.high -> WeightCircle.Row.big
+WeightCircle.obstruction -> WeightCircle.upper -> WeightCircle.isolated -> WeightCircle.squareMean -> WeightCircle.block
+Proof term paths PASS: 61
+Additional module replay PASS 17
+leanchecker --fresh WcAudit
+replaying WcAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,47 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -M 3200 -DwarningAsError=true
+GatePoly 28de971332e7757ea853a6ed7cc0a187f3a5631a56f258076ea529a7314c4b92
+GateNorm d9b057b1b1d39bd167cd7ad4ce18f833f748c6bd43cab6dcfbee3c11ed1a5de2
+GateRoot 8984ad2cc8ae9049fcf9ac24e170100ccb5802370a5d6583d4b514015bcb7c67
+GateFinish 3b54c9b53e656dc1034979cca9c713fdcaa0211eb19d2b8e063d46a9f3a4010e
+GateMain bc10b493c2d9b7cec300ff370533492b0e079e37282e6c1027af117682306cc3
+GateAudit aaeedc1f987f400eadf70aa40d10effcfa5ce04a2b4c3e3e7ea4256565e7b2c9
+'KSReturn.Co' does not depend on any axioms
+'KSReturn.form' does not depend on any axioms
+'KSReturn.eval' does not depend on any axioms
+'KSReturn.front' does not depend on any axioms
+'KSReturn.residual' depends on axioms: [propext]
+'KSReturn.specialize' depends on axioms: [propext]
+'KSReturn.discr' does not depend on any axioms
+'KSReturn.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSReturn.removePow' depends on axioms: [propext]
+'KSReturn.cancelGraph' depends on axioms: [propext, Quot.sound]
+'KSReturn.rootCongr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSReturn.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSReturn.toRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSReturn.UnitTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSReturn.trans' does not depend on any axioms
+'KSReturn.pairSum' depends on axioms: [propext, Quot.sound]
+'KSReturn.fromRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSReturn.frontNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSReturn.return_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 19 declarations
+Clean build PASS (local files)
+Inspector 7cc914ab7325982d885f4e91679d9b7e9392dc10ea964ad5df3223fc6c4c9a87
+KSReturn.return_all -> KSReturn.toRoot -> KSReturn.residual
+KSReturn.return_all -> KSReturn.toRoot -> KSReturn.rootCongr -> KSReturn.specialize
+KSReturn.return_all -> KSReturn.toRoot -> KSReturn.rootCongr -> KSReturn.graph
+KSReturn.return_all -> KSReturn.toRoot -> KSReturn.rootCongr -> KSReturn.cancelGraph -> KSReturn.removePow
+KSReturn.return_all -> KSReturn.toRoot -> KSReturn.rootCongr -> KSReturn.cancelGraph
+KSReturn.return_all -> KSReturn.toRoot -> KSReturn.rootCongr
+KSReturn.return_all -> KSReturn.toRoot -> KSReturn.adjust
+KSReturn.return_all -> KSReturn.toRoot
+KSReturn.return_all -> KSReturn.fromRoot -> KSReturn.pairSum
+KSReturn.return_all -> KSReturn.fromRoot
+KSReturn.return_all -> KSReturn.frontNonzero
+Proof term paths PASS: 11
+Local module replay PASS 6
+leanchecker --fresh GateAudit
+replaying GateAudit with --fresh
+Kernel replay PASS

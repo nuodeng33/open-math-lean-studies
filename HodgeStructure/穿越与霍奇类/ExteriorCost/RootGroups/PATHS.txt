@@ -1,0 +1,66 @@
+import RgFull
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["RootGroups."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``RootGroups.symplectic ``RootGroups.mat_mul
+  proofChain env ``RootGroups.orthogonal ``RootGroups.mat_mul
+  proofChain env ``RootGroups.symplectic ``RootGroups.mat_sl
+  proofChain env ``RootGroups.orthogonal ``RootGroups.mat_sl
+  proofChain env ``RootGroups.symplectic ``RootGroups.mat_sr
+  proofChain env ``RootGroups.orthogonal ``RootGroups.mat_sr
+  proofChain env ``RootGroups.symplectic ``RootGroups.mat_al
+  proofChain env ``RootGroups.orthogonal ``RootGroups.mat_al
+  proofChain env ``RootGroups.symplectic ``RootGroups.mat_ar
+  proofChain env ``RootGroups.orthogonal ``RootGroups.mat_ar
+  proofChain env ``RootGroups.symplectic ``RootGroups.across
+  proofChain env ``RootGroups.orthogonal ``RootGroups.across
+  proofChain env ``RootGroups.symplectic ``RootGroups.straight
+  proofChain env ``RootGroups.orthogonal ``RootGroups.straight
+  proofChain env ``RootGroups.symplectic ``RootGroups.turn
+  proofChain env ``RootGroups.orthogonal ``RootGroups.turn
+  proofChain env ``RootGroups.symplectic ``RootGroups.rows
+  proofChain env ``RootGroups.orthogonal ``RootGroups.rows
+  proofChain env ``RootGroups.symplectic ``RootGroups.complete
+  proofChain env ``RootGroups.orthogonal ``RootGroups.complete
+  proofChain env ``RootGroups.symplectic ``RootGroups.shear
+  proofChain env ``RootGroups.symplectic ``RootGroups.shear_step
+  proofChain env ``RootGroups.symplectic ``RootGroups.path_sym
+  proofChain env ``RootGroups.orthogonal ``RootGroups.trivial_act
+  proofChain env ``RootGroups.orthogonal ``RootGroups.sum_act
+  proofChain env ``RootGroups.orthogonal ``RootGroups.scale_act
+  proofChain env ``RootGroups.orthogonal ``RootGroups.bracket_act
+  proofChain env ``RootGroups.orthogonal ``RootGroups.cross_zero
+  proofChain env ``RootGroups.orthogonal ``RootGroups.mirror_act
+  proofChain env ``RootGroups.orthogonal ``RootGroups.cancel
+  proofChain env ``RootGroups.orthogonal ``RootGroups.difference
+  proofChain env ``RootGroups.orthogonal ``RootGroups.plus_row
+  proofChain env ``RootGroups.orthogonal ``RootGroups.order
+  proofChain env ``RootGroups.orthogonal ``RootGroups.path_order
+  proofChain env ``RootGroups.orthogonal ``RootGroups.spread
+  proofChain env ``RootGroups.orthogonal ``RootGroups.give_row
+  proofChain env ``RootGroups.orthogonal ``RootGroups.expand
+  proofChain env ``RootGroups.orthogonal ``RootGroups.all_skew

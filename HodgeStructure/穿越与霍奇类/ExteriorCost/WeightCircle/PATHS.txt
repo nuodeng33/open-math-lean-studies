@@ -1,0 +1,89 @@
+import WcAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["WeightCircle."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``WeightCircle.radius ``WeightCircle.together
+  proofChain env ``WeightCircle.radius ``WeightCircle.block
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.rank
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.high
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.big
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.nonneg
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.arithmetic
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.twice
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.expand
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.incW
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.incR
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.incLo
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.incJump
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.ordered
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.diag
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.sum_jump
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.riseBound
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.vBound
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.vPos
+  proofChain env ``WeightCircle.radius ``WeightCircle.Jet.add2
+  proofChain env ``WeightCircle.radius ``WeightCircle.Jet.add4
+  proofChain env ``WeightCircle.radius ``WeightCircle.Jet.batch2
+  proofChain env ``WeightCircle.radius ``WeightCircle.Jet.batch4
+  proofChain env ``WeightCircle.radius ``WeightCircle.log2
+  proofChain env ``WeightCircle.radius ``WeightCircle.log4
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.cumulant
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.drift
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.mild
+  proofChain env ``WeightCircle.radius ``WeightCircle.Row.pair
+  proofChain env ``WeightCircle.radius ``WeightCircle.mp
+  proofChain env ``WeightCircle.radius ``WeightCircle.adjacent
+  proofChain env ``WeightCircle.radius ``WeightCircle.holder
+  proofChain env ``WeightCircle.radius ``WeightCircle.nonempty
+  proofChain env ``WeightCircle.radius ``WeightCircle.wide
+  proofChain env ``WeightCircle.radius ``WeightCircle.epsPos
+  proofChain env ``WeightCircle.radius ``WeightCircle.combine
+  proofChain env ``WeightCircle.radius ``WeightCircle.below
+  proofChain env ``WeightCircle.radius ``WeightCircle.above
+  proofChain env ``WeightCircle.radius ``WeightCircle.bill
+  proofChain env ``WeightCircle.radius ``WeightCircle.chart2
+  proofChain env ``WeightCircle.radius ``WeightCircle.chart4
+  proofChain env ``WeightCircle.radius ``WeightCircle.positive
+  proofChain env ``WeightCircle.radius ``WeightCircle.kappa
+  proofChain env ``WeightCircle.radius ``WeightCircle.weight
+  proofChain env ``WeightCircle.radius ``WeightCircle.cut
+  proofChain env ``WeightCircle.obstruction ``WeightCircle.Row.limR
+  proofChain env ``WeightCircle.obstruction ``WeightCircle.Row.limJump
+  proofChain env ``WeightCircle.obstruction ``WeightCircle.Row.limTrace
+  proofChain env ``WeightCircle.obstruction ``WeightCircle.squareMean
+  proofChain env ``WeightCircle.obstruction ``WeightCircle.isolated
+  proofChain env ``WeightCircle.obstruction ``WeightCircle.upper
+  proofChain env ``WeightCircle.obstruction ``WeightCircle.low
+  proofChain env ``WeightCircle.obstruction ``WeightCircle.high
+  proofChain env ``WeightCircle.obstruction ``WeightCircle.chart2
+  proofChain env ``WeightCircle.obstruction ``WeightCircle.Jet.batch2
+  proofChain env ``WeightCircle.obstruction ``WeightCircle.Jet.add2
+  proofChain env ``WeightCircle.obstruction ``WeightCircle.log2
+  proofChain env ``WeightCircle.obstruction ``WeightCircle.Row.rank
+  proofChain env ``WeightCircle.obstruction ``WeightCircle.Row.high
+  proofChain env ``WeightCircle.obstruction ``WeightCircle.Row.big
+  proofChain env ``WeightCircle.obstruction ``WeightCircle.block

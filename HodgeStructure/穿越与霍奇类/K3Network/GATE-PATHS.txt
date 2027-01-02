@@ -1,0 +1,40 @@
+import GateAudit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    if !name.toString.startsWith "KSReturn." then continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KSReturn."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KSReturn.return_all ``KSReturn.residual
+  proofChain env ``KSReturn.return_all ``KSReturn.specialize
+  proofChain env ``KSReturn.return_all ``KSReturn.graph
+  proofChain env ``KSReturn.return_all ``KSReturn.removePow
+  proofChain env ``KSReturn.return_all ``KSReturn.cancelGraph
+  proofChain env ``KSReturn.return_all ``KSReturn.rootCongr
+  proofChain env ``KSReturn.return_all ``KSReturn.adjust
+  proofChain env ``KSReturn.return_all ``KSReturn.toRoot
+  proofChain env ``KSReturn.return_all ``KSReturn.pairSum
+  proofChain env ``KSReturn.return_all ``KSReturn.fromRoot
+  proofChain env ``KSReturn.return_all ``KSReturn.frontNonzero

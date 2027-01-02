@@ -1,0 +1,103 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+RgUnit 365e6f104535115aad57bf1c2bccc3e649eee92003d0cf383af3d10cd4d74af7
+RgGraph ce089d35cea29249ce112d41277bd6d9832faa7cb4305761daea189bd6eeddc1
+RgSum a7c400f74a147a92c1ac725d7cada1dc0922f516ad0c212addfd4b2964037975
+RgFrame fed7545df6c732e9c3e68f2af4ae48ce3c7fb988035e2a847cc530dee6515bd7
+RgComplete e4ffa49c6d6656fd1a36485c5367218a9522c9a966dbf1ce8b6a5d4d2d10e457
+RgShift 36accf6edf07a16233f7ba2320ee883a949dcd1c11096430a3c050b35476be98
+RgSp dc9c69f2d669ef644ec462f0db3f0a2de2a838bbf95bc3ca815cef2cd99df567
+RgAct ca5f7805904b5ecaf918e5f15af896d45874e93aae4ef42f73544cd3bc8cdd5b
+RgReflect f29bd5a9650ea4dfa550900b0e8ceef18f5bb57ec6e2e8dbf3fa078bcd51110d
+RgEdge 0ababc753c768499220c60f0be8db3c21322a02baa54a15c0e3de12d31bb7901
+RgPairs 880e340e081c375725f150e46f639c43a63b5ccffaac41877077cca11081d771
+RgSpread 56695d5f560773e7f687ba97dd37f13a7c6769d56936fdfc15186b3b8be115fa
+RgSkew ed98ba88b24506ed184a282b912acaa1bc4932407e3147bc48ab23d38262b40c
+RgFull 1f28f31e6d70fa96f1b1c6821eadea63e2df436217c46bc373684fc1626724f0
+RgAudit 0b850416ee89d42d14940c298a471f30c0ba20de740f79cce1a499f522097120
+'RootGroups.mat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.mat_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.mat_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.mat_sl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.mat_sr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.mat_al' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.mat_ar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.Path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.Connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.Preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.Bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.shear_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.path_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.trivial_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.sum_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.scale_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.bracket_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.cross_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.mirror_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.plus_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.path_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.give_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.all_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootGroups.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 39 declarations
+Clean build PASS (base and local files)
+Inspector 3bbeb5696fe37698a6719ac8141df023114bfc10347bb74a2976633917374a8d
+RootGroups.symplectic -> RootGroups.path_sym -> RootGroups.shear -> RootGroups.mat_mul
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.path_order -> RootGroups.mat_mul
+RootGroups.symplectic -> RootGroups.across -> RootGroups.mat_sl
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.across -> RootGroups.mat_sl
+RootGroups.symplectic -> RootGroups.across -> RootGroups.mat_sr
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.across -> RootGroups.mat_sr
+RootGroups.symplectic -> RootGroups.across -> RootGroups.mat_al
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.across -> RootGroups.mat_al
+RootGroups.symplectic -> RootGroups.across -> RootGroups.mat_ar
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.across -> RootGroups.mat_ar
+RootGroups.symplectic -> RootGroups.across
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.across
+RootGroups.symplectic -> RootGroups.complete -> RootGroups.straight
+RootGroups.orthogonal -> RootGroups.complete -> RootGroups.straight
+RootGroups.symplectic -> RootGroups.complete -> RootGroups.turn
+RootGroups.orthogonal -> RootGroups.complete -> RootGroups.turn
+RootGroups.symplectic -> RootGroups.complete -> RootGroups.rows
+RootGroups.orthogonal -> RootGroups.complete -> RootGroups.rows
+RootGroups.symplectic -> RootGroups.complete
+RootGroups.orthogonal -> RootGroups.complete
+RootGroups.symplectic -> RootGroups.path_sym -> RootGroups.shear
+RootGroups.symplectic -> RootGroups.path_sym -> RootGroups.shear_step
+RootGroups.symplectic -> RootGroups.path_sym
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.trivial_act
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.sum_act
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.scale_act
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.path_order -> RootGroups.bracket_act
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.mirror_act -> RootGroups.cross_zero
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.mirror_act
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.path_order -> RootGroups.order -> RootGroups.cancel
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.path_order -> RootGroups.order -> RootGroups.difference
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.path_order -> RootGroups.order -> RootGroups.plus_row
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.path_order -> RootGroups.order
+RootGroups.orthogonal -> RootGroups.spread -> RootGroups.path_order
+RootGroups.orthogonal -> RootGroups.spread
+RootGroups.orthogonal -> RootGroups.all_skew -> RootGroups.give_row
+RootGroups.orthogonal -> RootGroups.all_skew -> RootGroups.expand
+RootGroups.orthogonal -> RootGroups.all_skew
+Proof term paths PASS: 38
+Additional module replay PASS 15
+leanchecker --fresh RgAudit
+replaying RgAudit with --fresh
+Kernel replay PASS

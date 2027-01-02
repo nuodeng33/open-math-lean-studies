@@ -1,0 +1,168 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+IncidenceSumBase aea4f0f7aca20af8c36f4ace9ac9a51e4d37b8ec1c67cd6c322c7aad6a86e27f
+IncidenceSumScreen a47648d594f15c65472e44f377778856668e9dda5074ae9c1316c4baacafa5bd
+IncidenceSumGain 1f4b9d00e132974c996189b5329f9c6668d28e81ddd7b240175ae256bdb12dbc
+IncidenceSumTwice 6db7cb485f11bc0e8ae4a7b035dbd4ccd0c326e38ab9ebf0ebdda41b883f86c0
+IncidenceSumCorrected d4189a14b90a397ba5b0e760b17a37722af14ef61d4efd0697baa17778be8364
+IncidenceSumGroup ddca143e745b67005e665017d711fbb2674f0a98f298bd81a51b0289f6fa8611
+IncidenceSumPrice 7008596a86c9284a05e5615df1b3efc2be77845768addf92830be9dc85ec0f0b
+IncidenceSumEven 273acd03e149b3e8412680efcaca737567ba5e895ea589b5c41a6c270c7d794a
+IncidenceSumReturn be4fc11ee77f9b0ac9efe9f2b021c2dcb2893bdb76e47136f1699f957cf4bb81
+IncidenceSumTorsion 9ec20a4cad6cbaeb9931a4680d73a60c083d0b19b5944d902331ffd41de7b91f
+IncidenceSumSharp 07052e11145a06a1de3f4d0dc75da6147c6d1894d55dc1552f9f4be5e4a78800
+IncidenceSumTest 7ff717466d0d15be1599a3e39b1e71666c5767b81b6ff40c3c84bc73cd8b0624
+IncidenceSumPhase 56db1182523a7a989c936817aa22dd348c0674bf89539706b4f4c4fbca38b3d4
+IncidenceSumIndex 955ffb21226cbc4ab6ec790b9bff8dcebd6c56d4bfe577b5455b8ac114080bd7
+IncidenceSumInputs f4a776145c384dcc1a4b3113407d6c192c77a4f2652883a32bb149cba9f914d8
+IncidenceSumSums 3ad57471ede7097e2eb04d27b2e83735d480ef46af530a54952ce38da0beffa6
+IncidenceSumUpper c2294494eae22ad13d3fdd28bf96a1044b76c95f68f8e40f8fef204a2fc42789
+IncidenceSumNext 1b7e441467c6290e9f3dcda874a3f8b53c1b5a2616a6c57d20162db41984ec92
+IncidenceSumDescend 84049bcf755912f7e94445f5fa03594fdf2b9a79abd201916b5a50469b378129
+IncidenceSumGeometric 91ea772e409e4c9ac84f3341d738c24b9076cd7b9e1ec17e7ed0c871fd2c7e36
+IncidenceSumMeasure 370d1b67d2ae65ccb10cbb3a1f4ae224d6ad1cbf8bd33ef199ac0fa41fd1b3e2
+IncidenceSumInverse dc073a68655943dfdd98d16d94307e0b5e3a8687c9e8ba99e2fff98d85b95c5b
+IncidenceSumSeparation 08c13d96ab3c82b7d1e278a05adbaf072148d6161b74d296db96fc35750661f5
+IncidenceSumSolve 1addf2af9b5e04b129b943311db5ed9ce6a6a36a469f0e06e9103415e6bcafcf
+IncidenceSumBasis 0327408b7d04b2e0470435f1f8cbbde7295f0f5001e92bd422f5c3a2d30d4796
+IncidenceSumIdeal 383f29428c54683ff8ff2c95bb365ac3e5c92195b916f7a29288641929d76326
+IncidenceSumExact c79f54c72c2bb54223915cfb2c43f64765fde3830b1d7750cf28207c31e0c889
+IncidenceSumRealize dac6eaff95ac7a997bab69b8461fba5ec9763dbb797f082a01047ec73be07bb6
+IncidenceSumLimit ac1e76cc55a81ddf7e031a7b1cebde940515b07133a1012236856d1b5d3ed7a9
+IncidenceSumMixed 89b66c91a14e3d0bfe254659d3977a776f089a4dea04c2ee4e04b6af5d091eac
+IncidenceSumAll 5c7b5186404fd89a67c4db087ed1cb0d68c66f6a6ebbf5a7c881c4fe11f3659e
+IncidenceSumAudit c398d103c491a252e08a61dff0c7d6989c78ef217390d97b3fd59d775a270269
+'IncidenceSum.consume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.affine_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.all_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.fixed_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.same_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.marks_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.extracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.next_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.prefix_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.telescopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.onto_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.diverts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.exact_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.subtract_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.quotient_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.by_surjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.antisymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.twice_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.delta_apply' depends on axioms: [propext]
+'IncidenceSum.alt_cons' depends on axioms: [propext, Quot.sound]
+'IncidenceSum.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.on_sign' depends on axioms: [propext, Quot.sound]
+'IncidenceSum.orbit_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.orbit_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.stationary_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.fixed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IncidenceSum.clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 58 declarations
+Clean build PASS (local files)
+Inspector d10eb54b5b581acc896d1432b87c627d87eec6384f658aab55d4bf951a37f9e2
+IncidenceSum.accept -> IncidenceSum.consume
+IncidenceSum.accept -> IncidenceSum.screen
+IncidenceSum.gain -> IncidenceSum.accept
+IncidenceSum.twice -> IncidenceSum.consume
+IncidenceSum.twice -> IncidenceSum.screen
+IncidenceSum.twice -> IncidenceSum.affine_step
+IncidenceSum.readback -> IncidenceSum.consume
+IncidenceSum.readback -> IncidenceSum.screen
+IncidenceSum.same_after -> IncidenceSum.readback
+IncidenceSum.same_after -> IncidenceSum.gain
+IncidenceSum.witness -> IncidenceSum.screen
+IncidenceSum.witness -> IncidenceSum.consume
+IncidenceSum.universal -> IncidenceSum.twice
+IncidenceSum.complete -> IncidenceSum.all_fixed
+IncidenceSum.lower -> IncidenceSum.witness
+IncidenceSum.extracts -> IncidenceSum.marks_loss
+IncidenceSum.sharp -> IncidenceSum.lower
+IncidenceSum.sharp -> IncidenceSum.price
+IncidenceSum.sharp -> IncidenceSum.universal
+IncidenceSum.sharp -> IncidenceSum.extracts
+IncidenceSum.sharp -> IncidenceSum.universal -> IncidenceSum.twice
+IncidenceSum.advance -> IncidenceSum.coordinate
+IncidenceSum.improves -> IncidenceSum.advance
+IncidenceSum.prefix_zero -> IncidenceSum.improves
+IncidenceSum.nil -> IncidenceSum.prefix_zero
+IncidenceSum.reached -> IncidenceSum.telescopes
+IncidenceSum.reached -> IncidenceSum.nil
+IncidenceSum.detects -> IncidenceSum.nil
+IncidenceSum.detects -> IncidenceSum.stationary
+IncidenceSum.unique -> IncidenceSum.detects
+IncidenceSum.left -> IncidenceSum.reached
+IncidenceSum.left -> IncidenceSum.unique
+IncidenceSum.right -> IncidenceSum.left
+IncidenceSum.integral -> IncidenceSum.left
+IncidenceSum.integral -> IncidenceSum.left -> IncidenceSum.reached -> IncidenceSum.nil
+IncidenceSum.integral -> IncidenceSum.left -> IncidenceSum.unique -> IncidenceSum.detects
+IncidenceSum.integral -> IncidenceSum.left -> IncidenceSum.reached -> IncidenceSum.nil -> IncidenceSum.prefix_zero -> IncidenceSum.improves -> IncidenceSum.advance -> IncidenceSum.coordinate
+IncidenceSum.onto_read -> IncidenceSum.reached
+IncidenceSum.exact_top -> IncidenceSum.diverts
+IncidenceSum.exact_top -> IncidenceSum.detects
+IncidenceSum.subtract_input -> IncidenceSum.reached
+IncidenceSum.correction -> IncidenceSum.unique
+IncidenceSum.correction -> IncidenceSum.reached
+IncidenceSum.decomposition -> IncidenceSum.correction
+IncidenceSum.quotient_test -> IncidenceSum.decomposition
+IncidenceSum.quotient_test -> IncidenceSum.reached
+IncidenceSum.quotient_test -> IncidenceSum.detects
+IncidenceSum.by_surjection -> IncidenceSum.onto_read
+IncidenceSum.by_surjection -> IncidenceSum.detects
+IncidenceSum.sign -> IncidenceSum.commutes
+IncidenceSum.sign -> IncidenceSum.antisymmetric
+IncidenceSum.orbit_complete -> IncidenceSum.on_sign
+IncidenceSum.orbit_complete -> IncidenceSum.sign
+IncidenceSum.orbit_complete -> IncidenceSum.orbit_read
+IncidenceSum.fixed_sum -> IncidenceSum.stationary_zero
+IncidenceSum.silent -> IncidenceSum.fixed_sum
+IncidenceSum.separated -> IncidenceSum.silent
+IncidenceSum.trace_zero -> IncidenceSum.orbit_read
+IncidenceSum.trace_zero -> IncidenceSum.silent
+IncidenceSum.carry -> IncidenceSum.separated
+IncidenceSum.carry -> IncidenceSum.orbit_complete
+IncidenceSum.transfers -> IncidenceSum.carry
+IncidenceSum.transfers -> IncidenceSum.carry -> IncidenceSum.separated -> IncidenceSum.silent -> IncidenceSum.fixed_sum
+IncidenceSum.transfers -> IncidenceSum.carry -> IncidenceSum.orbit_complete -> IncidenceSum.orbit_read
+IncidenceSum.transfers -> IncidenceSum.carry -> IncidenceSum.orbit_complete -> IncidenceSum.sign
+IncidenceSum.clears -> IncidenceSum.orbit_read
+IncidenceSum.clears -> IncidenceSum.orbit_complete
+Proof term paths PASS: 67
+Local module replay PASS 32
+leanchecker --fresh IncidenceSumAudit
+replaying IncidenceSumAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,41 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+CoframeFlip 6ef483aa68591cc0ae628494f15c44f019b33de007085400354863e834b33718
+CoframeStep 9c19ea1116b1fc713aefa603c9efa55a2234f5ec5ef81c7e17d6dca28dd22461
+CoframePass 9ed285d6b98081f5f48cf8fb611816a16e5c883e3e0e9a1e7018782a0d228fbe
+CoframeDrop 6f13c7faa55ed11fabe840b8f47552f044033f53020e968f9cb546cb4dc6f990
+CoframeMain eb2a8de36f9789d42fea5c3e9b677cbf3997d2093b919b23d652be5bbc26fb57
+CoframeAudit ece7b1e396b9a2e9f7830740c89a3808c50359676e16f5b7ef6055dd8d850fe2
+'Coframe.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coframe.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coframe.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coframe.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coframe.oneStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coframe.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coframe.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coframe.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coframe.undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coframe.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coframe.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coframe.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 12 declarations
+Clean build PASS (local files)
+Inspector 5ad4fd663d48d63bf28251eb75b8c58d202209c85731c27c284f4227187f3b2b
+Coframe.cancel -> Coframe.move -> Coframe.reflect -> Coframe.twice
+Coframe.cancel -> Coframe.align -> Coframe.pass -> Coframe.initial -> Coframe.oneStep -> Coframe.hit
+Coframe.cancel -> Coframe.align -> Coframe.pass -> Coframe.initial -> Coframe.oneStep -> Coframe.stay
+Coframe.cancel -> Coframe.move -> Coframe.move._proof_1 -> Coframe.columns
+Coframe.cancel -> Coframe.align -> Coframe.pass -> Coframe.initial -> Coframe.oneStep
+Coframe.cancel -> Coframe.align -> Coframe.pass -> Coframe.initial
+Coframe.cancel -> Coframe.align -> Coframe.pass
+Coframe.cancel -> Coframe.align
+Coframe.cancel -> Coframe.compress -> Coframe.undo
+Coframe.cancel -> Coframe.compress
+Coframe.cancel -> Coframe.rows
+Proof term paths PASS: 11
+Local module replay PASS 6
+leanchecker --fresh CoframeAudit
+replaying CoframeAudit with --fresh
+Kernel replay PASS
+Peak committed MiB: 3263

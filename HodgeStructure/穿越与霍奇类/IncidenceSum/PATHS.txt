@@ -1,0 +1,96 @@
+import IncidenceSumAll
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["IncidenceSum."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``IncidenceSum.accept ``IncidenceSum.consume
+  proofChain env ``IncidenceSum.accept ``IncidenceSum.screen
+  proofChain env ``IncidenceSum.gain ``IncidenceSum.accept
+  proofChain env ``IncidenceSum.twice ``IncidenceSum.consume
+  proofChain env ``IncidenceSum.twice ``IncidenceSum.screen
+  proofChain env ``IncidenceSum.twice ``IncidenceSum.affine_step
+  proofChain env ``IncidenceSum.readback ``IncidenceSum.consume
+  proofChain env ``IncidenceSum.readback ``IncidenceSum.screen
+  proofChain env ``IncidenceSum.same_after ``IncidenceSum.readback
+  proofChain env ``IncidenceSum.same_after ``IncidenceSum.gain
+  proofChain env ``IncidenceSum.witness ``IncidenceSum.screen
+  proofChain env ``IncidenceSum.witness ``IncidenceSum.consume
+  proofChain env ``IncidenceSum.universal ``IncidenceSum.twice
+  proofChain env ``IncidenceSum.complete ``IncidenceSum.all_fixed
+  proofChain env ``IncidenceSum.lower ``IncidenceSum.witness
+  proofChain env ``IncidenceSum.extracts ``IncidenceSum.marks_loss
+  proofChain env ``IncidenceSum.sharp ``IncidenceSum.lower
+  proofChain env ``IncidenceSum.sharp ``IncidenceSum.price
+  proofChain env ``IncidenceSum.sharp ``IncidenceSum.universal
+  proofChain env ``IncidenceSum.sharp ``IncidenceSum.extracts
+  proofChain env ``IncidenceSum.sharp ``IncidenceSum.twice
+  proofChain env ``IncidenceSum.advance ``IncidenceSum.coordinate
+  proofChain env ``IncidenceSum.improves ``IncidenceSum.advance
+  proofChain env ``IncidenceSum.prefix_zero ``IncidenceSum.improves
+  proofChain env ``IncidenceSum.nil ``IncidenceSum.prefix_zero
+  proofChain env ``IncidenceSum.reached ``IncidenceSum.telescopes
+  proofChain env ``IncidenceSum.reached ``IncidenceSum.nil
+  proofChain env ``IncidenceSum.detects ``IncidenceSum.nil
+  proofChain env ``IncidenceSum.detects ``IncidenceSum.stationary
+  proofChain env ``IncidenceSum.unique ``IncidenceSum.detects
+  proofChain env ``IncidenceSum.left ``IncidenceSum.reached
+  proofChain env ``IncidenceSum.left ``IncidenceSum.unique
+  proofChain env ``IncidenceSum.right ``IncidenceSum.left
+  proofChain env ``IncidenceSum.integral ``IncidenceSum.left
+  proofChain env ``IncidenceSum.integral ``IncidenceSum.nil
+  proofChain env ``IncidenceSum.integral ``IncidenceSum.detects
+  proofChain env ``IncidenceSum.integral ``IncidenceSum.coordinate
+  proofChain env ``IncidenceSum.onto_read ``IncidenceSum.reached
+  proofChain env ``IncidenceSum.exact_top ``IncidenceSum.diverts
+  proofChain env ``IncidenceSum.exact_top ``IncidenceSum.detects
+  proofChain env ``IncidenceSum.subtract_input ``IncidenceSum.reached
+  proofChain env ``IncidenceSum.correction ``IncidenceSum.unique
+  proofChain env ``IncidenceSum.correction ``IncidenceSum.reached
+  proofChain env ``IncidenceSum.decomposition ``IncidenceSum.correction
+  proofChain env ``IncidenceSum.quotient_test ``IncidenceSum.decomposition
+  proofChain env ``IncidenceSum.quotient_test ``IncidenceSum.reached
+  proofChain env ``IncidenceSum.quotient_test ``IncidenceSum.detects
+  proofChain env ``IncidenceSum.by_surjection ``IncidenceSum.onto_read
+  proofChain env ``IncidenceSum.by_surjection ``IncidenceSum.detects
+  proofChain env ``IncidenceSum.sign ``IncidenceSum.commutes
+  proofChain env ``IncidenceSum.sign ``IncidenceSum.antisymmetric
+  proofChain env ``IncidenceSum.orbit_complete ``IncidenceSum.on_sign
+  proofChain env ``IncidenceSum.orbit_complete ``IncidenceSum.sign
+  proofChain env ``IncidenceSum.orbit_complete ``IncidenceSum.orbit_read
+  proofChain env ``IncidenceSum.fixed_sum ``IncidenceSum.stationary_zero
+  proofChain env ``IncidenceSum.silent ``IncidenceSum.fixed_sum
+  proofChain env ``IncidenceSum.separated ``IncidenceSum.silent
+  proofChain env ``IncidenceSum.trace_zero ``IncidenceSum.orbit_read
+  proofChain env ``IncidenceSum.trace_zero ``IncidenceSum.silent
+  proofChain env ``IncidenceSum.carry ``IncidenceSum.separated
+  proofChain env ``IncidenceSum.carry ``IncidenceSum.orbit_complete
+  proofChain env ``IncidenceSum.transfers ``IncidenceSum.carry
+  proofChain env ``IncidenceSum.transfers ``IncidenceSum.fixed_sum
+  proofChain env ``IncidenceSum.transfers ``IncidenceSum.orbit_read
+  proofChain env ``IncidenceSum.transfers ``IncidenceSum.sign
+  proofChain env ``IncidenceSum.clears ``IncidenceSum.orbit_read
+  proofChain env ``IncidenceSum.clears ``IncidenceSum.orbit_complete
