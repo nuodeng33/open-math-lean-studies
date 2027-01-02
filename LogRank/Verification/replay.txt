@@ -840,6 +840,9 @@ For earlier completed full replays see Verification/fresh-replays.txt.
 'LogRank.Fold.recover_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Jade.Input.mixed_range' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Jade.Input.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Oriole.standard_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Oriole.large_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Oriole.discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -4803,6 +4806,70 @@ MODULE LogRank.JadeWitness
 MODULE LogRank.JadeDetect
 MODULE LogRank.JadeFit
 MODULE LogRank.JadeRank
+MODULE LogRank.OrioleScheduleBase
+MODULE LogRank.OriolePlan
+MODULE LogRank.OrioleParam
+MODULE LogRank.OrioleGain
+MODULE LogRank.OrioleScaling
+MODULE LogRank.OrioleFit
+MODULE LogRank.OrioleEnergy
+MODULE LogRank.NacreBase
+MODULE LogRank.PilgrimBase
+MODULE LogRank.PilgrimRoom
+MODULE LogRank.PilgrimHeight
+MODULE LogRank.Pilgrim
+MODULE LogRank.DeltaFitBase
+MODULE LogRank.NacreSizes
+MODULE LogRank.NacreDescent
+MODULE LogRank.QuartzBase
+MODULE LogRank.NacreCharge
+MODULE LogRank.NacreCold
+MODULE LogRank.LumenBase
+MODULE LogRank.NacreMixed
+MODULE LogRank.NacreIndependent
+MODULE LogRank.QuartzCount
+MODULE LogRank.QuartzWeights
+MODULE LogRank.QuartzError
+MODULE LogRank.QuartzMatch
+MODULE LogRank.QuartzFit
+MODULE LogRank.Nacre
+MODULE LogRank.LumenProbe
+MODULE LogRank.LumenNumbers
+MODULE LogRank.LumenSection
+MODULE LogRank.LumenTail
+MODULE LogRank.LumenOrdinary
+MODULE LogRank.LumenWitness
+MODULE LogRank.LumenRank
+MODULE LogRank.LumenCut
+MODULE LogRank.Lumen
+MODULE LogRank.DeltaFitGrade
+MODULE LogRank.DeltaFitSelect
+MODULE LogRank.DeltaFit
+MODULE LogRank.Wreath
+MODULE LogRank.OrioleStep
+MODULE LogRank.OrioleScheduleBlock
+MODULE LogRank.OrioleScheduleRamp
+MODULE LogRank.OrioleSchedule
+MODULE LogRank.OrioleInitial
+MODULE LogRank.OrioleIteration
+MODULE LogRank.OrioleAlphabet
+MODULE LogRank.OrioleReady
+MODULE LogRank.OrioleTerminal
+MODULE LogRank.OrioleBlocks
+MODULE LogRank.PurlWidth
+MODULE LogRank.PurlRoot
+MODULE LogRank.Purl
+MODULE LogRank.OrioleDiscrete
+MODULE LogRank.DawnFourth
+MODULE LogRank.DawnPower
+MODULE LogRank.DawnDepth
+MODULE LogRank.Dawn
+MODULE LogRank.OrioleCoefficient
+MODULE LogRank.OrioleShape
+MODULE LogRank.OrioleLarge
+MODULE LogRank.OrioleUniform
+MODULE LogRank.OrioleShift
+MODULE LogRank.OrioleRank
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -16511,4 +16578,199 @@ PROOF LogRank.Jade.Input.combined -> LogRank.Jade.bill_bound
 PROOF LogRank.Jade.Input.combined -> LogRank.Square.Fast.Brook.Rill.window_transfer
 PROOF LogRank.Jade.Input.combined -> LogRank.Square.Fast.Brook.Rill.weighted_show
 PROOF LogRank.Jade.Input.combined -> LogRank.Square.Fast.Brook.unchart_read
-PASS 3964 modules, 32179 declarations, 25592 theorem constants
+EXCLUDES LogRank.Oriole.standard_all -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Oriole.standard_all -> LogRank.RillRun.unrestricted
+EXCLUDES LogRank.Oriole.standard_all -> LogRank.RillRun.step
+EXCLUDES LogRank.Oriole.standard_all -> LogRank.Frost.impossible
+EXCLUDES LogRank.Oriole.standard_all -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Oriole.standard_all -> LogRank.Fold.recover_rank
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.uniform_all
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.uniform
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.small_scale
+PROOF LogRank.Oriole.standard_all -> LogRank.Rollover.corrected
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.shift
+PROOF LogRank.Oriole.standard_all -> LogRank.pull_protocol
+PROOF LogRank.Oriole.standard_all -> LogRank.computes_min
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.integral
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.large_scale
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.separation
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.price_ratio
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.scales_of_log
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.Dawn.fourth
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.Dawn.depth
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.Dawn.power_le
+PROOF LogRank.Oriole.standard_all -> LogRank.Rollover.params
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.discrete
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.feasible
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.Plan.protocol
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.Plan.blocks
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.Ready.rectangle
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.Plan.ready
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.iterate
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.step
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.start
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.initial_exponent
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.Run.schedule
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.Run.plateau
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.Run.ramp
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.refit
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.Plan.lift_price
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.Plan.budget
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.Plan.inject
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.Plan.powers
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.Plan.reserve
+PROOF LogRank.Oriole.standard_all -> LogRank.Oriole.Plan.price_gain
+PROOF LogRank.Oriole.standard_all -> LogRank.Pilgrim.scale
+PROOF LogRank.Oriole.standard_all -> LogRank.Pilgrim.depth
+PROOF LogRank.Oriole.standard_all -> LogRank.Pilgrim.rank_share
+PROOF LogRank.Oriole.standard_all -> LogRank.DeltaFit.passes
+PROOF LogRank.Oriole.standard_all -> LogRank.DeltaFit.select
+PROOF LogRank.Oriole.standard_all -> LogRank.DeltaFit.advance
+PROOF LogRank.Oriole.standard_all -> LogRank.Lumen.crossed_contraction_supported
+PROOF LogRank.Oriole.standard_all -> LogRank.Lumen.choose
+PROOF LogRank.Oriole.standard_all -> LogRank.Lumen.section_tail
+PROOF LogRank.Oriole.standard_all -> LogRank.Lumen.cascade_short
+PROOF LogRank.Oriole.standard_all -> LogRank.Lumen.cascade_probe
+PROOF LogRank.Oriole.standard_all -> LogRank.Nacre.excludes
+PROOF LogRank.Oriole.standard_all -> LogRank.Nacre.impossible
+PROOF LogRank.Oriole.standard_all -> LogRank.Nacre.missing_stage
+PROOF LogRank.Oriole.standard_all -> LogRank.Nacre.independent
+PROOF LogRank.Oriole.standard_all -> LogRank.Nacre.split_bound
+PROOF LogRank.Oriole.standard_all -> LogRank.Nacre.mix_charge
+PROOF LogRank.Oriole.standard_all -> LogRank.Quartz.paired_fit
+PROOF LogRank.Oriole.standard_all -> LogRank.Quartz.complete
+PROOF LogRank.Oriole.standard_all -> LogRank.Quartz.grouped_error
+PROOF LogRank.Oriole.standard_all -> LogRank.Quartz.layer_bound
+PROOF LogRank.Oriole.standard_all -> LogRank.Quartz.layer_count
+PROOF LogRank.Oriole.standard_all -> LogRank.Quartz.ratio
+PROOF LogRank.Oriole.standard_all -> LogRank.MatchScale.missing
+PROOF LogRank.Oriole.standard_all -> LogRank.Asym.Blocks.protocol
+PROOF LogRank.Oriole.standard_all -> LogRank.Asym.Blocks.bits
+PROOF LogRank.Oriole.standard_all -> LogRank.Volume.clip
+PROOF LogRank.Oriole.standard_all -> LogRank.Beacon.masked
+PROOF LogRank.Oriole.standard_all -> LogRank.Square.Fast.Brook.Rill.window_inverse
+PROOF LogRank.Oriole.standard_all -> LogRank.Square.Fast.Brook.Rill.window_transfer
+EXCLUDES LogRank.Oriole.large_all -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Oriole.large_all -> LogRank.RillRun.unrestricted
+EXCLUDES LogRank.Oriole.large_all -> LogRank.RillRun.step
+EXCLUDES LogRank.Oriole.large_all -> LogRank.Frost.impossible
+EXCLUDES LogRank.Oriole.large_all -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Oriole.large_all -> LogRank.Fold.recover_rank
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.shift
+PROOF LogRank.Oriole.large_all -> LogRank.pull_protocol
+PROOF LogRank.Oriole.large_all -> LogRank.computes_min
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.integral
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.large_scale
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.separation
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.price_ratio
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.scales_of_log
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.Dawn.fourth
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.Dawn.depth
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.Dawn.power_le
+PROOF LogRank.Oriole.large_all -> LogRank.Rollover.params
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.discrete
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.feasible
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.Plan.protocol
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.Plan.blocks
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.Ready.rectangle
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.Plan.ready
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.iterate
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.step
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.start
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.initial_exponent
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.Run.schedule
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.Run.plateau
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.Run.ramp
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.refit
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.Plan.lift_price
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.Plan.budget
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.Plan.inject
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.Plan.powers
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.Plan.reserve
+PROOF LogRank.Oriole.large_all -> LogRank.Oriole.Plan.price_gain
+PROOF LogRank.Oriole.large_all -> LogRank.Pilgrim.scale
+PROOF LogRank.Oriole.large_all -> LogRank.Pilgrim.depth
+PROOF LogRank.Oriole.large_all -> LogRank.Pilgrim.rank_share
+PROOF LogRank.Oriole.large_all -> LogRank.DeltaFit.passes
+PROOF LogRank.Oriole.large_all -> LogRank.DeltaFit.select
+PROOF LogRank.Oriole.large_all -> LogRank.DeltaFit.advance
+PROOF LogRank.Oriole.large_all -> LogRank.Lumen.crossed_contraction_supported
+PROOF LogRank.Oriole.large_all -> LogRank.Lumen.choose
+PROOF LogRank.Oriole.large_all -> LogRank.Lumen.section_tail
+PROOF LogRank.Oriole.large_all -> LogRank.Lumen.cascade_short
+PROOF LogRank.Oriole.large_all -> LogRank.Lumen.cascade_probe
+PROOF LogRank.Oriole.large_all -> LogRank.Nacre.excludes
+PROOF LogRank.Oriole.large_all -> LogRank.Nacre.impossible
+PROOF LogRank.Oriole.large_all -> LogRank.Nacre.missing_stage
+PROOF LogRank.Oriole.large_all -> LogRank.Nacre.independent
+PROOF LogRank.Oriole.large_all -> LogRank.Nacre.split_bound
+PROOF LogRank.Oriole.large_all -> LogRank.Nacre.mix_charge
+PROOF LogRank.Oriole.large_all -> LogRank.Quartz.paired_fit
+PROOF LogRank.Oriole.large_all -> LogRank.Quartz.complete
+PROOF LogRank.Oriole.large_all -> LogRank.Quartz.grouped_error
+PROOF LogRank.Oriole.large_all -> LogRank.Quartz.layer_bound
+PROOF LogRank.Oriole.large_all -> LogRank.Quartz.layer_count
+PROOF LogRank.Oriole.large_all -> LogRank.Quartz.ratio
+PROOF LogRank.Oriole.large_all -> LogRank.MatchScale.missing
+PROOF LogRank.Oriole.large_all -> LogRank.Asym.Blocks.protocol
+PROOF LogRank.Oriole.large_all -> LogRank.Asym.Blocks.bits
+PROOF LogRank.Oriole.large_all -> LogRank.Volume.clip
+PROOF LogRank.Oriole.large_all -> LogRank.Beacon.masked
+PROOF LogRank.Oriole.large_all -> LogRank.Square.Fast.Brook.Rill.window_inverse
+PROOF LogRank.Oriole.large_all -> LogRank.Square.Fast.Brook.Rill.window_transfer
+EXCLUDES LogRank.Oriole.discrete -> LogRank.RillRun.standard_bound_all
+EXCLUDES LogRank.Oriole.discrete -> LogRank.RillRun.unrestricted
+EXCLUDES LogRank.Oriole.discrete -> LogRank.RillRun.step
+EXCLUDES LogRank.Oriole.discrete -> LogRank.Frost.impossible
+EXCLUDES LogRank.Oriole.discrete -> LogRank.Frost.crossed_contraction_supported
+EXCLUDES LogRank.Oriole.discrete -> LogRank.Fold.recover_rank
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.feasible
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.Plan.protocol
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.Plan.blocks
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.Ready.rectangle
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.Plan.ready
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.iterate
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.step
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.start
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.initial_exponent
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.Run.schedule
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.Run.plateau
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.Run.ramp
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.refit
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.Plan.lift_price
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.Plan.budget
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.Plan.inject
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.Plan.powers
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.Plan.reserve
+PROOF LogRank.Oriole.discrete -> LogRank.Oriole.Plan.price_gain
+PROOF LogRank.Oriole.discrete -> LogRank.Pilgrim.scale
+PROOF LogRank.Oriole.discrete -> LogRank.Pilgrim.depth
+PROOF LogRank.Oriole.discrete -> LogRank.Pilgrim.rank_share
+PROOF LogRank.Oriole.discrete -> LogRank.DeltaFit.passes
+PROOF LogRank.Oriole.discrete -> LogRank.DeltaFit.select
+PROOF LogRank.Oriole.discrete -> LogRank.DeltaFit.advance
+PROOF LogRank.Oriole.discrete -> LogRank.Lumen.crossed_contraction_supported
+PROOF LogRank.Oriole.discrete -> LogRank.Lumen.choose
+PROOF LogRank.Oriole.discrete -> LogRank.Lumen.section_tail
+PROOF LogRank.Oriole.discrete -> LogRank.Lumen.cascade_short
+PROOF LogRank.Oriole.discrete -> LogRank.Lumen.cascade_probe
+PROOF LogRank.Oriole.discrete -> LogRank.Nacre.excludes
+PROOF LogRank.Oriole.discrete -> LogRank.Nacre.impossible
+PROOF LogRank.Oriole.discrete -> LogRank.Nacre.missing_stage
+PROOF LogRank.Oriole.discrete -> LogRank.Nacre.independent
+PROOF LogRank.Oriole.discrete -> LogRank.Nacre.split_bound
+PROOF LogRank.Oriole.discrete -> LogRank.Nacre.mix_charge
+PROOF LogRank.Oriole.discrete -> LogRank.Quartz.paired_fit
+PROOF LogRank.Oriole.discrete -> LogRank.Quartz.complete
+PROOF LogRank.Oriole.discrete -> LogRank.Quartz.grouped_error
+PROOF LogRank.Oriole.discrete -> LogRank.Quartz.layer_bound
+PROOF LogRank.Oriole.discrete -> LogRank.Quartz.layer_count
+PROOF LogRank.Oriole.discrete -> LogRank.Quartz.ratio
+PROOF LogRank.Oriole.discrete -> LogRank.MatchScale.missing
+PROOF LogRank.Oriole.discrete -> LogRank.Asym.Blocks.protocol
+PROOF LogRank.Oriole.discrete -> LogRank.Asym.Blocks.bits
+PROOF LogRank.Oriole.discrete -> LogRank.Volume.clip
+PROOF LogRank.Oriole.discrete -> LogRank.Beacon.masked
+PROOF LogRank.Oriole.discrete -> LogRank.Square.Fast.Brook.Rill.window_inverse
+PROOF LogRank.Oriole.discrete -> LogRank.Square.Fast.Brook.Rill.window_transfer
+PASS 4028 modules, 32597 declarations, 25956 theorem constants

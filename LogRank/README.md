@@ -36,6 +36,27 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### An explicit remainder for the ordinary deterministic protocol
+
+For **every** finite Boolean table and every integer $r\ge 3$ bounding the ordinary real rank of the zero-one matrix, [Oriole.standard_all](Lean/LogRank/OrioleRank.lean) proves
+$$
+ \log(D(f)+1)\le
+ \sqrt 8\,\sqrt{\log r\,\log\log r}+2^{40}\sqrt{\log r}.
+$$
+All logarithms here are natural. $D$ is deterministic binary communication depth. With $J=2+\log(r+1)$ the shifted bound also applies at rank zero and has additive term $2^{38}\sqrt J$. For $\log J\ge2^{60}$ the unshifted error coefficient can be replaced by $2^{34}+432$. The constants in these explicit errors are large. The change is a uniform rate of approach to $\sqrt 8$. The leading coefficient and order remain unchanged. This does not establish the polylogarithmic conjecture.
+
+The [integer estimate](Lean/LogRank/OrioleDiscrete.lean) is independent of the earlier fixed-precision protocol theorem. Take $n=z^2$ with $z\ge8$, $p\ge 2^{4096n}$, $s\ge\max(5000p,2^{2^{40}n^2})$ and $B=s^p$. Then
+$$
+ r+1\le B^{256(n-2)^2p} \quad\Longrightarrow\quad D(f)\le B^{64(n+10)} .
+$$
+The proof uses the following steps.
+
+* [Regroup the error](Lean/LogRank/QuartzError.lean) of the symmetrized matching detector by the exact size of its residual support. The [count](Lean/LogRank/QuartzCount.lean) for size $j$ is at most $\binom mj 2^j$ on $m$ active slots. With $g\ge128m$, the gain from $\binom gj$ applies before summing the remaining layers.
+* [Separate the two prices](Lean/LogRank/LumenProbe.lean) with a single regularized least squares fit. [Rank descent](Lean/LogRank/Nacre.lean) can then use a [different replication count](Lean/LogRank/Pilgrim.lean) from the required number of successful physical matches. At precision $t^{-d}$ the [supported measurement](Lean/LogRank/Lumen.lean) costs $t^{4d+8q+4}$ times the logarithmic rank factor in retention, with squared injection scale $4t^{4d+30}$. Here $q$ is chosen separately.
+* The [schedule](Lean/LogRank/OrioleSchedule.lean) has $n$ blocks of $32p$ steps. At block $i=0,\ldots,n-1$, put $a=\min(i+1,n-z)$, $d=16a$ and $q=\min(d,z)$. Gain $8(a-1)$ digits per step and finish with $4n$ steps of gain four. Holding the precision fixed in the last $z$ blocks keeps the extra cost of $q$ inside the final budget. The area lost to that cap is quadratic in $z$.
+* After [refitting](Lean/LogRank/OrioleFit.lean) and [clipping](Lean/LogRank/OrioleBlocks.lean), the usual rank descent gives an actual protocol. [Choose the square parameter from the rank](Lean/LogRank/Dawn.lean) so that $n$ is comparable to $\sqrt{\log J}$. The [ratio](Lean/LogRank/OrioleCoefficient.lean) is $\sqrt8\,(n+10)/(n-2)$, giving the claimed additive error.
+
+
 ### Simultaneous estimates after choosing a subspace
 
 [Fold.recover_rank](Lean/LogRank/JadeRank.lean) keeps the exact fits and all the preceding measurements on the same pair. Its [stronger alternative](Lean/LogRank/JadeDeck.lean) also bounds the original polynomial $g$ on products of **independently chosen vectors**. The proof uses both the zero right factor in the physical experiment and the earlier discounted test. It adds no selections or coordinates. The optional price test and the range of allowed singular bands are explicit.
